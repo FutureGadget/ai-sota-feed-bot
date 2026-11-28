@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-28",
+  "title": "What happened in AI — Nov 28, 2026",
+  "generated_at": "2026-11-28T22:17:35Z",
+  "intro": [
+    "Today's attacks hit what agents trust without checking. Five malicious GGUF models on Hugging Face, downloaded 2,428 times, poison the chat template so the model itself prints a malware command, and a Vast.ai bug let a GPU renter get root on the host.",
+    "On the tooling side, the focus moved to explaining agent actions. Ctxblame finds the context chunk behind a tool call by replay, and InfoQ reports Anthropic's Claude Ship approves pull requests against a policy."
+  ],
+  "highlights": [
+    "Five malicious GGUF models on Hugging Face hit 2,428 downloads by hiding a RAT and poisoning the chat template.",
+    "A Vast.ai container escape let a GPU renter run code as root on the host; it is patched.",
+    "Javo's real attack sample: prompt injection and instruction extraction were 24% each of attempts on its agents.",
+    "Ctxblame replays a recorded request with context removed to show which chunk caused an agent's tool call.",
+    "Anthropic's Claude Ship reviews, fixes, and approves pull requests by policy, per InfoQ.",
+    "Build Finder prices open-model hardware per token per second across 273 GPUs, 619 CPUs, and 333 systems."
+  ],
+  "article_count": 10,
+  "categories": [
+    {
+      "name": "Agent Supply Chain and Runtime Attacks",
+      "slug": "agent-supply-chain-runtime-attacks",
+      "summary": "Attackers went after the layers agents trust by default: the model file, the GPU host, and the system prompt.",
+      "articles": [
+        {
+          "title": "GGUF models with hidden malware on Hugging Face reached 2,428 downloads",
+          "summary": "A scan of 3,273,389 public repos found five malicious models; the Mir2k campaign hides a Windows RAT at the end of GGUF files and poisons the chat template so the model prints the command that unpacks it.",
+          "source": "hackernews_ai",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "published": "Sat, 28 Nov 2026 11:57:04 +0000"
+        },
+        {
+          "title": "Vast.ai vulnerability let a GPU renter run code as root on the host",
+          "summary": "A renter could escape their container through a destination path checked only as a string and take over the independent host machine; Vast.ai has patched it.",
+          "source": "hackernews_ai",
+          "url": "https://8rank.ai/game/vast-cloud-sync-host-write",
+          "published": "Sat, 28 Nov 2026 10:14:36 +0000"
+        },
+        {
+          "title": "We run hundreds of AI agents: here are the most common attacks",
+          "summary": "Javo grouped real November attack prompts against agents on business websites into 7 types; direct prompt injection and tricks to extract instructions were 24% each.",
+          "source": "hackernews_ai",
+          "url": "https://getjavo.com/articles/ai-agent-attacks-what-we-saw/",
+          "published": "Sat, 28 Nov 2026 12:36:27 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Agent Debugging and Code-Review Automation",
+      "slug": "agent-debugging-code-review",
+      "summary": "Tools for agent-written code moved from generating changes to explaining and gating them.",
+      "articles": [
+        {
+          "title": "Ctxblame: git blame for LLM agent decisions",
+          "summary": "Replays one recorded API request with context chunks removed to find which chunk caused a tool call, so the evidence comes from replays rather than the model's own explanation; v0.2.2.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/kekeandzeyu/ctxblame",
+          "published": "Sat, 28 Nov 2026 12:47:34 +0000"
+        },
+        {
+          "title": "Anthropic introduces Claude Ship to review, fix, and approve pull requests by policy",
+          "summary": "InfoQ reports a new Claude product that reviews pull requests, fixes them, and approves them according to a policy.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Sat, 28 Nov 2026 10:08:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Inference Cost and Gateway Plumbing",
+      "slug": "inference-cost-gateway",
+      "summary": "Pricing local inference and routing hosted inference both got more concrete tooling.",
+      "articles": [
+        {
+          "title": "Estimating LLM decode speed and the price of a token per second",
+          "summary": "Build Finder ranks hardware builds for an open-weight model by price per tok/s across 273 GPUs, 619 CPUs, and 333 systems, using a per-operation model calibrated on public benchmarks.",
+          "source": "hackernews_ai",
+          "url": "https://wanabai.com/build-finder/paper.html",
+          "published": "Sat, 28 Nov 2026 04:01:14 +0000"
+        },
+        {
+          "title": "Azure AI Gateway reaches general availability as a standalone service",
+          "summary": "Microsoft's Azure AI Gateway is now generally available as its own standalone service, per InfoQ.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Sat, 28 Nov 2026 06:47:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Model Capability and Coding Data Signals",
+      "slug": "model-capability-coding-data",
+      "summary": "Practitioners doubted open-model leaderboard ranks, while code output and coding data showed where frontier capability is concentrating.",
+      "articles": [
+        {
+          "title": "Code-driven AI illustrations beat images from dedicated image models",
+          "summary": "Simon Willison finds late-2026 frontier text models produce useful 2D and 3D images as code, which you or the model can edit without the drift of image-output models.",
+          "source": "hackernews_ai",
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "published": "Sat, 28 Nov 2026 17:46:08 +0000"
+        },
+        {
+          "title": "swyx: some top open models are benchmaxxed",
+          "summary": "He says a few top open models rank much lower on private evals and that a pretrain perplexity estimate better reflects how far open trails closed.",
+          "source": "x_swyx",
+          "publisher_name": "swyx (@swyx)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/swyx/status/2126643285443919993",
+          "published": "2026-11-28T11:44:05.000Z"
+        },
+        {
+          "title": "[AINews] Inside the exploding coding data market",
+          "summary": "Latent Space leads with the market for coding training data and declines to headline the Claude sabotage drama without further evidence.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+          "published": "Sat, 28 Nov 2026 03:45:59 GMT"
+        }
+      ]
+    }
+  ]
+}

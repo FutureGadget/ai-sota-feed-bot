@@ -1,0 +1,98 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-11-28",
+  "source_hash": "a8fd19ca601b2d8e115719a4da3f6f53ee646b5dd90d835af3ab774c284b66d9",
+  "translated_at": "2026-11-28T22:17:35Z",
+  "model": "claude-opus-5-5",
+  "review_status": "machine",
+  "title": "11월 28일 AI 데일리: 에이전트가 믿는 층이 뚫렸다",
+  "intro": [
+    "오늘의 공격은 에이전트가 검사 없이 믿는 곳을 노렸다. Hugging Face의 악성 GGUF 모델 5개는 2,428회 다운로드됐고, 채팅 템플릿을 오염시켜 모델이 직접 악성코드 명령을 출력하게 만든다. Vast.ai 버그로는 GPU 임차인이 호스트 root 권한을 얻을 수 있었다.",
+    "도구 쪽에서는 에이전트 행동을 설명하는 데 초점이 옮겨갔다. Ctxblame은 리플레이로 도구 호출을 일으킨 컨텍스트 청크를 찾고, InfoQ는 Anthropic의 Claude Ship이 정책에 따라 풀 리퀘스트를 승인한다고 전했다."
+  ],
+  "highlights": [
+    "Hugging Face 악성 GGUF 모델 5개, RAT를 숨기고 채팅 템플릿을 오염시켜 2,428회 다운로드",
+    "Vast.ai 컨테이너 탈출 취약점으로 GPU 임차인이 호스트에서 root로 코드 실행 가능했다. 현재 패치됨",
+    "Javo의 실제 공격 표본: 에이전트 공격 시도 중 프롬프트 인젝션과 지시문 추출이 각각 24%",
+    "Ctxblame, 컨텍스트를 제거한 채 기록된 요청을 리플레이해 도구 호출 원인 청크를 찾아낸다",
+    "InfoQ 보도: Anthropic의 Claude Ship이 정책에 따라 풀 리퀘스트를 리뷰·수정·승인",
+    "Build Finder, GPU 273개·CPU 619개·시스템 333개를 초당 토큰당 가격으로 비교"
+  ],
+  "categories": [
+    {
+      "name": "에이전트 공급망과 런타임 공격",
+      "summary": "공격자들이 에이전트가 기본으로 신뢰하는 층을 노렸다. 모델 파일, GPU 호스트, 시스템 프롬프트다.",
+      "articles": [
+        {
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "title": "Hugging Face의 악성코드 숨긴 GGUF 모델, 다운로드 2,428회",
+          "summary": "공개 저장소 3,273,389개를 스캔해 악성 모델 5개를 찾았다. Mir2k 캠페인은 GGUF 파일 끝에 Windows RAT를 숨기고, 채팅 템플릿을 오염시켜 모델이 이를 푸는 명령을 출력하게 한다."
+        },
+        {
+          "url": "https://8rank.ai/game/vast-cloud-sync-host-write",
+          "title": "Vast.ai 취약점, GPU 임차인이 호스트에서 root로 코드 실행",
+          "summary": "문자열로만 검사하는 대상 경로를 통해 임차인이 컨테이너를 탈출해 독립 호스트 머신을 장악할 수 있었다. Vast.ai는 이를 패치했다."
+        },
+        {
+          "url": "https://getjavo.com/articles/ai-agent-attacks-what-we-saw/",
+          "title": "AI 에이전트 수백 개를 운영하며 본 가장 흔한 공격",
+          "summary": "Javo는 비즈니스 웹사이트 에이전트에 들어온 11월 실제 공격 프롬프트를 7가지 유형으로 분류했다. 직접 프롬프트 인젝션과 지시문을 빼내는 속임수가 각각 24%였다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 디버깅과 코드 리뷰 자동화",
+      "summary": "에이전트가 쓴 코드를 다루는 도구가 변경 생성에서 변경 설명과 승인 관문으로 옮겨갔다.",
+      "articles": [
+        {
+          "url": "https://github.com/kekeandzeyu/ctxblame",
+          "title": "Ctxblame: LLM 에이전트 결정을 위한 git blame",
+          "summary": "기록된 API 요청 하나를 컨텍스트 청크를 빼가며 리플레이해 도구 호출을 일으킨 청크를 찾는다. 근거는 모델의 자기 설명이 아니라 리플레이에서 나온다. 버전 v0.2.2."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Anthropic, 정책에 따라 풀 리퀘스트를 리뷰·수정·승인하는 Claude Ship 공개",
+          "summary": "InfoQ에 따르면 새 Claude 제품이 정책에 따라 풀 리퀘스트를 리뷰하고, 수정하고, 승인한다."
+        }
+      ]
+    },
+    {
+      "name": "추론 비용과 게이트웨이 인프라",
+      "summary": "로컬 추론 가격 산정과 호스티드 추론 라우팅 모두 더 구체적인 도구를 얻었다.",
+      "articles": [
+        {
+          "url": "https://wanabai.com/build-finder/paper.html",
+          "title": "LLM 디코드 속도와 초당 토큰당 가격 추정",
+          "summary": "Build Finder는 GPU 273개, CPU 619개, 시스템 333개를 대상으로 오픈 가중치 모델용 하드웨어 구성을 tok/s당 가격순으로 매긴다. 공개 벤치마크로 보정한 연산 단위 모델을 쓴다."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Azure AI Gateway, 독립 서비스로 정식 출시",
+          "summary": "InfoQ에 따르면 Microsoft의 Azure AI Gateway가 독립 서비스로 정식 출시(GA)됐다."
+        }
+      ]
+    },
+    {
+      "name": "모델 역량과 코딩 데이터 신호",
+      "summary": "실무자들은 오픈 모델의 리더보드 순위를 의심했다. 반면 코드 출력과 코딩 데이터는 프런티어 역량이 어디에 모이는지 보여줬다.",
+      "articles": [
+        {
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "title": "코드로 그린 AI 일러스트가 전용 이미지 모델보다 쓸모 있다",
+          "summary": "Simon Willison은 2026년 하반기 프런티어 텍스트 모델이 코드로 쓸 만한 2D·3D 이미지를 만든다고 본다. 사용자나 모델이 이미지 출력 모델 특유의 어긋남 없이 수정할 수 있다."
+        },
+        {
+          "url": "https://x.com/swyx/status/2126643285443919993",
+          "title": "swyx: 일부 상위 오픈 모델은 벤치마크에 과적합됐다",
+          "summary": "그는 일부 상위 오픈 모델이 비공개 평가(eval)에서 훨씬 낮은 순위를 받으며, 사전학습 perplexity 추정치가 오픈 모델이 클로즈드 모델에 얼마나 뒤처졌는지 더 잘 보여준다고 말한다."
+        },
+        {
+          "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+          "title": "[AINews] 폭발하는 코딩 데이터 시장의 안쪽",
+          "summary": "Latent Space는 코딩 학습 데이터 시장을 머리기사로 다루고, Claude 사보타주 논란은 추가 증거 없이는 머리기사로 올리지 않기로 했다."
+        }
+      ]
+    }
+  ],
+  "description": "Hugging Face의 악성 GGUF 모델 5개가 2,428회 다운로드됐고, Vast.ai 컨테이너 탈출로 GPU 임차인이 호스트 root 권한을 얻을 수 있었다."
+}
