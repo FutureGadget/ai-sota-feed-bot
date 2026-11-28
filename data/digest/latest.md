@@ -2,104 +2,86 @@
 
 Focus: AI Platform Engineering
 
-## 1. Build-from-existing – an agent skill for designing from work that exists
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/ChampPhil/build-from-existing
-- Score: 3.731 | Reliability: 1.0
+## 1. Code-driven AI illustrations are more useful than images from dedicated image models
+- Type: news | Source: simon_willison
+- URL: https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/
+- Score: 3.644 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. Show HN: Preflight CLI – a localscanner for AI coding agent skills
-- Type: news | Source: hackernews_ai
-- URL: https://deepwissen.com/articles/why-i-built-preflight/
-- Score: 3.655 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 3. How do you know your AI agent is quietly wrong in production?
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/openlit/openlit
-- Score: 3.441 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 4. Aidan Cunniffe: The Software Factory May Be Inside the House | OpenAI
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/3bCD7Qqs4Ws
-- Score: 3.417 | Reliability: 0.794
-- Why it matters: Matches feed focus: agent, eval.
-
-## 5. AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive
+## 2. AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive
 - Type: news | Source: semianalysis
 - URL: https://newsletter.semianalysis.com/p/trainium3-inferencex
-- Score: 2.872 | Reliability: 1.0
+- Score: 2.876 | Reliability: 1.0
 - Why it matters: 
 
-## 6. recommended reading. neat idea and moonshot and thinking machines seem to have already adopted variants of it.
-- Type: news | Source: x_badlogicgames
-- URL: https://x.com/badlogicgames/status/2126609918668992651
-- Score: 2.446 | Reliability: 1.0
-- Why it matters: 
+## 3. theres a lot of disingenuous/wishful thinking on “open catching up to closed” and more recently have heard that a few…
+- Type: news | Source: x_swyx
+- URL: https://x.com/swyx/status/2126643285443919993
+- Score: 2.375 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 7. EviCraft: Can Minecraft Agents Find What They Cannot See?
+## 4. RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.32765v1
-- Score: 2.253 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 8. Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/training-swarms
-- Score: 2.182 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2611.32508v1
+- Score: 2.342 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 9. PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.33648v1
-- Score: 1.929 | Reliability: 1.0
+## 5. vSFT: Learning to Verbally Tune Agents at Test Time
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.34440v1
+- Score: 2.256 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
+
+## 6. Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/ggml-org/llamacpp-amd-bench
+- Score: 2.244 | Reliability: 1.0
 - Why it matters: 
 
-## 10. Why I'm Bullish on MCP for 2027
+## 7. Why I'm Bullish on MCP for 2027
 - Type: news | Source: philschmid
 - URL: https://www.philschmid.de/mcp-2027
-- Score: 1.87 | Reliability: 1.0
+- Score: 1.886 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness.
 
-## 11. Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.34758v1
-- Score: 1.902 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 8. Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-11-23-skip-the-dram-tier
+- Score: 1.778 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 12. Knowledge-Base Gradient Descent: Self-Structuring Learning through Question Answering
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2611.34841v1
-- Score: 1.895 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 13. Lessons from 12 Evals: Where They Break and What to Measure Instead
-- Type: news | Source: eugene_yan
-- URL: https://eugeneyan.com/writing/public-evals
-- Score: 1.692 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 14. Finding faster quantum algorithms with agents and formal verification
+## 9. Finding faster quantum algorithms with agents and formal verification
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
-- Score: 1.317 | Reliability: 1.0
+- Score: 1.314 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. codex 0.174.0-alpha.9
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.9
-- Score: 1.298 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 16. tencent/OmniEVIE-4B released on Hugging Face
+## 10. tencent/WePocketModel1.0-4B-MLX released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/OmniEVIE-4B
-- Score: 1.137 | Reliability: 1.0
+- URL: https://huggingface.co/tencent/WePocketModel1.0-4B-MLX
+- Score: 1.242 | Reliability: 1.0
 - Why it matters: 
 
-## 17. Introducing Search for Agents
+## 11. PoVi: Agentic Poetry-to-Video Generation with Knowledge Grounding and Figurative Understanding
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.34690v1
+- Score: 2.237 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
+
+## 12. Unstable Action Boundaries in Lethal Drone Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2611.34121v1
+- Score: 2.203 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 13. codex 0.174.0-alpha.5
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.5
+- Score: 1.0 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 14. Introducing Search for Agents
 - Type: news | Source: cloudflare_blog
 - URL: https://blog.cloudflare.com/search-for-agents/
-- Score: 0.827 | Reliability: 1.0
+- Score: 0.821 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
