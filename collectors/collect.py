@@ -473,7 +473,7 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
             author = str(post.get("author") or "").strip()
             out.append(
                 {
-                    "title": _x_post_title(text),
+                    "title": str(post.get("title") or "").strip() or _x_post_title(text),
                     "url": url,
                     "summary": summary,
                     "published": post.get("published") or now.isoformat(),

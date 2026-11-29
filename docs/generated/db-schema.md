@@ -10,7 +10,9 @@ available to each function.
 - `data/raw/<YYYY-MM-DD>/items.json` — collector output for the day
 - `data/browsed/x/<YYYY-MM-DD>.json` — X posts saved by the `x-watch` routine
   for that UTC day: `{"posts": [{handle, url, text, published, author?, kind
-  (post|quote)?, quoted?: {handle, text, url}}]}`. Validated by
+  (post|quote|article)?, title? (articles), quoted?: {handle, text, url}}]}`.
+  An X Article stores its title and at most the first 1,500 characters of its
+  body. Validated by
   `.agents/skills/x-watch/scripts/x_watch.py check`; read by the collector's
   `x_watch` sources (last 3 files), which emit items with
   `publisher_domain: x.com`

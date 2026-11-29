@@ -111,6 +111,15 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertEqual(first["publisher_domain"], "x.com")
         self.assertEqual(items[1]["published"], NOW.isoformat())
 
+    def test_an_article_keeps_its_own_title(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "poteto", "url": "https://x.com/poteto/status/5", "kind": "article",
+             "title": "Automate Anything with Grok Bot", "text": "Automation can be hard."},
+        ])
+        items = collect.collect_from_x_watch({"handle": "poteto"}, NOW)
+        self.assertEqual(items[0]["title"], "Automate Anything with Grok Bot")
+        self.assertEqual(items[0]["summary"], "Automation can be hard.")
+
     def test_returns_nothing_when_no_day_file_exists(self):
         self.assertEqual(collect.collect_from_x_watch({"handle": "karpathy"}, NOW), [])
 
@@ -157,6 +166,18 @@ class XWatchScriptTest(unittest.TestCase):
         self.assertIn("bad_url:https://x.com/bcherny/status/1", out)
         self.assertIn("bad_published", out)
         self.assertFalse((self.base / "x").exists())
+
+    def test_articles_need_a_title_and_a_capped_excerpt(self):
+        posts = self.base / "posts.json"
+        base = {"handle": "poteto", "url": "https://x.com/poteto/status/5", "kind": "article",
+                "published": "2026-11-29T01:00:00Z"}
+        posts.write_text(json.dumps([dict(base, text="x" * 1501)]))
+        code, out = self._run("merge", "--in", str(posts))
+        self.assertEqual(code, 1)
+        self.assertIn("article_without_title", out)
+        self.assertIn("article_text_over_1500", out)
+        posts.write_text(json.dumps([dict(base, title="Automate Anything", text="body " * 100)]))
+        self.assertEqual(self._run("merge", "--in", str(posts))[0], 0)
 
     def test_plan_starts_each_account_after_its_newest_saved_post(self):
         _write_day(self.base, "2026-11-28", [
