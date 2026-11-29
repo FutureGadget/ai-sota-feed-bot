@@ -1,31 +1,33 @@
 {
  "date": "2026-11-29",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 293,
+  "admitted": 1,
+  "candidates": 319,
   "duplicate_url": 5,
-  "items": 20,
-  "keeps": 153,
-  "new": 0,
-  "off_topic": 53,
-  "prior_story": 77,
+  "items": 21,
+  "keeps": 168,
+  "new": 1,
+  "off_topic": 56,
+  "prior_story": 78,
   "rejected_gate": {
-   "insufficient_evidence": 7,
+   "insufficient_evidence": 11,
    "judge_drop": 11,
-   "off_topic": 53,
-   "score_low": 43
+   "off_topic": 56,
+   "score_low": 47
   },
   "rejected_quota": {
-   "source_quota": 10
+   "source_quota": 23
   },
   "releases": 27,
-  "reviews": 62,
-  "role_counts": {},
+  "reviews": 67,
+  "role_counts": {
+   "community": 1
+  },
   "run_candidates": 140,
   "stale_story": 69,
-  "stories": 179,
-  "unjudged": 7,
-  "updated": 3,
+  "stories": 194,
+  "unjudged": 11,
+  "updated": 1,
   "written": true
  },
  "items": {
@@ -639,6 +641,55 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:i built veltra a custom c 20 cpu inference engine for local llms": {
+   "admission_rank": 21,
+   "admitted_at": "2026-11-29T17:09:22.879640+00:00",
+   "also_covered": [],
+   "content_excerpt": "A fast, zero-bloat C++20 inference engine built for Mixture-of-Experts models such as Qwen3-30B-A3B. Memory-mapped .vlt weight files, hand-written AVX2 / AVX-512 / NEON kernels (only x86 was benchmarked), speculative decoding, an OpenAI-compatible HTTP server and a native Windows desktop app (the app's interface is in Dutch). The expert tensors reuse llama.cpp's K-quant formats; the kernels and the runtime that execute them are Veltra's own, with no external ML framework ( third-party notices ). Standard mode on Qwen3-30B-A3B, CPU only, 8 threads, one server; the engines run different model files ( results , limits ). All charts: Pareto mode (beta) · decode speed · difference in percent · prompt processing · quality next to speed · memory and size · screened output head . Pareto is drawn hazy (translucent, dashed outline) wherever it appears next to other settings. Qwen3-30B-A3B on an AMD Ryzen 9 3900 (Zen 2), CPU only, 8 threads, Ubuntu 24.04, 27 November 2026. llama.cpp is commit c212d25 , ik_llama.cpp ff9b96b0 , both built natively with GCC 13.3 and run on Unsloth's UD-Q2_K_XL GGUF; Veltra runs its own .vlt file. Speeds are medians; every prompt length was measured in two rounds of three repetitions per engine. Speeds are in tokens per second at prompts of 63 / 524 / 2088 tokens, 128 new tokens, greedy. Veltra runs its own .vlt file and scored 145 of 160 tasks against 148 for llama.cpp and ik_llama.cpp ( Limitations & Methodology ). (Veltra / other engine - 1) x 100 , computed from the raw measurements by benchmarks/make_charts.py ; all values, including those against ik_llama.cpp without -rtr , are in benchmarks/results/improvements.json . Each cell: 63 / 524 / 2088 prompt tokens. 160 tasks are too few to rank the expert settings. With the same file, all 8 experts scored 145, --moe-k 6 139 and --moe-k 5 146, although --moe-k 5 moves the output much further from the full model (held-out KL 0.085 against 0.035, same most likely token in 88.9% against 92.9% of positions). Treat differences of a few tasks with caution; the p-values do not correct for the number of comparisons. Over the 160 tasks llama.cpp and ik_llama.cpp grew because llama-server keeps a prompt cache in memory by default (limit 8 GiB); --cache-ram 0 turns it off, which was not measured here. Raw runs, including every model answer: benchmarks/results/raw/ . Summaries: benchmarks/results/battle_3way.json and benchmarks/results/pareto_sweep.json . BETA — research preview; gains depend on har",
+   "first_seen": "2026-11-29T17:09:22.879640+00:00",
+   "freshness_at_admission": 0.9889,
+   "id": "1b4aa6545fdbdb36",
+   "image_url": null,
+   "judge_category": "inference_serving",
+   "judge_category_confidence": 0.91,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-11-29T17:08:54.640905+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.95,
+   "judge_signals": {
+    "corporate_marketing": 0.02,
+    "keep": 0.95,
+    "platform_relevant": 0.99,
+    "release_lane": 0.11
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-11-29T17:09:22.879640+00:00",
+   "llm_category": "inference_serving",
+   "matched_topics": [],
+   "prefilter_score": 1.965,
+   "published": "Sun, 29 Nov 2026 16:34:40 +0000",
+   "rank_at_first_seen": 21,
+   "release_tier": null,
+   "score_at_first_seen": 1.4388,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "386b01764cfb1194",
+   "story_key": "story|title:i built veltra a custom c 20 cpu inference engine for local llms",
+   "summary_1line": "Veltra is a C++20 CPU inference engine for Mixture-of-Experts LLMs such as Qwen3-30B-A3B, with its own .vlt weight format and kernels; on a Ryzen 9 3900 it was benchmarked only on x86 against llama.cpp and ik_llama.cpp.",
+   "time_decay_factor": null,
+   "title": "I built Veltra: a custom C++20 CPU inference engine for local LLMs",
+   "type": "news",
+   "url": "https://github.com/MrRetslav/veltra-public",
+   "utility": 1.4388,
+   "utility_basis": "judge",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:leading ai models are biased against certain accents": {
    "admission_rank": 19,
    "admitted_at": "2026-11-29T13:09:12.071774+00:00",
@@ -1013,7 +1064,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-11-29T16:09:13.253026+00:00",
+   "last_seen": "2026-11-29T17:09:22.879640+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.237,
@@ -1021,7 +1072,7 @@
    "rank_at_first_seen": 7,
    "release_tier": null,
    "score_at_first_seen": 0.8259,
-   "seen_count": 13,
+   "seen_count": 14,
    "slot": "practitioner_posts",
    "source": "x_thorstenball",
    "source_count": 1,
@@ -1043,5 +1094,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-11-29T16:09:13.253026+00:00"
+ "updated_at": "2026-11-29T17:09:22.879640+00:00"
 }
