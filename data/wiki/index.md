@@ -7,9 +7,9 @@ Schema: `config/wiki_schema.md`.
 ## Obstacles by area
 
 ### reliability
-- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (48 entries, updated 2026-11-28)
+- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (49 entries, updated 2026-11-29)
   → solutions: agent-sandboxing
-  - theme `deterministic-boundaries` — Deterministic boundaries around the model (8)
+  - theme `deterministic-boundaries` — Deterministic boundaries around the model (9)
   - theme `execution-and-identity` — Agent identity, durable execution, and spend guards (5)
   - theme `hallucination-containment` — Containing hallucination during and after generation (11)
   - theme `verifying-the-work` — Proving the work instead of trusting "done" (16)
@@ -72,9 +72,9 @@ Schema: `config/wiki_schema.md`.
   - theme `shared-context` — What each agent gets to see (6)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (76 entries, updated 2026-11-28)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (77 entries, updated 2026-11-29)
   → solutions: agent-orchestration, context-compaction, cost-controls
-  - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (12)
+  - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (13)
   - theme `trimming-context` — Trimming context and reasoning without breaking the task (7)
   - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (16)
   - theme `routing` — Routing each turn to the cheapest model that can handle it (13)
@@ -124,9 +124,9 @@ Schema: `config/wiki_schema.md`.
   - theme `durable-state` — Moving agent state into a shared durable store (1)
 
 ### drift
-- [model-drift](obstacles/model-drift.md) — Agent behavior drifts as the model, SDK, and runtime churn under it (35 entries, updated 2026-11-27)
+- [model-drift](obstacles/model-drift.md) — Agent behavior drifts as the model, SDK, and runtime churn under it (36 entries, updated 2026-11-29)
   → solutions: agent-benchmarks, version-pinning
-  - theme `bundled-cli-bumps` — SDK bumps that hide what changed underneath (10)
+  - theme `bundled-cli-bumps` — SDK bumps that hide what changed underneath (11)
   - theme `regressions-and-reverts` — Regressions shipped and rolled back in point releases (5)
   - theme `model-and-default-changes` — Models, defaults, and prompts that change under you (7)
   - theme `serving-runtime-drift` — The serving runtime as a drift source (6)
@@ -144,21 +144,21 @@ Schema: `config/wiki_schema.md`.
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (8)
   - theme `runtime-substrate` — The durable runtime underneath the agents (8)
   - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (9)
-- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (88 entries, updated 2026-11-27)
+- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (89 entries, updated 2026-11-29)
   - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (12)
   - theme `permission-policy` — Scoping what the agent may do (15)
   - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (16)
   - theme `managed-platforms` — Managed and self-hosted sandbox platforms (16)
   - theme `egress-and-escapes` — Real escapes: egress, allowlists, and harness bugs (17)
-  - theme `guardrails-and-verification` — Guardrails, red-teaming, and checks on agent output (12)
+  - theme `guardrails-and-verification` — Guardrails, red-teaming, and checks on agent output (13)
 - [agent-tracing](solutions/agent-tracing.md) — Tracing and trace analysis for agent runs (15 entries, updated 2026-11-20)
   - theme `capture` — Capturing the run: zero-config SDKs, platform spans, new modalities (4)
   - theme `storage` — Storing and searching traces at fleet scale (4)
   - theme `diagnosis` — Reading and diagnosing traces (7)
-- [context-compaction](solutions/context-compaction.md) — Context compaction: summarize, compress, and curate the working set (23 entries, updated 2026-11-28)
+- [context-compaction](solutions/context-compaction.md) — Context compaction: summarize, compress, and curate the working set (24 entries, updated 2026-11-29)
   - theme `curating-the-working-set` — Curating what stays in context (12)
   - theme `compaction-safety` — The compactor as a safety surface (4)
-  - theme `skipping-compaction` — Skipping compaction with bigger windows or recursive dispatch (5)
+  - theme `skipping-compaction` — Skipping compaction with bigger windows, dispatch, or digests (6)
   - theme `compressed-serving` — Buying back accuracy lost to compression (2)
 - [cost-controls](solutions/cost-controls.md) — Cost controls: budgets, metering, and per-task attribution (21 entries, updated 2026-11-28)
   - theme `vendor-spend-controls` — Vendor consoles add analytics, entitlements, and spend caps (7)
@@ -181,9 +181,9 @@ Schema: `config/wiki_schema.md`.
   - theme `serving-default` — Speculation as a production serving default (2)
   - theme `draft-methods` — Picking and tuning the draft method per model and accelerator (7)
   - theme `agent-context` — Speculation for long agent contexts (1)
-- [vector-kb](solutions/vector-kb.md) — External knowledge base: vector and graph retrieval (17 entries, updated 2026-11-18)
+- [vector-kb](solutions/vector-kb.md) — External knowledge base: vector and graph retrieval (18 entries, updated 2026-11-29)
   - theme `hybrid-and-graph` — Beyond top-k vectors: hybrid retrieval and knowledge graphs (4)
-  - theme `datastores-you-run` — Retrieval on the datastore you already operate (5)
+  - theme `datastores-you-run` — Retrieval on the datastore you already operate (6)
   - theme `recall-quality` — Recall is won in embeddings and ranking, not the store (4)
   - theme `beyond-vectors` — Structured and non-vector memory designs (4)
 - [version-pinning](solutions/version-pinning.md) — Version pinning, compatibility ranges, and staged upgrades (16 entries, updated 2026-11-28)

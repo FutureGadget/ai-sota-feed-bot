@@ -6,14 +6,14 @@ status: active
 obstacles: [agent-memory]
 related_storylines: []
 evidence: []
-updated: 2026-10-06
+updated: 2026-11-29
 themes:
   - key: hybrid-and-graph
     title: "Beyond top-k vectors: hybrid retrieval and knowledge graphs"
     summary: Production recall needs dense plus lexical retrieval with a rerank, and graphs for multi-hop and provenance; graph construction is getting cheaper without LLM extraction.
   - key: datastores-you-run
     title: Retrieval on the datastore you already operate
-    summary: Valkey, Elasticsearch, AlloyDB, and DynamoDB now double as the vector layer, with metadata filters for tenancy, removing the separate vector DB and its sync job.
+    summary: Valkey, Elasticsearch, AlloyDB, DynamoDB, and Postgres extensions now double as the vector layer, with filters applied during search for tenancy, removing the separate vector DB and its sync job.
   - key: recall-quality
     title: Recall is won in embeddings and ranking, not the store
     summary: Embedder choice, record serialization, and reranking move recall more than the index brand, and strong recall is reachable with no LLM in the path.

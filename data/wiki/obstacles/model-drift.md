@@ -8,11 +8,11 @@ solutions: [version-pinning, agent-benchmarks]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-11-14
+updated: 2026-11-29
 themes:
   - key: bundled-cli-bumps
     title: SDK bumps that hide what changed underneath
-    summary: Claude Agent SDK releases routinely say only "updated bundled CLI" while the forwarded CLI carries permission-bypass fixes, new tools, or breaking changes; the SDK changelog alone is not a reliable signal.
+    summary: SDK and CLI point releases ship permission fixes, breaking changes, and even 4x quota metering under notes that say little or nothing; the changelog alone is not a reliable signal.
   - key: regressions-and-reverts
     title: Regressions shipped and rolled back in point releases
     summary: Frameworks, coding-agent CLIs, and SDKs regularly ship a regression and revert it one or two releases later, so anyone who upgraded in the window got broken behavior without changing code.

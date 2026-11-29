@@ -6,7 +6,7 @@ status: active
 obstacles: [agent-memory]
 related_storylines: []
 evidence: []
-updated: 2026-11-28
+updated: 2026-11-29
 themes:
   - key: curating-the-working-set
     title: Curating what stays in context
@@ -15,8 +15,8 @@ themes:
     title: The compactor as a safety surface
     summary: Summaries can silently drop safety constraints or carry instructions the model wrote itself, so compaction output needs the same distrust as any untrusted input.
   - key: skipping-compaction
-    title: Skipping compaction with bigger windows or recursive dispatch
-    summary: 1M-token windows and sub-agent fan-out over context chunks let some long runs avoid compaction, but neither carries memory across sessions.
+    title: Skipping compaction with bigger windows, dispatch, or digests
+    summary: 1M-token windows, sub-agent fan-out, and model-free digests that drop old tool output let long runs avoid LLM compaction, but none carries memory across sessions.
   - key: compressed-serving
     title: Buying back accuracy lost to compression
     summary: Serving-layer tricks such as asymmetric speculative decoding recover most full-context accuracy while still decoding from a compressed context.
@@ -54,9 +54,9 @@ still holds the error. Pin permissions and hard limits outside the
 compactible window and treat summary output as untrusted.
 
 **Skipping compaction is a real option for some runs.** Native 1M-token
-windows and recursive dispatch over context chunks avoid the lossy step, but
-a longer window still resets between sessions and does not replace durable
-memory.
+windows, recursive dispatch over context chunks, and model-free digests that
+drop old tool output (about 62% of tokens in one harness) avoid the lossy
+step, but none carries state between sessions or replaces durable memory.
 
 The open problem is fidelity: knowing what a summary lost before a later step
 needs it. Measuring compaction loss per task is still mostly manual.

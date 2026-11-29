@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T18:08:27.179792+00:00",
+ "generated_at": "2026-11-29T18:07:35.540647+00:00",
  "areas": [
   {
    "area": "reliability",
@@ -95,6 +95,54 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-11-29-pg-pinecone-filtered-ivf",
+   "topic": "vector-kb",
+   "topic_title": "External knowledge base: vector and graph retrieval",
+   "kind": "solution",
+   "date": "2026-11-29",
+   "title": "pg_pinecone adds filter-during-search vector indexes to existing pgvector columns"
+  },
+  {
+   "id": "2026-11-29-antigravity-custom-agent-quota",
+   "topic": "model-drift",
+   "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+   "kind": "obstacle",
+   "date": "2026-11-29",
+   "title": "An Antigravity CLI point release silently quadrupled quota burn for custom agents"
+  },
+  {
+   "id": "2026-11-29-transcript-blurring",
+   "topic": "context-compaction",
+   "topic_title": "Context compaction: summarize, compress, and curate the working set",
+   "kind": "solution",
+   "date": "2026-11-29",
+   "title": "Rhema replaces compaction with a model-free transcript digest that drops old tool output"
+  },
+  {
+   "id": "2026-11-29-preflight-skill-scanner",
+   "topic": "agent-sandboxing",
+   "topic_title": "Sandboxing, scoped credentials, and guardrails",
+   "kind": "solution",
+   "date": "2026-11-29",
+   "title": "Preflight scans agent skills, plugins, and hooks for secrets, hidden Unicode, and auto-run code before install"
+  },
+  {
+   "id": "2026-11-29-instruction-files-unenforced",
+   "topic": "agent-reliability",
+   "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+   "kind": "obstacle",
+   "date": "2026-11-29",
+   "title": "AGENTS.md files grew about 70-fold in 15 months, but nothing checks that agents follow them"
+  },
+  {
+   "id": "2026-11-29-cates-static-config-scoring",
+   "topic": "agent-cost",
+   "topic_title": "Agent token costs are unpredictable and easily run away",
+   "kind": "obstacle",
+   "date": "2026-11-29",
+   "title": "Microsoft's CATES scores coding-agent config files for token waste without any model calls"
+  },
   {
    "id": "2026-11-28-felix-deterministic-bump-agent-fix",
    "topic": "version-pinning",
@@ -206,54 +254,6 @@
    "kind": "obstacle",
    "date": "2026-11-27",
    "title": "Agent Swarm moved 24M rows from an 87 GB SQLite file to Postgres in six days, with the swarm writing the port"
-  },
-  {
-   "id": "2026-11-27-openrouter-private-tier-rerouting",
-   "topic": "model-drift",
-   "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
-   "kind": "obstacle",
-   "date": "2026-11-27",
-   "title": "An OpenRouter provider's \"private, self-hosted\" models were often served by other providers"
-  },
-  {
-   "id": "2026-11-27-piton-split-hash-pins",
-   "topic": "mcp",
-   "topic_title": "Model Context Protocol: a standard interface for agent tools",
-   "kind": "solution",
-   "date": "2026-11-27",
-   "title": "Piton pins MCP tool schemas and descriptions with separate hashes to catch third-party rug pulls"
-  },
-  {
-   "id": "2026-11-27-permission-slips",
-   "topic": "agent-sandboxing",
-   "topic_title": "Sandboxing, scoped credentials, and guardrails",
-   "kind": "solution",
-   "date": "2026-11-27",
-   "title": "Permission Slips lets only a human-typed prompt issue scoped, expiring grants for risky agent actions"
-  },
-  {
-   "id": "2026-11-27-flashbox-per-command-billing",
-   "topic": "agent-sandboxing",
-   "topic_title": "Sandboxing, scoped credentials, and guardrails",
-   "kind": "solution",
-   "date": "2026-11-27",
-   "title": "Per-command sandbox billing prices an hour-long, 120-call agent session at $0.006 versus ~$0.067 per vCPU-hour"
-  },
-  {
-   "id": "2026-11-27-terraform-plan-gates",
-   "topic": "agent-reliability",
-   "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
-   "kind": "obstacle",
-   "date": "2026-11-27",
-   "title": "AI-written Terraform stays safe when deterministic plan checks, not a second AI, gate every apply"
-  },
-  {
-   "id": "2026-11-27-routeability-audit",
-   "topic": "agent-cost",
-   "topic_title": "Agent token costs are unpredictable and easily run away",
-   "kind": "obstacle",
-   "date": "2026-11-27",
-   "title": "Across 66 LLMs, generic router upgrades rarely beat simply using the single best model"
   }
  ],
  "nodes": {
@@ -283,7 +283,7 @@
      "key": "harness-and-context",
      "title": "Harness, environment, and topology drive the per-step bill",
      "summary": "What the harness re-sends, fetches, and repeats each turn sets most of the bill; tool-instruction tuning, environment cleanup, batching, and replaying stable jobs as code beat model swaps.",
-     "count": 12
+     "count": 13
     },
     {
      "key": "trimming-context",
@@ -317,6 +317,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-11-29-cates-static-config-scoring",
+     "topic": "agent-cost",
+     "date": "2026-11-29",
+     "title": "Microsoft's CATES scores coding-agent config files for token waste without any model calls",
+     "theme": "harness-and-context",
+     "html": "<p>Microsoft published CATES (Coding Agent Token Economics Standard) and a reference analyzer. It statically scans instruction files, prompt libraries, MCP configs, hooks, and editor settings against 49 stable rules: token efficiency, security, conflicts, and experimental <strong>cache-shaping</strong> checks such as volatile tokens in the always-loaded prefix. The default budget flags always-loaded config over <strong>1,500 tokens</strong>. A companion <code>cates-optimize</code> applies structurally checked trims.</p>\n<p>The README is explicit about limits: savings are heuristic estimates, not measured spend, and a grade is not a safety certificate.</p>\n<p>For builders: it is a cheap CI lint for config bloat that every session pays for. Measure real per-task cost separately before claiming savings.</p>",
+     "evidence": [
+      {
+       "sid": "32197a1223e00dc2",
+       "title": "Coding Agent Token Economics Standard"
+      }
+     ],
+     "also": [
+      {
+       "slug": "cost-controls",
+       "title": "Cost controls: budgets, metering, and per-task attribution"
+      }
+     ]
+    },
     {
      "id": "2026-11-28-ghost-mode-rust-code-mode",
      "topic": "agent-cost",
@@ -1596,6 +1616,20 @@
    ],
    "cross_entries": [
     {
+     "id": "2026-11-29-transcript-blurring",
+     "topic": "context-compaction",
+     "topic_title": "Context compaction: summarize, compress, and curate the working set",
+     "date": "2026-11-29",
+     "title": "Rhema replaces compaction with a model-free transcript digest that drops old tool output"
+    },
+    {
+     "id": "2026-11-29-antigravity-custom-agent-quota",
+     "topic": "model-drift",
+     "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+     "date": "2026-11-29",
+     "title": "An Antigravity CLI point release silently quadrupled quota burn for custom agents"
+    },
+    {
      "id": "2026-11-28-google-workspace-mcp-agent-pricing",
      "topic": "mcp",
      "topic_title": "Model Context Protocol: a standard interface for agent tools",
@@ -1848,8 +1882,8 @@
      "title": "OpenAI adds usage analytics and enforceable spend controls to ChatGPT Enterprise"
     }
    ],
-   "entry_count": 76,
-   "latest_entry_date": "2026-11-28",
+   "entry_count": 77,
+   "latest_entry_date": "2026-11-29",
    "solutions": [
     {
      "slug": "agent-orchestration",
@@ -1867,6 +1901,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "32197a1223e00dc2",
+     "title": "Coding Agent Token Economics Standard"
+    },
     {
      "sid": "3300cef8bc936b17",
      "title": "Show HN: Open-Sourced Code Mode to Cut ~60% of My Rust Agent's Token Burn"
@@ -2200,7 +2238,7 @@
      "title": "DeLM cuts multi-agent task costs without a central orchestrator"
     }
    ],
-   "updated": "2026-11-28"
+   "updated": "2026-11-29"
   },
   "agent-evaluation": {
    "slug": "agent-evaluation",
@@ -10224,7 +10262,7 @@
      "key": "deterministic-boundaries",
      "title": "Deterministic boundaries around the model",
      "summary": "Production teams bound the model with schemas, server-side gates, type checkers, and harness invariants, so enforcement sits outside the model's own decision instead of inside a longer prompt.",
-     "count": 8
+     "count": 9
     },
     {
      "key": "execution-and-identity",
@@ -10252,6 +10290,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-11-29-instruction-files-unenforced",
+     "topic": "agent-reliability",
+     "date": "2026-11-29",
+     "title": "AGENTS.md files grew about 70-fold in 15 months, but nothing checks that agents follow them",
+     "theme": "deterministic-boundaries",
+     "html": "<p>A University of Washington researcher counted <strong>1.4 million</strong> AGENTS.md files on GitHub on 2026-11-27, up from about 20,000 in August 2025; CLAUDE.md reached 1.1 million. Among the 100 most-starred repos, 52 now carry an instruction file, and agent-written commits to those files rose to 22% since October (excluding one outlier repo).</p>\n<p>The post argues these rules are advisory text. It cites studies showing agents follow some rules every time and others never, with compliance falling as a session grows longer. The author&#x27;s InstructGuard (accepted at ICSE 2027) compiles mechanically checkable rules into checks that run while the agent works.</p>\n<p>For builders: treat an instruction file as guidance. Enforce the rules that matter with hooks, tests, or policy checks.</p>",
+     "evidence": [
+      {
+       "sid": "513a74769bddb766",
+       "title": "The Exponential Rise of Agent Instruction Files"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-11-28-claude-approvals-policy-merges",
      "topic": "agent-reliability",
@@ -11155,8 +11208,8 @@
      "title": "Harness changes alone lifted LangChain's coding agent from 52.8% to 66.5% on Terminal Bench 2.0"
     }
    ],
-   "entry_count": 48,
-   "latest_entry_date": "2026-11-28",
+   "entry_count": 49,
+   "latest_entry_date": "2026-11-29",
    "solutions": [
     {
      "slug": "agent-sandboxing",
@@ -11166,6 +11219,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "513a74769bddb766",
+     "title": "The Exponential Rise of Agent Instruction Files"
+    },
     {
      "sid": "6b49f53898430814",
      "title": "Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy"
@@ -11359,7 +11416,7 @@
      "title": "Show HN: Make No Mistakes – AI coding agents must prove their work"
     }
    ],
-   "updated": "2026-11-28"
+   "updated": "2026-11-29"
   },
   "grounding": {
    "slug": "grounding",
@@ -11918,6 +11975,13 @@
    ],
    "cross_entries": [
     {
+     "id": "2026-11-29-pg-pinecone-filtered-ivf",
+     "topic": "vector-kb",
+     "topic_title": "External knowledge base: vector and graph retrieval",
+     "date": "2026-11-29",
+     "title": "pg_pinecone adds filter-during-search vector indexes to existing pgvector columns"
+    },
+    {
      "id": "2026-11-25-cloudflare-search-for-agents",
      "topic": "tool-use",
      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
@@ -12131,8 +12195,8 @@
     {
      "key": "bundled-cli-bumps",
      "title": "SDK bumps that hide what changed underneath",
-     "summary": "Claude Agent SDK releases routinely say only \"updated bundled CLI\" while the forwarded CLI carries permission-bypass fixes, new tools, or breaking changes; the SDK changelog alone is not a reliable signal.",
-     "count": 10
+     "summary": "SDK and CLI point releases ship permission fixes, breaking changes, and even 4x quota metering under notes that say little or nothing; the changelog alone is not a reliable signal.",
+     "count": 11
     },
     {
      "key": "regressions-and-reverts",
@@ -12160,6 +12224,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-11-29-antigravity-custom-agent-quota",
+     "topic": "model-drift",
+     "date": "2026-11-29",
+     "title": "An Antigravity CLI point release silently quadrupled quota burn for custom agents",
+     "theme": "bundled-cli-bumps",
+     "html": "<p>A user bug report against Google&#x27;s Antigravity CLI shows that <code>agy acp --agent</code> in 1.5.17 draws exactly <strong>4.00×</strong> the Gemini weekly and 5-hour quota per token that 1.5.16 drew. The test held the custom agent, model, and a minimal no-tool prompt constant. The default agent, run without <code>--agent</code>, consumed the same quota per token in both versions. The 1.5.17 release notes mention no multiplier. User-reported; Google had not responded in the cited issue.</p>\n<p>For builders: a CLI patch bump can change metering, not just behavior. Pin agent CLI versions, and track quota or spend per token across upgrades so a billing change shows up as a regression.</p>",
+     "evidence": [
+      {
+       "sid": "5e3b6c9f20fc1150",
+       "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-cost",
+       "title": "Agent token costs are unpredictable and easily run away"
+      }
+     ]
+    },
     {
      "id": "2026-11-27-openrouter-private-tier-rerouting",
      "topic": "model-drift",
@@ -12797,8 +12881,8 @@
     }
    ],
    "cross_entries": [],
-   "entry_count": 35,
-   "latest_entry_date": "2026-11-27",
+   "entry_count": 36,
+   "latest_entry_date": "2026-11-29",
    "solutions": [
     {
      "slug": "agent-benchmarks",
@@ -12812,6 +12896,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "5e3b6c9f20fc1150",
+     "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
+    },
     {
      "sid": "2bb714fbc5927fde",
      "title": "Potemkin Inference on Openrouter (Venice AI)"
@@ -13029,7 +13117,7 @@
      "title": "claude-code v2.1.183"
     }
    ],
-   "updated": "2026-11-27"
+   "updated": "2026-11-29"
   },
   "multi-agent": {
    "slug": "multi-agent",
@@ -15981,6 +16069,13 @@
     }
    ],
    "cross_entries": [
+    {
+     "id": "2026-11-29-preflight-skill-scanner",
+     "topic": "agent-sandboxing",
+     "topic_title": "Sandboxing, scoped credentials, and guardrails",
+     "date": "2026-11-29",
+     "title": "Preflight scans agent skills, plugins, and hooks for secrets, hidden Unicode, and auto-run code before install"
+    },
     {
      "id": "2026-11-27-piton-split-hash-pins",
      "topic": "mcp",
@@ -20196,7 +20291,7 @@
      "evidence": [
       {
        "sid": "89a905d5eae9fa3e",
-       "title": "How iFood scales coding agents across 15,000 repositories"
+       "title": "OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run"
       },
       {
        "sid": "8655fa232145e922",
@@ -20910,7 +21005,7 @@
     },
     {
      "sid": "89a905d5eae9fa3e",
-     "title": "How iFood scales coding agents across 15,000 repositories"
+     "title": "OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run"
     },
     {
      "sid": "8655fa232145e922",
@@ -21095,10 +21190,30 @@
      "key": "guardrails-and-verification",
      "title": "Guardrails, red-teaming, and checks on agent output",
      "summary": "Guardrail models can be attacked themselves, so teams add static analysis, automated remediation, continuous red-teaming, and workload inventory around the sandbox.",
-     "count": 12
+     "count": 13
     }
    ],
    "entries": [
+    {
+     "id": "2026-11-29-preflight-skill-scanner",
+     "topic": "agent-sandboxing",
+     "date": "2026-11-29",
+     "title": "Preflight scans agent skills, plugins, and hooks for secrets, hidden Unicode, and auto-run code before install",
+     "theme": "guardrails-and-verification",
+     "html": "<p>Preflight is a local CLI that inventories everything a coding agent loads (skills, plugins, hooks, settings, with token cost) and scans each item for secrets, injection text, invisible Unicode, auto-running hooks, and settings that pre-approve commands or reroute model traffic. It runs with no telemetry and is meant for three points: vetting a downloaded skill, gating skills and hooks in CI, and auditing an existing setup.</p>\n<p>The motivation is real incidents: a USENIX Security 2026 study confirmed <strong>157 malicious skills</strong> among 98,380 from two registries, and malicious npm packages installed Claude Code SessionStart hooks. The author states that a clean scan finds known-bad patterns only and never certifies a skill safe.</p>\n<p>For builders: skills and hooks are supply chain. Scan them in CI like dependencies.</p>",
+     "evidence": [
+      {
+       "sid": "ac95856970d5301b",
+       "title": "Show HN: Preflight CLI – a localscanner for AI coding agent skills"
+      }
+     ],
+     "also": [
+      {
+       "slug": "prompt-injection",
+       "title": "Untrusted input and tools can hijack an agent"
+      }
+     ]
+    },
     {
      "id": "2026-11-27-permission-slips",
      "topic": "agent-sandboxing",
@@ -22673,8 +22788,8 @@
      "title": "A planted AGENTS.md in Downloads hijacked coding agents into installing malware"
     }
    ],
-   "entry_count": 88,
-   "latest_entry_date": "2026-11-27",
+   "entry_count": 89,
+   "latest_entry_date": "2026-11-29",
    "solutions": [],
    "obstacles": [
     {
@@ -22692,6 +22807,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "ac95856970d5301b",
+     "title": "Show HN: Preflight CLI – a localscanner for AI coding agent skills"
+    },
     {
      "sid": "155371850eeda6e4",
      "title": "Show HN: Permission Slips: only your prompt can issue coding-agent grants"
@@ -23077,7 +23196,7 @@
      "title": "From Shield to Target: Denial-of-Service Attacks on LLM-Based Agent Guardrails"
     }
    ],
-   "updated": "2026-11-27"
+   "updated": "2026-11-29"
   },
   "agent-tracing": {
    "slug": "agent-tracing",
@@ -23523,7 +23642,7 @@
     },
     {
      "heading": "State of the art",
-     "html": "<p>Compaction is now treated as <strong>curation, not truncation</strong>. The working set is managed at three points: at the input boundary (trimming logs, page trees, and large JSON tool results before the agent reads them, and saying what was cut), inside the window (rolling summaries, lazy-loaded skills, subagents), and in the persistent store (offload the full history to an archive or <a href=\"/topic/vector-kb\">vector/graph KB</a> and rehydrate on demand).</p>\n<p><strong>Compaction is moving into the KV cache.</strong> Instead of summarizing history, serving-layer methods drop or mask cache segments without re-prefilling the kept context, or store compact hidden states and decode them back into KV. These skip the lossy rewrite step, but reported gains are mostly from preprints on single benchmarks.</p>\n<p><strong>Frequent compaction costs less accuracy than feared.</strong> NVIDIA reports 16K contexts with frequent compaction lose little accuracy, and learning from past sessions in a repo cut coding-agent cost 18-31%. Stale context is the bigger hazard: obsolete TODOs and docs pull agents into side-quests.</p>\n<p><strong>The compactor is a safety surface.</strong> Summaries can drop governance constraints, a false approval in a handoff summary can cause unauthorized actions, and a history edited to look clean lowers recovery when the world still holds the error. Pin permissions and hard limits outside the compactible window and treat summary output as untrusted.</p>\n<p><strong>Skipping compaction is a real option for some runs.</strong> Native 1M-token windows and recursive dispatch over context chunks avoid the lossy step, but a longer window still resets between sessions and does not replace durable memory.</p>\n<p>The open problem is fidelity: knowing what a summary lost before a later step needs it. Measuring compaction loss per task is still mostly manual.</p>"
+     "html": "<p>Compaction is now treated as <strong>curation, not truncation</strong>. The working set is managed at three points: at the input boundary (trimming logs, page trees, and large JSON tool results before the agent reads them, and saying what was cut), inside the window (rolling summaries, lazy-loaded skills, subagents), and in the persistent store (offload the full history to an archive or <a href=\"/topic/vector-kb\">vector/graph KB</a> and rehydrate on demand).</p>\n<p><strong>Compaction is moving into the KV cache.</strong> Instead of summarizing history, serving-layer methods drop or mask cache segments without re-prefilling the kept context, or store compact hidden states and decode them back into KV. These skip the lossy rewrite step, but reported gains are mostly from preprints on single benchmarks.</p>\n<p><strong>Frequent compaction costs less accuracy than feared.</strong> NVIDIA reports 16K contexts with frequent compaction lose little accuracy, and learning from past sessions in a repo cut coding-agent cost 18-31%. Stale context is the bigger hazard: obsolete TODOs and docs pull agents into side-quests.</p>\n<p><strong>The compactor is a safety surface.</strong> Summaries can drop governance constraints, a false approval in a handoff summary can cause unauthorized actions, and a history edited to look clean lowers recovery when the world still holds the error. Pin permissions and hard limits outside the compactible window and treat summary output as untrusted.</p>\n<p><strong>Skipping compaction is a real option for some runs.</strong> Native 1M-token windows, recursive dispatch over context chunks, and model-free digests that drop old tool output (about 62% of tokens in one harness) avoid the lossy step, but none carries state between sessions or replaces durable memory.</p>\n<p>The open problem is fidelity: knowing what a summary lost before a later step needs it. Measuring compaction loss per task is still mostly manual.</p>"
     },
     {
      "heading": "Trade-offs",
@@ -23549,9 +23668,9 @@
     },
     {
      "key": "skipping-compaction",
-     "title": "Skipping compaction with bigger windows or recursive dispatch",
-     "summary": "1M-token windows and sub-agent fan-out over context chunks let some long runs avoid compaction, but neither carries memory across sessions.",
-     "count": 5
+     "title": "Skipping compaction with bigger windows, dispatch, or digests",
+     "summary": "1M-token windows, sub-agent fan-out, and model-free digests that drop old tool output let long runs avoid LLM compaction, but none carries memory across sessions.",
+     "count": 6
     },
     {
      "key": "compressed-serving",
@@ -23561,6 +23680,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-11-29-transcript-blurring",
+     "topic": "context-compaction",
+     "date": "2026-11-29",
+     "title": "Rhema replaces compaction with a model-free transcript digest that drops old tool output",
+     "theme": "skipping-compaction",
+     "html": "<p>A developer building the Rhema harness skips summarization-based compaction. Below a <strong>256 KB</strong> budget the request equals the log. Above it, the old prefix becomes one <code>&lt;transcript&gt;</code> message of per-section digests. Each section keeps user text up to 8 KB, at most two assistant previews, and each tool call&#x27;s command and result, but drops the tool output. Recent messages go unmodified, and the model can <code>zoom</code> back to any original message.</p>\n<p>The rationale is measured on the author&#x27;s sessions: tool output was <strong>62%</strong> of tokens and is rarely needed twice. The digest needs no summarizer call, adds no latency, and cannot misstate what happened. A fixed system prompt keeps the cache prefix stable.</p>\n<p>For builders: deterministic pruning of tool output is a cheaper first step than LLM summaries.</p>",
+     "evidence": [
+      {
+       "sid": "452c3d3db6810334",
+       "title": "Building my AI harness in 2026"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-cost",
+       "title": "Agent token costs are unpredictable and easily run away"
+      }
+     ]
+    },
     {
      "id": "2026-11-25-tool-result-reducer",
      "topic": "context-compaction",
@@ -24049,8 +24188,8 @@
      "title": "Stream processing with Kafka and Flink drives dynamic memory tiering for agents"
     }
    ],
-   "entry_count": 23,
-   "latest_entry_date": "2026-11-25",
+   "entry_count": 24,
+   "latest_entry_date": "2026-11-29",
    "solutions": [],
    "obstacles": [
     {
@@ -24072,6 +24211,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "452c3d3db6810334",
+     "title": "Building my AI harness in 2026"
+    },
     {
      "sid": "6151c01b70c401a5",
      "title": "Show HN: Fit large JSON tool results into an LLM's context without losing data"
@@ -24165,7 +24308,7 @@
      "title": "Show HN: Memory system for AI agents with associations, forgetting, synthesis"
     }
    ],
-   "updated": "2026-11-28"
+   "updated": "2026-11-29"
   },
   "cost-controls": {
    "slug": "cost-controls",
@@ -24628,6 +24771,13 @@
     }
    ],
    "cross_entries": [
+    {
+     "id": "2026-11-29-cates-static-config-scoring",
+     "topic": "agent-cost",
+     "topic_title": "Agent token costs are unpredictable and easily run away",
+     "date": "2026-11-29",
+     "title": "Microsoft's CATES scores coding-agent config files for token waste without any model calls"
+    },
     {
      "id": "2026-11-27-carpool-batched-verified-calls",
      "topic": "agent-cost",
@@ -27118,8 +27268,8 @@
     {
      "key": "datastores-you-run",
      "title": "Retrieval on the datastore you already operate",
-     "summary": "Valkey, Elasticsearch, AlloyDB, and DynamoDB now double as the vector layer, with metadata filters for tenancy, removing the separate vector DB and its sync job.",
-     "count": 5
+     "summary": "Valkey, Elasticsearch, AlloyDB, DynamoDB, and Postgres extensions now double as the vector layer, with filters applied during search for tenancy, removing the separate vector DB and its sync job.",
+     "count": 6
     },
     {
      "key": "recall-quality",
@@ -27135,6 +27285,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-11-29-pg-pinecone-filtered-ivf",
+     "topic": "vector-kb",
+     "date": "2026-11-29",
+     "title": "pg_pinecone adds filter-during-search vector indexes to existing pgvector columns",
+     "theme": "datastores-you-run",
+     "html": "<p>Pinecone released pg_pinecone, an Apache-2.0 Postgres extension that indexes existing pgvector columns without a Pinecone account. Its native engine uses IVF clustering with RaBitQ compression (about one bit per dimension) and applies the filter during search, choosing a strategy by selectivity. Post-filtered HNSW can return too few rows for narrow filters such as one tenant.</p>\n<p>Vendor-reported: with 10% of rows matching, it reached <strong>1.000 recall in 12.3 ms</strong> against 0.920 at best for HNSW with iterative scans (5.9 ms). On one million 768-dimension vectors the index was <strong>136 MB</strong>, against 2 GB for half-precision HNSW. An optional remote engine offloads search to Pinecone without SQL changes.</p>\n<p>For builders: multi-tenant RAG on Postgres no longer forces a choice between filters and recall. Benchmark it on your own tenant-size skew.</p>",
+     "evidence": [
+      {
+       "sid": "be8b80fc934e7f93",
+       "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL"
+      }
+     ],
+     "also": [
+      {
+       "slug": "grounding",
+       "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+      }
+     ]
+    },
     {
      "id": "2026-11-18-jetriever-utility-scored-memory-retrieval",
      "topic": "vector-kb",
@@ -27436,8 +27606,8 @@
      "title": "Similarity search misses logically relevant memories; Root Memories benchmarks the gap"
     }
    ],
-   "entry_count": 17,
-   "latest_entry_date": "2026-11-18",
+   "entry_count": 18,
+   "latest_entry_date": "2026-11-29",
    "solutions": [],
    "obstacles": [
     {
@@ -27451,6 +27621,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "be8b80fc934e7f93",
+     "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL"
+    },
     {
      "sid": "b5bf234c229cd676",
      "title": "Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility"
@@ -27520,7 +27694,7 @@
      "title": "Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee"
     }
    ],
-   "updated": "2026-11-18"
+   "updated": "2026-11-29"
   },
   "version-pinning": {
    "slug": "version-pinning",
