@@ -2,98 +2,74 @@
 
 Focus: AI Platform Engineering
 
-## 1. Show HN: Supalock – Open-source security scanner and agent skills for Supabase
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/hermes-lekkas/supalock
-- Score: 3.817 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 2. Long-Term Memory for a 32K Local Agent: Testing Mnemonic Proxy
-- Type: news | Source: hackernews_ai
-- URL: https://sotaaz.com/post/mnemonic-proxy-en
-- Score: 3.589 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 3. A Portable Private Personal AI by Rust
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/PooyaEimandar/PR3
-- Score: 3.425 | Reliability: 1.0
-- Why it matters: 
-
-## 4. Code-driven AI illustrations are more useful than images from dedicated image models
-- Type: news | Source: simon_willison
-- URL: https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/
-- Score: 2.981 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 5. Aidan Cunniffe: The Software Factory May Be Inside the House | OpenAI
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/3bCD7Qqs4Ws
-- Score: 2.58 | Reliability: 0.9
-- Why it matters: Matches feed focus: agent, eval.
-
-## 6. AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive
+## 1. AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive
 - Type: news | Source: semianalysis
 - URL: https://newsletter.semianalysis.com/p/trainium3-inferencex
-- Score: 2.42 | Reliability: 1.0
+- Score: 2.381 | Reliability: 1.0
 - Why it matters: 
 
-## 7. CypherMAS: Benchmarking Routing Reliability in LLM-Based Multi-Agent Systems
+## 2. EviCraft: Can Minecraft Agents Find What They Cannot See?
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.33242v1
-- Score: 2.171 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+- URL: http://arxiv.org/abs/2611.32765v1
+- Score: 2.09 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 8. Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/ggml-org/llamacpp-amd-bench
-- Score: 2.025 | Reliability: 1.0
-- Why it matters: 
-
-## 9. One Model, Many Modes: Evolving System Prompt Ensembles for Creative Generation
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.34760v1
-- Score: 1.758 | Reliability: 1.0
-- Why it matters: 
-
-## 10. Why I'm Bullish on MCP for 2027
-- Type: news | Source: philschmid
-- URL: https://www.philschmid.de/mcp-2027
-- Score: 1.666 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 11. Neural Rendering Compiler: Generative Video Models as Programmable Renderers
+## 3. From Shared Patterns to Individual Evidence: Two-Stage Reasoning for Emerging Entities in Temporal Knowledge Graphs
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.34680v1
-- Score: 1.715 | Reliability: 1.0
-- Why it matters: 
-
-## 12. Probing Visual Idiosyncrasies in Text-to-Image Models
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2611.34843v1
-- Score: 1.591 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2611.34708v1
+- Score: 2.063 | Reliability: 1.0
 - Why it matters: Matches feed focus: evaluation.
 
-## 13. vLLM Day-0 Support for ERNIE 5.5 Flash Preview: Plugin Deployment and E2E Inference Acceleration
+## 4. Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/training-swarms
+- Score: 2.037 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 5. Recap of Microsoft Ignite 2026: Copilot as the Work OS and Agent Governance
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/11/microsoft-ignite-2026-recap/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 2.0 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 6. Why I'm Bullish on MCP for 2027
+- Type: news | Source: philschmid
+- URL: https://www.philschmid.de/mcp-2027
+- Score: 1.635 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 7. Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe
 - Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-11-24-ernie-5-5-flash-preview
-- Score: 1.539 | Reliability: 1.0
-- Why it matters: 
+- URL: https://vllm.ai/blog/2026-11-23-skip-the-dram-tier
+- Score: 1.63 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 14. From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/
-- Score: 1.312 | Reliability: 1.0
-- Why it matters: 
+## 8. Lessons from 12 Evals: Where They Break and What to Measure Instead
+- Type: news | Source: eugene_yan
+- URL: https://eugeneyan.com/writing/public-evals
+- Score: 1.563 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 15. codex 0.174.0-alpha.9
+## 9. codex 0.174.0-alpha.9
 - Type: release | Source: openai_codex_releases
 - URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.9
-- Score: 1.148 | Reliability: 1.0
+- Score: 1.139 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 16. tencent/WeMM-Ecom-9B-GPTQ released on Hugging Face
+## 10. tencent/OmniEVIE-4B released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/WeMM-Ecom-9B-GPTQ
-- Score: 0.997 | Reliability: 1.0
-- Why it matters:
+- URL: https://huggingface.co/tencent/OmniEVIE-4B
+- Score: 1.014 | Reliability: 1.0
+- Why it matters: 
+
+## 11. PoVi: Agentic Poetry-to-Video Generation with Knowledge Grounding and Figurative Understanding
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.34690v1
+- Score: 2.021 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
+
+## 12. Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2611.34703v1
+- Score: 1.99 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
