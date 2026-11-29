@@ -171,6 +171,35 @@ class KoreanEmailTest(unittest.TestCase):
         self.assertEqual(state["daily"]["last_sent_date"], DAILY_ID)
         self.assertNotIn("daily_ko", state)
 
+    def test_korean_send_is_held_without_a_fresh_translation(self):
+        # 2026-W48: no Korean recap was committed and Korean readers got the
+        # English email. The Korean edition must be held, not sent in English.
+        wk = {"week": "2026-W48"}
+        built = ("subject", "<p>body</p>", wk, 0, 0, 0, "")
+        sent = []
+
+        def fake_send(cfg, api_key, subject, body, name="", kind="weekly", locale="en", slot="kst"):
+            sent.append(locale)
+            return True
+
+        state: dict = {}
+        env = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_SEGMENT_ID_KO": "seg-ko"}
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, env), \
+             mock.patch.object(email, "build_weekly", return_value=built), \
+             mock.patch.object(email.recap_i18n, "load_localized", return_value=None), \
+             mock.patch.object(email, "send_broadcast", side_effect=fake_send), \
+             mock.patch.object(email, "ensure_reader_id_property", return_value=False), \
+             mock.patch.object(email, "load_state", return_value=state), \
+             mock.patch.object(email, "save_state"), \
+             mock.patch.object(sys, "argv", ["publish_email.py", "--kind", "weekly"]), \
+             redirect_stdout(out):
+            self.assertEqual(email.main(), 1)
+        self.assertEqual(sent, ["en"])
+        self.assertIn("email_send_held=true kind=weekly locale=ko", out.getvalue())
+        self.assertEqual(state["weekly"]["last_sent_week"], "2026-W48")
+        self.assertNotIn("weekly_ko", state)
+
 
 class LanguageSwitchTest(unittest.TestCase):
     def setUp(self):
