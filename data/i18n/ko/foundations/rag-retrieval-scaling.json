@@ -1,0 +1,111 @@
+{
+  "locale": "ko",
+  "source_path": "/foundations/rag-retrieval-scaling",
+  "source_hash": "735cca4efd5eb2384f443ca776d543117073e6ac7704181544e3054a82c49c80",
+  "translated_at": "2026-11-29T03:57:48.904502+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "rag-retrieval-scaling",
+  "title": "지식 베이스가 커질수록 RAG 정확도가 떨어지는 이유와 해결책",
+  "question": "Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?",
+  "summary": "단순 top-k 벡터 검색은 모든 청크를 서로 독립적인 최근접 이웃 결과로 취급한다. 그래서 지식 베이스가 커질수록 여러 청크를 조합해야 하는 질문은 한 번에 답하기가 더 어려워진다. 해법은 k를 키우는 것이 아니라 그래프, 에이전트형 재검색, 사전 계산된 태스크 뷰 같은 구조적 접근이다.",
+  "status": "active",
+  "cluster": "retrieval",
+  "cluster_label": "Retrieval and grounding",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-08-05",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>문서 수백 건으로 만든 RAG 데모는 탄탄해 보여도, 지식 베이스가 커지면서 매달 성능이 나빠질 수 있다. 검색은 애초에 규모에 맞게 확장되는 부분이 아니었기 때문이다. 프로덕션에서 틀리는 사례가 두 개 이상의 사실을 엮어야 하는 질문에 몰린다면, 이는 프롬프트나 모델 크기의 문제가 아니다. 단순한 top-k 유사도 검색이 구조적 한계에 도달한 것이며, 해결책은 생성 이전 단계에 있다.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>단순 RAG는 쿼리당 독립적인 top-k 유사도 검색을 한 번만 수행한다. 코퍼스가 커질수록 여러 문서에 걸친 질문에 필요한 모든 사실이 그 한 번의 검색 범위에 들어올 확률은 줄어든다. 이 문제를 서로 다른 방향에서 공략하는 구조적 해법은 세 가지다.</p>\n<ul><li><strong>그래프 검색(GraphRAG/KG-RAG):</strong> 엔터티와 관계를 미리 계산해 두고, 쿼리가 링크를 따라 탐색하게 한다.</li><li><strong>에이전트형 RAG:</strong> 계획하고, 검색하고, 커버리지를 점검하고, 필요하면 다시 검색한다.</li><li><strong>태스크 인식 압축:</strong> 태스크별 요약을 여러 충실도 단계로 미리 계산해 두고 쿼리마다 하나로 라우팅한다.</li></ul>\n<p>세 방식 모두 구조화 작업을 유사도 검색보다 앞단으로 옮긴다.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>단순 벡터 RAG는 \"이 질문과 가장 비슷한 단일 청크는 무엇인가\"에 답할 뿐, \"어떤 청크들이 모여야 답이 되는가\"에는 답하지 못한다. 청크 하나로 풀리는 질문은 코퍼스 크기와 무관하게 안정적이다. 반면 청크 두세 개가 필요한 질문은 모두가 같은 top-k 범위에 들어와야 하는데, 방해가 되는 청크가 k개 자리를 놓고 경쟁할수록 더 어려워진다.</p>\n<p>세 가지 해법은 이 문제를 서로 다른 지점에서 다룬다.</p>\n<ul><li><strong>GraphRAG:</strong> \"평평한 청크를 한 번 검색\"하던 방식이 \"사전 계산된 구조를 탐색\"하는 방식으로 바뀐다.</li><li><strong>에이전트형 RAG:</strong> \"한 번 검색\"이 \"검색, 점검, 재검색\"으로 바뀐다.</li><li><strong>태스크 인식 압축:</strong> \"쿼리 시점에 원본 코퍼스를 검색\"하던 방식이 \"더 작고 미리 소화된 태스크 전용 인덱스를 검색\"하는 방식으로 바뀐다.</li></ul>\n<p>이들은 함께 쓸 수 있으므로 하나만 고를 필요는 없다.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>기본 방식.</strong> 표준 RAG(Lewis et al., 2020)는 쿼리를 임베딩하고, 가장 가까운 k개 패시지를 검색해 이를 조건으로 생성한다. 생성 모델은 유사도 검색이 찾아낸 것만 볼 수 있고 더 요청할 수 없다.</p>\n<p><strong>GraphRAG</strong>(Edge et al., 2024)는 \"이 문서들을 관통하는 주요 주제는 무엇인가\"처럼 코퍼스 전체에 걸친 질문을 겨냥한다. 이런 질문은 어떤 단일 청크도 답이 되지 못한다. 오프라인에서 엔터티와 관계 그래프를 만들고 커뮤니티로 클러스터링한 뒤, 커뮤니티별 요약을 미리 계산한다. 쿼리는 벡터 검색 한 번에 모든 내용이 담기기를 바라는 대신, 관련 커뮤니티 요약을 조합한다.</p>\n<p><strong>에이전트형 RAG</strong>는 검색을 루프로 바꾼다. 필요한 정보를 계획하고, 검색하고, 컨텍스트가 질문을 충분히 다루는지 점검하고, 그렇지 않으면 (필요하면 쿼리를 바꿔서) 다시 검색한다. 필요한 사실 세 개 중 하나를 놓친 검색도 불완전한 컨텍스트로 조용히 답을 생성하는 대신 한 번 더 기회를 얻는다.</p>\n<p><strong>태스크 인식 압축</strong>(AWS의 \"Beyond RAG\" 패턴)은 지식 베이스를 여러 충실도 단계의 태스크별 표현으로 미리 압축해 캐시하고, 각 쿼리를 그 태스크 형태에 충분한 컨텍스트를 가진 단계로 라우팅한다. 인덱스 구축 비용과 데이터 노후화 위험을 감수하는 대신 쿼리당 비용을 낮추고, top-k의 운에 좌우되지 않는 성능 상한을 얻는다.</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>서로 다른 청크에 각각 들어 있는 사실 <code>m</code>개가 필요한 질문, 청크 <code>n</code>개의 코퍼스, 검색 예산 <code>k</code>를 가정하자. 필요한 청크 각각이 top-k 범위에 들어올 확률은 <code>k</code>에 비해 <code>n</code>이 커질수록 줄어든다. 이 확률들이 대략 독립이라면 <code>m</code>개가 *모두* 함께 들어올 확률은 대략 각 확률의 곱이다.</p>\n<ul><li>사실 하나짜리 질문은 코퍼스가 커져도 천천히 나빠진다.</li><li>사실 서너 개짜리 질문은 하나만 빠져도 답이 깨지므로 훨씬 빠르게 나빠진다.</li></ul>\n<p>따라서 RAG는 코퍼스 크기에 따라 균일하게 하락하지 않는다. 멀티홉, 크로스 문서 질문이 먼저 실패하며, 각 구조적 해법이 정확히 이 지점을 겨냥한다.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>먼저 실패 유형을 파악한다.</strong> 사실 하나짜리 질문에서 틀린다면 청킹이나 임베딩 품질이 원인이다. 여러 사실이 필요한 질문에서 틀린다면 구조적인 커버리지 문제다.</li><li><strong>단순히 <code>k</code>를 올리지 않는다.</strong> 방해 청크만 늘어날 뿐, 올바른 조합이 함께 들어올 확률은 좋아지지 않는다.</li><li><strong>코퍼스 전체나 문서 간 질문에서 놓치는 경우:</strong> GraphRAG식 사전 계산 구조부터 시도한다.</li><li><strong>\"쿼리를 바꿔 한 번 더 검색했다면 찾았을\" 유형의 실패:</strong> 에이전트형 검색-점검 루프를 쓰되, 쿼리당 추가되는 레이턴시와 비용을 예산에 반영한다.</li><li><strong>규모가 커지며 비용이나 레이턴시가 문제인 경우:</strong> 태스크 인식 사전 압축을 쓴다. 태스크 형태가 사전 계산이 가능할 만큼 안정적일 때만 효과가 있다.</li><li><strong>파인튜닝은 좁고 반복적인 쿼리 분포에만 쓴다.</strong> 인덱스 유지 비용이 지식을 가중치에 넣는 비용보다 클 때가 해당한다. 어느 쪽이든 멀티홉 커버리지 평가(eval)는 유지해야 한다. 파인튜닝은 구조적인 검색 공백을 메워 주지 못한다.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>구조 변경 없이 <code>k</code>만 올리는 경우:</strong> 경쟁하는 청크만 늘고 커버리지는 나아지지 않으며, 관련 청크가 생성 모델의 유효 어텐션 밖으로 밀려난다.</li><li><strong>한 번 만들고 갱신하지 않는 그래프:</strong> 바뀐 엔터티와 관계가 탐색을 조용히 엉뚱한 방향으로 이끈다.</li><li><strong>종료 조건이나 커버리지 평가가 없는 에이전트 루프:</strong> 검색 횟수에 상한이 없고, 놓치기 쉬운 비용과 레이턴시 부담이 생긴다.</li><li><strong>무효화 없이 캐시된 압축 단계:</strong> 오래된 요약이 높은 확신으로 제공되며, 새로 검색하는 쪽으로 폴백하는 캐시 미스보다 나쁘다.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>검색 기본기(벡터 인덱스 대 그래프 인덱스)는 <a href=\"/topic/vector-kb\">/topic/vector-kb</a>, 답변의 신뢰도가 검색된 내용에 좌우되는 이유는 <a href=\"/topic/grounding\">/topic/grounding</a> 참고.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "lewis-2020-rag",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "note": "Introduces the RAG mechanism this space builds on: a dense retriever fetches the top-k passages by vector similarity, and the generator conditions on them. Retrieval and generation are separate stages, so the generator can only use what similarity search surfaced.",
+      "added": "2026-08-05",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "id": "edge-2024-graphrag",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "note": "Shows flat top-k retrieval fails on questions that connect facts across many documents, such as query-focused summarization over a whole corpus. Builds an entity/relationship graph and community summaries offline so a query traverses structure instead of depending on one chunk's vector coming back as the top hit.",
+      "added": "2026-08-05",
+      "url": "https://arxiv.org/abs/2404.16130"
+    },
+    {
+      "id": "story-355c8cf2c3a4e36a-agentic-rag-survey",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Towards Trustworthy and Cost-Efficient Data Integration: From Naïve RAG to Agentic RAG",
+      "note": "Survey tracing naive RAG to GraphRAG/KG-RAG to Agentic RAG from a data-integration angle. In Agentic RAG a multi-agent loop plans, retrieves, refines, and re-reasons instead of taking one retrieval pass as final, in response to accuracy and cost problems in enterprise deployments.",
+      "added": "2026-08-05",
+      "sid": "355c8cf2c3a4e36a"
+    },
+    {
+      "id": "story-46be0149e39dc713-aws-takc",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Beyond RAG: Task-aware knowledge compression for enterprise AI on AWS",
+      "note": "Vendor post reporting that flat RAG hits a ceiling on analytical tasks spanning hundreds of documents. Describes pre-compressing a knowledge base into task-specific representations at multiple fidelity tiers and routing each query to the tier with enough context, moving structuring work from query time to index time. No independent benchmark.",
+      "added": "2026-08-05",
+      "sid": "46be0149e39dc713"
+    },
+    {
+      "id": "rag-scaling-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "One fix does not cover every degradation mode",
+      "note": "Editorial synthesis: graph structure, an agentic retrieve-and-check loop, and task-aware pre-compression are not interchangeable. They target different symptoms (missing cross-document links, under-coverage on complex questions, per-query cost), and a system can need more than one. No source here claims one fix supersedes the others.",
+      "added": "2026-08-05"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "vector-kb",
+      "title": "External knowledge base: vector and graph retrieval"
+    },
+    {
+      "slug": "grounding",
+      "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": []
+}
