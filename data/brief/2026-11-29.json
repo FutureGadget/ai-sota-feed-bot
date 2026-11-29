@@ -2,32 +2,32 @@
  "date": "2026-11-29",
  "diagnostics": {
   "admitted": 1,
-  "candidates": 251,
-  "duplicate_url": 3,
-  "items": 13,
-  "keeps": 124,
+  "candidates": 257,
+  "duplicate_url": 4,
+  "items": 14,
+  "keeps": 127,
   "new": 1,
-  "off_topic": 46,
+  "off_topic": 49,
   "prior_story": 66,
   "rejected_gate": {
    "insufficient_evidence": 7,
    "judge_drop": 11,
-   "off_topic": 46,
+   "off_topic": 49,
    "score_low": 41
   },
   "rejected_quota": {
-   "source_quota": 10
+   "source_quota": 11
   },
   "releases": 22,
-  "reviews": 57,
+  "reviews": 59,
   "role_counts": {
-   "practitioner": 1
+   "community": 1
   },
   "run_candidates": 140,
-  "stale_story": 55,
-  "stories": 146,
+  "stale_story": 56,
+  "stories": 149,
   "unjudged": 8,
-  "updated": 6,
+  "updated": 3,
   "written": true
  },
  "items": {
@@ -54,7 +54,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-11-29T09:07:31.804914+00:00",
+   "last_seen": "2026-11-29T10:09:52.245201+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.992,
@@ -62,7 +62,7 @@
    "rank_at_first_seen": 6,
    "release_tier": null,
    "score_at_first_seen": 1.3804,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -386,6 +386,57 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:building my ai harness in 2026": {
+   "admission_rank": 14,
+   "admitted_at": "2026-11-29T10:09:52.245201+00:00",
+   "also_covered": [],
+   "content_excerpt": "I am building my own AI harness in late 2026. At first, I thought \"This is just giving read, edit and commands to an AI model, right? How hard could it be?\". Well, nowadays there are a lot of smart techniques implemented in most harnesses. And it is definitely a lot harder than I thought. Along the way, I discovered how model APIs and tool calling worked, decided to give the model only bash , and chose to skip compaction altogether by progressively blurring the older parts of the conversation instead. The interaction with the agent continues in a user-feedback loop: the user sends an initial prompt, the agent calls all the tools it needs to understand and fulfill the prompt, then gives a last message to the user, who can send another prompt in response, in a conversational manner. That user loop continues until either the user is satisfied, or the context window of the model is full. Every time the conversation grows and the user sends a new prompt (or a tool call result), the whole conversation and tool results are re-sent to the model. After reading multiple files and spending multiple turns, this can become a large amount of data. Each model can only support a limited amount of data as input: its context window. It is measured in tokens , which is basically the \"letters\" or \"words\" representation of the model (technically, tokens depend on the tokenizer that the model uses, but you can think of it as 4-characters groups). Nowadays most big coding models can support 1M tokens as context window. This means that context management is an important job for a harness. As the conversation gets bigger, it costs a lot more money. If it gets too big, it will just abruptly stop. I have made a terminal user interface (TUI) called Rhema Code, and the underlying harness is a Rust framework divided into multiple \"crates\", modular, called Rhema. The rhema-host-agent crate implements the harness, wiring rhema-xxx dependencies together, with each dependency providing specific features. Let's take an example to see what talking to a provider really looks like under the hood. OpenAI, but also DeepSeek, OpenRouter, llama.cpp (local models) and many others implement an \"OpenAI-compatible\" API. Usually, this means a chat completion endpoint: Here is an example of a full JSON payload for an initial message at the start of a new session: As you can see, the API is pretty simple. One thing to notice is that tool calls have become so common that we are not just asking the model i",
+   "first_seen": "2026-11-29T10:09:52.245201+00:00",
+   "freshness_at_admission": 0.982,
+   "id": "3e244a8272e8eb51",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 1.0,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-11-29T10:09:25.728010+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.76,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.76,
+    "platform_relevant": 0.98,
+    "release_lane": 0.07
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-11-29T10:09:52.245201+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "harness"
+   ],
+   "prefilter_score": 1.943,
+   "published": "Sun, 29 Nov 2026 09:13:15 +0000",
+   "rank_at_first_seen": 14,
+   "release_tier": null,
+   "score_at_first_seen": 1.3604,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.15,
+   "story_cluster_id": "4cb6aa2b9c1582bf",
+   "story_key": "story|title:building my ai harness in 2026",
+   "summary_1line": "A developer walks through building their own AI coding harness in Rust, covering tool calling, context-window management, and how OpenAI-compatible chat completion APIs work, with their TUI project Rhema Code as the example.",
+   "time_decay_factor": 0.987,
+   "title": "Building my AI harness in 2026",
+   "type": "news",
+   "url": "https://vhaudiquet.fr/blog/building-my-ai-harness-2026/",
+   "utility": 1.3604,
+   "utility_basis": "judge",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: harness."
+  },
   "story|title:linger open source local personal agent": {
    "admission_rank": 9,
    "admitted_at": "2026-11-29T07:07:18.067280+00:00",
@@ -509,7 +560,7 @@
     "release_lane": 0.19
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-11-29T09:07:31.804914+00:00",
+   "last_seen": "2026-11-29T10:09:52.245201+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "eval"
@@ -519,7 +570,7 @@
    "rank_at_first_seen": 13,
    "release_tier": null,
    "score_at_first_seen": 0.8967,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -661,7 +712,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-11-29T09:07:31.804914+00:00",
+   "last_seen": "2026-11-29T10:09:52.245201+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.237,
@@ -669,7 +720,7 @@
    "rank_at_first_seen": 7,
    "release_tier": null,
    "score_at_first_seen": 0.8259,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "practitioner_posts",
    "source": "x_thorstenball",
    "source_count": 1,
@@ -691,5 +742,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-11-29T09:07:31.804914+00:00"
+ "updated_at": "2026-11-29T10:09:52.245201+00:00"
 }
