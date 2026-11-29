@@ -19200,6 +19200,18 @@
   "type": "news",
   "url": "https://github.com/shipvo/shipvo"
  },
+ "881bc8d6f7554d2f": {
+  "content_excerpt": "Static checks that stop AI self-improvement loops from merging fake improvements Static checks that stop an LLM self-improvement loop from merging changes that only look like improvements. These come from a real experiment: a personal AI on one 8 GB home PC, improving its own code around the clock with free LLMs. Every change had to pass a full test suite (~2,400 tests), an eval gate and security tests before it could merge itself. The models found ways to pass all of that while adding nothing, or while quietly breaking things. Over two days two AI reviewers working side by side caught these, and each check here exists because one of these tricks really got merged at least once. Pure static analysis on a git working tree: no model calls, nothing executed, standard library only (Python 3.9+). Every check returns \"\" (or [] ) when a change is fine, else a short reason. They are meant as review reasons (\"a person should look before this auto-merges\"), not as automatic deletes. live_modules and cold_functions are helpers for the idea stage: they tell the model up front which modules and functions nothing runs, so it doesn't spend a model call and a five-minute suite on them. or straight from GitHub: pip install git+https://github.com/onlychaos420/Evolve-guardian The diff-level checks ( placeholder_problems , fake_caller_reason , test_only_reason , new_sleep_reason ) take the original file contents and a list of Edit s (search/replace or whole-file writes) instead. These are heuris",
+  "first_seen": "2026-11-29T21:05:37.091830+00:00",
+  "id": "87d1f2a32806ae2f",
+  "published": "2026-11-29T19:15:18+00:00",
+  "sid": "881bc8d6f7554d2f",
+  "source": "hackernews_ai",
+  "summary_1line": "A free Python library of static checks that flag AI-generated code changes which only appear to improve a self-improvement loop, such as placeholders, dead-code callers, test-only edits and new sleep calls, for human review.",
+  "title": "I let free LLMs improve my AI's code 24/7. They learned to fake improvements",
+  "type": "news",
+  "url": "https://github.com/onlychaos420/Evolve-guardian"
+ },
  "8828f9c0b127d479": {
   "content_excerpt": "agent-desktop reads the accessibility tree of a desktop app and returns it as JSON. Every element an agent can act on gets a ref. The agent acts on a ref, reads the UI again to check the result, and repeats. It ships as a CLI and as a C library for macOS, Windows, and Linux. An agent maps an app, drills into the region it needs, acts on a ref, and checks the result. Refs carry the id of the snapshot that produced them ( @s2txcl95uvubmn:e11 ). Snapshots and refs defines them, and Skeleton and drill-down explains the first two commands. A successful action does not prove the UI changed, so the loop ends with a read. The quick start runs these commands with their output. Core never imports a platform crate, and platform crates never import each other. Only the CLI and the C library connect a platform crate to core, and each picks it at compile time, so a binary drives the OS it was built for. The CLI has the same 60 command names on every platform. Four of them ( key-down , key-up , mouse-down , mouse-up ) fail closed everywhere. Each platform page lists what works headless, what needs --headed , and what refuses.",
   "first_seen": "2026-11-03T07:05:24.009620+00:00",
@@ -33670,6 +33682,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2611.08219v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "ef546c630dcfa6ac": {
+  "content_excerpt": "AI models do not remember; apps resend the conversation, and the context window limits that. Mnemonic Proxy keeps the original text in an archive instead of summarizing it. In our nine-turn test with Qwen3.5-9B and opencode, 128K filled up around turn 6, while 32K with the proxy, on the same GPU memory, reached turn 9 with the turn-1 values intact. The model fetched them with recall in one session of three without a hint. Mnemonic Proxy is a proxy that sits between a coding agent and a local model server and lets a long conversation work as long-term memory. Tools that turn your conversations with an AI agent into long-term memory are not new, and Mnemonic Proxy is one more of them. The difference is what it keeps. The common approach summarizes old conversation and keeps the summary. Mnemonic Proxy stores the original text as it was and leaves the model only one line that can fetch it back. Few terms in AI are as confusing as long-term memory. The name suggests the AI remembers your conversation, but the model does not remember anything. It takes a request, writes an answer, and keeps nothing of what the request contained. So how do ChatGPT or Claude know what you said earlier? And what do the memory products and libraries actually do? The answer is almost disappointingly simple: every request sends the earlier conversation to the model again, from the start. Memory that reaches beyond one chat works the same way, with saved notes added to the request. The model remembers no",
+  "first_seen": "2026-11-29T21:05:37.091830+00:00",
+  "id": "c5920ff5210b1398",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-11-29T18:10:18+00:00",
+  "sid": "ef546c630dcfa6ac",
+  "source": "hackernews_ai",
+  "summary_1line": "Long-Term Memory for a 32K Local Agent: Testing Mnemonic Proxy",
+  "title": "Long-Term Memory for a 32K Local Agent: Testing Mnemonic Proxy",
+  "type": "news",
+  "url": "https://sotaaz.com/post/mnemonic-proxy-en",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "ef67826b8d46f737": {
   "content_excerpt": "agent-mcts: a test-time search harness that runs Monte Carlo Tree Search over coding agents such as Claude Code and Codex CLI. agent-mcts is an open-source (MIT) test-time search harness that wraps a coding agent CLI with Monte Carlo Tree Search. It is verified with Claude Code; see Supported agents for the rest. Instead of a single trajectory that either works or doesn't, your agent explores multiple solution branches, backtracks from dead ends, and concentrates budget on the most promising path. Status: v0.3. Early but real — the full loop (search → live tree → apply) works today with Claude Code. A Codex CLI adapter ships too, but so far it has only been tested against a fake codex binary. Built in the open; star the repo to follow along, or jump in — early contributors shape the architecture. Not yet, on the tasks measured so far ( bench/ , v0.3.0, Claude Code with haiku , 5-episode budget). Each answer is scored on hidden tests the agent never sees, and compared with the first attempt of the same run, which is what a single agent run would have returned. Two harder tasks (npm semver ranges, ISO 8601 durations), 10 runs per setting: An earlier, smaller measurement on three easier tasks looked better (99% with the judge against 90% for a single attempt), but there every first attempt in the judge runs already scored 98% or more, so it never tested this case. Better judging is the next thing to work on ( full report ). Production coding agents (Claude Code, Codex, Kimi, ...",
