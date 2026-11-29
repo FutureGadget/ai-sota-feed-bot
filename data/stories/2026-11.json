@@ -1024,6 +1024,7 @@
   "published": "2026-11-25T17:53:37+00:00",
   "sid": "07489bb377174c55",
   "source": "arxiv_cs_lg",
+  "summary": "Guidance repels the prediction of a diffusion model away from a weaker reference prediction. It substantially improves sample quality, but its mechanism remains poorly understood. We first find that, at the scales used in practice, guidance does not improve the prediction of the posterior mean (the model's training target); it makes the prediction worse, while samples improve. Second, posterior-mean predictions have less variance than the data, and we find that guidance restores it. We introduce variance-matched guidance: a closed-form rule that picks the guidance scale by matching the variance of the guided predictions to that of the data. Without tuning, it recovers the hand-picked scales of eleven widely used models across image, video, audio, motion, and world generation; to our knowledge, no previous explanation of guidance predicts them. Applied per noise level, it yields a schedule without tuned hyperparameters that users prefer to hand-crafted ones on SD 3.5 Medium. Third, we offer an interpretation of the mechanism behind guidance: each model makes a random error in predicting the posterior mean, and guidance rescales the difference of these errors into a sample with the posterior's covariance, which improves sampling. This view also suggests two new hypotheses that our experiments support: guidance can work with negative scales, and guiding a model with its own checkpoint needs a larger scale than guiding it with an independently trained model.",
   "summary_1line": "Proposes variance-matched guidance, a closed-form rule that sets a diffusion model's guidance scale by matching the variance of guided predictions to the data's variance, reproducing hand-picked scales of eleven models without tuning.",
   "title": "Guidance as Variance Matching",
   "type": "paper",
@@ -15483,13 +15484,18 @@
  "6da8efa1b2c61775": {
   "first_seen": "2026-11-28T00:06:23.543073+00:00",
   "id": "9c8457952e2b932e",
+  "matched_topics": [
+   "evaluation"
+  ],
   "published": "2026-11-25T16:54:15+00:00",
   "sid": "6da8efa1b2c61775",
   "source": "arxiv_cs_ai",
+  "summary": "Pretrained vision-language-action (VLA) models rarely satisfy all behavioral requirements of a new platform, and teams without a large deployed fleet lack the data to address the resulting failures. We propose a failure-driven data flywheel for post-training such models. It constructs target scenarios absent from the available data by inserting task-relevant entities into reconstructed real-world scenes, and evaluates the model against each behavioral requirement of the target task. Failure rates form a failure map across task conditions and difficulty levels, which is re-evaluated after each round and assigns larger data generation quotas to conditions where the model still fails. We instantiate the framework in autonomous driving for occluded-pedestrian emergence and yielding at stop-sign-controlled intersections, and evaluate it on two VLA models and one non-VLA planner in simulation and on a real vehicle. For occluded-pedestrian emergence, five rounds of post-training improve the critical-phase collision-free rate on the sealed test set from 0.261 to 0.579 for AutoVLA and from 0.390 to 0.765 for ReCogDrive, while the unnecessary braking rate in paired control scenarios never exceeds 0.013. On a full-scale vehicle without real-world training, post-trained ReCogDrive achieves 4 of 5 safe passages, versus 1 of 5 for the base model. Fine-grained evaluation reveals a pattern obscured by the collision-free rate alone: both VLA models learn anticipatory deceleration before reach",
   "summary_1line": "Proposes a failure-driven post-training loop for vision-language-action driving models that generates targeted simulated data from failure maps, improving occluded-pedestrian and stop-sign yielding performance in simulation and on a real vehicle.",
   "title": "A Failure-Driven Data Flywheel for Post-Training Vision-Language-Action Models",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2611.34698v1"
+  "url": "http://arxiv.org/abs/2611.34698v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "6de730835e87bb66": {
   "first_seen": "2026-11-10T02:06:52.305469+00:00",
@@ -19312,15 +19318,15 @@
  "89a905d5eae9fa3e": {
   "content_excerpt": "The Remote Agents Platform turned engineering tasks into API calls: teams delegate the work, execution takes place in a remote sandbox, and the result comes back as a merge request. In the internal security platform, the number of vulnerabilities fixed more than doubled. iFood maintains more than 15,000 code repositories. Each periodically needs specific tasks performed: validating code to ensure it meets internal standards, fixing vulnerable dependencies, or running an analysis. None of these tasks is difficult on its own. The challenge comes when those tasks multiply. “Solving this for one repository is easy. The challenge is solving it at scale,” says Victor Coelho, Senior Software Engineer at iFood. “The Remote Agents Platform is designed to make it possible to solve this at scale across all 15,000 repositories.” Before the platform, each team tackled the problem in its own way—and they all ran into the same obstacle. “Before, we had fragmented solutions. Imagine several teams at iFood trying to solve different problems, but without this layer, this agentic runtime, available to them. In the end, those solutions always ran into the same problem.” What was missing wasn’t intelligence or a use case. It was execution infrastructure. A dedicated runtime . The team describes the Remote Agents Platform as an API that launches a remote agentic coding task. The cycle has three steps: the user submits a prompt and environment requirements through a REST call; the platform processe",
   "first_seen": "2026-11-24T20:06:54.949335+00:00",
-  "id": "2fc41dccc4b6cdae",
+  "id": "a2999af5d7843eaf",
   "matched_topics": [
    "agent"
   ],
-  "published": "2026-11-24T00:00:00+00:00",
+  "published": "2026-11-29T08:26:22+00:00",
   "sid": "89a905d5eae9fa3e",
-  "source": "openai_blog",
-  "summary_1line": "How iFood scales coding agents across 15,000 repositories",
-  "title": "How iFood scales coding agents across 15,000 repositories",
+  "source": "hackernews_ai",
+  "summary_1line": "OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run",
+  "title": "OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run",
   "type": "news",
   "url": "https://openai.com/business/customer-stories/ifood",
   "why_it_matters": "Matches feed focus: agent."
@@ -27358,6 +27364,24 @@
   "title": "An $80K breach forced us to own our AI stack. We're never going back",
   "type": "news",
   "url": "https://twitter.com/benadamsky/status/2125643724596314433"
+ },
+ "be8b80fc934e7f93": {
+  "content_excerpt": "A monthly overview of things you need to know as an architect or aspiring architect. Facilitating the Spread of Knowledge and Innovation in Professional Software Development Unlock the full InfoQ experience by logging in! Stay updated with your favorite authors and topics, engage with content, and download exclusive resources. In this episode, Christopher \"CRob\" Robinson, CTO of OpenSSF, Akrites, and chief security architect of the Linux Foundation, explores the state of software supply chain security amid multiple security incidents and explains how tools like Scorecard, the Security Baseline framework, and SLSA help harden software. Saranya Vedagiri explains how to design resilient, low-latency distributed APIs under 100ms. Drawing on practical scale at eBay, she discusses hop-by-hop latency budgets, async fanout tradeoffs, thread pool sizing, caching, and circuit breakers. Learn actionable strategies to eliminate tail-latency bottlenecks and establish performance-first engineering practices. Rachel Shalom explains how Dell solved enterprise RAG retrieval failures on internal terminology by fine-tuning open-source embedding models. She discusses data prep with hard negatives, distributed InfoNCE loss training on H100 GPUs, automated hyperparameter tuning, and production evaluation using LLM-as-a-judge. Laura Savino discusses the psychological friction of AI adoption for senior engineers & architects. She explains how shifting from static expertise to learning in public lowe",
+  "first_seen": "2026-11-29T09:05:34.585784+00:00",
+  "id": "055c45e150fe67e2",
+  "image_url": "https://res.infoq.com/news/2026/11/pinecone-postgresql-vector/en/headerimage/generatedHeaderImage-1794852803545.jpg",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-11-29T08:08:00+00:00",
+  "sid": "be8b80fc934e7f93",
+  "source": "infoq_ai_ml",
+  "summary": "Pinecone has announced pg_pinecone, an open source PostgreSQL extension that adds vector search to existing pgvector columns without requiring a Pinecone account. Its native engine uses an IVF index with RaBitQ quantization and applies filters during search rather than after candidate retrieval, addressing a limitation of pgvector's HNSW approach for selective queries. By Renato Losio",
+  "summary_1line": "Pinecone has announced pg_pinecone, an open source PostgreSQL extension that adds vector search to existing pgvector columns without requiring a Pinecone account. Its native engine uses an IVF index with RaBitQ quanti...",
+  "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "be909d20a4bddae8": {
   "content_excerpt": "An autonomous agent that lives on your Android phone. Tell it what to do; it works in the background, operates apps for you, writes and builds code in a real Linux environment on the same device, checks its own work, and asks before anything risky. Operates the phone. It reads the screen (accessibility tree first, screenshots when needed), taps, types, scrolls, opens apps, reads notifications and logs, and verifies that each action did what it should. Work can run in an invisible background display, so you keep using the phone. A Linux machine in your pocket. A Debian environment (bash, git, Python, Bun, and add-on toolchains such as C/C++, Java, Node, Android app builds and a virtual desktop) where the agent builds and tests software. Files live in workspaces both worlds can see. Built on omp , a coding agent with a mature tool and planning loop, extended here with Android, privileged and desktop tools. Models are yours: Anthropic, OpenAI, Google, OpenRouter, or any OpenAI-compatible server. You stay in control. Risky actions (payments, messages, deleting data, security settings, installing apps, passwords) always need your approval, from the app, a notification or a floating control. The agent can never operate its own app or answer its own approvals. Everything it asked and you answered is kept in a history. Settings → Stop and take back takes access back (stop everything, revoke the helpers, turn screen control off, delete the history); each of these says what it ends bef",
