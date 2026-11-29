@@ -5024,6 +5024,7 @@
   "published": "2026-11-25T18:12:20+00:00",
   "sid": "22d675dec45f450f",
   "source": "arxiv_llm_reliability",
+  "summary": "Knowledge distillation enables the deployment of large language models through smaller student models, but the compression process can introduce regressions in trustworthiness even when downstream performance is preserved. Repairing such failures is challenging because the original distillation corpus is often unavailable, while direct preference optimization may alter capabilities inherited from the teacher. We propose a targeted repair framework based on the proximal Bregman response function (PBRF) that addresses both limitations. We estimate the curvature required for PBRF using a surrogate proxy dataset, removing dependence on the original transfer corpus, and extend the framework to preference-based supervision through an odds-ratio objective. This enables the use of preferred and dispreferred response pairs while constraining changes to the distilled model. Our results show that the proposed approach improves targeted trustworthiness behaviors for both pre-training and post-training models while largely preserving downstream performance, providing a practical alternative to re-distillation or unconstrained preference optimization. Our experiment results show that across different distilled models, the trustworthy regression can be improved by up to 8% with less than 1% decrement in perplexity.",
   "summary_1line": "Proposes a targeted repair framework for distilled language models that fixes trustworthiness regressions without the original distillation corpus, reporting up to 8% gains with under 1% perplexity increase.",
   "title": "Repairing the Trustworthiness of Distilled Language Models",
   "type": "paper",
@@ -7696,13 +7697,18 @@
  "34e24be5d5725006": {
   "first_seen": "2026-11-28T00:06:23.543073+00:00",
   "id": "7d923899add66021",
+  "matched_topics": [
+   "eval"
+  ],
   "published": "2026-11-25T18:04:31+00:00",
   "sid": "34e24be5d5725006",
   "source": "arxiv_cs_lg",
+  "summary": "Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing. We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters. First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last. A non-revisit control retains all the gain. Most comes from network shape, and the rest from residual scale. We prove this scale acts as a lower learning rate on revisited layers. This helps under AdamW's uneven layer step sizes, but disappears under Muon, which keeps them nearly equal. Second, beyond matched budgets, we evaluate revisit by adding compute at fixed parameters. One extra visit gains more than doubling the experts. Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon. Overall, gains come from network shape, the optimizer and added compute, which a standard MoE can adopt. Accordingly, we propose LoopTitan-Base as a stronger M",
   "summary_1line": "Finds that in looped Mixture-of-Experts models, parameter revisit itself adds almost nothing once matched non-revisit controls are used; gains trace to network shape, the optimizer, and added compute.",
   "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2611.34821v1"
+  "url": "http://arxiv.org/abs/2611.34821v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "34e7d62615202d0d": {
   "first_seen": "2026-11-03T20:08:22.719734+00:00",
@@ -24901,6 +24907,7 @@
   "published": "2026-11-25T14:50:01+00:00",
   "sid": "af1105578b282ffe",
   "source": "arxiv_cs_cl",
+  "summary": "Almost every short-video upload now passes through a classifier that fuses video, speech, and on-screen text into one decision about whether it may be seen. It moderates every language community on the platform at once, and fairness across them is judged, if at all, from one accuracy score. That score is compatible with error falling almost entirely on one language group. An audit that goes looking reads the model's decisions, the last stage of a long pipeline and the one whose test has the fewest items. We ask where in a fused pipeline a subgroup asymmetry can be detected at all: in what the classifier may read, in what its branches encode, or in what it decides. We answer this with a post-hoc audit of a published TikTok classifier, holding all three stages to one significance standard using only its logged decisions, labels, and pre-fusion features, with source language as the subgroup axis. The asymmetry is significant at the stage deciding what the model may read, and again in what the text branch encodes. At the earlier stage, a language-blind cap admits less of a Vietnamese clip than an English one, for reasons of segmentation, not verbosity. The asymmetry is undetectable at the decision, where the smallest subgroup leaves twelve items to test. An audit reading only decisions looks where its evidence is thinnest; the same test staged upstream recovers a disparity the decision-level view returns as noise.",
   "summary_1line": "Audits a published TikTok fused moderation classifier by testing language-group fairness at three pipeline stages, finding a significant asymmetry in input truncation and text-branch encoding but none at the final decision.",
   "title": "Where Does the Asymmetry Enter? Staging a Fairness Audit Across a Fused Multimodal Moderation Pipeline",
   "type": "paper",
@@ -34895,7 +34902,7 @@
   "published": "2026-11-24T03:16:57+00:00",
   "sid": "f8bbbb480f3e1fbb",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 31, downloads: 861.",
+  "summary": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 34, downloads: 861.",
   "summary_1line": "Tencent has posted the OmniEVIE-4B model weights on Hugging Face, tagged for feature-extraction tasks, with one like and no recorded downloads so far.",
   "title": "tencent/OmniEVIE-4B released on Hugging Face",
   "type": "release",
