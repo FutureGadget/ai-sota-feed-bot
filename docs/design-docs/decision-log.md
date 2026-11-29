@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-11-29 (X posts are judged on their own text, and judged drops lose their lane seat)
+
+- **Decision:** The collector marks `x_watch` items `evidence_complete: true`. `editorial_judge` judges such an item whatever its length, never fetches its page, and reuses its stored judgment. `judge_gate.slot_overrides.practitioner_posts: true` keeps a judged `drop` out of the X posts lane.
+- **Context / Problem:** The first x-watch run saved 43 posts; 29 were under the 300-character evidence floor, so they stayed `unjudged` and passed the headroom floor. Chatter ("roam", a vacuum-cleaner question) could take one of the lane's three seats. The page fetch for thin items would also have replaced the post with x.com's no-JavaScript page.
+- **Rationale:** The floor exists because a teaser is not the article. A post is the whole work, so its text is complete evidence. Letting Jev score every post replaces a keyword filter with the same quality judgment every other source gets.
+- **Impact:** Every X post in the Stage A pool costs one judge call (at most 3 per account via `pool_reserve`). The lane shows only posts Jev does not drop.
+- **Rollback:** Remove `practitioner_posts` from `judge_gate.slot_overrides`; drop `evidence_complete` from the collector's x_watch rows to restore the floor.
+
 ## 2026-11-29 (Sources split into fetched and browsed; X accounts arrive through a browsing routine)
 
 - **Decision:** `config/sources.yaml` moves to `config/sources/fetched.yaml` unchanged, and `config/sources/browsed.yaml` holds sources a scheduled browsing routine gathers. Every reader loads both through `pipeline/sources_config.py` `load_sources()`, which rejects a name used in both. The first browsed type is `x_watch`: the `x-watch` routine reads ten practitioner X profiles (Karpathy, Boris Cherny, Lauren Tan, Addy Osmani, Thorsten Ball, Armin Ronacher, Mario Zechner, swyx, Harrison Chase, Hamel Husain) in the owner's logged-in Chrome and commits `data/browsed/x/<UTC date>.json`; the collector reads the last three day files. X posts get their own `practitioner_posts` lane (max 3, one per account, 72h, base bias -0.05) and the `x_` role prefix maps them to `practitioner`. Armin Ronacher's blog joins `practitioner_analysis` as a fetched RSS source.

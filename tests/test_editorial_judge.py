@@ -310,5 +310,50 @@ class EvidenceGateTest(unittest.TestCase):
         self.assertEqual(out[0]["judge_score"], 0.9)
 
 
+class CompleteEvidenceTest(unittest.TestCase):
+    """An X post's text is the whole work, so a short post is still judged."""
+
+    def _post(self):
+        return {
+            "id": "post",
+            "title": "roam",
+            "source": "x_mitsuhiko",
+            "source_role": "practitioner",
+            "url": "https://x.com/mitsuhiko/status/1",
+            "summary": "roam",
+            "evidence_complete": True,
+        }
+
+    def _run(self, items, cfg, tmp, provider):
+        fetch = patch.object(editorial_judge, "build_paragraph_map", return_value={})
+        with (
+            patch.object(editorial_judge, "provider_from_config", return_value=provider),
+            fetch as fetch_mock,
+            patch.object(editorial_judge, "CLASSIFIED_DIR", Path(tmp)),
+            patch.object(editorial_judge, "COMPACT_CLASSIFIED", Path(tmp) / "classified.json"),
+        ):
+            out, diag = editorial_judge.apply_judge(items, cfg)
+        return out, diag, fetch_mock
+
+    def test_short_complete_post_is_judged_without_a_page_fetch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out, diag, fetch_mock = self._run(
+                [self._post()], _evidence_cfg(Path(tmp) / "judgments.json"), tmp, FakeProvider(scores={"post": 0.05})
+            )
+        self.assertEqual(diag["insufficient_evidence"], 0)
+        self.assertEqual(diag["judged"], 1)
+        self.assertEqual(out[0]["judge_score"], 0.05)
+        self.assertNotEqual(out[0]["judge_verdict"], "unjudged")
+        fetch_mock.assert_not_called()
+
+    def test_stored_judgment_of_a_short_post_is_reused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = _evidence_cfg(Path(tmp) / "judgments.json")
+            self._run([self._post()], cfg, tmp, FakeProvider(scores={"post": 0.05}))
+            _out, diag, _ = self._run([self._post()], cfg, tmp, FakeProvider(scores={"post": 0.9}))
+        self.assertEqual(diag["store_hits"], 1)
+        self.assertEqual(diag.get("judged", 0), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
