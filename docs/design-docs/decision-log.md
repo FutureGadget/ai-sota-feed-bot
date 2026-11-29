@@ -3361,3 +3361,21 @@ content artifacts stay valid either way.
   a Worker route.
 - **Rollback:** remove the two routes and `write_i18n_recap_hubs`; point the
   Korean welcome button at the English `/daily` instead.
+
+## 2026-11-29 - Hold the Korean email when its recap has no translation
+
+- **Decision:** `publish/publish_email.py` no longer mails the English recap to
+  the Korean segment when `data/i18n/ko/<kind>/<id>.json` is missing or stale.
+  It holds that edition, leaves its cursor alone and exits 1.
+- **Rationale:** The 2026-W48 weekly routine committed only the English recap,
+  so on 2026-11-28 Korean subscribers got the English weekly and the
+  `weekly_ko` cursor marked W48 as sent. The only trace was a log line. The
+  routine skipped the translation because its scheduled-task prompt still held
+  the pre-2026-11-19 copy that neither reads `recap-translation` nor stages
+  `data/i18n/ko/weekly/`.
+- **Impact:** a missing translation now turns the email workflow red instead
+  of sending the wrong language. Korean readers get no email for that edition
+  until it is re-sent. English sends are unaffected.
+  `tests/test_korean_email.py::test_korean_send_is_held_without_a_fresh_translation`.
+- **Rollback:** delete the `translated` check in `main()`; the English
+  fallback in `localized_or_english` is still there.

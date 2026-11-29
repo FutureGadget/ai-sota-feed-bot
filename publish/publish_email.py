@@ -1375,8 +1375,10 @@ def _latest_daily() -> dict | None:
 def localized_or_english(kind: str, recap: dict, ident: str, locale: str) -> tuple[dict, str]:
     """The recap to render for ``locale`` and the locale it is actually in.
 
-    A Korean send uses the agent-written translation when it is fresh for the
-    English recap; otherwise it falls back to the English email."""
+    A Korean edition uses the agent-written translation when it is fresh for
+    the English recap; otherwise it renders the English email. Only dry runs
+    and test sends mail that fallback: ``main`` holds a real send without a
+    translation (see ``has_translation``)."""
     if locale == "en":
         return recap, "en"
     localized = recap_i18n.load_localized(kind, ident, locale)
@@ -1384,6 +1386,13 @@ def localized_or_english(kind: str, recap: dict, ident: str, locale: str) -> tup
         print(f"email_locale_fallback=en locale={locale} kind={kind} id={ident} reason=no_fresh_translation")
         return recap, "en"
     return localized, locale
+
+
+def has_translation(kind: str, ident: str, locale: str) -> bool:
+    """Whether ``locale`` has a fresh agent translation of this recap."""
+    if locale == "en":
+        return True
+    return recap_i18n.load_localized(kind, ident, locale) is not None
 
 
 def build_daily(
@@ -1626,6 +1635,7 @@ def main() -> int:
                     "week_key": week_key,
                     "skill_lab_id": skill_lab_id,
                     "state_key": state_key,
+                    "translated": has_translation("weekly", week_key, locale),
                 }
             )
         else:
@@ -1650,6 +1660,7 @@ def main() -> int:
                     "threads": threads,
                     "recap_date": recap_date,
                     "state_key": state_key,
+                    "translated": has_translation("daily", recap_date, locale),
                 }
             )
 
@@ -1695,6 +1706,13 @@ def main() -> int:
             continue
         if provider == "resend" and not segment_for(locale, slot):
             print(f"email_send_skipped=true {where} reason=no_segment")
+            continue
+        if not b["translated"]:
+            # Never mail the English recap to a translated edition's readers.
+            # The cursor stays put and the run fails, so the gap is visible and
+            # a re-run after the translation lands sends the right language.
+            failed = True
+            print(f"email_send_held=true {where} reason=no_fresh_translation {b['summary']}")
             continue
         if reader_links is None:
             reader_links = (

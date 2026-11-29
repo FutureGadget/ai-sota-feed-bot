@@ -417,8 +417,12 @@ single source; the Korean edition reads the agent-written translation of it.
 - **Korean line breaking.** The Korean edition's outer container carries
   `lang="ko"`, `word-break:keep-all` and Hangul fonts first, so lines break
   between words instead of mid-word (the same rule as the `/ko/` pages).
-- **Fallback.** No fresh Korean recap for the edition → the Korean list gets
-  the English email that day (`email_locale_fallback=en` in the log).
+- **Missing translation.** No fresh Korean recap for the edition → the Korean
+  send is held: nothing goes to the Korean list, its cursor stays put, and the
+  run exits 1 (`email_send_held=true ... reason=no_fresh_translation`). Once
+  the recap routine commits the translation, re-dispatch the workflow with
+  `locale=ko` to send it. Dry runs and test sends still render the English
+  fallback (`email_locale_fallback=en`) so the preview works.
 - **Recipients.** Korean readers are in the Resend segment
   `EMAIL_SEGMENT_ID_KO`; English readers stay in `EMAIL_SEGMENT_ID`. A contact
   is in one of the two. Daily/weekly Topics apply to both editions. Without
