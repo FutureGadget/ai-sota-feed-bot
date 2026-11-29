@@ -12,7 +12,7 @@ Usage:
 
 Day file shape:
     {"posts": [{"handle", "url", "text", "published", "author"?, "kind"?,
-                "quoted"?: {"handle", "text", "url"}}]}
+                "title"? (kind=article), "quoted"?: {"handle", "text", "url"}}]}
 """
 
 from __future__ import annotations
@@ -31,7 +31,8 @@ from sources_config import BROWSED_DATA_DIR, load_sources  # noqa: E402
 
 X_DIR = BROWSED_DATA_DIR / "x"
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
-KINDS = {"post", "thread", "quote"}
+KINDS = {"post", "thread", "quote", "article"}
+ARTICLE_TEXT_CHARS = 1500
 PLAN_LOOKBACK_DAYS = 7
 DEFAULT_SINCE_HOURS = 48
 
@@ -74,6 +75,11 @@ def validate_post(post: dict, handles: dict[str, str]) -> list[str]:
         errors.append(f"bad_published:{url}")
     if post.get("kind", "post") not in KINDS:
         errors.append(f"bad_kind:{url}")
+    if post.get("kind") == "article":
+        if not str(post.get("title") or "").strip():
+            errors.append(f"article_without_title:{url}")
+        if len(str(post.get("text") or "")) > ARTICLE_TEXT_CHARS:
+            errors.append(f"article_text_over_{ARTICLE_TEXT_CHARS}:{url}")
     quoted = post.get("quoted")
     if quoted is not None and not str((quoted or {}).get("text") or "").strip():
         errors.append(f"empty_quoted_text:{url}")

@@ -709,7 +709,9 @@ APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
   `OPENROUTER_API_KEY`. It also fails open per item: below 300 characters of
   evidence the item stays `unjudged` (`insufficient_evidence`) and passes the
   headroom floor, so search snippets and failed content fetches are not scored
-  as junk. `llm_label.py`/`llm_rerank.py` are the legacy no-op ranking
+  as junk. An item flagged `evidence_complete` (X posts from `x_watch`) is
+  its own whole text: it is judged at any length and never page-fetched.
+  `llm_label.py`/`llm_rerank.py` are the legacy no-op ranking
   interfaces; don't "fix" missing ranking LLM calls by wiring the Jev gate
   there.
 - **There is no function cap any more.** Handlers are modules the Worker

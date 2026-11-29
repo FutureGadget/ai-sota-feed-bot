@@ -62,6 +62,7 @@ For each account in the plan:
        quoted_url: qLink ? clean(qLink.href) : null,
        context: (a.querySelector('[data-testid="socialContext"]') || {}).innerText || '',
        author: (a.querySelector('[data-testid="User-Name"] span') || {}).innerText || '',
+       is_article: !!a.querySelector('[data-testid="article-cover-image"]'),
      };
    })
    ```
@@ -88,6 +89,20 @@ Convert each kept row to a post:
 
 Set `kind` to `quote` and include `quoted` only when `quoted_text` is not
 empty. Take the quoted handle from the `quoted_url` path.
+
+For a kept row with `is_article: true` (an X Article), after finishing the
+account's timeline, `navigate` to its `url`, wait 3 seconds, and run:
+
+```js
+({
+  title: (document.querySelector('[data-testid="twitter-article-title"]') || {}).innerText || '',
+  body: ((document.querySelector('[data-testid="twitterArticleRichTextView"]') || {}).innerText || '').slice(0, 1500),
+})
+```
+
+Save that post with `kind: "article"`, `title` set to the article title, and
+`text` set to the body. Never save more than the first 1,500 characters. If
+the title or body is empty, save the row as a normal post instead.
 
 If `javascript_tool` returns no rows on a page that visibly shows posts, use
 `get_page_text` and build the same fields from it, opening each post's

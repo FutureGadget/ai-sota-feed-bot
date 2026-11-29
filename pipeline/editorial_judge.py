@@ -79,6 +79,11 @@ def _evidence_exempt_roles(cfg: dict[str, Any]) -> set[str]:
     return {str(role) for role in raw}
 
 
+def _evidence_complete(item: dict[str, Any] | None) -> bool:
+    """The item's own text is the whole work (an X post), not a teaser for a page."""
+    return bool((item or {}).get("evidence_complete"))
+
+
 def has_sufficient_evidence(item: dict[str, Any], cfg: dict[str, Any]) -> bool:
     """Whether the judge has enough text to make a defensible decision.
 
@@ -92,11 +97,15 @@ def has_sufficient_evidence(item: dict[str, Any], cfg: dict[str, Any]) -> bool:
         return True
     if str(item.get("source_role") or "") in _evidence_exempt_roles(cfg):
         return True
+    if _evidence_complete(item):
+        return True
     return evidence_chars(item) >= min_chars
 
 
-def _entry_is_thin(entry: dict[str, Any], cfg: dict[str, Any]) -> bool:
+def _entry_is_thin(entry: dict[str, Any], cfg: dict[str, Any], item: dict[str, Any] | None = None) -> bool:
     """A stored judgment made on a thin excerpt must be refreshed."""
+    if _evidence_complete(item):
+        return False
     min_chars = int((cfg.get("content_fetch", {}) or {}).get("min_evidence_chars", 0) or 0)
     if min_chars <= 0:
         return False
@@ -287,16 +296,17 @@ def apply_judge(items: list[dict[str, Any]], cfg: dict[str, Any] | None = None) 
     for index, item in ranked:
         key = judgment_key(item, cfg)
         entry = get_entry(store, key, ttl_days)
-        if entry is not None and not _entry_is_thin(entry, cfg):
+        if entry is not None and not _entry_is_thin(entry, cfg, item):
             cached_by_index[index] = entry
         else:
             pending.append((index, item))
 
     content_cfg = cfg.get("content_fetch", {}) or {}
-    if content_cfg.get("enabled", True) and pending:
+    to_fetch = [item for _index, item in pending if not _evidence_complete(item)]
+    if content_cfg.get("enabled", True) and to_fetch:
         paragraph_map = build_paragraph_map(
-            [item for _index, item in pending],
-            top_n=len(pending),
+            to_fetch,
+            top_n=len(to_fetch),
             max_chars=int(content_cfg.get("max_chars", 2500) or 2500),
             timeout=int(content_cfg.get("timeout_seconds", 8) or 8),
             workers=int(content_cfg.get("workers", 8) or 8),
@@ -332,7 +342,7 @@ def apply_judge(items: list[dict[str, Any]], cfg: dict[str, Any] | None = None) 
     for index, item in pending:
         key = judgment_key(item, cfg)
         entry = get_entry(store, key, ttl_days)
-        if entry is not None and not _entry_is_thin(entry, cfg):
+        if entry is not None and not _entry_is_thin(entry, cfg, item):
             cached_by_index[index] = entry
             continue
         if not has_sufficient_evidence(item, cfg):
