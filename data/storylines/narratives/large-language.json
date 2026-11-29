@@ -1,20 +1,24 @@
 {
   "slug": "large-language",
-  "generated_at": "2026-11-28T00:12:38Z",
+  "generated_at": "2026-11-29T00:12:22Z",
   "covers_last_updated": "2026-11-26T16:59:24+00:00",
   "covers_member_sids": [
     "ba175d39f9ba45a4",
+    "2ffd7e8cb1f550c6",
+    "590316d609c0ce23",
     "39c256e968e0b09a",
     "4de03e96899a0073",
     "c259fdb087f2c077",
     "7223e80c757f1f59",
+    "7f32f43e5847c550",
     "74b241bc7ba0b014",
     "adf21826c7462281",
+    "f4ab90dabd27acab",
     "367ab28d69554f49"
   ],
-  "tldr": "This thread has been narrowed from a 77-item \"large language\" bucket to 8 items about knowledge engineering: LLM agents that build taxonomies, ontologies and knowledge graphs. It is a research theme, not one event: arXiv papers on agent-built knowledge bases ran alongside Netflix's Nov 13 production knowledge graph for observability agents.",
+  "tldr": "This is a research thread, not one event: 12 items from Nov 10 to Nov 26 on how LLMs build, hold and are tested on knowledge. One strand has agents building taxonomies, ontologies and knowledge graphs, with Netflix's Nov 13 observability graph as the production case; the other measures what models know, from Google's multimodal knowledge-agent benchmark to probes of factual recall and deception.",
   "whats_new": "Nov 26: Dev-Mem, a Show HN tool, gives Claude Code, Cursor, Codex and OpenCode a local SQLite store of past decisions, failed approaches and constraints, injected into each new session and optionally shared via Git.",
-  "why_it_matters": "Agent context is moving from retrieved chunks to curated, structured knowledge (ontologies, graphs, decision logs), so platform teams now own a knowledge base that needs schema, freshness and review like any other data store.",
+  "why_it_matters": "Agent context is moving from retrieved chunks to curated, structured knowledge (ontologies, graphs, decision logs), and the same weeks produced benchmarks for it, so platform teams now own both a knowledge store and the evals that check it.",
   "beats": [
     {
       "kicker": "AGENTS BUILD KNOWLEDGE",
@@ -35,6 +39,18 @@
       "summary": "The one production case: an ontology gives investigation agents a shared model of Netflix's environment.",
       "sids": [
         "39c256e968e0b09a"
+      ]
+    },
+    {
+      "kicker": "MEASURING KNOWLEDGE",
+      "tone": "neutral",
+      "headline": "Benchmarks and probes test what models know and when they stop saying it",
+      "summary": "Google's multimodal knowledge-agent benchmark, a false-correction protocol, deception probes and an early-literacy benchmark each test model knowledge from a different side.",
+      "sids": [
+        "2ffd7e8cb1f550c6",
+        "590316d609c0ce23",
+        "7f32f43e5847c550",
+        "f4ab90dabd27acab"
       ]
     },
     {
@@ -59,18 +75,22 @@
   "open_questions": [
     "Does persistent agent memory like Dev-Mem get a measured effect on coding-agent task success, not just a demo?",
     "Does Netflix publish numbers on how much its knowledge graph shortens production investigations?",
-    "Which agents and models score best on AutoOntologyBench, and does any team adopt it as a regression eval?",
+    "Which agents and models score best on AutoOntologyBench and Google's Multimodal Knowledge Agent Benchmark, and does any team adopt either as a regression eval?",
     "How do shared agent knowledge stores handle stale or contradicted entries once several engineers commit to them via Git?"
   ],
   "take_for_builders": "If you give coding agents a persistent memory store such as Dev-Mem, review entries like code: it is injected into every session, so a stale \"failed approach\" or wrong constraint will steer each future run until someone deletes it.",
   "day_captions": {
     "ba175d39f9ba45a4": "Tool-grounded agents with runtime-adaptive policies build taxonomies that later feed search and RAG.",
+    "2ffd7e8cb1f550c6": "Google adds a benchmark for agents that answer from multimodal knowledge, the thread's first lab-published eval.",
+    "590316d609c0ce23": "Knowledge Answer Divergence separates a model adopting a false correction from losing access to the true fact afterwards.",
     "39c256e968e0b09a": "The one production case: Netflix builds an ontology-driven knowledge graph so AI agents share a model of its operations.",
     "4de03e96899a0073": "Agentic knowledge engineering over omnimodal hypergraphs, framed as the step past chunk and graph RAG.",
     "c259fdb087f2c077": "Noise-aware generation for reasoning over multimodal knowledge graphs.",
     "7223e80c757f1f59": "Reuses past evaluation cases to generate query-specific rubrics for LLM judges.",
+    "7f32f43e5847c550": "Tests label-free knowledge and persona directions as lie detectors at 70B scale, where cheap linear probes often fail to transfer.",
     "74b241bc7ba0b014": "Adds the theme's first task-grounded benchmark for agents that build ontologies.",
     "adf21826c7462281": "PoVi: knowledge-grounded agentic planning beats single-call generation for poem-to-video.",
+    "f4ab90dabd27acab": "Curriculum-built literacy benchmark: frontier models score above 90%, smaller models fall well behind in Kiswahili versus English.",
     "367ab28d69554f49": "Latest item: Dev-Mem gives coding agents a local SQLite store of decisions and failed approaches, optionally shared via Git."
   }
 }

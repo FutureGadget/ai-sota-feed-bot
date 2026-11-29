@@ -1,0 +1,47 @@
+{
+  "slug": "vision-transformers",
+  "generated_at": "2026-11-29T00:12:22Z",
+  "covers_last_updated": "2026-11-25T18:30:28+00:00",
+  "covers_member_sids": ["ed6de29f41dd37b8", "c44857b0b632029b", "7077bee25dbcf228"],
+  "tldr": "This is a loose research thread, not one event: three independent arXiv papers over two weeks on making vision transformers cheaper or better-behaved. It opened with split inference for ViTs across connected vehicles, then turned to how anchor tokens summarise global context.",
+  "whats_new": "A training-free focus-map method for a frozen DINOv3 ViT reports +2.76 J&F over ALGM on LVOS V2 with 16% fewer counted encoder FLOPs, but no wall-clock speedup.",
+  "why_it_matters": "Each paper trims ViT compute in a different place (quantization and partitioning, token routing, frozen-encoder focus), but FLOP savings in research rarely become latency savings on real serving hardware.",
+  "status": {
+    "state": "Developing · research thread",
+    "tone": "neutral",
+    "changed": "2026-11-25",
+    "detail": "Three unrelated papers share a model family, with no common lab, benchmark, or release behind them."
+  },
+  "beats": [
+    {
+      "kicker": "EDGE SPLIT",
+      "tone": "launch",
+      "headline": "Quantization plus dynamic partitioning for ViTs split across vehicles",
+      "summary": "Targets the static split-inference partitions that ignore changing V2V link conditions.",
+      "sids": ["ed6de29f41dd37b8"]
+    },
+    {
+      "kicker": "ARCHITECTURE",
+      "tone": "rising",
+      "headline": "Anchor tokens collapse to one summary unless routed to exclusive regions",
+      "sids": ["c44857b0b632029b"]
+    },
+    {
+      "kicker": "LATEST",
+      "tone": "now",
+      "headline": "Training-free focus maps cut counted FLOPs on a frozen ViT, not wall-clock time",
+      "sids": ["7077bee25dbcf228"]
+    }
+  ],
+  "open_questions": [
+    "Does the focus-map method deliver a measured wall-clock speedup on any hardware?",
+    "Does exclusive-region anchor routing hold up beyond the single shared backbone it was tested on?",
+    "Is code released for any of the three methods?"
+  ],
+  "take_for_builders": "Before adopting a ViT efficiency trick from these papers, benchmark latency on your own serving stack; the newest one reports FLOP savings with no wall-clock gain.",
+  "day_captions": {
+    "ed6de29f41dd37b8": "Opens the thread with a deployment angle: ViT inference split across vehicles under changing V2V links.",
+    "c44857b0b632029b": "Shows Perceiver-style and AnchorFormer anchors collapse to one summary on a shared backbone, and proposes exclusive-region routing.",
+    "7077bee25dbcf228": "Adds a frozen-encoder efficiency result with an explicit caveat: fewer counted FLOPs, no wall-clock speedup."
+  }
+}

@@ -1,12 +1,12 @@
 {
  "slug": "large-language",
- "label": "Knowledge Engineering",
- "item_count": 8,
+ "label": "Knowledge Benchmark",
+ "item_count": 12,
  "day_count": 7,
  "source_count": 6,
  "first_seen": "2026-11-10T12:04:54+00:00",
  "last_updated": "2026-11-26T16:59:24+00:00",
- "generated_at": "2026-11-28T00:13:36.099102+00:00",
+ "generated_at": "2026-11-29T00:12:53.307723+00:00",
  "sources": [
   "arxiv_agent_systems_research",
   "arxiv_cs_ai",
@@ -29,12 +29,33 @@
      "sid": "ba175d39f9ba45a4",
      "published": "2026-11-10T12:04:54+00:00",
      "editor_note": "Tool-grounded agents with runtime-adaptive policies build taxonomies that later feed search and RAG."
+    },
+    {
+     "title": "The Multimodal Knowledge Agent Benchmark",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/multimodal-knowledge-agent-benchmark",
+     "source": "hackernews_ai",
+     "type": "news",
+     "summary_1line": "The Multimodal Knowledge Agent Benchmark",
+     "why_it_matters": "Matches feed focus: agent.",
+     "sid": "2ffd7e8cb1f550c6",
+     "published": "2026-11-10T16:12:21+00:00",
+     "editor_note": "Google adds a benchmark for agents that answer from multimodal knowledge, the thread's first lab-published eval."
     }
    ]
   },
   {
    "date": "2026-11-13",
    "items": [
+    {
+     "title": "Knowledge After Collapse: Context and Wording Shape Factual Accessibility in Language Models",
+     "url": "http://arxiv.org/abs/2611.17763v1",
+     "source": "arxiv_llm_reliability",
+     "type": "paper",
+     "summary_1line": "When a language model accepts a false correction in a factual discussion, its next answer can depend on how the conversation continues. We introduce Knowledge Answer Divergence (KAD), an event-conditioned evaluation protocol that distinguishes initial false-answer adoption from s",
+     "sid": "590316d609c0ce23",
+     "published": "2026-11-13T05:19:42+00:00",
+     "editor_note": "Knowledge Answer Divergence separates a model adopting a false correction from losing access to the true fact afterwards."
+    },
     {
      "title": "Netflix Turns Operational Data Into a Knowledge Graph for AI-Driven Observability",
      "url": "https://www.infoq.com/news/2026/11/netflix-ai-driven-observability/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
@@ -88,6 +109,16 @@
      "sid": "7223e80c757f1f59",
      "published": "2026-11-19T10:52:50+00:00",
      "editor_note": "Reuses past evaluation cases to generate query-specific rubrics for LLM judges."
+    },
+    {
+     "title": "The Geometry of Lies: Knowledge and Persona Directions for Detecting Deception in Large Language Models",
+     "url": "http://arxiv.org/abs/2611.26545v1",
+     "source": "arxiv_cs_ai",
+     "type": "paper",
+     "summary_1line": "Linear probes are the cheapest LLM lie detectors but often fail to transfer across kinds of lie. Label-free directions from honest and deceptive role-play are untested at 70B scale and on lies about knowledge, where a lie and an honest denial can be identical. We widen a publishe",
+     "sid": "7f32f43e5847c550",
+     "published": "2026-11-19T18:20:01+00:00",
+     "editor_note": "Tests label-free knowledge and persona directions as lie detectors at 70B scale, where cheap linear probes often fail to transfer."
     }
    ]
   },
@@ -120,6 +151,16 @@
      "sid": "adf21826c7462281",
      "published": "2026-11-25T16:50:03+00:00",
      "editor_note": "PoVi: knowledge-grounded agentic planning beats single-call generation for poem-to-video."
+    },
+    {
+     "title": "The Linguistic Knowledge Benchmark: Do Language Models Know the Foundations of Early-Grade Literacy?",
+     "url": "http://arxiv.org/abs/2611.34823v1",
+     "source": "arxiv_cs_cl",
+     "type": "paper",
+     "summary_1line": "Introduces a benchmark and largely automated pipeline built from curriculum documents to test language models' linguistic knowledge for early-grade literacy, finding frontier models above 90% but smaller models much weaker in Kiswahili than English.",
+     "sid": "f4ab90dabd27acab",
+     "published": "2026-11-25T18:07:44+00:00",
+     "editor_note": "Curriculum-built literacy benchmark: frontier models score above 90%, smaller models fall well behind in Kiswahili versus English."
     }
    ]
   },
@@ -141,10 +182,10 @@
   }
  ],
  "editorial": {
-  "tldr": "This thread has been narrowed from a 77-item \"large language\" bucket to 8 items about knowledge engineering: LLM agents that build taxonomies, ontologies and knowledge graphs. It is a research theme, not one event: arXiv papers on agent-built knowledge bases ran alongside Netflix's Nov 13 production knowledge graph for observability agents.",
+  "tldr": "This is a research thread, not one event: 12 items from Nov 10 to Nov 26 on how LLMs build, hold and are tested on knowledge. One strand has agents building taxonomies, ontologies and knowledge graphs, with Netflix's Nov 13 observability graph as the production case; the other measures what models know, from Google's multimodal knowledge-agent benchmark to probes of factual recall and deception.",
   "stale": false,
   "whats_new": "Nov 26: Dev-Mem, a Show HN tool, gives Claude Code, Cursor, Codex and OpenCode a local SQLite store of past decisions, failed approaches and constraints, injected into each new session and optionally shared via Git.",
-  "why_it_matters": "Agent context is moving from retrieved chunks to curated, structured knowledge (ontologies, graphs, decision logs), so platform teams now own a knowledge base that needs schema, freshness and review like any other data store.",
+  "why_it_matters": "Agent context is moving from retrieved chunks to curated, structured knowledge (ontologies, graphs, decision logs), and the same weeks produced benchmarks for it, so platform teams now own both a knowledge store and the evals that check it.",
   "take_for_builders": "If you give coding agents a persistent memory store such as Dev-Mem, review entries like code: it is injected into every session, so a stale \"failed approach\" or wrong constraint will steer each future run until someone deletes it.",
   "beats": [
    {
@@ -169,6 +210,18 @@
     ]
    },
    {
+    "kicker": "MEASURING KNOWLEDGE",
+    "tone": "neutral",
+    "headline": "Benchmarks and probes test what models know and when they stop saying it",
+    "summary": "Google's multimodal knowledge-agent benchmark, a false-correction protocol, deception probes and an early-literacy benchmark each test model knowledge from a different side.",
+    "sids": [
+     "2ffd7e8cb1f550c6",
+     "590316d609c0ce23",
+     "7f32f43e5847c550",
+     "f4ab90dabd27acab"
+    ]
+   },
+   {
     "kicker": "REUSING KNOWLEDGE",
     "tone": "neutral",
     "headline": "Stored knowledge feeds eval rubrics and grounded generation",
@@ -190,9 +243,9 @@
   "open_questions": [
    "Does persistent agent memory like Dev-Mem get a measured effect on coding-agent task success, not just a demo?",
    "Does Netflix publish numbers on how much its knowledge graph shortens production investigations?",
-   "Which agents and models score best on AutoOntologyBench, and does any team adopt it as a regression eval?",
+   "Which agents and models score best on AutoOntologyBench and Google's Multimodal Knowledge Agent Benchmark, and does any team adopt either as a regression eval?",
    "How do shared agent knowledge stores handle stale or contradicted entries once several engineers commit to them via Git?"
   ],
-  "generated_at": "2026-11-28T00:12:38Z"
+  "generated_at": "2026-11-29T00:12:22Z"
  }
 }
