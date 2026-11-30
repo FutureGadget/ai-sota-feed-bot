@@ -66,6 +66,16 @@ class ReconcileTest(unittest.TestCase):
         self.assertEqual(stats["opted_in"]["t-daily-ru"], ["ru-reader@x"])
         self.assertEqual(stats["contacts"], 3)
 
+    def test_force_stores_opt_outs_but_never_touches_an_opt_in(self):
+        fake = FakeResend([
+            {"id": "1", "email": "old@x", "topics": {"t-ru": "opt_out"}},
+            {"id": "2", "email": "ru@x", "topics": {"t-ru": "opt_in"}},
+            {"id": "3", "email": "new@x", "topics": {}},
+        ])
+        stats = resend_topics.reconcile_opt_outs(fake, "seg", ["t-ru"], force=True)
+        self.assertEqual(fake.patched, [("1", {"t-ru": "opt_out"}), ("3", {"t-ru": "opt_out"})])
+        self.assertEqual(stats["opted_in"]["t-ru"], ["ru@x"])
+
     def test_dry_run_writes_nothing(self):
         fake = FakeResend([{"id": "1", "email": "a@x", "topics": {}}])
         stats = resend_topics.reconcile_opt_outs(fake, "seg", ["t"], dry_run=True)
