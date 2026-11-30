@@ -201,7 +201,7 @@ class Summarizer:
         self.cost_usd = 0.0
         self.stats = {
             "items": 0, "applied": 0, "cached": 0, "summarized": 0, "rejected": 0,
-            "errors": 0, "fetched": 0, "skipped_cap": 0, "skipped_budget": 0, "skipped_error": 0,
+            "errors": 0, "fetched": 0, "skipped_cap": 0, "skipped_error": 0,
             "skipped_no_evidence": 0, "skipped_not_configured": 0, "skipped_not_allowed": 0,
         }
         # Why new calls are off, or None. Cached summaries still apply.
@@ -324,12 +324,6 @@ class Summarizer:
                 ledger=self.ledger,
                 max_tokens=MAX_OUTPUT_TOKENS,
             )
-        except translator.BudgetExceeded as exc:
-            self.calls -= 1  # reserved before any request, so nothing was sent
-            self.blocked = "budget"
-            self.stats["skipped_budget"] += 1
-            print(f"summary_budget_cap_reached: {exc}")
-            return ""
         except translator.TranslationError as exc:
             self.stats["errors"] += 1
             print(f"summary_failed key={key} err={exc}")

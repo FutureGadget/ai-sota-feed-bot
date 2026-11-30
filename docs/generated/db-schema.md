@@ -365,10 +365,9 @@ accumulated ranked pool (calendar ranges):
   `includeFiles`. Shape: `{month: "YYYY-MM", usd, history: [{at, key, surface,
   usd}]}`. `usd` is the spend this UTC month and resets to 0 on rollover;
   `history[]` is a bounded (last 200 entries) audit trail of calls, not a source
-  of truth. The monthly cap is not stored: it comes from env
-  `TRANSLATION_MONTHLY_USD_CAP`, else `monthly_usd_cap` in
-  `config/translation.json`. The file is re-read on every operation. See
-  `docs/product-specs/localized-live-feed.md` ("Translation Budget Cap") and
+  of truth. It is a record, not a cap: the Anthropic API key's limits bound
+  spend. The file is re-read on every operation. See
+  `docs/product-specs/localized-live-feed.md` ("Translation Spend") and
   `docs/how-to/translation-budget-and-quota.md`.
 - `data/i18n/static_runs.json` — pipeline-only receipts for paid static
   translation runs (`scripts/persist_static_i18n.py`). Shape: `{static_runs:

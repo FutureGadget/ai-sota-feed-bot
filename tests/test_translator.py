@@ -153,13 +153,19 @@ class LedgerTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name) / "spend.json"
-        env = patch.dict(os.environ)
-        env.start()
-        self.addCleanup(env.stop)
-        os.environ.pop(tr.CAP_ENV, None)
 
-    def ledger(self, cap=1.0, month=(2026, 11)):
-        return tr.Ledger(self.path, monthly_cap=cap, now=clock(*month))
+    def ledger(self, month=(2026, 11)):
+        return tr.Ledger(self.path, now=clock(*month))
+
+    def test_spend_is_recorded_without_any_cap(self):
+        ledger = self.ledger()
+        ledger.record(1_000_000.0)
+        big = dict(input_tokens=1_000_000, output_tokens=0)
+        client = FakeClient(reply({"title": "a"}, **big), reply({"title": "b"}, **big))
+        jobs = [tr.Job("k1", {"title": "One"}), tr.Job("k2", {"title": "Two"})]
+        tr.translate(jobs, "ko", "feed", client=client, ledger=ledger)
+        self.assertEqual(len(client.calls), 2)
+        self.assertFalse(hasattr(ledger, "reserve"))
 
     def test_translate_records_actual_cost(self):
         ledger = self.ledger()
@@ -170,47 +176,10 @@ class LedgerTest(unittest.TestCase):
         self.assertAlmostEqual(state["usd"], 2.0)
         self.assertEqual(state["history"][0]["key"], "k")
 
-    def test_blocks_before_calling_when_over_the_cap(self):
-        ledger = self.ledger(cap=0.50)
-        ledger.record(0.50)
-        client = FakeClient(reply({"title": "제목"}))
-        with self.assertRaises(tr.BudgetExceeded):
-            tr.translate([tr.Job("k", {"title": "Title"})], "ko", "feed", client=client, ledger=ledger)
-        self.assertEqual(client.calls, [])
-
-    def test_estimate_alone_can_exceed_the_cap(self):
-        ledger = self.ledger(cap=0.000001)
-        client = FakeClient(reply({"title": "제목"}))
-        with self.assertRaises(tr.BudgetExceeded):
-            tr.translate([tr.Job("k", {"title": "Title"})], "ko", "feed", client=client, ledger=ledger)
-        self.assertEqual(client.calls, [])
-
-    def test_stops_midway_when_spend_reaches_the_cap(self):
-        ledger = self.ledger(cap=2.0)
-        big = dict(input_tokens=1_000_000, output_tokens=0)  # $2.00 per call
-        client = FakeClient(reply({"title": "a"}, **big), reply({"title": "b"}, **big))
-        jobs = [tr.Job("k1", {"title": "One"}), tr.Job("k2", {"title": "Two"})]
-        with self.assertRaises(tr.BudgetExceeded):
-            tr.translate(jobs, "ko", "feed", client=client, ledger=ledger)
-        self.assertEqual(len(client.calls), 1)
-        self.assertAlmostEqual(ledger.spent, 2.0)
-
-    def test_env_cap_overrides_the_configured_cap(self):
-        ledger = self.ledger(cap=100.0)
-        os.environ[tr.CAP_ENV] = "0.000001"
-        client = FakeClient(reply({"title": "제목"}))
-        with self.assertRaises(tr.BudgetExceeded):
-            tr.translate([tr.Job("k", {"title": "Title"})], "ko", "feed", client=client, ledger=ledger)
-
-    def test_cap_defaults_to_the_policy_file(self):
-        cap = json.loads((ROOT / "config" / "translation.json").read_text())["monthly_usd_cap"]
-        self.assertEqual(tr.Ledger(self.path).monthly_cap, cap)
-
     def test_a_new_month_resets_spend_and_keeps_history(self):
         self.ledger(month=(2026, 10)).record(0.9, key="old")
         november = self.ledger(month=(2026, 11))
         self.assertEqual(november.spent, 0.0)
-        november.reserve(0.9)  # fits again
         november.record(0.1, key="new")
         state = json.loads(self.path.read_text())
         self.assertEqual(state["month"], "2026-11")
@@ -218,7 +187,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual([h["key"] for h in state["history"]], ["old", "new"])
 
     def test_history_is_capped(self):
-        ledger = self.ledger(cap=1000)
+        ledger = self.ledger()
         for i in range(tr.LEDGER_HISTORY_CAP + 5):
             ledger.record(0.001, key=str(i))
         history = json.loads(self.path.read_text())["history"]
@@ -247,7 +216,7 @@ class RequestJsonTest(unittest.TestCase):
 
     def test_returns_parsed_fields_and_cost_and_records_the_surface(self):
         with tempfile.TemporaryDirectory() as tmp:
-            ledger = tr.Ledger(Path(tmp) / "spend.json", monthly_cap=1.0, now=clock(2026, 11))
+            ledger = tr.Ledger(Path(tmp) / "spend.json", now=clock(2026, 11))
             fields, cost = self._call(FakeClient(reply({"summary": "One sentence."})), ledger=ledger)
             self.assertEqual(fields, {"summary": "One sentence."})
             self.assertGreater(cost, 0)
@@ -257,20 +226,12 @@ class RequestJsonTest(unittest.TestCase):
 
     def test_retries_once_then_raises_and_both_attempts_are_charged(self):
         with tempfile.TemporaryDirectory() as tmp:
-            ledger = tr.Ledger(Path(tmp) / "spend.json", monthly_cap=1.0, now=clock(2026, 11))
+            ledger = tr.Ledger(Path(tmp) / "spend.json", now=clock(2026, 11))
             client = FakeClient(reply("nope"), reply("still nope"))
             with self.assertRaises(tr.TranslationError):
                 self._call(client, ledger=ledger)
             self.assertEqual(len(client.calls), 2)
             self.assertGreater(ledger.spent, 0)
-
-    def test_budget_exceeded_is_raised_before_any_call(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            ledger = tr.Ledger(Path(tmp) / "spend.json", monthly_cap=0.0, now=clock(2026, 11))
-            client = FakeClient()
-            with self.assertRaises(tr.BudgetExceeded):
-                self._call(client, ledger=ledger)
-            self.assertEqual(client.calls, [])
 
     def test_max_tokens_override(self):
         client = FakeClient(reply({"summary": "x"}))
@@ -395,3 +356,18 @@ class GithubWorkloadIdentityTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ApiLimitTest(unittest.TestCase):
+    def err(self, status, message):
+        e = RuntimeError(message)
+        e.status_code = status
+        return e
+
+    def test_rate_and_spend_limits_count_and_other_errors_do_not(self):
+        self.assertTrue(tr.is_api_limit(self.err(429, "rate_limit_error")))
+        self.assertTrue(tr.is_api_limit(self.err(400, "You have reached your specified API usage limits")))
+        self.assertTrue(tr.is_api_limit(self.err(400, "Your credit balance is too low")))
+        self.assertFalse(tr.is_api_limit(self.err(400, "messages: field required")))
+        self.assertFalse(tr.is_api_limit(self.err(500, "overloaded")))
+        self.assertFalse(tr.is_api_limit(RuntimeError("reply was not JSON")))

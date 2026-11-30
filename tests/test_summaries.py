@@ -32,6 +32,12 @@ def reply(payload, **usage):
     return SimpleNamespace(content=[SimpleNamespace(type="text", text=text)], usage=SimpleNamespace(**u))
 
 
+class APILimit(RuntimeError):
+    """Stands in for the Anthropic API refusing a request at the key's limit."""
+
+    status_code = 429
+
+
 class SummaryClient:
     """Answers each request with ``answer(title)``; records every request."""
 
@@ -75,8 +81,8 @@ class SummarizerCase(unittest.TestCase):
         self.spend = Path(self.tmp.name) / "spend.json"
         self.clock = lambda: NOW
 
-    def ledger(self, cap=10.0):
-        return translator.Ledger(self.spend, monthly_cap=cap, now=self.clock)
+    def ledger(self):
+        return translator.Ledger(self.spend, now=self.clock)
 
     def summarizer(self, client, **kw):
         kw.setdefault("ledger", self.ledger())
@@ -226,7 +232,7 @@ class LimitsTest(SummarizerCase):
         self.assertEqual(policy["summaries"]["max_calls_per_run"], 80)
         self.assertEqual(summaries.Summarizer(client=SummaryClient(), store_path=self.store).max_calls, 80)
 
-    def test_budget_exceeded_keeps_old_values_stops_calling_and_does_not_raise(self):
+    def test_api_limit_keeps_old_values_stops_calling_and_does_not_raise(self):
         client = SummaryClient()
         cached = make_item(1)
         warm = self.summarizer(client)
@@ -234,23 +240,22 @@ class LimitsTest(SummarizerCase):
         warm.save()
         client.calls.clear()
         items = [make_item(1), make_item(2), make_item(3)]
-        s = self.summarizer(client, ledger=self.ledger(cap=0.0))
+        client = SummaryClient(error=APILimit("usage limit reached for this API key"))
+        s = self.summarizer(client)
         out = io.StringIO()
         with redirect_stdout(out):
             s.apply(items)
-        self.assertEqual(client.calls, [])
+        self.assertEqual(len(client.calls), 1, "stops after the first refusal")
         self.assertEqual(items[0]["summary_1line"], "Post 1 covers one topic in a sentence.")  # cached still applies
         self.assertTrue(items[1]["summary_1line"].startswith("Hi HN"))
         self.assertTrue(items[2]["summary_1line"].startswith("Hi HN"))
-        self.assertIn("summary_budget_cap_reached", out.getvalue())
-        self.assertEqual(s.blocked, "budget")
-        self.assertEqual(s.stats["skipped_budget"], 2)
+        self.assertIn("summary_failed_stopping", out.getvalue())
+        self.assertEqual(s.blocked, "error")
 
-    def test_budget_that_runs_out_midway_keeps_the_summaries_already_written(self):
-        # Haiku costs about $0.000125 for the fake usage; the cap admits one call.
-        client = SummaryClient()
+    def test_an_api_limit_midway_keeps_the_summaries_already_written(self):
+        client = LimitedSummaryClient(allowed=1)
         items = [make_item(n) for n in range(1, 4)]
-        s = self.summarizer(client, ledger=self.ledger(cap=0.00025))
+        s = self.summarizer(client)
         s.apply(items)
         done = [i for i in items if i["summary_1line"].endswith("a sentence.")]
         self.assertGreaterEqual(len(done), 1)
@@ -502,6 +507,20 @@ class BuildWiringTest(SummarizerCase):
         self.assertTrue(card["summary_1line"].startswith("Hi HN"))
         self.assertEqual(ledger_card["summary_1line"], "Hi HN, Sanchit here")
         self.assertIn("summary_step_failed stage=edition", log)
+
+
+class LimitedSummaryClient(SummaryClient):
+    """Refuses every request after ``allowed`` of them, like a key at its limit."""
+
+    def __init__(self, allowed: int, **kwargs):
+        super().__init__(**kwargs)
+        self.allowed = allowed
+
+    def create(self, **kwargs):
+        if len(self.calls) >= self.allowed:
+            self.calls.append(kwargs)
+            raise APILimit("usage limit reached for this API key")
+        return super().create(**kwargs)
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import build_localized_feed as localized  # noqa: E402
 import translator  # noqa: E402
-from claude_fakes import PREFIX, EchoClient  # noqa: E402
+from claude_fakes import PREFIX, EchoClient, LimitedClient  # noqa: E402
 
 
 def _mk_item(i: int, **overrides) -> dict:
@@ -201,14 +201,11 @@ class BuildLocalizedFeedTest(unittest.TestCase):
         self._clock_patch = patch.object(localized, "datetime", _fixed_datetime(self.now))
         self._clock_patch.start()
 
-        self._env_patch = patch.dict(os.environ, {translator.CAP_ENV: "60"})
-        self._env_patch.start()
         self.client = EchoClient()
 
     def tearDown(self) -> None:
         self._clock_patch.stop()
         self._root_patch.stop()
-        self._env_patch.stop()
         self._tmpdir.cleanup()
 
     def _run_main(self, items: list[dict], *, client=None) -> None:
@@ -357,20 +354,19 @@ class BuildLocalizedFeedTest(unittest.TestCase):
         self.assertEqual(len(ledger["history"]), 2)
         self.assertGreater(ledger["usd"], 0)
 
-    def test_cap_already_reached_translates_nothing_and_exits_normally(self) -> None:
-        with patch.dict(os.environ, {translator.CAP_ENV: "0.0001"}):
-            self._run_main([_mk_item(i) for i in range(3)])
+    def test_an_api_key_at_its_limit_translates_nothing_and_exits_normally(self) -> None:
+        client = LimitedClient(allowed=0)
+        self._run_main([_mk_item(i) for i in range(3)], client=client)
 
-        self.assertEqual(self.client.calls, [])
+        self.assertEqual(len(client.calls), 1, "stops after the first refusal")
         self.assertEqual(self._store()["cards"], {})
         self.assertEqual(sorted(p.name for p in self.feed_dir.iterdir()), ["cards.json"])
 
-    def test_cap_reached_mid_run_keeps_the_cards_translated_so_far(self) -> None:
-        # One call costs about $0.003 (the fake client's usage); room for one.
-        with patch.dict(os.environ, {translator.CAP_ENV: "0.0045"}):
-            self._run_main([_mk_item(i) for i in range(3)])
+    def test_api_limit_mid_run_keeps_the_cards_translated_so_far(self) -> None:
+        client = LimitedClient(allowed=1)
+        self._run_main([_mk_item(i) for i in range(3)], client=client)
 
-        self.assertEqual(len(self.client.calls), 1)
+        self.assertEqual(len(client.calls), 2)
         self.assertEqual(list(self._store()["cards"]), ["https://example.com/post-0"])
         self.assertGreater(json.loads(self.ledger_path.read_text())["usd"], 0)
 

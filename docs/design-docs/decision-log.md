@@ -3411,3 +3411,17 @@ content artifacts stay valid either way.
   cleanup. Nothing changes until the topic secrets are set.
 - **Rollback:** unset the routed topic secrets (GitHub and the worker). Routed
   editions stop sending and signups return to the original segment plan.
+
+## 2026-12-01 - Drop the monthly translation cap
+
+- **Decision:** Remove `monthly_usd_cap`, `TRANSLATION_MONTHLY_USD_CAP`, and
+  `Ledger.reserve`. The Anthropic API key's own limits bound spend. The ledger
+  (`data/i18n/translation_spend.json`) stays as a record of what was spent.
+- **Context:** The $60 cap was shared by Korean, Russian and Traditional Chinese
+  in order, so a later language could run out first, and it duplicated a limit
+  the API already enforces.
+- **Behavior at a limit:** `translator.is_api_limit` recognizes the API's limit
+  refusals. The feed and Desk builders stop that run and keep what they
+  translated; summaries stop buying and the English publish continues; the
+  static run stops with exit 0. Tests drive each with a client that refuses
+  after N requests.

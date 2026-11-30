@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 import persist_static_i18n as persistence  # noqa: E402
 import translate as static_translate  # noqa: E402
 import translator  # noqa: E402
-from claude_fakes import PREFIX, EchoClient  # noqa: E402
+from claude_fakes import PREFIX, EchoClient, LimitedClient  # noqa: E402
 
 
 def _candidate(ident: str, text: str, **extra) -> dict:
@@ -43,7 +43,6 @@ class StaticTranslateTests(unittest.TestCase):
         for stack in (
             patch.object(static_translate, "ROOT", self.root),
             patch.object(static_translate, "_rebuild_playbook_i18n_index"),
-            patch.dict("os.environ", {translator.CAP_ENV: "60"}),
         ):
             stack.start()
             self.addCleanup(stack.stop)
@@ -95,15 +94,14 @@ class StaticTranslateTests(unittest.TestCase):
         self.assertEqual(artifact["model"], translator.model_for("static"))
         self.assertEqual(self.ledger()["history"][0]["surface"], "static")
 
-    def test_reaching_the_cap_stops_cleanly_and_keeps_finished_pages(self):
-        pages = [_candidate(name, f"Text {name}") for name in "abc"]
-        # Each reply costs about $0.50, so a $1 cap fits two pages and refuses the third.
-        client = EchoClient(output_tokens=50_000)
-        with patch.dict("os.environ", {translator.CAP_ENV: "1.0"}):
-            code = self.run_translate(pages, client)
+    def test_reaching_the_api_limit_stops_cleanly_and_keeps_finished_pages(self):
+        pages = [_candidate(name, f"Text {name}") for name in "abcd"]
+        # The key allows two requests; the third is refused and the fourth never tried.
+        client = LimitedClient(allowed=2, output_tokens=50_000)
+        code = self.run_translate(pages, client)
 
         self.assertEqual(code, 0)
-        self.assertEqual(len(client.calls), 2)
+        self.assertEqual(len(client.calls), 3)
         self.assertEqual(self.artifact(pages[0])["title"], PREFIX + "Text a")
         self.assertEqual(self.artifact(pages[1])["title"], PREFIX + "Text b")
         self.assertFalse((self.root / pages[2]["artifact_path"]).exists())

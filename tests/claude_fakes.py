@@ -45,3 +45,24 @@ class EchoClient:
     @property
     def requested(self) -> list[dict[str, str]]:
         return [self.requested_fields(c) for c in self.calls]
+
+
+class APILimitError(RuntimeError):
+    """Stands in for the Anthropic API refusing a request at the key's limit."""
+
+    status_code = 429
+
+
+class LimitedClient(EchoClient):
+    """An EchoClient whose API key hits its limit after ``allowed`` requests:
+    every later request raises APILimitError, as the real API refuses it."""
+
+    def __init__(self, allowed: int, **kwargs):
+        super().__init__(**kwargs)
+        self.allowed = allowed
+
+    def create(self, **kwargs):
+        if len(self.calls) >= self.allowed:
+            self.calls.append(kwargs)
+            raise APILimitError("usage limit reached for this API key")
+        return super().create(**kwargs)

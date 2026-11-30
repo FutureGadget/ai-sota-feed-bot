@@ -166,7 +166,7 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
     now = datetime.now(timezone.utc)
     model = translator.model_for("feed")
     ledger = translator.Ledger(ROOT / "data" / "i18n" / "translation_spend.json", now=lambda: now)
-    print(f"localized_feed_budget usd_spent={ledger.spent:.4f} cap={ledger.monthly_cap:.2f} month={now:%Y-%m}")
+    print(f"localized_feed_spend usd_spent={ledger.spent:.4f} month={now:%Y-%m}")
 
     store = card_store.load(store_path, locale)
 
@@ -203,10 +203,6 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
                 (result,) = translator.translate(
                     [item_job(it)], locale, "feed", client=client, ledger=ledger
                 )
-            except translator.BudgetExceeded as exc:
-                # Keep the cards translated so far; the cap resets with the ledger month.
-                print(f"localized_feed_budget_cap_reached: {exc}", file=sys.stderr)
-                break
             except translator.TranslationError as exc:
                 print(f" Translation FAILED: {exc}", file=sys.stderr)
                 continue

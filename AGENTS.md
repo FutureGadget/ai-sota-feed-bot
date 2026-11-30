@@ -228,7 +228,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     Messages call per `Job`, cached system prompt (`config/translation/<locale>.md`
     style guide plus the `config/glossary.yaml` do-not-translate list), policy in
     `config/translation.json`, USD `Ledger` in `data/i18n/translation_spend.json`
-    that raises `BudgetExceeded` at the monthly cap. `build_localized_feed.py`
+    (a spend record; no cap, the Anthropic API key's limits bound spend). `build_localized_feed.py`
     (live `/ko/` feed, one job per card, stored per card in
     `data/i18n/<locale>/feed/cards.json`), `build_localized_updates.py` (the
     Editor's Desk items, reusing current Korean artifacts first, stored per item

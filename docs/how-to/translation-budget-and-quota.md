@@ -1,9 +1,9 @@
-# Translation budget and credentials
+# Translation spend and credentials
 
-How translation spend is capped, how CI authenticates to Anthropic without an API
+How translation spend is recorded and limited, how CI authenticates to Anthropic without an API
 key, how to preview translations, and how paid static outputs are saved and
 recovered. Spec: `docs/product-specs/localized-live-feed.md` ("Translation
-Budget Cap"); ledger schema: `docs/generated/db-schema.md`; decision:
+Spend"); ledger schema: `docs/generated/db-schema.md`; decision:
 `docs/design-docs/decision-log.md` ("Translation moves from Google Translate to
 Claude").
 
@@ -25,11 +25,10 @@ The style guide is `config/translation/<locale>.md`; the do-not-translate list i
 `config/glossary.yaml`. Both go into the cached system prompt. Every model in the
 policy needs a price in `translator.PRICES`, or translation raises `ValueError`.
 
-## 1. The ledger and the monthly cap
+## 1. The spend ledger
 
 All spend goes into one file, `data/i18n/translation_spend.json`, shared by the
-feed translation, the static run and the card summaries. There is no separate
-summary budget, so the monthly cap bounds all three together:
+feed translation, the static run and the card summaries:
 
 ```json
 {"month": "2026-11", "usd": 1.2345, "history": [{"at": "…", "key": "…", "surface": "feed", "usd": 0.003}]}
@@ -39,52 +38,32 @@ summary budget, so the monthly cap bounds all three together:
 - `history` keeps the last 200 calls. Use it to see which surface spent what.
 - The file is re-read on every operation, so a stale view cannot undercount.
 
-Before each call the translator estimates its cost (input tokens at 3 characters
-per token, output at twice the field text) and raises `BudgetExceeded` if the
-month's spend plus the estimate would pass the cap. After each call it records
-the real cost from the response usage. A retry after an unparseable reply is a
-second call and is reserved and recorded again.
+After each call the translator records the real cost from the response usage. A
+retry after an unparseable reply is a second call and is recorded again. The
+ledger is a record, not a cap: there is no monthly cap in this repository.
 
-| Setting | Where | Default |
-|---|---|---|
-| `TRANSLATION_MONTHLY_USD_CAP` | environment, wins when set | none |
-| `monthly_usd_cap` | `config/translation.json` | 60 |
+## 2. What limits spend: the Anthropic API key
 
-To raise the cap for a month, edit `monthly_usd_cap` in a PR, or set
-`TRANSLATION_MONTHLY_USD_CAP` in the workflow's step `env`. No workflow sets it
-today. To correct the ledger, edit `usd` in the file and commit it. The cap is
-not stored in the ledger, so changing it takes effect on the next run.
+Spend is limited only by the Anthropic API key's own rate and spend limits (set in
+the Anthropic Console). When the API refuses a request at a limit
+(`translator.is_api_limit`: HTTP 429, or a 400/402/403 that names a rate, usage or
+spend limit, a credit balance, or a quota):
 
-The estimate is deliberately high, so a run can stop a few cents under the cap.
+- **Feed and Editor's Desk.** The builder stops that language's run, keeps what
+  it already translated, writes its store, and exits 0. Untranslated cards show
+  in English until a later run gets through.
+- **Card summaries.** The build stops buying summaries (`summary_failed_stopping`)
+  and publishes as usual; cards keep their cached summary or original
+  `summary_1line`. Other limits stay: at most 80 calls per build
+  (`summaries.max_calls_per_run`), none when the build cannot persist ledger
+  spend (`STATIC_I18N_RECOVERY_BLOCKED=1`) or has no credentials
+  (`summary_skipped reason=not_configured`).
+- **Static pages.** The run stops cleanly with exit code 0 at the first limit
+  refusal. Each finished page is already written and committed (section 5).
 
-## 2. What happens at the cap
-
-- **Feed.** The builder stops translating, keeps the cards it already
-  translated, writes `data/i18n/ko/feed/cards.json`, logs
-  `localized_feed_budget_cap_reached`, and exits 0. `/ko/` keeps working: cards
-  without a translation show in English until the ledger month rolls over (00:00
-  UTC on the first). A card is translated whole or not at all.
-- **Editor's Desk.** The same: `build_localized_updates.py` keeps the items it
-  has, logs `localized_updates_budget_cap_reached`, and exits 0. Items covered by
-  a current Korean artifact stay Korean, since they cost nothing. The rest show
-  in English until the month rolls over.
-- **Card summaries.** The build stops buying summaries, logs
-  `summary_budget_cap_reached`, and publishes as usual. Cards keep the summary
-  already cached for them, or their original `summary_1line`. Summaries cost
-  about $0.0001 per card (Haiku) and run before the Korean builder, so they draw
-  on the shared cap first. Other limits: at most
-  80 calls per build (`summaries.max_calls_per_run`), and none at all when the
-  build cannot persist ledger spend (`STATIC_I18N_RECOVERY_BLOCKED=1`, which is
-  set for dry runs and after a failed static recovery) or when no credentials are
-  present (`summary_skipped reason=not_configured`).
-- **Static pages.** The run stops cleanly with exit code 0 at the first
-  `BudgetExceeded`. Each page is written as soon as it is translated, so every
-  finished page is checkpointed and committed (section 5). The remaining pages
-  wait for the next month.
-
-Any other failure (an unparseable reply after the retry, an API error) fails that
-card or page only. The feed run logs it and moves on to the next card, and the
-static run exits 1 after the loop, in both cases without discarding finished work.
+Any other failure (an unparseable reply after the retry, another API error) fails
+that card or page only, without discarding finished work; the static run exits 1
+after the loop.
 
 ## 3. Credentials: workload identity, no API key
 
@@ -215,17 +194,17 @@ dollars.
 
 - **Cards show a raw teaser or the title again.** Look in the feed run's log for
   `summary_skipped` (no credentials, or a build that cannot persist spend),
-  `summary_budget_cap_reached`, or the `summary_stats` line (`skipped_cap`,
+  `summary_failed_stopping` (an API limit or error), or the `summary_stats` line (`skipped_cap`,
   `skipped_no_evidence`, `rejected`). A card with no evidence beyond its title
   keeps its text until evidence appears. To see what would be summarized and what
   it costs, run `python3 pipeline/summaries.py` (no API call).
 
-- **`/ko/` shows English cards.** Look for `localized_feed_budget_cap_reached` in
-  the feed run's log. If it is there, compare `usd` in
-  `data/i18n/translation_spend.json` with the cap, and read `history` for which
-  surface spent it. Raise the cap (section 1) or wait for the month to roll over.
-  If it is not there, the cards are new since the last run, or a card failed and
-  will be retried.
+- **A localized feed shows English cards.** Look for `Translation FAILED,
+  stopping` in the feed run's log. An API limit there means the key's limit was
+  reached: raise it in the Anthropic Console, or wait for it to reset. Read
+  `history` in `data/i18n/translation_spend.json` for which surface spent what.
+  Otherwise the cards are new since the last run, or a card failed and will be
+  retried.
 - **Turn the Korean cards off.** Set `LOCALIZED_FEED_ENABLED=0` in
   `worker/wrangler.jsonc` and deploy. `/api/feed?locale=ko` then returns plain
   English. `run_full.sh` skips the builder when `LOCALIZED_FEED_ENABLED` is not `1` in the pipeline's

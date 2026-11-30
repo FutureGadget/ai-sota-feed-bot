@@ -36,7 +36,6 @@ STYLE_DIR = ROOT / "config" / "translation"
 GLOSSARY_PATH = ROOT / "config" / "glossary.yaml"
 DEFAULT_LEDGER_PATH = ROOT / "data" / "i18n" / "translation_spend.json"
 
-CAP_ENV = "TRANSLATION_MONTHLY_USD_CAP"
 LEDGER_HISTORY_CAP = 200
 MIN_OUTPUT_TOKENS = 4096
 # Longest non-streaming request the SDK allows without raising.
@@ -74,12 +73,20 @@ class Result:
     cost_usd: float
 
 
-class BudgetExceeded(RuntimeError):
-    """The month's spend plus the next call's estimate would pass the cap."""
-
-
 class TranslationError(RuntimeError):
     """The model did not return the requested JSON after one retry."""
+
+
+_LIMIT_WORDS = ("rate limit", "usage limit", "spend limit", "credit balance", "quota")
+
+
+def is_api_limit(exc: BaseException) -> bool:
+    """True when the Anthropic API refused a request because the key reached a
+    rate, usage, or spend limit. Spend is capped there, not here, so callers
+    stop the run on this instead of trying the next item."""
+    status = getattr(exc, "status_code", None)
+    message = str(exc).lower()
+    return status == 429 or (status in (400, 402, 403) and any(w in message for w in _LIMIT_WORDS))
 
 
 def _read_policy() -> dict:
@@ -169,7 +176,8 @@ def _utc_now() -> datetime:
 
 
 class Ledger:
-    """USD spent per calendar month (UTC), in a JSON file.
+    """USD spent per calendar month (UTC), in a JSON file: a record, not a cap.
+    Spend is limited by the Anthropic API key's own limits.
 
     Shape: ``{"month": "YYYY-MM", "usd": float, "history": [...]}``. The file is
     re-read on every operation, so a stale in-memory view never undercounts.
@@ -179,21 +187,10 @@ class Ledger:
         self,
         path: Path | str = DEFAULT_LEDGER_PATH,
         *,
-        monthly_cap: float | None = None,
         now: Callable[[], datetime] = _utc_now,
     ):
         self.path = Path(path)
-        self._cap = monthly_cap
         self._now = now
-
-    @property
-    def monthly_cap(self) -> float:
-        env = os.environ.get(CAP_ENV)
-        if env:
-            return float(env)
-        if self._cap is not None:
-            return self._cap
-        return float(_read_policy()["monthly_usd_cap"])
 
     def _load(self) -> dict:
         month = self._now().strftime("%Y-%m")
@@ -208,15 +205,6 @@ class Ledger:
     @property
     def spent(self) -> float:
         return self._load()["usd"]
-
-    def reserve(self, estimate_usd: float) -> None:
-        """Raise BudgetExceeded unless the estimate fits under the monthly cap."""
-        spent, cap = self.spent, self.monthly_cap
-        if spent + estimate_usd > cap:
-            raise BudgetExceeded(
-                f"translation spend ${spent:.4f} + estimate ${estimate_usd:.4f} "
-                f"exceeds the ${cap:.2f} monthly cap"
-            )
 
     def record(self, usd: float, *, key: str = "", surface: str = "") -> None:
         state = self._load()
@@ -259,15 +247,8 @@ def _cost(model: str, usage) -> float:
     return tokens / 1_000_000
 
 
-def _estimate(model: str, system: str, user: str, field_chars: int) -> float:
-    p_in, p_out, _, _ = _price(model)
-    in_tokens = (len(system) + len(user)) / CHARS_PER_TOKEN
-    out_tokens = 2 * field_chars / CHARS_PER_TOKEN
-    return (in_tokens * p_in + out_tokens * p_out) / 1_000_000
-
-
 def _max_tokens(field_chars: int) -> int:
-    """Output budget for one job: the estimate's 2x expansion plus half again, within the SDK's limits."""
+    """Output budget for one job: twice the input's length plus half again, within the SDK's limits."""
     return min(MAX_OUTPUT_TOKENS, max(MIN_OUTPUT_TOKENS, int(3 * field_chars / CHARS_PER_TOKEN)))
 
 
@@ -331,15 +312,12 @@ def request_json(
     """One Claude request whose reply must be a JSON object with exactly ``keys``.
 
     The system prompt is marked for prompt caching. Each attempt (one retry
-    after an unparseable reply) is reserved against the ledger before the call
-    and its real cost recorded after, so ``BudgetExceeded`` can be raised before
-    any spend. Returns the parsed fields and the cost in USD.
+    after an unparseable reply) records its real cost in the ledger. Returns the
+    parsed fields and the cost in USD.
     """
     system = [{"type": "text", "text": system_text, "cache_control": {"type": "ephemeral"}}]
     cost = 0.0
     for attempt in (1, 2):
-        if ledger is not None:
-            ledger.reserve(_estimate(model, system_text, user, field_chars))
         response = client.messages.create(
             model=model,
             max_tokens=max_tokens or _max_tokens(field_chars),

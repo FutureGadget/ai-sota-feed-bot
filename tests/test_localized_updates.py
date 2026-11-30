@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 import build_localized_updates as updates  # noqa: E402
 import render_static_pages as render  # noqa: E402
 import translator  # noqa: E402
-from claude_fakes import PREFIX, EchoClient  # noqa: E402
+from claude_fakes import PREFIX, EchoClient, LimitedClient  # noqa: E402
 
 NOW = datetime(2026, 11, 23, 3, 0, tzinfo=timezone.utc)
 
@@ -64,7 +64,6 @@ class BuildLocalizedUpdatesTest(unittest.TestCase):
         self._patches = [
             patch.object(updates, "ROOT", self.root),
             patch.object(updates, "datetime", _fixed(NOW)),
-            patch.dict(os.environ, {translator.CAP_ENV: "60"}),
         ]
         for p in self._patches:
             p.start()
@@ -288,23 +287,22 @@ class BuildLocalizedUpdatesTest(unittest.TestCase):
         self.assertEqual(len(self.client.calls), 2)
         self.assertEqual(sorted(self.stored()), ["storylines:s0", "storylines:s1"])
 
-    def test_cap_already_reached_still_stores_what_artifacts_supply(self) -> None:
+    def test_api_key_at_its_limit_still_stores_what_artifacts_supply(self) -> None:
         english = {"title": "What happened in AI — Nov 22, 2026", "highlights": ["A leak."]}
         self.write_recap("2026-11-22", english, {"title": "11월 22일 AI 데일리", "highlights": ["유출 공개"]})
         self.catalog = [_item("daily", "2026-11-22", english["title"], "A leak."), _item("storylines", "a", "Shared Memory", "One.")]
 
-        with patch.dict(os.environ, {translator.CAP_ENV: "0.0001"}):
-            self.run_main()
+        client = LimitedClient(allowed=0)
+        self.run_main(client=client)
 
-        self.assertEqual(self.client.calls, [])
+        self.assertEqual(len(client.calls), 1, "stops after the first refusal")
         self.assertEqual(list(self.stored()), ["daily:2026-11-22"])
 
-    def test_cap_reached_mid_run_keeps_the_items_translated_so_far(self) -> None:
+    def test_api_limit_mid_run_keeps_the_items_translated_so_far(self) -> None:
         self.catalog = [_item("storylines", f"s{i}", f"Story {i}", "x", day=i) for i in range(3)]
-        # One call costs about $0.003 (the fake client's usage); room for one.
-        with patch.dict(os.environ, {translator.CAP_ENV: "0.0045"}):
-            self.run_main()
-        self.assertEqual(len(self.client.calls), 1)
+        client = LimitedClient(allowed=1)
+        self.run_main(client=client)
+        self.assertEqual(len(client.calls), 2)
         self.assertEqual(list(self.stored()), ["storylines:s0"])
         self.assertGreater(json.loads(self.ledger_path.read_text())["usd"], 0)
 
