@@ -5028,6 +5028,23 @@
   "url": "http://arxiv.org/abs/2611.17316v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "22159f9525420f0b": {
+  "first_seen": "2026-11-30T09:06:49.709504+00:00",
+  "id": "a9ad06b08ea28664",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-11-27T08:32:44+00:00",
+  "sid": "22159f9525420f0b",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Production large language model (LLM) agent systems increasingly combine multiple defenses to mitigate indirect prompt injection (IPI). These defenses may inspect untrusted text, restrict tool use, or sanitize tool outputs. However, existing defenses are predominantly designed and evaluated in isolation, leaving their behavior under composition poorly understood. In a defense stack, upstream defenses can alter the context or tools available to downstream checks, so a low attack success rate (ASR) can simply be a side effect of broken normal execution. Constructing reliable defense composition therefore requires identifying why compositional failures occur and how to repair them. In this paper, we present DefenseComposer to measure the effects of defense stacking and identify interactions that disrupt agent tasks. We implement 13 representative defenses and evaluate 66 single- and multi-defense stacks on 26,000+ agent trajectories. Auditing failed execution traces reveals three failure modes due to improperly stacked defenses: cross-defense information loss, incompatible execution order, and over-broad mitigation scopes. We design targeted manual repairs to resolve these conflicts and distill our findings into reusable rules for an automated stack-selection and repair workflow. On stacks containing previously unseen defenses, this knowledge-guided workflow improves task completion by 15.3% over baselines even under IPI attack, with 0.0% ASR. Our work provides empirical finding",
+  "summary_1line": "Introduces DefenseComposer, which evaluates 13 indirect prompt injection defenses in 66 single and multi-defense stacks across 26,000+ agent trajectories, finding three composition failure modes and an automated stack-selection workflow.",
+  "title": "DefenseComposer: Knowledge-Guided Defense Stacking Against Indirect Prompt Injection",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37071v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "22262baef95a2fe5": {
   "content_excerpt": "Keyword matches words; semantic matches meaning and exact titles or names; hybrid combines both. In keyword mode, use quotation marks for exact phrases. Author matches published credits. Year applies to posts; wiki entries have no author or publication year. You can also use author:\"Ada\" or type:podcast in non-regex searches. Editing Qwen’s weights to reduce reasoning loops, DeepSeek’s super-agent prototype, and the GDPx benchmark. Amid a deepening bear market for AI/tech (worthy of dark humor ) with Anthropic bonds receiving a “junk” rating and OpenAI fundraise headlines , we continue to see very surprising capability finds in the community, such as today. The best way to put today’s blockbuster paper in context is to recall Karpathy’s autoresearch from a mere 8 months ago , which presaged a summer of recursive self improvement fears : Abstractly, the demonstration is that you can take a sufficiently smart model and through running a series of experiments across a compute cluster, train a model autonomously without human expertise or intervention. However, this is usually done by an involved process of writing PyTorch/Jax code and running compute and watching loss curves and reading evals and optimizing kernels and data and…. Well, last month’s guest Alex Zhang comes back to coauthor a MONSTER discovery: what if you just ask a smart model to directly read and edit the weights of a dumber model? In ML this is the equivalent of not looking at source code, just directly seeing ",
   "first_seen": "2026-11-03T06:05:21.577740+00:00",
@@ -11063,6 +11080,23 @@
   "title": "Reducing Order Sensitivity in Decision Models",
   "type": "paper",
   "url": "http://arxiv.org/abs/2611.31174v1"
+ },
+ "4d106ca183d7e217": {
+  "first_seen": "2026-11-30T09:06:49.709504+00:00",
+  "id": "d76323158f858e6b",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-11-27T13:53:34+00:00",
+  "sid": "4d106ca183d7e217",
+  "source": "arxiv_cs_cl",
+  "summary": "Decision models map an input and a predefined set of options to a probability distribution over those options; they power classification, routing, scoring, and verification in software systems, and the recent release of Jev has drawn wide attention to this model class. Training-free methods build such models directly from off-the-shelf language models, so that practitioners can use increasingly capable base models immediately, without collecting data or training. Existing training-free methods, however, only adapt the base model to the decision format through a fixed, hand-designed procedure and leave the procedure itself unoptimized, although this choice alone substantially changes decision quality and cost. We propose Judge-gated Agentic Middleware Search (JAMS), which treats the decision procedure as the object of optimization: a coding agent iteratively proposes and refines candidate procedures, an independent judge admits only candidates that genuinely rely on the model rather than on task-specific rules, and the search retains the candidates with the best quality-efficiency trade-offs. A single procedure discovered on one model transfers unchanged to five open models and six unseen tasks, raising the average score from 51.9% for LLM2Jev to 60.0% while running 5.3 times faster, and attains the highest average score among all evaluated training-free methods on every model.",
+  "summary_1line": "Decision models map an input and a predefined set of options to a probability distribution over those options; they power classification, routing, scoring, and verification in software systems, and the recent release...",
+  "title": "JAMS: Optimizing Training-Free Decision Models with Judge-Gated Agentic Middleware Search",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37474v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "4d16bc2828110439": {
   "content_excerpt": "Running Claude Code like an engineering team: one operator, parallel lanes, audited merges. Running Claude Code like an engineering team: one operator, parallel lanes, audited merges. Using a single Claude Code session for a small fix works fine. Using it for a real feature usually turns into a mess of conflicting edits, silently dropped rules during merges, half-baked bug patches, and a giant commit at the end. Throwing more agents at it doesn't fix that on its own. Parallel agents with no shared plan just make code messier, faster. The main session never writes code. It becomes the operator : it briefs the subagents, checks what they hand back, and talks to you. Lanes build in parallel against one shared contract. Every merge gets audited, and every bug gets a root cause before it gets a fix. Every rule in here exists because breaking it cost me hours. Steal them. Change them. Make them stricter for your project. You'll also need git, and Node.js with npx . The debugger MCP server runs through it. Add this to .claude/settings.json in your repo. Everyone who opens the repo gets the plugin. The skills never hardcode a command. They run a key from your Commands table, so the same kit works on Python, JS/TS, Go, or anything with a test command. After /shark:init , your project file tells Claude to load /shark:operator at the start of each session. You don't need to type it every time, and your session becomes a full-fledged engineering team. Already use your own orchestration l",
@@ -17324,6 +17358,24 @@
   "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.177",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "7894f644177e0510": {
+  "first_seen": "2026-11-30T09:06:49.709504+00:00",
+  "id": "fac5c1423f2a38fe",
+  "matched_topics": [
+   "agentic",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-11-27T16:13:18+00:00",
+  "sid": "7894f644177e0510",
+  "source": "arxiv_cs_ai",
+  "summary": "Register-transfer level (RTL) code must be both functionally correct and physically efficient in timing, area, and energy, yet LLM-based RTL agents draft plausible designs without being able to certify correctness or reliably guide repair. We present ChipArc, an auditable multi-agent framework in which models propose RTL and diagnose failures while a deterministic controller verifies each candidate and promotes only strictly verified improvements, recording every decision for offline audit. A key design choice is a single verifier-gated global memory shared across concurrent agents: each stores a bounded record of an evaluated repair (hypothesis, change, and verifier-measured outcome), so agents reuse one another's verified experiences across tasks, while excluding current-task and hidden assets (e.g., golden references). Using Kimi K3, ChipArc solves 89 of 92 tasks in CVDP's non-commercial agentic code-generation subset at the lowest mean model cost per pass among the evaluated systems. On the 43 verifier-valid ChipBench Verilog-generation tasks, it solves a mean of 38 tasks, compared with 34 for ACE-RTL and 27 for MAGE. A controlled ablation shows the shared memory raises repair coverage by about 12%. Finally, we carry the same verifier-controlled discipline all the way to physical optimization of a GCD/RSA accelerator, reporting reductions in area, delay, and energy; a bounded formal gate also exposes a protocol bug that both the functional harness and a separate 24-test r",
+  "summary_1line": "ChipArc is a multi-agent LLM framework for RTL code generation, repair and optimization that promotes only verifier-checked changes and shares a verifier-gated memory across agents, reporting benchmark pass counts and an ablation gain.",
+  "title": "ChipArc: Auditable Multi-Agent RTL Generation, Repair and Optimization with Verifier-Gated Memory",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37679v1",
+  "why_it_matters": "Matches feed focus: agentic, harness, eval."
+ },
  "78c03d24ea8fae6d": {
   "first_seen": "2026-11-09T05:05:35.203421+00:00",
   "id": "3a0ac43c3e9c0021",
@@ -19936,15 +19988,15 @@
  "89a905d5eae9fa3e": {
   "content_excerpt": "The Remote Agents Platform turned engineering tasks into API calls: teams delegate the work, execution takes place in a remote sandbox, and the result comes back as a merge request. In the internal security platform, the number of vulnerabilities fixed more than doubled. iFood maintains more than 15,000 code repositories. Each periodically needs specific tasks performed: validating code to ensure it meets internal standards, fixing vulnerable dependencies, or running an analysis. None of these tasks is difficult on its own. The challenge comes when those tasks multiply. “Solving this for one repository is easy. The challenge is solving it at scale,” says Victor Coelho, Senior Software Engineer at iFood. “The Remote Agents Platform is designed to make it possible to solve this at scale across all 15,000 repositories.” Before the platform, each team tackled the problem in its own way—and they all ran into the same obstacle. “Before, we had fragmented solutions. Imagine several teams at iFood trying to solve different problems, but without this layer, this agentic runtime, available to them. In the end, those solutions always ran into the same problem.” What was missing wasn’t intelligence or a use case. It was execution infrastructure. A dedicated runtime . The team describes the Remote Agents Platform as an API that launches a remote agentic coding task. The cycle has three steps: the user submits a prompt and environment requirements through a REST call; the platform processe",
   "first_seen": "2026-11-24T20:06:54.949335+00:00",
-  "id": "a2999af5d7843eaf",
+  "id": "2fc41dccc4b6cdae",
   "matched_topics": [
    "agent"
   ],
-  "published": "2026-11-29T08:26:22+00:00",
+  "published": "2026-11-24T00:00:00+00:00",
   "sid": "89a905d5eae9fa3e",
-  "source": "hackernews_ai",
-  "summary_1line": "OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run",
-  "title": "OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run",
+  "source": "openai_blog",
+  "summary_1line": "How iFood scales coding agents across 15,000 repositories",
+  "title": "How iFood scales coding agents across 15,000 repositories",
   "type": "news",
   "url": "https://openai.com/business/customer-stories/ifood",
   "why_it_matters": "Matches feed focus: agent."
@@ -23326,7 +23378,7 @@
   ],
   "published": "2026-11-27T18:57:10+00:00",
   "sid": "a0c1d524b0975db8",
-  "source": "arxiv_cs_lg",
+  "source": "arxiv_cs_cl",
   "summary": "Weight-space programming, the ability to read a network's weights and edit them directly without gradients, is an emerging capability of coding agents. We introduce Bench the Weights, a benchmark that tests whether AI agents can debug neural networks in weight space. Each of its 42 problems is a public pretrained network, from seven domains and with up to 230 million parameters, in which a bug-injection agent has placed two or three targeted bugs. The bugs touch at most 3% of the weights, are hard to spot, resist simple workarounds and can be reversed exactly. A solver agent receives the modified network with 25 minutes and 50 forward passes on a CPU, no gradients and no indication that anything has been changed, and we score the share of the lost performance it recovers on a hidden test split. Across 19 frontier models running in their providers' harnesses, the best agent, GPT-6.2 Astra in Codex, recovers 80% on average and solves 30 to 31 of the 42 problems, with at least 75% recovery, while most models recover between 10% and 38%. Trajectory analysis shows that agents usually locate the bugs but often undo correct edits that do not yet improve the score. Performance increases with more time, from 25% to 83% for Gemini 4 Neon at two hours, and has improved quickly across model releases.",
   "summary_1line": "Introduces a 42-problem benchmark where AI agents must find and fix 2–3 hidden bugs in pretrained neural network weights without gradients, with the best agent recovering 80% of lost performance on average.",
   "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
@@ -23451,7 +23503,7 @@
   ],
   "published": "2026-11-27T18:59:57+00:00",
   "sid": "a192836d7c151f78",
-  "source": "arxiv_cs_ai",
+  "source": "arxiv_agent_systems_research",
   "summary": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate. Moreover, users often make requests through end-user harnesses, such as Hermes and OpenClaw, which change how models act. Therefore, a tool-use benchmark for such tasks must use realistic service interfaces, support multi-turn user interaction, assess instruction-based behavioral steering, and compare models across harnesses. Trustworthy evaluation also requires distinguishing agent failures from errors introduced by the infrastructure, harness integrations, user simulators, or verifiers. We present MultiVerse, a benchmark for cross-service delegation that simulates 35 real-world services with 809 tools in a self-contained sandbox. Its tasks include behavioral instructions and multi-turn settings that test whether agents seek missing information from a reticent user simulator. We compare nine proprietary and three open-weight models on the same tasks under one bare harness (a simple loop) and four end-user harnesses. The strongest model-harness pair achieves a mean success rate of 70.0%, compared with 52.4% with an open-weight model. Instruction-following weaknesses differ across constraints and models. Agents struggle to obtain user-held information: in the multi-turn setting, 29.5% ",
   "summary_1line": "MultiVerse is a benchmark simulating 35 services with 809 tools in a sandbox, testing 12 models across a bare harness and four end-user harnesses; the best pair reaches 70.0% mean success.",
   "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
