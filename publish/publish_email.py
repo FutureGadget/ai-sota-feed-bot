@@ -49,6 +49,7 @@ from pipeline.build_skill_lab import (  # noqa: E402
 )
 from pipeline.story_store import story_sid  # noqa: E402
 sys.path.insert(0, str(ROOT / "pipeline"))
+import brief_archive  # noqa: E402
 import community  # noqa: E402
 import locales  # noqa: E402
 import recap_i18n  # noqa: E402
@@ -1004,6 +1005,7 @@ def render_daily(
     # rest are one-line headlines, so the brief stays short enough to finish.
     # The one-tap 👍 / 👎 feedback rides on every item's source line.
     full_per_theme = int((cfg.get("daily") or {}).get("full_items_per_theme", 2))
+    briefs = {} if locale == locales.DEFAULT else brief_archive.load(ROOT, locale)
     cat_html: list[str] = []
     for idx, c in enumerate(cats, 1):
         name = html.escape(clean(c.get("name", ""), 80))
@@ -1017,7 +1019,9 @@ def render_daily(
             full = pos < full_per_theme
             link = html.escape(story_url(cfg, url) + ("&utm_content=story" if full else "&utm_content=headline"))
             if full:
-                asum = html.escape(clean(a.get("summary", ""), 180))
+                # A localized edition gives its lead stories their translated brief.
+                brief = briefs.get(story_sid(url)) if url else None
+                asum = html.escape(clean(brief, 700) if brief else clean(a.get("summary", ""), 180))
                 arts.append(
                     '<tr><td style="padding:12px 0;border-bottom:1px solid #eee">'
                     f'<div style="font-size:17px;font-weight:600;line-height:1.35">'

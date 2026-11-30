@@ -66,6 +66,25 @@ class DailyEmailRenderingTest(unittest.TestCase):
         self.assertIn("Theme 2 · 1 item", body)
         self.assertLess(body.index("Coding-agent toolchain"), body.index("Declare agent config once"))
 
+    def test_localized_lead_stories_carry_their_translated_brief(self) -> None:
+        import tempfile
+        from pathlib import Path
+
+        import brief_archive
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            brief_archive.record(root, "ru", {"https://example.com/agent-identity": {
+                "brief": "Подробный пересказ статьи.", "brief_source": "s", "written_at": "t"}})
+            with mock.patch.object(email, "ROOT", root):
+                _, ru = email.render_daily(self.cfg, self.recap, [], locale="ru")
+                _, en = email.render_daily(self.cfg, self.recap, [])
+
+        self.assertIn("Подробный пересказ статьи.", ru)
+        self.assertNotIn("Agents get a governed identity.", ru)
+        self.assertIn("Run agents as untrusted code.", ru, "stories without a brief keep their summary")
+        self.assertIn("Agents get a governed identity.", en)
+
     def test_daily_email_text_alternative_keeps_category_headers(self) -> None:
         _, body = email.render_daily(self.cfg, self.recap, [])
         text = email.html_to_text(body)
