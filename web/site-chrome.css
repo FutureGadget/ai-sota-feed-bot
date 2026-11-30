@@ -274,6 +274,94 @@ code, kbd, samp, pre {
   font-weight: 700;
 }
 
+/* The language menu (site-chrome.js): a closed summary that looks like the
+   other bar buttons, and a list of every language below it. */
+.site-language-menu {
+  position: relative;
+  /* Chrome's default styles for <details> clip its content box. */
+  overflow: visible;
+}
+
+.site-language-menu > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-language-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-language-menu > summary:hover,
+.site-language-menu[open] > summary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.site-language-list {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  min-width: 11rem;
+  padding: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--card, var(--bg));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.site-language-menu-start > .site-language-list {
+  right: auto;
+  left: 0;
+}
+
+.site-language-list {
+  max-width: calc(100vw - 1rem);
+}
+
+.site-language-list > .site-language-option,
+.site-language-list > .site-language-current {
+  display: block;
+  padding: 0.6rem 0.7rem;
+  border-radius: calc(var(--radius-control) - 2px);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-language-list > .site-language-option:hover,
+.site-language-list > .site-language-option:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.site-language-list > .site-language-current {
+  color: var(--muted);
+}
+
+.site-language-list > .site-language-current::after {
+  content: " ✓";
+}
+
 [data-site-browse-open],
 [data-site-more-open] {
   display: none;

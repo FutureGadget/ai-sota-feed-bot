@@ -20,7 +20,7 @@
   const moreButton = chrome?.querySelector("[data-site-more-open]");
   const themeButton = actions?.querySelector("#themeToggle");
   const languageLinks = Array.from(actions?.querySelectorAll("[data-language-link]") || []);
-  const visibleLanguageLinks = [];
+  const preferredLanguageLinks = [];
 
   // A link to another language shows when the browser prefers that language.
   // The link back to the default language (EN on a /ko/ page) always shows, so a
@@ -43,7 +43,7 @@
         locale === defaultLocale ||
         preferredLanguages.some((lang) => lang === locale || lang.startsWith(`${locale}-`) || sameLanguageAndRegion(lang));
       link.hidden = !matches;
-      if (matches) visibleLanguageLinks.push(link);
+      if (matches && locale !== defaultLocale) preferredLanguageLinks.push(link);
     });
   }
 
@@ -72,10 +72,64 @@
     themeButton.setAttribute("title", themeButton.getAttribute("aria-label") || tr("chrome.themeToggle", "Toggle theme"));
     browseButton.before(themeButton);
   }
-  visibleLanguageLinks.forEach((link) => {
-    link.classList.add("site-bar-language-action");
-    browseButton.before(link);
-  });
+  if (languageLinks.length) browseButton.before(languageMenu(languageLinks, preferredLanguageLinks));
+
+  // One menu with every language, in its own name: the browser's preferred
+  // languages first, then the rest, with the page's language marked. Pages that
+  // are not enhanced keep the single preferred-language link set above.
+  function languageMenu(links, preferred) {
+    const current = String(globalThis.UI?.locale || root.lang || "en").toLowerCase();
+    const nativeName = (code) => {
+      try {
+        const name = new Intl.DisplayNames([code], { type: "language" }).of(code);
+        return name ? name.charAt(0).toLocaleUpperCase(code) + name.slice(1) : code.toUpperCase();
+      } catch {
+        return code.toUpperCase();
+      }
+    };
+    const menu = document.createElement("details");
+    menu.className = "site-language-menu site-bar-language-action";
+    const summary = document.createElement("summary");
+    summary.setAttribute("aria-label", `Language: ${nativeName(current)}`);
+    summary.textContent = `🌐 ${current.split("-")[0].toUpperCase()}`;
+    const list = document.createElement("div");
+    list.className = "site-language-list";
+    const here = document.createElement("span");
+    here.className = "site-language-current";
+    here.setAttribute("aria-current", "true");
+    here.lang = current;
+    here.textContent = nativeName(current);
+    list.append(here);
+    const rest = links.filter((link) => !preferred.includes(link));
+    for (const link of [...preferred, ...rest]) {
+      const code = String(link.dataset.languageLocale || "").toLowerCase();
+      link.hidden = false;
+      link.className = "site-language-option";
+      link.lang = code;
+      link.removeAttribute("title");
+      link.setAttribute("aria-label", nativeName(code));
+      link.textContent = nativeName(code);
+      list.append(link);
+    }
+    menu.append(summary, list);
+    // The list opens leftward from the button; on a phone where the button sits
+    // near the left edge, open it rightward instead so it stays on screen.
+    menu.addEventListener("toggle", () => {
+      if (!menu.open) return;
+      menu.classList.remove("site-language-menu-start");
+      if (list.getBoundingClientRect().left < 8) menu.classList.add("site-language-menu-start");
+    });
+    document.addEventListener("click", (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    return menu;
+  }
 
   const parentSection = (pathname) => {
     if (pathname === "/" || pathname.startsWith("/story/")) return "/";

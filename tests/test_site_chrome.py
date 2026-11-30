@@ -331,9 +331,9 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn("dataset.languageLocale", js)
         self.assertIn("lang.startsWith(`${locale}-`)", js)
         self.assertIn("link.hidden = !matches", js)
-        self.assertIn("visibleLanguageLinks", js)
-        self.assertIn('link.classList.add("site-bar-language-action")', js)
-        self.assertIn("browseButton.before(link)", js)
+        # The enhanced bar gathers every language link into one menu.
+        self.assertIn('menu.className = "site-language-menu site-bar-language-action"', js)
+        self.assertIn("browseButton.before(languageMenu(languageLinks, preferredLanguageLinks))", js)
 
     def test_detail_routes_map_to_parent_destinations(self) -> None:
         js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")

@@ -424,3 +424,25 @@ class I18nRecapHubTest(unittest.TestCase):
                 )
             finally:
                 render.WEB_DIR = previous
+
+
+class SiblingLanguageLinksTest(unittest.TestCase):
+    """A translated page links to English and to every other translation of the
+    same page, never to itself."""
+
+    def page(self, locale):
+        return {"locale": locale, "source_path": "/daily/2026-11-29", "canonical_path": f"/{locale}/daily/2026-11-29",
+                "language_label": locale}
+
+    def test_links_and_alternates_cover_english_and_the_siblings(self):
+        import render_static_pages as rsp
+
+        ko, ru, zh = self.page("ko"), self.page("ru"), self.page("zh-tw")
+        ko["siblings"] = [("ru", ru["canonical_path"], "Russian"), ("zh-tw", zh["canonical_path"], "Traditional Chinese")]
+        links = rsp.i18n_language_links(ko)
+        self.assertEqual([code for code, _, _ in links], ["en", "ru", "zh-tw"])
+        self.assertNotIn("/ko/daily/2026-11-29", [href for _, href, _ in links])
+        hreflangs = [code for code, _ in rsp.i18n_alternates("https://x", ko)]
+        self.assertEqual(hreflangs, ["ko", "en", "ru", "zh-tw", "x-default"])
+        html = rsp.render_i18n_language_action(ko)
+        self.assertEqual(html.count("data-language-link"), 3)
