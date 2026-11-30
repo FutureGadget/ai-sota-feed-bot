@@ -13,7 +13,6 @@ import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote
 
 CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "locales.json"
 UI_DIR = CONFIG_PATH.parent / "ui"
@@ -29,7 +28,6 @@ class Locale:
     community: dict
     recap: dict
     dates: dict
-    translate_link: str | None
 
 
 def _load() -> dict[str, Locale]:
@@ -45,7 +43,6 @@ def _load() -> dict[str, Locale]:
             community=e["community"],
             recap=e["recap"],
             dates=e["dates"],
-            translate_link=e.get("translate_link"),
         )
     return out
 
@@ -67,20 +64,6 @@ def ui(code: str) -> dict[str, str]:
 def path(code: str, site_path: str) -> str:
     """Prefix a site path for a locale: ``/daily/x`` -> ``/ko/daily/x``."""
     return f"{_REGISTRY[code].path_prefix}{site_path}"
-
-
-def translate_url(code: str, url: str) -> str | None:
-    """A link that opens ``url`` machine-translated into ``code``'s language.
-
-    Each edition names its own page translator in ``translate_link`` (a
-    template with ``{url}``), because the services are region-blocked
-    differently: Google's website translator does not work in Korea. None
-    when the edition has no translator.
-    """
-    template = _REGISTRY[code].translate_link
-    if not template or not url.startswith(("http://", "https://")):
-        return None
-    return template.replace("{url}", quote(url, safe=""))
 
 
 def others(code: str) -> tuple[str, ...]:

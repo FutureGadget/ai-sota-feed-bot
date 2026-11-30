@@ -42,7 +42,6 @@
     window.UI = {
       "locale": "ru",
       "defaultLocale": "en",
-      "translateLink": "https://translate.yandex.com/translate?url={url}&lang=en-ru",
       "strings": {
         "badge.paper": "Статья",
         "badge.release": "Релиз",
@@ -72,8 +71,6 @@
         "card.shareTitle": "Поделиться",
         "card.storylineBadge": "📈 Развивается · день {day}",
         "card.storylineTitle": "День {day} развивающегося сюжета: {label}. Материалов: {items}, источников: {sources}. Нажмите, чтобы увидеть весь сюжет.",
-        "card.translate": "Перевести",
-        "card.translateTitle": "Открыть статью в машинном переводе",
         "card.trendBadge": "🔥 Источников: {n}",
         "card.trendTitle": "Пишут источники: {n}",
         "card.unsave": "Убрать из сохранённого",
@@ -824,13 +821,6 @@
       color: var(--muted);
       background: transparent;
     }
-    .card-translate {
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .card-translate:hover { color: var(--fg); }
     a.badge-storyline {
       text-decoration: none;
       cursor: pointer;
@@ -3832,16 +3822,6 @@
       };
     }
 
-    // Localized editions with a page translator link each story through it,
-    // so a reader can open the article itself in their language.
-    function translateLink(it, itemId) {
-      const template = window.UI && window.UI.translateLink;
-      const url = String(it.url || '');
-      if (!template || !/^https?:\/\//i.test(url)) return '';
-      const href = template.replace('{url}', encodeURIComponent(url));
-      return `<a class="card-translate" href="${esc(href)}" target="_blank" rel="noopener" data-track="item-translate" data-item-id="${itemId}" title="${esc(t('card.translateTitle'))}">${esc(t('card.translate'))}</a>`;
-    }
-
     function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '' } = {}) {
       const key = itemKey(it);
       const rawTitle = String(it.title || t('card.untitled'));
@@ -3940,7 +3920,6 @@
               ${languageTag}
               ${isNew ? `<span class="badge badge-new">${esc(t('card.new'))}</span>` : ''}
               ${storylineBadge}
-              ${translateLink(it, itemId)}
             </div>
             <div class="card-actions">
               <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}">${saved ? '★' : '☆'}</button>
