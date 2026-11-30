@@ -13,9 +13,9 @@
 #      identity (ANTHROPIC_IDENTITY_TOKEN_FILE and the federation ids).
 #   2. Local git repository configured with write access to origin/main.
 #
-# Spend is metered in USD in data/i18n/translation_spend.json, shared with the
-# CI workflows, and stops at TRANSLATION_MONTHLY_USD_CAP (default: the policy
-# in config/translation.json). The ledger is committed with the translations.
+# Spend is recorded in USD in data/i18n/translation_spend.json, shared with the
+# CI workflows, and bounded by the Anthropic API key's own limits. The ledger is
+# committed with the translations.
 # ==============================================================================
 
 set -euo pipefail

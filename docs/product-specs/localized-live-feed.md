@@ -187,30 +187,24 @@ takes each field from the first source that has it:
    and panels show only those, and at most `MAX_TRANSLATIONS` (24) items are
    translated per run. Older items stay English unless an artifact covers them.
 
-At the budget cap the builder keeps what it has, logs
-`localized_updates_budget_cap_reached`, and exits 0. A failed item is skipped and
+At an Anthropic API limit the builder keeps what it has, logs `Translation FAILED,
+stopping`, and exits 0. A failed item is skipped and
 retried next run. A run that changes nothing does not rewrite the file. Entries
 for items that left the catalog are dropped. `scripts/r2_sync.py` publishes the
 store, and the Worker preloads it for `/api/updates?locale=<l>`.
 
-## Translation Budget Cap
+## Translation Spend
 
 Each card and desk item is translated by Claude (`pipeline/translator.py`, model from
-`config/translation.json`). Spend is metered in USD by one ledger,
-`data/i18n/translation_spend.json`, shared with the static-page translator.
-When the month's spend plus the next call's estimate would pass `monthly_usd_cap`
-(policy default, or `TRANSLATION_MONTHLY_USD_CAP`), the translator raises
-`BudgetExceeded`.
+`config/translation.json`). Spend is recorded in USD in one ledger,
+`data/i18n/translation_spend.json`, shared with the static-page translator. There
+is no cap in the repository: the Anthropic API key's own limits bound spend.
 
-At the cap the builder keeps the cards it already translated, writes the store,
-logs `localized_feed_budget_cap_reached`, and exits 0. There is no status file and
-no banner. Cards without a translation show in English until the month rolls over.
-The cap is a hard stop, not a ladder: the hourly run translates only cards whose
-`source_hash` changed, so a normal month costs far less than the cap.
-
-The ledger is pipeline-only: `r2_sync.py` does not publish it. Shape
-and rollover rules are in `docs/generated/db-schema.md`. Operations are in
-`docs/how-to/translation-budget-and-quota.md`.
+When the API refuses a request at a limit, the builder keeps the cards it already
+translated, writes the store, logs `Translation FAILED, stopping`, and exits 0.
+There is no status file and no banner. Cards without a translation show in English
+until a later run gets through. The run translates only cards whose `source_hash`
+changed, so normal spend stays small.
 
 ## Kill switch
 

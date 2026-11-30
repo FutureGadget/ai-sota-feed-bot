@@ -273,7 +273,7 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
     now = datetime.now(timezone.utc)
     model = translator.model_for("feed")
     ledger = translator.Ledger(ROOT / "data" / "i18n" / "translation_spend.json", now=lambda: now)
-    print(f"localized_updates_budget usd_spent={ledger.spent:.4f} cap={ledger.monthly_cap:.2f} month={now:%Y-%m}")
+    print(f"localized_updates_spend usd_spent={ledger.spent:.4f} month={now:%Y-%m}")
 
     catalog = _fetch_catalog()
     if not catalog:
@@ -325,9 +325,6 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
                 (result,) = translator.translate(
                     [item_job(item, fields)], locale, "feed", client=client, ledger=ledger
                 )
-            except translator.BudgetExceeded as exc:
-                print(f"localized_updates_budget_cap_reached: {exc}", file=sys.stderr)
-                break
             except translator.TranslationError as exc:
                 print(f" Translation FAILED: {exc}", file=sys.stderr)
                 continue

@@ -334,7 +334,7 @@ def translate_candidates(
     # cancelled run never loses metering. Each page is written as soon as it is
     # translated: a failure or the cap never discards finished pages.
     ledger = translator.Ledger(ROOT / "data" / "i18n" / "translation_spend.json")
-    print(f"translate_static_spend usd_spent={ledger.spent:.4f} cap={ledger.monthly_cap:.2f}")
+    print(f"translate_static_spend usd_spent={ledger.spent:.4f}")
     model = translator.model_for("static")
     client = client or translator.make_client()
 
@@ -374,11 +374,11 @@ def translate_candidates(
             [result] = translator.translate(
                 [page_job(candidate, entries)], locale, "static", client=client, ledger=ledger
             )
-        except translator.BudgetExceeded as exc:
-            print(" STOPPED")
-            print(f"  STOP: {exc}; not trying remaining candidates", file=sys.stderr)
-            break
         except Exception as exc:
+            if translator.is_api_limit(exc):
+                print(" STOPPED")
+                print(f"  STOP: the API key reached its limit ({exc}); not trying remaining candidates", file=sys.stderr)
+                break
             print(f" FAILED ({time.monotonic() - start:.1f}s)")
             print(f"  Error: {exc}", file=sys.stderr)
             failures += 1
@@ -409,7 +409,7 @@ def translate_candidates(
         f"{unavailable_skipped} skipped (paid output unavailable), "
         f"{not_tried} not tried (monthly cap), {len(items)} total"
     )
-    print(f"translate_static_spend_done usd_spent={ledger.spent:.4f} cap={ledger.monthly_cap:.2f}")
+    print(f"translate_static_spend_done usd_spent={ledger.spent:.4f}")
 
     if successes > 0 and not dry_run:
         _rebuild_playbook_i18n_index(locale)
