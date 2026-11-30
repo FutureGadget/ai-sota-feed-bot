@@ -1589,14 +1589,7 @@ def render_page(
         f'\n        <button type="button" class="menu-share" data-share-url="{escape(canonical)}"'
         f' data-share-title="{escape(title)}">Share this page</button>'
     )
-    language_actions = ""
-    for locale, href, label in language_links or []:
-        language_actions += (
-            f'\n        <a class="site-language-action" href="{escape(href)}"'
-            f' data-language-link data-language-locale="{escape(locale)}" hidden'
-            f' aria-label="Read this page in {escape(label)}" title="Read in {escape(label)}">'
-            f'<span aria-hidden="true">🌐</span><span>{escape(locale.upper())}</span></a>'
-        )
+    language_actions = "".join("\n        " + language_action(*link) for link in language_links or [])
     heading = title_html or f'<h2 class="recap-title">{escape(recap_title)}</h2>'
     range_line = (
         f'<p class="recap-range">{escape(recap_range)}</p>'
@@ -6443,25 +6436,43 @@ def html_attr_replace(html: str, pattern: str, value: str) -> str:
     return re.sub(pattern, lambda m: f"{m.group(1)}{escape(value)}{m.group(2)}", html, count=1)
 
 
-def render_i18n_alternate_links(base_url: str, source_path: str, canonical_path: str, locale: str) -> str:
-    english_url = f"{base_url}{source_path}"
-    locale_url = f"{base_url}{canonical_path}"
+def i18n_alternates(base_url: str, page: dict) -> list[tuple[str, str]]:
+    english_url = f"{base_url}{page['source_path']}"
+    return [
+        (str(page["locale"]), f"{base_url}{page['canonical_path']}"),
+        ("en", english_url),
+        *((code, f"{base_url}{path}") for code, path, _ in page.get("siblings", [])),
+        ("x-default", english_url),
+    ]
+
+
+def render_i18n_alternate_links(base_url: str, page: dict) -> str:
     return "\n".join(
-        [
-            f'  <link rel="alternate" hreflang="{escape(locale)}" href="{escape(locale_url)}" />',
-            f'  <link rel="alternate" hreflang="en" href="{escape(english_url)}" />',
-            f'  <link rel="alternate" hreflang="x-default" href="{escape(english_url)}" />',
-        ]
+        f'  <link rel="alternate" hreflang="{escape(code)}" href="{escape(url)}" />'
+        for code, url in i18n_alternates(base_url, page)
     )
 
 
-def render_i18n_language_action(source_path: str) -> str:
+def language_action(locale: str, href: str, label: str) -> str:
+    """One link to this page in another language (site-chrome.js shows it in
+    the language menu)."""
     return (
-        f'<a class="site-language-action" href="{escape(source_path)}"'
-        ' data-language-link data-language-locale="en" hidden'
-        ' aria-label="Read this page in English" title="Read in English">'
-        '<span aria-hidden="true">🌐</span><span>EN</span></a>'
+        f'<a class="site-language-action" href="{escape(href)}"'
+        f' data-language-link data-language-locale="{escape(locale)}" hidden'
+        f' aria-label="Read this page in {escape(label)}" title="Read in {escape(label)}">'
+        f'<span aria-hidden="true">🌐</span><span>{escape(locale.upper())}</span></a>'
     )
+
+
+def i18n_language_links(page: dict) -> list[tuple[str, str, str]]:
+    """A translated page's links: the English page, then every other
+    translation of the same page."""
+    english = (locales.DEFAULT, str(page["source_path"]), locales.get(locales.DEFAULT).label)
+    return [english, *page.get("siblings", [])]
+
+
+def render_i18n_language_action(page: dict) -> str:
+    return " ".join(language_action(*link) for link in i18n_language_links(page))
 
 
 def localized_og_rel(
@@ -6638,12 +6649,8 @@ def render_i18n_daily_page(
         ],
         extra_css=DAILY_RECAP_CSS + (community.TEASER_CSS if has_thread else ""),
         lang=locale,
-        alternate_links=[
-            (locale, canonical),
-            ("en", english_url),
-            ("x-default", english_url),
-        ],
-        language_links=[(locales.DEFAULT, source_path, locales.get(locales.DEFAULT).label)],
+        alternate_links=i18n_alternates(base_url, page),
+        language_links=i18n_language_links(page),
     )
     return clean_generated_i18n_html(html)
 
@@ -6731,12 +6738,8 @@ def render_i18n_weekly_page(
         extra_js=WEEKLY_RECAP_JS,
         extra_css=WEEKLY_RECAP_CSS + (community.TEASER_CSS if community.thread_for(post, locale) else ""),
         lang=locale,
-        alternate_links=[
-            (locale, canonical),
-            ("en", english_url),
-            ("x-default", english_url),
-        ],
-        language_links=[(locales.DEFAULT, source_path, locales.get(locales.DEFAULT).label)],
+        alternate_links=i18n_alternates(base_url, page),
+        language_links=i18n_language_links(page),
     )
     return clean_generated_i18n_html(html)
 
@@ -6797,7 +6800,7 @@ def localize_static_html_page(base_url: str, page: dict) -> str | None:
     )
     html = re.sub(
         r'\n(?:  <link rel="alternate" hreflang="[^"]+" href="[^"]+" />\n?)+',
-        "\n" + render_i18n_alternate_links(base_url, source_path, canonical_path, locale) + "\n",
+        "\n" + render_i18n_alternate_links(base_url, page) + "\n",
         html,
         count=1,
     )
@@ -6808,11 +6811,20 @@ def localize_static_html_page(base_url: str, page: dict) -> str | None:
     html = html_attr_replace(html, r'(data-share-url=")[^"]*(")', canonical)
     if title:
         html = html_attr_replace(html, r'(data-share-title=")[^"]*(")', title)
+    # The English page links to every translation; the translation links to
+    # English and to the others, never to itself.
+    first = [True]
+
+    def language_links_once(_match) -> str:
+        if first[0]:
+            first[0] = False
+            return render_i18n_language_action(page)
+        return ""
+
     html = re.sub(
-        r'<a class="site-language-action" href="[^"]+" data-language-link data-language-locale="[^"]+" hidden aria-label="Read this page in [^"]+" title="Read in [^"]+"><span aria-hidden="true">🌐</span><span>[^<]+</span></a>',
-        render_i18n_language_action(source_path),
+        r'\s*<a class="site-language-action" href="[^"]+" data-language-link data-language-locale="[^"]+" hidden aria-label="Read this page in [^"]+" title="Read in [^"]+"><span aria-hidden="true">🌐</span><span>[^<]+</span></a>',
+        lambda m: ("\n        " if first[0] else "") + language_links_once(m),
         html,
-        count=1,
     )
     return clean_generated_i18n_html(html)
 
@@ -6827,6 +6839,12 @@ def render_i18n_pages(
     rendered: list[tuple[str, str | None]] = []
     recap_pages: list[tuple[str, str, str]] = []
     for source_path, pages in sorted(i18n_pages.items()):
+        for page in pages:
+            page["siblings"] = [
+                (str(o["locale"]), str(o["canonical_path"]), str(o.get("language_label") or o["locale"]))
+                for o in pages
+                if o is not page
+            ]
         for page in pages:
             locale = str(page["locale"])
             artifact = page["artifact"]
