@@ -55,11 +55,6 @@ EDITION_TOPICS = {
         "name": {"daily": "每日簡報 (繁體中文)", "weekly": "每週回顧 (繁體中文)"},
         "signup": {"locale": "zh-tw"},
     },
-    "en_us": {
-        "env": {"daily": "EMAIL_TOPIC_ID_DAILY_EN_US", "weekly": "EMAIL_TOPIC_ID_WEEKLY_EN_US"},
-        "name": {"daily": "Daily brief (US morning)", "weekly": "Weekly recap (US morning)"},
-        "signup": {"locale": "en", "send_time": "us"},
-    },
 }
 
 
