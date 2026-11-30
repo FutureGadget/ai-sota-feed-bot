@@ -29,7 +29,7 @@ class Locale:
     community: dict
     recap: dict
     dates: dict
-    translate_to: str | None
+    translate_link: str | None
 
 
 def _load() -> dict[str, Locale]:
@@ -45,7 +45,7 @@ def _load() -> dict[str, Locale]:
             community=e["community"],
             recap=e["recap"],
             dates=e["dates"],
-            translate_to=e.get("translate_to"),
+            translate_link=e.get("translate_link"),
         )
     return out
 
@@ -70,14 +70,17 @@ def path(code: str, site_path: str) -> str:
 
 
 def translate_url(code: str, url: str) -> str | None:
-    """A Google Translate link that opens ``url`` in ``code``'s language.
+    """A link that opens ``url`` machine-translated into ``code``'s language.
 
-    None for the default edition, which reads the source as is.
+    Each edition names its own page translator in ``translate_link`` (a
+    template with ``{url}``), because the services are region-blocked
+    differently: Google's website translator does not work in Korea. None
+    when the edition has no translator.
     """
-    target = _REGISTRY[code].translate_to
-    if not target or not url.startswith(("http://", "https://")):
+    template = _REGISTRY[code].translate_link
+    if not template or not url.startswith(("http://", "https://")):
         return None
-    return f"https://translate.google.com/translate?sl=auto&tl={target}&u={quote(url, safe='')}"
+    return template.replace("{url}", quote(url, safe=""))
 
 
 def others(code: str) -> tuple[str, ...]:

@@ -530,8 +530,8 @@ def ensure_reader_id_property(api_key: str) -> bool:
 
 
 def translate_link(url: str, locale: str) -> str:
-    """A " · Translate" link that opens the article in the edition's
-    language through Google Translate; empty for the default edition."""
+    """A " · Translate" link that opens the article machine-translated into
+    the edition's language; empty when the edition has no translator."""
     href = locales.translate_url(locale, url or "")
     if not href:
         return ""
