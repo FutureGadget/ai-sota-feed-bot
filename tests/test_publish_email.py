@@ -66,6 +66,18 @@ class DailyEmailRenderingTest(unittest.TestCase):
         self.assertIn("Theme 2 · 1 item", body)
         self.assertLess(body.index("Coding-agent toolchain"), body.index("Declare agent config once"))
 
+    def test_localized_daily_email_links_each_story_through_translate(self) -> None:
+        _, ru = email.render_daily(self.cfg, self.recap, [], locale="ru")
+        _, en = email.render_daily(self.cfg, self.recap, [])
+
+        self.assertIn(
+            "https://translate.google.com/translate?sl=auto&amp;tl=ru&amp;u=https%3A%2F%2Fexample.com%2Fagent-identity",
+            ru,
+        )
+        self.assertEqual(ru.count("translate.google.com"), 3)
+        self.assertIn("Перевести", ru)
+        self.assertNotIn("translate.google.com", en)
+
     def test_daily_email_text_alternative_keeps_category_headers(self) -> None:
         _, body = email.render_daily(self.cfg, self.recap, [])
         text = email.html_to_text(body)

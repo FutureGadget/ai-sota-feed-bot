@@ -13,6 +13,7 @@ import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "locales.json"
 UI_DIR = CONFIG_PATH.parent / "ui"
@@ -28,6 +29,7 @@ class Locale:
     community: dict
     recap: dict
     dates: dict
+    translate_to: str | None
 
 
 def _load() -> dict[str, Locale]:
@@ -43,6 +45,7 @@ def _load() -> dict[str, Locale]:
             community=e["community"],
             recap=e["recap"],
             dates=e["dates"],
+            translate_to=e.get("translate_to"),
         )
     return out
 
@@ -64,6 +67,17 @@ def ui(code: str) -> dict[str, str]:
 def path(code: str, site_path: str) -> str:
     """Prefix a site path for a locale: ``/daily/x`` -> ``/ko/daily/x``."""
     return f"{_REGISTRY[code].path_prefix}{site_path}"
+
+
+def translate_url(code: str, url: str) -> str | None:
+    """A Google Translate link that opens ``url`` in ``code``'s language.
+
+    None for the default edition, which reads the source as is.
+    """
+    target = _REGISTRY[code].translate_to
+    if not target or not url.startswith(("http://", "https://")):
+        return None
+    return f"https://translate.google.com/translate?sl=auto&tl={target}&u={quote(url, safe='')}"
 
 
 def others(code: str) -> tuple[str, ...]:

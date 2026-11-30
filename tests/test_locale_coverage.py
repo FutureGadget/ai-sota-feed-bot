@@ -65,3 +65,23 @@ class LocaleCoverageTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TranslateUrlTest(unittest.TestCase):
+    def test_localized_editions_open_articles_in_their_language(self):
+        self.assertIsNone(locales.translate_url("en", "https://example.com/a"))
+        self.assertEqual(
+            locales.translate_url("zh-tw", "https://example.com/a?x=1&y=2"),
+            "https://translate.google.com/translate?sl=auto&tl=zh-TW&u=https%3A%2F%2Fexample.com%2Fa%3Fx%3D1%26y%3D2",
+        )
+        self.assertIsNone(locales.translate_url("ko", "javascript:alert(1)"))
+
+
+    def test_localized_recap_articles_carry_a_translate_link(self):
+        recap = {"categories": [{"name": "Agents", "articles": [
+            {"title": "T", "url": "https://example.com/a", "source": "x"}]}]}
+        ko = render_static_pages.render_categories(recap, "daily-link", locale="ko")
+        en = render_static_pages.render_categories(recap, "daily-link")
+        self.assertIn("tl=ko&amp;u=https%3A%2F%2Fexample.com%2Fa", ko)
+        self.assertIn('data-track="recap-translate"', ko)
+        self.assertNotIn("translate.google.com", en)
