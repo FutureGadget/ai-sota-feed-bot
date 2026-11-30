@@ -42,7 +42,7 @@
     window.UI = {
       "locale": "zh-tw",
       "defaultLocale": "en",
-      "translateTo": "zh-TW",
+      "translateLink": "https://translate.google.com/translate?sl=auto&tl=zh-TW&u={url}",
       "strings": {
         "badge.paper": "論文",
         "badge.release": "發布",
@@ -73,7 +73,7 @@
         "card.storylineBadge": "📈 持續發展 · 第 {day} 天",
         "card.storylineTitle": "持續發展中的故事線第 {day} 天：{label}，{sources} 個來源共 {items} 則。點擊查看完整脈絡。",
         "card.translate": "翻譯閱讀",
-        "card.translateTitle": "用 Google 翻譯開啟原文",
+        "card.translateTitle": "以機器翻譯開啟原文",
         "card.trendBadge": "🔥 {n} 個來源",
         "card.trendTitle": "{n} 個來源報導",
         "card.unsave": "取消收藏",
@@ -3831,13 +3831,13 @@
       };
     }
 
-    // Localized editions link each story through Google Translate, so a
-    // reader can open the article itself in their language.
+    // Localized editions with a page translator link each story through it,
+    // so a reader can open the article itself in their language.
     function translateLink(it, itemId) {
-      const to = window.UI && window.UI.translateTo;
+      const template = window.UI && window.UI.translateLink;
       const url = String(it.url || '');
-      if (!to || !/^https?:\/\//i.test(url)) return '';
-      const href = `https://translate.google.com/translate?sl=auto&tl=${encodeURIComponent(to)}&u=${encodeURIComponent(url)}`;
+      if (!template || !/^https?:\/\//i.test(url)) return '';
+      const href = template.replace('{url}', encodeURIComponent(url));
       return `<a class="card-translate" href="${esc(href)}" target="_blank" rel="noopener" data-track="item-translate" data-item-id="${itemId}" title="${esc(t('card.translateTitle'))}">${esc(t('card.translate'))}</a>`;
     }
 

@@ -68,20 +68,29 @@ if __name__ == "__main__":
 
 
 class TranslateUrlTest(unittest.TestCase):
-    def test_localized_editions_open_articles_in_their_language(self):
-        self.assertIsNone(locales.translate_url("en", "https://example.com/a"))
+    def test_each_edition_uses_a_translator_that_works_for_its_readers(self):
+        url = "https://example.com/a?x=1&y=2"
+        enc = "https%3A%2F%2Fexample.com%2Fa%3Fx%3D1%26y%3D2"
+        self.assertIsNone(locales.translate_url("en", url))
+        # Google's website translator is blocked in Korea.
+        self.assertIsNone(locales.translate_url("ko", url))
         self.assertEqual(
-            locales.translate_url("zh-tw", "https://example.com/a?x=1&y=2"),
-            "https://translate.google.com/translate?sl=auto&tl=zh-TW&u=https%3A%2F%2Fexample.com%2Fa%3Fx%3D1%26y%3D2",
+            locales.translate_url("ru", url),
+            f"https://translate.yandex.com/translate?url={enc}&lang=en-ru",
         )
-        self.assertIsNone(locales.translate_url("ko", "javascript:alert(1)"))
-
+        self.assertEqual(
+            locales.translate_url("zh-tw", url),
+            f"https://translate.google.com/translate?sl=auto&tl=zh-TW&u={enc}",
+        )
+        self.assertIsNone(locales.translate_url("ru", "javascript:alert(1)"))
 
     def test_localized_recap_articles_carry_a_translate_link(self):
         recap = {"categories": [{"name": "Agents", "articles": [
             {"title": "T", "url": "https://example.com/a", "source": "x"}]}]}
+        ru = render_static_pages.render_categories(recap, "daily-link", locale="ru")
         ko = render_static_pages.render_categories(recap, "daily-link", locale="ko")
         en = render_static_pages.render_categories(recap, "daily-link")
-        self.assertIn("tl=ko&amp;u=https%3A%2F%2Fexample.com%2Fa", ko)
-        self.assertIn('data-track="recap-translate"', ko)
-        self.assertNotIn("translate.google.com", en)
+        self.assertIn("url=https%3A%2F%2Fexample.com%2Fa&amp;lang=en-ru", ru)
+        self.assertIn('data-track="recap-translate"', ru)
+        self.assertNotIn("recap-translate", ko)
+        self.assertNotIn("recap-translate", en)

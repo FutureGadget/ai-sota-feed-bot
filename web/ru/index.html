@@ -42,7 +42,7 @@
     window.UI = {
       "locale": "ru",
       "defaultLocale": "en",
-      "translateTo": "ru",
+      "translateLink": "https://translate.yandex.com/translate?url={url}&lang=en-ru",
       "strings": {
         "badge.paper": "Статья",
         "badge.release": "Релиз",
@@ -73,7 +73,7 @@
         "card.storylineBadge": "📈 Развивается · день {day}",
         "card.storylineTitle": "День {day} развивающегося сюжета: {label}. Материалов: {items}, источников: {sources}. Нажмите, чтобы увидеть весь сюжет.",
         "card.translate": "Перевести",
-        "card.translateTitle": "Открыть статью в Google Переводчике",
+        "card.translateTitle": "Открыть статью в машинном переводе",
         "card.trendBadge": "🔥 Источников: {n}",
         "card.trendTitle": "Пишут источники: {n}",
         "card.unsave": "Убрать из сохранённого",
@@ -3831,13 +3831,13 @@
       };
     }
 
-    // Localized editions link each story through Google Translate, so a
-    // reader can open the article itself in their language.
+    // Localized editions with a page translator link each story through it,
+    // so a reader can open the article itself in their language.
     function translateLink(it, itemId) {
-      const to = window.UI && window.UI.translateTo;
+      const template = window.UI && window.UI.translateLink;
       const url = String(it.url || '');
-      if (!to || !/^https?:\/\//i.test(url)) return '';
-      const href = `https://translate.google.com/translate?sl=auto&tl=${encodeURIComponent(to)}&u=${encodeURIComponent(url)}`;
+      if (!template || !/^https?:\/\//i.test(url)) return '';
+      const href = template.replace('{url}', encodeURIComponent(url));
       return `<a class="card-translate" href="${esc(href)}" target="_blank" rel="noopener" data-track="item-translate" data-item-id="${itemId}" title="${esc(t('card.translateTitle'))}">${esc(t('card.translate'))}</a>`;
     }
 

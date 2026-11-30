@@ -159,7 +159,7 @@ def _ui_data(code: str, strings: Mapping[str, str], html: str) -> str:
     data = {
         "locale": code,
         "defaultLocale": locales.DEFAULT,
-        "translateTo": locales.get(code).translate_to,
+        "translateLink": locales.get(code).translate_link,
         "strings": {key: strings[key] for key in sorted(named & strings.keys())},
         "links": localized_links(code),
     }
