@@ -890,20 +890,29 @@
       color: var(--muted);
       background: transparent;
     }
-    .card-brief { margin-top: 6px; }
+    /* Reset the site's boxed disclosure: a text toggle that opens a quiet panel. */
+    .card-brief { margin-top: 8px; border: 0; border-radius: 0; overflow: visible; }
     .card-brief > summary {
-      cursor: pointer;
+      display: inline-flex;
+      justify-content: flex-start;
+      gap: 4px;
+      padding: 2px 0;
+      border: 0;
       font-size: 13px;
+      font-weight: 600;
       color: var(--accent);
-      list-style: none;
     }
-    .card-brief > summary::-webkit-details-marker { display: none; }
-    .card-brief > summary::before { content: '▸ '; }
-    .card-brief[open] > summary::before { content: '▾ '; }
+    .card-brief > summary:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+    .card-brief[open] > summary { border-bottom: 0; }
+    .card-brief > summary::after { width: 0.85em; height: 0.85em; }
     .card-brief > p {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
+      padding: 10px 14px;
+      border-left: 2px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: color-mix(in srgb, var(--fg) 4%, transparent);
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.7;
       color: var(--fg);
     }
     a.badge-storyline {
