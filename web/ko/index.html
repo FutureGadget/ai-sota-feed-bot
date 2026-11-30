@@ -42,6 +42,7 @@
     window.UI = {
       "locale": "ko",
       "defaultLocale": "en",
+      "translateTo": "ko",
       "strings": {
         "badge.paper": "논문",
         "badge.release": "릴리스",
@@ -71,6 +72,8 @@
         "card.shareTitle": "공유",
         "card.storylineBadge": "📈 진행 중 · {day}일째",
         "card.storylineTitle": "진행 중인 스토리라인의 {day}일째: {label} — 소스 {sources}곳의 기사 {items}건. 눌러서 전체 흐름을 확인하세요.",
+        "card.translate": "번역해서 읽기",
+        "card.translateTitle": "Google 번역으로 원문 기사 열기",
         "card.trendBadge": "🔥 소스 {n}곳",
         "card.trendTitle": "소스 {n}곳에서 다룸",
         "card.unsave": "저장 해제",
@@ -889,6 +892,13 @@
       color: var(--muted);
       background: transparent;
     }
+    .card-translate {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .card-translate:hover { color: var(--fg); }
     a.badge-storyline {
       text-decoration: none;
       cursor: pointer;
@@ -3891,6 +3901,16 @@
       };
     }
 
+    // Localized editions link each story through Google Translate, so a
+    // reader can open the article itself in their language.
+    function translateLink(it, itemId) {
+      const to = window.UI && window.UI.translateTo;
+      const url = String(it.url || '');
+      if (!to || !/^https?:\/\//i.test(url)) return '';
+      const href = `https://translate.google.com/translate?sl=auto&tl=${encodeURIComponent(to)}&u=${encodeURIComponent(url)}`;
+      return `<a class="card-translate" href="${esc(href)}" target="_blank" rel="noopener" data-track="item-translate" data-item-id="${itemId}" title="${esc(t('card.translateTitle'))}">${esc(t('card.translate'))}</a>`;
+    }
+
     function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '' } = {}) {
       const key = itemKey(it);
       const rawTitle = String(it.title || t('card.untitled'));
@@ -3989,6 +4009,7 @@
               ${languageTag}
               ${isNew ? `<span class="badge badge-new">${esc(t('card.new'))}</span>` : ''}
               ${storylineBadge}
+              ${translateLink(it, itemId)}
             </div>
             <div class="card-actions">
               <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}">${saved ? '★' : '☆'}</button>
