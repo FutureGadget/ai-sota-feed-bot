@@ -15,6 +15,11 @@ addresses only.
              that edition's daily topic, but only if its opted-in readers are
              exactly the test addresses
   cleanup    delete the test contacts
+  migrate-ko move Korean readers from the Korean segment into the default one on
+             the Korean topics, keeping each reader's daily/weekly choice
+             (--apply to write). Run before unsetting EMAIL_SEGMENT_ID_KO.
+  rollback-ko undo migrate-ko (--apply to write); then set EMAIL_SEGMENT_ID_KO
+             back. The Korean segment itself is never changed.
 """
 
 from __future__ import annotations
@@ -35,6 +40,11 @@ SITE = "https://www.llm-digest.com"
 # The topics each routed edition needs. Names show on the preference page of the
 # readers opted in to them (private topics are hidden from everyone else).
 EDITION_TOPICS = {
+    "ko": {
+        "env": {"daily": "EMAIL_TOPIC_ID_DAILY_KO", "weekly": "EMAIL_TOPIC_ID_WEEKLY_KO"},
+        "name": {"daily": "데일리 브리프 (한국어)", "weekly": "위클리 리캡 (한국어)"},
+        "signup": {"locale": "ko"},
+    },
     "ru": {
         "env": {"daily": "EMAIL_TOPIC_ID_DAILY_RU", "weekly": "EMAIL_TOPIC_ID_WEEKLY_RU"},
         "name": {"daily": "Ежедневная сводка (RU)", "weekly": "Обзор недели (RU)"},
@@ -171,6 +181,77 @@ def cmd_test_send(client, segment, args):
     print(f"test broadcast sent: {r.json().get('id')}. Check its recipient count in Resend: it must be {len(tests)}.")
 
 
+def _ko_ids():
+    shared = {k: os.environ.get(n, "").strip() for k, n in email_editions.SHARED_TOPIC_ENV.items()}
+    own = {k: os.environ.get(n, "").strip() for k, n in EDITION_TOPICS["ko"]["env"].items()}
+    ko_segment = os.environ.get("EMAIL_SEGMENT_ID_KO", "").strip()
+    if not all(shared.values()) or not all(own.values()) or not ko_segment:
+        sys.exit("needs EMAIL_SEGMENT_ID_KO, the shared daily/weekly topics, and both Korean topics")
+    return ko_segment, shared, own
+
+
+def _recipients(client, segment, topic_ids):
+    """kind -> how many subscribed contacts in ``segment`` are opted in."""
+    counts = dict.fromkeys(topic_ids, 0)
+    for c in client.contacts(segment):
+        if c.get("unsubscribed"):
+            continue
+        cur = client.contact_topics(c["id"])
+        for kind, tid in topic_ids.items():
+            counts[kind] += cur.get(tid) == "opt_in"
+    return counts
+
+
+def cmd_migrate_ko(client, segment, args):
+    ko_segment, shared, own = _ko_ids()
+    ko_contacts = client.contacts(ko_segment)
+    default_ids = {c["id"] for c in client.contacts(segment)}
+    current = {c["id"]: client.contact_topics(c["id"]) for c in ko_contacts if not c.get("unsubscribed")}
+    before = {k: sum(current[i].get(shared[k]) == "opt_in" for i in current) for k in ("daily", "weekly")}
+    steps = resend_topics.plan_segment_to_topics("ko", ko_contacts, default_ids, current, shared, own)
+    both = sum(1 for s in steps if not s["join_default"])
+    print(f"korean segment: {len(ko_contacts)} contacts, {len(steps)} subscribed, {both} also in the default segment")
+    print(f"korean sends today reach: daily={before['daily']} weekly={before['weekly']}")
+    if not args.apply:
+        print("dry run; run with apply to migrate")
+        return
+    for s in steps:
+        # Own topics first, then the segment, then the shared opt-outs: a step
+        # cut short never leaves a reader receiving nothing it chose.
+        client.set_contact_topics(s["id"], {own[k]: s["topics"][own[k]] for k in ("daily", "weekly")})
+        if s["join_default"]:
+            client.add_to_segment(s["id"], segment)
+            client.set_contact_topics(s["id"], {shared[k]: "opt_out" for k in ("daily", "weekly")})
+        if s["mark"]:
+            client.set_properties(s["id"], {"edition": s["mark"]})
+    after = _recipients(client, segment, own)
+    print(f"migrated {len(steps)}; korean topics in the default segment reach: daily={after['daily']} weekly={after['weekly']}")
+    if after != before:
+        sys.exit("ABORT CHECK: the Korean topics do not reach the same readers as before; keep EMAIL_SEGMENT_ID_KO set")
+    print("counts match. Next: unset EMAIL_SEGMENT_ID_KO in GitHub and the worker.")
+
+
+def cmd_rollback_ko(client, segment, args):
+    ko_segment, shared, own = _ko_ids()
+    ko_contacts = client.contacts(ko_segment)
+    marks, current = {}, {}
+    for c in ko_contacts:
+        props = (client.contact(c["id"]).get("properties") or {})
+        edition = props.get("edition")
+        marks[c["id"]] = edition.get("value") if isinstance(edition, dict) else edition
+        if marks[c["id"]] == "ko":
+            current[c["id"]] = client.contact_topics(c["id"])
+    steps = resend_topics.plan_rollback("ko", ko_contacts, marks, current, shared, own)
+    print(f"rollback: {len(steps)} migrated Korean readers")
+    if not args.apply:
+        print("dry run; run with apply to roll back")
+        return
+    for s in steps:
+        client.set_contact_topics(s["id"], s["topics"])
+        client.remove_from_segment(s["id"], segment)
+    print("rolled back. Set EMAIL_SEGMENT_ID_KO again in GitHub and the worker.")
+
+
 def cmd_cleanup(client, segment, args):
     for email in test_addresses(args.edition):
         r = client.call("DELETE", f"/contacts/{email}")
@@ -179,7 +260,7 @@ def cmd_cleanup(client, segment, args):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["audit", "setup", "reconcile", "test-send", "cleanup"])
+    ap.add_argument("action", choices=["audit", "setup", "reconcile", "test-send", "cleanup", "migrate-ko", "rollback-ko"])
     ap.add_argument("--edition", choices=sorted(EDITION_TOPICS), default="ru")
     ap.add_argument("--apply", action="store_true", help="write (reconcile) or send (test-send)")
     args = ap.parse_args()
@@ -189,7 +270,8 @@ def main() -> int:
         sys.exit("EMAIL_API_KEY and EMAIL_SEGMENT_ID are required")
     client = resend_topics.Resend(key)
     {"audit": cmd_audit, "setup": cmd_setup, "reconcile": cmd_reconcile,
-     "test-send": cmd_test_send, "cleanup": cmd_cleanup}[args.action](client, segment, args)
+     "test-send": cmd_test_send, "cleanup": cmd_cleanup,
+     "migrate-ko": cmd_migrate_ko, "rollback-ko": cmd_rollback_ko}[args.action](client, segment, args)
     return 0
 
 

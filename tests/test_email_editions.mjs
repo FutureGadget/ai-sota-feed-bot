@@ -38,7 +38,7 @@ function receives(plan, route) {
   return !choice || choice.subscription !== 'opt_out';
 }
 
-for (const envName of ['ru_routed', 'ru_and_us_routed', 'ru_own_segment_wins', 'today']) {
+for (const envName of ['ru_routed', 'ru_and_us_routed', 'ru_own_segment_wins', 'ko_routed', 'today']) {
   test(`${envName}: every signup gets its own edition and no other`, () => {
     const env = FIXTURE.envs[envName];
     for (const [locale, slot] of editions()) {

@@ -61,6 +61,26 @@ class Resend:
         """topic id -> 'opt_in' / 'opt_out' for the choices Resend reports."""
         return {t["id"]: t.get("subscription", "") for t in self._pages(f"/contacts/{contact_id}/topics")}
 
+    def contact(self, contact_id: str) -> dict:
+        r = self.call("GET", f"/contacts/{contact_id}")
+        r.raise_for_status()
+        return r.json()
+
+    def add_to_segment(self, contact_id: str, segment_id: str) -> None:
+        r = self.call("POST", f"/contacts/{contact_id}/segments/{segment_id}")
+        if not r.ok and r.status_code not in (409, 422):
+            raise RuntimeError(f"resend add to segment failed: {r.status_code} {r.text[:200]}")
+
+    def remove_from_segment(self, contact_id: str, segment_id: str) -> None:
+        r = self.call("DELETE", f"/contacts/{contact_id}/segments/{segment_id}")
+        if not r.ok and r.status_code != 404:
+            raise RuntimeError(f"resend remove from segment failed: {r.status_code} {r.text[:200]}")
+
+    def set_properties(self, contact_id: str, properties: dict) -> None:
+        r = self.call("PATCH", f"/contacts/{contact_id}", json={"properties": properties})
+        if not r.ok:
+            raise RuntimeError(f"resend property update failed: {r.status_code} {r.text[:200]}")
+
     def set_contact_topics(self, contact_id: str, choices: dict[str, str]) -> None:
         # The HTTP API takes a bare array (the SDKs wrap it in `topics`).
         r = self.call(
@@ -97,3 +117,52 @@ def reconcile_opt_outs(
             if current.get(t) == "opt_in":
                 stats["opted_in"][t].append(contact.get("email", ""))
     return stats
+
+
+# --------------------------------------------------------------------------- #
+# Moving an own-segment edition (Korean) onto topics in the default segment
+# --------------------------------------------------------------------------- #
+def plan_segment_to_topics(
+    edition: str,
+    edition_contacts: list[dict],
+    default_ids: set[str],
+    current: dict[str, dict[str, str]],
+    shared: dict[str, str],
+    own: dict[str, str],
+) -> list[dict]:
+    """One step per subscribed contact of the edition's segment.
+
+    ``shared`` and ``own`` map kind -> topic id. The edition's own topics copy
+    the reader's shared choices (a weekly-only reader stays weekly-only). A
+    contact only in the edition's segment joins the default segment, is opted
+    out of the shared topics (so it does not also get the English send), and
+    is marked ``edition``; that mark is how ``rollback`` finds it. A contact
+    already in both segments got both editions and keeps both."""
+    steps = []
+    for c in edition_contacts:
+        if c.get("unsubscribed"):
+            continue
+        mine = current.get(c["id"], {})
+        choices = {own[k]: (mine.get(shared[k]) or "opt_in") for k in ("daily", "weekly")}
+        both = c["id"] in default_ids
+        if not both:
+            choices.update({shared[k]: "opt_out" for k in ("daily", "weekly")})
+        steps.append({"id": c["id"], "email": c.get("email", ""), "join_default": not both,
+                      "topics": choices, "mark": None if both else edition})
+    return steps
+
+
+def plan_rollback(edition: str, edition_contacts: list[dict], marks: dict[str, str],
+                  current: dict[str, dict[str, str]], shared: dict[str, str], own: dict[str, str]) -> list[dict]:
+    """Undo ``plan_segment_to_topics`` for the contacts it marked: their shared
+    choices come back from the edition's topics, and they leave the default
+    segment. The edition's segment was never changed."""
+    steps = []
+    for c in edition_contacts:
+        if marks.get(c["id"]) != edition:
+            continue
+        mine = current.get(c["id"], {})
+        choices = {shared[k]: (mine.get(own[k]) or "opt_in") for k in ("daily", "weekly")}
+        steps.append({"id": c["id"], "email": c.get("email", ""), "leave_default": True, "topics": choices})
+    return steps
+

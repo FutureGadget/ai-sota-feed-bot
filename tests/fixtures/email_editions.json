@@ -41,6 +41,17 @@
       "EMAIL_TOPIC_ID_WEEKLY": "t-weekly",
       "EMAIL_TOPIC_ID_DAILY_RU": "t-daily-ru",
       "EMAIL_TOPIC_ID_WEEKLY_RU": "t-weekly-ru"
+    },
+    "ko_routed": {
+      "EMAIL_SEGMENT_ID": "seg-general",
+      "EMAIL_TOPIC_ID_DAILY": "t-daily",
+      "EMAIL_TOPIC_ID_WEEKLY": "t-weekly",
+      "EMAIL_TOPIC_ID_DAILY_KO": "t-daily-ko",
+      "EMAIL_TOPIC_ID_WEEKLY_KO": "t-weekly-ko",
+      "EMAIL_TOPIC_ID_DAILY_RU": "t-daily-ru",
+      "EMAIL_TOPIC_ID_WEEKLY_RU": "t-weekly-ru",
+      "EMAIL_TOPIC_ID_DAILY_ZH_TW": "t-daily-zh",
+      "EMAIL_TOPIC_ID_WEEKLY_ZH_TW": "t-weekly-zh"
     }
   },
   "delivery": [
@@ -199,6 +210,39 @@
       "locale": "zh-tw",
       "slot": "kst",
       "expect": null
+    },
+    {
+      "env": "ko_routed",
+      "kind": "daily",
+      "locale": "ko",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-daily-ko",
+        "routed": true
+      }
+    },
+    {
+      "env": "ko_routed",
+      "kind": "daily",
+      "locale": "en",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-daily",
+        "routed": false
+      }
+    },
+    {
+      "env": "ru_routed",
+      "kind": "daily",
+      "locale": "ko",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-ko",
+        "topic": "t-daily",
+        "routed": false
+      }
     }
   ]
 }
