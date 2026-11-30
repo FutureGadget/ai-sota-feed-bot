@@ -62,12 +62,14 @@ class Resend:
         return {t["id"]: t.get("subscription", "") for t in self._pages(f"/contacts/{contact_id}/topics")}
 
     def set_contact_topics(self, contact_id: str, choices: dict[str, str]) -> None:
+        # The HTTP API takes a bare array (the SDKs wrap it in `topics`).
         r = self.call(
             "PATCH",
             f"/contacts/{contact_id}/topics",
-            json={"topics": [{"id": t, "subscription": s} for t, s in choices.items()]},
+            json=[{"id": t, "subscription": s} for t, s in choices.items()],
         )
-        r.raise_for_status()
+        if not r.ok:
+            raise RuntimeError(f"resend topic update failed: {r.status_code} {r.text[:200]}")
 
 
 def reconcile_opt_outs(
