@@ -11490,6 +11490,22 @@
   "url": "http://arxiv.org/abs/2611.27750v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "4f8a15484f2bfa41": {
+  "first_seen": "2026-11-30T08:05:38.528407+00:00",
+  "id": "a84ec29026fff6d9",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-11-27T17:42:33+00:00",
+  "sid": "4f8a15484f2bfa41",
+  "source": "arxiv_cs_cl",
+  "summary": "Looped transformers iteratively refine token representations in the hidden space, providing a promising way for latent reasoning. However, the test-time scaling of looped transformers is limited by the overthinking issue: the performance first peaks and then drops with the growth of loop iterations. We analyse the latent dynamics and identify two potential causes for this phenomenon: 1) an excessively large update in the first loop directly leads tokens into the wrong space; 2) the persistent and stochastic late-stage drift pushes the tokens from right to wrong. To address these issues, we propose Rectifying Latent Dynamics (RLD), an explicit regulation approach comprising three components: 1) Recurrent Depth Modulator to inject recurrence depth signal and dynamically control the update magnitude according to token difficulty and loop iteration; 2) Latent Residual Rectifier to capture evolving update directions and rectify distorted traces, making the trace smoother and more coherent; 3) Update Clipping to constrain and slow down excessive latent updates and underscore step-by-step reasoning potential. With fewer than 5M trainable parameters, RLD is easy to deploy and generalizes well to multiple tasks and unseen recurrence depths. We evaluate RLD on both language and vision-language models across 18 benchmarks. Specifically, the vanilla LoopVL model suffers an 80.7% performance degradation on ChartQA when the inference depth is $2\\times$ the default depth, while RLD preserve",
+  "summary_1line": "Proposes Rectifying Latent Dynamics (RLD), a method with fewer than 5M trainable parameters that addresses performance drops in looped transformers as loop iterations increase, tested on 18 language and vision-language benchmarks.",
+  "title": "Rectifying Latent Dynamics inside Looped Transformers",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37814v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "4fae96f54c1517db": {
   "first_seen": "2026-11-24T04:08:12.510864+00:00",
   "id": "91b900623dd62216",
@@ -13832,6 +13848,22 @@
   "url": "https://github.com/renorai/renor-engine",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "5f51229e05556e41": {
+  "first_seen": "2026-11-30T08:05:38.528407+00:00",
+  "id": "a071b8069f946aa6",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-11-27T18:59:52+00:00",
+  "sid": "5f51229e05556e41",
+  "source": "arxiv_cs_ai",
+  "summary": "A robot in a household faces heterogeneous uncertainty: unknown object locations, unstated arrangement preferences, and a housemate who might move things by unclear habits. Such settings require planning that is grounded in imagination: driven not only by the observed state, but also by beliefs about task-relevant unknowns. This leads to two challenges: identifying and representing the task-relevant unknowns among the unbounded possibilities of an open world and revising them from new observations. To address these challenges, we propose BeliefAct, an LLM-based planning framework that identifies and represents task-relevant beliefs as free-form questions with probability-weighted answers, a representation that generalizes beyond a fixed set. To facilitate belief updates, it pairs each hypothesis with a test action that would settle it and the outcome expected if it holds, and updates hypothesis weights by comparing these predictions against subsequent observations. To systematically test planning under heterogeneous uncertainty, we introduce DUET-Bench, a benchmark built on BEHAVIOR-1K with eight household task families, where the initial configuration, the goal interpretation, or an external process is uncertain. On DUET-Bench, BeliefAct achieves the highest overall success rate of 86.7%, the fewest rounds at 61.4 versus 65.3-71.7 for baselines, and the lowest interaction cost of 169.7 m. Under a tighter 60-round budget, it completes 75.0% of episodes versus 65.0-67.5% for a",
+  "summary_1line": "Proposes BeliefAct, an LLM-based embodied planner that represents task-relevant unknowns as probability-weighted questions and revises them from observations, and introduces the DUET-Bench household benchmark built on BEHAVIOR-1K.",
+  "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37955v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "5f721228af3682c2": {
   "also_covered": [
    {
@@ -14220,6 +14252,22 @@
   "title": "Migrating vLLM to the LibTorch Stable ABI",
   "type": "news",
   "url": "https://vllm.ai/blog/2026-11-06-stable-abi-cuda"
+ },
+ "6132d74e6f157c55": {
+  "first_seen": "2026-11-30T08:05:38.528407+00:00",
+  "id": "3a623929f3739a87",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-11-27T16:16:13+00:00",
+  "sid": "6132d74e6f157c55",
+  "source": "arxiv_cs_lg",
+  "summary": "Long-form memory is crucial for egocentric video understanding and its applications in augmented reality and robotics, since questions often hinge on what happened, who was involved, when, and where, minutes or hours earlier. However, existing memory methods are too specialized. Episodic methods lose visual and spatial detail, while spatial methods ignore events and time. None holistically outperforms a general-purpose vision-language model (VLM), and most cannot process streaming video or require hundreds of megabytes per hour. We propose PREP, a streaming memory framework with two branches. The polymorphic branch organizes memory as an evolving tree of concepts, from one-time events to abstract routines. The predictive branch poses challenges about incoming frames, answers them from memory, and forwards the results to the polymorphic branch, which incorporates missing information or reinforces existing knowledge. Built entirely from training-free VLM agents, PREP achieves state-of-the-art results on five episodic and spatial egocentric benchmarks, runs on streaming video in real time, and uses under 1MB/hour of storage. Our analysis shows that PREP retrieves correct evidence more often than competing methods, while nodes summarizing recurring patterns improve accuracy and efficiency. Project page: http://prep.insait.ai.",
+  "summary_1line": "PREP is a training-free, streaming memory framework for long egocentric videos that pairs a concept-tree memory with a predictive question-answering branch, reporting state-of-the-art results on five benchmarks and under 1MB per hour of storage.",
+  "title": "PREP: Predictive Polymorphic Memory for Long-form Egocentric Videos",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37686v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "614daab005a9ac12": {
   "first_seen": "2026-11-06T18:08:44.318029+00:00",
@@ -18339,6 +18387,22 @@
   "type": "release",
   "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.185",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "801e263c081df471": {
+  "first_seen": "2026-11-30T08:05:38.528407+00:00",
+  "id": "99bb6545822470de",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-11-27T16:06:37+00:00",
+  "sid": "801e263c081df471",
+  "source": "arxiv_cs_cl",
+  "summary": "Skill self-evolution enables large language model (LLM) agents to accumulate reusable procedural knowledge from execution experience without updating parameters. Existing methods either consolidate this experience into a single shared Skill or maintain a library of Skills, each revised with feedback from the tasks that invoke it. Tasks sharing a Skill, however, often fail for different reasons, so each revision mixes unrelated errors and a rule that fixes one error interferes with other tasks. We argue that error categories are the natural unit for organizing and revising Skills, because failures that share an error call for the same correction. Since these errors vary across environments and only surface during execution, we propose SkillACE, which induces an adaptive error taxonomy from observed failures and pairs each category with one fine-grained Skill revised only with that category's failures. Because this pairing persists throughout evolution, the correction for each error accumulates in its own Skill. On four agentic benchmarks, SkillACE outperforms all compared baselines, improving the average score by 11.5 points over using no Skill, and its Skills transfer effectively to other LLMs. These results establish the adaptive error taxonomy as an effective unit for accumulating agent experience.",
+  "summary_1line": "Proposes SkillACE, which builds an adaptive taxonomy of error categories from agent failures and assigns each category its own Skill, reporting an 11.5-point average gain over no Skill on four agentic benchmarks.",
+  "title": "SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37670v1",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "80218825bcdc9314": {
   "content_excerpt": "Written by: Christopher Romano, Codi Starks, Garrett Mahoney, John Wolfram, Josh Murchie, K Singh, Mathew Potaczek, Mike Lombardi, Rik Dolfing Mandiant responded to multiple incidents in 2026 in which threat actors hijacked enterprise access to Large Language Models (LLMs), a tactic known as \"LLMJacking.\" Spanning a variety of cloud and LLM providers, these intrusions impacted organizations in North America, South America, and Asia Pacific across the financial services, retail, technology, and transportation sectors. Unlike the gradual resource consumption associated with cryptojacking, LLMJacking can generate large spikes in fraudulent cloud charges in a matter of hours. Across individual incidents, we observed fraudulent charges associated with resource consumption exceeding $100,000 USD in a single day, with cumulative charges at some organizations reaching $1 million USD before access was revoked. Analyzing the criminal ecosystem behind these frontline compromises, and building upon previous reporting on the growing underground market for LLM credentials, Google Threat Intelligence Group (GTIG) has identified a diverse set of financially motivated threat clusters operating out of multiple regions globally. As the LLMJacking ecosystem matures, we are also tracking a division of labor between threat actors establishing initial access to compromised environments and operators managing downstream monetization infrastructure, known as “LLM Mixers”. LLM Mixers function as illic",
@@ -35876,7 +35940,7 @@
   "published": "2026-11-24T03:16:57+00:00",
   "sid": "f8bbbb480f3e1fbb",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 67, downloads: 975.",
+  "summary": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 70, downloads: 975.",
   "summary_1line": "Tencent has posted the OmniEVIE-4B model weights on Hugging Face, tagged for feature-extraction tasks, with one like and no recorded downloads so far.",
   "title": "tencent/OmniEVIE-4B released on Hugging Face",
   "type": "release",
@@ -36311,6 +36375,18 @@
   "title": "How Standard Bank Group automates AI risk assessment for generative AI",
   "type": "news",
   "url": "https://aws.amazon.com/blogs/machine-learning/how-standard-bank-group-automates-ai-risk-assessment-for-generative-ai"
+ },
+ "fb36054c6e60982b": {
+  "first_seen": "2026-11-30T08:05:38.528407+00:00",
+  "id": "d71951f7131545ac",
+  "published": "2026-11-27T16:55:49+00:00",
+  "sid": "fb36054c6e60982b",
+  "source": "arxiv_cs_lg",
+  "summary": "Extreme low-bit post-training quantization is key to serving large-scale mixture-of-experts (MoE) language models, yet reasoning models quantized to around two bits often collapse on long-horizon reasoning tasks. We show that a major source of this collapse is not a loss of knowledge but a failure to stop reasoning. When a near-2-bit reasoning model emits the end-of-thinking token (\\texttt{ }), it almost always completes its answer, and for most methods the accuracy of such responses stays close to full precision; a large share of the remaining errors (up to 47\\% for GPTQ) come from reasoning traces that never close. We trace this termination decision to a small subset of routed experts (approximately 2\\% of all routed experts) that are consistently selected at the end-of-thinking position but are largely overlooked by standard sensitivity metrics. Building on this finding, we propose RTAQ (Reasoning-Termination-Aware Quantization), a weight-only quantization pipeline with three stages: (1) constructing a bank of activation-weighted, DP-optimal scalar codebooks for every expert and bit-width; (2) performing termination-aware bit allocation, which fixes termination experts at higher precision within the bit budget and assigns the remaining bits through knapsack optimization; and (3) applying grid-preserving recalibration, which reassigns codes using GPTQ-style error compensation and rescales expert outputs in under one second per expert. At an average bit-width of 2.0 for rout",
+  "summary_1line": "Proposes RTAQ, a weight-only quantization method for mixture-of-experts reasoning models that protects a small set of termination-related experts, reporting about 94–98% of full-precision AIME performance at 2.0 average bits.",
+  "title": "RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architectures",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37751v1"
  },
  "fb383705f2b384cb": {
   "first_seen": "2026-11-23T09:05:48.697788+00:00",
