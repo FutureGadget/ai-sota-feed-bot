@@ -30,6 +30,8 @@ class CardEntry(TypedDict):
     title: str
     summary_1line: str
     why_it_matters: str
+    brief: str  # written from the page text in the target language; "" when there was too little
+    brief_source: str  # build_localized_feed.brief_source of the text it was written from
     also_covered: list[AlsoCoveredText]
 
 

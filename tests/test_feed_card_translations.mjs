@@ -96,6 +96,18 @@ test('a card whose stored hash matches is overlaid, including also_covered title
   assert.equal(koA.source, a.source);
 });
 
+test('a stored brief rides on the overlaid card; a card without one gets none', async (t) => {
+  const { writeCards } = fixture(t);
+  const english = await invoke({ limit: '20' });
+  const a = byId(english.body, 'a');
+  const c = byId(english.body, 'c');
+  writeCards({ [A]: entryFor(a, { brief: 'KO brief a' }), [C]: entryFor(c, { brief: '' }) });
+
+  const ko = await invoke({ locale: 'ko', limit: '20' });
+  assert.equal(byId(ko.body, 'a').brief, 'KO brief a');
+  assert.equal('brief' in byId(ko.body, 'c'), false);
+});
+
 test('a stale hash is ignored and the card stays English, marked untranslated', async (t) => {
   const { writeCards } = fixture(t);
   const english = await invoke({ limit: '20' });

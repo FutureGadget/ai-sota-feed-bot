@@ -10,6 +10,11 @@ on:
         description: "Brief cards to translate"
         default: "20"
         type: string
+      locale:
+        description: "Language to preview"
+        type: choice
+        options: [ko, ru, zh-tw]
+        default: ko
 
 permissions:
   id-token: write
@@ -43,4 +48,5 @@ jobs:
       - name: Preview Claude translations
         env:
           INPUT_LIMIT: ${{ inputs.limit || '20' }}
-        run: .venv/bin/python scripts/translation_preview.py --limit "$INPUT_LIMIT"
+          INPUT_LOCALE: ${{ inputs.locale || 'ko' }}
+        run: .venv/bin/python scripts/translation_preview.py --limit "$INPUT_LIMIT" --locale "$INPUT_LOCALE"

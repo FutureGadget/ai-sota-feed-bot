@@ -165,6 +165,8 @@ class ItemJobTest(unittest.TestCase):
                 "title": "한국어 제목",
                 "summary_1line": "한국어 요약",
                 "why_it_matters": "한국어 이유",
+                "brief": "",
+                "brief_source": "",
                 "also_covered": [{"url": "https://other.example/story", "title": "다른 보도"}],
             },
         )
@@ -270,9 +272,54 @@ class BuildLocalizedFeedTest(unittest.TestCase):
                 "title": f"{PREFIX}Title 0",
                 "summary_1line": f"{PREFIX}Summary 0.",
                 "why_it_matters": f"{PREFIX}Why it matters 0.",
+                "brief": "",
+                "brief_source": "",
                 "also_covered": [{"url": "https://o.example/0", "title": f"{PREFIX}Other 0"}],
             },
         )
+
+    def test_a_card_with_page_text_gets_a_brief_in_the_same_call(self) -> None:
+        page = "The article body says many specific things. " * 20
+        self._run_main([_mk_item(0, content_excerpt=page)])
+
+        (fields,) = self.client.requested
+        self.assertEqual(fields[translator.BRIEF], translator.BRIEF_REQUEST)
+        card = self._store()["cards"]["https://example.com/post-0"]
+        self.assertEqual(card["brief"], PREFIX + translator.BRIEF_REQUEST)
+        self.assertEqual(card["brief_source"], localized.brief_source(_mk_item(0, content_excerpt=page)))
+
+    def test_short_page_text_gets_no_brief(self) -> None:
+        self._run_main([_mk_item(0, content_excerpt="Too short to brief.")])
+        (fields,) = self.client.requested
+        self.assertNotIn(translator.BRIEF, fields)
+        self.assertEqual(self._store()["cards"]["https://example.com/post-0"]["brief"], "")
+
+    def test_a_brief_is_written_once_and_again_only_when_the_page_text_changes(self) -> None:
+        page = "The article body says many specific things. " * 20
+        items = [_mk_item(0, content_excerpt=page), _mk_item(1, content_excerpt=page + "x")]
+        self._run_main(items)
+        again = EchoClient()
+        self._run_main(items, client=again)
+        self.assertEqual(again.calls, [])
+
+        items[1] = _mk_item(1, content_excerpt=page + "A new paragraph arrived.")
+        third = EchoClient()
+        self._run_main(items, client=third)
+        self.assertEqual([r["title"] for r in third.requested], ["Title 1"])
+
+    def test_cards_translated_before_briefs_existed_are_backfilled(self) -> None:
+        page = "The article body says many specific things. " * 20
+        item = _mk_item(0, content_excerpt=page)
+        self._run_main([item])
+        store = self._store()
+        entry = store["cards"][item["url"]]
+        del entry["brief"], entry["brief_source"]
+        self.store_path.write_text(json.dumps(store))
+
+        again = EchoClient()
+        self._run_main([item], client=again)
+        self.assertEqual(len(again.calls), 1)
+        self.assertTrue(self._store()["cards"][item["url"]]["brief"])
 
     def test_a_card_listed_twice_is_translated_once(self) -> None:
         self._run_main([_mk_item(0), _mk_item(1), _mk_item(0)])

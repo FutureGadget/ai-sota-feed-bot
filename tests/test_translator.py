@@ -66,6 +66,24 @@ class TranslateTest(unittest.TestCase):
         self.assertEqual(res.fields, {"title": "에이전트 공개", "summary": "요약"})
         self.assertEqual(len(client.calls), 1)
 
+    def test_a_brief_job_asks_for_the_brief_and_returns_it(self):
+        client = FakeClient(reply({"title": "제목", tr.BRIEF: "기사 요약입니다."}))
+        job = tr.Job("k", {"title": "Title"}, "The article body.", brief=True)
+        [res] = tr.translate([job], "ko", "feed", client=client)
+        self.assertEqual(res.fields, {"title": "제목", tr.BRIEF: "기사 요약입니다."})
+        self.assertIn(tr.BRIEF_REQUEST, client.user_text)
+        self.assertIn('"brief"', client.calls[0]["system"][0]["text"])
+
+    def test_a_brief_needs_context_and_is_written_even_when_no_field_needs_translating(self):
+        nothing = FakeClient()
+        [res] = tr.translate([tr.Job("k", {"title": "제목"}, "", brief=True)], "ko", "feed", client=nothing)
+        self.assertEqual(nothing.calls, [])
+        self.assertEqual(res.fields, {"title": "제목"})
+
+        client = FakeClient(reply({tr.BRIEF: "요약."}))
+        [res] = tr.translate([tr.Job("k", {"title": "제목"}, "Body.", brief=True)], "ko", "feed", client=client)
+        self.assertEqual(res.fields, {"title": "제목", tr.BRIEF: "요약."})
+
     def test_accepts_a_fenced_json_reply(self):
         client = FakeClient(reply('```json\n{"title": "제목"}\n```'))
         [res] = tr.translate([tr.Job("k", {"title": "Title"})], "ko", "feed", client=client)
