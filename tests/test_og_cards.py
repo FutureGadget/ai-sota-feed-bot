@@ -138,3 +138,43 @@ class InstallPillowTest(unittest.TestCase):
         with mock.patch.object(og_cards, "HAVE_PIL", False), \
              mock.patch.object(og_cards.subprocess, "run", return_value=mock.Mock(returncode=1)):
             self.assertFalse(og_cards.install_pillow())
+
+
+class ChineseWrapTest(unittest.TestCase):
+    """Chinese has no spaces: it wraps between characters but keeps Latin
+    names and numbers whole, and never inserts spaces between letters."""
+
+    class Draw:
+        def textlength(self, text, font=None):
+            return 10 * len(text)
+
+    def test_wraps_between_characters_and_keeps_names_whole(self):
+        import og_cards
+
+        lines = og_cards.wrap(self.Draw(), "Google 推出 Gemini 4 Neon，在智慧指數排名第三", None, 120, 4)
+        self.assertEqual("".join(lines).replace(" ", ""), "Google推出Gemini4Neon，在智慧指數排名第三")
+        for line in lines:
+            self.assertNotIn("G o", line)
+            self.assertLessEqual(len(line), 12)
+        self.assertTrue(any("Gemini" in line for line in lines))
+
+    def test_han_text_uses_a_chinese_font_and_hangul_the_korean_one(self):
+        import og_cards
+
+        with mock.patch.object(og_cards, "_load_font", side_effect=lambda c, s: c) as load:
+            self.assertIs(og_cards.face("display", 40, "推出新模型"), og_cards.ZH_BOLD_FONTS)
+            self.assertIs(og_cards.face("display", 40, "새 모델 공개"), og_cards.CJK_BOLD_FONTS)
+            self.assertEqual(load.call_count, 2)
+
+
+class ChineseFontMissingTest(unittest.TestCase):
+    def test_a_chinese_card_is_not_drawn_without_a_chinese_font(self):
+        import og_cards
+
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.object(og_cards, "OG_DIR", Path(tmp)), \
+             mock.patch.object(og_cards, "zh_font_available", return_value=False), \
+             mock.patch.object(og_cards, "_render_card") as render_card:
+            self.assertEqual(og_cards.ensure("daily", "2026-11-29", kicker="Traditional Chinese daily brief",
+                                             title="AI 每日回顧", stats="9 則", locale="zh-tw"), "")
+            render_card.assert_not_called()

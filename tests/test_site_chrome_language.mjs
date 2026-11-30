@@ -37,3 +37,10 @@ test('an English page shows the KO link only to a reader whose browser prefers K
   assert.deepEqual(runChrome({ links: ['ko'], languages: ['en-US', 'en'], ui }), { ko: false });
   assert.deepEqual(runChrome({ links: ['ko'], languages: ['en-US', 'ko-KR'], ui }), { ko: true });
 });
+
+test('a region language link matches the browser by language and region, not simplified Chinese', () => {
+  const ui = { locale: 'en', defaultLocale: 'en' };
+  assert.deepEqual(runChrome({ links: ['zh-tw'], languages: ['zh-TW'], ui }), { 'zh-tw': true });
+  assert.deepEqual(runChrome({ links: ['zh-tw'], languages: ['zh-Hant-TW'], ui }), { 'zh-tw': true });
+  assert.deepEqual(runChrome({ links: ['zh-tw'], languages: ['zh-CN', 'zh'], ui }), { 'zh-tw': false });
+});

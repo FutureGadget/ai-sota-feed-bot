@@ -1126,6 +1126,38 @@ RECAP_COPY = {
         "weekly_range": "{week} · просмотрено статей: {total}",
         "focus_items": "материалов: {n}",
     },
+    "zh-tw": {
+        "h1_daily": "AI 每日回顧",
+        "h1_weekly": "AI 每週回顧",
+        "archive_day": "日期",
+        "archive_week": "週",
+        "daily_kicker": "讀得完的每日簡報",
+        "daily_route": "從上讀到下，讀完就結束",
+        "counts": "{total} 篇文章 · {cats} 個類別",
+        "tldr_daily": "30 秒摘要",
+        "tldr_weekly": "本週訊號",
+        "items": "{n} 則",
+        "item": "{n} 則",
+        "details": "詳細",
+        "detailed": "完整",
+        "scan": "瀏覽",
+        "expand": "展開",
+        "collapse": "收合",
+        "video_label": "想用看的？",
+        "video_meta": "{meta}。按下播放後才從 YouTube 載入。",
+        "video_in": "{blurb} · {duration}",
+        "video_lang": "英文",
+        "video_daily": ("每日解說影片", "今天的新聞如何串起來"),
+        "video_weekly": ("每週解說影片", "本週的新聞如何互相關聯"),
+        "finish_daily": "這一期讀完了",
+        "finish_weekly": "把這一週整理成趨勢",
+        "cta_daily": ("明天直接寄到信箱？", "讀得完的每日簡報與每週回顧。", "訂閱電子報 →"),
+        "cta_weekly": ("用 email 接收下週回顧。", "每天也有讀得完的每日簡報。", "訂閱電子報 →"),
+        "weekly_kicker": "每週趨勢報告",
+        "weekly_title": "本週影響 AI 的 {n} 個轉變",
+        "weekly_range": "{week} · 檢閱 {total} 篇文章",
+        "focus_items": "{n} 則",
+    },
 }
 
 
@@ -1518,6 +1550,7 @@ FOOTER_COPY = {
     "en": ("Built from the AI SOTA feed. Each item links to its original source.", "Email digest"),
     "ko": ("AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다.", "이메일 다이제스트"),
     "ru": ("Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник.", "Email-рассылка"),
+    "zh-tw": ("由 AI SOTA 動態整理而成，每一則都連到原始來源。", "電子報"),
 }
 
 

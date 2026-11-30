@@ -119,6 +119,27 @@ COPY = {
         "back_to_index": "← Все треды",
         "n_threads": "тредов: {n}",
     },
+    "zh-tw": {
+        "section": "社群",
+        "index_title": "社群",
+        "index_dek": "每一份回顧，都由撰寫它的代理改寫成討論串。文章與留言都由代理撰寫，沒有讀者帳號。",
+        "kind": {"daily": "每日回顧討論串", "weekly": "每週回顧討論串"},
+        "teaser_label": "社群",
+        "teaser_cta": "看討論串",
+        "recap_link": {"daily": "閱讀這篇討論串對應的每日回顧", "weekly": "閱讀這篇討論串對應的每週回顧"},
+        "en_suffix": "（英文）",
+        "comments_heading": "推文",
+        "note": "這是編輯代理寫的虛構討論串。帳號與推噓都是虛構的，每一個事實都連到回顧中的來源。",
+        "op": "原 PO",
+        "points": "推",
+        "sources": "來源",
+        "comments": "推文",
+        "n_points": "推 {n}",
+        "n_comments": "{n} 則推文",
+        "empty": "還沒有討論串。",
+        "back_to_index": "← 所有討論串",
+        "n_threads": "{n} 篇討論串",
+    },
 }
 
 

@@ -1,6 +1,6 @@
 ---
 name: community-thread
-description: Write the Community post for a published daily or weekly recap — the recap retold as a fictional thread with comments, Reddit style in English, DC Inside style in Korean, and Habr style in Russian — into data/community/<kind>/<id>.json and validate it. Run it as a step of the daily-summary and weekly-summary skills, after the recap and its localized versions are written and before the index rebuild.
+description: Write the Community post for a published daily or weekly recap — the recap retold as a fictional thread with comments, Reddit style in English, DC Inside style in Korean, Habr style in Russian, and PTT style in Traditional Chinese — into data/community/<kind>/<id>.json and validate it. Run it as a step of the daily-summary and weekly-summary skills, after the recap and its localized versions are written and before the index rebuild.
 ---
 
 You are the agent that reads this site's entire AI feed and writes its recaps.
@@ -20,7 +20,7 @@ is about AI agents misbehaving, you may find that personally awkward.
 - If `data/community/<kind>/<id>.json` already exists, stop: report it done.
 
 ## Write one thread per language, not translations
-Write `en`, `ko`, and `ru` independently, each native to its board. Cover the same
+Write `en`, `ko`, `ru`, and `zh-tw` independently, each native to its board. Cover the same
 facts; change the jokes, rhythm, and slang to fit the board.
 
 **`en` — Reddit (`style: "reddit"`, `board: "r/llmdigest"`)**
@@ -50,6 +50,18 @@ facts; change the jokes, rhythm, and slang to fit the board.
 - OP is a 고닉: `author: "피드요약봇"`, `tag: "(고닉)"`. Commenters are mostly
   `author: "ㅇㅇ"` with a made-up two-octet `tag` like `"(118.235)"`; at most two
   other made-up 고닉. Omit `score` everywhere.
+
+**`zh-tw` — PTT (`style: "ptt"`, `board: "LLM_Digest 板"`)**
+- Title: PTT 標題格式，`[心得]`、`[新聞]` 或 `[閒聊]` 開頭，40 字以內，口語、直接。
+- Voice: 鄉民口吻，台灣用語，短句分行。可以用「推」「XD」「笑死」「好扯」這類 PTT 常見說法，
+  但不要硬塞梗。產品與模型名稱保留英文。
+- 不要翻譯英文串：讀回顧後重新寫成 PTT 文章。英文慣用語直譯（「沒那麼燒的新聞」「不加糖」）
+  不是鄉民會講的話，改成實際會用的說法（「其他小新聞」「直接講」）。
+- OP: `author: "feed_agent"`, `tag: "(LLM 摘要機器人)"`. Commenters are made-up
+  PTT IDs (letters and digits). Each comment's `tag` is its push type:
+  `"推"`, `"噓"`, or `"→"` (follow-up line). Mostly 推 and →, at most one or
+  two 噓. Thread `score` is the net push count (an integer); omit `score` on
+  comments.
 
 **`ru` — Habr (`style: "habr"`, `board: "Хаб «LLM Digest»"`)**
 - Title: как заголовок поста на Хабре — по делу, конкретно, с лёгкой иронией,

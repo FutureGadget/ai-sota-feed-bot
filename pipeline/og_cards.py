@@ -22,6 +22,7 @@ no longer renders, mirroring the static-page orphan pruning.
 
 from __future__ import annotations
 
+import re
 import io
 import subprocess
 import sys
@@ -76,6 +77,26 @@ CJK_REG_FONTS = [
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
 ]
 
+# Chinese text needs a font with Han characters, which Nanum Gothic lacks. Noto
+# Sans CJK (apt fonts-noto-cjk, installed by the workflows that render cards)
+# is a collection; face 3 is Traditional Chinese. macOS fonts are fallbacks.
+NOTO_TC_INDEX = 3
+ZH_BOLD_FONTS = [
+    ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", NOTO_TC_INDEX),
+    "/System/Library/Fonts/PingFang.ttc",
+    "/System/Library/Fonts/STHeiti Medium.ttc",
+]
+ZH_REG_FONTS = [
+    ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", NOTO_TC_INDEX),
+    "/System/Library/Fonts/PingFang.ttc",
+    "/System/Library/Fonts/STHeiti Light.ttc",
+]
+_HANGUL = re.compile(r"[\uac00-\ud7a3\u1100-\u11ff\u3130-\u318f]")
+# One wrap unit in text without spaces: a single CJK character or punctuation
+# mark, a run of other non-space characters (a Latin name, a number), or spaces.
+_CJK_CLASS = "\u2e80-\u9fff\uac00-\ud7af\u3000-\u303f\uff00-\uffef"
+_WRAP_TOKEN = re.compile(rf"[{_CJK_CLASS}]|[^\s{_CJK_CLASS}]+|\s+")
+
 # Cards registered by ensure() this run; prune() keeps exactly these.
 _keep: set[str] = set()
 
@@ -100,11 +121,17 @@ def fonts_available() -> bool:
     return HAVE_PIL and all(p.exists() for p in (DISPLAY_FONT, TEXT_FONT, MONO_FONT))
 
 
+def zh_font_available() -> bool:
+    return any(Path(c[0] if isinstance(c, tuple) else c).exists() for c in ZH_BOLD_FONTS)
+
+
 def _load_font(candidates, size: int):
-    for path in candidates:
+    """The first candidate that loads; a candidate is a path or (path, face index)."""
+    for candidate in candidates:
+        path, index = candidate if isinstance(candidate, tuple) else (candidate, 0)
         if Path(path).exists():
             try:
-                return ImageFont.truetype(str(path), size)
+                return ImageFont.truetype(str(path), size, index=index)
             except OSError:
                 continue
     return ImageFont.load_default()
@@ -116,9 +143,11 @@ def _needs_cjk_font(*values: str) -> bool:
 
 def face(kind: str, size: int, text: str = ""):
     """Geist for Latin text ("display" semibold, "text" regular, "mono");
-    a Korean sans when the text needs one."""
+    a Korean sans for Hangul, a Traditional Chinese sans for other CJK text."""
     if _needs_cjk_font(text):
-        return _load_font(CJK_BOLD_FONTS if kind == "display" else CJK_REG_FONTS, size)
+        if _HANGUL.search(text):
+            return _load_font(CJK_BOLD_FONTS if kind == "display" else CJK_REG_FONTS, size)
+        return _load_font(ZH_BOLD_FONTS if kind == "display" else ZH_REG_FONTS, size)
     path = {"display": DISPLAY_FONT, "mono": MONO_FONT}.get(kind, TEXT_FONT)
     return _load_font([path], size)
 
@@ -145,16 +174,21 @@ def brand_mark(d, x: int, y: int, size: int) -> None:
 
 
 def wrap(d, text: str, font, max_w: int, max_lines: int) -> list[str]:
-    """Greedy word wrap; CJK text without spaces wraps by character."""
+    """Greedy word wrap. CJK text without spaces wraps between characters,
+    keeping Latin names and numbers whole."""
     words = text.split()
-    if _needs_cjk_font(text) and any(d.textlength(w, font=font) > max_w for w in words):
-        words = list(text)
+    by_char = _needs_cjk_font(text) and any(d.textlength(w, font=font) > max_w for w in words)
+    if by_char:
+        words = _WRAP_TOKEN.findall(text)
     lines: list[str] = []
     cur = ""
     overflow = False
     for word in words:
-        sep = "" if len(word) == 1 and _needs_cjk_font(word) else " "
-        trial = (cur + sep + word).strip() if cur else word
+        if by_char and word.isspace():
+            if cur:
+                cur += " "
+            continue
+        trial = (cur + word if by_char else cur + " " + word).strip() if cur else word
         if d.textlength(trial, font=font) > max_w and cur:
             lines.append(cur)
             cur = word
@@ -241,7 +275,13 @@ def ensure(
     name = f"{kind}-{ident}{locale_suffix}.png"
     path = OG_DIR / name
     _keep.add(name)
-    if fonts_available():
+    texts = (kicker, title, stats, dateline, dek)
+    needs_zh = any(_needs_cjk_font(t) and not _HANGUL.search(t) for t in texts if t)
+    if needs_zh and not zh_font_available():
+        # Drawing Chinese without a Han font gives empty boxes; keep the
+        # committed card (or the default one) until a run with the font.
+        print(f"og_card_skipped=true name={name} reason=no_chinese_font")
+    elif fonts_available():
         data = _render_card(kicker, title, stats, dateline=dateline, dek=dek)
         if not path.exists() or path.read_bytes() != data:
             OG_DIR.mkdir(parents=True, exist_ok=True)
