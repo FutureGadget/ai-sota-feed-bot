@@ -1043,7 +1043,6 @@ RECAP_COPY = {
         "items": "{n} items",
         "item": "{n} item",
         "details": "Details",
-        "translate": "Translate",
         "detailed": "Detailed",
         "scan": "Scan",
         "expand": "Expand",
@@ -1076,7 +1075,6 @@ RECAP_COPY = {
         "items": "{n}건",
         "item": "{n}건",
         "details": "자세히",
-        "translate": "번역해서 읽기",
         "detailed": "전체 보기",
         "scan": "훑어보기",
         "expand": "펼치기",
@@ -1109,7 +1107,6 @@ RECAP_COPY = {
         "items": "материалов: {n}",
         "item": "материалов: {n}",
         "details": "Подробнее",
-        "translate": "Перевести",
         "detailed": "Подробно",
         "scan": "Кратко",
         "expand": "Развернуть",
@@ -1142,7 +1139,6 @@ RECAP_COPY = {
         "items": "{n} 則",
         "item": "{n} 則",
         "details": "詳細",
-        "translate": "翻譯閱讀",
         "detailed": "完整",
         "scan": "瀏覽",
         "expand": "展開",
@@ -1306,13 +1302,6 @@ def render_categories(
                 if story_sids and sid in story_sids
                 else ""
             )
-            translate_href = locales.translate_url(locale, href) if href != "#" else None
-            translate_link = (
-                f'<a class="badge badge-link" href="{escape(translate_href)}" target="_blank" '
-                f'rel="noopener" data-track="recap-translate">{escape(copy["translate"])}</a>'
-                if translate_href
-                else ""
-            )
             toggle_btn = ""
             if track == "weekly-link":
                 toggle_btn = (
@@ -1342,7 +1331,7 @@ def render_categories(
                 '<article>'
                 f'<h3><a href="{escape(href)}" target="_blank" rel="noopener" data-track="{track}">'
                 f'{escape(squeeze(a.get("title")) or "Untitled")}</a></h3>'
-                f'<div class="art-meta">{src_badge}{pub_badge}{detail_link}{translate_link}{toggle_btn}</div>'
+                f'<div class="art-meta">{src_badge}{pub_badge}{detail_link}{toggle_btn}</div>'
                 f"{summary}{takeaway}</article>"
             )
         n = len(arts)

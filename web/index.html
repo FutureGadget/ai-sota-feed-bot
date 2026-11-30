@@ -42,7 +42,6 @@
     window.UI = {
       "locale": "en",
       "defaultLocale": "en",
-      "translateLink": null,
       "strings": {
         "badge.paper": "Paper",
         "badge.release": "Release",
@@ -72,8 +71,6 @@
         "card.shareTitle": "Share",
         "card.storylineBadge": "📈 Developing · day {day}",
         "card.storylineTitle": "Day {day} of a developing storyline: {label} — {items} items from {sources} sources. Tap to see the whole thread.",
-        "card.translate": "Translate",
-        "card.translateTitle": "Open the article machine-translated",
         "card.trendBadge": "🔥 {n} sources",
         "card.trendTitle": "Covered by {n} sources",
         "card.unsave": "Remove from saved",
@@ -819,13 +816,6 @@
       color: var(--muted);
       background: transparent;
     }
-    .card-translate {
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .card-translate:hover { color: var(--fg); }
     a.badge-storyline {
       text-decoration: none;
       cursor: pointer;
@@ -3827,16 +3817,6 @@
       };
     }
 
-    // Localized editions with a page translator link each story through it,
-    // so a reader can open the article itself in their language.
-    function translateLink(it, itemId) {
-      const template = window.UI && window.UI.translateLink;
-      const url = String(it.url || '');
-      if (!template || !/^https?:\/\//i.test(url)) return '';
-      const href = template.replace('{url}', encodeURIComponent(url));
-      return `<a class="card-translate" href="${esc(href)}" target="_blank" rel="noopener" data-track="item-translate" data-item-id="${itemId}" title="${esc(t('card.translateTitle'))}">${esc(t('card.translate'))}</a>`;
-    }
-
     function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '' } = {}) {
       const key = itemKey(it);
       const rawTitle = String(it.title || t('card.untitled'));
@@ -3935,7 +3915,6 @@
               ${languageTag}
               ${isNew ? `<span class="badge badge-new">${esc(t('card.new'))}</span>` : ''}
               ${storylineBadge}
-              ${translateLink(it, itemId)}
             </div>
             <div class="card-actions">
               <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}">${saved ? '★' : '☆'}</button>

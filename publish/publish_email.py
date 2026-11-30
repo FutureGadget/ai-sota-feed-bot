@@ -128,7 +128,6 @@ EMAIL_COPY = {
         "share_subject": "Worth a read: {title}",
         "share_body": "Today's AI brief from LLM Digest: {url}\n\nGet it by email: {sub}",
         "more_in_theme": "Also in this theme",
-        "translate": "Translate",
         "switch_to": "Get this email in English",
         "switch_time_us": "Get it in the US morning instead (11:30 UTC)",
         "switch_time_kst": "Get it at 8:00 Seoul time instead (23:00 UTC)",
@@ -181,7 +180,6 @@ EMAIL_COPY = {
         "share_subject": "읽어볼 만한 AI 브리프: {title}",
         "share_body": "LLM Digest의 오늘 AI 브리프: {url}\n\n이메일로 받기: {sub}",
         "more_in_theme": "이 테마의 다른 소식",
-        "translate": "번역해서 읽기",
         "switch_to": "이 메일을 한국어로 받기",
         "preheader_tail": " — 읽고 나면 끝.",
         "more": " · 외 {n}건",
@@ -232,7 +230,6 @@ EMAIL_COPY = {
         "share_subject": "Стоит прочитать: {title}",
         "share_body": "Сегодняшняя сводка по ИИ от LLM Digest: {url}\n\nПодписаться на рассылку: {sub}",
         "more_in_theme": "Ещё по этой теме",
-        "translate": "Перевести",
         "switch_to": "Получать это письмо на русском",
         "preheader_tail": " — и вы в курсе.",
         "more": " · и ещё {n}",
@@ -283,7 +280,6 @@ EMAIL_COPY = {
         "share_subject": "值得一讀：{title}",
         "share_body": "LLM Digest 今天的 AI 簡報：{url}\n\n用 email 訂閱：{sub}",
         "more_in_theme": "這個主題的其他新聞",
-        "translate": "翻譯閱讀",
         "switch_to": "以繁體中文接收這封信",
         "preheader_tail": " — 讀完就跟上了。",
         "more": " · 另有 {n} 則",
@@ -527,18 +523,6 @@ def ensure_reader_id_property(api_key: str) -> bool:
     except Exception as e:  # noqa: BLE001 — optional attribution, never fatal
         print(f"email_reader_id_property_unavailable=true error={type(e).__name__}")
         return False
-
-
-def translate_link(url: str, locale: str) -> str:
-    """A " · Translate" link that opens the article machine-translated into
-    the edition's language; empty when the edition has no translator."""
-    href = locales.translate_url(locale, url or "")
-    if not href:
-        return ""
-    return (
-        f' · <a href="{html.escape(href)}" style="color:#0969da;text-decoration:none">'
-        f'{_t(locale, "translate")}</a>'
-    )
 
 
 def feedback_links(cfg: dict, url: str, locale: str = "en", short: bool = False) -> str:
@@ -1039,7 +1023,7 @@ def render_daily(
                     f'<div style="font-size:17px;font-weight:600;line-height:1.35">'
                     f'<a href="{link}" style="color:#111;text-decoration:none">{title}</a></div>'
                     + (f'<div style="font-size:15px;line-height:1.5;color:#444;margin-top:4px">{asum}</div>' if asum else "")
-                    + f'<div style="font-size:13px;color:#888;margin-top:5px">{src}{translate_link(url, locale)}{feedback_links(cfg, url, locale)}</div>'
+                    + f'<div style="font-size:13px;color:#888;margin-top:5px">{src}{feedback_links(cfg, url, locale)}</div>'
                     + "</td></tr>"
                 )
                 continue
@@ -1051,7 +1035,7 @@ def render_daily(
             arts.append(
                 '<tr><td style="padding:7px 0;border-bottom:1px solid #eee">'
                 f'<a href="{link}" style="font-size:16px;font-weight:600;line-height:1.35;color:#111;text-decoration:none">{title}</a>'
-                f'<div style="font-size:13px;color:#888;margin-top:2px">{src}{translate_link(url, locale)}{feedback_links(cfg, url, locale, short=True)}</div>'
+                f'<div style="font-size:13px;color:#888;margin-top:2px">{src}{feedback_links(cfg, url, locale, short=True)}</div>'
                 "</td></tr>"
             )
         article_count = len(raw_articles)
@@ -1248,7 +1232,7 @@ def render_weekly(
             arts.append(
                 f'<li style="margin:5px 0;font-size:15px;line-height:1.4">'
                 f'<a href="{html.escape(story_url(cfg, url) + "&utm_content=story")}" style="color:#111;text-decoration:none">{t}</a>'
-                f' <span style="color:#999">· {src}{translate_link(url, locale)}</span></li>'
+                f' <span style="color:#999">· {src}</span></li>'
             )
         cat_html.append(
             f'<div style="margin:14px 0"><div style="font-size:17px;font-weight:600">{html.escape(c.get("name",""))}</div>'
