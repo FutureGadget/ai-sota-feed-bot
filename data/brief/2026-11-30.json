@@ -1,34 +1,34 @@
 {
  "date": "2026-11-30",
  "diagnostics": {
-  "admitted": 4,
-  "candidates": 570,
+  "admitted": 1,
+  "candidates": 575,
   "duplicate_url": 1,
-  "items": 47,
-  "keeps": 329,
-  "new": 4,
-  "off_topic": 75,
-  "prior_story": 41,
+  "items": 48,
+  "keeps": 331,
+  "new": 1,
+  "off_topic": 76,
+  "prior_story": 42,
   "rejected_gate": {
    "insufficient_evidence": 11,
-   "judge_drop": 25,
-   "off_topic": 75,
+   "judge_drop": 26,
+   "off_topic": 76,
    "score_low": 110
   },
   "rejected_quota": {
    "role_quota": 183,
    "source_quota": 8
   },
-  "releases": 22,
-  "reviews": 130,
+  "releases": 23,
+  "reviews": 131,
   "role_counts": {
-   "community": 4
+   "first_party": 1
   },
   "run_candidates": 140,
-  "stale_story": 69,
-  "stories": 349,
+  "stale_story": 70,
+  "stories": 352,
   "unjudged": 12,
-  "updated": 2,
+  "updated": 4,
   "written": true
  },
  "items": {
@@ -268,6 +268,55 @@
    "utility": 0.9255,
    "utility_basis": "judge",
    "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
+  "story|title:autofa towards targeted ai improvement": {
+   "admission_rank": 48,
+   "admitted_at": "2026-11-30T14:07:16.426931+00:00",
+   "also_covered": [],
+   "content_excerpt": "An evaluation score tells us how often a model fails, but not how or why . A failed task looks the same in aggregate metrics whether the model misinterpreted an image, exploited a shortcut in the evaluation, or was penalized by an incorrect reference answer. Yet, each failure calls for a different intervention: better training data, a revised reward signal, a change to the evaluation harness, or a correction to the benchmark itself. Failure taxonomies help bridge this gap by organizing failures into a shared set of error categories. However, predefined categories often obscure distinct underlying mechanisms that require different fixes. Furthermore, as models evolve, taxonomies struggle to capture unknown novel failure modes, making it difficult to maintain a comprehensive and actionable taxonomy without continuous human oversight. In this short blog post, we show how we are approaching this challenge at NVIDIA with AutoFA: a new open-source toolkit for failure analysis , designed to move beyond aggregate scores and static taxonomies toward a more systematic understanding of how and why models fail. A failure mode is a recurring pattern in how an evaluated system fails across trajectories and, sometimes, across benchmarks. It captures a shared behavior, symptom, or mechanism, not a single bad answer or benchmark category. Two examples here make this concrete: a model answering chart questions, and a coding agent. What happened? CharXiv asks questions about charts from scientific papers. Here, the model under inspection must name the line that stays above the others. It reads the chart correctly: blue overtakes yellow, so no line stays on top, and it says so in the trace. Then, it reasons that benchmark questions usually expect a line , and names the yellow one, in all three attempts, demonstrating inability to abstain when there is truly no correct answer to the problem. Figure 1. CharXiv, Nemotron 3.5 Super VL. Quotes are from the model's reasoning. The failure mode. When the evidence gives no clean answer, the model substitutes an assumed bias from answer conventions in benchmarks : e.g. every question should have an answer among the labels that is correct, the first option is usually the right answer. Its impact. It explains 26% of BabyVision failures, 21% on CharXiv and 12% on ChartQA Pro. What can be improved? The model “sees” fine, but it has learned that chart questions always have an answer. We suspect because chart-QA training data rarely says \"no",
+   "first_seen": "2026-11-30T14:07:16.426931+00:00",
+   "freshness_at_admission": 0.9964,
+   "id": "72a1a4bf63808d1c",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.84,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-11-30T14:06:55.649092+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.82,
+   "judge_signals": {
+    "corporate_marketing": 0.22,
+    "keep": 0.82,
+    "platform_relevant": 0.97,
+    "release_lane": 0.1
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-11-30T14:07:16.426931+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.998,
+   "published": "Mon, 30 Nov 2026 13:56:10 GMT",
+   "rank_at_first_seen": 48,
+   "release_tier": null,
+   "score_at_first_seen": 1.2608,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "huggingface_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": -0.067,
+   "story_cluster_id": "32beb7bb1735d92c",
+   "story_key": "story|title:autofa towards targeted ai improvement",
+   "summary_1line": "NVIDIA introduces AutoFA, an open-source toolkit for failure analysis that aims to explain how and why AI models fail, beyond aggregate scores and fixed failure taxonomies.",
+   "time_decay_factor": 0.999,
+   "title": "AutoFA: Towards Targeted AI Improvement",
+   "type": "research",
+   "url": "https://huggingface.co/blog/nvidia/autofa",
+   "utility": 1.2608,
+   "utility_basis": "judge",
+   "v2_slot": "research_watch",
    "why_it_matters": ""
   },
   "story|title:bunshin a custom microvm engine giving ai agents desktops in 100ms": {
@@ -646,7 +695,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-11-30T13:07:22.099345+00:00",
+   "last_seen": "2026-11-30T14:07:16.426931+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.992,
@@ -654,15 +703,16 @@
    "rank_at_first_seen": 43,
    "release_tier": null,
    "score_at_first_seen": 0.8912,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "huggingface_blog",
    "source_count": 1,
    "source_role": "first_party",
+   "source_summary_1line": "Edge AI in wonderland",
    "source_tune": -0.067,
    "story_cluster_id": "5636a2b099da0517",
    "story_key": "story|title:edge ai in wonderland",
-   "summary_1line": "Edge AI in wonderland",
+   "summary_1line": "A Hugging Face blog post by a speaker on edge AI describes running text-to-speech models such as Qwen3-TTS 0.6B and Phonon-31M fully on-device on Arm CPUs, citing about 240 ms latency on a Samsung Galaxy S26.",
    "time_decay_factor": 0.995,
    "title": "Edge AI in wonderland",
    "type": "research",
@@ -1349,7 +1399,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-11-30T10:07:35.753550+00:00",
+   "last_seen": "2026-11-30T14:07:16.426931+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agentic"
@@ -1359,7 +1409,7 @@
    "rank_at_first_seen": 39,
    "release_tier": null,
    "score_at_first_seen": 1.328,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
    "source_count": 1,
@@ -1400,7 +1450,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-11-30T09:09:01.009387+00:00",
+   "last_seen": "2026-11-30T14:07:16.426931+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agent",
@@ -1412,7 +1462,7 @@
    "rank_at_first_seen": 37,
    "release_tier": null,
    "score_at_first_seen": 1.3395,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
    "source_count": 1,
@@ -1915,7 +1965,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-11-30T13:07:22.099345+00:00",
+   "last_seen": "2026-11-30T14:07:16.426931+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1925,7 +1975,7 @@
    "rank_at_first_seen": 42,
    "release_tier": null,
    "score_at_first_seen": 1.047,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_analysis",
    "source": "philschmid",
    "source_count": 1,
@@ -2398,5 +2448,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-11-30T13:07:22.099345+00:00"
+ "updated_at": "2026-11-30T14:07:16.426931+00:00"
 }
