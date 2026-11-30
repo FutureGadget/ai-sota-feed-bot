@@ -14,7 +14,7 @@ on:
       edition:
         description: "Edition for test-send / cleanup"
         type: choice
-        options: [ru, zh-tw, en_us]
+        options: [ru, zh-tw]
         default: ru
       apply:
         description: "Write (reconcile) or send (test-send). Off = report only."
@@ -52,8 +52,6 @@ jobs:
           EMAIL_TOPIC_ID_WEEKLY_RU: ${{ secrets.EMAIL_TOPIC_ID_WEEKLY_RU }}
           EMAIL_TOPIC_ID_DAILY_ZH_TW: ${{ secrets.EMAIL_TOPIC_ID_DAILY_ZH_TW }}
           EMAIL_TOPIC_ID_WEEKLY_ZH_TW: ${{ secrets.EMAIL_TOPIC_ID_WEEKLY_ZH_TW }}
-          EMAIL_TOPIC_ID_DAILY_EN_US: ${{ secrets.EMAIL_TOPIC_ID_DAILY_EN_US }}
-          EMAIL_TOPIC_ID_WEEKLY_EN_US: ${{ secrets.EMAIL_TOPIC_ID_WEEKLY_EN_US }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           EMAIL_TEST_TO: ${{ secrets.EMAIL_TEST_TO }}
           ACTION: ${{ inputs.action }}
