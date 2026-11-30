@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-30",
+  "title": "What happened in AI — Nov 30, 2026",
+  "generated_at": "2026-11-30T22:40:00Z",
+  "intro": [
+    "Code review became an ensemble job. GitHub rebuilt Copilot code review around several independent reviewers from different model families, and a study of nine open-source repos found agent-written PRs aren't buggier; the cost is that humans still read every one.",
+    "Harnesses moved the same way. Google's Antigravity Orchestrator swaps between Gemini 4 Carbon and Hydrogen inside one task, and a new compaction method keeps a state index so long sessions can recover what a summary dropped."
+  ],
+  "highlights": [
+    "Copilot code review's new Max tier runs 8 reviewers from three models; mixing models lifted ReviewBench critical-bug catch from 61.3% to 66.2% at $3 per PR.",
+    "Across 9 open-source repos, 27% of PRs merged May–August carried an agent marker (49% in Langfuse); they weren't buggier.",
+    "Antigravity's Orchestrator hands work between Gemini 4 Carbon and Hydrogen mid-task: 19% faster, 24% less quota on Terminal-Bench 4.0, per Google.",
+    "Databricks says letting coding agents retry changes who leads the leaderboard.",
+    "Belfort's Bel-0 runs Llama 3.1 8B under fully homomorphic encryption at about 2 tokens/s on eight B200s.",
+    "Canva shipped two in-house models, Craft and Brush, and discussed its evals and MCP strategy."
+  ],
+  "article_count": 41,
+  "categories": [
+    {
+      "name": "Reviewing Agent-Written Code at Volume",
+      "slug": "reviewing-agent-code",
+      "summary": "The bottleneck moved from writing code to trusting it, and teams answered with ensembles of reviewers, retries, and formal proofs rather than one stronger model.",
+      "articles": [
+        {
+          "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+          "summary": "GitHub rebuilt its Lite (4× GPT-5.6 Luna, voting) and Balanced (3× GPT-6.1 Sol, agentic aggregation) tiers and added Max (4× GPT-6.1 Sol, 2× Claude Opus 5.5, 2× GPT-6 Astra), tuned on 1.4 million PRs of online experiments.",
+          "source": "github_blog_ai_ml",
+          "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "published": "Mon, 30 Nov 2026 17:30:00 +0000"
+        },
+        {
+          "title": "Agent-written PRs aren't buggier. Reading all of them is the problem",
+          "summary": "In Langfuse, Onyx, Mastra, Vercel AI SDK, n8n, Grafana and three more repos, 27% of merged PRs had an agent marker; the authors find no extra bug risk and ask which PRs could safely skip human review.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/grapim/grapim/tree/main/research/agent-prs-2026-11",
+          "published": "Mon, 30 Nov 2026 14:29:23 +0000"
+        },
+        {
+          "title": "One Attempt Isn’t Enough: Letting Coding Agents Try Again Changes the Leaderboard",
+          "summary": "Databricks argues single-attempt scores misrank coding agents because allowing retries reorders the leaderboard; its research team's merged PRs per contributor rose about 5× this year.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+          "published": "Mon, 30 Nov 2026 16:30:00 GMT"
+        },
+        {
+          "title": "AI Formal Verification Went Mainstream for Me",
+          "summary": "A solo developer built a 440,000-line Apple app plus Cloudflare relay entirely with coding agents and reports Dafny proofs paid off, though not as the only check.",
+          "source": "hackernews_ai",
+          "url": "https://notibuddy.app/blog/ai-formal-verification-went-mainstream-for-me",
+          "published": "Mon, 30 Nov 2026 13:41:47 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Harnesses Route, Swarm, and Compact",
+      "slug": "harnesses-route-swarm-compact",
+      "summary": "Harness design, not the model, set agent behavior today: model switching mid-task, parallel swarms, cheap sandboxes, and compaction that keeps a way back to the original messages.",
+      "articles": [
+        {
+          "title": "How agents are reshaping software engineering",
+          "summary": "Antigravity lead Varun Mohan describes Orchestrator (Carbon plans, Hydrogen executes, same task), /swarm for parallel agents in isolated workspaces with verifier agents, and Remote Agents running in cloud VMs.",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "published": "Mon, 30 Nov 2026 17:00:00 +0000"
+        },
+        {
+          "title": "A Visual Guide to Agent Harnesses",
+          "summary": "A source-code walk through Pi, OpenCode, Hermes, and OpenClaw shows the same LLM becomes four different agents: a minimal loop, a shared server, skills fed back into memory, and 30+ chat channels.",
+          "source": "hackernews_ai",
+          "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+          "published": "Mon, 30 Nov 2026 16:45:17 +0000"
+        },
+        {
+          "title": "Compaction for million-token agent sessions, with benchmarks",
+          "summary": "pi-vcc adds a model-written state index to a rule-based summary so an agent can look up original messages that default model-written summaries (Claude Code, Codex, Pi) lose; ships benchmarks and a Pi extension.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/choam2426/vcc-hybrid",
+          "published": "Mon, 30 Nov 2026 11:30:52 +0000"
+        },
+        {
+          "title": "Bunshin – A custom MicroVM engine giving AI agents desktops in ~100ms",
+          "summary": "A KVM microVM engine clones a running Linux desktop in about a tenth of a second, exposes it to agents over MCP, and gives a local console to watch and take over.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/JustVugg/bunshin",
+          "published": "Mon, 30 Nov 2026 11:52:48 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Private Inference and Security Data",
+      "slug": "private-inference-security",
+      "summary": "Two bets on keeping sensitive data usable: encrypted LLM inference that the provider cannot read, and exploitation prediction joined to a company's own security data.",
+      "articles": [
+        {
+          "title": "Bel-0 never sees your prompt. It still knows the answer.",
+          "summary": "Belfort's research preview runs Llama 3.1 8B fully homomorphically encrypted on eight B200s, first token within five seconds then about 2 tokens/s; it claims 20× the best academic prototypes and says to use test data only.",
+          "source": "hackernews_ai",
+          "url": "https://belfortlabs.com/blog/bel-0",
+          "published": "Mon, 30 Nov 2026 10:49:27 +0000"
+        },
+        {
+          "title": "Databricks Ventures invests in Empirical Security to bring exploitation prediction to the security lakehouse",
+          "summary": "Databricks Ventures joined Empirical's Series A, and Empirical's exploitation-prediction models arrive on Databricks Marketplace to rank remediation using a team's own environment data.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/databricks-ventures-invests-empirical-security-bring-exploitation-prediction-security",
+          "published": "Mon, 30 Nov 2026 16:30:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Models Beyond Text Chat",
+      "slug": "models-beyond-text-chat",
+      "summary": "New model launches today were image-design and voice models, not general chat LLMs.",
+      "articles": [
+        {
+          "title": "How Canva Competes in the AI Era: Models, Evals & MCP",
+          "summary": "Canva's head of AI Research explains its two new models, Craft (plans and generates images) and Brush (edits designs), and how evals and MCP fit its strategy.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/canva/",
+          "published": "Mon, 30 Nov 2026 15:00:00 GMT"
+        },
+        {
+          "title": "Qianwen Launches Qwen-Audio-3.1-Live Full-duplex Voice Model",
+          "summary": "Qianwen launched Qwen-Audio-3.1-Live, a full-duplex voice model that can listen and speak at the same time; the report gives no benchmarks or pricing.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Dataconomy",
+          "publisher_domain": "dataconomy.com",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNd3NHNUFMNS1TZDgwSnZqbE9pTkZBQ24ydjQ2UEVJTW5QSkRUYk42Qldwb3NWQ1hhR2pWclpFdV9qWi1kOUhHbDVERjcyenlIN3JnNmt1RHI1S2Z6cHI2UVN6MEgyV1ZuWkNlY2FqZlhJYzVVSFhHY1ZOMGlGUDdIYkpXUUotVG51Y3FhUGhKc0h3VUUwamxIM3FR?oc=5",
+          "published": "Mon, 30 Nov 2026 10:39:08 GMT"
+        }
+      ]
+    }
+  ]
+}

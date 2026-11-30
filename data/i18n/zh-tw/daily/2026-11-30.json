@@ -1,0 +1,108 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-11-30",
+  "source_hash": "91297d6cb18a91860343d53345703d2ee2ddba3cf08e8b523d6778bb79859176",
+  "translated_at": "2026-11-30T22:20:05Z",
+  "model": "claude-opus-5-5",
+  "review_status": "machine",
+  "title": "11月30日 AI 每日回顧：程式碼審查改由多模型分工",
+  "intro": [
+    "程式碼審查成了集成作業。GitHub 以多個來自不同模型家族的獨立審查者重建 Copilot 程式碼審查。一項針對 9 個開源儲存庫的研究發現，AI 代理撰寫的 PR 錯誤並沒有比較多；代價是人類仍得逐一閱讀。",
+    "代理框架也朝同一方向發展。Google Antigravity 的 Orchestrator 在單一任務中切換 Gemini 4 Carbon 與 Hydrogen；一種新的壓縮方法保留狀態索引，讓長時間工作階段能找回摘要遺漏的內容。"
+  ],
+  "highlights": [
+    "Copilot 程式碼審查新的 Max 方案以三種模型執行 8 個審查者；每個 PR $3 時，混用模型讓 ReviewBench 重大錯誤檢出率從 61.3% 升至 66.2%。",
+    "9 個開源儲存庫中，5–8 月合併的 PR 有 27% 帶有代理標記（Langfuse 達 49%），錯誤並未較多。",
+    "Orchestrator 交替 Gemini 4 Carbon、Hydrogen：Terminal-Bench 4.0 快 19%、省 24% 配額（Google）",
+    "Databricks 表示，允許程式設計代理重試會改變排行榜領先者。",
+    "Belfort 的 Bel-0 以全同態加密在 8 張 B200 上執行 Llama 3.1 8B，每秒約 2 個 token。",
+    "Canva 推出自家模型 Craft 與 Brush，並說明其評估與 MCP 策略。"
+  ],
+  "categories": [
+    {
+      "name": "大量審查代理撰寫的程式碼",
+      "summary": "瓶頸從寫程式轉移到信任程式。各團隊以審查者集成、重試與形式證明因應，而不是換一個更強的模型。",
+      "articles": [
+        {
+          "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "title": "更多代理、更少盲點：GitHub Copilot 程式碼審查內幕",
+          "summary": "GitHub 重建 Lite（4 個 GPT-5.6 Luna，投票）與 Balanced（3 個 GPT-6.1 Sol，代理式彙整）方案，並新增 Max（4 個 GPT-6.1 Sol、2 個 Claude Opus 5.5、2 個 GPT-6 Astra），以 140 萬個 PR 的線上實驗調校。"
+        },
+        {
+          "url": "https://github.com/grapim/grapim/tree/main/research/agent-prs-2026-11",
+          "title": "代理撰寫的 PR 錯誤沒有比較多，問題在於得全部讀完",
+          "summary": "在 Langfuse、Onyx、Mastra、Vercel AI SDK、n8n、Grafana 等 9 個儲存庫中，27% 的已合併 PR 帶有代理標記。作者未發現額外的錯誤風險，並探討哪些 PR 可以安全略過人工審查。"
+        },
+        {
+          "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+          "title": "一次不夠：讓程式設計代理重試會改變排行榜",
+          "summary": "Databricks 認為只看單次嘗試的分數會錯排程式設計代理，因為允許重試後排行榜順序就會改變。該公司研究團隊每位貢獻者的合併 PR 數今年成長約 5 倍。"
+        },
+        {
+          "url": "https://notibuddy.app/blog/ai-formal-verification-went-mainstream-for-me",
+          "title": "AI 形式驗證對我來說已成主流",
+          "summary": "一位獨立開發者完全以程式設計代理打造 44 萬行的 Apple 應用程式與 Cloudflare 中繼，表示 Dafny 證明確實有用，但不能當作唯一的檢查。"
+        }
+      ]
+    },
+    {
+      "name": "代理框架走向路由、蜂群與壓縮",
+      "summary": "今天決定代理行為的是框架設計而非模型：任務中途切換模型、平行蜂群、低成本沙箱，以及保留回溯原始訊息途徑的壓縮。",
+      "articles": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "title": "AI 代理如何重塑軟體工程",
+          "summary": "Antigravity 負責人 Varun Mohan 介紹 Orchestrator（同一任務中由 Carbon 規劃、Hydrogen 執行）、在隔離工作區執行平行代理並搭配驗證代理的 /swarm，以及在雲端 VM 中執行的 Remote Agents。"
+        },
+        {
+          "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+          "title": "AI 代理框架圖解指南",
+          "summary": "逐一檢視 Pi、OpenCode、Hermes 與 OpenClaw 的原始碼，可見同一個 LLM 會變成四種不同的代理：極簡迴圈、共用伺服器、回饋至記憶的技能，以及 30 多個聊天頻道。"
+        },
+        {
+          "url": "https://github.com/choam2426/vcc-hybrid",
+          "title": "百萬 token 代理工作階段的壓縮方法與基準測試",
+          "summary": "pi-vcc 在規則式摘要上加入模型撰寫的狀態索引，讓代理能查回預設模型摘要（Claude Code、Codex、Pi）會遺失的原始訊息，並附上基準測試與 Pi 擴充套件。"
+        },
+        {
+          "url": "https://github.com/JustVugg/bunshin",
+          "title": "Bunshin：約 100ms 為 AI 代理提供桌面的自製 MicroVM 引擎",
+          "summary": "這個 KVM microVM 引擎約 0.1 秒即可複製一個執行中的 Linux 桌面，透過 MCP 提供給代理，並附本機主控台可監看與接手操作。"
+        }
+      ]
+    },
+    {
+      "name": "私密推論與資安資料",
+      "summary": "兩種讓敏感資料可用的嘗試：服務供應商無法讀取的加密 LLM 推論，以及結合企業自有資安資料的漏洞利用預測。",
+      "articles": [
+        {
+          "url": "https://belfortlabs.com/blog/bel-0",
+          "title": "Bel-0 看不到你的提示詞，卻依然知道答案",
+          "summary": "Belfort 的研究預覽版以全同態加密在 8 張 B200 上執行 Llama 3.1 8B，5 秒內產生第一個 token，之後每秒約 2 個 token；該公司宣稱比最佳學術原型快 20 倍，並表示只應使用測試資料。"
+        },
+        {
+          "url": "https://www.databricks.com/blog/databricks-ventures-invests-empirical-security-bring-exploitation-prediction-security",
+          "title": "Databricks Ventures 投資 Empirical Security，將漏洞利用預測帶入資安湖倉",
+          "summary": "Databricks Ventures 參與 Empirical 的 A 輪募資；Empirical 的漏洞利用預測模型將上架 Databricks Marketplace，依團隊自身環境資料排定修補優先順序。"
+        }
+      ]
+    },
+    {
+      "name": "文字聊天以外的模型",
+      "summary": "今天發布的新模型是圖像設計與語音模型，而非通用聊天 LLM。",
+      "articles": [
+        {
+          "url": "https://latent.space/p/canva/",
+          "title": "Canva 如何在 AI 時代競爭：模型、評估與 MCP",
+          "summary": "Canva AI 研究負責人說明兩款新模型 Craft（規劃並生成圖像）與 Brush（編輯設計），以及評估與 MCP 在其策略中的角色。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNd3NHNUFMNS1TZDgwSnZqbE9pTkZBQ24ydjQ2UEVJTW5QSkRUYk42Qldwb3NWQ1hhR2pWclpFdV9qWi1kOUhHbDVERjcyenlIN3JnNmt1RHI1S2Z6cHI2UVN6MEgyV1ZuWkNlY2FqZlhJYzVVSFhHY1ZOMGlGUDdIYkpXUUotVG51Y3FhUGhKc0h3VUUwamxIM3FR?oc=5",
+          "title": "Qianwen 推出全雙工語音模型 Qwen-Audio-3.1-Live",
+          "summary": "Qianwen 推出可同時聆聽與說話的全雙工語音模型 Qwen-Audio-3.1-Live；報導未提供基準測試或價格。"
+        }
+      ]
+    }
+  ],
+  "description": "GitHub 以多模型組合重建 Copilot 程式碼審查，另一項研究發現 AI 代理撰寫的 PR 錯誤並沒有比較多。"
+}
