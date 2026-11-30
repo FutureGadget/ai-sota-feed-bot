@@ -20,8 +20,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import card_store, locales, translator
+    from . import brief_archive, card_store, locales, translator
 except ImportError:
+    import brief_archive
     import card_store
     import locales
     import translator
@@ -240,9 +241,14 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
         entry = store["cards"].get(_translation_key(it))
         if entry:
             entry["last_seen"] = now.isoformat()
+    archived = brief_archive.record(ROOT, locale, {
+        key: {"brief": e["brief"], "brief_source": e.get("brief_source") or "", "written_at": e["translated_at"]}
+        for key, e in store["cards"].items()
+        if e.get("brief")
+    })
     pruned = card_store.prune(store, now)
     card_store.save(store_path, store, now)
-    print(f"Wrote {len(store['cards'])} cards to {store_path.relative_to(ROOT)} (pruned {pruned})")
+    print(f"Wrote {len(store['cards'])} cards to {store_path.relative_to(ROOT)} (pruned {pruned}, briefs archived {archived})")
 
 
 if __name__ == "__main__":

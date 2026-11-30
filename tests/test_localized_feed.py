@@ -288,6 +288,17 @@ class BuildLocalizedFeedTest(unittest.TestCase):
         self.assertEqual(card["brief"], PREFIX + translator.BRIEF_REQUEST)
         self.assertEqual(card["brief_source"], localized.brief_source(_mk_item(0, content_excerpt=page)))
 
+    def test_briefs_are_also_kept_in_the_durable_archive(self) -> None:
+        import brief_archive
+        from story_store import story_sid
+
+        page = "The article body says many specific things. " * 20
+        self._run_main([_mk_item(0, content_excerpt=page), _mk_item(1)])
+        self.assertEqual(
+            brief_archive.load(self.tmp_path, "ko"),
+            {story_sid("https://example.com/post-0"): PREFIX + translator.BRIEF_REQUEST},
+        )
+
     def test_short_page_text_gets_no_brief(self) -> None:
         self._run_main([_mk_item(0, content_excerpt="Too short to brief.")])
         (fields,) = self.client.requested

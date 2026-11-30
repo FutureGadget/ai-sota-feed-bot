@@ -81,6 +81,7 @@ from urllib.parse import quote, urlparse, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import og_cards  # noqa: E402
+import brief_archive  # noqa: E402
 import community  # noqa: E402
 import locales  # noqa: E402
 import render_home  # noqa: E402
@@ -298,6 +299,7 @@ PAGE_CSS = """\
       border-radius: 999px; color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
     .art-summary { margin: 0.1rem 0 0; font-size: 0.95rem; }
+    .art-brief { margin:.35rem 0 0; } .art-brief > summary { cursor:pointer; font-size:.82rem; color:var(--accent); list-style:none; } .art-brief > summary::-webkit-details-marker { display:none; } .art-brief > summary::before { content:'▸ '; } .art-brief[open] > summary::before { content:'▾ '; } .art-brief > p { margin:.35rem 0 0; font-size:.92rem; line-height:1.62; }
     /* .archive styled in header menu styles above */
     /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
        panel (no rounded card). Daily/weekly pages tint it with their own wash. */
@@ -1043,6 +1045,7 @@ RECAP_COPY = {
         "items": "{n} items",
         "item": "{n} item",
         "details": "Details",
+        "brief": "Read the brief",
         "detailed": "Detailed",
         "scan": "Scan",
         "expand": "Expand",
@@ -1075,6 +1078,7 @@ RECAP_COPY = {
         "items": "{n}건",
         "item": "{n}건",
         "details": "자세히",
+        "brief": "요약 읽기",
         "detailed": "전체 보기",
         "scan": "훑어보기",
         "expand": "펼치기",
@@ -1107,6 +1111,7 @@ RECAP_COPY = {
         "items": "материалов: {n}",
         "item": "материалов: {n}",
         "details": "Подробнее",
+        "brief": "Читать кратко",
         "detailed": "Подробно",
         "scan": "Кратко",
         "expand": "Развернуть",
@@ -1139,6 +1144,7 @@ RECAP_COPY = {
         "items": "{n} 則",
         "item": "{n} 則",
         "details": "詳細",
+        "brief": "閱讀摘要",
         "detailed": "完整",
         "scan": "瀏覽",
         "expand": "展開",
@@ -1247,6 +1253,18 @@ def render_playbook_takeaway(card: dict, track: str) -> str:
     )
 
 
+_BRIEFS: dict[str, dict[str, str]] = {}
+
+
+def story_briefs(locale: str) -> dict[str, str]:
+    """Archived translated briefs for a language, ``{sid: brief}``; none for English."""
+    if locale == locales.DEFAULT:
+        return {}
+    if locale not in _BRIEFS:
+        _BRIEFS[locale] = brief_archive.load(ROOT, locale)
+    return _BRIEFS[locale]
+
+
 def render_categories(
     recap: dict,
     track: str,
@@ -1314,6 +1332,13 @@ def render_categories(
                 if squeeze(a.get("summary"))
                 else ""
             )
+            brief_text = story_briefs(locale).get(story_sid(a.get("url"))) if href != "#" else None
+            brief = (
+                f'<details class="art-brief"><summary>{escape(copy["brief"])}</summary>'
+                f"<p>{escape(brief_text)}</p></details>"
+                if brief_text
+                else ""
+            )
             takeaway = ""
             if (
                 sid
@@ -1332,7 +1357,7 @@ def render_categories(
                 f'<h3><a href="{escape(href)}" target="_blank" rel="noopener" data-track="{track}">'
                 f'{escape(squeeze(a.get("title")) or "Untitled")}</a></h3>'
                 f'<div class="art-meta">{src_badge}{pub_badge}{detail_link}{toggle_btn}</div>'
-                f"{summary}{takeaway}</article>"
+                f"{summary}{brief}{takeaway}</article>"
             )
         n = len(arts)
         cat_summary = (
@@ -1868,11 +1893,12 @@ DAILY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     article h3 { grid-column:1; grid-row:1 / span 3; margin:0;
       font-family:var(--font-display); font-size:1.12rem; line-height:1.25; }
     article h3 a:hover { color:var(--accent); }
-    .art-meta, .art-summary { grid-column:2; }
+    .art-meta, .art-summary, .art-brief { grid-column:2; }
     .art-meta { margin:0; }
     .badge { padding:0; border:0; border-radius: var(--radius-control); background:transparent; color:var(--muted);
       font-family:var(--font-mono); font-size:.63rem; }
     .art-summary { margin:0; font-size:.9rem; line-height:1.58; }
+    .art-brief { margin:.35rem 0 0; } .art-brief > summary { cursor:pointer; font-size:.82rem; color:var(--accent); list-style:none; } .art-brief > summary::-webkit-details-marker { display:none; } .art-brief > summary::before { content:'▸ '; } .art-brief[open] > summary::before { content:'▾ '; } .art-brief > p { margin:.35rem 0 0; font-size:.92rem; line-height:1.62; }
     .playbook-takeaway { grid-column:2; margin:.75rem 0 0; padding:.8rem .9rem;
       border:0; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
     .playbook-takeaway p { margin:0 0 .45rem; font-size:.78rem; line-height:1.48; }
@@ -2397,6 +2423,7 @@ WEEKLY_RECAP_CSS = RECAP_VIDEO_CSS + """\
       border-radius:4px; background:var(--week-wash); color:var(--muted);
       font-family:var(--font-mono); font-size:.62rem; font-weight:500; }
     .art-summary { margin:0; font-size:.88rem; line-height:1.55; color:var(--fg); flex-grow:1; }
+    .art-brief { margin:.35rem 0 0; } .art-brief > summary { cursor:pointer; font-size:.82rem; color:var(--accent); list-style:none; } .art-brief > summary::-webkit-details-marker { display:none; } .art-brief > summary::before { content:'▸ '; } .art-brief[open] > summary::before { content:'▾ '; } .art-brief > p { margin:.35rem 0 0; font-size:.92rem; line-height:1.62; }
     .playbook-takeaway { margin: 1rem 0 0; padding: 1rem; border: 1px solid var(--border);
       border: 1px solid var(--border); border-radius: 6px; background: var(--week-wash);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02); transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -2435,6 +2462,7 @@ WEEKLY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     .scan-mode article h3 { margin: 0; font-size: 0.95rem; line-height: 1.3; flex: 1; }
     .scan-mode article .art-meta { margin: 0; flex-shrink: 0; }
     .scan-mode article .art-summary,
+    .scan-mode article .art-brief,
     .scan-mode article .playbook-takeaway { display: none; width: 100%; margin-top: 0.75rem; }
     .scan-mode .art-toggle-btn { display: inline-flex; align-items: center;
       font-family: var(--font-mono); font-size: .62rem; padding: .12rem .35rem;
@@ -2446,6 +2474,7 @@ WEEKLY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     .scan-mode article.expanded h3 { width: 100%; margin-bottom: 0.5rem; }
     .scan-mode article.expanded .art-meta { margin-bottom: 0.75rem; }
     .scan-mode article.expanded .art-summary { display: block; }
+    .scan-mode article.expanded .art-brief { display: block; }
     .scan-mode article.expanded .playbook-takeaway { display: block; }
 
     @media (max-width:560px) {
