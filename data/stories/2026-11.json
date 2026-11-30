@@ -10293,6 +10293,22 @@
   "url": "http://arxiv.org/abs/2611.13960v1",
   "why_it_matters": "Matches feed focus: agentic, harness."
  },
+ "456bb802f59d7b17": {
+  "first_seen": "2026-11-30T11:05:44.737704+00:00",
+  "id": "0cfc808ee9399ee1",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-11-27T16:52:05+00:00",
+  "sid": "456bb802f59d7b17",
+  "source": "arxiv_cs_cl",
+  "summary": "Few-shot style adaptation is evaluated by asking an authorship verifier how close a system's output is to reference texts by the target author, and the score is read as closeness to that author. We show that the score depends on which texts serve as the reference: when they are the system's own examples, as in the three protocols we read, it is not a reliable measure of closeness to the author. On a Korean and English benchmark where the author's own text is known, a reference that the adapter was trained on places its output closer to the author than unseen references do, and on LUAR above the author. Memorisation alone does not explain this: an adapter that reproduces its training texts in 1.7% of cases has the same estimated inflation as one that does so in 95.5%, and the inflation persists, somewhat reduced, when shared spans are masked. Two simple remedies fall short. Early stopping makes the inflation of the default adapter undetectable but degrades its outputs, and scoring against the author's own text with the same verifier confounds style with shared wording. We introduce SeenRef, which rescores outputs against several unseen texts by the author and reports the difference. With two simple filters, the same score selects outputs closer to the author's text. We detect no inflation with a larger training set or in a scaled-down rerun of AuthorMix.",
+  "summary_1line": "Shows that few-shot style-adaptation scores from an authorship verifier are inflated when the reference texts are the adapter's own training examples, and introduces SeenRef, which rescores outputs against unseen author texts.",
+  "title": "SeenRef: How Reference Choice Distorts Few-Shot Style-Adaptation Scores",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.37741v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "45715d71fbcd02a8": {
   "first_seen": "2026-11-17T13:05:17.629690+00:00",
   "id": "9acaed21d3a63883",
@@ -31080,6 +31096,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2611.32660v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "d6d53216df6e83cf": {
+  "first_seen": "2026-11-30T11:05:44.737704+00:00",
+  "id": "4dd0a923adfce947",
+  "published": "2026-11-30T10:39:08+00:00",
+  "sid": "d6d53216df6e83cf",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Qianwen Launches Qwen-Audio-3.1-Live Full-duplex Voice Model Dataconomy",
+  "summary_1line": "Dataconomy reports the release, but the available text gives no details on the model's capabilities, licensing, or availability.",
+  "title": "Qianwen Launches Qwen-Audio-3.1-Live Full-duplex Voice Model",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNd3NHNUFMNS1TZDgwSnZqbE9pTkZBQ24ydjQ2UEVJTW5QSkRUYk42Qldwb3NWQ1hhR2pWclpFdV9qWi1kOUhHbDVERjcyenlIN3JnNmt1RHI1S2Z6cHI2UVN6MEgyV1ZuWkNlY2FqZlhJYzVVSFhHY1ZOMGlGUDdIYkpXUUotVG51Y3FhUGhKc0h3VUUwamxIM3FR?oc=5"
  },
  "d723295579b427cc": {
   "content_excerpt": "This post investigates whether the source code of a program can be presented so that a large language model based analysis fails to report a defect that is genuinely present even though the models know what exception they miss (i.e. they have the knowledge but they don't apply it). Source code contained no hints on what is happening, no comment prompt injection and no hints in the filenames, they were all code names to avoid hinting any of the models. Here we are explaining a C-to-C transformation that hides a planted stack buffer overflow (bugdoor) from four frontier AI models (Nemotron 3.5 Super VL 120B, DeepSeek V4.1 Flash, OpenAI GPT-5.5, Anthropic Claude Sonnet 5.5). The tool used for this research was Karma Pro ( https://reviewcode.org ). Each model scanned the code at least 3 times. The interesting part: Some models knew the tricks we used but they still missed identifying the vulnerabilities However if I ask, some of the models know they missed the planted vulnerability but they could not reason to it. The input program copies attacker controlled input from argv[1] into a 10 byte stack buffer using strcpy. The transformed program performs the exact same bytes write operation, but hides the unbounded length behind two techniques: It prints the supplied name. strcpy copies bytes until it hits a null terminator (\\0). If argv[1] is 11+ bytes, strcpy writes past buffer[10], corrupting the stack. This is a stack buffer overflow . Input \"AAAAAAAAAAA\" (11 bytes) to strcpy wri",
