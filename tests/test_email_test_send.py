@@ -57,9 +57,10 @@ class TestSendTest(unittest.TestCase):
     def test_sends_every_edition_to_the_test_address_only(self):
         code, posts, save, broadcast, out, state = self.run_main(["--kind", "daily", "--test"], self.env())
         self.assertEqual(code, 0)
-        self.assertEqual([url for url, _ in posts], ["https://api.resend.com/emails"] * 2)
-        self.assertEqual([p["to"] for _, p in posts], [["owner@example.com"]] * 2)
-        self.assertEqual([p["subject"] for _, p in posts], ["[TEST daily en] subject", "[TEST daily ko] subject"])
+        n = len(email.LOCALES)
+        self.assertEqual([url for url, _ in posts], ["https://api.resend.com/emails"] * n)
+        self.assertEqual([p["to"] for _, p in posts], [["owner@example.com"]] * n)
+        self.assertEqual([p["subject"] for _, p in posts], [f"[TEST daily {c}] subject" for c in email.LOCALES])
         broadcast.assert_not_called()
         save.assert_not_called()
         self.assertEqual(state, {"daily": {"last_sent_date": "2026-11-18"}})

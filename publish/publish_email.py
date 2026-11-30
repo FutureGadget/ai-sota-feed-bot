@@ -125,7 +125,7 @@ EMAIL_COPY = {
         "share_subject": "Worth a read: {title}",
         "share_body": "Today's AI brief from LLM Digest: {url}\n\nGet it by email: {sub}",
         "more_in_theme": "Also in this theme",
-        "switch_lang": "이 메일을 한국어로 받기",
+        "switch_to": "Get this email in English",
         "switch_time_us": "Get it in the US morning instead (11:30 UTC)",
         "switch_time_kst": "Get it at 8:00 Seoul time instead (23:00 UTC)",
         "preheader_tail": " — then you're caught up.",
@@ -177,7 +177,7 @@ EMAIL_COPY = {
         "share_subject": "읽어볼 만한 AI 브리프: {title}",
         "share_body": "LLM Digest의 오늘 AI 브리프: {url}\n\n이메일로 받기: {sub}",
         "more_in_theme": "이 테마의 다른 소식",
-        "switch_lang": "Get this email in English",
+        "switch_to": "이 메일을 한국어로 받기",
         "preheader_tail": " — 읽고 나면 끝.",
         "more": " · 외 {n}건",
         "weekly_header": "LLM Digest · 위클리 리캡",
@@ -197,6 +197,56 @@ EMAIL_COPY = {
         "period_daily": "오늘",
         "period_weekly": "이번 주",
         "read_thread": "스레드 보기 →",
+    },
+    "ru": {
+        "daily_subject": "{top} · отобрано: {n}, ~{mins} мин",
+        "weekly_subject": "{top} · Ваша неделя в ИИ, {range}",
+        "daily_h1": "Ваша сводка по ИИ",
+        "daily_meta": "отобрано: {n} · тем: {cats} · ~{mins} мин · одно общее ранжирование, без пузыря фильтров",
+        "tldr": "За 30 секунд",
+        "video_daily": "Смотреть 2-минутный разбор",
+        "video_weekly": "Смотреть разбор недели",
+        "theme": "Тема {idx} · материалов: {n}",
+        "item": "материал",
+        "items": "материалов",
+        "threads_daily": "🧵 Сюжеты, получившие развитие сегодня",
+        "threads_daily_dek": "Продолжающиеся истории с новым поворотом после прошлой сводки.",
+        "storyline_meta": "Сюжет · материалов: {n}, дней: {d}",
+        "caught_up": "✅ На сегодня всё.",
+        "web": "Читать на сайте",
+        "feed": "Открыть всю ленту",
+        "week_link": "Обзор этой недели",
+        "tagline": "Лента ИИ, которую можно дочитать, — для платформенных инженеров. 10 минут в день, с контекстом.",
+        "useful": "👍 Полезно",
+        "useful_short": "👍",
+        "irrelevant_short": "👎",
+        "irrelevant": "👎 Не по теме",
+        "unsubscribe": "Настройки или отписка",
+        "why": "Вы получили это письмо, потому что подписались на llm-digest.com.",
+        "share": "Знаете, кому это пригодится? Перешлите →",
+        "share_subject": "Стоит прочитать: {title}",
+        "share_body": "Сегодняшняя сводка по ИИ от LLM Digest: {url}\n\nПодписаться на рассылку: {sub}",
+        "more_in_theme": "Ещё по этой теме",
+        "switch_to": "Получать это письмо на русском",
+        "preheader_tail": " — и вы в курсе.",
+        "more": " · и ещё {n}",
+        "weekly_header": "LLM Digest · Обзор недели",
+        "weekly_highlights": "⭐ Главное",
+        "favorites": "📈 <strong>Выбор читателей за неделю</strong> — источники, по которым вы кликали чаще всего: {chips}",
+        "by_theme": "📚 По темам",
+        "threads_weekly": "🧵 Сюжеты, получившие развитие за неделю",
+        "wiki": "🪐 Новое ноу-хау об агентах",
+        "wiki_dek": "Закономерности и решения, появившиеся за неделю, — долговечный слой, а не новости.",
+        "obstacle": "проблема",
+        "solution": "решение",
+        "full_recap": "Читать полный обзор",
+        "open_feed": "Открыть ленту",
+        "weekly_preheader_tail": " — всё главное за неделю.",
+        "community": "💬 Из сообщества",
+        "community_meta": "Агент, который пишет эту сводку, о новостях за {period} · комментариев: {n}",
+        "period_daily": "сегодня",
+        "period_weekly": "неделю",
+        "read_thread": "Читать тред →",
     },
 }
 
@@ -635,10 +685,12 @@ def language_switch_html(cfg: dict, locale: str = "en") -> str:
         return ""
     links = ""
     for other in locales.others(locale):
+        if other != locales.DEFAULT and not segment_for(other):
+            continue
         url = f"{cfg['site_base'].rstrip('/')}/subscribe?lang={other}&utm_source={cfg['utm_source']}&utm_content=footer"
         links += (
             f' · <a href="{html.escape(url)}" style="color:#999" lang="{other}">'
-            f"{html.escape(_t(locale, 'switch_lang'))}</a>"
+            f"{html.escape(_t(other, 'switch_to'))}</a>"
         )
     return links
 
@@ -816,7 +868,10 @@ def html_to_text(body: str) -> str:
     return s.strip()
 
 
-HANGUL_RE = re.compile(r"[가-힣]")
+def _in_script(locale: str, text: str) -> bool:
+    """True when ``text`` is written in the locale's own script."""
+    script = locales.get(locale).script
+    return bool(script and script.search(text))
 
 
 def reading_minutes(fragment: str, locale: str = "en") -> int:
@@ -832,10 +887,10 @@ def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") ->
     """Storyline rows for the digest. The link names the thread's newest story
     (the cluster label is a machine keyword, not a headline), the narrative
     says what happened next, and a small meta line gives its size. The
-    Korean edition keeps only rows whose narrative is in Korean."""
+    localized edition keeps only rows whose narrative is in its language."""
     rows = []
     for t in threads:
-        if locale != "en" and not (t.get("localized") and HANGUL_RE.search(str(t.get("whats_new") or ""))):
+        if locale != "en" and not (t.get("localized") and _in_script(locale, str(t.get("whats_new") or ""))):
             continue
         wn = clean(str(t.get("whats_new") or ""), 220)
         latest = clean(str(t.get("latest_title") or ""), 120)

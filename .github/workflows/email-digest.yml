@@ -28,9 +28,9 @@ on:
         type: boolean
         default: false
       locale:
-        description: "Language: all | en | ko"
+        description: "Language: all | en | ko | ru"
         type: choice
-        options: [all, en, ko]
+        options: [all, en, ko, ru]
         default: all
       slot:
         description: "Send time: kst = 23:00 UTC (English + Korean), us = 11:30 UTC (English), all"
@@ -71,6 +71,8 @@ jobs:
           EMAIL_SEGMENT_ID: ${{ secrets.EMAIL_SEGMENT_ID }}
           # Korean readers' segment. Unset = no Korean send (English only).
           EMAIL_SEGMENT_ID_KO: ${{ secrets.EMAIL_SEGMENT_ID_KO }}
+          # Russian readers' segment. Unset = no Russian send.
+          EMAIL_SEGMENT_ID_RU: ${{ secrets.EMAIL_SEGMENT_ID_RU }}
           # English readers who chose the US-morning send (11:30 UTC). Unset =
           # no such edition; everyone stays on the 23:00 UTC send.
           EMAIL_SEGMENT_ID_EN_US: ${{ secrets.EMAIL_SEGMENT_ID_EN_US }}
@@ -104,8 +106,8 @@ jobs:
       # advances after a successful send.
       - name: Send storyline follow alerts
         # Follow alerts are English and ride the 23:00 UTC daily run, never a
-        # Korean-only or US-morning run, so they go out once a day as before.
-        if: ${{ github.event.inputs.kind != 'weekly' && github.event.inputs.test_send != 'true' && github.event.inputs.locale != 'ko' && github.event.inputs.slot != 'us' }}
+        # localized-only or US-morning run, so they go out once a day as before.
+        if: ${{ github.event.inputs.kind != 'weekly' && github.event.inputs.test_send != 'true' && github.event.inputs.locale != 'ko' && github.event.inputs.locale != 'ru' && github.event.inputs.slot != 'us' }}
         continue-on-error: true
         env:
           EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}

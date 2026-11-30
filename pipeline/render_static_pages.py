@@ -1094,6 +1094,38 @@ RECAP_COPY = {
         "weekly_range": "{week} · 기사 {total}개 검토",
         "focus_items": "{n}건",
     },
+    "ru": {
+        "h1_daily": "ИИ: обзор дня",
+        "h1_weekly": "ИИ: обзор недели",
+        "archive_day": "День",
+        "archive_week": "Неделя",
+        "daily_kicker": "Ежедневная сводка, которую можно дочитать",
+        "daily_route": "читайте сверху вниз · и на этом всё",
+        "counts": "статей: {total} · категорий: {cats}",
+        "tldr_daily": "За 30 секунд",
+        "tldr_weekly": "Сигналы недели",
+        "items": "материалов: {n}",
+        "item": "материалов: {n}",
+        "details": "Подробнее",
+        "detailed": "Подробно",
+        "scan": "Кратко",
+        "expand": "Развернуть",
+        "collapse": "Свернуть",
+        "video_label": "Хотите посмотреть?",
+        "video_meta": "{meta}. Загружается с YouTube после нажатия на воспроизведение.",
+        "video_in": "{blurb} · {duration}",
+        "video_lang": "на английском",
+        "video_daily": ("Видео-разбор дня", "Как устроены сегодняшние новости"),
+        "video_weekly": ("Видео-разбор недели", "Как связаны новости этой недели"),
+        "finish_daily": "Этот выпуск прочитан",
+        "finish_weekly": "Неделя, сведённая в закономерности",
+        "cta_daily": ("Хотите получить это завтра на почту?", "Ежедневная сводка, которую можно дочитать, и недельный обзор.", "Подписаться на рассылку →"),
+        "cta_weekly": ("Получите обзор следующей недели на почту.", "И ежедневную сводку каждый день.", "Подписаться на рассылку →"),
+        "weekly_kicker": "Недельный отчёт о закономерностях",
+        "weekly_title": "Сдвигов в ИИ за неделю: {n}",
+        "weekly_range": "{week} · просмотрено статей: {total}",
+        "focus_items": "материалов: {n}",
+    },
 }
 
 
@@ -1485,6 +1517,7 @@ def render_head(
 FOOTER_COPY = {
     "en": ("Built from the AI SOTA feed. Each item links to its original source.", "Email digest"),
     "ko": ("AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다.", "이메일 다이제스트"),
+    "ru": ("Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник.", "Email-рассылка"),
 }
 
 
@@ -2050,16 +2083,18 @@ def render_community_pages(base_url: str) -> list[tuple[str, str | None]]:
             first = next(iter(community.lines(t.get("body"))), "")
             description = clip(f"{copy['kind'][kind]} · {label}. {first}", 250)
             published = iso_or_none(post.get("generated_at"))
-            has_other = all(community.thread_for(post, loc) for loc in community.LOCALES)
+            # Link only the languages this post has a thread in: a post written
+            # before a language was added keeps its links between the others.
+            present = [c for c in locales.LOCALES if community.thread_for(post, c)]
             alternates = None
             language_links = None
-            if has_other:
+            if len(present) > 1:
                 alternates = [
-                    *((c, f"{base_url}{community.post_path(kind, edition, c)}") for c in locales.LOCALES),
+                    *((c, f"{base_url}{community.post_path(kind, edition, c)}") for c in present),
                     ("x-default", f"{base_url}{community.post_path(kind, edition, locales.DEFAULT)}"),
                 ]
                 language_links = [
-                    (o, community.post_path(kind, edition, o), locales.get(o).label) for o in locales.others(locale)
+                    (o, community.post_path(kind, edition, o), locales.get(o).label) for o in present if o != locale
                 ]
             back = copy["back_to_index"]
             hero = (
@@ -6411,20 +6446,21 @@ def localized_og_rel(
     kind, ident = parts[0], parts[1]
     if kind not in {"daily", "weekly", "story", "storyline", "topic", "foundations"}:
         return ""
-    kicker = {
-        "daily": "Korean daily brief",
-        "weekly": "Korean weekly recap",
-        "story": "Korean story brief",
-        "storyline": "Korean AI storyline",
-        "topic": "Korean agent know-how",
-        "foundations": "Korean foundations",
-    }.get(kind, "Korean edition")
+    label = locales.get(locale).label
+    kicker = f"{label} " + {
+        "daily": "daily brief",
+        "weekly": "weekly recap",
+        "story": "story brief",
+        "storyline": "AI storyline",
+        "topic": "agent know-how",
+        "foundations": "foundations",
+    }.get(kind, "edition")
     return og_cards.ensure(
         kind,
         ident,
         kicker=kicker,
         title=title,
-        stats=stats or "Korean edition",
+        stats=stats or f"{label} edition",
         dateline=dateline,
         dek=dek,
         locale=locale,

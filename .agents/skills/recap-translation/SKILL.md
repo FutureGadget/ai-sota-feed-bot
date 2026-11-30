@@ -1,52 +1,62 @@
 ---
 name: recap-translation
-description: Write the Korean version of a daily or weekly recap from the English recap JSON, as the data/i18n/ko artifact the /ko/ recap pages and the Korean email digest read. Run it as a step of the daily-summary and weekly-summary skills, right after the English recap is written.
+description: Write one localized version (Korean, Russian, or any other non-English entry in config/locales.json) of a daily or weekly recap from the English recap JSON, as the data/i18n/<locale> artifact the /<locale>/ recap pages and that language's email digest read. Run it once per localized language as a step of the daily-summary and weekly-summary skills, right after the English recap is written.
 ---
 
-You translate the recap you just wrote into Korean. The result is the
-`/ko/daily/<id>` or `/ko/weekly/<id>` page and the body of the Korean email
-digest, so it must read as natural Korean written for engineers, not as a
-machine translation.
+You translate the recap you just wrote into one language. The result is the
+`/<locale>/daily/<id>` or `/<locale>/weekly/<id>` page and the body of that
+language's email digest, so it must read as natural prose written for
+engineers in that language, not as a machine translation.
 
 ## Inputs
 - `kind`: `daily` or `weekly`; `id`: the recap id (`YYYY-MM-DD` or `YYYY-Www`).
+- `locale`: a non-default code from `config/locales.json` (`ko`, `ru`).
 - The English recap `data/<kind>/<id>.json` — the only source. Do not read or
   reuse any existing file under `data/i18n/`.
 
 ## Steps
-1. Export the fields to translate:
+1. Read the language's style guide, `config/translation/<locale>.md`. It is the
+   same guide the feed translator uses; follow it for register, names,
+   numbers, and terms.
+2. Export the fields to translate:
    ```bash
-   python pipeline/recap_i18n.py skeleton --kind <kind> --id <id> --output /tmp/recap-ko.json
+   python pipeline/recap_i18n.py skeleton --kind <kind> --id <id> --locale <locale> --output /tmp/recap-<locale>.json
    ```
-2. Edit `/tmp/recap-ko.json`: replace every English string with Korean. Keep
-   the keys, the category and article order, and every `url` exactly.
-3. Write and validate:
+3. Edit `/tmp/recap-<locale>.json`: replace every English string. Keep the
+   keys, the category and article order, and every `url` exactly.
+4. Write and validate:
    ```bash
-   python pipeline/recap_i18n.py write --kind <kind> --id <id> --input /tmp/recap-ko.json --model "<your model id>"
+   python pipeline/recap_i18n.py write --kind <kind> --id <id> --locale <locale> --input /tmp/recap-<locale>.json --model "<your model id>"
    ```
    Fix every `RECAP_I18N_INVALID` line and re-run until `RECAP_I18N_OK`. The
-   recap skill's index rebuild then renders the `/ko/` page.
+   recap skill's index rebuild then renders the `/<locale>/` page.
 
-## How to translate
-- Translate meaning, not words. Restructure sentences so they read naturally
-  in Korean; keep the English recap's facts, numbers, and claims exactly.
-- Register: concise news style ending in `-다` (e.g. "공개했다", "줄였다").
-  `highlights` may end in a noun phrase or `-다`. No `-습니다`, no `-요`.
-- Keep in their original form: product, model, company, library, benchmark,
-  and paper names; code identifiers, versions, flags, file names. Write
-  acronyms as is (MCP, RAG, KV, TTFT, CI, GPU).
-- Keep every number, unit, percentage, and date exact. Korean number style is
-  fine when the value is unchanged ("$1.2M" → "120만 달러", "35,000개").
-- Use one Korean rendering per term for the whole recap. Prefer the term
-  Korean engineers use: 에이전트, 추론, 서빙, 샌드박스, 벤치마크, 평가(eval),
-  프롬프트 인젝션, 컨트롤 플레인, 가중치, 컨텍스트 윈도우, 레이턴시.
-- `title`: 40 characters or fewer, as `<M>월 <D>일 AI 데일리: <headline>` or
-  `<M>월 <D>–<D>일 AI 위클리: <headline>` (e.g. "11월 18일 AI 데일리: 에이전트
-  보안, 세 곳에서 동시에 뚫렸다"). No year; the page shows the full date.
-- Readability: keep each `highlights` item to 100 characters or fewer and each
-  category `name` to 40. Split an English sentence that chains three or more
-  clauses into two Korean sentences instead of linking them with -고/-며.
+## Rules for every language
+- Translate meaning, not words; keep the English recap's facts, numbers, and
+  claims exactly. Do not add, drop, merge, or reorder anything. Do not add
+  commentary.
+- Use one rendering per term for the whole recap.
 - `description`: one sentence, 160 characters or fewer.
 - Article `title`: translate it, keeping names inside. Leave it in English only
   when the title is itself a product, repository, or paper name.
-- Do not add, drop, merge, or reorder anything. Do not add commentary.
+- The validator enforces the length caps in `config/locales.json` (`recap`).
+
+## Korean (`ko`)
+- Register: concise news style ending in `-다` (e.g. "공개했다", "줄였다").
+  `highlights` may end in a noun phrase or `-다`. No `-습니다`, no `-요`.
+- `title`: 40 characters or fewer, as `<M>월 <D>일 AI 데일리: <headline>` or
+  `<M>월 <D>–<D>일 AI 위클리: <headline>` (e.g. "11월 18일 AI 데일리: 에이전트
+  보안, 세 곳에서 동시에 뚫렸다"). No year; the page shows the full date.
+- Keep each `highlights` item to 100 characters or fewer and each category
+  `name` to 40. Split an English sentence that chains three or more clauses
+  into two Korean sentences instead of linking them with -고/-며.
+
+## Russian (`ru`)
+- Register: neutral tech-news style, third person, no address to the reader.
+  `highlights` are full sentences.
+- `title`: `ИИ за день, <D> <месяц в родительном падеже>: <headline>` or
+  `ИИ за неделю, <D>–<D> <месяца>: <headline>` (e.g. "ИИ за день, 18 ноября:
+  безопасность агентов пробили в трёх местах сразу"). Sentence case, no year,
+  no final period.
+- Keep names in Latin script and undeclined; rephrase around them ("модель
+  Gemini 4 Neon", "в библиотеке vLLM").
