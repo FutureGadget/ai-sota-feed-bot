@@ -2,110 +2,80 @@
 
 Focus: AI Platform Engineering
 
-## 1. Agent-written PRs aren't buggier. Reading all of them is the problem
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/grapim/grapim/tree/main/research/agent-prs-2026-11
-- Score: 4.004 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 2. Show HN: Hexfolk – a deterministic hex strategy game for benchmarking AI agents
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/federicolucca/hexfolk
-- Score: 3.924 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 3. Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents
+## 1. Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents
 - Type: news | Source: google_cloud_blog
 - URL: https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/
-- Score: 3.863 | Reliability: 1.0
+- Score: 3.78 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, evaluation.
 
-## 4. AI Formal Verification Went Mainstream for Me
-- Type: news | Source: hackernews_ai
-- URL: https://notibuddy.app/blog/ai-formal-verification-went-mainstream-for-me
-- Score: 3.529 | Reliability: 1.0
+## 2. Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models
+- Score: 3.641 | Reliability: 1.0
 - Why it matters: 
 
-## 5. How Canva Competes in the AI Era: Models, Evals & MCP
-- Type: news | Source: latent_space
-- URL: https://latent.space/p/canva/
-- Score: 3.524 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 6. AutoFA: Towards Targeted AI Improvement
+## 3. AutoFA: Towards Targeted AI Improvement
 - Type: research | Source: huggingface_blog
 - URL: https://huggingface.co/blog/nvidia/autofa
-- Score: 3.506 | Reliability: 1.0
+- Score: 3.446 | Reliability: 1.0
 - Why it matters: 
 
-## 7. Granite Embedding Vision R2: Fast, Flexible Visual Document Search
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/ibm-granite/granite-embedding-748m-vision-r2
-- Score: 3.201 | Reliability: 1.0
-- Why it matters: 
+## 4. How Canva Competes in the AI Era: Models, Evals & MCP
+- Type: news | Source: latent_space
+- URL: https://latent.space/p/canva/
+- Score: 3.411 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 8. What Are Agent Swarms?
+## 5. What Are Agent Swarms?
 - Type: news | Source: philschmid
 - URL: https://www.philschmid.de/what-are-agent-swarms
-- Score: 2.915 | Reliability: 1.0
+- Score: 2.832 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 9. Puns Lost in Translation: A Location-Based Measure and Benchmark for English-French Pun Translation
+## 6. SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.37881v1
-- Score: 2.186 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+- URL: http://arxiv.org/abs/2611.37670v1
+- Score: 2.382 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 10. Chainguard's Dan Lorenc: Inside the PHP2Shell Disclosure
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/i3xtnRaEXa8
-- Score: 2.032 | Reliability: 0.833
-- Why it matters: Matches feed focus: agent.
-
-## 11. REE-BoN: Efficient Best-of-N Scoring via Depth-wise Retrieve-Rerank
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.37705v1
-- Score: 2.179 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 12. Migrating our Messages API to Rust
-- Type: research | Source: anthropic_research
-- URL: https://www.anthropic.com/research/migrating-api-to-rust
-- Score: 2.116 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 13. tencent/Hy-Embodied-Apexio-1.0 released on Hugging Face
+## 7. tencent/Hy-Embodied-Apexio-1.0 released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0
-- Score: 1.163 | Reliability: 1.0
+- Score: 1.157 | Reliability: 1.0
 - Why it matters: 
 
-## 14. From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity
+## 8. From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/
-- Score: 1.144 | Reliability: 1.0
+- Score: 1.141 | Reliability: 1.0
 - Why it matters: 
 
-## 15. codex 0.174.0-alpha.7
+## 9. codex 0.174.0-alpha.5
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.7
-- Score: 0.907 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.5
+- Score: 0.846 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 16. claude-code v2.1.332
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.332
-- Score: 0.871 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 17. claude-agent-sdk-python v0.2.189
+## 10. claude-agent-sdk-python v0.2.189
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189
-- Score: 0.673 | Reliability: 1.0
+- Score: 0.656 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 18. v0.34.1rc0: [Perf][Qwen4Exp] Add SM100 TP=2 and TP=8 skinny GEMM plans (#69529)
+## 11. SeenRef: How Reference Choice Distorts Few-Shot Style-Adaptation Scores
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.37741v1
+- Score: 2.362 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 12. RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architectures
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2611.37751v1
+- Score: 2.231 | Reliability: 1.0
+- Why it matters: 
+
+## 13. v0.34.1rc0: [Perf][Qwen4Exp] Add SM100 TP=2 and TP=8 skinny GEMM plans (#69529)
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.34.1rc0
-- Score: 0.395 | Reliability: 1.0
+- Score: 0.394 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
