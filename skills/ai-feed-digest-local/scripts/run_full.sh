@@ -65,16 +65,18 @@ PY
 
 # build_digest.py above already wrote the Haiku card summaries (pipeline/summaries.py,
 # data/processed/summaries.json) into latest.json, the run snapshot and the Brief
-# ledger, so the Korean builder below translates the new English text. Keep it after
+# ledger, so the localized builders below translate the new English text. Keep it after
 # build_digest.py: a card's translation is keyed by a hash of that text.
-# Korean live-feed card and Editor's Desk title translations are optional and
+# Localized live-feed card and Editor's Desk title translations are optional and
 # translation-provider gated. Missing credentials must never block the English
 # hourly feed publish.
 if [ "${STATIC_I18N_RECOVERY_BLOCKED:-0}" = "1" ]; then
   echo "localized_feed_step_skipped=true reason=unpersisted_static_usage_or_dry_run"
 elif [ "${LOCALIZED_FEED_ENABLED:-1}" = "1" ]; then
-  python pipeline/build_localized_feed.py --locale ko || echo "localized_feed_step_failed=1"
-  python pipeline/build_localized_updates.py --locale ko || echo "localized_updates_step_failed=1"
+  # No --locale: each builder runs every localized edition in config/locales.json.
+  # They share the translation ledger's monthly cap, so a later language can run out first.
+  python pipeline/build_localized_feed.py || echo "localized_feed_step_failed=1"
+  python pipeline/build_localized_updates.py || echo "localized_updates_step_failed=1"
 else
   echo "localized_feed_step_skipped=true reason=disabled"
 fi

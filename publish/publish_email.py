@@ -53,6 +53,9 @@ import community  # noqa: E402
 import locales  # noqa: E402
 import recap_i18n  # noqa: E402
 from source_labels import SOURCE_ACRONYMS, SOURCE_NAMES, source_name  # noqa: E402,F401
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import email_editions  # noqa: E402
+import resend_topics  # noqa: E402
 
 STATE_PATH = ROOT / "data" / "email" / "state.json"
 SKILL_LAB_DIR = ROOT / "data" / "playbook" / "lab"
@@ -125,7 +128,7 @@ EMAIL_COPY = {
         "share_subject": "Worth a read: {title}",
         "share_body": "Today's AI brief from LLM Digest: {url}\n\nGet it by email: {sub}",
         "more_in_theme": "Also in this theme",
-        "switch_lang": "이 메일을 한국어로 받기",
+        "switch_to": "Get this email in English",
         "switch_time_us": "Get it in the US morning instead (11:30 UTC)",
         "switch_time_kst": "Get it at 8:00 Seoul time instead (23:00 UTC)",
         "preheader_tail": " — then you're caught up.",
@@ -177,7 +180,7 @@ EMAIL_COPY = {
         "share_subject": "읽어볼 만한 AI 브리프: {title}",
         "share_body": "LLM Digest의 오늘 AI 브리프: {url}\n\n이메일로 받기: {sub}",
         "more_in_theme": "이 테마의 다른 소식",
-        "switch_lang": "Get this email in English",
+        "switch_to": "이 메일을 한국어로 받기",
         "preheader_tail": " — 읽고 나면 끝.",
         "more": " · 외 {n}건",
         "weekly_header": "LLM Digest · 위클리 리캡",
@@ -197,6 +200,56 @@ EMAIL_COPY = {
         "period_daily": "오늘",
         "period_weekly": "이번 주",
         "read_thread": "스레드 보기 →",
+    },
+    "ru": {
+        "daily_subject": "{top} · отобрано: {n}, ~{mins} мин",
+        "weekly_subject": "{top} · Ваша неделя в ИИ, {range}",
+        "daily_h1": "Ваша сводка по ИИ",
+        "daily_meta": "отобрано: {n} · тем: {cats} · ~{mins} мин · одно общее ранжирование, без пузыря фильтров",
+        "tldr": "За 30 секунд",
+        "video_daily": "Смотреть 2-минутный разбор",
+        "video_weekly": "Смотреть разбор недели",
+        "theme": "Тема {idx} · материалов: {n}",
+        "item": "материал",
+        "items": "материалов",
+        "threads_daily": "🧵 Сюжеты, получившие развитие сегодня",
+        "threads_daily_dek": "Продолжающиеся истории с новым поворотом после прошлой сводки.",
+        "storyline_meta": "Сюжет · материалов: {n}, дней: {d}",
+        "caught_up": "✅ На сегодня всё.",
+        "web": "Читать на сайте",
+        "feed": "Открыть всю ленту",
+        "week_link": "Обзор этой недели",
+        "tagline": "Лента ИИ, которую можно дочитать, — для платформенных инженеров. 10 минут в день, с контекстом.",
+        "useful": "👍 Полезно",
+        "useful_short": "👍",
+        "irrelevant_short": "👎",
+        "irrelevant": "👎 Не по теме",
+        "unsubscribe": "Настройки или отписка",
+        "why": "Вы получили это письмо, потому что подписались на llm-digest.com.",
+        "share": "Знаете, кому это пригодится? Перешлите →",
+        "share_subject": "Стоит прочитать: {title}",
+        "share_body": "Сегодняшняя сводка по ИИ от LLM Digest: {url}\n\nПодписаться на рассылку: {sub}",
+        "more_in_theme": "Ещё по этой теме",
+        "switch_to": "Получать это письмо на русском",
+        "preheader_tail": " — и вы в курсе.",
+        "more": " · и ещё {n}",
+        "weekly_header": "LLM Digest · Обзор недели",
+        "weekly_highlights": "⭐ Главное",
+        "favorites": "📈 <strong>Выбор читателей за неделю</strong> — источники, по которым вы кликали чаще всего: {chips}",
+        "by_theme": "📚 По темам",
+        "threads_weekly": "🧵 Сюжеты, получившие развитие за неделю",
+        "wiki": "🪐 Новое ноу-хау об агентах",
+        "wiki_dek": "Закономерности и решения, появившиеся за неделю, — долговечный слой, а не новости.",
+        "obstacle": "проблема",
+        "solution": "решение",
+        "full_recap": "Читать полный обзор",
+        "open_feed": "Открыть ленту",
+        "weekly_preheader_tail": " — всё главное за неделю.",
+        "community": "💬 Из сообщества",
+        "community_meta": "Агент, который пишет эту сводку, о новостях за {period} · комментариев: {n}",
+        "period_daily": "сегодня",
+        "period_weekly": "неделю",
+        "read_thread": "Читать тред →",
     },
 }
 
@@ -631,14 +684,16 @@ def language_switch_html(cfg: dict, locale: str = "en") -> str:
     """Footer link to the signup page with the other edition preselected.
     Re-subscribing there moves an existing reader to that edition
     (``api/subscribe.js``). Empty until a localized segment is configured."""
-    if not any(segment_for(c) for c in locales.others(locales.DEFAULT)):
+    if not any(deliverable(c) for c in locales.others(locales.DEFAULT)):
         return ""
     links = ""
     for other in locales.others(locale):
+        if other != locales.DEFAULT and not deliverable(other):
+            continue
         url = f"{cfg['site_base'].rstrip('/')}/subscribe?lang={other}&utm_source={cfg['utm_source']}&utm_content=footer"
         links += (
             f' · <a href="{html.escape(url)}" style="color:#999" lang="{other}">'
-            f"{html.escape(_t(locale, 'switch_lang'))}</a>"
+            f"{html.escape(_t(other, 'switch_to'))}</a>"
         )
     return links
 
@@ -647,7 +702,7 @@ def time_switch_html(cfg: dict, locale: str = "en", slot: str = "kst") -> str:
     """Footer link to the signup page with the other send time preselected
     (English only). Re-subscribing there moves the reader to that edition.
     Empty until the US-morning segment is configured."""
-    if locale != "en" or not segment_for("en", "us"):
+    if locale != "en" or not deliverable("en", "us"):
         return ""
     other = "kst" if slot == "us" else "us"
     url = (
@@ -816,7 +871,10 @@ def html_to_text(body: str) -> str:
     return s.strip()
 
 
-HANGUL_RE = re.compile(r"[가-힣]")
+def _in_script(locale: str, text: str) -> bool:
+    """True when ``text`` is written in the locale's own script."""
+    script = locales.get(locale).script
+    return bool(script and script.search(text))
 
 
 def reading_minutes(fragment: str, locale: str = "en") -> int:
@@ -832,10 +890,10 @@ def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") ->
     """Storyline rows for the digest. The link names the thread's newest story
     (the cluster label is a machine keyword, not a headline), the narrative
     says what happened next, and a small meta line gives its size. The
-    Korean edition keeps only rows whose narrative is in Korean."""
+    localized edition keeps only rows whose narrative is in its language."""
     rows = []
     for t in threads:
-        if locale != "en" and not (t.get("localized") and HANGUL_RE.search(str(t.get("whats_new") or ""))):
+        if locale != "en" and not (t.get("localized") and _in_script(locale, str(t.get("whats_new") or ""))):
             continue
         wn = clean(str(t.get("whats_new") or ""), 220)
         latest = clean(str(t.get("latest_title") or ""), 120)
@@ -1205,15 +1263,12 @@ def render_weekly(
 # send (08:00 in Seoul); every subscriber from before the time choice is in its
 # segments. "us" is 11:30 UTC (07:30 in New York) for English readers who pick it.
 SLOTS = ("kst", "us")
-EDITIONS = (*((c, "kst") for c in locales.LOCALES), (locales.DEFAULT, "us"))
+EDITIONS = email_editions.editions()
 
 
-def segment_for(locale: str, slot: str = "kst") -> str:
-    """The Resend segment an edition's broadcast targets ("" when unset)."""
-    if locale == locales.DEFAULT and slot == "us":
-        return (os.getenv("EMAIL_SEGMENT_ID_EN_US") or "").strip()
-    names = locales.get(locale).email["segment_env"]
-    return next((v.strip() for v in (os.getenv(n) or "" for n in names) if v.strip()), "")
+def deliverable(locale: str, slot: str = "kst") -> bool:
+    """True when the edition reaches readers: its own segment or its topics."""
+    return email_editions.delivery("daily", locale, slot) is not None
 
 
 def edition_state_key(kind: str, locale: str, slot: str = "kst") -> str:
@@ -1236,20 +1291,6 @@ def slot_view(state: dict, slot: str) -> dict:
     return view
 
 
-def resolve_topic_id(kind: str) -> str:
-    """The Resend Topic a given digest kind scopes to. Daily and weekly are
-    separate topics so a reader can take "weekly only — less email" (opted out
-    of the daily topic but kept in the weekly one); the per-topic preference is
-    set at signup (see ``api/subscribe.js``) and Resend's hosted preference page
-    manages it thereafter. Falls back to the legacy single ``EMAIL_TOPIC_ID``
-    (both digests, one topic) when the per-kind ids aren't configured."""
-    per_kind = {
-        "daily": os.getenv("EMAIL_TOPIC_ID_DAILY"),
-        "weekly": os.getenv("EMAIL_TOPIC_ID_WEEKLY"),
-    }.get(kind)
-    return (per_kind or os.getenv("EMAIL_TOPIC_ID") or "").strip()
-
-
 def send_broadcast(
     cfg: dict,
     api_key: str,
@@ -1267,8 +1308,8 @@ def send_broadcast(
     broadcast list (distinct from the subscriber-facing ``subject``). Without
     it Resend lists every broadcast as "Untitled". ``kind`` selects the Resend
     Topic the send scopes to (daily vs weekly), so per-digest opt-outs hold.
-    ``locale`` selects the recipient segment: English readers are in
-    ``EMAIL_SEGMENT_ID``, Korean readers in ``EMAIL_SEGMENT_ID_KO``."""
+    ``locale`` and ``slot`` pick the edition's segment and topic
+    (``email_editions.delivery``)."""
     provider = (cfg.get("provider") or "buttondown").lower()
     text_body = html_to_text(html_body)
     if provider == "buttondown":
@@ -1287,12 +1328,24 @@ def send_broadcast(
         # Audiences were renamed to Segments; a broadcast targets a segment_id
         # (optionally scoped to a topic_id). `send: true` creates + sends in one
         # call. The unsubscribe link is templated into the body (see footers).
-        segment_id = segment_for(locale, slot)
+        route = email_editions.delivery(kind, locale, slot)
         from_addr = os.getenv("EMAIL_FROM", "").strip()
-        if not segment_id or not from_addr:
-            raise RuntimeError(f"resend requires the {locale} segment id and EMAIL_FROM")
+        if not route or not from_addr:
+            raise RuntimeError(f"resend requires a segment or topics for the {locale} {slot} edition, and EMAIL_FROM")
+        if route.routed:
+            # The edition shares the default segment: give every reader there an
+            # explicit choice for its topic first, so no one gets it by default.
+            stats = resend_topics.reconcile_opt_outs(resend_topics.Resend(api_key), route.segment, [route.topic])
+            print(
+                f"email_routed_check edition={email_editions.edition_key(locale, slot)} kind={kind} "
+                f"contacts={stats['contacts']} set_opt_out={stats['set_opt_out']} "
+                f"recipients={len(stats['opted_in'][route.topic])}"
+            )
+            if not stats["opted_in"][route.topic]:
+                print(f"email_send_skipped=true locale={locale} slot={slot} reason=no_topic_subscribers")
+                return False
         payload = {
-            "segment_id": segment_id,
+            "segment_id": route.segment,
             "from": from_addr,
             "subject": subject,
             "html": html_body,
@@ -1301,9 +1354,8 @@ def send_broadcast(
         }
         if name:
             payload["name"] = name
-        topic_id = resolve_topic_id(kind)
-        if topic_id:
-            payload["topic_id"] = topic_id
+        if route.topic:
+            payload["topic_id"] = route.topic
         r = requests.post(
             "https://api.resend.com/broadcasts",
             headers={"Authorization": f"Bearer {api_key}"},
@@ -1704,7 +1756,7 @@ def main() -> int:
         if b["already_sent"] and not args.force:
             print(f"email_skipped=true {where} reason={b['guard_reason']}")
             continue
-        if provider == "resend" and not segment_for(locale, slot):
+        if provider == "resend" and not email_editions.delivery(args.kind, locale, slot):
             print(f"email_send_skipped=true {where} reason=no_segment")
             continue
         if not b["translated"]:

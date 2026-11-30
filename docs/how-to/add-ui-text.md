@@ -108,14 +108,27 @@ every localized link reaches a page that exists.
 
 ## Add a language
 
-1. Add the language to `config/locales.json`. Set `path_prefix`, `label`, and the
-   `dates` patterns.
+1. Add the language to `config/locales.json`. Set `path_prefix`, `label`,
+   `script` (a character class the validators use to tell translated text from
+   English), `email.segment_env`, `community.style`, and the `dates` patterns.
 2. Copy `config/ui/en.json` to `config/ui/<code>.json` and translate every value.
-3. Add the localized pages the home page links to (see `LOCALIZED_PAGES`), and a
-   `STATIC_REWRITES` route for `/<prefix>/`.
-4. Run `python3 pipeline/render_home.py`. The build writes
+3. Write `config/translation/<code>.md`, the style guide the feed translator and
+   the recap agents follow.
+4. Add a `<code>` entry to each copy table `tests/test_locale_coverage.py` lists
+   (recap pages, footer, community, email). The test names any you miss.
+5. Add the worker's `STATIC_REWRITES` rows for `/<prefix>/`, one per `/ko/` row.
+6. Add a section for the language to `.agents/skills/recap-translation/SKILL.md`
+   and `.agents/skills/community-thread/SKILL.md`, and its `data/i18n/<code>/`
+   and `web/<code>/` paths to the recap skills' and routines' `git add` lists.
+7. Run `python3 pipeline/render_home.py`. The build writes
    `web/<prefix>/index.html` and fails if a key is missing.
-5. Run the guards above.
+8. Run the guards above.
+
+The feed builders (`build_localized_feed.py`, `build_localized_updates.py`)
+translate every language in the config with no further change. They share one
+monthly translation cap, in config order. Email for the language stays off
+until its Resend segment secret (`email.segment_env`) is set; until then a
+reader who signs up from its pages joins the English list.
 
 ## Related
 

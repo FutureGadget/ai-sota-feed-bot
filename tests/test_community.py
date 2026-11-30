@@ -160,3 +160,27 @@ class CommunitySurfaceTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CommunityLanguageLinksTest(unittest.TestCase):
+    def test_a_post_links_only_the_languages_it_has_threads_in(self):
+        """A post written before a language was added keeps its links between
+        the languages it has, and links no page for the missing one."""
+        import tempfile
+        from unittest import mock
+
+        import locales
+        import render_static_pages as rsp
+
+        row = next(r for r in community.iter_posts() if set(r["post"]["threads"]) == {"en", "ko"})
+        missing = [c for c in locales.LOCALES if c not in ("en", "ko")]
+        self.assertTrue(missing, "needs a third language in config/locales.json")
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.object(rsp, "WEB_DIR", Path(tmp)), \
+             mock.patch.object(community, "iter_posts", return_value=[row]):
+            rsp.render_community_pages("https://example.com")
+            page = (Path(tmp) / "ko" / "community" / row["kind"] / f"{row['edition']}.html").read_text(encoding="utf-8")
+        self.assertIn('hreflang="en"', page)
+        for code in missing:
+            self.assertNotIn(f'hreflang="{code}"', page)
+            self.assertNotIn(f'data-language-locale="{code}"', page)

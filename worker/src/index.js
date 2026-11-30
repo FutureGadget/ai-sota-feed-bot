@@ -80,7 +80,7 @@ async function preloadForApi(pathname, searchParams) {
       await preload(['foundations/index.json']);
       return foundationsGET;
     case '/api/playbook': {
-      const locale = String(searchParams.get('locale') || '').trim();
+      const locale = String(searchParams.get('locale') || '').trim().toLowerCase();
       if (searchParams.has('lab')) {
         // Two-phase: the index names the records to validate by exact bytes.
         const index = await loadJson('playbook/lab/index.json');
@@ -94,9 +94,9 @@ async function preloadForApi(pathname, searchParams) {
       const base = ['playbook/index.json', 'playbook/latest.json', 'playbook/source-index.json'];
       const date = String(searchParams.get('date') || '').trim();
       if (DATE_RE.test(date)) base.push(`playbook/${date}.json`);
-      if (locale === 'ko') {
-        base.push('i18n/ko/playbook/index.json', 'i18n/ko/playbook/latest.json');
-        if (DATE_RE.test(date)) base.push(`i18n/ko/playbook/${date}.json`);
+      if (isLocalized(locale)) {
+        base.push(`i18n/${locale}/playbook/index.json`, `i18n/${locale}/playbook/latest.json`);
+        if (DATE_RE.test(date)) base.push(`i18n/${locale}/playbook/${date}.json`);
       }
       await preload(base);
       return playbookGET;
@@ -121,41 +121,55 @@ async function preloadForApi(pathname, searchParams) {
 const STATIC_REWRITES = [
   [/^\/$/, '/web/index.html'],
   [/^\/ko\/?$/, '/web/ko/index.html'],
+  [/^\/ru\/?$/, '/web/ru/index.html'],
   [/^\/weekly\/?$/, '/web/weekly/index.html'],
   [/^\/weekly\/(\d{4}-W\d{2})$/, (m) => `/web/weekly/${m[1]}.html`],
   [/^\/weekly\/[^/]+$/, '/web/weekly.html'],
   [/^\/ko\/weekly\/?$/, '/web/ko/weekly/index.html'],
+  [/^\/ru\/weekly\/?$/, '/web/ru/weekly/index.html'],
   [/^\/ko\/weekly\/(\d{4}-W\d{2})$/, (m) => `/web/ko/weekly/${m[1]}.html`],
+  [/^\/ru\/weekly\/(\d{4}-W\d{2})$/, (m) => `/web/ru/weekly/${m[1]}.html`],
   [/^\/community\/?$/, '/web/community/index.html'],
   [/^\/community\/(daily)\/(\d{4}-\d{2}-\d{2})$/, (m) => `/web/community/${m[1]}/${m[2]}.html`],
   [/^\/community\/(weekly)\/(\d{4}-W\d{2})$/, (m) => `/web/community/${m[1]}/${m[2]}.html`],
   [/^\/ko\/community\/?$/, '/web/ko/community/index.html'],
+  [/^\/ru\/community\/?$/, '/web/ru/community/index.html'],
   [/^\/ko\/community\/(daily)\/(\d{4}-\d{2}-\d{2})$/, (m) => `/web/ko/community/${m[1]}/${m[2]}.html`],
+  [/^\/ru\/community\/(daily)\/(\d{4}-\d{2}-\d{2})$/, (m) => `/web/ru/community/${m[1]}/${m[2]}.html`],
   [/^\/ko\/community\/(weekly)\/(\d{4}-W\d{2})$/, (m) => `/web/ko/community/${m[1]}/${m[2]}.html`],
+  [/^\/ru\/community\/(weekly)\/(\d{4}-W\d{2})$/, (m) => `/web/ru/community/${m[1]}/${m[2]}.html`],
   [/^\/daily\/?$/, '/web/daily/index.html'],
   [/^\/daily\/(\d{4}-\d{2}-\d{2})$/, (m) => `/web/daily/${m[1]}.html`],
   [/^\/daily\/[^/]+$/, '/web/daily.html'],
   [/^\/ko\/daily\/?$/, '/web/ko/daily/index.html'],
+  [/^\/ru\/daily\/?$/, '/web/ru/daily/index.html'],
   [/^\/ko\/daily\/(\d{4}-\d{2}-\d{2})$/, (m) => `/web/ko/daily/${m[1]}.html`],
+  [/^\/ru\/daily\/(\d{4}-\d{2}-\d{2})$/, (m) => `/web/ru/daily/${m[1]}.html`],
   [/^\/updates\/?$/, '/web/updates.html'],
   [/^\/voices\/?$/, '/web/voices.html'],
   [/^\/subscribe\/?$/, '/web/subscribe.html'],
   [/^\/storylines\/?$/, '/web/storyline.html'],
   [/^\/storyline\/([a-z0-9-]+)$/, (m) => `/web/storyline/${m[1]}.html`],
   [/^\/ko\/storyline\/([a-z0-9-]+)$/, (m) => `/web/ko/storyline/${m[1]}.html`],
+  [/^\/ru\/storyline\/([a-z0-9-]+)$/, (m) => `/web/ru/storyline/${m[1]}.html`],
   [/^\/playbook\/?$/, '/web/playbook.html'],
   [/^\/playbook\/lab\/([a-z0-9-]+)$/, '/web/playbook-lab.html'],
   [/^\/playbook\/(\d{4}-\d{2}-\d{2})$/, '/web/playbook.html'],
   [/^\/playbook\/[^/]+$/, '/web/playbook.html'],
   [/^\/ko\/playbook\/?$/, '/web/ko/playbook.html'],
+  [/^\/ru\/playbook\/?$/, '/web/ru/playbook.html'],
   [/^\/ko\/playbook\/(\d{4}-\d{2}-\d{2})$/, '/web/ko/playbook.html'],
+  [/^\/ru\/playbook\/(\d{4}-\d{2}-\d{2})$/, '/web/ru/playbook.html'],
   [/^\/ko\/playbook\/[^/]+$/, '/web/ko/playbook.html'],
+  [/^\/ru\/playbook\/[^/]+$/, '/web/ru/playbook.html'],
   [/^\/map\/?$/, '/web/map.html'],
   [/^\/topic\/([a-z0-9-]+)$/, (m) => `/web/topic/${m[1]}.html`],
   [/^\/ko\/topic\/([a-z0-9-]+)$/, (m) => `/web/ko/topic/${m[1]}.html`],
+  [/^\/ru\/topic\/([a-z0-9-]+)$/, (m) => `/web/ru/topic/${m[1]}.html`],
   [/^\/foundations\/?$/, '/web/foundations.html'],
   [/^\/foundations\/([a-z0-9-]+)$/, (m) => `/web/foundations/${m[1]}.html`],
   [/^\/ko\/foundations\/([a-z0-9-]+)$/, (m) => `/web/ko/foundations/${m[1]}.html`],
+  [/^\/ru\/foundations\/([a-z0-9-]+)$/, (m) => `/web/ru/foundations/${m[1]}.html`],
   [/^\/models\/?$/, '/web/models.html'],
   [/^\/models\/compare\/?$/, '/web/models-compare.html'],
   [/^\/models\/([a-z0-9-]+)$/, (m) => `/web/models/${m[1]}.html`],
@@ -163,6 +177,7 @@ const STATIC_REWRITES = [
   [/^\/skills\/([a-z0-9-]+)$/, (m) => `/web/skills/${m[1]}.html`],
   [/^\/story\/([0-9a-f]{16})$/, (m) => `/web/story/${m[1]}.html`],
   [/^\/ko\/story\/([0-9a-f]{16})$/, (m) => `/web/ko/story/${m[1]}.html`],
+  [/^\/ru\/story\/([0-9a-f]{16})$/, (m) => `/web/ru/story/${m[1]}.html`],
   [/^\/sitemap\.xml$/, '/web/sitemap.xml'],
   [/^\/robots\.txt$/, '/web/robots.txt'],
   [/^\/llms\.txt$/, '/web/llms.txt'],

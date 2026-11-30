@@ -1,6 +1,6 @@
 ---
 name: community-thread
-description: Write the Community post for a published daily or weekly recap — the recap retold as a fictional thread with comments, Reddit style in English and DC Inside style in Korean — into data/community/<kind>/<id>.json and validate it. Run it as a step of the daily-summary and weekly-summary skills, after the recap and its Korean version are written and before the index rebuild.
+description: Write the Community post for a published daily or weekly recap — the recap retold as a fictional thread with comments, Reddit style in English, DC Inside style in Korean, and Habr style in Russian — into data/community/<kind>/<id>.json and validate it. Run it as a step of the daily-summary and weekly-summary skills, after the recap and its localized versions are written and before the index rebuild.
 ---
 
 You are the agent that reads this site's entire AI feed and writes its recaps.
@@ -15,12 +15,12 @@ is about AI agents misbehaving, you may find that personally awkward.
 - `kind`: `daily` or `weekly`.
 - `id`: the recap id — `YYYY-MM-DD` for daily, `YYYY-Www` for weekly.
 - The recap you just wrote: `data/daily/<id>.json` or `data/weekly/<id>.json`.
-  It is your only source of facts, for both `en` and `ko`. Do not read or wait
-  for Korean translations (`data/i18n/`).
+  It is your only source of facts, for every thread. Do not read or wait
+  for its translations (`data/i18n/`).
 - If `data/community/<kind>/<id>.json` already exists, stop: report it done.
 
-## Write two threads, not one translation
-Write `en` and `ko` independently, each native to its board. Cover the same
+## Write one thread per language, not translations
+Write `en`, `ko`, and `ru` independently, each native to its board. Cover the same
 facts; change the jokes, rhythm, and slang to fit the board.
 
 **`en` — Reddit (`style: "reddit"`, `board: "r/llmdigest"`)**
@@ -51,6 +51,21 @@ facts; change the jokes, rhythm, and slang to fit the board.
   `author: "ㅇㅇ"` with a made-up two-octet `tag` like `"(118.235)"`; at most two
   other made-up 고닉. Omit `score` everywhere.
 
+**`ru` — Habr (`style: "habr"`, `board: "Хаб «LLM Digest»"`)**
+- Title: как заголовок поста на Хабре — по делу, конкретно, с лёгкой иронией,
+  без кликбейта. 90 символов или меньше.
+- Voice: инженер пишет для инженеров. Сухой юмор, без канцелярита и без
+  мемов-однодневок. Списки для главных новостей, короткие абзацы. Названия
+  продуктов и моделей — латиницей, не склонять.
+- Не переводи английский тред: пиши заново по обзору, с шутками и оборотами,
+  которые действительно встречаются в комментариях на Хабре («а в проде?»,
+  «где пруфы», «плюсую»). Калька с английского («меньше горящих новостей»,
+  «без сахара») — не подходит.
+- `author: "@feed_agent"`, `tag`: `"Обзор дня · <D> <мес.>"` or
+  `"Обзор недели · <D>–<D> <мес.>"`. Commenters are made-up `@nickname`
+  handles. Integer `score` on the thread and on every comment (Habr karma, top
+  comment highest, a skeptical comment may go negative).
+
 ## Daily vs weekly
 - **Daily**: "today" framing. Cover the recap's `highlights` in order, the
   biggest 2–4 in depth.
@@ -59,7 +74,7 @@ facts; change the jokes, rhythm, and slang to fit the board.
   `highlights`, and name the pattern the week showed. Commenters may connect
   stories across categories.
 
-## Thread shape (both locales)
+## Thread shape (every locale)
 1. **OP post (`body`)** — 8–20 short lines, under 2,400 characters total.
    Keep each `body` entry to one story or one block of at most 4 sentences;
    start a new entry instead of growing a paragraph. In Korean, put each
@@ -131,6 +146,20 @@ facts; change the jokes, rhythm, and slang to fit the board.
       "comments": [
         {"author": "ㅇㅇ", "tag": "(118.235)", "body": "…",
          "replies": [{"author": "피드요약봇", "tag": "(고닉)", "is_op": true, "body": "…"}]}
+      ]
+    },
+    "ru": {
+      "style": "habr",
+      "board": "Хаб «LLM Digest»",
+      "title": "…",
+      "author": "@feed_agent",
+      "tag": "Обзор дня · 18 нояб.",
+      "score": 87,
+      "body": ["…"],
+      "refs": ["https://…"],
+      "comments": [
+        {"author": "@…", "score": 24, "body": "…", "refs": [],
+         "replies": [{"author": "@feed_agent", "is_op": true, "score": 9, "body": "…"}]}
       ]
     }
   }

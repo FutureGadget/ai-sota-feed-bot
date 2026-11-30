@@ -258,11 +258,18 @@ def desk_window(items: list[dict[str, Any]]) -> set[str]:
 
 def main(client=None):
     parser = argparse.ArgumentParser(description="Translate the Editor's Desk items into the per-item store.")
-    parser.add_argument("--locale", default="ko", choices=locales.others(locales.DEFAULT))
+    parser.add_argument("--locale", choices=locales.others(locales.DEFAULT), help="one language (default: every localized language)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    for locale in [args.locale] if args.locale else locales.others(locales.DEFAULT):
+        run(locale, dry_run=args.dry_run, client=client)
 
-    path = store_path(ROOT, args.locale)
+
+def run(locale: str, *, dry_run: bool = False, client=None) -> None:
+    """Translate the Editor's Desk items for one language."""
+    print(f"locale={locale}")
+
+    path = store_path(ROOT, locale)
     now = datetime.now(timezone.utc)
     model = translator.model_for("feed")
     ledger = translator.Ledger(ROOT / "data" / "i18n" / "translation_spend.json", now=lambda: now)
@@ -285,7 +292,7 @@ def main(client=None):
         origin: dict[str, str] = {}
         old = stored.get(item["id"])
         old_fresh = isinstance(old, dict) and old.get("source_hash") == source_hash(item)
-        from_artifact = artifact_texts(item, args.locale, ROOT, sources)
+        from_artifact = artifact_texts(item, locale, ROOT, sources)
         for field in wanted_fields(item):
             if field in from_artifact:
                 texts[field], origin[field] = from_artifact[field], "artifact"
@@ -299,7 +306,7 @@ def main(client=None):
             queue.append((item, missing))
     to_translate = queue[:MAX_TRANSLATIONS]
 
-    if args.dry_run:
+    if dry_run:
         print(f"\nDRY RUN: {len(catalog)} desk items.")
         print(f"  Texts reused: {reused['artifact']} from Korean artifacts, {reused['stored']} from the store")
         print(f"  Would translate: {len(to_translate)} of {len(queue)} items (max {MAX_TRANSLATIONS} per run)")
@@ -316,7 +323,7 @@ def main(client=None):
         for item, fields in to_translate:
             try:
                 (result,) = translator.translate(
-                    [item_job(item, fields)], args.locale, "feed", client=client, ledger=ledger
+                    [item_job(item, fields)], locale, "feed", client=client, ledger=ledger
                 )
             except translator.BudgetExceeded as exc:
                 print(f"localized_updates_budget_cap_reached: {exc}", file=sys.stderr)
@@ -352,11 +359,11 @@ def main(client=None):
             "summary": texts.get("summary", ""),
             "origin": origin,
         }
-    links = localized_links(catalog, args.locale, ROOT)
+    links = localized_links(catalog, locale, ROOT)
     if items == stored and links == load_links(path):
         print(f"{len(items)} desk items unchanged in {path.relative_to(ROOT)}")
         return
-    save_store(path, args.locale, items, links, now)
+    save_store(path, locale, items, links, now)
     print(f"Wrote {len(items)} of {len(catalog)} desk items to {path.relative_to(ROOT)}")
 
 

@@ -1,3 +1,6 @@
+import { deliverable } from '../lib/email-editions.js';
+import { DEFAULT_LOCALE, LOCALES } from '../lib/locales.js';
+
 export async function GET(request) {
 
   const defaultPostHogKey = 'phc_frYL2od402eAmmxvKFZXbb4pbLNCZpI82mPW9VVAOHu';
@@ -18,9 +21,11 @@ export async function GET(request) {
   // are global, so registration needs only the API key — no audience/segment id
   // (a segment id is a send-time concern). Enabled when the key is present.
   const emailSubscribeEnabled = !!String(process.env.EMAIL_API_KEY || '').trim();
-  // Send times a signup can pick: 'us' (11:30 UTC, English) only once its
-  // segment is configured; 'kst' (23:00 UTC) always.
-  const emailSendSlots = String(process.env.EMAIL_SEGMENT_ID_EN_US || '').trim() ? ['kst', 'us'] : ['kst'];
+  // Send times a signup can pick: 'us' (11:30 UTC, English) only once that
+  // edition has a segment or its topics; 'kst' (23:00 UTC) always. Languages:
+  // the default plus every edition that is delivered.
+  const emailSendSlots = deliverable(DEFAULT_LOCALE, 'us') ? ['kst', 'us'] : ['kst'];
+  const emailLocales = LOCALES.filter((c) => c === DEFAULT_LOCALE || deliverable(c));
 
   return Response.json({
     posthog: {
@@ -34,6 +39,7 @@ export async function GET(request) {
       email_signup_url: /^https:\/\//.test(emailSignup) ? emailSignup : null,
       email_subscribe_enabled: emailSubscribeEnabled,
       email_send_slots: emailSendSlots,
+      email_locales: emailLocales,
     },
   });
 }

@@ -150,18 +150,25 @@ def _unique(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def main(client=None):
     parser = argparse.ArgumentParser(description="Translate the home feed's cards into the per-card store.")
-    parser.add_argument("--locale", default="ko", choices=locales.others(locales.DEFAULT))
+    parser.add_argument("--locale", choices=locales.others(locales.DEFAULT), help="one language (default: every localized language)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    for locale in [args.locale] if args.locale else locales.others(locales.DEFAULT):
+        run(locale, dry_run=args.dry_run, client=client)
 
-    store_path = card_store.store_path(ROOT, args.locale)
+
+def run(locale: str, *, dry_run: bool = False, client=None) -> None:
+    """Translate the feed cards for one language."""
+    print(f"locale={locale}")
+
+    store_path = card_store.store_path(ROOT, locale)
 
     now = datetime.now(timezone.utc)
     model = translator.model_for("feed")
     ledger = translator.Ledger(ROOT / "data" / "i18n" / "translation_spend.json", now=lambda: now)
     print(f"localized_feed_budget usd_spent={ledger.spent:.4f} cap={ledger.monthly_cap:.2f} month={now:%Y-%m}")
 
-    store = card_store.load(store_path, args.locale)
+    store = card_store.load(store_path, locale)
 
     print(f"Fetching the English home's default feed (label={HOME_LABEL}, limit={HOME_LIMIT})...")
     wanted = _unique(_fetch_english_feed(home_params(now)).get("items", []))
@@ -175,7 +182,7 @@ def main(client=None):
     ]
     to_translate = dirty[:MAX_TRANSLATIONS]
 
-    if args.dry_run:
+    if dry_run:
         print(f"\nDRY RUN: {len(wanted)} cards on the English home.")
         print(f"  Already translated: {len(wanted) - len(dirty)}")
         print(f"  Would translate: {len(to_translate)} of {len(dirty)} untranslated (max {MAX_TRANSLATIONS} per run)")
@@ -194,7 +201,7 @@ def main(client=None):
         for it in to_translate:
             try:
                 (result,) = translator.translate(
-                    [item_job(it)], args.locale, "feed", client=client, ledger=ledger
+                    [item_job(it)], locale, "feed", client=client, ledger=ledger
                 )
             except translator.BudgetExceeded as exc:
                 # Keep the cards translated so far; the cap resets with the ledger month.

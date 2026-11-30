@@ -169,9 +169,11 @@ Write `data/weekly/<week>.json` (e.g. `data/weekly/2026-W23.json`):
 - Never author or copy `problem`, `apply`, or `result` into recap JSON. Inline
   Playbook takeaways are overlaid deterministically after validation.
 
-### 4. Write the Korean recap
-Follow `.agents/skills/recap-translation/SKILL.md` with `kind: weekly` and
-`id: <week>`. Finish its write step (`RECAP_I18N_OK`) before continuing.
+### 4. Write the localized recaps
+For each non-English language in `config/locales.json` (`ko`, `ru`), follow
+`.agents/skills/recap-translation/SKILL.md` with `kind: weekly`,
+`id: <week>`, and that `locale`. Finish each write step (`RECAP_I18N_OK`)
+before continuing.
 
 ### 5. Write the Community post
 Follow `.agents/skills/community-thread/SKILL.md` with `kind: weekly` and
@@ -191,8 +193,8 @@ fix and re-run until clean. (`--check` validates without writing.)
 ### 7. Post it (commit + push)
 ```bash
 git add data/weekly/ web/weekly/ web/sitemap.xml web/robots.txt \
-  data/i18n/ko/weekly/ web/ko/weekly/ \
-  data/community/ web/community/ web/ko/community/
+  data/i18n/ko/weekly/ web/ko/weekly/ data/i18n/ru/weekly/ web/ru/weekly/ \
+  data/community/ web/community/ web/ko/community/ web/ru/community/
 # Pin the agent identity so the commit signature can't inherit the machine's
 # ambient git config (sets both author and committer).
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" \

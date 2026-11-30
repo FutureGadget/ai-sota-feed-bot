@@ -39,10 +39,13 @@ Otherwise, stage only:
 data/weekly/
 web/weekly/
 data/i18n/ko/weekly/
+data/i18n/ru/weekly/
 web/ko/weekly/
+web/ru/weekly/
 data/community/
 web/community/
 web/ko/community/
+web/ru/community/
 web/sitemap.xml
 web/robots.txt
 ```
@@ -64,4 +67,4 @@ Never force-push or bypass failed validation. If the fallback cannot be
 completed, report the blocker and the unmerged branch or pull request.
 
 Report the ISO week ID, selected category names, included article count,
-Korean recap result, Community post result, validation result, commit SHA or no-op reason, and final publication result.
+localized recap results (ko, ru), Community post result, validation result, commit SHA or no-op reason, and final publication result.
