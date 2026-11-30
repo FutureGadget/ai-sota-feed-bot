@@ -373,3 +373,39 @@ test('client config lists the US-morning send only when its segment exists', asy
     else process.env.EMAIL_SEGMENT_ID_EN_US = saved;
   }
 });
+
+test('a routed signup creates the contact in the default segment with explicit topics, and a returning reader gets a bare topic array', async () => {
+  const env = {
+    EMAIL_SEGMENT_ID: 'seg-general', EMAIL_SEGMENT_ID_KO: 'seg-ko', EMAIL_TOPIC_ID_DAILY: 't-daily', EMAIL_TOPIC_ID_WEEKLY: 't-weekly',
+    EMAIL_TOPIC_ID_DAILY_RU: 't-daily-ru', EMAIL_TOPIC_ID_WEEKLY_RU: 't-weekly-ru',
+  };
+  const saved = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));
+  Object.assign(process.env, env);
+  try {
+    const calls = [];
+    const record = (status) => async (url, init = {}) => {
+      calls.push({ url: String(url), method: init.method, body: init.body ? JSON.parse(init.body) : undefined });
+      return new Response('{}', { status: calls.length === 1 ? status : 200 });
+    };
+    await invoke({ email: 'ru@example.com', locale: 'ru' }, record(201));
+    const created = calls[0].body;
+    assert.deepEqual(created.segments, [{ id: 'seg-general' }]);
+    assert.deepEqual(created.topics, [
+      { id: 't-daily', subscription: 'opt_out' }, { id: 't-weekly', subscription: 'opt_out' },
+      { id: 't-daily-ru', subscription: 'opt_in' }, { id: 't-weekly-ru', subscription: 'opt_in' },
+    ]);
+    assert.equal(created.properties.edition, 'ru');
+
+    calls.length = 0;
+    const res = await invoke({ email: 'ru@example.com', locale: 'ru' }, record(409));
+    assert.equal(res.statusCode, 200);
+    const patch = calls.find((c) => c.method === 'PATCH' && c.url.endsWith('/topics'));
+    assert.ok(Array.isArray(patch.body), 'Resend takes a bare array of topic choices');
+    assert.deepEqual(patch.body, created.topics);
+  } finally {
+    for (const [k, v] of Object.entries(saved)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
+});

@@ -134,3 +134,17 @@ class SendBroadcastTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResendBodyTest(unittest.TestCase):
+    def test_topic_update_sends_a_bare_array(self):
+        sent = []
+
+        class Session:
+            def request(self, method, url, **kw):
+                sent.append((method, url, kw.get("json")))
+                return type("R", (), {"status_code": 200, "ok": True, "text": ""})()
+
+        client = resend_topics.Resend("k", session=Session(), sleep=lambda s: None)
+        client.set_contact_topics("c1", {"t1": "opt_out"})
+        self.assertEqual(sent, [("PATCH", "https://api.resend.com/contacts/c1/topics", [{"id": "t1", "subscription": "opt_out"}])])

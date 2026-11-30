@@ -339,7 +339,7 @@ export async function POST(request) {
       // they get, so write the whole plan again (it also records the edition).
       if (plan.routing) {
         const contact = encodeURIComponent(email);
-        const t = await withRateRetry(() => resendCall(apiKey, 'PATCH', `/contacts/${contact}/topics`, { topics: plan.topics }));
+        const t = await withRateRetry(() => resendCall(apiKey, 'PATCH', `/contacts/${contact}/topics`, plan.topics));
         if (!t.ok) {
           console.error('resend topic switch failed', t.status);
           return Response.json({ error: 'provider_error', status: t.status }, { status: 502 });
