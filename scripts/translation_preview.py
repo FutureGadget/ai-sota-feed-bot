@@ -54,6 +54,14 @@ def table(jobs, current, results, field: str, header: str) -> str:
     return "\n".join(rows)
 
 
+def briefs(jobs, results) -> str:
+    rows = ["| English title | Page text | Claude brief |", "| --- | --- | --- |"]
+    for job, res in zip(jobs, results):
+        if translator.BRIEF in res.fields:
+            rows.append(f"| {cell(job.fields.get('title'))} | {len(job.context)} chars | {cell(res.fields[translator.BRIEF])} |")
+    return "\n".join(rows)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--locale", default="ko")
@@ -71,6 +79,7 @@ def main() -> None:
             for name, text in job.fields.items():
                 print(f"    {name}: {text}")
             print(f"    context: {len(job.context)} chars" + (f" ({cell(job.context[:70])}...)" if job.context else ""))
+            print(f"    brief: {'yes' if job.brief else 'no'}")
         return
 
     ledger_path = args.ledger or Path(tempfile.mkdtemp(prefix="translation-preview-")) / "spend.json"
@@ -84,6 +93,8 @@ def main() -> None:
             table(jobs, current, results, "title", "title"),
             "## One-line summaries",
             table(jobs, current, results, "summary_1line", "summary"),
+            "## Briefs",
+            briefs(jobs, results),
             f"Total cost: ${total:.4f} for {len(results)} cards.",
         ]
     )

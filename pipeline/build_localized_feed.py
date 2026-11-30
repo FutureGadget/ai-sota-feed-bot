@@ -29,6 +29,8 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ("title", "summary_1line", "why_it_matters")
 MAX_TRANSLATIONS = 60
+# Page text shorter than this is no more than the card's summary already says.
+BRIEF_MIN_CHARS = 400
 
 def _norm_url(url: str | None) -> str:
     s = str(url or "").strip()
@@ -66,6 +68,23 @@ def _source_hash(it: dict[str, Any]) -> str:
 
     j = json.dumps(payload, separators=(',', ':'), ensure_ascii=False)
     return hashlib.sha256(j.encode('utf-8')).hexdigest()
+
+def _excerpt(it: dict[str, Any]) -> str:
+    return _clean_text(it.get("content_excerpt"))
+
+
+def brief_source(it: dict[str, Any]) -> str:
+    """Hash of the page text a brief is written from; empty when it is too short for one."""
+    text = _excerpt(it)
+    if len(text) < BRIEF_MIN_CHARS:
+        return ""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def is_fresh(entry: card_store.CardEntry | None, it: dict[str, Any], model: str) -> bool:
+    """Reusable as is: same English text, same page text, same model."""
+    return card_store.is_fresh(entry, _source_hash(it), model) and (entry.get("brief_source") or "") == brief_source(it)
+
 
 # The English home's default view (web/index.html buildFeedUrl): the Brief lens,
 # a rolling 24-hour window keyed by feed arrival, up to 200 cards.
@@ -116,7 +135,7 @@ def item_job(it: dict[str, Any]) -> translator.Job:
         if isinstance(entry, dict) and (entry.get("title") or "").strip():
             fields[f"also_covered_title_{i}"] = entry["title"]
     context = it.get("content_excerpt") or it.get("summary") or ""
-    return translator.Job(_translation_key(it), fields, context)
+    return translator.Job(_translation_key(it), fields, context, brief=bool(brief_source(it)))
 
 
 def _card_entry(
@@ -129,6 +148,8 @@ def _card_entry(
         "translated_at": now.isoformat(),
         "last_seen": now.isoformat(),
         **{f: result.fields.get(f) or it.get(f) or "" for f in FIELDS},
+        "brief": result.fields.get(translator.BRIEF, ""),
+        "brief_source": brief_source(it),
         "also_covered": [
             {"url": entry.get("url"), "title": result.fields.get(f"also_covered_title_{i}", entry.get("title"))}
             for i, entry in enumerate(it.get("also_covered") or [])
@@ -178,7 +199,7 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
 
     dirty = [
         it for it in wanted
-        if not card_store.is_fresh(store["cards"].get(_translation_key(it)), _source_hash(it), model)
+        if not is_fresh(store["cards"].get(_translation_key(it)), it, model)
     ]
     to_translate = dirty[:MAX_TRANSLATIONS]
 

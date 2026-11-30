@@ -50,6 +50,7 @@
         "card.alsoCovered": "Also covered by",
         "card.boostBadge": "👍 Reader-boosted",
         "card.boostTitle": "Reader clicks and feedback boosted {source} in the ranking",
+        "card.briefToggle": "Read the brief",
         "card.climbingLabel": ". Moved up from rank {prev} to rank {last} between runs",
         "card.climbingTitle": "Moved up from #{prev} to #{last} between runs",
         "card.englishTag": "English",
@@ -815,6 +816,22 @@
       border-color: var(--border);
       color: var(--muted);
       background: transparent;
+    }
+    .card-brief { margin-top: 6px; }
+    .card-brief > summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--accent);
+      list-style: none;
+    }
+    .card-brief > summary::-webkit-details-marker { display: none; }
+    .card-brief > summary::before { content: '▸ '; }
+    .card-brief[open] > summary::before { content: '▾ '; }
+    .card-brief > p {
+      margin: 6px 0 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--fg);
     }
     a.badge-storyline {
       text-decoration: none;
@@ -3942,6 +3959,7 @@
             <div class="card-text">
               <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${title}</a></h3>
               ${summary && frontPage === 'lead' ? `<p class="why"${enAttr}>${summary}</p>` : ''}
+              ${it.brief ? `<details class="card-brief"><summary>${esc(t('card.briefToggle'))}</summary><p>${esc(it.brief)}</p></details>` : ''}
             </div>
           </div>
         </article>`;

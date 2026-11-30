@@ -146,6 +146,7 @@ function overlayCard(item, entry, locale) {
     title: entry.title || item.title,
     summary_1line: entry.summary_1line || item.summary_1line,
     why_it_matters: entry.why_it_matters || item.why_it_matters,
+    ...(entry.brief ? { brief: entry.brief } : {}),
     i18n: { locale, translated: true },
   };
   if (Array.isArray(item.also_covered)) {
