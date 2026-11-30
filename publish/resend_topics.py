@@ -70,10 +70,15 @@ class Resend:
         r.raise_for_status()
 
 
-def reconcile_opt_outs(client: Resend, segment_id: str, topic_ids: Iterable[str], dry_run: bool = False) -> dict:
+def reconcile_opt_outs(
+    client: Resend, segment_id: str, topic_ids: Iterable[str], dry_run: bool = False, force: bool = False
+) -> dict:
     """Give every contact in ``segment_id`` an explicit choice for each topic:
-    ``opt_out`` where Resend reports none. Returns counts and, per topic, the
-    contacts opted in (who will receive that topic's broadcast)."""
+    ``opt_out`` where Resend reports none. With ``force``, also write ``opt_out``
+    where Resend reports an opt-out (which may only be the topic's default), so
+    the choice is stored on the contact. Opted-in contacts are never changed.
+    Returns counts and, per topic, the contacts opted in (who will receive that
+    topic's broadcast)."""
     topic_ids = [t for t in topic_ids if t]
     stats = {"contacts": 0, "set_opt_out": 0, "opted_in": {t: [] for t in topic_ids}}
     for contact in client.contacts(segment_id):
@@ -81,7 +86,7 @@ def reconcile_opt_outs(client: Resend, segment_id: str, topic_ids: Iterable[str]
             continue
         stats["contacts"] += 1
         current = client.contact_topics(contact["id"])
-        missing = {t: "opt_out" for t in topic_ids if t not in current}
+        missing = {t: "opt_out" for t in topic_ids if (current.get(t) != "opt_in" if force else t not in current)}
         if missing:
             stats["set_opt_out"] += 1
             if not dry_run:

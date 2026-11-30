@@ -8,8 +8,8 @@ addresses only.
              default segment
   setup      create the missing edition topics (default opt_out, private) and
              the `edition` contact property; prints the secrets to set
-  reconcile  give every reader in the default segment an explicit opt_out for
-             each routed topic they have no choice for (--apply to write)
+  reconcile  store an explicit opt_out on every reader in the default segment
+             who is not opted in to a routed topic (--apply to write)
   test-send  sign up plus-addressed copies of EMAIL_TEST_TO through the live
              site for one edition, reconcile, then send a [TEST] broadcast with
              that edition's daily topic, but only if its opted-in readers are
@@ -128,7 +128,9 @@ def cmd_reconcile(client, segment, args):
     ids = routed_ids()
     if not ids:
         sys.exit("no routed topic ids are set")
-    stats = resend_topics.reconcile_opt_outs(client, segment, ids, dry_run=not args.apply)
+    # An admin reconcile stores the opt-out on every reader not opted in, even
+    # where Resend already reports one, so no send depends on a topic default.
+    stats = resend_topics.reconcile_opt_outs(client, segment, ids, dry_run=not args.apply, force=True)
     verb = "set" if args.apply else "would set"
     print(f"contacts={stats['contacts']} {verb}_opt_out={stats['set_opt_out']}")
     for tid, emails in stats["opted_in"].items():
