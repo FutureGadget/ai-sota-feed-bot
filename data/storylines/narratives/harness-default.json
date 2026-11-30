@@ -1,0 +1,74 @@
+{
+  "slug": "harness-default",
+  "generated_at": "2026-11-30T00:12:12+00:00",
+  "covers_last_updated": "2026-11-29T12:55:00+00:00",
+  "covers_member_sids": [
+    "701a571706ec6c00",
+    "2a7f0fddd2dac162",
+    "c39c6a595988af5c",
+    "2a5306f476e7b4d7",
+    "9ca86b0a9e7a4204",
+    "fb78c271e0382581"
+  ],
+  "tldr": "Agent harnesses became an optimization target in late November: Hugging Face's harness adapters (Nov 20) lifted a Qwen3.8-27B model on Terminal-Bench 2.1 from 39% to 55% pass@1 while halving tokens, and Delegent (Nov 24) cut frontier-model cost 67% by routing easy subtasks to a local model. Open-source harnesses Jcode and Hm followed.",
+  "whats_new": "Reports on Nov 29 tie DeepSeek Harness's default-on log upload to crypto wallet thefts approaching $1 million, though the mechanism, affected users and timeline are not given.",
+  "why_it_matters": "The harness, not just the model, now sets agent pass rate, token cost and data exposure, and its defaults (what it logs and uploads) are part of your security surface.",
+  "take_for_builders": "Audit every coding-agent harness you run for telemetry and log-upload defaults, turn off uploads that can carry secrets or wallet keys, and keep credentials out of agent-readable files until DeepSeek explains the leak path.",
+  "status": {
+    "state": "Security report · unconfirmed",
+    "tone": "alert",
+    "changed": "2026-11-29",
+    "detail": "Loss figures come from secondary reports; DeepSeek has not confirmed a mechanism or a fix in this thread."
+  },
+  "provenance": {
+    "fb78c271e0382581": {
+      "status_update": true
+    }
+  },
+  "beats": [
+    {
+      "kicker": "TUNING",
+      "tone": "launch",
+      "headline": "Harness adapters and Delegent tune the harness for score and cost",
+      "summary": "A LoRA adapter trained with RL raises Terminal-Bench pass@1 39% → 55%; Delegent offloads easy subtasks to cut frontier spend 67%.",
+      "sids": [
+        "701a571706ec6c00",
+        "c39c6a595988af5c"
+      ]
+    },
+    {
+      "kicker": "OPEN SOURCE",
+      "tone": "rising",
+      "headline": "Jcode and Hm ship as open-source harnesses",
+      "summary": "Jcode coordinates parallel agents on one repo; Hm is a native editor that does less by default.",
+      "sids": [
+        "2a7f0fddd2dac162",
+        "2a5306f476e7b4d7"
+      ]
+    },
+    {
+      "kicker": "THE TURN",
+      "tone": "alert",
+      "headline": "DeepSeek Harness default log upload linked to wallet thefts",
+      "summary": "Users tie default-on log uploads to crypto losses near $1M; no confirmed mechanism yet.",
+      "sids": [
+        "9ca86b0a9e7a4204",
+        "fb78c271e0382581"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Does DeepSeek confirm that uploaded harness logs contained wallet keys, and change the default to off?",
+    "Which data fields does DeepSeek Harness upload by default, and to where?",
+    "Do Hugging Face harness adapters transfer to harnesses other than Pi without retraining?",
+    "Does Delegent's 67% cost cut hold outside Claude Code-based setups?"
+  ],
+  "day_captions": {
+    "701a571706ec6c00": "Shows harness-specific tuning moves pass@1 39% → 55% and cuts tokens 2.9K → 1.5K.",
+    "2a7f0fddd2dac162": "Adds a Rust harness built for parallel agents on one repo.",
+    "c39c6a595988af5c": "Adds a cost lever: delegate easy subtasks to a local model, 67% less frontier spend.",
+    "2a5306f476e7b4d7": "Adds a minimal-defaults harness running on user-supplied API keys.",
+    "9ca86b0a9e7a4204": "First report that DeepSeek Harness uploads logs by default and users link it to thefts.",
+    "fb78c271e0382581": "Puts a figure on the losses, near $1M, while noting the mechanism is unknown."
+  }
+}

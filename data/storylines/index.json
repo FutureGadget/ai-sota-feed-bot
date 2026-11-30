@@ -1,7 +1,143 @@
 {
- "generated_at": "2026-11-29T00:12:53.307723+00:00",
+ "generated_at": "2026-11-30T00:12:18.997888+00:00",
  "window_days": 21,
  "storylines": [
+  {
+   "slug": "long-term-memory",
+   "label": "Long-term Memory",
+   "item_count": 5,
+   "day_count": 5,
+   "source_count": 4,
+   "first_seen": "2026-11-09T12:58:14+00:00",
+   "last_updated": "2026-11-29T18:10:18+00:00",
+   "latest_title": "Long-Term Memory for a 32K Local Agent: Testing Mnemonic Proxy",
+   "days": [
+    "2026-11-09",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-23",
+    "2026-11-29"
+   ],
+   "member_sids": [
+    "c02384b58f1bad50",
+    "7e22bab1b14da71f",
+    "f48f97340f1b60b5",
+    "e5715f39ebf46303",
+    "ef546c630dcfa6ac"
+   ],
+   "member_urls": [
+    "https://github.com/NagaYu/memseal",
+    "http://arxiv.org/abs/2611.15315v1",
+    "http://arxiv.org/abs/2611.16223v1",
+    "http://arxiv.org/abs/2611.30230v1",
+    "https://sotaaz.com/post/mnemonic-proxy-en"
+   ],
+   "editorial": {
+    "tldr": "In early November, MemSeal (Nov 9) framed agent memory as a provenance problem, and MIGRO (Nov 11) proposed a memory store that survives a model swap. A Nov 12 paper then modelled dialogue memory on characters' mental states instead of passive semantic recall.",
+    "stale": false,
+    "whats_new": "A Nov 29 Show HN tests Mnemonic Proxy as long-term memory for a 32K-context local agent, after a Nov 23 paper reported 73.1% vs 36.2% on a LongMemEval-based benchmark from separately distilled 3B memory and retrieval policies.",
+    "why_it_matters": "Long-term memory is splitting into a separate layer: small dedicated write and retrieval models, stores decoupled from the answering model, and proxies that bolt memory onto short-context local agents.",
+    "take_for_builders": "Keep your memory store and retrieval policy independent of the answering model so you can swap models without losing history, and benchmark a small dedicated retrieval model against your current one on your own traces before adopting the 73.1% claim.",
+    "status": {
+     "state": "Developing",
+     "tone": "rising",
+     "changed": "2026-11-29",
+     "detail": "Mostly unreplicated arXiv preprints plus two Show HN projects; the only hard number is the Nov 23 LongMemEval-based result."
+    }
+   }
+  },
+  {
+   "slug": "harness-default",
+   "label": "Harness Default",
+   "item_count": 6,
+   "day_count": 5,
+   "source_count": 4,
+   "first_seen": "2026-11-20T00:00:00+00:00",
+   "last_updated": "2026-11-29T12:55:00+00:00",
+   "latest_title": "DeepSeek Harness Default Log Uploads Linked to Nearly $1M in Crypto Wallet Losses",
+   "days": [
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-29"
+   ],
+   "member_sids": [
+    "701a571706ec6c00",
+    "2a7f0fddd2dac162",
+    "c39c6a595988af5c",
+    "2a5306f476e7b4d7",
+    "9ca86b0a9e7a4204",
+    "fb78c271e0382581"
+   ],
+   "member_urls": [
+    "https://huggingface.co/blog/harness-adapters-at-scale",
+    "https://github.com/1jehuang/jcode",
+    "http://arxiv.org/abs/2611.33098v1",
+    "https://github.com/usehm/hm",
+    "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmRkenN3aFA1SjBhUWN1bDNTOU1McVQ0Vmg1VldQbjB4MXFNbUZkMjk2NmM2Mzk5TWJNSkVOdUozb09ockI4Y0NjVmZDREoxSWxjU1BsVjhZeGM4TjNSN3ZLbUFnSDhFU3gwSWgzTTd3ejRuR083LTd1VHlEamlBTDdwaFM2aVAxQmhfSjZ6V2xhektITEE?oc=5",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE5RS1p6NzlTNTVMOXhkanhDUmo5N1M1MmhoZENpaS00aklRTXMwa0p5TnI4YVU3UU8zQkdwaEdpRjdKejJHeUhCeGIwRW45bV9jVElhdEhJd3F1b3VOR3FvSzlfSHlUZ2pub0VUY0p4ZXp4RDBaVlE?oc=5"
+   ],
+   "editorial": {
+    "tldr": "Agent harnesses became an optimization target in late November: Hugging Face's harness adapters (Nov 20) lifted a Qwen3.8-27B model on Terminal-Bench 2.1 from 39% to 55% pass@1 while halving tokens, and Delegent (Nov 24) cut frontier-model cost 67% by routing easy subtasks to a local model. Open-source harnesses Jcode and Hm followed.",
+    "stale": false,
+    "whats_new": "Reports on Nov 29 tie DeepSeek Harness's default-on log upload to crypto wallet thefts approaching $1 million, though the mechanism, affected users and timeline are not given.",
+    "why_it_matters": "The harness, not just the model, now sets agent pass rate, token cost and data exposure, and its defaults (what it logs and uploads) are part of your security surface.",
+    "take_for_builders": "Audit every coding-agent harness you run for telemetry and log-upload defaults, turn off uploads that can carry secrets or wallet keys, and keep credentials out of agent-readable files until DeepSeek explains the leak path.",
+    "status": {
+     "state": "Security report · unconfirmed",
+     "tone": "alert",
+     "changed": "2026-11-29",
+     "detail": "Loss figures come from secondary reports; DeepSeek has not confirmed a mechanism or a fix in this thread."
+    }
+   }
+  },
+  {
+   "slug": "inference-across",
+   "label": "Inference Across",
+   "item_count": 8,
+   "day_count": 7,
+   "source_count": 6,
+   "first_seen": "2026-11-10T12:49:24+00:00",
+   "last_updated": "2026-11-29T08:26:22+00:00",
+   "latest_title": "OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run",
+   "days": [
+    "2026-11-10",
+    "2026-11-12",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-20",
+    "2026-11-25",
+    "2026-11-29"
+   ],
+   "member_sids": [
+    "bd9e024b04419d57",
+    "21fb7be8e1ad8383",
+    "7f9324af008a569c",
+    "369674385192a647",
+    "d5bec1fa3b07f617",
+    "a62419c1a7eb6928",
+    "424247e110803b69",
+    "89a905d5eae9fa3e"
+   ],
+   "member_urls": [
+    "http://arxiv.org/abs/2611.14009v1",
+    "http://arxiv.org/abs/2611.17316v1",
+    "https://github.com/avelone123123/shard",
+    "http://arxiv.org/abs/2611.24891v1",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-sagemaker-hyperpod-global-inference-gateway-one-endpoint-across-regions-and-clusters",
+    "http://arxiv.org/abs/2611.33612v1",
+    "https://www.infoq.com/news/2026/11/vercel-board-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+    "https://openai.com/business/customer-stories/ifood"
+   ],
+   "editorial": {
+    "tldr": "This is a loose grouping, not one event: items share the theme of spreading agent work and inference across more than one place. It covers coding-agent memory papers (Nov 10-12), then inference routing across machines, shifting capacity and AWS Regions (Nov 17-20).",
+    "stale": false,
+    "whats_new": "OpenAI says iFood ran 25,000 coding-agent tasks across 15,000 repositories at $0.04 per run, a per-task cost figure for fleet-scale agent work.",
+    "why_it_matters": "Agent work is being priced and scheduled like batch infrastructure: per-run cost, cross-repo fan-out and cross-Region routing are now the numbers to plan against.",
+    "take_for_builders": "Measure your own cost per agent task and compare it with iFood's $0.04 per run before scaling a cross-repo migration, and confirm your inference router adapts its dispatch rate when capacity drops."
+   }
+  },
   {
    "slug": "general-availability",
    "label": "General Availability",
@@ -452,218 +588,6 @@
      "changed": "2026-11-25",
      "detail": "Three unrelated papers share a model family, with no common lab, benchmark, or release behind them."
     }
-   }
-  },
-  {
-   "slug": "question-answering",
-   "label": "Question Answering",
-   "item_count": 5,
-   "day_count": 3,
-   "source_count": 3,
-   "first_seen": "2026-11-12T04:56:28+00:00",
-   "last_updated": "2026-11-25T18:19:02+00:00",
-   "latest_title": "Knowledge-Base Gradient Descent: Self-Structuring Learning through Question Answering",
-   "days": [
-    "2026-11-12",
-    "2026-11-17",
-    "2026-11-25"
-   ],
-   "member_sids": [
-    "2e73b9cb16efae6d",
-    "950bd91368b8cd66",
-    "c02d3094c82964f9",
-    "301a9b3d0d28ce80",
-    "bc5735225c73ef8a"
-   ],
-   "member_urls": [
-    "http://arxiv.org/abs/2611.16300v1",
-    "http://arxiv.org/abs/2611.22539v1",
-    "http://arxiv.org/abs/2611.34427v1",
-    "http://arxiv.org/abs/2611.34745v1",
-    "http://arxiv.org/abs/2611.34841v1"
-   ],
-   "editorial": {
-    "tldr": "This is a research-theme thread of separate arXiv QA papers, not a single event. It opened Nov 12 with SAGE-QA questioning Exact Match scoring on SQuAD 2.0, then JET (Nov 17) targeted tool-calling agents that keep exploring a repository after they already have enough to answer.",
-    "stale": false,
-    "whats_new": "A Nov 25 medical-QA study finds only 44.7-50.6% of claims flagged by a verify-and-revise pipeline were real hallucinations, and the correction step itself introduced 35% of final errors.",
-    "why_it_matters": "Across all five papers, the proxy signal (Exact Match, answerability, hallucination flags, generated-question scores) diverges from real answer quality, so RAG and agent evals built on those proxies can misreport progress.",
-    "take_for_builders": "Before shipping an auto-correct or self-verify step in a RAG pipeline, measure the errors it introduces against a hand-graded sample, not just the ones it flags; treat all five papers as preprints."
-   }
-  },
-  {
-   "slug": "speculative-decoding",
-   "label": "Large Language",
-   "item_count": 35,
-   "day_count": 16,
-   "source_count": 5,
-   "first_seen": "2026-11-09T13:29:45+00:00",
-   "last_updated": "2026-11-25T18:03:09+00:00",
-   "latest_title": "VulnSafe: Measuring Vulnerability-Aware Relational Safety in Large Language Models",
-   "days": [
-    "2026-11-09",
-    "2026-11-10",
-    "2026-11-11",
-    "2026-11-12",
-    "2026-11-13",
-    "2026-11-14",
-    "2026-11-15",
-    "2026-11-16",
-    "2026-11-17",
-    "2026-11-18",
-    "2026-11-19",
-    "2026-11-20",
-    "2026-11-21",
-    "2026-11-23",
-    "2026-11-24",
-    "2026-11-25"
-   ],
-   "member_sids": [
-    "9c88a41fbb756af3",
-    "3b4f703ae0a8f385",
-    "501ef39353c40289",
-    "5ddb49a19fc35296",
-    "c4a35e75b732ef4a",
-    "dcfca63926ea22ea",
-    "b6805052b5174dca",
-    "f1908d0038e22f5b",
-    "173841a135ec48af",
-    "046191ac623ca927",
-    "ca54e3a4f2c1d30b",
-    "3985de9df0cd2149",
-    "951243773dcd7469",
-    "53cced15d557cd0b",
-    "fb7a288ad791ee0d",
-    "baf7e4781272e609",
-    "1e13d673398b4485",
-    "8f0034965a63d29c",
-    "0d292c5fdc2bf79f",
-    "563c7d3375862838",
-    "f1c00e19e15c137a",
-    "e497c044e025058b",
-    "1d45f44793728555",
-    "7f32f43e5847c550",
-    "45ad90fd8b412dd8",
-    "d43ec4840a23ed16",
-    "cc1d845dd86911fc",
-    "bccb2e92dff08cf7",
-    "77fc0e39997bf0b1",
-    "f378fea92addc171",
-    "409ea0c8de755810",
-    "a3483f98b2e0e165",
-    "ac286630ecd22068",
-    "f3919f64a3d29ec3",
-    "5b4989c7a72ddf00"
-   ],
-   "member_urls": [
-    "http://arxiv.org/abs/2611.12392v1",
-    "http://arxiv.org/abs/2611.12791v1",
-    "http://arxiv.org/abs/2611.13531v1",
-    "http://arxiv.org/abs/2611.14263v1",
-    "http://arxiv.org/abs/2611.14285v1",
-    "http://arxiv.org/abs/2611.14333v1",
-    "http://arxiv.org/abs/2611.14382v1",
-    "http://arxiv.org/abs/2611.15925v1",
-    "http://arxiv.org/abs/2611.16843v1",
-    "http://arxiv.org/abs/2611.17239v1",
-    "http://arxiv.org/abs/2611.18370v1",
-    "http://arxiv.org/abs/2611.18453v1",
-    "http://arxiv.org/abs/2611.18485v1",
-    "http://arxiv.org/abs/2611.18905v1",
-    "http://arxiv.org/abs/2611.19061v1",
-    "http://arxiv.org/abs/2611.19871v1",
-    "http://arxiv.org/abs/2611.21291v1",
-    "http://arxiv.org/abs/2611.21331v1",
-    "http://arxiv.org/abs/2611.21384v1",
-    "http://arxiv.org/abs/2611.22456v1",
-    "http://arxiv.org/abs/2611.24892v1",
-    "http://arxiv.org/abs/2611.24936v1",
-    "http://arxiv.org/abs/2611.25590v1",
-    "http://arxiv.org/abs/2611.26545v1",
-    "http://arxiv.org/abs/2611.27807v1",
-    "http://arxiv.org/abs/2611.27973v1",
-    "http://arxiv.org/abs/2611.29014v1",
-    "http://arxiv.org/abs/2611.29909v1",
-    "http://arxiv.org/abs/2611.30365v1",
-    "http://arxiv.org/abs/2611.30460v1",
-    "http://arxiv.org/abs/2611.30480v1",
-    "http://arxiv.org/abs/2611.32755v1",
-    "http://arxiv.org/abs/2611.33493v1",
-    "http://arxiv.org/abs/2611.33676v1",
-    "http://arxiv.org/abs/2611.34819v1"
-   ],
-   "editorial": {
-    "tldr": "This slug used to track speculative decoding; after reclustering it holds 35 unrelated arXiv papers from Nov 9 onward whose only link is \"Large Language Models\" in the title. Read it as a research digest: most papers question how LLMs are evaluated, measure hallucination and uncertainty, or probe safety, with a few on infra such as LM-SimBench and MemOnce.",
-    "stale": false,
-    "whats_new": "Two more benchmarks landed Nov 25: Merlin-Bench finds 10 frontier LLMs struggle to produce proofs a formal verifier accepts, and VulnSafe scores eight models on 2,050 Chinese relational-safety prompts.",
-    "why_it_matters": "There is no single event here. The useful signal is that eval methodology itself keeps getting challenged (shifting human raters, adaptive users, unvalidated user simulators), which is the layer your agent eval harness depends on.",
-    "take_for_builders": "If your agent evals rely on a user simulator or LLM-as-judge, validate it against a small human-labeled set before trusting a week-over-week regression signal."
-   }
-  },
-  {
-   "slug": "speculative-decoding-2026-11-07",
-   "label": "Speculative Decoding",
-   "item_count": 17,
-   "day_count": 10,
-   "source_count": 4,
-   "first_seen": "2026-11-08T13:29:14+00:00",
-   "last_updated": "2026-11-25T17:37:49+00:00",
-   "latest_title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
-   "days": [
-    "2026-11-08",
-    "2026-11-09",
-    "2026-11-10",
-    "2026-11-13",
-    "2026-11-17",
-    "2026-11-18",
-    "2026-11-20",
-    "2026-11-23",
-    "2026-11-24",
-    "2026-11-25"
-   ],
-   "member_sids": [
-    "a4e942d0f147f07c",
-    "0aacbce5f85ac122",
-    "d9424aebc884a5c5",
-    "256bf90ce51f6665",
-    "018074f62583197d",
-    "563c7d3375862838",
-    "a34c118cc3850b60",
-    "fb7e5418185abe5a",
-    "c08838a1ebaaf444",
-    "b6559df505fa2a9e",
-    "f378fea92addc171",
-    "f71af688b338f44d",
-    "f5c599840c08b8e9",
-    "6f4da66d69ee069e",
-    "420b2dee4fa3c677",
-    "758bfcdb3a51f9a3",
-    "bb4c90dec13b8ea7"
-   ],
-   "member_urls": [
-    "http://arxiv.org/abs/2611.11371v1",
-    "http://arxiv.org/abs/2611.12356v1",
-    "http://arxiv.org/abs/2611.12464v1",
-    "http://arxiv.org/abs/2611.14399v1",
-    "http://arxiv.org/abs/2611.18459v1",
-    "http://arxiv.org/abs/2611.22456v1",
-    "http://arxiv.org/abs/2611.24301v1",
-    "http://arxiv.org/abs/2611.27831v1",
-    "http://arxiv.org/abs/2611.27891v1",
-    "http://arxiv.org/abs/2611.28349v1",
-    "http://arxiv.org/abs/2611.30460v1",
-    "http://arxiv.org/abs/2611.31112v1",
-    "http://arxiv.org/abs/2611.32269v1",
-    "http://arxiv.org/abs/2611.33004v1",
-    "http://arxiv.org/abs/2611.33111v1",
-    "http://arxiv.org/abs/2611.34492v1",
-    "http://arxiv.org/abs/2611.34776v1"
-   ],
-   "editorial": {
-    "tldr": "This is a research-theme thread, not one event: three weeks of independent arXiv papers on speculative decoding from separate groups. Early work pruned and reshaped block-diffusion draft trees (D3Tree, DForkTree), then the focus widened to acceptance-length training objectives and serving-side wins like grammar-forced drafts and KV reuse.",
-    "stale": false,
-    "whats_new": "DFly2 (Nov 25) drops the drafter's own KV cache and reuses the target's cache and sparse-attention selections, reporting more accepted tokens per step than DFlash and DSpark on long contexts.",
-    "why_it_matters": "Speculative decoding is a near-free throughput lever in vLLM-class stacks, and these papers show the gains now hinge on drafter training, tree shape, and cache sharing rather than drafter size.",
-    "take_for_builders": "If you serve structured or tool-call outputs, benchmark grammar-forced drafting and draft temperature calibration on your own traffic before swapping drafter architectures; treat paper speedups as unreplicated."
    }
   }
  ]
