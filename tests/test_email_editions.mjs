@@ -65,7 +65,7 @@ for (const envName of ['ru_routed', 'ru_and_us_routed', 'ru_own_segment_wins', '
 
 test('every signup sets an explicit choice for every routed topic', () => {
   const env = FIXTURE.envs.ru_and_us_routed;
-  const routedIds = ['t-daily-ru', 't-weekly-ru', 't-daily-us', 't-weekly-us'];
+  const routedIds = ['t-daily-ru', 't-weekly-ru', 't-daily-zh', 't-weekly-zh', 't-daily-us', 't-weekly-us'];
   for (const [locale, slot] of editions()) {
     const ids = contactPlan({ locale, slot, env }).topics.map((t) => t.id);
     for (const id of routedIds) assert.ok(ids.includes(id), `${editionKey(locale, slot)} lacks ${id}`);

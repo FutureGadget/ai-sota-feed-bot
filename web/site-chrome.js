@@ -32,9 +32,16 @@
       .map((lang) => String(lang).toLowerCase());
     languageLinks.forEach((link) => {
       const locale = String(link.dataset.languageLocale || "").toLowerCase();
+      // "zh-tw" also matches "zh-hant-tw": same language and region, with a
+      // script subtag between them.
+      const [base, region] = locale.split("-");
+      const sameLanguageAndRegion = (lang) => {
+        const parts = lang.split("-");
+        return Boolean(region) && parts[0] === base && parts.slice(1).includes(region);
+      };
       const matches =
         locale === defaultLocale ||
-        preferredLanguages.some((lang) => lang === locale || lang.startsWith(`${locale}-`));
+        preferredLanguages.some((lang) => lang === locale || lang.startsWith(`${locale}-`) || sameLanguageAndRegion(lang));
       link.hidden = !matches;
       if (matches) visibleLanguageLinks.push(link);
     });

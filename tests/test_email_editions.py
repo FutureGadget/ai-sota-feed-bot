@@ -30,7 +30,8 @@ class DeliveryTest(unittest.TestCase):
         env = FIXTURE["envs"]["ru_and_us_routed"]
         self.assertEqual(
             email_editions.all_routed_topic_ids(env),
-            {"ru": {"daily": "t-daily-ru", "weekly": "t-weekly-ru"}, "en_us": {"daily": "t-daily-us", "weekly": "t-weekly-us"}},
+            {"ru": {"daily": "t-daily-ru", "weekly": "t-weekly-ru"}, "zh-tw": {"daily": "t-daily-zh", "weekly": "t-weekly-zh"},
+             "en_us": {"daily": "t-daily-us", "weekly": "t-weekly-us"}},
         )
         self.assertEqual(email_editions.all_routed_topic_ids(FIXTURE["envs"]["today"]), {})
 

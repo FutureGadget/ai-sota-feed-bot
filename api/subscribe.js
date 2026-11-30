@@ -146,6 +146,24 @@ const WELCOME = {
     manage: 'В каждом письме внизу есть ссылка, чтобы оставить только недельный обзор или отписаться.',
     tagline: 'Лента ИИ, которую можно дочитать, — для платформенных инженеров и разработчиков агентов.',
   },
+  'zh-tw': {
+    subject: '歡迎訂閱 LLM Digest',
+    preheader: '會收到什麼、什麼時候寄達，以及如何在五分鐘內讀完。',
+    kicker: '歡迎',
+    title: '訂閱完成。',
+    lead: 'LLM Digest 是寫給打造與維運 AI 系統的工程師的 AI 簡報：所有人共用一套排序，沒有同溫層，而且讀得完。',
+    whatLabel: '你會收到',
+    daily: ['每日簡報', '{daily}。當天的平台與代理新聞，經過排序、去除重複並依主題分組。大約五分鐘。'],
+    weekly: ['每週回顧', '{weekly}。這週發生了什麼、哪些故事線有進展，以及如果只讀一篇該讀哪篇。'],
+    times: {
+      kst: { daily: '每天早上 7:00（台灣時間）', weekly: '每週六早上 7:00（台灣時間）' },
+    },
+    memory: ['記憶', '故事會跨日追蹤，所以每份簡報都會告訴你後續發展。'],
+    cta: '閱讀今天的簡報',
+    ctaWeekly: '閱讀本週回顧',
+    manage: '每封信底部都有連結，可以改成只收每週回顧或取消訂閱。',
+    tagline: '給平台工程師與 AI 代理開發者、讀得完的 AI 動態。',
+  },
 };
 
 const WELCOME_FONTS = "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Segoe UI',Roboto,Helvetica,Arial,sans-serif";

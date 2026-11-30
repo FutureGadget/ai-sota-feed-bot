@@ -124,6 +124,14 @@ every localized link reaches a page that exists.
    `web/<prefix>/index.html` and fails if a key is missing.
 8. Run the guards above.
 
+Use a lowercase code; add a region when it matters (`zh-tw`). The site's
+language link matches a browser by language and region, so `zh-tw` also
+matches `zh-Hant-TW`. For email, give the language a `topic_env` pair and an
+entry in `scripts/email_topics.py`, then run the Email topics workflow (setup,
+reconcile, test-send). Share cards draw Hangul with the vendored Nanum Gothic
+and other CJK text with Noto Sans CJK TC (`fonts-noto-cjk`); a Chinese card is
+skipped, not drawn as empty boxes, where that font is missing.
+
 The feed builders (`build_localized_feed.py`, `build_localized_updates.py`)
 translate every language in the config with no further change. They share one
 monthly translation cap, in config order. Email for the language stays off

@@ -1,6 +1,6 @@
 ---
 name: recap-translation
-description: Write one localized version (Korean, Russian, or any other non-English entry in config/locales.json) of a daily or weekly recap from the English recap JSON, as the data/i18n/<locale> artifact the /<locale>/ recap pages and that language's email digest read. Run it once per localized language as a step of the daily-summary and weekly-summary skills, right after the English recap is written.
+description: Write one localized version (Korean, Russian, Traditional Chinese, or any other non-English entry in config/locales.json) of a daily or weekly recap from the English recap JSON, as the data/i18n/<locale> artifact the /<locale>/ recap pages and that language's email digest read. Run it once per localized language as a step of the daily-summary and weekly-summary skills, right after the English recap is written.
 ---
 
 You translate the recap you just wrote into one language. The result is the
@@ -10,7 +10,7 @@ engineers in that language, not as a machine translation.
 
 ## Inputs
 - `kind`: `daily` or `weekly`; `id`: the recap id (`YYYY-MM-DD` or `YYYY-Www`).
-- `locale`: a non-default code from `config/locales.json` (`ko`, `ru`).
+- `locale`: a non-default code from `config/locales.json` (`ko`, `ru`, `zh-tw`).
 - The English recap `data/<kind>/<id>.json` — the only source. Do not read or
   reuse any existing file under `data/i18n/`.
 
@@ -60,3 +60,16 @@ engineers in that language, not as a machine translation.
   no final period.
 - Keep names in Latin script and undeclined; rephrase around them ("модель
   Gemini 4 Neon", "в библиотеке vLLM").
+
+## Traditional Chinese, Taiwan (`zh-tw`)
+- Traditional characters and Taiwan vocabulary only (程式, 軟體, 網路, 資料,
+  預設, 支援); never Simplified characters or mainland terms. Full-width
+  punctuation, 「」 quotes, a half-width space between Chinese and Latin or
+  digits.
+- Register: concise tech-news style (iThome, 科技新報), third person, no
+  addressing the reader.
+- `title`: 40 characters or fewer, as `<M>月<D>日 AI 每日回顧：<headline>` or
+  `<M>月<D>–<D>日 AI 每週回顧：<headline>` (e.g. 「11月29日 AI 每日回顧：代理
+  有了自己的計費表」). No year.
+- Keep each `highlights` item to 90 characters or fewer and each category
+  `name` to 30.

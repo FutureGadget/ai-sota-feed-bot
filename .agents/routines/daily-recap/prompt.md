@@ -39,12 +39,15 @@ Confirm the changed files contain no placeholder or sample content.
   web/daily/
   data/i18n/ko/daily/
 data/i18n/ru/daily/
+data/i18n/zh-tw/daily/
   web/ko/daily/
 web/ru/daily/
+web/zh-tw/daily/
   data/community/
   web/community/
   web/ko/community/
 web/ru/community/
+web/zh-tw/community/
   web/sitemap.xml
   web/robots.txt
   ```
@@ -81,5 +84,5 @@ Never force-push or bypass failed validation. If the fallback cannot be
 completed, report the blocker and the unmerged branch or pull request.
 
 Report the target date, input article count, published article and category
-counts, localized recap results (ko, ru), Community post result, validation result, commit SHA or no-op
+counts, localized recap results (ko, ru, zh-tw), Community post result, validation result, commit SHA or no-op
 reason, and final publication result.

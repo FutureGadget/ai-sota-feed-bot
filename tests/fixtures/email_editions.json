@@ -24,7 +24,9 @@
       "EMAIL_TOPIC_ID_DAILY_RU": "t-daily-ru",
       "EMAIL_TOPIC_ID_WEEKLY_RU": "t-weekly-ru",
       "EMAIL_TOPIC_ID_DAILY_EN_US": "t-daily-us",
-      "EMAIL_TOPIC_ID_WEEKLY_EN_US": "t-weekly-us"
+      "EMAIL_TOPIC_ID_WEEKLY_EN_US": "t-weekly-us",
+      "EMAIL_TOPIC_ID_DAILY_ZH_TW": "t-daily-zh",
+      "EMAIL_TOPIC_ID_WEEKLY_ZH_TW": "t-weekly-zh"
     },
     "ru_half_configured": {
       "EMAIL_SEGMENT_ID": "seg-general",
@@ -42,19 +44,161 @@
     }
   },
   "delivery": [
-    {"env": "today", "kind": "daily", "locale": "en", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-daily", "routed": false}},
-    {"env": "today", "kind": "weekly", "locale": "en", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-weekly", "routed": false}},
-    {"env": "today", "kind": "daily", "locale": "ko", "slot": "kst", "expect": {"segment": "seg-ko", "topic": "t-daily", "routed": false}},
-    {"env": "today", "kind": "daily", "locale": "ru", "slot": "kst", "expect": null},
-    {"env": "today", "kind": "daily", "locale": "en", "slot": "us", "expect": null},
-    {"env": "ru_routed", "kind": "daily", "locale": "en", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-daily", "routed": false}},
-    {"env": "ru_routed", "kind": "daily", "locale": "ko", "slot": "kst", "expect": {"segment": "seg-ko", "topic": "t-daily", "routed": false}},
-    {"env": "ru_routed", "kind": "daily", "locale": "ru", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-daily-ru", "routed": true}},
-    {"env": "ru_routed", "kind": "weekly", "locale": "ru", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-weekly-ru", "routed": true}},
-    {"env": "ru_routed", "kind": "daily", "locale": "en", "slot": "us", "expect": null},
-    {"env": "ru_and_us_routed", "kind": "daily", "locale": "en", "slot": "us", "expect": {"segment": "seg-general", "topic": "t-daily-us", "routed": true}},
-    {"env": "ru_and_us_routed", "kind": "weekly", "locale": "en", "slot": "us", "expect": {"segment": "seg-general", "topic": "t-weekly-us", "routed": true}},
-    {"env": "ru_half_configured", "kind": "daily", "locale": "ru", "slot": "kst", "expect": null},
-    {"env": "ru_own_segment_wins", "kind": "daily", "locale": "ru", "slot": "kst", "expect": {"segment": "seg-ru", "topic": "t-daily", "routed": false}}
+    {
+      "env": "today",
+      "kind": "daily",
+      "locale": "en",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-daily",
+        "routed": false
+      }
+    },
+    {
+      "env": "today",
+      "kind": "weekly",
+      "locale": "en",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-weekly",
+        "routed": false
+      }
+    },
+    {
+      "env": "today",
+      "kind": "daily",
+      "locale": "ko",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-ko",
+        "topic": "t-daily",
+        "routed": false
+      }
+    },
+    {
+      "env": "today",
+      "kind": "daily",
+      "locale": "ru",
+      "slot": "kst",
+      "expect": null
+    },
+    {
+      "env": "today",
+      "kind": "daily",
+      "locale": "en",
+      "slot": "us",
+      "expect": null
+    },
+    {
+      "env": "ru_routed",
+      "kind": "daily",
+      "locale": "en",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-daily",
+        "routed": false
+      }
+    },
+    {
+      "env": "ru_routed",
+      "kind": "daily",
+      "locale": "ko",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-ko",
+        "topic": "t-daily",
+        "routed": false
+      }
+    },
+    {
+      "env": "ru_routed",
+      "kind": "daily",
+      "locale": "ru",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-daily-ru",
+        "routed": true
+      }
+    },
+    {
+      "env": "ru_routed",
+      "kind": "weekly",
+      "locale": "ru",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-weekly-ru",
+        "routed": true
+      }
+    },
+    {
+      "env": "ru_routed",
+      "kind": "daily",
+      "locale": "en",
+      "slot": "us",
+      "expect": null
+    },
+    {
+      "env": "ru_and_us_routed",
+      "kind": "daily",
+      "locale": "en",
+      "slot": "us",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-daily-us",
+        "routed": true
+      }
+    },
+    {
+      "env": "ru_and_us_routed",
+      "kind": "weekly",
+      "locale": "en",
+      "slot": "us",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-weekly-us",
+        "routed": true
+      }
+    },
+    {
+      "env": "ru_half_configured",
+      "kind": "daily",
+      "locale": "ru",
+      "slot": "kst",
+      "expect": null
+    },
+    {
+      "env": "ru_own_segment_wins",
+      "kind": "daily",
+      "locale": "ru",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-ru",
+        "topic": "t-daily",
+        "routed": false
+      }
+    },
+    {
+      "env": "ru_and_us_routed",
+      "kind": "weekly",
+      "locale": "zh-tw",
+      "slot": "kst",
+      "expect": {
+        "segment": "seg-general",
+        "topic": "t-weekly-zh",
+        "routed": true
+      }
+    },
+    {
+      "env": "ru_routed",
+      "kind": "daily",
+      "locale": "zh-tw",
+      "slot": "kst",
+      "expect": null
+    }
   ]
 }

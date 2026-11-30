@@ -192,7 +192,7 @@ Write `data/daily/<date>.json` (e.g. `data/daily/2026-06-07.json`):
   Playbook match does not force an article into the recap.
 
 ### 4. Write the localized recaps
-For each non-English language in `config/locales.json` (`ko`, `ru`), follow
+For each non-English language in `config/locales.json` (`ko`, `ru`, `zh-tw`), follow
 `.agents/skills/recap-translation/SKILL.md` with `kind: daily`,
 `id: <date>`, and that `locale`. Finish each write step (`RECAP_I18N_OK`)
 before continuing.
@@ -216,7 +216,8 @@ fix and re-run until clean. (`--check` validates without writing.)
 ```bash
 git add data/daily/ web/daily/ web/sitemap.xml web/robots.txt \
   data/i18n/ko/daily/ web/ko/daily/ data/i18n/ru/daily/ web/ru/daily/ \
-  data/community/ web/community/ web/ko/community/ web/ru/community/
+  data/i18n/zh-tw/daily/ web/zh-tw/daily/ \
+  data/community/ web/community/ web/ko/community/ web/ru/community/ web/zh-tw/community/
 # Pin the agent identity so the commit signature can't inherit the machine's
 # ambient git config (sets both author and committer).
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" \

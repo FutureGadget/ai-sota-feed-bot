@@ -233,8 +233,9 @@
     const PREFERRED_LOCALE = (() => {
       try {
         const lang = new URLSearchParams(window.location.search).get('lang');
-        if (lang === 'ko' || lang === 'en' || lang === 'ru') return lang;
+        if (lang === 'ko' || lang === 'en' || lang === 'ru' || lang === 'zh-tw') return lang;
         const browser = String(navigator.language || '').toLowerCase();
+        if (browser === 'zh-tw' || browser.startsWith('zh-hant')) return 'zh-tw';
         return browser.startsWith('ko') ? 'ko' : browser.startsWith('ru') ? 'ru' : 'en';
       } catch {
         return 'en';
@@ -351,6 +352,7 @@
           <label class="pref-opt"><input type="radio" name="locale" value="en" form="subscribeForm" ${PREFERRED_LOCALE === 'en' ? 'checked' : ''} /><span>English</span></label>
           <label class="pref-opt"><input type="radio" name="locale" value="ko" form="subscribeForm" lang="ko" ${PREFERRED_LOCALE === 'ko' ? 'checked' : ''} /><span lang="ko">한국어</span></label>
           <label class="pref-opt" data-locale-opt="ru" hidden><input type="radio" name="locale" value="ru" form="subscribeForm" lang="ru" ${PREFERRED_LOCALE === 'ru' ? 'checked' : ''} /><span lang="ru">Русский</span></label>
+          <label class="pref-opt" data-locale-opt="zh-tw" hidden><input type="radio" name="locale" value="zh-tw" form="subscribeForm" lang="zh-TW" ${PREFERRED_LOCALE === 'zh-tw' ? 'checked' : ''} /><span lang="zh-TW">繁體中文</span></label>
         </div>
         <p class="mt-2 text-[0.82rem] text-ink-muted">Already subscribed? Enter the same email with the other language to switch editions. <span lang="ko">이미 구독 중이라면 같은 이메일로 다시 신청하면 언어가 바뀝니다.</span></p>
       </fieldset>
