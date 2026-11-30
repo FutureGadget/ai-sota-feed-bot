@@ -3387,3 +3387,27 @@ content artifacts stay valid either way.
   `tests/test_korean_email.py::test_korean_send_is_held_without_a_fresh_translation`.
 - **Rollback:** delete the `translated` check in `main()`; the English
   fallback in `localized_or_english` is still there.
+
+## 2026-11-30 - New email editions ride topics, not segments
+
+- **Decision:** An email edition without a segment of its own (Russian, US
+  morning) is delivered by a pair of private Resend topics (daily, weekly) in the
+  default segment. Its readers opt out of the shared daily/weekly topics and in
+  to the edition's pair. English and Korean keep their segments and the shared
+  topics unchanged. One rule decides this for signups and sends:
+  `publish/email_editions.py` and `lib/email-editions.js`, held to the same
+  cases by `tests/fixtures/email_editions.json`.
+- **Context / Problem:** Resend's free plan caps segments at 3 (General, Korean,
+  Storyline followers), which kept the US-morning send off and blocked Russian.
+  Topics have no published cap. Properties cannot pick recipients.
+- **Safety:** Resend documents a topic's `default_subscription` only for new
+  contacts. So no reader depends on it: every signup writes an explicit choice
+  for every routed topic, and before a routed send `reconcile_opt_outs` sets
+  `opt_out` for any contact in the default segment with no choice. It never opts
+  anyone in. `tests/test_email_editions.mjs` simulates every signup against
+  every edition's send.
+- **Rollout:** `.github/workflows/email-topics.yml` (`scripts/email_topics.py`):
+  audit, setup, reconcile, a guarded test send to plus-addressed test contacts,
+  cleanup. Nothing changes until the topic secrets are set.
+- **Rollback:** unset the routed topic secrets (GitHub and the worker). Routed
+  editions stop sending and signups return to the original segment plan.

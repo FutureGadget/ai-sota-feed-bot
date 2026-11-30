@@ -71,7 +71,7 @@ jobs:
           EMAIL_SEGMENT_ID: ${{ secrets.EMAIL_SEGMENT_ID }}
           # Korean readers' segment. Unset = no Korean send (English only).
           EMAIL_SEGMENT_ID_KO: ${{ secrets.EMAIL_SEGMENT_ID_KO }}
-          # Russian readers' segment. Unset = no Russian send.
+          # Russian readers' own segment (paid plan). Unset = topic-routed or off.
           EMAIL_SEGMENT_ID_RU: ${{ secrets.EMAIL_SEGMENT_ID_RU }}
           # English readers who chose the US-morning send (11:30 UTC). Unset =
           # no such edition; everyone stays on the 23:00 UTC send.
@@ -81,6 +81,12 @@ jobs:
           # "weekly only" subscriber is suppressed from the daily send.
           EMAIL_TOPIC_ID_DAILY: ${{ secrets.EMAIL_TOPIC_ID_DAILY }}
           EMAIL_TOPIC_ID_WEEKLY: ${{ secrets.EMAIL_TOPIC_ID_WEEKLY }}
+          # Topic-routed editions (publish/email_editions.py): no segment of their
+          # own, a daily/weekly topic pair in the default segment. Unset = off.
+          EMAIL_TOPIC_ID_DAILY_RU: ${{ secrets.EMAIL_TOPIC_ID_DAILY_RU }}
+          EMAIL_TOPIC_ID_WEEKLY_RU: ${{ secrets.EMAIL_TOPIC_ID_WEEKLY_RU }}
+          EMAIL_TOPIC_ID_DAILY_EN_US: ${{ secrets.EMAIL_TOPIC_ID_DAILY_EN_US }}
+          EMAIL_TOPIC_ID_WEEKLY_EN_US: ${{ secrets.EMAIL_TOPIC_ID_WEEKLY_EN_US }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           # Test sends go to this one address only (the owner's inbox).
           EMAIL_TEST_TO: ${{ secrets.EMAIL_TEST_TO }}

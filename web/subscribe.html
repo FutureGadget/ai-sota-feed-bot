@@ -233,8 +233,9 @@
     const PREFERRED_LOCALE = (() => {
       try {
         const lang = new URLSearchParams(window.location.search).get('lang');
-        if (lang === 'ko' || lang === 'en') return lang;
-        return String(navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+        if (lang === 'ko' || lang === 'en' || lang === 'ru') return lang;
+        const browser = String(navigator.language || '').toLowerCase();
+        return browser.startsWith('ko') ? 'ko' : browser.startsWith('ru') ? 'ru' : 'en';
       } catch {
         return 'en';
       }
@@ -347,8 +348,9 @@
       <fieldset class="pref mt-5 min-w-0">
         <legend class="mb-2 text-[0.82rem] font-medium">Language</legend>
         <div class="segmented">
-          <label class="pref-opt"><input type="radio" name="locale" value="en" form="subscribeForm" ${PREFERRED_LOCALE === 'ko' ? '' : 'checked'} /><span>English</span></label>
+          <label class="pref-opt"><input type="radio" name="locale" value="en" form="subscribeForm" ${PREFERRED_LOCALE === 'en' ? 'checked' : ''} /><span>English</span></label>
           <label class="pref-opt"><input type="radio" name="locale" value="ko" form="subscribeForm" lang="ko" ${PREFERRED_LOCALE === 'ko' ? 'checked' : ''} /><span lang="ko">한국어</span></label>
+          <label class="pref-opt" data-locale-opt="ru" hidden><input type="radio" name="locale" value="ru" form="subscribeForm" lang="ru" ${PREFERRED_LOCALE === 'ru' ? 'checked' : ''} /><span lang="ru">Русский</span></label>
         </div>
         <p class="mt-2 text-[0.82rem] text-ink-muted">Already subscribed? Enter the same email with the other language to switch editions. <span lang="ko">이미 구독 중이라면 같은 이메일로 다시 신청하면 언어가 바뀝니다.</span></p>
       </fieldset>
@@ -375,7 +377,7 @@
       const emailInput = form.elements.email;
       const button = form.querySelector('button[type="submit"]');
       const weeklyOnly = !!(form.elements.cadence && form.elements.cadence.value === 'weekly');
-      const locale = form.elements.locale && form.elements.locale.value === 'ko' ? 'ko' : 'en';
+      const locale = (form.elements.locale && form.elements.locale.value) || 'en';
       const timePref = document.getElementById('sendTimePref');
       const sendTime = locale === 'en' && timePref && !timePref.hidden && form.elements.send_time
         ? (form.elements.send_time.value === 'us' ? 'us' : 'kst')
@@ -442,9 +444,21 @@
           // The delivery-time choice is for the English edition, and only once
           // the second send time exists (client-config lists it).
           const slots = Array.isArray(config?.digest?.email_send_slots) ? config.digest.email_send_slots : ['kst'];
+          // Languages beyond English and Korean appear once their edition is
+          // delivered (client-config lists it); otherwise fall back to English.
+          const emailLocales = Array.isArray(config?.digest?.email_locales) ? config.digest.email_locales : ['en', 'ko'];
+          document.querySelectorAll('[data-locale-opt]').forEach((opt) => {
+            const on = emailLocales.includes(opt.dataset.localeOpt);
+            opt.hidden = !on;
+            const radio = opt.querySelector('input');
+            if (!on && radio && radio.checked) {
+              radio.checked = false;
+              form.elements.locale[0].checked = true;
+            }
+          });
           const timePref = document.getElementById('sendTimePref');
           const syncTimePref = () => {
-            const locale = form.elements.locale && form.elements.locale.value === 'ko' ? 'ko' : 'en';
+            const locale = (form.elements.locale && form.elements.locale.value) || 'en';
             if (timePref) timePref.hidden = !(slots.includes('us') && locale === 'en');
             const slot = timePref && !timePref.hidden && form.elements.send_time && form.elements.send_time.value === 'us' ? 'us' : 'kst';
             const day = weeklyDayFor(slot);

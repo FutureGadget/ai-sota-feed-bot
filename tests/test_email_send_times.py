@@ -33,7 +33,7 @@ def run(argv, state, env=ENV, kind="daily"):
     sent = []
 
     def fake_send(cfg, api_key, subject, body, name="", kind="daily", locale="en", slot="kst"):
-        sent.append((locale, slot, email.segment_for(locale, slot)))
+        sent.append((locale, slot, email.email_editions.delivery(kind, locale, slot).segment))
         return True
 
     out = io.StringIO()

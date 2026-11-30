@@ -1,0 +1,60 @@
+{
+  "_comment": "Which segment and topic deliver each email edition. publish/email_editions.py (tests/test_email_editions.py) and lib/email-editions.js (tests/test_email_editions.mjs) must both produce these. null = the edition is not delivered.",
+  "envs": {
+    "today": {
+      "EMAIL_SEGMENT_ID": "seg-general",
+      "EMAIL_SEGMENT_ID_KO": "seg-ko",
+      "EMAIL_SEGMENT_ID_FOLLOWERS": "seg-followers",
+      "EMAIL_TOPIC_ID_DAILY": "t-daily",
+      "EMAIL_TOPIC_ID_WEEKLY": "t-weekly"
+    },
+    "ru_routed": {
+      "EMAIL_SEGMENT_ID": "seg-general",
+      "EMAIL_SEGMENT_ID_KO": "seg-ko",
+      "EMAIL_TOPIC_ID_DAILY": "t-daily",
+      "EMAIL_TOPIC_ID_WEEKLY": "t-weekly",
+      "EMAIL_TOPIC_ID_DAILY_RU": "t-daily-ru",
+      "EMAIL_TOPIC_ID_WEEKLY_RU": "t-weekly-ru"
+    },
+    "ru_and_us_routed": {
+      "EMAIL_SEGMENT_ID": "seg-general",
+      "EMAIL_SEGMENT_ID_KO": "seg-ko",
+      "EMAIL_TOPIC_ID_DAILY": "t-daily",
+      "EMAIL_TOPIC_ID_WEEKLY": "t-weekly",
+      "EMAIL_TOPIC_ID_DAILY_RU": "t-daily-ru",
+      "EMAIL_TOPIC_ID_WEEKLY_RU": "t-weekly-ru",
+      "EMAIL_TOPIC_ID_DAILY_EN_US": "t-daily-us",
+      "EMAIL_TOPIC_ID_WEEKLY_EN_US": "t-weekly-us"
+    },
+    "ru_half_configured": {
+      "EMAIL_SEGMENT_ID": "seg-general",
+      "EMAIL_TOPIC_ID_DAILY": "t-daily",
+      "EMAIL_TOPIC_ID_WEEKLY": "t-weekly",
+      "EMAIL_TOPIC_ID_DAILY_RU": "t-daily-ru"
+    },
+    "ru_own_segment_wins": {
+      "EMAIL_SEGMENT_ID": "seg-general",
+      "EMAIL_SEGMENT_ID_RU": "seg-ru",
+      "EMAIL_TOPIC_ID_DAILY": "t-daily",
+      "EMAIL_TOPIC_ID_WEEKLY": "t-weekly",
+      "EMAIL_TOPIC_ID_DAILY_RU": "t-daily-ru",
+      "EMAIL_TOPIC_ID_WEEKLY_RU": "t-weekly-ru"
+    }
+  },
+  "delivery": [
+    {"env": "today", "kind": "daily", "locale": "en", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-daily", "routed": false}},
+    {"env": "today", "kind": "weekly", "locale": "en", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-weekly", "routed": false}},
+    {"env": "today", "kind": "daily", "locale": "ko", "slot": "kst", "expect": {"segment": "seg-ko", "topic": "t-daily", "routed": false}},
+    {"env": "today", "kind": "daily", "locale": "ru", "slot": "kst", "expect": null},
+    {"env": "today", "kind": "daily", "locale": "en", "slot": "us", "expect": null},
+    {"env": "ru_routed", "kind": "daily", "locale": "en", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-daily", "routed": false}},
+    {"env": "ru_routed", "kind": "daily", "locale": "ko", "slot": "kst", "expect": {"segment": "seg-ko", "topic": "t-daily", "routed": false}},
+    {"env": "ru_routed", "kind": "daily", "locale": "ru", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-daily-ru", "routed": true}},
+    {"env": "ru_routed", "kind": "weekly", "locale": "ru", "slot": "kst", "expect": {"segment": "seg-general", "topic": "t-weekly-ru", "routed": true}},
+    {"env": "ru_routed", "kind": "daily", "locale": "en", "slot": "us", "expect": null},
+    {"env": "ru_and_us_routed", "kind": "daily", "locale": "en", "slot": "us", "expect": {"segment": "seg-general", "topic": "t-daily-us", "routed": true}},
+    {"env": "ru_and_us_routed", "kind": "weekly", "locale": "en", "slot": "us", "expect": {"segment": "seg-general", "topic": "t-weekly-us", "routed": true}},
+    {"env": "ru_half_configured", "kind": "daily", "locale": "ru", "slot": "kst", "expect": null},
+    {"env": "ru_own_segment_wins", "kind": "daily", "locale": "ru", "slot": "kst", "expect": {"segment": "seg-ru", "topic": "t-daily", "routed": false}}
+  ]
+}

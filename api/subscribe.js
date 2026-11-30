@@ -17,6 +17,7 @@
 import { follow, page, unfollow, watch } from '../lib/follow.js';
 import { readerIdFor } from '../lib/reader-id.js';
 import { DEFAULT_LOCALE, LOCALES, getLocale, localePath, parseLocale } from '../lib/locales.js';
+import { contactPlan, deliverable } from '../lib/email-editions.js';
 
 export { readerIdFor };
 
@@ -45,11 +46,6 @@ export function editionSegments(env = process.env) {
   return segments;
 }
 
-export function segmentFor(locale, slot, segments = editionSegments()) {
-  if (locale !== DEFAULT_LOCALE && segments[locale]) return segments[locale];
-  if (locale === DEFAULT_LOCALE && slot === 'us' && segments.enUs) return segments.enUs;
-  return segments[DEFAULT_LOCALE];
-}
 function resendCall(apiKey, method, path, payload) {
   return fetch(`https://api.resend.com${path}`, {
     method,
@@ -131,6 +127,24 @@ const WELCOME = {
     ctaWeekly: '이번 주 리캡 읽기',
     manage: '모든 메일 하단의 링크에서 위클리만 받거나 수신을 거부할 수 있습니다.',
     tagline: '플랫폼·에이전트 엔지니어를 위한 끝이 있는 AI 피드.',
+  },
+  ru: {
+    subject: 'Добро пожаловать в LLM Digest',
+    preheader: 'Что приходит, когда и как прочитать это за пять минут.',
+    kicker: 'Добро пожаловать',
+    title: 'Вы подписаны.',
+    lead: 'LLM Digest — сводка по ИИ для инженеров, которые создают и эксплуатируют ИИ-системы: одно общее ранжирование, без пузыря фильтров, и её можно дочитать.',
+    whatLabel: 'Что вы будете получать',
+    daily: ['Ежедневная сводка', '{daily}. Новости платформ и агентов за день — ранжированные, без дублей, сгруппированные по темам. Около пяти минут.'],
+    weekly: ['Обзор недели', '{weekly}. Что произошло за неделю, какие сюжеты получили развитие и что прочитать, если читать только одно.'],
+    times: {
+      kst: { daily: 'Каждый день в 23:00 UTC (02:00 по Москве)', weekly: 'По пятницам в 23:00 UTC (суббота, 02:00 по Москве)' },
+    },
+    memory: ['Память', 'Сюжеты отслеживаются изо дня в день, поэтому каждая сводка рассказывает, что было дальше.'],
+    cta: 'Читать сегодняшнюю сводку',
+    ctaWeekly: 'Читать обзор недели',
+    manage: 'В каждом письме внизу есть ссылка, чтобы оставить только недельный обзор или отписаться.',
+    tagline: 'Лента ИИ, которую можно дочитать, — для платформенных инженеров и разработчиков агентов.',
   },
 };
 
@@ -273,38 +287,26 @@ export async function POST(request) {
     return Response.json({ error: 'invalid_email' }, { status: 400 });
   }
 
-  const payload = { email, unsubscribed: false, properties: { reader_id: readerIdFor(body.reader_id) } };
-  // Per-digest selection. Daily and weekly are separate Resend Topics so a reader
-  // can take "weekly only — less email": opted into the weekly topic, opted OUT
-  // of the daily one (Resend then suppresses the daily broadcast for them, and
-  // its hosted preference page manages the choice thereafter). Default = both.
-  // Falls back to the legacy single EMAIL_TOPIC_ID (both digests, one topic)
-  // when the per-kind ids aren't configured.
-  const dailyTopic = String(process.env.EMAIL_TOPIC_ID_DAILY || '').trim();
-  const weeklyTopic = String(process.env.EMAIL_TOPIC_ID_WEEKLY || '').trim();
-  const weeklyOnly = body.weekly_only === true || String(body.weekly_only || '') === 'true';
-  const topics = [];
-  if (dailyTopic) topics.push({ id: dailyTopic, subscription: weeklyOnly ? 'opt_out' : 'opt_in' });
-  if (weeklyTopic) topics.push({ id: weeklyTopic, subscription: 'opt_in' });
-  if (!topics.length) {
-    const legacyTopic = String(process.env.EMAIL_TOPIC_ID || '').trim();
-    if (legacyTopic) topics.push({ id: legacyTopic, subscription: 'opt_in' });
-  }
-  if (topics.length) payload.topics = topics;
-  // Place the contact into the segment the daily/weekly broadcast targets
-  // (publish_email.py sends to EMAIL_SEGMENT_ID). Without this the contact is
-  // created segment-less and a broadcast to that segment fails with
-  // 422 "...has no contacts". Mirror the broadcast's env resolution exactly.
-  // Language edition: Korean readers go to EMAIL_SEGMENT_ID_KO, which the
-  // Korean broadcast targets; everyone else (and Korean readers when that
-  // segment is not configured) to the English segment.
-  // Send time: English readers who chose the US-morning send go to
-  // EMAIL_SEGMENT_ID_EN_US when it is configured; everyone else keeps the
-  // original 23:00 UTC send.
+  // Per-digest selection: daily and weekly are separate Resend Topics, so a
+  // reader can take "weekly only" (opted out of the daily topic, in the weekly
+  // one; Resend's hosted preference page manages it thereafter). The language
+  // and send time pick the edition, and lib/email-editions.js its segment and
+  // topics: an edition with its own segment (English, Korean) joins it with the
+  // shared topics; a topic-routed edition (Russian, US morning) joins the
+  // default segment, opted out of the shared topics and in to its own. Every
+  // signup also opts out of every other routed edition explicitly, so no reader
+  // ever depends on a topic's default. With no routed edition configured this
+  // is exactly the original signup.
   const locale = subscribeLocale(body.locale);
+  const weeklyOnly = body.weekly_only === true || String(body.weekly_only || '') === 'true';
+  const slot = deliverable(DEFAULT_LOCALE, 'us') ? subscribeSlot(body.send_time, locale) : 'kst';
+  const plan = contactPlan({ locale, slot, weeklyOnly });
   const segments = editionSegments();
-  const slot = segments.enUs ? subscribeSlot(body.send_time, locale) : 'kst';
-  const segmentId = segmentFor(locale, slot, segments);
+  const segmentId = plan.segmentId;
+  const properties = { reader_id: readerIdFor(body.reader_id) };
+  if (plan.routing) properties.edition = plan.edition;
+  const payload = { email, unsubscribed: false, properties };
+  if (plan.topics.length) payload.topics = plan.topics;
   if (segmentId) payload.segments = [{ id: segmentId }];
 
   try {
@@ -332,6 +334,17 @@ export async function POST(request) {
           console.error('resend edition switch failed', moved.step, moved.status);
           return Response.json({ error: 'provider_error', status: moved.status }, { status: 502 });
         }
+      }
+      // Topic-routed editions: a returning reader's topics decide which edition
+      // they get, so write the whole plan again (it also records the edition).
+      if (plan.routing) {
+        const contact = encodeURIComponent(email);
+        const t = await withRateRetry(() => resendCall(apiKey, 'PATCH', `/contacts/${contact}/topics`, { topics: plan.topics }));
+        if (!t.ok) {
+          console.error('resend topic switch failed', t.status);
+          return Response.json({ error: 'provider_error', status: t.status }, { status: 502 });
+        }
+        await withRateRetry(() => resendCall(apiKey, 'PATCH', `/contacts/${contact}`, { properties: { edition: plan.edition } })).catch(() => null);
       }
       return Response.json({ ok: true });
     }
