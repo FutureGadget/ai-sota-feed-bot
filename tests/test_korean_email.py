@@ -216,7 +216,7 @@ class LanguageSwitchTest(unittest.TestCase):
             ko_week, _ = email.localized_or_english("weekly", self.week, WEEKLY_ID, "ko")
             _, ko_weekly = email.render_weekly(self.cfg, ko_week, [], [], None, "ko")
         for body in (en_daily, en_weekly):
-            self.assertIn("/subscribe?lang=ko&amp;utm_source=", body)
+            self.assertIn("/ko/subscribe?utm_source=", body)
             self.assertIn("이 메일을 한국어로 받기", body)
         for body in (ko_daily, ko_weekly):
             self.assertIn("/subscribe?lang=en&amp;utm_source=", body)
@@ -227,6 +227,7 @@ class LanguageSwitchTest(unittest.TestCase):
         with mock.patch.dict(os.environ, env, clear=True):
             _, body = email.render_daily(self.cfg, self.recap, [])
         self.assertNotIn("/subscribe?lang=", body)
+        self.assertNotIn("/ko/subscribe", body)
 
     def test_signup_page_explains_switching(self):
         page = (ROOT / "web" / "subscribe.html").read_text(encoding="utf-8")
@@ -274,7 +275,7 @@ class RecapSkillWiringTest(unittest.TestCase):
             meta_line="m", json_href="", archive="", recap_title="r", recap_range="", intro_html="",
             body_html='<a href="/subscribe">s</a>', lang="ko",
         )
-        self.assertIn('href="/subscribe?lang=ko"', html)
+        self.assertIn('href="/ko/subscribe"', html)
         self.assertNotIn('href="/subscribe"', html)
 
 

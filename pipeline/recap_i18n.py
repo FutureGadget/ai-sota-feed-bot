@@ -12,6 +12,8 @@ static pages and the Korean email already read
     python pipeline/recap_i18n.py write --kind daily --id 2026-11-18 --input /tmp/ko.json --model "<model>"
     # Check an existing artifact is present and fresh
     python pipeline/recap_i18n.py check --kind daily --id 2026-11-18
+    # Write each language's newest fresh daily recap for the API (run_full.sh, hourly)
+    python pipeline/recap_i18n.py latest
 
 The English recap is the source of truth: the artifact keeps its category and
 article order and every article URL, and translates only reader-facing text.
@@ -219,6 +221,34 @@ def load_localized(kind: str, ident: str, locale: str) -> dict | None:
     return render.localized_recap_overlay(source, artifact)
 
 
+def latest_path(locale: str) -> Path:
+    """The served copy of a language's newest daily recap (``/api/daily?locale=``)."""
+    return I18N_DIR / locale / "latest" / "daily.json"
+
+
+def write_latest() -> list[Path]:
+    """For every localized language, write the newest English daily recap with
+    its fresh translation overlaid, or remove the file when that day has none,
+    so the API falls back to English instead of serving an older day."""
+    ident = str((render.load_json(render.DAILY_DIR / "latest.json") or {}).get("date") or "")
+    changed = []
+    for locale in locales.others(locales.DEFAULT):
+        path = latest_path(locale)
+        recap = load_localized("daily", ident, locale)
+        if recap is None:
+            if path.exists():
+                path.unlink()
+                changed.append(path)
+            continue
+        text = json.dumps(recap, ensure_ascii=False, indent=2) + "\n"
+        if path.exists() and path.read_text(encoding="utf-8") == text:
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        changed.append(path)
+    return changed
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -232,7 +262,12 @@ def main(argv=None) -> int:
         if name == "write":
             p.add_argument("--input", required=True)
             p.add_argument("--model", required=True, help="the model that translated it")
+    sub.add_parser("latest")
     args = ap.parse_args(argv)
+    if args.cmd == "latest":
+        for path in write_latest():
+            print(f"RECAP_I18N_LATEST path={path.relative_to(ROOT)}")
+        return 0
     source = load_source(args.kind, args.id)
     if args.cmd == "skeleton":
         text = json.dumps(skeleton(source), ensure_ascii=False, indent=2) + "\n"

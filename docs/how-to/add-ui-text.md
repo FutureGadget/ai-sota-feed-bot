@@ -3,9 +3,10 @@
 Use this when you add or change a label, message, or sentence on the home page,
 or when you add a language to it.
 
-The home page has one source, `ui/templates/index.html`. The build
-(`pipeline/render_home.py`) writes `web/index.html` and `web/<locale>/index.html`
-from it. Every string a reader sees comes from `config/ui/<code>.json`, one file
+The home page has one source, `ui/templates/index.html`, and the subscribe
+page has one, `ui/templates/subscribe.html` (`PAGES` in
+`pipeline/render_home.py`). The build writes `web/<page>.html` and
+`web/<locale>/<page>.html` from each. Every string a reader sees comes from `config/ui/<code>.json`, one file
 per language in `config/locales.json`. A Korean page is the English page with
 Korean text, so a feature added to the template reaches every language at once.
 

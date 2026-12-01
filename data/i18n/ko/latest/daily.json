@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-30",
+  "title": "11월 30일 AI 데일리: 코드 리뷰, 여러 모델이 나눠 본다",
+  "generated_at": "2026-11-30T22:40:00Z",
+  "intro": [
+    "코드 리뷰가 앙상블 작업이 됐다. GitHub는 서로 다른 모델 계열의 독립 리뷰어 여러 개로 Copilot 코드 리뷰를 다시 만들었다. 오픈소스 저장소 9곳을 조사한 연구는 에이전트가 쓴 PR이 버그가 더 많지 않다고 봤다. 대가는 사람이 여전히 그 PR을 전부 읽는다는 점이다.",
+    "하네스도 같은 방향으로 갔다. Google Antigravity의 Orchestrator는 한 작업 안에서 Gemini 4 Carbon과 Hydrogen을 오간다. 새 컴팩션 기법은 상태 인덱스를 남겨, 긴 세션이 요약에서 빠진 내용을 되찾을 수 있게 한다."
+  ],
+  "highlights": [
+    "Copilot 코드 리뷰 새 Max 티어는 세 모델로 리뷰어 8개를 돌린다. PR당 $3에서 모델을 섞자 ReviewBench 치명적 버그 검출이 61.3%→66.2%로 올랐다.",
+    "오픈소스 저장소 9곳에서 5–8월 병합 PR의 27%에 에이전트 표식이 있었다(Langfuse는 49%). 버그가 더 많지 않았다.",
+    "Antigravity Orchestrator: Gemini 4 Carbon·Hydrogen 교대로 Terminal-Bench 4.0 19% 빠름, 쿼터 24% 절감(Google).",
+    "Databricks는 코딩 에이전트에 재시도를 허용하면 리더보드 순위가 바뀐다고 주장했다.",
+    "Belfort의 Bel-0는 완전동형암호 상태로 Llama 3.1 8B를 B200 8장에서 초당 약 2토큰으로 돌린다.",
+    "Canva가 자체 모델 Craft와 Brush를 내놓고 평가(eval)와 MCP 전략을 설명했다."
+  ],
+  "article_count": 41,
+  "categories": [
+    {
+      "name": "대량의 에이전트 코드를 리뷰하는 법",
+      "slug": "reviewing-agent-code",
+      "summary": "병목이 코드 작성에서 코드 신뢰로 옮겨갔다. 팀들은 더 강한 모델 하나 대신 리뷰어 앙상블, 재시도, 형식 증명으로 대응했다.",
+      "articles": [
+        {
+          "title": "GitHub Copilot 코드 리뷰 내부: 에이전트를 늘려 사각지대를 줄인다",
+          "summary": "GitHub는 Lite(GPT-5.6 Luna 4개, 투표)와 Balanced(GPT-6.1 Sol 3개, 에이전틱 집계) 티어를 다시 만들고 Max(GPT-6.1 Sol 4개, Claude Opus 5.5 2개, GPT-6 Astra 2개)를 추가했다. PR 140만 건 규모의 온라인 실험으로 조정했다.",
+          "source": "github_blog_ai_ml",
+          "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "published": "Mon, 30 Nov 2026 17:30:00 +0000"
+        },
+        {
+          "title": "에이전트가 쓴 PR은 버그가 더 많지 않다. 문제는 전부 읽어야 한다는 것",
+          "summary": "Langfuse, Onyx, Mastra, Vercel AI SDK, n8n, Grafana 등 저장소 9곳에서 병합 PR의 27%에 에이전트 표식이 있었다. 저자들은 추가 버그 위험을 찾지 못했고, 어떤 PR이 사람 리뷰를 안전하게 건너뛸 수 있는지 묻는다.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/grapim/grapim/tree/main/research/agent-prs-2026-11",
+          "published": "Mon, 30 Nov 2026 14:29:23 +0000"
+        },
+        {
+          "title": "한 번으론 부족하다: 코딩 에이전트에 재시도를 허용하면 리더보드가 바뀐다",
+          "summary": "Databricks는 재시도를 허용하면 리더보드 순서가 바뀌므로 단일 시도 점수가 코딩 에이전트 순위를 잘못 매긴다고 주장한다. 자사 리서치 팀의 기여자당 병합 PR은 올해 약 5배 늘었다.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+          "published": "Mon, 30 Nov 2026 16:30:00 GMT"
+        },
+        {
+          "title": "AI 형식 검증이 내게는 주류가 됐다",
+          "summary": "1인 개발자가 44만 줄 규모의 Apple 앱과 Cloudflare 릴레이를 전부 코딩 에이전트로 만들었다. Dafny 증명이 유일한 검사는 아니었지만 효과가 있었다고 밝혔다.",
+          "source": "hackernews_ai",
+          "url": "https://notibuddy.app/blog/ai-formal-verification-went-mainstream-for-me",
+          "published": "Mon, 30 Nov 2026 13:41:47 +0000"
+        }
+      ]
+    },
+    {
+      "name": "라우팅, 스웜, 컴팩션으로 가는 하네스",
+      "slug": "harnesses-route-swarm-compact",
+      "summary": "오늘 에이전트 동작을 정한 건 모델이 아니라 하네스 설계였다. 작업 도중 모델 전환, 병렬 스웜, 값싼 샌드박스, 원본 메시지로 돌아갈 길을 남기는 컴팩션이 나왔다.",
+      "articles": [
+        {
+          "title": "에이전트가 소프트웨어 엔지니어링을 바꾸는 방식",
+          "summary": "Antigravity 리드 Varun Mohan이 Orchestrator(한 작업 안에서 Carbon이 계획하고 Hydrogen이 실행), 격리된 워크스페이스에서 병렬 에이전트와 검증 에이전트를 돌리는 /swarm, 클라우드 VM에서 도는 Remote Agents를 설명했다.",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "published": "Mon, 30 Nov 2026 17:00:00 +0000"
+        },
+        {
+          "title": "에이전트 하네스 비주얼 가이드",
+          "summary": "Pi, OpenCode, Hermes, OpenClaw의 소스 코드를 따라가 보면 같은 LLM이 네 가지 다른 에이전트가 된다. 최소 루프, 공유 서버, 메모리로 되먹이는 스킬, 30개 넘는 채팅 채널이다.",
+          "source": "hackernews_ai",
+          "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+          "published": "Mon, 30 Nov 2026 16:45:17 +0000"
+        },
+        {
+          "title": "100만 토큰 에이전트 세션용 컴팩션과 벤치마크",
+          "summary": "pi-vcc는 규칙 기반 요약에 모델이 쓴 상태 인덱스를 더해, 기본 모델 요약(Claude Code, Codex, Pi)이 잃는 원본 메시지를 에이전트가 찾아볼 수 있게 한다. 벤치마크와 Pi 확장을 함께 공개했다.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/choam2426/vcc-hybrid",
+          "published": "Mon, 30 Nov 2026 11:30:52 +0000"
+        },
+        {
+          "title": "Bunshin – AI 에이전트에 약 100ms 만에 데스크톱을 주는 자체 MicroVM 엔진",
+          "summary": "KVM microVM 엔진이 실행 중인 Linux 데스크톱을 약 0.1초 만에 복제하고, MCP로 에이전트에 노출하며, 지켜보다 직접 넘겨받을 로컬 콘솔을 준다.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/JustVugg/bunshin",
+          "published": "Mon, 30 Nov 2026 11:52:48 +0000"
+        }
+      ]
+    },
+    {
+      "name": "프라이빗 추론과 보안 데이터",
+      "slug": "private-inference-security",
+      "summary": "민감한 데이터를 쓸 수 있게 하려는 두 가지 시도다. 제공자가 읽을 수 없는 암호화 LLM 추론, 그리고 회사 자체 보안 데이터에 결합한 익스플로잇 예측이다.",
+      "articles": [
+        {
+          "title": "Bel-0는 프롬프트를 보지 않고도 답을 안다",
+          "summary": "Belfort의 리서치 프리뷰는 완전동형암호로 Llama 3.1 8B를 B200 8장에서 돌린다. 첫 토큰은 5초 안, 이후 초당 약 2토큰이다. 최고 수준 학술 프로토타입보다 20배 빠르다고 주장하며 테스트 데이터만 쓰라고 한다.",
+          "source": "hackernews_ai",
+          "url": "https://belfortlabs.com/blog/bel-0",
+          "published": "Mon, 30 Nov 2026 10:49:27 +0000"
+        },
+        {
+          "title": "Databricks Ventures, Empirical Security에 투자해 보안 레이크하우스에 익스플로잇 예측 도입",
+          "summary": "Databricks Ventures가 Empirical의 시리즈 A에 참여했다. Empirical의 익스플로잇 예측 모델이 Databricks Marketplace에 올라와, 팀 자체 환경 데이터로 조치 우선순위를 매긴다.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/databricks-ventures-invests-empirical-security-bring-exploitation-prediction-security",
+          "published": "Mon, 30 Nov 2026 16:30:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "텍스트 채팅 너머의 모델",
+      "slug": "models-beyond-text-chat",
+      "summary": "오늘 나온 모델은 범용 채팅 LLM이 아니라 이미지 디자인과 음성 모델이었다.",
+      "articles": [
+        {
+          "title": "Canva는 AI 시대에 어떻게 경쟁하나: 모델, 평가, MCP",
+          "summary": "Canva AI 리서치 책임자가 새 모델 두 개, Craft(이미지 계획·생성)와 Brush(디자인 편집)를 설명하고 평가와 MCP가 전략에 어떻게 들어가는지 말했다.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/canva/",
+          "published": "Mon, 30 Nov 2026 15:00:00 GMT"
+        },
+        {
+          "title": "Qianwen, 전이중 음성 모델 Qwen-Audio-3.1-Live 출시",
+          "summary": "Qianwen이 듣기와 말하기를 동시에 하는 전이중 음성 모델 Qwen-Audio-3.1-Live를 출시했다. 보도에는 벤치마크나 가격이 없다.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Dataconomy",
+          "publisher_domain": "dataconomy.com",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNd3NHNUFMNS1TZDgwSnZqbE9pTkZBQ24ydjQ2UEVJTW5QSkRUYk42Qldwb3NWQ1hhR2pWclpFdV9qWi1kOUhHbDVERjcyenlIN3JnNmt1RHI1S2Z6cHI2UVN6MEgyV1ZuWkNlY2FqZlhJYzVVSFhHY1ZOMGlGUDdIYkpXUUotVG51Y3FhUGhKc0h3VUUwamxIM3FR?oc=5",
+          "published": "Mon, 30 Nov 2026 10:39:08 GMT"
+        }
+      ]
+    }
+  ]
+}

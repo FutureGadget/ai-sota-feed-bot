@@ -58,6 +58,8 @@ async function preloadForApi(pathname, searchParams) {
       const keys = ['daily/index.json'];
       const date = String(searchParams.get('date') || '').trim();
       keys.push(DATE_RE.test(date) ? `daily/${date}.json` : 'daily/latest.json');
+      const locale = String(searchParams.get('locale') || '').trim().toLowerCase();
+      if (!date && isLocalized(locale)) keys.push(`i18n/${locale}/latest/daily.json`);
       await preload(keys);
       return dailyGET;
     }
@@ -156,6 +158,7 @@ const STATIC_REWRITES = [
   [/^\/updates\/?$/, '/web/updates.html'],
   [/^\/voices\/?$/, '/web/voices.html'],
   [/^\/subscribe\/?$/, '/web/subscribe.html'],
+  [/^\/(ko|ru|zh-tw)\/subscribe\/?$/, (m) => `/web/${m[1]}/subscribe.html`],
   [/^\/storylines\/?$/, '/web/storyline.html'],
   [/^\/storyline\/([a-z0-9-]+)$/, (m) => `/web/storyline/${m[1]}.html`],
   [/^\/ko\/storyline\/([a-z0-9-]+)$/, (m) => `/web/ko/storyline/${m[1]}.html`],
