@@ -34,10 +34,10 @@ class SubscribeSurfaceTest(unittest.TestCase):
         # Ink-filled Subscribe next to the email field, real radios behind a
         # segmented control, and the live latest Brief beside the form.
         self.assertIn('class="signup', self.html)
-        self.assertIn('data-variant="ink">Subscribe</button>', self.html)
+        self.assertIn('data-variant="ink">${escapeHtml(t(\'subscribe.submit\'))}</button>', self.html)
         self.assertIn('class="segmented"', self.html)
         self.assertIn('class="external-signup btn', self.html)
-        self.assertIn("fetch('/api/daily'", self.html)
+        self.assertIn("fetch('/api/daily", self.html)
         self.assertIn('id="samplePanel"', self.html)
 
     def test_reserves_space_for_late_content(self) -> None:

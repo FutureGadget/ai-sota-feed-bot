@@ -26,7 +26,7 @@ pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission 
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
-pipeline/render_home.py                -> web/index.html + web/<locale>/index.html (home page, every language, from ui/templates/index.html)
+pipeline/render_home.py                -> web/{index,subscribe}.html + web/<locale>/{index,subscribe}.html (home and subscribe pages, every language, from ui/templates/)
 pipeline/build_foundations.py          -> data/foundations/index.json (deterministic concept compiler)
 
 Claude Code storyline routine (every 5h, outside GitHub Actions):
@@ -193,8 +193,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `story_store.py`, `build_storylines.py`, `render_static_pages.py` — durable
     stories, threads, static SEO pages (incl. pre-rendered latest `/daily` and
     `/weekly` and the crawler-visible feed seed in each home page)
-  - `render_home.py` builds the home page for every language from
-    `ui/templates/index.html` and `config/ui/<code>.json`
+  - `render_home.py` builds the home and subscribe pages for every language
+    from `ui/templates/` and `config/ui/<code>.json`
     (`docs/how-to/add-ui-text.md`); `render_static_pages.py` calls it
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
@@ -338,7 +338,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `render_static_pages.py`). The bare `/daily` and `/weekly` URLs serve the
   pre-rendered latest edition (`web/daily/index.html`, `web/weekly/index.html`),
   not the client shells, so shares/crawlers see content. `web/index.html` and
-  `web/ko/index.html` are generated from `ui/templates/index.html` by
+  `web/ko/index.html` are generated from `ui/templates/index.html` (and every
+  `web/**/subscribe.html` from `ui/templates/subscribe.html`) by
   `pipeline/render_home.py`: edit the template and `config/ui/*.json`, never the
   output (`tests/test_home_template.py` fails on a stale page). Each carries a
   generated `<!-- feed-seed:start/end -->` region (crawler/no-JS snapshot of the

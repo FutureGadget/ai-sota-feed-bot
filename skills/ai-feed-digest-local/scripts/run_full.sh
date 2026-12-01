@@ -90,6 +90,9 @@ python pipeline/story_store.py sync
 # stored stories are news about a thing readers can watch. Never blocks the feed.
 python pipeline/watch.py build || echo "watch_index_step_failed=1"
 python pipeline/render_static_pages.py
+# The newest daily recap in each language, for /api/daily?locale= (the
+# subscribe page's sample). Never blocks the feed.
+python pipeline/recap_i18n.py latest || echo "recap_latest_step_failed=1"
 
 # Processed snapshots are tiny and keep their archive; there is no Tier-1
 # snapshot directory anymore.

@@ -741,7 +741,10 @@ def language_switch_html(cfg: dict, locale: str = "en") -> str:
     for other in locales.others(locale):
         if other != locales.DEFAULT and not deliverable(other):
             continue
-        url = f"{cfg['site_base'].rstrip('/')}/subscribe?lang={other}&utm_source={cfg['utm_source']}&utm_content=footer"
+        # The signup page in that language preselects its edition; the English
+        # page needs ?lang=en, since it otherwise follows the browser language.
+        page = "/subscribe?lang=en&" if other == locales.DEFAULT else f"{site_path(other, '/subscribe')}?"
+        url = f"{cfg['site_base'].rstrip('/')}{page}utm_source={cfg['utm_source']}&utm_content=footer"
         links += (
             f' · <a href="{html.escape(url)}" style="color:#999" lang="{other}">'
             f"{html.escape(_t(other, 'switch_to'))}</a>"

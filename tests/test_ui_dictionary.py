@@ -18,6 +18,11 @@ from pipeline import locales, render_home
 ROOT = render_home.ROOT
 DEFAULT = locales.DEFAULT
 TEMPLATE = render_home.TEMPLATE_PATH.read_text(encoding="utf-8")
+# Every generated page's template (home, subscribe).
+TEMPLATES = {
+    f"ui/templates/{spec[0]}": render_home.template_path(page).read_text(encoding="utf-8")
+    for page, spec in render_home.PAGES.items()
+}
 EXTERNAL_SCRIPTS = ("site-chrome", "nav-updates", "subscribe-inline", "watchlist", "skills-strip")
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
@@ -32,7 +37,7 @@ META_TEXT = {("name", "description"), ("property", "og:title"), ("property", "og
 
 
 def script_sources() -> dict[str, str]:
-    sources = {"ui/templates/index.html": TEMPLATE}
+    sources = dict(TEMPLATES)
     for name in EXTERNAL_SCRIPTS:
         sources[f"web/{name}.js"] = (ROOT / "web" / f"{name}.js").read_text(encoding="utf-8")
     return sources
@@ -192,10 +197,12 @@ class TemplateTextTest(unittest.TestCase):
     """Text a reader sees must come from the dictionary, never from the template."""
 
     def test_template_text_outside_scripts_comes_from_the_dictionary(self) -> None:
-        collector = _TextCollector()
-        collector.feed(TEMPLATE)
-        stray = sorted({text for text in collector.text if text not in STATIC_TEXT_ALLOWLIST})
-        self.assertEqual(stray, [], "move this text to config/ui/*.json and use {{t:key}} in the template")
+        for name, template in TEMPLATES.items():
+            with self.subTest(template=name):
+                collector = _TextCollector()
+                collector.feed(template)
+                stray = sorted({text for text in collector.text if text not in STATIC_TEXT_ALLOWLIST})
+                self.assertEqual(stray, [], "move this text to config/ui/*.json and use {{t:key}} in the template")
 
     def test_the_collector_sees_what_it_should(self) -> None:
         collector = _TextCollector()

@@ -1678,8 +1678,9 @@ def render_page(
 </html>
 """
     if lang != locales.DEFAULT:
-        # Localized pages sign readers up for their language's email edition.
-        page = page.replace('href="/subscribe"', f'href="/subscribe?lang={lang}"')
+        # Localized pages link to the signup page in their language, which
+        # preselects that language's email edition.
+        page = page.replace('href="/subscribe"', f'href="{locales.path(lang, "/subscribe")}"')
     return page
 
 
@@ -6402,8 +6403,9 @@ def superseded_storyline_slugs(storyline_details: list[dict], index: dict | None
 # home page itself is rendered by render_home.py and listed in the sitemap next
 # to `/`.
 # Data folders under data/i18n/<locale>/ that are not translated pages: served
-# through the API, or (briefs) read by the renderer as data.
-I18N_API_SERVED_SURFACES = ("briefs", "feed", "playbook", "updates")
+# through the API (latest = the newest recap per kind), or (briefs) read by the
+# renderer as data.
+I18N_API_SERVED_SURFACES = ("briefs", "feed", "latest", "playbook", "updates")
 
 
 def collect_i18n_pages(

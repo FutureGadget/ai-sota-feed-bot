@@ -43,6 +43,8 @@ vm.runInContext("const ALLOWED_SUBSCRIBE_REFS = new Set(['skill_lab']);", contex
 vm.runInContext("const LAB_ID_RE = /^lab-[a-z0-9][a-z0-9-]{0,76}$/;", context);
 vm.runInContext("const EMAIL_SUBSCRIBED_KEY = 'ai_feed_email_subscribed_v1';", context);
 vm.runInContext("const NUDGE_DONE_KEY = 'ai_feed_subscribe_nudge_done_v1';", context);
+vm.runInContext("function t(key) { return key; }", context);
+vm.runInContext("function weeklyDayFor() { return 'Saturday'; }", context);
 vm.runInContext(extractFunction('sanitizedSubscribePath'), context);
 vm.runInContext(extractFunction('subscribeAttribution'), context);
 vm.runInContext(extractFunction('captureSubscribeSuccess'), context);
