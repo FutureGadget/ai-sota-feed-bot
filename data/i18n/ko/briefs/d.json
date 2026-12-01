@@ -9,6 +9,11 @@
   "brief_source": "d2ac60e4c780507f",
   "written_at": "2026-11-30T22:09:49.396950+00:00"
  },
+ "d5061255abe37077": {
+  "brief": "Remedio 연구팀은 오픈소스 벡터 데이터베이스 Milvus에서 관리 포트 9091로 인증 없이 요청 한 번만 보내면 클러스터 전체의 인증이 꺼지는 취약점을 공개했다. 공격자는 이를 통해 저장된 모든 벡터와 문서, 자격 증명을 장악할 수 있다. 원인은 인증 게이트가 일부 라우트에만 적용되고, 같은 포트의 약 30개 형제 라우트에는 적용되지 않는 구조적 결함이다. 그중 한 라우트는 클러스터의 런타임 설정을 etcd에 덮어쓸 수 있다. 올해 초 같은 포트에서 발견된 CVE-2026-26190의 수정은 라우트 하나만 막았다고 설명한다. 또한 config/get이 키에서 구분자를 제거한 뒤 조회하는 정규화 버그 때문에, 가려져야 할 설정값도 키 철자를 한 글자만 바꾸면 반환된다.",
+  "brief_source": "c34e075edc7e567b",
+  "written_at": "2026-12-01T10:08:27.670298+00:00"
+ },
  "d538fed6e9228522": {
   "brief": "Supalock은 Lovable, Bolt, v0, Cursor, Claude Code로 만든 Supabase 앱에서 RLS, Storage, Auth, Edge Function, 클라이언트 시크릿 유출을 찾아내는 로컬 우선 오픈소스 보안 스캐너이자 멀티 에이전트 스킬 번들이다. 128개의 취약점 패턴은 자동 정적 검사 76개와 에이전트가 안내하는 심층 리뷰 52개로 구성되며, 각 패턴에는 취약한 코드 조각, 공격 시나리오, CWE·OWASP 매핑, 바로 적용할 수 있는 수정안이 문서화되어 있다. Open Agent Skills 표준을 따르고 Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, Cline, Windsurf 등을 지원하는 설치기를 제공하며, /supalock-audit, /supalock-rls, /supalock-fix, /supalock-prelaunch 명령을 쓸 수 있다. 외부 의존성, 구독, 텔레메트리가 없고 GitHub Actions PR 검사로도 코드 배포 전에 문제를 잡을 수 있다고 한다. CI 테스트가 카탈로그의 static+agent 패턴 76개와 실제 구현된 정적 규칙 사이의 1:1 일치를 강제한다.",
   "brief_source": "81b8d2576370dbf9",

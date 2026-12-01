@@ -9,6 +9,11 @@
   "brief_source": "d2ac60e4c780507f",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "d5061255abe37077": {
+  "brief": "Remedio 研究團隊指出，開源向量資料庫 Milvus 存在嚴重漏洞：對管理連接埠 9091 發送一個未經驗證的請求，就能關閉整個叢集的身分驗證，進而取得其中所有向量、文件與憑證的完整控制權。Milvus 是 Linux Foundation 專案，企業常用它支撐 AI 功能的搜尋，儲存的 RAG 內嵌向量與來源文字可能包含內部文件、合約與客戶紀錄。問題根源在於架構設計：身分驗證只套用在一組路由上，同一連接埠上約 30 條同級路由沒有任何防護，其中一條還能改寫叢集的執行期設定。研究團隊指出，2026 年稍早曾修補類似問題（CVE-2026-26190），但該次修補的驗證機制只保護了其中一個入口。此外，config/get 在比對機敏字詞拒絕清單前會先移除金鑰中的分隔符號，因此只要稍微改變金鑰拼法，就能取得本應遮蔽的設定值。",
+  "brief_source": "c34e075edc7e567b",
+  "written_at": "2026-12-01T10:09:07.474542+00:00"
+ },
  "d538fed6e9228522": {
   "brief": "Supalock 是一套開源、本機優先的安全掃描工具與多代理技能組合，用於找出由 Lovable、Bolt、v0、Cursor 與 Claude Code 等 AI 工具產生的 Supabase 應用程式中的 RLS、Storage、Auth、Edge Function 及用戶端金鑰外洩問題。它收錄 128 種漏洞模式，其中 76 項為自動化靜態檢查、52 項為由代理引導的深度審查，並提供 8 個 Open Agent Skills 與 /supalock-audit、/supalock-rls、/supalock-fix、/supalock-prelaunch 4 個斜線指令。安裝程式支援 Claude Code、Cursor、Codex、Antigravity、Gemini CLI、GitHub Copilot、Cline 與 Windsurf，也可在 GitHub Actions 的 PR 檢查中於程式碼上線前執行。專案宣稱零依賴、零訂閱、無遙測，且 CI 測試會確保目錄中 76 項靜態加代理模式與實際實作的靜態規則一一對應。每個模式皆附有漏洞程式碼片段、利用情境、CWE 與 OWASP 對應，以及可直接複製的修復方式。",
   "brief_source": "81b8d2576370dbf9",
