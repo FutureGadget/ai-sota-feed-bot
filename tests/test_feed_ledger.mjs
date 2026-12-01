@@ -360,3 +360,78 @@ test('the run pool is the fallback when no ledger exists yet', async (t) => {
   assert.deepEqual(res.body.items.map((item) => item.url), ['https://example.com/run-only']);
   assert.equal(res.body.ledger, undefined);
 });
+
+// The first build of a UTC day writes that day's file. Between midnight and
+// that build the ledger is as current as the run pool, so the Brief must not
+// swap to a different card set at the day boundary.
+function writeMidnightFixture(tmp, latestRunAt) {
+  writeJson(path.join(tmp, 'data', 'brief', '2026-10-24.json'), {
+    schema_version: 1,
+    date: '2026-10-24',
+    updated_at: '2026-10-24T23:07:00Z',
+    items: {
+      'story:https://example.com/admitted': ledgerItem({
+        url: 'https://example.com/admitted',
+        title: 'Admitted by the ledger',
+        admitted_at: '2026-10-24T20:00:00Z',
+      }),
+    },
+  });
+  writeJson(path.join(tmp, 'data', 'processed', 'runs_index.json'), [
+    { run_at: latestRunAt, path: '2026/10/run.json', item_count: 1 },
+  ]);
+  writeJson(path.join(tmp, 'data', 'processed', 'runs', '2026', '10', 'run.json'), {
+    run_at: latestRunAt,
+    items: [
+      {
+        url: 'https://example.com/run-only',
+        title: 'Run pool story',
+        source: 'openai_blog',
+        type: 'news',
+        llm_category: 'platform',
+        published: '2026-10-24T20:00:00Z',
+        global_score: 3,
+      },
+    ],
+  });
+}
+
+const MIDNIGHT_WINDOW = {
+  from: '2026-10-24T00:05:00Z',
+  to: '2026-10-25T00:05:00Z',
+  window: 'arrival',
+  label: 'brief',
+  limit: '20',
+};
+
+test('before the first build of a UTC day, the Brief is still the ledger', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-ledger-midnight-'));
+  const oldCwd = process.cwd();
+  t.after(() => {
+    process.chdir(oldCwd);
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+  writeMidnightFixture(tmp, '2026-10-24T23:07:00Z');
+  process.chdir(tmp);
+
+  const res = await invoke(MIDNIGHT_WINDOW);
+  assert.equal(res.statusCode, 200);
+  assert.ok(res.body.ledger, 'served from the ledger');
+  assert.deepEqual(res.body.items.map((item) => item.url), ['https://example.com/admitted']);
+});
+
+test('a build that ran today without writing its ledger file falls back to the run pool', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-ledger-unwritten-'));
+  const oldCwd = process.cwd();
+  t.after(() => {
+    process.chdir(oldCwd);
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+  writeMidnightFixture(tmp, '2026-10-25T00:04:00Z');
+  process.chdir(tmp);
+
+  const res = await invoke(MIDNIGHT_WINDOW);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.ledger, undefined);
+  assert.deepEqual(res.body.items.map((item) => item.url), ['https://example.com/run-only']);
+});
