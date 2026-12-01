@@ -4,6 +4,11 @@
   "brief_source": "aa776396c86e011e",
   "written_at": "2026-12-01T10:09:07.474542+00:00"
  },
+ "ebd0cfe65adb5a4c": {
+  "brief": "Amazon EC2 P7 UltraServers 與搭載 NVIDIA Vera Rubin 平台的執行個體（包括 Vera Rubin NVL72 系統）已正式推出，讓 AWS 客戶能透過既有的 AWS 服務與營運工具，使用 NVIDIA 最新基礎設施進行模型訓練、推論與代理式 AI。P7-VeraRubin UltraServers 的 GPU 運算能力為前代 P6e-GB300 UltraServers 的 2.3 倍，P7-Rubin 執行個體則為前代 P6-B300 的 2.6 倍，後者支援最高約 1 兆參數模型的訓練與推論，以及以強化學習為基礎的後訓練。兩家公司也在推論、加速資料處理、企業代理與機器人領域推進軟體整合。這些公布源自 AWS re:Invent，並延續今年稍早宣布的擴大策略合作，其中規劃在 2027 至 2028 年於 AWS 基礎設施額外部署 200 萬顆 NVIDIA GPU。雲端可觀測性與安全平台 Datadog 則利用 Vera Rubin 擴展其 AI 模型的訓練與推論。",
+  "brief_source": "83ef9e9ee5b34a52",
+  "written_at": "2026-12-01T19:16:03.074367+00:00"
+ },
  "ed846439828328b8": {
   "brief": "ModelOS 是以 Rust 撰寫、專為 LLM 推論與訓練打造的裸機作業系統，在 GPU 機器上開機後即直接提供模型服務。它沒有行程、使用者空間與檔案系統，整台機器只執行一個核心，管理的對象是模型的權重、KV cache、專家與 GPU 程式。核心從 ring 0 直接驅動 GPU，沿用 cuBLAS、Strata、SGLang 等正式環境二進位檔中的 GPU kernel，並在單一核心上完成 HTTP/SSE 請求處理、tokenization、批次處理與 GPU 啟動。資源上採用全系統統一預算：每個模型保有等量的 VRAM 與 RAM 保底額度，其餘依需求出借，閒置模型會停放到 RAM，喚醒順序則依等待中請求的期限決定。專案可在裸機或透過 VFIO 直通 GPU 的 KVM 客體機上執行，並設計用於作業系統層級的遞迴自我改進（RSI），歡迎透過 issue 與 pull request 參與貢獻。",
   "brief_source": "f0c9ca49b2ed931a",

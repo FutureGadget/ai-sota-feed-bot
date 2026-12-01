@@ -1,6 +1,6 @@
 {
   "locale": "zh-tw",
-  "updated_at": "2026-12-01T10:09:35.211418+00:00",
+  "updated_at": "2026-12-01T19:16:27.392736+00:00",
   "items": {
     "daily:2026-11-24": {
       "source_hash": "b702b51690c19e09907fd87fc622ad77da5abf337a45690d3e152972a0d58a8d",
@@ -133,10 +133,10 @@
       }
     },
     "map:agent-benchmarks": {
-      "source_hash": "444082393d5abfe2d5155ba4cbb3aa8603c6bd07a9fda72e74946049cecf2e67",
-      "translated_at": "2026-11-30T19:09:48.898598+00:00",
-      "title": "代理基準測試：以固定任務檢驗真實的工具使用",
-      "summary": "MultiVerse 在終端使用者的 harness 中評測工具使用委派能力，表現最佳的模型與 harness 組合達到 70%",
+      "source_hash": "8235feede8136f3e81fadeed23da817e37e92d883c02e077a6b2a89570ed0e1c",
+      "translated_at": "2026-12-01T19:16:27.392736+00:00",
+      "title": "代理基準測試：以固定任務檢驗真實的工具使用能力",
+      "summary": "在現有基準測試中表現優異的手機代理，僅能完成 PhoneBench 高難度跨應用程式任務的 10.5%",
       "origin": {
         "title": "claude-sonnet-5-5",
         "summary": "claude-sonnet-5-5"
@@ -163,20 +163,30 @@
       }
     },
     "map:agent-latency": {
-      "source_hash": "fe638f8cd8f342f42e666723e30a870a3e8ad3e7f2dfe1f1c10c5d52f5f00da9",
-      "translated_at": "2026-11-30T19:09:48.898598+00:00",
-      "title": "代理迴圈將單次呼叫的延遲放大，導致執行緩慢又昂貴",
-      "summary": "RebaseKV 在 AI 代理交接時，直接從繼承的快取進行解碼，將首個 token 的延遲降低 2.95 倍",
+      "source_hash": "49c96f9081f0e8fa9fcb7a8e3ae2102ad3142dfdde39d8e6ba68fe65e9943824",
+      "translated_at": "2026-12-01T19:16:27.392736+00:00",
+      "title": "代理迴圈會將單次呼叫的延遲層層放大，導致執行緩慢且成本高昂",
+      "summary": "與位置無關的 KV 重用可加快預填充（prefill），但會使推理模型產生更長、準確度更低的回答",
       "origin": {
         "title": "claude-sonnet-5-5",
         "summary": "claude-sonnet-5-5"
       }
     },
     "map:agent-memory": {
-      "source_hash": "99e1505d9fdea1bf23ebae1570a88a3f2caf00d48dd7f1da1ca4f0b55b02e072",
-      "translated_at": "2026-11-30T19:09:48.898598+00:00",
-      "title": "代理在多個步驟與工作階段間會遺忘內容",
-      "summary": "一個以封存對話回合取代摘要的代理伺服器（proxy），讓 32K 的本地代理比 128K 上下文視窗撐得更久",
+      "source_hash": "34825af8d3aa5733c6296d08721ccff6631cb84a9a9d67044071a3809c327de0",
+      "translated_at": "2026-12-01T19:16:27.392736+00:00",
+      "title": "AI 代理在跨步驟與跨工作階段時會遺忘",
+      "summary": "聯合評分檢索到的對話輪次，在 LongMemEval 上優於離線記憶建構器，且使用的 token 更少",
+      "origin": {
+        "title": "claude-sonnet-5-5",
+        "summary": "claude-sonnet-5-5"
+      }
+    },
+    "map:agent-orchestration": {
+      "source_hash": "a51396f5c5a0e627c526afbfccb2773ab9656357c7df8ff5d1978470f076eb20",
+      "translated_at": "2026-12-01T19:16:27.392736+00:00",
+      "title": "編排模式：拓撲、交接與 harness",
+      "summary": "僅調整 harness，IBM 的 CUGA 在 VAKRA 多跳任務上的表現就從 19% 提升至 53%，使用的模型維持不變",
       "origin": {
         "title": "claude-sonnet-5-5",
         "summary": "claude-sonnet-5-5"
@@ -192,21 +202,31 @@
         "summary": "claude-sonnet-5-5"
       }
     },
-    "map:model-drift": {
-      "source_hash": "2873652db557ad03722440676d69a5cadc399e55772f45a1ac4c631c2b13553f",
-      "translated_at": "2026-11-30T16:09:35.720916+00:00",
-      "title": "模型、SDK 與執行環境不斷更動，代理行為隨之漂移",
-      "summary": "Antigravity CLI 的一次小版本更新，在未公告的情況下讓自訂代理的配額消耗量增加為四倍",
+    "map:cost-controls": {
+      "source_hash": "08dad91fd6371a41b4aa22f664543acaacfa83a660072dc67a64ae460fa4ab01",
+      "translated_at": "2026-12-01T19:16:27.392736+00:00",
+      "title": "成本控管：預算、計量與每項任務的費用歸屬",
+      "summary": "AgentGuard 新增每分鐘支出上限與迴圈終止機制，補足單次呼叫金額限制無法涵蓋的缺口",
       "origin": {
         "title": "claude-sonnet-5-5",
         "summary": "claude-sonnet-5-5"
       }
     },
-    "map:vector-kb": {
-      "source_hash": "79f5898300a139c0cbd7458c61630cfdc5a7d811b960052b8286e7e5ec171d46",
+    "map:mcp": {
+      "source_hash": "3ebcaf300a20e2c3f0e0d169a551fa0e7869b86d51d9a389262ec7dcc6dc5853",
+      "translated_at": "2026-12-01T19:16:27.392736+00:00",
+      "title": "Model Context Protocol：AI 代理工具的標準介面",
+      "summary": "一款具備 MCP 感知能力的修復代理，在三次嘗試內修復了 60 個真實 MCP 伺服器錯誤中的 41 個，基準線代理則為 26 個",
+      "origin": {
+        "title": "claude-sonnet-5-5",
+        "summary": "claude-sonnet-5-5"
+      }
+    },
+    "map:model-drift": {
+      "source_hash": "2873652db557ad03722440676d69a5cadc399e55772f45a1ac4c631c2b13553f",
       "translated_at": "2026-11-30T16:09:35.720916+00:00",
-      "title": "外部知識庫：向量與圖形檢索",
-      "summary": "pg_pinecone 為既有的 pgvector 欄位新增在搜尋過程中同步過濾的向量索引",
+      "title": "模型、SDK 與執行環境不斷更動，代理行為隨之漂移",
+      "summary": "Antigravity CLI 的一次小版本更新，在未公告的情況下讓自訂代理的配額消耗量增加為四倍",
       "origin": {
         "title": "claude-sonnet-5-5",
         "summary": "claude-sonnet-5-5"
