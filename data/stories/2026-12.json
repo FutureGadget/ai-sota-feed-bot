@@ -97,13 +97,18 @@
   "content_excerpt": "Aurasell’s sales agents need answers in milliseconds. Here’s how Lakehouse//RT cut its latency from seconds to 200 to 300 ms and its serving costs by 7x, without copying data out of the lakehouse. Every sales organization wants AI agents that find the right buyers, write the right message, and flag deals that are about to slip. Few have the data foundation those agents need. Aurasell was built around that gap. By building on the Databricks Data + AI Platform, Aurasell brings together the data, governance, and real-time performance needed to power AI agents with enterprise context and turn that context into action. Sales reps spend most of their week on work that isn't selling. In Salesforce's 2026 State of Sales report, reps said only 40% of their time is spent meeting with customers and prospecting. The other 60% goes to building quotes, planning, entering data, and other administrative work. That work is where AI performs best, and sales teams have noticed. More than half (54%) already use AI agents, and Gartner found that sellers who partner effectively with AI are 3.7 times more likely to meet quota. The bigger opportunity goes beyond saving time. An agent can watch every signal on every account, follow up within minutes, and keep every opportunity current, which no team of humans can do at scale. The catch is the data those agents depend on. The average seller uses eight tools to close a deal, and 42% say they feel overwhelmed by them. Each tool keeps its own data, and o",
   "first_seen": "2026-12-01T17:25:27.441429+00:00",
   "id": "27f96d3b2bb761f1",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-01T16:00:00+00:00",
   "sid": "116442ddaed14ed4",
   "source": "databricks_blog",
+  "summary": "Every sales organization wants AI agents that find the right buyers, write the right...",
   "summary_1line": "Databricks blog post describing how Aurasell, a sales AI agent product, used Lakehouse//RT to cut response latency from seconds to 200 to 300 ms and serving costs by 7x without copying data out of the lakehouse.",
   "title": "Aurasell runs millisecond AI sales agents with Lakehouse//RT",
   "type": "news",
-  "url": "https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert"
+  "url": "https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "1477321453d1d5e6": {
   "content_excerpt": "I shipped seventeen 2026 agent-web specs on one site and checked Cloudflare logs to see which ones real agents fetch. In late November I was polishing the website and hosted MCP server for NotiBuddy , and over a few days I tried implementing every 2026 “agent-ready web” specification I could find on that one live domain, all the way down to DNSSEC-signed DNS records. Standards groups, browser teams, CDNs, and independent developers have spent the past year proposing new ways for sites to advertise documentation, APIs, authentication, and browser tools to AI agents, and reading the proposals one at a time makes it hard to tell how they fit together in practice. A few of them are settled standards that real tools already rely on. Most of the rest are early drafts or grassroots conventions that changed paths mid-year or describe the same service in slightly different JSON shapes. I ended up shipping seventeen across the main site, the hosted MCP subdomain, and DNS, and crawlers still hit 404s looking for another dozen competing proposals. Adding the HTTP endpoints to an Astro site and two Cloudflare Workers took only a handful of commits, since most of the formats are small static files plus a few response headers. Most of what I learned came later, once everything was live: HTTP caching collided with Markdown content negotiation, and I went through Cloudflare’s edge logs to see which endpoints real agents actually requested. Only a few items on the 2026 checklist are settled st",
@@ -150,6 +155,13 @@
   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBFalpVYzQ5NGctR3NRRm9NQjdMUFJnRFZWZGNUS0pCYXF1SHBwQlRaMjcyYnp6WWtaTXJR?oc=5"
  },
  "4429878c784dc5cc": {
+  "also_covered": [
+   {
+    "source": "hackernews_ai",
+    "title": "DR Tulu 2: an open deep research agent",
+    "url": "https://allenai.org/blog/dr-tulu2"
+   }
+  ],
   "content_excerpt": "Today we’re releasing DR Tulu 2 , a state-of-the-art truly open deep research (DR) agent, and DR-Anything, the framework we developed to automatically build and scale its simulated training environments. With just 4B parameters without any distillation, DR-Tulu2-4B – our model – sets a new state of the art among open DR agents on 9 of 10 challenging benchmarks. Average accuracy across ten benchmarks versus API cost per question with prompt caching. Post-trained agents are priced as their base model, and open agents exclude a page summarizer. DR Tulu 2 is the second of four releases as part of our Beyond the Model event , a week of fully open research releases to enable greater transparency and accountability in AI. Training DR agents today is expensive and difficult to scale. Reinforcement learning (RL) for these agents requires training questions with grading criteria, as well as a search environment—a corpus of candidate documents to search from, and a retriever that executes the agent’s queries to bring back results. Today, the search environment during training is typically outsourced to commercial web search APIs, introducing high costs, rate limits, and dependencies on third-party services that challenge training agents on longer, more complex research tasks—to the point where these third-party APIs become the bottleneck, not training compute. Creating diverse training data grounded in specific documents of interest, such as finance or science, instead of only general w",
   "first_seen": "2026-12-01T16:05:04.363812+00:00",
   "id": "d498e5306de93c8a",
@@ -277,6 +289,38 @@
   "type": "news",
   "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "85c5516173505dae": {
+  "content_excerpt": "An AI support agent can handle 14,823 tickets a month. But do all 14,823 really need your most powerful model? In a benchmark using a real customer workload, we found that a large share of the agent's requests did not need Claude Opus 5.5 . A significantly cheaper model could handle them. By combining both models, we achieved an estimated 45.4% reduction in inference costs , with 99% of requests handled with the same or better quality . The challenge is knowing when to use cheaper models without compromising quality . For an AI-powered support agent, quality is the metric to follow. Reducing inference costs only makes sense if the agent continues to deliver the expected outcomes . But what makes a well-handled support ticket? We evaluate quality across four criteria: For each criterion, AI judges compare the agent's response with the one generated by Opus 5.5 and rate it as better, the same or worse. Ideally, you want to select the model that offers the best value for each request . Using your agent's production requests, Weflayr benchmarks different models using LLMs as judges to evaluate the quality of their responses. Based on these results, Weflayr proposes a routing strategy tailored to your use case. You can customize it according to your quality requirements, cost and margin targets, prompt caching preferences, and fallback rules . For each new request, Weflayr identifies the most similar requests from the benchmark based on their content and structure. It estimates th",
+  "first_seen": "2026-12-01T18:09:55.245085+00:00",
+  "id": "f3ebb0be4037a199",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-01T16:20:39+00:00",
+  "sid": "85c5516173505dae",
+  "source": "hackernews_ai",
+  "summary_1line": "Routing support agent LLM calls cut inference costs by 45% at the same quality",
+  "title": "Routing support agent LLM calls cut inference costs by 45% at the same quality",
+  "type": "news",
+  "url": "https://weflayr.com/blog/prompt-caching-routing",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "89cefdded3d2dffd": {
+  "content_excerpt": "A 161-agent overnight Flutter build merged 15 streams with no conflicts, and its review loop burned 10 million tokens without converging. On the night of October 23 I pointed an orchestrated, self-improving Flutter workflow at an empty repository and gave it as thorough an idea of what I wanted as I could think of. There were two more short prompts about an hour in, and then I went to bed. It had an approved plan and a protocol, and I told it to be token efficient, but I never said how many agents to use, so the 161 were its own decision. By morning it had built The Very Good Realm , a 3D open-world version of our website written in Flutter using flutter_scene . When I returned to my computer a tagged release that passed all 20 gates in its pipeline was waiting for me. That was 8 hours and 10 minutes after it started, and after the two steers nobody touched it. I was asleep. The agents wrote 28,000 lines of Dart and 19,000 lines of tests across 231 commits. Fifteen parallel build streams merged with zero conflicts. However, about 10 million of the night’s 17.2 million subagent tokens went into a review loop that never converged (more on that later). This post covers the system behind the game. A fleet, as I’m using the word, is many agents that each own one role and one slice of the codebase, plus a few that carry the context between the slices. We all know agents can write code. What I wanted to improve was a workflow in which many of them work at once, unattended, without s",
+  "first_seen": "2026-12-01T18:09:55.245085+00:00",
+  "id": "b14fa2a1a1356219",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-01T17:00:36+00:00",
+  "sid": "89cefdded3d2dffd",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer describes running an orchestrated fleet of AI coding agents overnight that built a Flutter 3D game, with 161 agents, 15 merged streams, and about 10 million of 17.2 million subagent tokens spent in a non-converging review loop.",
+  "title": "How to run a fleet of AI coding agents unattended: roles, protocol, gates, and t",
+  "type": "news",
+  "url": "https://verygood.ventures/blog/building-with-an-agent-fleet",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "8a3a6b050a30c2cc": {
   "content_excerpt": "To help researchers spend less time combing through documents and more time advancing scientific discovery, we are introducing new Scientific Literature customizations in Antigravity , our agentic science workbench. Scientific literature is humanity’s cumulative record of knowledge and discovery. Before designing a wet-lab assay, training a new machine learning model, or testing a clinical hypothesis, researchers turn to the literature to check new ideas against the existing peer-reviewed evidence. Yet with millions of papers published each year, working with literature has become a time-consuming task that can present a major bottleneck in the scientific discovery process. Critical measurements can be buried in prose, figures, and supplementary spreadsheets. Verifying every reference and claim against primary sources is tedious. Even retrieving complete papers to extract measurements and verify claims can be slow and brittle when performed at scale. Our two new Literature customizations are now available as part of the Scientific Literature plugin, a suite of skills and visualizers for interacting with papers and preprints. The new customizations are built around strict provenance and traceability and aim to support scientists by enhancing human-agent collaboration: To support both of these and other literature-based journeys on Antigravity, we are also improving agentic capabilities to retrieve open-access PDFs, XMLs, figures, and supplements across open repositories with t",
@@ -437,6 +481,22 @@
   "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "c3d33d0efece7869": {
+  "first_seen": "2026-12-01T18:09:55.245085+00:00",
+  "id": "6bc6c520324b854c",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-01T17:44:40+00:00",
+  "sid": "c3d33d0efece7869",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.174.0-alpha.16",
+  "summary_1line": "Release 0.174.0-alpha.16",
+  "title": "codex rust-v0.174.0-alpha.16",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.16",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "d02f88447adf3203": {
   "content_excerpt": "TL;DR. Improving AI systems through recursive self-improvement (RSI) is bottlenecked by evaluation: agents spend 60% to 95% of their wall-clock time waiting for GPU tests to finish. Today, testing even a one-line code change in a GPU engine like vLLM requires killing the process and booting the entire system from scratch, waiting several minutes to reload model weights and re-initialize the GPUs before a single test prompt can run. We introduce RSIBox , a runtime sandbox and execution environment that makes GPU systems live-editable . Instead of restarting the engine on every edit, RSIBox keeps the heavy GPU state alive inside a fault-isolated sandbox, hot-reloads only the small piece of the system that the edit actually changed, and rolls back or recovers from broken edits without losing warm GPU state. Paired with rapid targeted testing, RSIBox shrinks the time to test an edit in vLLM from 228 s to 2.4 s ( up tp 95x faster ), lets an agent reach a 6-hour vLLM optimization target 2.3x sooner , and generalizes across six major AI engines ( vLLM , SGLang , Megatron-LM , FastVideo , veRL , and Miles ) to deliver up to 1.52x end-to-end workload speedups with near-zero cold restarts. Imagine you are a developer sitting at your keyboard fixing a bug or tuning a kernel in an AI engine. You tweak a few lines of code, run a quick check to see whether it helps, and either keep the change or revert and try something else. As a project grows larger, however, evaluating even a single lin",
   "first_seen": "2026-12-01T03:07:39.387236+00:00",
@@ -506,6 +566,18 @@
   "title": "Hetzner Inference API",
   "type": "news",
   "url": "https://www.hetzner.com/ai/inference-api"
+ },
+ "e728c96b33eaaed6": {
+  "content_excerpt": "Adds an opt-in, experimental DecisionX benchmark track under experimental/decisionx/ for native System-One decision models ( jaredpalmer/kev-27b and OmniJev/OneJev1.6-4B , plus an experimental cross-engine Qwen/Qwen3.5-27B comparison over /v1/systemone ; a /v1/decisions adapter is also included in the CLI). Generative decode benchmarks ( tok/s/user ) do not apply to zero-decode decision models that fork shared context across parallel questions. DecisionX standardizes empirical non-dominated Pareto frontiers ( p95 time to decision vs. decisions/sec/physical chip ), same-precision branch-isolation exactness ( max TVD = DP for Pareto; open-loop sweeps are in summary.csv ). Collected with trials=1 , 32–128 requests/point, builtin-public-prose (12 synthetic paragraphs, exact model tokenization), first-point warmup per workload (updated to per-level warmup for v0.2), and builtin-triage-10 sweep smoke calibration (full S1MB n=100 via decisionx verify ). TPU runs used flide-tpu serve-dist . ↩ Experimental cross-engine check: all four Qwen/Qwen3.5-27B /v1/systemone stacks had bundled-vs-isolated max TVD in 0.023–0.061 (above the 0.02 Gate 1 threshold) with 100% builtin-triage-10 smoke accuracy. Layout and sweep ranges differed across engines ( vllm-torchtpu ran TP=2 DP=4 vs. flide-torchtpu TP=1 DP=8 ; B200 vLLM was swept to c=16 vs. c=32 on Flide). ↩ This pull request is from a fork — automated review is disabled. A repository maintainer can comment @claude review to run a one-time re",
+  "first_seen": "2026-12-01T18:09:55.245085+00:00",
+  "id": "d793266031318ac6",
+  "published": "2026-12-01T17:59:03+00:00",
+  "sid": "e728c96b33eaaed6",
+  "source": "hackernews_ai",
+  "summary_1line": "Adds an opt-in, experimental DecisionX benchmark under experimental/decisionx/ for native decision models, measuring p95 time to decision against decisions per second per chip rather than token-generation speed.",
+  "title": "Show HN: DecisionX - An inference benchmark for Decision Models",
+  "type": "news",
+  "url": "https://github.com/SemiAnalysisAI/InferenceX/pull/5304"
  },
  "e81c88043e6f4c03": {
   "first_seen": "2026-12-01T09:05:56.614834+00:00",
