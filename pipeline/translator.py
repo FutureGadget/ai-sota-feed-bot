@@ -4,9 +4,10 @@
 sends one Messages API request, records the real cost, and parses a JSON reply
 (retrying once). ``translate`` and ``pipeline/summaries.py`` both go through it.
 
-One Messages API call per translation job. The system prompt (fixed instruction, the
-locale's style guide, the do-not-translate glossary) is identical for every
-job of a locale, so it is marked for prompt caching.
+One Messages API call per translation job, or one per part when the job's fields
+are longer than one reply can hold (``MAX_PART_CHARS``). The system prompt (fixed
+instruction, the locale's style guide, the do-not-translate glossary) is
+identical for every job of a locale, so it is marked for prompt caching.
 
 Policy (model per surface, monthly cap, context limit) lives in
 ``config/translation.json``; the style guide in ``config/translation/<locale>.md``.
@@ -41,6 +42,9 @@ MIN_OUTPUT_TOKENS = 4096
 # Longest non-streaming request the SDK allows without raising.
 MAX_OUTPUT_TOKENS = 16000
 CHARS_PER_TOKEN = 3
+# Most source characters one request carries: the most whose output budget
+# (``_max_tokens``) fits under MAX_OUTPUT_TOKENS without being clamped.
+MAX_PART_CHARS = MAX_OUTPUT_TOKENS * CHARS_PER_TOKEN // 3
 LATIN = re.compile(r"[A-Za-z]")
 
 # USD per million tokens: input, output, cache read, cache write.
@@ -83,7 +87,7 @@ class Result:
 
 
 class TranslationError(RuntimeError):
-    """The model did not return the requested JSON after one retry."""
+    """The model did not return the requested JSON: unparseable twice, or cut off at the output limit."""
 
 
 _LIMIT_WORDS = ("rate limit", "usage limit", "spend limit", "credit balance", "quota")
@@ -257,8 +261,24 @@ def _cost(model: str, usage) -> float:
 
 
 def _max_tokens(field_chars: int) -> int:
-    """Output budget for one job: twice the input's length plus half again, within the SDK's limits."""
+    """Output budget for one request: twice the input's length plus half again, within the SDK's limits."""
     return min(MAX_OUTPUT_TOKENS, max(MIN_OUTPUT_TOKENS, int(3 * field_chars / CHARS_PER_TOKEN)))
+
+
+def _parts(fields: dict[str, str]) -> list[dict[str, str]]:
+    """``fields`` in order, cut into requests of at most MAX_PART_CHARS characters.
+
+    A field is never split: one longer than MAX_PART_CHARS is a part of its own.
+    """
+    parts: list[dict[str, str]] = []
+    size = 0
+    for name, text in fields.items():
+        if not parts or size + len(text) > MAX_PART_CHARS:
+            parts.append({})
+            size = 0
+        parts[-1][name] = text
+        size += len(text)
+    return parts
 
 
 def _glossary_terms() -> list[str]:
@@ -321,15 +341,17 @@ def request_json(
     """One Claude request whose reply must be a JSON object with exactly ``keys``.
 
     The system prompt is marked for prompt caching. Each attempt (one retry
-    after an unparseable reply) records its real cost in the ledger. Returns the
-    parsed fields and the cost in USD.
+    after an unparseable reply) records its real cost in the ledger. A reply cut
+    off at the output limit is not retried: the same request stops at the same
+    place. Returns the parsed fields and the cost in USD.
     """
     system = [{"type": "text", "text": system_text, "cache_control": {"type": "ephemeral"}}]
+    limit = max_tokens or _max_tokens(field_chars)
     cost = 0.0
     for attempt in (1, 2):
         response = client.messages.create(
             model=model,
-            max_tokens=max_tokens or _max_tokens(field_chars),
+            max_tokens=limit,
             system=system,
             messages=[{"role": "user", "content": user}],
         )
@@ -341,6 +363,8 @@ def request_json(
         parsed = _parse(text, keys)
         if parsed is not None:
             return parsed, cost
+        if getattr(response, "stop_reason", None) == "max_tokens":
+            raise TranslationError(f"{key}: reply hit the {limit}-token output limit")
     raise TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}")
 
 
@@ -352,11 +376,11 @@ def translate(
     client=None,
     ledger: Ledger | None = None,
 ) -> list[Result]:
-    """Translate each job with one Claude call; return results in job order.
+    """Translate each job with one Claude call per part (``_parts``); return results in job order.
 
     Fields with no Latin letters pass through unchanged, and a job with none to
-    translate and no brief to write makes no call. With ``ledger=None`` spend is neither checked nor
-    recorded.
+    translate and no brief to write makes no call. A job fails whole when any of
+    its parts fails. With ``ledger=None`` spend is neither checked nor recorded.
     """
     policy = _read_policy()
     model = model_for(surface)
@@ -372,18 +396,20 @@ def translate(
             todo[BRIEF] = BRIEF_REQUEST
         translated: dict[str, str] = {}
         cost = 0.0
-        if todo:
-            translated, cost = request_json(
+        for part in _parts(todo):
+            fields, spent = request_json(
                 model=model,
                 system_text=system_text,
-                user=_user_message(job.context, todo, max_context),
-                keys=set(todo),
-                field_chars=sum(len(v) for v in todo.values()),
+                user=_user_message(job.context, part, max_context),
+                keys=set(part),
+                field_chars=sum(len(v) for v in part.values()),
                 key=job.key,
                 surface=surface,
                 client=client,
                 ledger=ledger,
             )
+            translated |= fields
+            cost += spent
         results.append(
             Result(
                 key=job.key,

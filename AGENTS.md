@@ -225,7 +225,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     the same ledger and cap (see `docs/product-specs/live-feed.md`, "Card summaries")
   - `translator.py` - the only module that calls the Anthropic API:
     `request_json` is the one call site; one
-    Messages call per `Job`, cached system prompt (`config/translation/<locale>.md`
+    Messages call per `Job`, or one per part of at most `MAX_PART_CHARS` source
+    characters when its fields are longer (a reply cut off at `max_tokens` is
+    never retried), cached system prompt (`config/translation/<locale>.md`
     style guide plus the `config/glossary.yaml` do-not-translate list), policy in
     `config/translation.json`, USD `Ledger` in `data/i18n/translation_spend.json`
     (a spend record; no cap, the Anthropic API key's limits bound spend). `build_localized_feed.py`

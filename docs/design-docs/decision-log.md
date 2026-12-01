@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-01 (Long translation jobs go out in parts; a cut-off reply is not retried)
+
+- **Decision:** `translator.translate` sends a job's fields in parts of at most `MAX_PART_CHARS` source characters (16,000: the most whose `_max_tokens` budget is not clamped at the 16,000-token SDK limit). Fields stay whole and in order, and a job fails whole when any part fails. When a reply stopped at `max_tokens` does not parse, `request_json` raises at once with `reply hit the N-token output limit` instead of sending the same request again.
+- **Context / Problem:** The static translator sent each page in one request. The Korean topic pages agent-benchmarks, agent-cost, agent-evaluation, agent-latency and agent-memory (48,006 to 77,988 source characters) need longer replies than 16,000 tokens. Each reply was cut off, failed to parse, and was retried unchanged, on every scheduled run from 2026-11-29 to 2026-12-01. On 2026-12-01 the ten calls cost 2.07 of the day's 3.13 USD translation spend and produced nothing; the pages stayed stale, so they led the next day's queue again. agent-orchestration (24,355 characters) fit in one reply.
+- **Rationale:** The two measured pages bound the reply at 0.33 to 0.66 tokens per source character, so a 16,000-character part needs at most about 10,500 tokens. Splitting in the translator fixes every caller at once and changes nothing for jobs under the limit, which are every feed card, Editor's Desk item and summary. A truncated request stops at the same place when resent, so the retry only doubled the cost.
+- **Impact:** `pipeline/translator.py`; `tests/test_translator.py` (an output-limited fake model). 19 of 25 Korean topic pages are over 16,000 characters and now cost one call per part; parts carry the page title as context, so input cost barely changes. A page's parts can word terms differently; the glossary and style guide in the cached system prompt keep shared terms fixed. Docs: `AGENTS.md`, `docs/how-to/translation-budget-and-quota.md`.
+- **Rollback:** Revert the PR; long pages fail again, at two calls each per run.
+
 ## 2026-12-01 (The Brief stays on the ledger across the UTC day boundary)
 
 - **Decision:** `ledgerCoversWindow` accepts days after the newest ledger file while no build has run on them (the newest `runs_index.json` run is before the first missing day). Once a build has run on a missing day, the run pool is the fallback, as before. Interior gaps and ranges older than the ledger still fall back.

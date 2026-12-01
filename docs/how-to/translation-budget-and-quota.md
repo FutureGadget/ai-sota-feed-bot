@@ -39,8 +39,14 @@ feed translation, the static run and the card summaries:
 - The file is re-read on every operation, so a stale view cannot undercount.
 
 After each call the translator records the real cost from the response usage. A
-retry after an unparseable reply is a second call and is recorded again. The
-ledger is a record, not a cap: there is no monthly cap in this repository.
+retry after an unparseable reply is a second call and is recorded again. A reply
+cut off at its output limit (`stop_reason: max_tokens`) is not retried, because
+the same request stops at the same place; the error reads `reply hit the
+N-token output limit`. A job whose fields total more than
+`translator.MAX_PART_CHARS` (16,000 source characters) is sent in parts of at
+most that size, so a long static page never needs a reply longer than the
+16,000-token limit. Each part is one call in the history, under the page's key.
+The ledger is a record, not a cap: there is no monthly cap in this repository.
 
 ## 2. What limits spend: the Anthropic API key
 
@@ -61,9 +67,10 @@ spend limit, a credit balance, or a quota):
 - **Static pages.** The run stops cleanly with exit code 0 at the first limit
   refusal. Each finished page is already written and committed (section 5).
 
-Any other failure (an unparseable reply after the retry, another API error) fails
-that card or page only, without discarding finished work; the static run exits 1
-after the loop.
+Any other failure (an unparseable reply after the retry, a reply cut off at the
+output limit, another API error) fails that card or page only, without
+discarding finished work; the static run exits 1 after the loop. A page fails
+whole when any of its parts fails.
 
 ## 3. Credentials: workload identity, no API key
 
