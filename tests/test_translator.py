@@ -42,6 +42,39 @@ class FakeClient:
         return self.calls[-1]["messages"][0]["content"]
 
 
+class OutputLimitedModel:
+    """Translates every field it is sent, and stops at ``max_tokens`` like the API.
+
+    The reply's length is modelled at 0.5 output tokens per source character. That
+    is inside what the Korean topic runs of 2026-11-29 to 12-01 measured: a
+    24,355-character page fit in 16,000 tokens and a 48,006-character page did not.
+    """
+
+    TOKENS_PER_SOURCE_CHAR = 0.5
+
+    def __init__(self):
+        self.calls: list[dict] = []
+        self.stop_reasons: list[str] = []
+        self.messages = self
+
+    def create(self, **kwargs):
+        self.calls.append(kwargs)
+        user = kwargs["messages"][0]["content"]
+        fields = json.loads(user.rsplit("exactly these keys:\n", 1)[1])
+        text = json.dumps({k: "번역문" for k in fields}, ensure_ascii=False)
+        needed = int(sum(len(v) for v in fields.values()) * self.TOKENS_PER_SOURCE_CHAR)
+        limit = kwargs["max_tokens"]
+        if needed > limit:
+            self.stop_reasons.append("max_tokens")
+            cut = reply(text[: len(text) * limit // needed], output_tokens=limit)
+            cut.stop_reason = "max_tokens"
+            return cut
+        self.stop_reasons.append("end_turn")
+        whole = reply(text, output_tokens=needed)
+        whole.stop_reason = "end_turn"
+        return whole
+
+
 def clock(year: int, month: int):
     return lambda: datetime(year, month, 15, 12, 0, tzinfo=timezone.utc)
 
@@ -57,6 +90,23 @@ class TranslateTest(unittest.TestCase):
         huge = FakeClient(reply({"0": "본문"}))
         tr.translate([tr.Job("k", {"0": "word " * 30000})], "ko", "static", client=huge)
         self.assertEqual(huge.calls[0]["max_tokens"], tr.MAX_OUTPUT_TOKENS)
+
+    def test_a_page_too_long_for_one_reply_is_translated_in_parts_that_each_fit(self):
+        model = OutputLimitedModel()
+        fields = {str(i): "word " * 63 for i in range(151)}  # 47,565 chars, like topic/agent-latency
+        job = tr.Job("topic/agent-latency", fields, context="Agent latency")
+        [res] = tr.translate([job], "ko", "static", client=model)
+        self.assertEqual(list(res.fields), list(fields))
+        self.assertGreater(len(model.calls), 1)
+        self.assertEqual(set(model.stop_reasons), {"end_turn"})
+
+    def test_a_job_split_into_parts_asks_for_its_brief_once(self):
+        model = OutputLimitedModel()
+        fields = {str(i): "word " * 63 for i in range(151)}
+        [res] = tr.translate([tr.Job("k", fields, context="Body.", brief=True)], "ko", "static", client=model)
+        asked = [c for c in model.calls if tr.BRIEF_REQUEST in c["messages"][0]["content"]]
+        self.assertEqual(len(asked), 1)
+        self.assertEqual(res.fields[tr.BRIEF], "번역문")
 
     def test_returns_parsed_fields_in_job_order(self):
         client = FakeClient(reply({"title": "에이전트 공개", "summary": "요약"}))
@@ -255,6 +305,14 @@ class RequestJsonTest(unittest.TestCase):
         client = FakeClient(reply({"summary": "x"}))
         self._call(client, max_tokens=300)
         self.assertEqual(client.calls[0]["max_tokens"], 300)
+
+    def test_a_reply_cut_off_at_the_output_limit_is_not_sent_again(self):
+        cut = reply('{"summary": "One sen', output_tokens=300)
+        cut.stop_reason = "max_tokens"
+        client = FakeClient(cut, cut)
+        with self.assertRaisesRegex(tr.TranslationError, "300-token output limit"):
+            self._call(client, max_tokens=300)
+        self.assertEqual(len(client.calls), 1)
 
 
 class IsConfiguredTest(unittest.TestCase):
