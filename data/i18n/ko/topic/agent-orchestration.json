@@ -1,9 +1,927 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-orchestration",
-  "source_hash": "c991283d5bbe9bcd1be854be1963cdcdd0ba42d904ce4a5143a79dbd6aad98d3",
-  "translated_at": "2026-11-07T03:21:50.338660+00:00",
-  "model": "claude-opus-5-5 (refresh of google/gemma-4-e4b)",
+  "source_hash": "1059dd39bae9e72aedc137e8cf91096161db7b4c964318d9b29af5533b0f3af0",
+  "translated_at": "2026-12-01T12:38:48.931627+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
-  "title": "오케스트레이션 패턴: 토폴로지, 핸드오프 및 실행 환경"
+  "slug": "agent-orchestration",
+  "kind": "solution",
+  "title": "오케스트레이션 패턴: 토폴로지, 핸드오프, 하니스",
+  "area": null,
+  "status": "active",
+  "summary": "오케스트레이션은 멀티 에이전트 시스템의 컨트롤 플레인이다. 작업을 어떻게 분해할지, 어떤 에이전트가 무엇을 맡을지, 어떻게 핸드오프할지, 그리고 (있다면) 누가 총괄할지를 정한다. 중앙 오케스트레이터 대 분산형, 고정 그래프 대 작업마다 생성하는 그래프 중 어떤 패턴을 고르느냐가 시스템 전체의 비용, 레이턴시, 신뢰성 상한을 좌우한다.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>오케스트레이션은 멀티 에이전트 시스템의 컨트롤 플레인이다. 작업을 어떻게 분해할지, 어떤 에이전트가 무엇을 맡을지, 어떻게 핸드오프할지, 그리고 (있다면) 누가 총괄할지를 정한다. 중앙 오케스트레이터 대 분산형, 고정 그래프 대 작업마다 생성하는 그래프 중 어떤 패턴을 고르느냐가 시스템 전체의 비용, 레이턴시, 신뢰성 상한을 좌우한다.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p>오케스트레이션은 <strong>코드로 작성하는 조율</strong>로 수렴하고 있다. 하니스는 프로그램으로 팬아웃을 구동하거나(Deep Agents의 동적 서브에이전트), 작업마다 하니스를 생성하거나, 단순한 스크립트로 Claude Code, Codex 등 여러 에이전트를 나란히 띄운다. 제어 흐름은 비결정적인 에이전트를 감싸는 결정적이고 테스트 가능한 코드가 된다.</p>\n<p><strong>모델보다 하니스가 더 중요할 수 있다.</strong> 하니스를 바꾸자 한 오픈 가중치 모델의 작업 완료율이 30%에서 81%로 올랐고, 작은 로컬 모델에서는 하니스에 따라 실행 결과물이 나오는지 자체가 갈린다. Hugging Face는 이제 모델을 특정 하니스에 맞춰 튜닝하는 RL 어댑터를 학습시킨다.</p>\n<p><strong>토폴로지는 비용에 관한 결정이다.</strong> 중앙 오케스트레이터는 추적하기 쉽지만 병목이 되며, 한 연구에서는 이를 없애자 작업 비용이 약 50% 줄었다. 가치는 에이전트 간 인터페이스 계약에 있고, 스키마에 맞는 출력이 곧 작업에 맞는 출력은 아니다.</p>\n<p><strong>런타임 기반이 하중을 떠받친다.</strong> 각 서브에이전트가 어디서 실행되는지, 어떤 상태를 보는지, 크래시 후 작업이 어떻게 살아남는지가 신뢰성을 결정한다. 선택지로는 Postgres 레시피(<code>SKIP LOCKED</code> 디스패치, 체크포인트, 리스), 데드레터 상태가 있는 큐, 워크플로를 불변 계획으로 컴파일하는 코디네이터가 있다. 복구도 세밀해지고 있다. 한 벤치마크에서 실패한 노드의 하위 노드만 다시 실행하면 모든 작업을 복구했지만, 전체 궤적을 재생하는 방식은 55%였다.</p>\n<p><strong>하니스는 관리형 플랫폼이 되고 있다.</strong> Microsoft의 Agent Framework와 Foundry Hosted Agents는 GA이고, LangChain의 Managed Deep Agents는 베타이며, OpenAI는 Codex 하니스를 서비스로 판매한다. iFood 같은 대규모 사내 플랫폼은 15,000개 저장소에 걸친 저장소 잡무를 API 호출로 바꾼다.</p>\n<p>남는 질문은 어느 계층을 직접 소유할 것인가다. 관리형 런타임은 배관 작업을 없애 주지만 지속 상태, 메모리, 평가를 한 벤더에 묶어 둔다. 코드 기반의 프로바이더 비종속 오케스트레이션은 이식성을 지켜 주는 대신 기반 계층을 직접 운영해야 한다.</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>중앙 오케스트레이터는 추적과 디버깅이 쉽지만 처리량에 한계가 있고 병목이 생긴다. 분산 토폴로지는 확장성이 좋고 비용이 낮지만 관찰이 어렵고 교착이나 발산이 생길 수 있다. 생성형 오케스트레이션은 작업마다 적응하지만 고정 그래프보다 예측하기 어렵고 테스트하기 어렵다. 에이전트와 조율이 늘수록 거의 항상 토큰과 레이턴시가 더 든다. 따라서 작업이 실제로 분해되고 핸드오프가 저렴하며 타입이 잘 정의된 경우에만 이 패턴이 효과를 내고, 그렇지 않으면 오케스트레이션 오버헤드는 순수한 손실이다.</p>\n<p>관리형 런타임은 큐, 체크포인트, 샌드박스 배관 작업을 없애 주지만 지속 상태와 평가를 한 벤더의 플랫폼에 묶는다.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>이는 LLM 모자를 쓴 분산 시스템 설계다. 토폴로지 선택, 백프레셔, 핸드오프 스키마, 장애 격리가 핵심이다. 실행 가능한 방침은 기본적으로 단일 에이전트를 쓰고, 작업이 깔끔하게 분해될 때만 오케스트레이션을 도입하며, 추적할 수 있는 한 비대한 중앙 코디네이터보다 분산형이나 계약 기반 핸드오프를 선호하는 것이다. 그리고 출시 전에 멀티 에이전트 버전이 비용과 신뢰성에서 단일 에이전트 기준선을 실제로 앞서는지 측정해야 한다(<a href=\"/topic/agent-benchmarks\">에이전트 벤치마크</a> 참고).</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "code-driven",
+      "title": "도구 호출이 아니라 코드로 작성하는 조율",
+      "summary": "하니스가 이제 프로그램으로 서브에이전트 팬아웃을 구동한다. 작업마다 생성하거나 평범한 JavaScript, Python으로 작성하며, 커버리지는 제어 흐름에서 나오고 스크립트 하나로 여러 프로바이더의 에이전트를 섞을 수 있다.",
+      "count": 6
+    },
+    {
+      "key": "orchestrator-tooling",
+      "title": "오픈소스 오케스트레이터와 멀티 모델 라우터",
+      "summary": "오픈소스와 벤더 오케스트레이터가 잇따라 등장해 모델 간에 단계를 라우팅하고 서브에이전트 연결을 눈에 보이게 한다. 대부분 초기 단계지만, 가치를 에이전트가 아닌 라우팅과 핸드오프 계층에 둔다.",
+      "count": 8
+    },
+    {
+      "key": "runtime-substrate",
+      "title": "에이전트 아래의 지속형 런타임",
+      "summary": "워크스페이스 구성, 지속형 큐, 리스, 체크포인트가 하중을 떠받치는 부분이다. 선택지는 Postgres 레시피부터 목적에 맞게 만든 커널, Google의 Kubernetes 스타일 AX까지 다양하다.",
+      "count": 8
+    },
+    {
+      "key": "harness-choice",
+      "title": "하니스 선택: 프레임워크, 관리형 런타임, 이식성",
+      "summary": "Microsoft, LangChain, OpenAI가 이제 하니스를 관리형 런타임으로 판매한다. 한편 실무자 가이드와 AWS는 워크플로에 맞게 프레임워크를 고르고 멀티 벤더 환경의 이식성을 유지하라고 주장한다.",
+      "count": 9
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-11-28-muxlio-immutable-plan-runs",
+      "topic": "agent-orchestration",
+      "date": "2026-11-28",
+      "title": "Muxlio는 어시스턴트가 작성한 워크플로를 불변 계획으로 컴파일해 지속형 코디네이터에서 실행한다",
+      "theme": "runtime-substrate",
+      "html": "<p>Muxlio는 작성과 실행을 분리한다. Claude, Codex, Cursor 같은 어시스턴트가 기능마다 구현 → 리뷰 → 테스트 → 수정 → 커밋 같은 워크플로를 작성하면, Muxlio가 이를 불변 계획으로 컴파일해 코디네이터에서 실행한다. 각 단계는 어댑터(에이전트 CLI, 원격 A2A 에이전트, 셸 명령)를 거쳐 워커에게 전달되며, 실행 상황은 번들 UI나 MCP로 따라갈 수 있다.</p>\n<p>이 프로젝트는 일회성 답변이 아니라 의존 단계, 검증, 재시도, 핸드오프가 필요한 다단계 작업을 대상으로 한다. 문서에서는 지속형 실행, 아티팩트 저장, 비용 집계, Docker 샌드박스를 다룬다.</p>\n<p>개발자에게: 실행 전에 계획을 고정하면 재시도가 나머지 단계를 고쳐 쓰는 일을 막을 수 있다. 또 승인된 내용과 실제 실행된 내용을 대조해 감사할 수도 있다.</p>",
+      "evidence": [
+        {
+          "sid": "a15674a8bcd4b46d",
+          "title": "Muxlio: Durable workflow orchestration for AI agents and tools"
+        }
+      ],
+      "also": [
+        {
+          "slug": "scalability",
+          "title": "Agent infrastructure buckles under concurrency, not just load"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-ifood-remote-agents-platform",
+      "topic": "agent-orchestration",
+      "date": "2026-11-25",
+      "title": "iFood는 15,000개 저장소에 걸친 저장소 잡무를 머지 리퀘스트를 반환하는 API 호출로 바꾼다",
+      "theme": "orchestrator-tooling",
+      "html": "<p>iFood의 <strong>Remote Agents Platform</strong>은 <strong>15,000</strong>개 넘는 저장소에서 반복되는 저장소별 작업(표준 검증, 취약 의존성 수정, 분석)을 처리한다. 팀이 API로 작업을 위임하면 코딩 에이전트가 원격 샌드박스에서 실행하고, 결과는 사람의 리뷰를 위한 머지 리퀘스트로 돌아온다. 회사는 도입 후 사내 보안 플랫폼이 수정한 취약점이 <strong>두 배 넘게</strong> 늘었다고 밝혔다(OpenAI가 게시한 고객 사례).</p>\n<p>개발자에게: 전사 차원의 잡무는 하나씩 처리하면 쉽지만 규모가 커지면 비용이 크다. 샌드박스 실행과 머지 리퀘스트 출력을 갖춘 작업 API는 통제, 리뷰, 계량을 한 지점에서 할 수 있게 해 준다.</p>",
+      "evidence": [
+        {
+          "sid": "89a905d5eae9fa3e",
+          "title": "How iFood scales coding agents across 15,000 repositories"
+        },
+        {
+          "sid": "8655fa232145e922",
+          "title": "How iFood scales coding agents across 15,000 repositories"
+        }
+      ],
+      "also": [
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-agent-kernel-subgraph-recovery",
+      "topic": "agent-orchestration",
+      "date": "2026-11-25",
+      "title": "Agent-Kernel은 실패한 노드의 하위 노드만 다시 실행한다. 복구율은 100%로, 전체 궤적 재생의 55%보다 높다",
+      "theme": "runtime-substrate",
+      "html": "<p>Agent-Kernel은 Spark와 Erlang/OTP의 서브그래프 선택적 복구를 LLM 콘텐츠 평면으로 옮겼다. 원시 예외가 발생하면 <strong>Sub-Graph Recovery</strong>가 실패한 노드의 하위 노드를 초기화하고, 완료된 형제 노드는 유지하며, 각 부모의 텍스트를 자식의 프롬프트에 전달한다. 이는 형식적인 상태 보존 보장이 있는 지속형 기반 위에서 동작하며, 학습된 검증기나 플래너는 쓰지 않는다. tau-bench, Gaia2, AutomationBench, InterruptBench에서 <strong>14,434</strong>회 실행한 결과, 예산 3회 이내에 완전히 복구했다. 전체 재생은 <strong>55%</strong>에 그쳤고, 복구 속도는 변형한 Sherlock 롤백보다 약 <strong>10배</strong> 빨랐다. 이를 제거하면 성공률이 <strong>39.4%</strong>로 떨어졌고, 병렬 구조는 최대 <strong>12.7배</strong>의 속도 향상을 냈다.</p>\n<p>개발자에게: 실행을 작업 그래프로 보고 전체 궤적이 아니라 실패한 하위 트리만 재시도하라.</p>",
+      "evidence": [
+        {
+          "sid": "11920e09b3795c97",
+          "title": "fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23-schema-validated-workflow-benchmark",
+      "topic": "agent-orchestration",
+      "date": "2026-11-23",
+      "title": "하나의 구조화된 워크플로에서 Python 스택 6개를 비교했다. 스키마에 맞는 출력이 곧 작업에 맞는 출력은 아니었다",
+      "theme": "harness-choice",
+      "html": "<p>한 벤치마크 프로토콜이 같은 비즈니스 워크플로(추출, 컴플라이언스 QA 등)를 PydanticAI, LangGraph, DSPy, CrewAI, Agno, 평범한 SDK로 각각 실행했다. 전체 스키마 유효성은 0.684, 자동화된 품질 평균은 0.638이었다. PydanticAI, LangGraph, DSPy는 유효성이 상한에 가까웠고 품질은 <strong>0.91-0.94</strong>였다. SDK, Agno, CrewAI는 상당히 낮았으며 CrewAI는 워크플로가 붕괴했다.</p>\n<p>스키마에 맞는 출력에서도 작업 품질 문제가 많이 지적됐다. 저자들은 이 결과를 라이브러리 기능에 대한 증거가 아니라 설정에 따른 결과로 본다. 개발자에게: 자체 평가에서 파싱 가능성과 정확성을 따로 채점하라.</p>",
+      "evidence": [
+        {
+          "sid": "81a62c33127d0095",
+          "title": "Schema-Validated LLM Workflows: A Benchmark Protocol and Comparative Evaluation Across Six Python Implementations"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-harness-adapters-rl-per-harness",
+      "topic": "agent-orchestration",
+      "date": "2026-11-20",
+      "title": "Hugging Face는 오픈 모델을 특정 에이전트 하니스와 작업 구성에 맞춰 튜닝하는 RL 하니스 어댑터를 학습시킨다",
+      "theme": "harness-choice",
+      "html": "<p>Hugging Face의 harness-adapters 글은 범용 모델이 특정 하니스 안에서는 정확도와 효율을 다 활용하지 못한다고 주장한다. 해법은 자신의 작업 분포에서 대상 하니스를 <em>통해</em> 강화학습을 실행해 해당 모델-하니스 쌍을 위한 어댑터를 만드는 것이다. 예시에서는 Qwen3.8-27B를 Terminal-Bench 2.1에 맞춰 튜닝한다.</p>\n<p>개발자에게 중요한 점은 하니스 선택과 모델 선택을 더는 따로 볼 수 없다는 것이다. 자신의 하니스에 맞춘 오픈 모델이 더 큰 범용 모델보다 내 워크로드에서 낮은 비용으로 더 나은 성능을 낼 수 있다. 단점은 어댑터가 해당 하니스에 종속된다는 것이어서, 하니스를 바꾸면 다시 학습해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "701a571706ec6c00",
+          "title": "Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-17-harness-progress-effect-on-small-models",
+      "topic": "agent-orchestration",
+      "date": "2026-11-17",
+      "title": "작은 로컬 모델에서는 하니스에 따라 실행이 결과물을 쓰는지가 갈린다. 빈 실행 85건도 정상 종료됐다",
+      "theme": "harness-choice",
+      "html": "<p>래더 연구는 출시된 하니스 5개와 아티팩트를 만드는 작업 18개를 교차해, 0.75B부터 4.7B까지의 오픈 가중치 모델과 35.5B 기준 모델로 실험했다. 완료를 통제하는 하니스 Mingbird가 모든 크기에서 평균이 가장 높았다.</p>\n<p>그 우위는 완료 검사가 아니라 진행에서 나왔다. 실행 가능한 검사 6개를 모두 끄면 평균 변화는 최대 0.117이었고 모든 구간이 0을 포함했지만, 반복 차단 규칙 하나를 제거하면 0.75B에서 <strong>0.411</strong>만큼 떨어졌다. 사용 가능한 실행 357건 중 <strong>127</strong>건은 선언한 아티팩트를 하나도 남기지 않았고, 그중 <strong>85</strong>건은 정상 종료됐다.</p>\n<p>개발자에게: 작은 모델에서는 완료 게이트보다 루프를 끊는 규칙이 더 중요하다. 실행은 종료 상태가 아니라 디스크에 남은 아티팩트로 채점하라.</p>",
+      "evidence": [
+        {
+          "sid": "45715d71fbcd02a8",
+          "title": "Harness Leverage Across Model Size: A Ladder of Five Local Agent Harnesses from 0.75B to 4.7B"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-08-framer-streams-agent-code-execution",
+      "topic": "agent-orchestration",
+      "date": "2026-11-08",
+      "title": "Framer의 하니스는 에이전트가 작성한 코드를 스트리밍되는 동안 실행해 도구 단계를 2배 줄인다",
+      "theme": "code-driven",
+      "html": "<p>Framer는 편집마다 DSL을 쓰던 하니스를 에이전트가 JavaScript 프로그램을 작성하는 방식으로 바꿨다. 이 프로그램은 문서 트리를 검사하고, 결정마다 모델로 돌아가지 않고도 수백 건의 변경을 적용한다. 런타임은 들어오는 코드를 셀로 컴파일해 모델이 아직 생성하는 중에도 실행하므로 편집 내용이 캔버스에 일찍 나타난다.</p>\n<p>초기 셀이 가정을 만족하지 못하면 스트림을 중단해 나머지 출력 토큰 비용을 피하고, 오류를 돌려보내 재시도한다. Framer는 벤더 보고 평균으로, 메시지당 도구 단계가 2배 줄고 캐시된 입력 토큰이 39% 줄었으며 측정된 품질 저하는 없다고 밝혔다. 비용은 최대 33%, 레이턴시는 최대 20% 낮아졌다.</p>\n<p>개발자에게: 스트리밍 실행에서는 빠른 실패(fail-fast)가 비용 통제 수단이 된다.</p>",
+      "evidence": [
+        {
+          "sid": "c430d9570f8f07c3",
+          "title": "Harness 2: executing agent code as it streams"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-07-async-agents-responsive-and-productive",
+      "topic": "agent-orchestration",
+      "date": "2026-11-07",
+      "title": "비동기 에이전트는 작업 중에도 응답성을 유지해야 한다. LangChain은 기존 루프로는 둘 다 할 수 없다고 말한다",
+      "theme": "runtime-substrate",
+      "html": "<p>LangChain은 (벤더 게시글) 더 큰 목표를 맡은 에이전트에게 두 가지 속성이 동시에 필요하다고 주장한다. 하나는 <strong>응답성</strong>으로, 새 지시에 이전 컨텍스트를 모두 유지한 채 즉시 반응하는 것이다. 다른 하나는 <strong>생산성</strong>으로, 큰 작업 여러 개를 동시에 진행하는 것이다. 대부분의 팀이 써 온 하나의 블로킹 에이전트 루프로는 둘을 모두 제공할 수 없어서, 긴 작업이 끝날 때까지 에이전트에 접근할 수 없다는 것이 주장이다.</p>\n<p>이 글은 이를 프롬프트 변경이 아닌 아키텍처 변경으로 본다. 백그라운드 작업, 작업 도중의 방향 조정, 진행 상황 업데이트에는 모델 호출 한 번 밖에서 상태를 유지하는 런타임이 필요하다.</p>\n<p>개발자에게: 사용자가 실행 중인 에이전트의 방향을 바꾸게 될 것이라면, 병렬성을 더하기 전에 지속 상태, 중단 가능한 실행, 상태 보고부터 계획하라.</p>",
+      "evidence": [
+        {
+          "sid": "9c4184d44164e0d7",
+          "title": "Agents Are Going Async"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-04-cuga-harness-30-to-81",
+      "topic": "agent-orchestration",
+      "date": "2026-11-04",
+      "title": "하니스를 바꾸자 한 오픈 가중치 모델의 작업 완료율이 30%에서 81%로 올랐다",
+      "theme": "harness-choice",
+      "html": "<p>IBM Research는 CUGA, Hermes, Deep Agents에 같은 오픈 가중치 모델을 주고 AppWorld 작업 90개를 실행했다. 하니스만 다른데도 완료율은 30%에서 81%까지 벌어졌다(자체 실행, 벤더 작성). 이 글은 한 모델이 하니스에 따라 23%에서 52%로 오른 다른 분석도 인용한다.</p>\n<p>개발자에게: 시장에 하니스가 200개 가까이 있으니, 고르기 전에 두세 개를 자신의 작업으로 벤치마크하라. CUGA는 하니스가 강제하는 규칙과 경계 내 배포도 내세우는데, 이 벤치마크는 이를 검증하지 않는다.</p>",
+      "evidence": [
+        {
+          "sid": "b05fd13d79e76b34",
+          "title": "Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA?"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-google-ax-agent-orchestrator",
+      "topic": "agent-orchestration",
+      "date": "2026-09-23",
+      "title": "Google이 에이전트를 상태 있는 액터로 실행하는 Kubernetes 스타일 오케스트레이터 AX를 오픈소스로 공개했다",
+      "theme": "runtime-substrate",
+      "html": "<p>Google의 <strong>AX</strong>는 자율 에이전트 워크로드를 Agent Substrate 런타임에서 실행한다. 이 런타임은 <strong>각 에이전트를 상태 없는 요청 핸들러가 아닌 상태 있는 액터</strong>로 다룬다. 작업과 리소스에 대한 Kubernetes 스타일 프리미티브를 갖춘 컨트롤 플레인 아래에서, 유휴 구간에 작업을 일시 중단하고 재개해 리소스를 아끼고 레이턴시를 줄인다.</p>\n<p>에이전트의 스케줄링과 수명 주기 관리가 큐와 리스로 직접 조립하는 대신 팀이 통째로 도입할 수 있는 플랫폼으로 제공된다.</p>",
+      "evidence": [
+        {
+          "sid": "0c87e9548be43d83",
+          "title": "Google Open-Sources AX a Kubernetes Style Orchestrator for Autonomous AI Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-20-postgres-durable-workflows",
+      "topic": "agent-orchestration",
+      "date": "2026-09-20",
+      "title": "Postgres만으로도 에이전트 워크플로에 정확히 한 번(exactly-once) 디스패치와 크래시 복구를 제공할 수 있다",
+      "theme": "runtime-substrate",
+      "html": "<p>InfoQ의 한 글은 외부 오케스트레이터 없이 Postgres 위에 지속형 워크플로를 구축한다.</p>\n<ul><li><code>SELECT ... FOR UPDATE SKIP LOCKED</code>를 쓰면 여러 워커가 하나의 큐를 폴링하면서도 각 행은 <strong>정확히 한 워커</strong>가 가져간다.</li><li><code>ON CONFLICT DO NOTHING</code>을 쓰는 기본 키 <code>(execution_id, step_id)</code> 체크포인트 테이블 덕분에 크래시 후 재실행은 아무 일도 하지 않는다.</li><li>워커는 <code>lease_expires</code> 타임스탬프로 하트비트를 보내고, 스위퍼가 시간이 초과된 실행을 다시 큐에 넣는다.</li><li>대기와 사람의 승인은 행으로 저장되어 재시작 후에도 유지된다.</li></ul>\n<p>I/O 위주 파이프라인에서 인스턴스 하나로 초당 수만 단계를 처리한다고 하며, 대부분의 팀이 이미 운영 중인 인프라 위에서 동작한다.</p>",
+      "evidence": [
+        {
+          "sid": "a1b76774e7222dee",
+          "title": "Article: Implementing Durable Workflows on Postgres Without an External Orchestrator"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-20-enjambre-durable-swarm-kernel",
+      "topic": "agent-orchestration",
+      "date": "2026-09-20",
+      "title": "Enjambre는 지속형 큐, 리스, 라우터를 에이전트 스웜용 SQLite 커널 하나로 묶었다",
+      "theme": "runtime-substrate",
+      "html": "<p>Enjambre는 에이전트 스웜을 위한 SQLite 기반 \"커널\"이다. DAG 의존성을 가진 지속형 작업 큐, <strong>멱등성 키가 있는 원자적 클레임, 자동 만료되는 리스</strong>(하트비트 경과 시간으로 생존 여부를 판단), 작업이 실패한 이유를 기록하는 데드레터 상태를 제공한다. 그 위에는 에이전트 실행 전에 규칙을 강제하는 권한 게이트와, 성공률, 레이턴시, 비용으로 에이전트를 고르는 라우터가 얹혀 있다. MCP 도구(<code>enqueue_task</code>, <code>claim_task</code>, <code>complete_task</code>)로 어떤 MCP 클라이언트든 큐를 구동할 수 있다.</p>\n<p>아직 매우 초기 단계(커밋 약 10개, 도입 신호 없음)지만, Postgres 레시피의 보장을 배포 가능한 하나의 단위로 제공한다.</p>",
+      "evidence": [
+        {
+          "sid": "7292eba504d2de73",
+          "title": "Enjambre – a durable kernel for swarms of AI agents (Python, MCP)"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-12-openai-agents-api",
+      "topic": "agent-orchestration",
+      "date": "2026-09-12",
+      "title": "OpenAI의 Agents API는 Codex 하니스를 관리형 클라우드 에이전트 서비스로 제공한다",
+      "theme": "harness-choice",
+      "html": "<p>OpenAI의 <strong>Agents API</strong>는 <strong>Codex 하니스를 기반으로 한</strong> 관리형 서비스로, 클라우드 에이전트를 만들고 띄우는 데 쓴다. 오케스트레이션, 장시간 세션, 도구 사용은 플랫폼이 처리한다.</p>\n<p>모델을 학습시키는 연구소가 이제 하니스도 런타임으로 판매하며, Microsoft와 LangChain에 합류했다. AWS가 주장하는 이식성 논거와 견줘 볼 관리형 선택지가 하나 더 생긴 셈이다.</p>",
+      "evidence": [
+        {
+          "sid": "b32e9b8471353987",
+          "title": "Introducing the Agents API"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-06-hydrafusion-multi-model-routing",
+      "topic": "agent-orchestration",
+      "date": "2026-09-06",
+      "title": "GitHub HydraFusion은 코딩 단계를 모델 간에 라우팅하며 오프라인에서 Opus 5 기준선과 동등한 성능을 냈다",
+      "theme": "orchestrator-tooling",
+      "html": "<p>GitHub의 <strong>Project HydraFusion</strong>은 코딩 워크플로의 각 단계를 그 단계에 필요한 모델로 라우팅한다. <strong>통제된 오프라인 평가</strong>에서 선택적 워크플로는 Opus 5 기준선과 동등하거나 앞서면서 추정 워크플로 비용을 줄였다. GitHub Copilot에서 리서치 프리뷰로 제공된다.</p>\n<p>이기종 모델 협업이 엔지니어가 매일 쓰는 도구 안으로 들어왔다. 수치는 벤더가 보고한 오프라인 결과이며, 비용 측면은 <a href=\"/topic/agent-cost\">에이전트 비용</a>을 참고.</p>",
+      "evidence": [
+        {
+          "sid": "2ff277e441a4b0da",
+          "title": "Project HydraFusion: Frontier quality via multi-model orchestration"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-05-intent-open-source",
+      "topic": "agent-orchestration",
+      "date": "2026-09-05",
+      "title": "Intent는 수백 개의 병렬 에이전트를 위해 만든 코딩 에이전트 오케스트레이터를 오픈소스로 공개했다",
+      "theme": "orchestrator-tooling",
+      "html": "<p>격리된 워크스페이스에서 <strong>수백 개의 에이전트를 병렬로</strong> 실행하도록 만든 코딩 에이전트 오케스트레이터 Intent가 오픈소스로 공개됐다. Coordinator 에이전트가 밝힌 의도를 스펙으로 바꾸면, 전문 에이전트들이 컨텍스트를 공유하며 이를 실행하고, git 연동이 커밋과 리뷰를 처리한다.</p>\n<p>작은 고정 토폴로지가 아니라 스펙과 워크스페이스 격리가 조율을 맡는, 에이전트 수가 많은 쪽 문제를 겨냥한다.</p>",
+      "evidence": [
+        {
+          "sid": "77a9df3e7c144125",
+          "title": "Intent, a high-scale coding agent orchestrator, is now open source"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-30-open-session-self-hosted-orchestrator",
+      "topic": "agent-orchestration",
+      "date": "2026-08-30",
+      "title": "Tella는 자체 호스팅형이며 모델에 구애받지 않는 에이전트 오케스트레이터 Open Session을 오픈소스로 공개했다",
+      "theme": "orchestrator-tooling",
+      "html": "<p><strong>Open Session</strong>은 어떤 모델이든, 또는 여러 모델을 동시에 쓸 수 있는 자체 호스팅형 클라우드 기반 에이전트 오케스트레이터다. Tella의 사내 앱으로 시작했으며, 팀 전체가 제품 개발, 고객 지원, 운영, 데이터 분석에 쓴다.</p>\n<p>이번 흐름의 대부분 출시작과 달리 <strong>출시 전에 프로덕션에서 먼저 직접 써 봤다</strong>. 개발 동기는 기존 도구에 적응성이 부족했기 때문이라고 한다.</p>",
+      "evidence": [
+        {
+          "sid": "9192364e45f2dc82",
+          "title": "Show HN: Open Session, the open-source cloud agent-orchestrator"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-20-aws-multi-agent-without-lock-in",
+      "topic": "agent-orchestration",
+      "date": "2026-08-20",
+      "title": "AWS: 멀티 프레임워크, 멀티 모델 환경에서도 유지되는 오케스트레이션 패턴으로 표준화하라",
+      "theme": "harness-choice",
+      "html": "<p>AWS 멀티 에이전트 시리즈의 두 번째 글은 에이전틱 시스템을 여러 개 운영하는 조직이 이미 여러 프레임워크, 모델, 프로바이더가 동시에 존재하는 <strong>\"멀티 에브리씽\" 환경</strong>에 살고 있다는 사실에서 출발한다. 그 조합이 바뀌어도 시스템을 조합 가능하게 유지하는 패턴을 주장한다.</p>\n<p>이는 이 페이지의 관리형 런타임 출시 소식과 대비되는 시각이다. 팀들이 각자 내린 하니스 선택은 시스템을 함께 확장해야 할 때 되돌리기 비싸진다.</p>",
+      "evidence": [
+        {
+          "sid": "fc95810347d73a68",
+          "title": "Scaling agentic AI: Enterprise patterns without vendor lock-in"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-12-brex-runtime-agnostic-workflows",
+      "topic": "agent-orchestration",
+      "date": "2026-08-12",
+      "title": "Brex는 같은 에이전트 워크플로 코드를 프로덕션에서는 Temporal에서, 평가에서는 인프로세스로 실행한다",
+      "theme": "runtime-substrate",
+      "html": "<p>Brex는 워크플로 로직을 <code>Steps</code> 인터페이스에 대한 순수 비즈니스 함수로 작성하고 그 아래 런타임을 교체한다. 프로덕션에서는 <strong>Temporal Cloud</strong>를, 평가에서는 Braintrust, Laminar, LangSmith용 인프로세스 런타임을 쓴다. 같은 오케스트레이션 코드를 배포하고 평가한다.</p>\n<p>Temporal 런타임은 장시간 실행되는 온보딩 에이전트의 완료율을 대략 <strong>96%에서 99.9%</strong>로 끌어올렸고, 이 패턴이 Brex 온보딩 신청의 절반 넘게에서 자동 결정을 내린다. 런타임을 플러그인 가능한 어댑터로 두면 내구성과 빠른 평가 반복 사이의 상충이 사라진다.</p>",
+      "evidence": [
+        {
+          "sid": "a2351bb6d35107c3",
+          "title": "Article: Runtime-Agnostic AI Workflows: A Pattern for Production Durability and Fast Eval Iteration"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-09-managed-deep-agents-beta",
+      "topic": "agent-orchestration",
+      "date": "2026-08-09",
+      "title": "LangChain의 Managed Deep Agents는 하니스를 호스팅형 LangSmith 런타임에 올린다",
+      "theme": "harness-choice",
+      "html": "<p><strong>Managed Deep Agents</strong>가 퍼블릭 베타에 들어갔다. Deep Agents 하니스를 <strong>지속형 실행, 메모리, 샌드박스, 채널, 평가</strong>를 갖춘 관리형 LangSmith 런타임에 배포하는 방식이다.</p>\n<p>프레임워크 벤더가 이제 자사 하니스를 둘러싼 프로덕션 인프라를 직접 제공한다. 도입자가 고르는 플랫폼(Bedrock, Foundry)에 배포를 맡기던 방식과 다르다. 이 편의성을, 내 환경의 얼마나 많은 부분이 한 벤더의 런타임에 의존하게 되는지와 견주어 봐야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "b63273fd00b53bf8",
+          "title": "Managed Deep Agents is now in public beta"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-03-microsoft-agent-framework-ga",
+      "topic": "agent-orchestration",
+      "date": "2026-08-03",
+      "title": "Microsoft Agent Framework 하니스와 Foundry Hosted Agents가 정식 출시(GA)에 도달했다",
+      "theme": "harness-choice",
+      "html": "<p>Microsoft의 Agent Framework(Agent Harness, <strong>GitHub Copilot 및 Claude Agent SDK 커넥터</strong>, 오케스트레이션 패턴은 모두 Build 2026 이후 안정 버전)가 이제 하니스와 <strong>Foundry Hosted Agents를 정식 출시(GA)</strong>로 제공한다.</p>\n<p>직접 조립하는 SDK에서, 에이전트를 실행하기 위한 거버넌스와 지원을 갖춘 런타임으로 옮겨 가는 변화다.</p>",
+      "evidence": [
+        {
+          "sid": "7f65b3c679e761ab",
+          "title": "Microsoft Agent Framework Harness and Hosted Agents Reach General Availability"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-23-langgraph-workflow-fit-guide",
+      "topic": "agent-orchestration",
+      "date": "2026-07-23",
+      "title": "LangGraph는 단순한 루프가 아니라 장시간 실행되는 상태 있는 워크플로에서 복잡성만큼의 값을 한다",
+      "theme": "harness-choice",
+      "html": "<p>한 실무자 가이드는 LangGraph를 보편적 기본값이 아니라 워크플로 적합성에 따라 자리매김한다. <strong>복구 루프가 있는 SQL 분석, 증거 게이팅을 갖춘 RAG, 인터럽트와 체크포인트 복구를 갖춘 휴먼 인 더 루프 정책 리뷰</strong>라는 실행 가능한 레시피 세 가지로, 타입 있는 상태, 조건부 라우팅, 재시도, 인터럽트, 체크포인트, 트레이스가 어디서 효과를 내는지 보여 준다.</p>\n<p>더 단순한 작업에는 ReAct 스타일 루프, 스키마 우선 도구, DSPy를 권한다. 프레임워크는 프로세스가 얼마나 상태를 가지고 오래 실행되는지에 따라 고르라는 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "e6a4bc0259ec51da",
+          "title": "Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-21-h5i-python-sdk",
+      "topic": "agent-orchestration",
+      "date": "2026-07-21",
+      "title": "h5i-python은 Claude Code와 Codex에 걸친 멀티 에이전트 코딩 워크플로를 Python 프로그램으로 실행한다",
+      "theme": "code-driven",
+      "html": "<p>h5i 오케스트라 엔진용 SDK인 h5i-python은 <strong>Claude Code, Codex 등 여러 런타임에 걸친 멀티 에이전트 코딩 워크플로를 평범한 Python 프로그램으로</strong> 정의하고 실행한다.</p>\n<p>Omegacode의 논지를 다른 언어로 옮긴 것이다. 조율은 프로바이더별 통합이 아니라 이식 가능한 코드다.</p>",
+      "evidence": [
+        {
+          "sid": "4d5ebc5e9dfb5949",
+          "title": "Show HN: H5i-Python: Python SDK for Programmable Multi-Agent Orchestration"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-10-bytechef-agent-loop-workflow-step",
+      "topic": "agent-orchestration",
+      "date": "2026-07-10",
+      "title": "Bytechef는 완전한 에이전트 루프를 로코드 워크플로의 한 단계로 내장한다",
+      "theme": "code-driven",
+      "html": "<p>오픈소스 워크플로 자동화 플랫폼 Bytechef는 완전한 에이전트 루프(모델 호출, 도구 호출, 관찰, 다음 단계 결정)를 <strong>드래그 앤 드롭 워크플로 단계</strong>로 내장한다. 이 단계는 일반 단계를 트리거하거나 일반 단계에 의해 트리거될 수 있다. 에이전트의 결정, 도구 호출, 사람의 승인은 하나의 감사 추적을 공유한다.</p>\n<p>에이전트와 워크플로가 더는 별개의 계층이 아니다. \"조율을 평범한 코드에 둔다\"는 패턴을 시각적 빌더로 표현한 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "d1a43a5f27d69d48",
+          "title": "Bytechef open source platform for AI agent orchestration and workflow automation"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-05-omegacode-cross-provider-workflows",
+      "topic": "agent-orchestration",
+      "date": "2026-07-05",
+      "title": "Omegacode는 Codex, Claude Code, OpenCode, pi 에이전트를 하나의 JavaScript 워크플로에서 섞어 쓴다",
+      "theme": "code-driven",
+      "html": "<p>Omegacode는 <code>agent()</code>, <code>parallel()</code>, <code>pipeline()</code>, <code>phase()</code> 호출을 평범한 JavaScript로 조합하며, <strong>어떤 <code>agent()</code> 호출이든 같은 스크립트에서 Codex, Claude Code, OpenCode, pi 에이전트를 띄울 수 있다</strong>.</p>\n<p>적대적 코드 리뷰와 모델 베이크오프 같은 내장 패턴은 프로바이더 조합을 설계 수단으로 쓴다. \"최고\"의 에이전트 하나가 아니라 모델 간에 상관성이 낮은 오류를 활용하는 것이다. 코드 기반 오케스트레이션이 더는 하나의 프레임워크에 묶이지 않는다.</p>",
+      "evidence": [
+        {
+          "sid": "21835f1d1d66cb1d",
+          "title": "Omegacode: Code based orchestration for any coding agent"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-30-deep-agents-dynamic-subagents",
+      "topic": "agent-orchestration",
+      "date": "2026-06-30",
+      "title": "Deep Agents의 동적 서브에이전트는 워커마다 도구를 한 번씩 호출하지 않고 코드로 팬아웃을 구동한다",
+      "theme": "code-driven",
+      "html": "<p>LangChain의 Deep Agents <strong>동적 서브에이전트</strong>는 모델이 워커마다 도구 호출을 한 번씩 내놓게 하는 대신, 프로그램으로 서브에이전트를 오케스트레이션한다. 커버리지는 <strong>제어 흐름이 보장한다</strong>. 팬아웃의 모든 항목이 워커를 받는 것은 모델이 호출을 기억해서가 아니라 코드가 그렇게 지시하기 때문이다.</p>\n<p>조율 계층은 비결정적인 에이전트를 감싸는 평범하고 결정적이며 테스트 가능한 코드가 된다.</p>",
+      "evidence": [
+        {
+          "sid": "f27164f724f79fa3",
+          "title": "Introducing Dynamic Subagents in Deep Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-29-rondoflow-visual-subagent-wiring",
+      "topic": "agent-orchestration",
+      "date": "2026-06-29",
+      "title": "rondoflow는 Claude Code 서브에이전트를 시각적으로 연결하게 해 준다",
+      "theme": "orchestrator-tooling",
+      "html": "<p>rondoflow는 <strong>Claude Code 서브에이전트를 직접 연결</strong>하기 위한 시각적 오케스트레이션 UI다.</p>\n<p>핸드오프 그래프를 프롬프트에 암시된 것이 아니라 눈으로 보고 편집할 수 있는 대상으로 만든다. 초기 단계의 Show HN 프로젝트다.</p>",
+      "evidence": [
+        {
+          "sid": "184459768c3c7f3a",
+          "title": "Show HN: Visually orchestrate Claude Code AI agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-29-openorb-transparent-multi-agent",
+      "topic": "agent-orchestration",
+      "date": "2026-06-29",
+      "title": "OpenOrb는 멀티 에이전트 실행에서 각 에이전트가 한 일을 보여 준다",
+      "theme": "orchestrator-tooling",
+      "html": "<p>OpenOrb는 최종 답변만 반환하지 않고 <strong>각 에이전트의 행동을 드러내는</strong> 투명성 우선 멀티 에이전트 도구다.</p>\n<p>멀티 에이전트 실행이 잘못될 때 가장 먼저 필요한 것은 핸드오프의 가시성이다. 초기 단계의 Show HN 프로젝트다.</p>",
+      "evidence": [
+        {
+          "sid": "687049f045800948",
+          "title": "Show HN: OpenOrb – I built a transparent multi-agent AI tool"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-29-kimchi-multi-model-coding-agent",
+      "topic": "agent-orchestration",
+      "date": "2026-06-29",
+      "title": "Kimchi는 터미널 코딩 에이전트에 멀티 모델 라우팅을 내장했다",
+      "theme": "orchestrator-tooling",
+      "html": "<p>Kimchi는 <strong>멀티 모델 오케스트레이션을 내장한</strong> 터미널 코딩 에이전트로, 리팩터링과 코드 생성처럼 종류가 다른 작업을 서로 다른 모델에 보낸다.</p>\n<p>이기종 모델 협업이 수동으로 하던 습관에서 에이전트 자체로 옮겨 간다. 초기 단계의 오픈소스 프로젝트이며 아직 도입 데이터는 없다.</p>",
+      "evidence": [
+        {
+          "sid": "ba5ccf9069d7bcf3",
+          "title": "Terminal coding agent powered by Kimchi's multi-model orchestration"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-23-workspace-runtime-directories",
+      "topic": "agent-orchestration",
+      "date": "2026-06-23",
+      "title": "오케스트레이션 라이브러리 구축은 대부분 워크스페이스, 런타임, 디렉터리 설계다",
+      "theme": "runtime-substrate",
+      "html": "<p>에이전트 오케스트레이션 라이브러리 설계에 관한 글은 하중을 떠받치는 결정이 영리한 에이전트 역할이 아니라 <strong>각 서브에이전트가 어디서 실행되는지, 어떤 파일시스템과 상태를 보는지, 출력을 어떻게 격리하고 수집하는지</strong>라고 전한다.</p>\n<p>오케스트레이션은 제어 흐름의 문제인 만큼 실행 환경의 문제이기도 하다. 배관 작업에 예산을 잡아야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "296564a4c4e09d02",
+          "title": "Workspace, Runtime, and Directories – Designing an Agent Orchestration Library"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-19-claude-code-dynamic-workflows",
+      "topic": "agent-orchestration",
+      "date": "2026-06-19",
+      "title": "Claude Code Dynamic Workflows는 작업마다 맞춤 실행 하니스를 생성한다",
+      "theme": "code-driven",
+      "html": "<p>Anthropic은 Claude Code의 <strong>Dynamic Workflows</strong> 뒤에 있는 오케스트레이션을 설명했다. 하나의 고정된 형태를 고수하는 대신, 시스템이 <strong>작업마다 맞춤 실행 하니스를 생성</strong>해 서브에이전트 팀을 조율한다.</p>\n<p>제어 흐름은 모델이 당면한 작업을 위해 작성하는 것이 된다. 작업마다 적응하지만 생성된 하니스는 고정 그래프보다 예측하고 테스트하기 어려워서, 디버깅하려면 실행을 추적해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "e7f12e82187d72de",
+          "title": "Anthropic Explains How Claude Builds Its Own Execution Harnesses"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-19-ask-hn-multi-llm-collaboration",
+      "topic": "agent-orchestration",
+      "date": "2026-06-19",
+      "title": "실무자들은 강점이 다른 모델들이 작업을 나눠 맡는 프레임워크를 원한다",
+      "theme": "orchestrator-tooling",
+      "html": "<p>한 Ask HN 스레드가 모델들이 실제로 협업하는 멀티 LLM 프레임워크를 찾는다. 글쓴이의 역할 분담은 <strong>고수준 리팩터링과 아키텍처는 Gemini, 구현은 GPT/Claude</strong>이며, 이 핸드오프를 이미 수동으로 하고 있다고 밝혔다.</p>\n<p>이 요청은 모델 문제가 아니라 라우팅과 핸드오프 문제다. 이 페이지에서 뒤이어 소개한 도구들(Kimchi, Omegacode, GitHub의 HydraFusion)이 그에 대한 답이다.</p>",
+      "evidence": [
+        {
+          "sid": "f961ee6418699914",
+          "title": "Ask HN: Multi-LLM orchestration frameworks that collaborate?"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-26-shellbench-model-over-harness",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-11-26",
+      "title": "ShellBench: on everyday tasks, model choice moves pass rates more than harness choice"
+    },
+    {
+      "id": "2026-11-23-pi-dash-django-to-rust",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-11-23",
+      "title": "26 agents ported a 101K-line Django backend to Rust in ten days for about $350, per the vendor"
+    },
+    {
+      "id": "2026-11-23-harness-recovery-reports",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-11-23",
+      "title": "Of 128 public reports on 50 agent harnesses, 15% describe full recovery from a failure"
+    },
+    {
+      "id": "2026-11-19-pi-adapter-thinking-off",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-19",
+      "title": "An RL LoRA for Qwen3.8-27B matches max-effort thinking with thinking off at about 4.5x fewer tokens"
+    },
+    {
+      "id": "2026-11-17-harness-cost-rank-moves-with-model",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-17",
+      "title": "Harness cost rank flips with the model, and 64.5% of spend goes to runs that fail"
+    },
+    {
+      "id": "2026-11-16-harness-evals-model-held-fixed",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-11-16",
+      "title": "Evaluate harness changes like model changes: hold the model fixed and run paired, repeated trials"
+    },
+    {
+      "id": "2026-11-13-delegation-no-consistent-gain",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-11-13",
+      "title": "Delegating search to a sub-agent gives no consistent accuracy gain and hurts on facts the orchestrator lacks"
+    },
+    {
+      "id": "2026-11-07-approved-is-not-exactly-once",
+      "topic": "tool-use",
+      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "date": "2026-11-07",
+      "title": "Human approval is not exactly-once: crash-and-resume replays an approved payment"
+    },
+    {
+      "id": "2026-09-10-deep-agents-context-modes",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-09-10",
+      "title": "Deep Agents context modes let a subagent fork the supervisor's context or start isolated"
+    },
+    {
+      "id": "2026-07-28-market-surveillance-langgraph-strands",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-07-28",
+      "title": "AWS market-surveillance reference pairs LangGraph control flow with Strands agents on AgentCore"
+    },
+    {
+      "id": "2026-07-24-jefferies-strands-trade-assistant",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-07-24",
+      "title": "Jefferies builds a front-office trade assistant on Strands Agents and Bedrock"
+    },
+    {
+      "id": "2026-07-24-apollo-deep-agents-gtm",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-07-24",
+      "title": "Apollo rebuilds its GTM assistant on Deep Agents and LangSmith"
+    },
+    {
+      "id": "2026-07-23-5g-core-soc-a2a-mcp",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-07-23",
+      "title": "An A2A+MCP multi-agent system in a 5G-core SOC cuts detect and respond times 40%"
+    },
+    {
+      "id": "2026-07-10-arbiter-governance-layer",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-07-10",
+      "title": "An arbiter agent settles planner-coder disagreements by checking code against the plan"
+    },
+    {
+      "id": "2026-06-19-dpbench-structural-determinants",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-06-19",
+      "title": "DPBench: communication structure, not agent count, decides whether coordination helps"
+    },
+    {
+      "id": "2026-06-19-delm-no-central-orchestrator",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-06-19",
+      "title": "Stanford's DeLM cuts multi-agent task cost ~50% by removing the central orchestrator"
+    }
+  ],
+  "entry_count": 31,
+  "latest_entry_date": "2026-11-28",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "agent-planning",
+      "title": "Agents plan multi-step work badly — they loop, stall, or skip steps"
+    },
+    {
+      "slug": "multi-agent",
+      "title": "Coordinating multiple agents adds more failure than capability"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "a15674a8bcd4b46d",
+      "title": "Muxlio: Durable workflow orchestration for AI agents and tools"
+    },
+    {
+      "sid": "89a905d5eae9fa3e",
+      "title": "How iFood scales coding agents across 15,000 repositories"
+    },
+    {
+      "sid": "8655fa232145e922",
+      "title": "How iFood scales coding agents across 15,000 repositories"
+    },
+    {
+      "sid": "11920e09b3795c97",
+      "title": "fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration"
+    },
+    {
+      "sid": "81a62c33127d0095",
+      "title": "Schema-Validated LLM Workflows: A Benchmark Protocol and Comparative Evaluation Across Six Python Implementations"
+    },
+    {
+      "sid": "701a571706ec6c00",
+      "title": "Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost"
+    },
+    {
+      "sid": "45715d71fbcd02a8",
+      "title": "Harness Leverage Across Model Size: A Ladder of Five Local Agent Harnesses from 0.75B to 4.7B"
+    },
+    {
+      "sid": "c430d9570f8f07c3",
+      "title": "Harness 2: executing agent code as it streams"
+    },
+    {
+      "sid": "9c4184d44164e0d7",
+      "title": "Agents Are Going Async"
+    },
+    {
+      "sid": "b05fd13d79e76b34",
+      "title": "Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA?"
+    },
+    {
+      "sid": "0c87e9548be43d83",
+      "title": "Google Open-Sources AX a Kubernetes Style Orchestrator for Autonomous AI Agents"
+    },
+    {
+      "sid": "a1b76774e7222dee",
+      "title": "Article: Implementing Durable Workflows on Postgres Without an External Orchestrator"
+    },
+    {
+      "sid": "7292eba504d2de73",
+      "title": "Enjambre – a durable kernel for swarms of AI agents (Python, MCP)"
+    },
+    {
+      "sid": "b32e9b8471353987",
+      "title": "Introducing the Agents API"
+    },
+    {
+      "sid": "2ff277e441a4b0da",
+      "title": "Project HydraFusion: Frontier quality via multi-model orchestration"
+    },
+    {
+      "sid": "77a9df3e7c144125",
+      "title": "Intent, a high-scale coding agent orchestrator, is now open source"
+    },
+    {
+      "sid": "9192364e45f2dc82",
+      "title": "Show HN: Open Session, the open-source cloud agent-orchestrator"
+    },
+    {
+      "sid": "fc95810347d73a68",
+      "title": "Scaling agentic AI: Enterprise patterns without vendor lock-in"
+    },
+    {
+      "sid": "a2351bb6d35107c3",
+      "title": "Article: Runtime-Agnostic AI Workflows: A Pattern for Production Durability and Fast Eval Iteration"
+    },
+    {
+      "sid": "b63273fd00b53bf8",
+      "title": "Managed Deep Agents is now in public beta"
+    },
+    {
+      "sid": "7f65b3c679e761ab",
+      "title": "Microsoft Agent Framework Harness and Hosted Agents Reach General Availability"
+    },
+    {
+      "sid": "e6a4bc0259ec51da",
+      "title": "Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes"
+    },
+    {
+      "sid": "4d5ebc5e9dfb5949",
+      "title": "Show HN: H5i-Python: Python SDK for Programmable Multi-Agent Orchestration"
+    },
+    {
+      "sid": "d1a43a5f27d69d48",
+      "title": "Bytechef open source platform for AI agent orchestration and workflow automation"
+    },
+    {
+      "sid": "21835f1d1d66cb1d",
+      "title": "Omegacode: Code based orchestration for any coding agent"
+    },
+    {
+      "sid": "f27164f724f79fa3",
+      "title": "Introducing Dynamic Subagents in Deep Agents"
+    },
+    {
+      "sid": "184459768c3c7f3a",
+      "title": "Show HN: Visually orchestrate Claude Code AI agents"
+    },
+    {
+      "sid": "687049f045800948",
+      "title": "Show HN: OpenOrb – I built a transparent multi-agent AI tool"
+    },
+    {
+      "sid": "ba5ccf9069d7bcf3",
+      "title": "Terminal coding agent powered by Kimchi's multi-model orchestration"
+    },
+    {
+      "sid": "296564a4c4e09d02",
+      "title": "Workspace, Runtime, and Directories – Designing an Agent Orchestration Library"
+    },
+    {
+      "sid": "e7f12e82187d72de",
+      "title": "Anthropic Explains How Claude Builds Its Own Execution Harnesses"
+    },
+    {
+      "sid": "f961ee6418699914",
+      "title": "Ask HN: Multi-LLM orchestration frameworks that collaborate?"
+    }
+  ],
+  "updated": "2026-11-28"
 }

@@ -1,18 +1,18 @@
 {
   "locale": "ko",
   "source_path": "/storyline/long-term-memory",
-  "source_hash": "6f4c07957c41b18893b60f3d7b8c000a7f03f62a30c461e77a9466a3df16dd0e",
-  "translated_at": "2026-11-30T04:31:55.785429+00:00",
+  "source_hash": "f5e3ad51b1e64a1caef1972b7ba3bbca555a4a3c289b2969e6ece456f2840384",
+  "translated_at": "2026-12-01T12:22:02.823831+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "long-term-memory",
-  "label": "Long-term Memory",
-  "item_count": 5,
-  "day_count": 5,
+  "label": "Long-Term Memory",
+  "item_count": 4,
+  "day_count": 4,
   "source_count": 4,
-  "first_seen": "2026-11-09T12:58:14+00:00",
+  "first_seen": "2026-11-11T10:52:21+00:00",
   "last_updated": "2026-11-29T18:10:18+00:00",
-  "generated_at": "2026-11-30T00:12:18.997888+00:00",
+  "generated_at": "2026-12-01T00:14:10.226180+00:00",
   "sources": [
     "arxiv_agent_systems_research",
     "arxiv_cs_ai",
@@ -20,22 +20,6 @@
     "hackernews_ai"
   ],
   "days": [
-    {
-      "date": "2026-11-09",
-      "items": [
-        {
-          "title": "Show HN: MemSeal – provenance containment for agent long-term memory",
-          "url": "https://github.com/NagaYu/memseal",
-          "source": "hackernews_ai",
-          "type": "news",
-          "summary_1line": "Show HN: MemSeal – provenance containment for agent long-term memory",
-          "why_it_matters": "Matches feed focus: agent.",
-          "sid": "c02384b58f1bad50",
-          "published": "2026-11-09T12:58:14+00:00",
-          "editor_note": "신뢰 관점을 더한다: 기억이 어디서 왔는지, 그리고 무엇에 영향을 줄 수 있는지를 다룬다."
-        }
-      ]
-    },
     {
       "date": "2026-11-11",
       "items": [
@@ -47,7 +31,7 @@
           "summary_1line": "Language models evolve, but the observations, revisions, and context accumulated through user interactions should remain usable. Each new model must be able to retrieve past evidence, track revisions, and add new observations. We present MIGRO, a decoupled long-term memory system",
           "sid": "7e22bab1b14da71f",
           "published": "2026-11-11T10:52:21+00:00",
-          "editor_note": "메모리를 특정 모델에 묶지 않고 모델 업그레이드를 거쳐도 옮길 수 있게 한다."
+          "editor_note": "메모리를 특정 모델에 묶지 않고 모델을 업그레이드해도 그대로 옮겨 쓸 수 있게 한다."
         }
       ]
     },
@@ -63,7 +47,7 @@
           "why_it_matters": "Matches feed focus: agent, eval.",
           "sid": "f48f97340f1b60b5",
           "published": "2026-11-12T03:17:19+00:00",
-          "editor_note": "메모리의 범위를 사실에서 대화 속에서 변화하는 관계 상태까지 넓힌다."
+          "editor_note": "메모리의 범위를 사실 정보에서 대화 속에서 변해 가는 관계 상태까지 넓힌다."
         }
       ]
     },
@@ -79,7 +63,7 @@
           "why_it_matters": "Matches feed focus: agent, eval.",
           "sid": "e5715f39ebf46303",
           "published": "2026-11-23T08:01:29+00:00",
-          "editor_note": "스레드에서 처음 나온 구체적인 수치: 공동 학습을 하지 않으면 36.2%이고, 하면 73.1%다."
+          "editor_note": "이 스레드에서 처음 나온 구체적인 수치로, 공동 학습을 하지 않으면 36.2%인 반면 73.1%를 기록했다."
         }
       ]
     },
@@ -95,36 +79,21 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "ef546c630dcfa6ac",
           "published": "2026-11-29T18:10:18+00:00",
-          "editor_note": "논의의 초점을 32K 컨텍스트 윈도우를 가진 소형 로컬 에이전트로 옮긴다."
+          "editor_note": "논점을 컨텍스트 윈도우가 32K인 소형 로컬 에이전트로 옮긴다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "In early November, MemSeal (Nov 9) framed agent memory as a provenance problem, and MIGRO (Nov 11) proposed a memory store that survives a model swap. A Nov 12 paper then modelled dialogue memory on characters' mental states instead of passive semantic recall.",
+    "tldr": "This is a topic thread of separate works, not one event. In mid-November, MIGRO (Nov 11) proposed a memory store that survives a model swap, and a Nov 12 paper modelled dialogue memory on characters' mental states instead of passive semantic recall.",
     "stale": false,
-    "whats_new": "A Nov 29 Show HN tests Mnemonic Proxy as long-term memory for a 32K-context local agent, after a Nov 23 paper reported 73.1% vs 36.2% on a LongMemEval-based benchmark from separately distilled 3B memory and retrieval policies.",
-    "why_it_matters": "Long-term memory is splitting into a separate layer: small dedicated write and retrieval models, stores decoupled from the answering model, and proxies that bolt memory onto short-context local agents.",
-    "take_for_builders": "Keep your memory store and retrieval policy independent of the answering model so you can swap models without losing history, and benchmark a small dedicated retrieval model against your current one on your own traces before adopting the 73.1% claim.",
-    "status": {
-      "state": "Developing",
-      "tone": "rising",
-      "changed": "2026-11-29",
-      "detail": "Mostly unreplicated arXiv preprints plus two Show HN projects; the only hard number is the Nov 23 LongMemEval-based result."
-    },
+    "whats_new": "A Nov 29 post tests Mnemonic Proxy as long-term memory for a 32K-context local agent, after a Nov 23 paper reported 73.1% vs 36.2% on a LongMemEval-based benchmark from separately distilled 3B memory and retrieval policies.",
+    "why_it_matters": "Long-term memory is splitting into a separate layer: small dedicated write and retrieval models, stores decoupled from the answering model, and proxies that add memory to short-context local agents.",
+    "take_for_builders": "Keep your memory store and retrieval policy independent of the answering model so you can swap models without losing history, and benchmark a small dedicated retrieval model on your own traces before relying on the 73.1% claim.",
     "beats": [
       {
-        "kicker": "TRUST",
-        "tone": "launch",
-        "headline": "MemSeal frames agent memory as a provenance problem",
-        "summary": "A Show HN project on containing what a stored memory may influence.",
-        "sids": [
-          "c02384b58f1bad50"
-        ]
-      },
-      {
         "kicker": "DECOUPLING",
-        "tone": "rising",
+        "tone": "launch",
         "headline": "Memory that outlives the model, and memory of mental states",
         "summary": "MIGRO keeps retrieval and revisions usable across model versions; a dialogue paper stores relationship state, not just facts.",
         "sids": [
@@ -154,9 +123,8 @@
     "open_questions": [
       "Does the 73.1% LongMemEval-based result hold on the standard LongMemEval split and with a different answer generator?",
       "Does MIGRO show retrieval quality staying flat after an actual model swap?",
-      "Does the Mnemonic Proxy write-up report recall numbers, or only qualitative behavior?",
-      "Does MemSeal publish a threat model showing what its provenance containment blocks?"
+      "Does the Mnemonic Proxy write-up report recall numbers, or only qualitative behavior?"
     ],
-    "generated_at": "2026-11-30T00:12:12+00:00"
+    "generated_at": "2026-12-01T00:13:10+00:00"
   }
 }
