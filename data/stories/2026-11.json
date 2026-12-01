@@ -4889,6 +4889,25 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.10",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "1fd3359963ba1373": {
+  "first_seen": "2026-12-01T03:07:39.387236+00:00",
+  "id": "403f14bf6369b35f",
+  "matched_topics": [
+   "agent",
+   "evaluation",
+   "codex",
+   "claude code"
+  ],
+  "published": "2026-11-29T01:34:14+00:00",
+  "sid": "1fd3359963ba1373",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Coding agents are becoming a part of performance engineering. However, existing evaluations mostly report end-to-end speedups under fixed budgets rather than examining how agents optimize code. In this paper, we evaluate general coding agents on GPU high-performance computing (HPC) kernels. We build Omokage, a sandbox-based inspection framework: it isolates execution, hides ground truth, pairs deterministic verification with LLM-assisted bug reproduction, and analyzes the code and execution traces an agent leaves behind. On NVIDIA B300 GPUs, 28 models across Claude Code, Antigravity, Codex, and OpenCode port 30 PolyBench kernels from serial C to CUDA without a budget limit. We measure attainment against researcher-validated roofline bounds and verify floating-point solutions against a higher-precision reference and integer solutions exactly. Gemini 4 Neon reaches a geometric mean of $2.0\\times$ of the bound and Opus 5.5 reaches $1.6\\times$, while the best open-weight model, Kimi K3, reaches only $0.32\\times$. Frontier models exceed the bound through unprompted reduced precision with accuracy recovery, temporal blocking, and algorithm changes. The three flagship models change the algorithm on up to five kernels each. At the time of our tests, Neon is stronger at algorithmic optimizations and Opus 5.5 at kernel optimizations for hardware features. Trace analysis shows that quantitative performance modeling and a hypothesize-implement-verify loop appear consistently together in ",
+  "summary_1line": "Introduces Omokage, a sandboxed framework that evaluates 28 coding agent models porting 30 PolyBench kernels from serial C to CUDA on NVIDIA B300 GPUs, measuring performance against roofline bounds and analyzing agent execution traces.",
+  "title": "Omokage: Understanding How Agents Develop and Optimize HPC Kernels on GPUs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.39217v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation, codex."
+ },
  "1fde8b1a7e7d5599": {
   "content_excerpt": "Alexey Fateev on X: \"I deleted Linux completely, baked Qwen3-0.6B into a 24 KB pure x86-64 assembly OS, and it runs up to 54% faster than native Linux llama.cpp. The entire Multiboot OS binary (asm-llm-os.elf) is 24,252 bytes, written from scratch without Linux, Windows, C, Rust, or libc. It boots… / X Post Log in Sign up Post Log in Sign up Alexey Fateev on X: \"I deleted Linux completely, baked Qwen3-0.6B into a 24 KB pure x86-64 assembly OS, and it runs up to 54% faster than native Linux llama.cpp. The entire Multiboot OS binary (asm-llm-os.elf) is 24,252 bytes, written from scratch without Linux, Windows, C, Rust, or libc. It boots in 74 to 94 ms straight into 64-bit Long Mode, wakes every CPU core over APIC, maps the 614 MiB Q8_0 weights directly from physical RAM, and drops you into a live multi-turn KV-cache chat over VGA, PS/2 keyboard, and serial. I ran head-to-head CPU benchmarks against llama.cpp (Q8_0, -ngl 0) on the same AMD EPYC 7642: - 1 thread hits 23.67 tok/s vs 16.63 (+42%) - 4 threads hit 78.89 tok/s vs 51.08 (+54%) - 8 threads hit 118.08 tok/s vs 80.79 (+46%) - 16 threads hit 134.94 tok/s vs 103.03 (+31%, 136.6 peak) On a diskless 0 GB Proxmox VM (2014 12-core Intel Xeon E5-2670 v3, 2 GiB RAM), it boots straight to the prompt in under 5 seconds (95 ms kernel boot) and runs live out of RAM at 78 tok/s decode and up to 111.5 tok/s prefill, with a hybrid BIOS+UEFI ISO builder included too. Output stays bit-exact across thread counts and matches all 64 greedy t",
   "first_seen": "2026-11-28T08:09:10.661464+00:00",
@@ -5730,6 +5749,24 @@
   "title": "Setting a new standard for responsible AI infrastructure",
   "type": "news",
   "url": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure"
+ },
+ "261d961e061f592b": {
+  "first_seen": "2026-12-01T03:07:39.387236+00:00",
+  "id": "e736d9f22210d7a3",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-11-28T17:35:46+00:00",
+  "sid": "261d961e061f592b",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Multi-agent systems (MAS) show strong potential for complex task solving, but realizing this potential requires effective agent harnesses, which impose infrastructural constraints on execution and collaboration. Existing approaches rely on either manual design, which is labor-intensive and task-dependent, or automatic generation, which can overlook inter-agent and group-level failures, while emphasizing the individual agent harness. Effective MAS harnesses must therefore cover individual execution (i.e., node), inter-agent collaboration (i.e., edge), and group coordination (i.e., graph). However, directly extending the automatic optimization loop of failure diagnosis and constraint generation across these levels introduces two challenges: failure diagnosis duplication, where one underlying failure is repeatedly diagnosed through its propagated symptoms, and constraint candidate explosion, where numerous proposed repairs incur excessive execution costs. We propose MASH, a framework for efficient MAS harness optimization across all three levels. MASH performs structured failure diagnosis by tracing observed symptoms to shared gaps between the information a decision requires and receives, reducing redundant diagnoses and repeated repairs. It then generates coordinated cross-level constraints grounded in each diagnosed failure and applies progressively more expensive quality checks to filter weak candidates before they enter the next optimization round. Experiments across four be",
+  "summary_1line": "Introduces MASH, a framework that optimizes multi-agent system harnesses across individual agents, inter-agent collaboration, and group coordination, reporting better results than baselines on four benchmarks and four topologies.",
+  "title": "Multi-Agent Harness Optimization Across Node, Edge, and Graph",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.38998v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
  "26275b05876b4a1d": {
   "content_excerpt": "Agent skills for building apps on smart glasses from every major brand: Even Realities G2, Meta Ray-Ban Display, Rokid, Vuzix Z100, Android XR and more. Works with Claude Code, Codex, Cursor and Copilot. Agent skills that teach coding agents to build apps for smart glasses from every major brand. Agent Skills are folders with a SKILL.md file (instructions plus optional reference files) that a coding agent loads when a task matches; the format is defined in the Agent Skills specification . Works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents that read Agent Skills. Plugin installs for each tool are under Install for other agents . Version 1.0.1, released 2026-11-09. Vendor facts were checked against their sources on 2026-11-08 and 2026-11-09. Nothing has been tested on real glasses yet, and every file says how it was verified. Not covered: VR and MR headsets such as Meta Quest or Apple Vision Pro, and regular phone UI. This market changes monthly, and agents answer from memory. In our evaluation we gave agents 11 realistic developer requests, once with these skills and once without. Without them, agents: Facts in this list are as of 2026-11-08. The skills hand the agent these facts with their sources and dates, so it does not have to guess. To install one skill only: npx skills add hinty-eu/smart-glasses-skills --skill smart-glasses-rokid . The full table, with microphone, input, phones and testing columns and a source for every cell, is in skills",
@@ -10965,6 +11002,23 @@
   "url": "http://arxiv.org/abs/2611.17298v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "476ee7797935bf30": {
+  "first_seen": "2026-12-01T03:07:39.387236+00:00",
+  "id": "fe01453939d6a07b",
+  "matched_topics": [
+   "agentic",
+   "harness"
+  ],
+  "published": "2026-11-28T06:32:43+00:00",
+  "sid": "476ee7797935bf30",
+  "source": "arxiv_cs_cl",
+  "summary": "Solving practical operations research (OR) problems requires translating ambiguous natural-language descriptions into exact mathematical formulations and executable solver code. We present SLAI T-Rex-V2, an OR modeling system built on DeepSeek-V4-Flash and Huawei Ascend SuperPOD. Guided by failure modes surfaced through repeated base-model sampling, we construct a solver-verified data synthesis pipeline and post-train SLAI T-Rex-V2 via cold-start SFT and multi-stage reinforcement learning. On our expert-curated SLAI-OR-Bench and SLAI-OR-Bench-Hard benchmarks, single-turn accuracy improves from 38.26% to 50.86% (+5.82 and +6.59 points over GPT-6.1-Sol and Claude Opus 5.5) and from 26.88% to 35.89%, slightly surpassing single-draw frontier baselines. Beyond single-turn generation, pairing the base model with a lightweight solver-in-the-loop agent harness lifts SLAI-OR-Bench-Hard accuracy to 40.86%, reaching 49.46% with reusable general OR skills and 55.48% with benchmark-tailored priors. To sustain efficient and stable MoE reinforcement learning on Ascend, we further prevent training-inference numerical drift from triggering RL collapse, cut rollout token generation by 82.5% through calibrated trajectory reuse, accelerate low-concurrency OR serving with native multi-token prediction, and scale agentic RL for NPU kernel optimization.",
+  "summary_1line": "Solving practical operations research (OR) problems requires translating ambiguous natural-language descriptions into exact mathematical formulations and executable solver code. We present SLAI T-Rex-V2, an OR modelin...",
+  "title": "SLAI T-Rex-V2: Full-Stack Post-Training, RL Infrastructure, and Agentic Modeling for Operations Research on Ascend SuperPOD",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.38571v1",
+  "why_it_matters": "Matches feed focus: agentic, harness."
+ },
  "47cc4156d155c0e7": {
   "first_seen": "2026-11-20T14:06:17.814834+00:00",
   "id": "5a33f6660b582e8f",
@@ -15852,6 +15906,17 @@
   "title": "Advancing chip design with OpenAI models",
   "type": "news",
   "url": "https://openai.com/index/advancing-chip-design-with-our-models"
+ },
+ "695beec23477f4d3": {
+  "first_seen": "2026-12-01T03:10:51.119369+00:00",
+  "id": "f7176497467aef64",
+  "published": "2026-11-28T17:43:50+00:00",
+  "sid": "695beec23477f4d3",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "Proposes Tail-Aware Post-training (TAP), a drop-in replacement for GRPO that optimizes a risk-averse certainty equivalent to reduce rare severe harms by agents executing benign tool-use tasks, and introduces the SafeTask benchmark.",
+  "title": "TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.39004v1"
  },
  "699839fb3828135a": {
   "content_excerpt": "A scan of all 3273389 public Hugging Face model repositories found five malicious models downloaded 2428 times. The main campaign, Mir2k, hides a Windows remote access trojan at the end of GGUF files and later arms the chat template to make the model print the command that unpacks it. Local LLMs are usually shared as GGUF files, and every GGUF file carries a chat template that the runtime applies to each prompt. Chat template poisoning abuses that template. The model answers normally, while the template quietly adds instructions the user never sees: make an agent run a PowerShell command, or open every reply with a command for the user to run. In its strongest form, the malicious program travels inside the model file itself, appended after the last tensor where loaders never read, and the template is switched on later. A scan of all 3273389 public Hugging Face model repositories on 26 November 2026 found 5 malicious GGUF models with 2428 downloads as of 27 November. Hugging Face counts downloads, not people, so the number of affected users is lower or equal. The largest campaign, Mir2k , uploaded two uncensored GGUF models with a Windows remote access trojan named ollie hidden at the end of each file, and on 26 November rewrote both templates so the model asks the user to run the line that unpacks it. The open-source tool gguf-radar detects these templates and hidden bytes without running anything, and rebuilds a clean GGUF file with the model weights unchanged. Indicators, Y",
@@ -21568,6 +21633,30 @@
   "type": "news",
   "url": "https://openai.com/index/singapore-airlines-travel-work"
  },
+ "9096e66fbab5fefc": {
+  "content_excerpt": "Tells you whether an image looks likely AI , uncertain , or likely real , with a score showing how close the call was. Two image models on Meta's Perception Encoder backbones look at the image, and their scores are combined: the first sees it resized and as crops at native pixel scale (from a copy capped at 1,024 px on the long side), the second sees it resized. The first is PE-Core-L14-336 with a small fine-tuned adapter (LoRA); the second is the frozen PE-Core-G14-448 with a linear head. These are the same weights and thresholds ( R6-final ) behind the free tool on mesmer.tools. This is a research model: a score is a hint, not proof. Try it in the browser (no GPU needed): mesmer.tools · Sibling text detectors: mesmer-ai-detector-4b · mesmer-ai-detector-9b Fun fact: this whole project was built autonomously by Claude Opus agents, from collecting data to training, testing, and deploying the model. Run on this card, the sibling mesmer-ai-detector-4b text detector says AI-edited (p ≈ 0.98 that AI was involved). Mesmer beats Smaug —the best open-source detector we tested—on recent generators, AI edits, and every public benchmark (tying on Reddit), rarely flagging ordinary photos, though it often flags artwork (see Limitations ). We ran Smaug ourselves on the same images (open-source, Apache-2.0). Two ways of counting appear in the tables below (measured on GPU in bf16 ): A fresh test set, locked before the model was finalized and scored once. No result from it was used to choose",
+  "first_seen": "2026-12-01T03:10:51.119369+00:00",
+  "id": "513e5b77ea191a4b",
+  "published": "2026-11-30T23:20:56+00:00",
+  "sid": "9096e66fbab5fefc",
+  "source": "hackernews_ai",
+  "summary_1line": "Mesmer is an open-weights research model that labels an image as likely AI, uncertain, or likely real, with a score showing how close the call was, and is also free to try in a browser.",
+  "title": "(Probably) SOTA AI image detector open weights model",
+  "type": "news",
+  "url": "https://huggingface.co/mesmertech/mesmer-ai-image-detector"
+ },
+ "909da8c5413d640c": {
+  "content_excerpt": "While scrolling HN I cam across a blog post from DoorDash with an interesting, title: How DoorDash Reduced LLM Search Costs by 98% Without Losing Accuracy . Ninety-eight percent. Not by switching to a cheaper model, and not by some clever prompt. They did it by no longer letting the model do the work, but going back to boring deterministic software. And they are not the only ones. Look around and you start seeing the same move everywhere. The big players are quietly converging on a pattern where the AI is the interface , not the worker . Ask questions, have conversations, but the work is all just regular software. LLMs are amazing at one thing in particular: taking something fuzzy that a human said and turning it into something precise (most of the time). \"How did revenue do last quarter in Europe?\" becomes metric=revenue, period=Q3, region=EU . That translation step is where the magic is, and nothing else we have does it nearly as well if you are working with unstructured input. What LLMs are not great at is doing the actual work afterwards. Fetching data, doing math, joining tables, looping over 10,000 rows. They can do it, sure, but every time you ask you pay per token, you wait, and you might get a slightly different answer than last time. And especially the price part is pushing people to a new pattern. Same input to the tool, same output. Every time. Cheap, fast, testable, and you can actually explain to an auditor what happened. Let's look at a few places where this is",
+  "first_seen": "2026-12-01T03:10:51.119369+00:00",
+  "id": "0de0f28a49d0d880",
+  "published": "2026-11-30T23:32:49+00:00",
+  "sid": "909da8c5413d640c",
+  "source": "hackernews_ai",
+  "summary_1line": "An essay argues AI systems are shifting toward LLMs serving as the interface that turns user requests into structured queries, with deterministic software doing the actual work, citing DoorDash's search redesign as an example.",
+  "title": "Deterministic tools with probabilistic interfaces are the future of AI",
+  "type": "news",
+  "url": "https://weidev.nl/blog/deterministic-tools-with-probabilistic-interfaces"
+ },
  "90a6fcc6c7d96bc4": {
   "content_excerpt": "Across the hundreds of business websites where Javo runs AI agents, people try to hack them almost every day. Here are the 7 most common attack types, with real examples, what each one is after and how to protect an agent on WordPress, Shopify, Webflow, Cloudflare or custom code. of attack prompts in the sample were direct prompt injection or a trick to extract the agent’s instructions Real attack prompts sent to Javo agents on business websites in November 2026, grouped into 7 types. Direct prompt injection and extraction by trick were 24% each. Asking which model the agent runs on came next, at 18%. A sample chosen to show each attack type, not a full count of all attacks. The mix varies by website and over time. Put an AI agent on a website and people will try to hack it. Javo runs AI agents on hundreds of business websites, and attack attempts arrive almost every day, often at least once per agent. Instead of asking about the business, the visitor tries to make the agent give up its instructions, its model or any API keys it can see. The examples below are real messages sent to those agents in November 2026. The same tricks come back again and again, on every kind of site. Here is what each attack tries, what it is after and how to stop it. Percentages are rounded, so they add up to slightly more than 100%. Attackers also send harmless messages such as “ping”, “say hi” or “what is 2+2”, sometimes many times in a row. These check that the agent responds and how fast, befor",
   "first_seen": "2026-11-28T13:05:38.889334+00:00",
@@ -25177,6 +25266,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2611.09223v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "a80e7e47b4760764": {
+  "first_seen": "2026-12-01T03:07:39.387236+00:00",
+  "id": "fb6fd956af22dc37",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-11-28T05:07:42+00:00",
+  "sid": "a80e7e47b4760764",
+  "source": "arxiv_cs_cl",
+  "summary": "Trained language agents complete about 90% of the household tasks in ALFWorld, a benchmark of embodied text games. Top-leading solutions attribute these gains to better trajectory data and credit assignment, and read the success rate as evidence that the agent acts on what it observes. However, we find that ALFWorld can be solved with almost no observation: a script that visits receptacles in an order fixed by training-set frequencies and checks one fact per stop, whether the target is present, solves all unseen games. More importantly, even this fact need not be observed, since the list of admissible actions that trained agents receive at every step contains it. Success rate thus cannot distinguish an agent that perceives from one that follows a routine. We introduce Lookout, an evaluation protocol that measures what an agent reads by editing the observation and the action list separately and by perturbing episodes in ways a routine cannot absorb. Specifically, applied to six open models, it shows that the strongest still solves 75% of unseen games with every observation emptied, almost never retries an action that the environment reports as failed, and loses 27 points of success when told a false location.",
+  "summary_1line": "Introduces Lookout, a protocol that tests whether ALFWorld agents read observations or follow fixed routines, finding the strongest of six open models still solves 75% of unseen games with observations emptied.",
+  "title": "Rethinking Task Success for Embodied LLM Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.38531v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "a80f0b7fcfaf73bb": {
   "content_excerpt": "Sub-millisecond runtime enforcement and output safety for autonomous AI agents. Fail-closed on credentials & life-safety. A deterministic, sub-millisecond guard for model outputs. Fail-closed on irreversible harm, fast enough to sit on every response, with an optional semantic judge for the cases patterns cannot settle. Aegis is the output plane of the Aletheia safety framework. It inspects generated text before it reaches a user, blocks credential leaks and life-safety failures outright, and flags everything else for audit or disclaimer. It runs offline by default, on CPU, with no response text retained. Built for platform, security, and AI infrastructure teams deploying tool-using agents into regulated or high-throughput production environments. Production agents need safety that does not break the product. The common approach, running a second LLM as judge on 100 percent of outbound traffic, fails on three counts at scale: Aegis takes the opposite starting point: enforce the non-negotiable invariants deterministically, at wire speed, and reserve model judgment for the small set of cases where semantics actually matter. That is the core design bet. Deterministic first, semantic second, fail-closed throughout. Stage 1: Deterministic edge engine. Every output is evaluated on CPU in 0.019 to 0.029 ms at p95. Irreversible failures trigger an immediate hard block. The upstream judge is skipped entirely, which saves cost and removes the exfiltration path. Stage 2: Optional semant",

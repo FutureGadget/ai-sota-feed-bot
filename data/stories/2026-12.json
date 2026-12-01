@@ -1,14 +1,35 @@
 {
+ "0429edba5abce750": {
+  "content_excerpt": "Dmitry Kudryavtsev recently wrote up his self-hosted software development factory . He runs a Proxmox box with one VM per project, Forgejo issues that start Claude Code sessions, Semaphore for deploys, and a secrets proxy so the agents never see an API key. I read about it on the hacker news front page and I thought I would write how I do it just so that others are also encouraged to write theirs. I've been running something with the same goal for about three months: agents doing most of the typing/coding while I review and decide. I made nearly every decision the other way round compared to Dmitry. He moved the agents off his laptop and into isolated VMs. I kept the agents on my desktop and moved the heavy commands they run onto a pile of old PCs. This post covers what that looks like, why I chose it, and where his design is better than mine. My laptop or phone now act as remote terminals only and that is why working on an Ipad is just fine in on some days. The project behind all this is an open source Go CMS , plus a larger Go and Vue SaaS app. Both have big test suites, and one of them has a generated GraphQL file that takes about 6.4 GB of RAM to compile. This bottleneck shaped everything and why I chose this setup Runs the agent harness, the terminal multiplexer, Postgres for local dev, a local Ollama for small jobs, and about twenty systemd timers I use Pi harness, Herdr for multiplexing, Tailscale for network, systemd mostly, Github for code as it is open source and I ",
+  "first_seen": "2026-12-01T03:07:39.387236+00:00",
+  "id": "32ff9a184a5d6081",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-01T01:25:26+00:00",
+  "sid": "0429edba5abce750",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer describes running an AI coding agent setup that keeps agents on a desktop while offloading heavy test and build commands to six spare home PCs on a Tailscale network.",
+  "title": "I self-host my agent factory",
+  "type": "news",
+  "url": "https://ajaychavda.com/blog/offload-the-commands-not-the-agents",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "5f35e2ff1ee627b2": {
   "first_seen": "2026-12-01T01:09:51.116985+00:00",
   "id": "f08e6e68fb416096",
+  "matched_topics": [
+   "codex"
+  ],
   "published": "2026-12-01T00:15:46+00:00",
   "sid": "5f35e2ff1ee627b2",
   "source": "openai_codex_releases",
+  "summary": "Release 0.174.0-alpha.11",
   "summary_1line": "Release 0.174.0-alpha.11",
   "title": "codex rust-v0.174.0-alpha.11",
   "type": "release",
-  "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.11"
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.11",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "6e8d518d10f8110d": {
   "first_seen": "2026-12-01T01:06:57.081508+00:00",
@@ -83,5 +104,33 @@
   "type": "news",
   "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "d02f88447adf3203": {
+  "content_excerpt": "TL;DR. Improving AI systems through recursive self-improvement (RSI) is bottlenecked by evaluation: agents spend 60% to 95% of their wall-clock time waiting for GPU tests to finish. Today, testing even a one-line code change in a GPU engine like vLLM requires killing the process and booting the entire system from scratch, waiting several minutes to reload model weights and re-initialize the GPUs before a single test prompt can run. We introduce RSIBox , a runtime sandbox and execution environment that makes GPU systems live-editable . Instead of restarting the engine on every edit, RSIBox keeps the heavy GPU state alive inside a fault-isolated sandbox, hot-reloads only the small piece of the system that the edit actually changed, and rolls back or recovers from broken edits without losing warm GPU state. Paired with rapid targeted testing, RSIBox shrinks the time to test an edit in vLLM from 228 s to 2.4 s ( up tp 95x faster ), lets an agent reach a 6-hour vLLM optimization target 2.3x sooner , and generalizes across six major AI engines ( vLLM , SGLang , Megatron-LM , FastVideo , veRL , and Miles ) to deliver up to 1.52x end-to-end workload speedups with near-zero cold restarts. Imagine you are a developer sitting at your keyboard fixing a bug or tuning a kernel in an AI engine. You tweak a few lines of code, run a quick check to see whether it helps, and either keep the change or revert and try something else. As a project grows larger, however, evaluating even a single lin",
+  "first_seen": "2026-12-01T03:07:39.387236+00:00",
+  "id": "7ee9b7dffade6ebc",
+  "published": "2026-12-01T00:05:46+00:00",
+  "sid": "d02f88447adf3203",
+  "source": "hackernews_ai",
+  "summary_1line": "RSIBox is a runtime sandbox that keeps GPU engine state alive and hot-reloads only edited code, cutting the time to test a vLLM edit from 228 s to 2.4 s across six AI engines.",
+  "title": "RSIBox: Towards Live-Editable LLM Infra for RSI",
+  "type": "news",
+  "url": "https://haoailab.com/blogs/rsibox"
+ },
+ "f2dabf227b4dd906": {
+  "content_excerpt": "The zero-dependency runtime seatbelt, loop killer, and human-approval gate for AI Agents. AgentGuard protects production AI agents from the quiet failures that dollar caps alone miss—stopping consecutive tool loops, duplicate retries on timeouts, unverified side effects, and unapproved irreversible actions. Aggregate Dollar-Velocity Caps ( max_spend_per_minute ): Stops rapid spend bleed (e.g., ten $2 calls in 60 seconds) even when every single action is under max_spend . Strict Tool Allowlisting ( allowed_tools ): Eliminates keyword whack-a-mole by blocking any tool not explicitly allowlisted. Dry-Run / Shadow Preview Mode ( dry_run=True ): Simulates full agent workflows through every policy check and outputs a projected spend receipt ( get_dry_run_summary() ) before committing real side effects. Consecutive Tool-Loop Detection ( max_consecutive_repeats ): Halts runs when an agent calls the same tool repeatedly—even if arguments change slightly or calls are spaced out. Human-in-the-Loop Approval Gate ( require_approval_for ): Pauses execution on irreversible actions ( send , pay , delete ) until a human approves via callback or webhook. Duplicate-Action Prevention (Idempotency): Automatically hashes (action, args, kwargs) to block double-charges and duplicate emails after API timeouts. Verify-After-Act ( verify_fn ): Runs a lightweight post-execution check to catch silent failures when an agent reports success without the real-world effect occurring. Two-Phase Variable Cost A",
+  "first_seen": "2026-12-01T03:07:39.387236+00:00",
+  "id": "e8e6fdd5b0149a35",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-01T02:49:30+00:00",
+  "sid": "f2dabf227b4dd906",
+  "source": "hackernews_ai",
+  "summary_1line": "A zero-dependency Python runtime guard for AI agents that enforces spend-rate caps, tool allowlisting, loop detection, idempotency, dry-run previews, and human approval for irreversible actions like send, pay, or delete.",
+  "title": "AgentGuard – Zero-dependency loop and spend guardrails for AI agents",
+  "type": "news",
+  "url": "https://github.com/nemor1-bit/agentguard",
+  "why_it_matters": "Matches feed focus: agent."
  }
 }
