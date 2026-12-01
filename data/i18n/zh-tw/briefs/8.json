@@ -9,6 +9,16 @@
   "brief_source": "1dfd4359d4627e48",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "8a7311d1a47a0b3c": {
+  "brief": "NVIDIA 發表開源組合 Aerial Sense，內含軟體、開發工具、資料集與範例應用，讓開發者能從 5G 及未來 6G 訊號中偵測、追蹤與定位物體，不需專用雷達硬體。該公司表示，搭配 Neural MTI 等 AI 技術，偵測準確度最高可達未加速的感測與通訊整合方法的 1.4 倍。Booz Allen 正在 10 處政府現場據點試行共用 AI-RAN 基礎設施，DeepSig、Unikie、WNC 與 VIAVI 也分別在開放 dApps、干擾偵測、天線層級感測與測試方案上參與。在 AEG Dignity Health Sports Park，T-Mobile、Nokia 與 Vaidio 的試點部署利用 NVIDIA Aerial RAN Computer 管理停車，Serve Robotics 的連網機器人也在同一平台上與球迷互動。",
+  "brief_source": "7c2a4e02b78a9681",
+  "written_at": "2026-12-01T11:10:48.688442+00:00"
+ },
+ "8edc021ed3b536e5": {
+  "brief": "衛星資料可協助偵測野火、監測農作物與因應災害，但要將觀測結果轉為可行動的洞察，往往需要數小時甚至數天。NVIDIA 推出開源工具包 GeoNeMo，讓開發者建構地理空間基礎模型與代理，加速地面與軌道環境中的衛星資料分析。工具包包含代理技能與工具、用於地理空間與雷達處理的 NVIDIA cuGeo 和 cuRF 等加速函式庫、參考設計，以及可將基礎模型調整至特定地理空間 AI 任務的調校工具。AWS 正評估在其雲端技術上部署 GeoNeMo，Esri 與 NVIDIA 共同開發加速的地理空間與 GeoAI 系統，Cesium、Leidos、MITRE、NCSA 和 Planet Labs PBC 則在探索以 GeoNeMo 打造代理，進行 GPU 加速的衛星資料工作流程。",
+  "brief_source": "f23c137340d253ad",
+  "written_at": "2026-12-01T11:10:48.688442+00:00"
+ },
  "8f8e5493b6b64a5c": {
   "brief": "vLLM v0.34.0 推出新的後綴解碼（suffix decoding）實作，推測器完全在 Model Runner V2（MRV2）的 GPU 上執行，支援非同步排程，且不再依賴 Arctic Inference 套件。搭配自適應驗證，在所有測試的並行度下都優於舊實作：最多 64 個並行請求時離線吞吐量高出 1.05–1.22 倍，128–256 個並行請求時高出 1.19–1.33 倍。高負載下仍比不使用推測解碼更快，舊實作則反而落後。此方法不需要草稿模型，而是在請求本身的提示詞與輸出，以及先前請求的回應中，尋找剛生成文字的最長重複出現位置，再依各個後續 token 的出現次數提出候選內容，適合代理迴圈、程式碼編輯、RL rollout、結構化 JSON 等輸出重複性高的情境。舊版在 CPU 上呼叫 Arctic Inference 的後綴樹，每步都需將最新取樣的 token 傳回主機端，因此只能在關閉非同步排程的 V1 model runner 上執行；V1 在 v0.34.0 移除後，便需要原生於 GPU 的設計。",
   "brief_source": "dd5d23061a144dac",
