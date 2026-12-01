@@ -728,7 +728,15 @@ export function readBriefLedger() {
 // request that starts before the retained files must fall back to the run
 // pool (which has the longer first_seen history) instead of returning a
 // partial range.
-function ledgerCoversWindow(ledger, from, to) {
+//
+// A day after the newest file is different. The first build of a UTC day
+// writes that day's file, so until a build has run on that day nothing has
+// been admitted to it and the run pool has nothing newer either. Falling back
+// there swapped the whole default Brief for a different card set, mostly
+// untranslated in every localized edition, from 00:00 UTC until the first
+// build of the day was deployed. Once a build has run on a missing day, the
+// missing file is a failed write and the run pool is the fallback.
+function ledgerCoversWindow(ledger, from, to, latestRunAt) {
   if (!ledger || !Array.isArray(ledger.files) || !ledger.files.length) return false;
   const dates = ledger.files
     .map((name) => String(name).replace(/\.json$/, ''))
@@ -741,11 +749,17 @@ function ledgerCoversWindow(ledger, from, to) {
   const fromDate = from ? String(from).slice(0, 10) : start;
   const toDate = to ? String(to).slice(0, 10) : end;
   if (fromDate < start || fromDate > end) return false;
-  if (toDate < start || toDate > end) return false;
+  if (toDate < start) return false;
   if (fromDate > toDate) return false;
-  // Every day in the requested span must exist. A missing day (failed write,
-  // pruned file) would otherwise serve a partial arrival window silently.
-  const last = new Date(`${toDate}T00:00:00Z`);
+  if (toDate > end) {
+    const firstUnwritten = new Date(`${end}T00:00:00Z`);
+    firstUnwritten.setUTCDate(firstUnwritten.getUTCDate() + 1);
+    const latestRun = parseDateMaybe(latestRunAt);
+    if (!latestRun || latestRun >= firstUnwritten) return false;
+  }
+  // Every written day in the requested span must exist. A missing day (failed
+  // write, pruned file) would otherwise serve a partial arrival window silently.
+  const last = new Date(`${toDate > end ? end : toDate}T00:00:00Z`);
   for (let day = new Date(`${fromDate}T00:00:00Z`); day <= last; day.setUTCDate(day.getUTCDate() + 1)) {
     if (!dateSet.has(day.toISOString().slice(0, 10))) return false;
   }
@@ -825,9 +839,10 @@ export async function GET(request) {
     // keeps that never won an edition), so the run snapshots are only needed
     // for the "updated X ago" timestamps.
     const ledger = windowMode === 'arrival' ? readBriefLedger() : null;
-    const usableLedger = ledgerCoversWindow(ledger, from, to) ? ledger : null;
+    const runIndex = ledger ? readRunIndexSummaries() : [];
+    const usableLedger = ledgerCoversWindow(ledger, from, to, runIndex[0]?.run_at) ? ledger : null;
     if (usableLedger) {
-      const runSummaries = filterRunsByDate(readRunIndexSummaries(), from, to).map((r) => ({
+      const runSummaries = filterRunsByDate(runIndex, from, to).map((r) => ({
         run_at: r.run_at,
         item_count: r.item_count ?? 0,
       }));

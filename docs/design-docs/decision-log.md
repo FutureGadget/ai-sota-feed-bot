@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-01 (The Brief stays on the ledger across the UTC day boundary)
+
+- **Decision:** `ledgerCoversWindow` accepts days after the newest ledger file while no build has run on them (the newest `runs_index.json` run is before the first missing day). Once a build has run on a missing day, the run pool is the fallback, as before. Interior gaps and ranges older than the ledger still fall back.
+- **Context / Problem:** The first build after 00:00 UTC writes that day's ledger file. Until it was deployed, every default 24h request failed the coverage check and was served from the run pool: a different card set, mostly untranslated in every localized edition. Replaying 2026-12-01 at 00:05 UTC gave 79 run-pool cards with 36 translated in Korean, against 62 ledger cards with 62 translated. Midnight UTC is 09:00 KST, an hour after the morning email.
+- **Rationale:** The ledger and the run pool come from the same builds, so before the day's first build the run pool holds nothing newer. A missing file only means lost data after a build has run on that day, which the newest run time shows.
+- **Impact:** `api/feed.js` (`ledgerCoversWindow` takes the newest run time; the Worker already preloads `processed/runs_index.json`), `tests/test_feed_ledger.mjs` (midnight and unwritten-day tests). Docs: `AGENTS.md`, `docs/product-specs/live-feed.md`.
+- **Rollback:** Revert the PR; the Brief falls back to the run pool at each UTC midnight again.
+
 ## 2026-11-29 (X posts are judged on their own text, and judged drops lose their lane seat)
 
 - **Decision:** The collector marks `x_watch` items `evidence_complete: true`. `editorial_judge` judges such an item whatever its length, never fetches its page, and reuses its stored judgment. `judge_gate.slot_overrides.practitioner_posts: true` keeps a judged `drop` out of the X posts lane.
