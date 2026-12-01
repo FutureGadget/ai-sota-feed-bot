@@ -1,7 +1,7 @@
 {
   "slug": "weight-space-programming",
-  "generated_at": "2026-11-26T00:30:00Z",
-  "covers_last_updated": "2026-11-24T17:43:09+00:00",
+  "generated_at": "2026-12-01T00:13:10Z",
+  "covers_last_updated": "2026-11-27T18:03:35+00:00",
   "covers_member_sids": [
     "3f5db491bb6150c6",
     "66afd15d3cc82624",
@@ -9,11 +9,12 @@
     "6891036f2be78fdd",
     "442791943ea0bb14",
     "9f78cee464619905",
-    "d342a12713de08ee"
+    "d342a12713de08ee",
+    "eebde0512c3b995e"
   ],
-  "tldr": "An MIT report that a frontier LLM can write and read small neural network weights in one reply set off mid-November follow-ups: an open-source instruction set (W-ISA), a game-agent compilation paper, an independent replication, and value-edit and CLIP papers. On Nov 24, MBZUAI showed a Claude Opus 5.5-written transformer solving all of its test mazes for $19.",
-  "whats_new": "A Nov 24 arXiv paper reports Claude-family models, given only a 20k-parameter CIFAR-10 CNN's weights as text and no tools or data, repaired its 4-bit version from 60.4% to 77.95% accuracy, against 81.4% for the float network.",
-  "why_it_matters": "Weight-writing now covers repair as well as construction: an LLM reading raw weights recovered most of a quantization loss without data, and the same method can change a model's behavior with no training trail.",
+  "tldr": "An MIT report that a frontier LLM can write and read small neural network weights set off November follow-ups: an instruction set (W-ISA), a replication, and game-agent, value-edit and CLIP papers. On Nov 24, MBZUAI showed a Claude Opus 5.5-written transformer solving all its test mazes for $19, and a second paper used weight edits to repair a 4-bit CNN.",
+  "whats_new": "A Nov 27 paper introduces WEBench, 210 small-network tasks across 56 families: GPT-6-Astra passed 83% of scored instances, failing mostly where the answer depends on training data it never saw.",
+  "why_it_matters": "The method now has a benchmark and a known failure boundary: LLM-written weights work when the function can be derived from rules, and break when it must be learned from data.",
   "beats": [
     {
       "kicker": "TOOLING",
@@ -53,23 +54,33 @@
       ]
     },
     {
-      "kicker": "NOW",
-      "tone": "now",
+      "kicker": "REPAIR",
+      "tone": "rising",
       "headline": "Tool-free weight edits repair a 4-bit CNN to 77.95% accuracy",
       "summary": "The best Claude-family model closed most of the gap between a 60.4% naive 4-bit CNN and its 81.4% float original, using only the weights as text.",
       "sids": [
         "d342a12713de08ee"
       ]
+    },
+    {
+      "kicker": "NOW",
+      "tone": "now",
+      "headline": "WEBench maps the limits: 83% pass rate across 210 small-network tasks",
+      "summary": "GPT-6-Astra's failures cluster on tasks whose answers depend on training data the writer never saw.",
+      "sids": [
+        "eebde0512c3b995e"
+      ]
     }
   ],
   "open_questions": [
     "Does weight-space programming work beyond small networks, on production-scale LLM layers?",
+    "Do other models match GPT-6-Astra's 83% WEBench pass rate, and does the training-data failure pattern hold for them?",
     "Does the MBZUAI maze result hold on tasks other than mazes, and has anyone reproduced it?",
     "Does LLM-driven quantization repair scale past a 20k-parameter CNN, and how does it compare with data-driven quantization-aware methods?",
     "Can weight-space edits be detected by inspecting a served checkpoint?",
     "Does W-ISA gain adoption or a reference implementation from a major lab?"
   ],
-  "take_for_builders": "Treat LLM-written weights as a research option for small, verifiable models only; keep your standard quantization pipeline. Add checkpoint hashing and behavior regression evals now, since direct weight edits leave no training trail.",
+  "take_for_builders": "Use LLM-written weights only for small models whose behavior follows from known rules, and keep trained models for anything data-dependent. Add checkpoint hashing and behavior regression evals, since direct weight edits leave no training trail.",
   "day_captions": {
     "3f5db491bb6150c6": "First open-source attempt to formalize weight writing as an instruction set.",
     "66afd15d3cc82624": "Tested whether compiled agents generalize to unseen levels, renderings and start states.",
@@ -77,6 +88,7 @@
     "6891036f2be78fdd": "Moved the technique from capability edits to value edits, testing a pledge-versus-benefit trade-off.",
     "442791943ea0bb14": "Applied weight editing to CLIP-style retrieval with a closed-form recipe, not LLM-authored weights.",
     "9f78cee464619905": "First cost and success figures: a written transformer beat its author model's direct answers.",
-    "d342a12713de08ee": "Extended the method from building networks to repairing one, recovering most of a 4-bit quantization loss without data."
+    "d342a12713de08ee": "Extended the method from building networks to repairing one, recovering most of a 4-bit quantization loss without data.",
+    "eebde0512c3b995e": "First shared benchmark for the method, and the first to locate where it fails: tasks that need unseen training data."
   }
 }

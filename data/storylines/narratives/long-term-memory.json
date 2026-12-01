@@ -1,37 +1,21 @@
 {
   "slug": "long-term-memory",
-  "generated_at": "2026-11-30T00:12:12+00:00",
+  "generated_at": "2026-12-01T00:13:10+00:00",
   "covers_last_updated": "2026-11-29T18:10:18+00:00",
   "covers_member_sids": [
-    "c02384b58f1bad50",
     "7e22bab1b14da71f",
     "f48f97340f1b60b5",
     "e5715f39ebf46303",
     "ef546c630dcfa6ac"
   ],
-  "tldr": "In early November, MemSeal (Nov 9) framed agent memory as a provenance problem, and MIGRO (Nov 11) proposed a memory store that survives a model swap. A Nov 12 paper then modelled dialogue memory on characters' mental states instead of passive semantic recall.",
-  "whats_new": "A Nov 29 Show HN tests Mnemonic Proxy as long-term memory for a 32K-context local agent, after a Nov 23 paper reported 73.1% vs 36.2% on a LongMemEval-based benchmark from separately distilled 3B memory and retrieval policies.",
-  "why_it_matters": "Long-term memory is splitting into a separate layer: small dedicated write and retrieval models, stores decoupled from the answering model, and proxies that bolt memory onto short-context local agents.",
-  "take_for_builders": "Keep your memory store and retrieval policy independent of the answering model so you can swap models without losing history, and benchmark a small dedicated retrieval model against your current one on your own traces before adopting the 73.1% claim.",
-  "status": {
-    "state": "Developing",
-    "tone": "rising",
-    "changed": "2026-11-29",
-    "detail": "Mostly unreplicated arXiv preprints plus two Show HN projects; the only hard number is the Nov 23 LongMemEval-based result."
-  },
+  "tldr": "This is a topic thread of separate works, not one event. In mid-November, MIGRO (Nov 11) proposed a memory store that survives a model swap, and a Nov 12 paper modelled dialogue memory on characters' mental states instead of passive semantic recall.",
+  "whats_new": "A Nov 29 post tests Mnemonic Proxy as long-term memory for a 32K-context local agent, after a Nov 23 paper reported 73.1% vs 36.2% on a LongMemEval-based benchmark from separately distilled 3B memory and retrieval policies.",
+  "why_it_matters": "Long-term memory is splitting into a separate layer: small dedicated write and retrieval models, stores decoupled from the answering model, and proxies that add memory to short-context local agents.",
+  "take_for_builders": "Keep your memory store and retrieval policy independent of the answering model so you can swap models without losing history, and benchmark a small dedicated retrieval model on your own traces before relying on the 73.1% claim.",
   "beats": [
     {
-      "kicker": "TRUST",
-      "tone": "launch",
-      "headline": "MemSeal frames agent memory as a provenance problem",
-      "summary": "A Show HN project on containing what a stored memory may influence.",
-      "sids": [
-        "c02384b58f1bad50"
-      ]
-    },
-    {
       "kicker": "DECOUPLING",
-      "tone": "rising",
+      "tone": "launch",
       "headline": "Memory that outlives the model, and memory of mental states",
       "summary": "MIGRO keeps retrieval and revisions usable across model versions; a dialogue paper stores relationship state, not just facts.",
       "sids": [
@@ -61,11 +45,9 @@
   "open_questions": [
     "Does the 73.1% LongMemEval-based result hold on the standard LongMemEval split and with a different answer generator?",
     "Does MIGRO show retrieval quality staying flat after an actual model swap?",
-    "Does the Mnemonic Proxy write-up report recall numbers, or only qualitative behavior?",
-    "Does MemSeal publish a threat model showing what its provenance containment blocks?"
+    "Does the Mnemonic Proxy write-up report recall numbers, or only qualitative behavior?"
   ],
   "day_captions": {
-    "c02384b58f1bad50": "Adds the trust angle: where a memory came from and what it can affect.",
     "7e22bab1b14da71f": "Makes memory portable across model upgrades instead of tied to one model.",
     "f48f97340f1b60b5": "Extends memory from facts to evolving relationship state in dialogue.",
     "e5715f39ebf46303": "First hard number in the thread: 73.1% vs 36.2% without joint training.",

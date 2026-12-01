@@ -1,0 +1,43 @@
+{
+  "slug": "blind-spots",
+  "generated_at": "2026-12-01T00:14:00Z",
+  "covers_last_updated": "2026-11-30T17:30:00+00:00",
+  "covers_member_sids": ["053b88b703e2d43d", "ab5bcea7ed94a195", "d62724b66bea12e5"],
+  "tldr": "This is a loose topic thread, not one event: three unrelated pieces share the phrase \"blind spots\". It started with a robotics perception paper on Nov 17, and a Nov 22 study found coding agents leave broken consumer code after edits that benchmark tests never catch.",
+  "whats_new": "GitHub says Copilot code review now runs multiple independent AI reviewers to catch more bugs with less noise, trading detection against false positives and latency.",
+  "why_it_matters": "Two of the three items say the same thing about coding agents: one pass, whether an agent's edit or a single reviewer, misses defects that passing tests won't show.",
+  "beats": [
+    {
+      "kicker": "ADJACENT",
+      "tone": "neutral",
+      "headline": "Perception paper probes the planner to find which missed objects matter",
+      "summary": "Robotics and driving research; it shares only the phrase with the coding items.",
+      "sids": ["053b88b703e2d43d"]
+    },
+    {
+      "kicker": "FAILURE MODE",
+      "tone": "turn",
+      "headline": "Coding agents leave dependent code broken, and benchmark tests miss it",
+      "summary": "Trajectories on DeepSWE, SWE-bench Verified and FeatureBench show edit-propagation omissions that the original tests do not detect.",
+      "sids": ["ab5bcea7ed94a195"]
+    },
+    {
+      "kicker": "NOW",
+      "tone": "now",
+      "headline": "GitHub runs several independent reviewers in Copilot code review",
+      "summary": "Vendor write-up on balancing bug catch against false positives and latency.",
+      "sids": ["d62724b66bea12e5"]
+    }
+  ],
+  "open_questions": [
+    "Does GitHub publish catch-rate or false-positive numbers for multi-reviewer Copilot code review?",
+    "Would multi-reviewer code review catch the edit-propagation defects the Nov 22 study found?",
+    "Do SWE-bench-style benchmarks add tests on consumer code to score propagation omissions?"
+  ],
+  "take_for_builders": "If your agent edits shared code, add tests that call each changed function's callers, and don't treat a passing benchmark suite as proof the edit is complete.",
+  "day_captions": {
+    "053b88b703e2d43d": "Opened the cluster from robotics perception; unrelated to coding agents.",
+    "ab5bcea7ed94a195": "Named the failure: agents skip dependent-code updates, and standard tests miss it.",
+    "d62724b66bea12e5": "A production answer from a vendor: several independent AI reviewers instead of one."
+  }
+}

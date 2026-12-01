@@ -1,24 +1,31 @@
 {
   "slug": "large-language",
-  "generated_at": "2026-11-29T00:12:22Z",
-  "covers_last_updated": "2026-11-26T16:59:24+00:00",
+  "generated_at": "2026-12-01T00:13:30Z",
+  "covers_last_updated": "2026-11-27T18:02:29+00:00",
   "covers_member_sids": [
+    "1eb45d5078fca72b",
     "ba175d39f9ba45a4",
     "2ffd7e8cb1f550c6",
+    "9a823f949628f234",
     "590316d609c0ce23",
     "39c256e968e0b09a",
     "4de03e96899a0073",
     "c259fdb087f2c077",
     "7223e80c757f1f59",
     "7f32f43e5847c550",
+    "4a7318bd3c25667f",
     "74b241bc7ba0b014",
     "adf21826c7462281",
+    "0b8b94ceaf35662d",
     "f4ab90dabd27acab",
-    "367ab28d69554f49"
+    "a577b44a420ece11",
+    "82d48975f1a90921",
+    "367ab28d69554f49",
+    "f53ad52d352b3d9e"
   ],
-  "tldr": "This is a research thread, not one event: 12 items from Nov 10 to Nov 26 on how LLMs build, hold and are tested on knowledge. One strand has agents building taxonomies, ontologies and knowledge graphs, with Netflix's Nov 13 observability graph as the production case; the other measures what models know, from Google's multimodal knowledge-agent benchmark to probes of factual recall and deception.",
-  "whats_new": "Nov 26: Dev-Mem, a Show HN tool, gives Claude Code, Cursor, Codex and OpenCode a local SQLite store of past decisions, failed approaches and constraints, injected into each new session and optionally shared via Git.",
-  "why_it_matters": "Agent context is moving from retrieved chunks to curated, structured knowledge (ontologies, graphs, decision logs), and the same weeks produced benchmarks for it, so platform teams now own both a knowledge store and the evals that check it.",
+  "tldr": "This is a research thread, not one event: 19 items from Nov 10 to Nov 27 on how LLM systems build, retrieve and are tested on knowledge. Agents building taxonomies, ontologies and graphs (with Netflix's observability graph as the production case) ran alongside knowledge benchmarks, GraphRAG retrieval papers and Dev-Mem, a decision memory for coding agents.",
+  "whats_new": "Nov 27: a RAG study finds one LLM relevance-judgment pass per retrieved document captures most of the gain of document assessment; repeated judgments, extra roles and answer voting add calls without reliable gains.",
+  "why_it_matters": "Agent context is shifting from raw chunks to curated stores (ontologies, knowledge graphs, decision logs), and the same weeks produced evidence that citations can misstate provenance and that extra RAG judge calls buy little, so retrieval cost and grounding checks are now platform work.",
   "beats": [
     {
       "kicker": "AGENTS BUILD KNOWLEDGE",
@@ -28,7 +35,6 @@
       "sids": [
         "ba175d39f9ba45a4",
         "4de03e96899a0073",
-        "c259fdb087f2c077",
         "74b241bc7ba0b014"
       ]
     },
@@ -54,21 +60,38 @@
       ]
     },
     {
+      "kicker": "GRAPH RETRIEVAL",
+      "tone": "neutral",
+      "headline": "Knowledge-graph papers target GraphRAG integration, hop-chain retrieval and graph merges",
+      "summary": "GRACE diagnoses how GraphRAG uses evidence, SHREK scores hop-chains against HippoRAG 2, and other papers cover multimodal and temporal graph reasoning plus schema-aware RDF merges.",
+      "sids": [
+        "c259fdb087f2c077",
+        "4a7318bd3c25667f",
+        "0b8b94ceaf35662d",
+        "a577b44a420ece11",
+        "82d48975f1a90921"
+      ]
+    },
+    {
       "kicker": "REUSING KNOWLEDGE",
       "tone": "neutral",
-      "headline": "Stored knowledge feeds eval rubrics and grounded generation",
-      "summary": "Past evaluation cases become rubrics for LLM judges, and knowledge grounding guides an agentic poem-to-video pipeline.",
+      "headline": "Stored knowledge feeds eval rubrics, grounded generation and coding-agent memory",
+      "summary": "Past evaluation cases become judge rubrics, knowledge grounding guides poem-to-video planning, and Dev-Mem stores coding-agent decisions in local SQLite.",
       "sids": [
         "7223e80c757f1f59",
-        "adf21826c7462281"
+        "adf21826c7462281",
+        "367ab28d69554f49"
       ]
     },
     {
       "kicker": "NOW",
       "tone": "now",
-      "headline": "Dev-Mem gives coding agents a local decision memory",
+      "headline": "RAG papers question citation fidelity and the value of extra assessment calls",
+      "summary": "Citations can name sources the answer did not use, pixel-space compression targets the context-token bill, and a single relevance pass matches costlier assessment schemes.",
       "sids": [
-        "367ab28d69554f49"
+        "1eb45d5078fca72b",
+        "9a823f949628f234",
+        "f53ad52d352b3d9e"
       ]
     }
   ],
@@ -76,21 +99,29 @@
     "Does persistent agent memory like Dev-Mem get a measured effect on coding-agent task success, not just a demo?",
     "Does Netflix publish numbers on how much its knowledge graph shortens production investigations?",
     "Which agents and models score best on AutoOntologyBench and Google's Multimodal Knowledge Agent Benchmark, and does any team adopt either as a regression eval?",
-    "How do shared agent knowledge stores handle stale or contradicted entries once several engineers commit to them via Git?"
+    "Does the single-pass document-assessment result hold on production RAG corpora and with smaller judge models?",
+    "Does any RAG framework ship a check that a cited source actually shaped the answer, rather than only matching it?"
   ],
-  "take_for_builders": "If you give coding agents a persistent memory store such as Dev-Mem, review entries like code: it is injected into every session, so a stale \"failed approach\" or wrong constraint will steer each future run until someone deletes it.",
+  "take_for_builders": "If your RAG pipeline runs multiple relevance-judge passes, voting or extra reviewer roles per retrieved document, A/B it against a single judgment pass on your own eval set before paying for the extra calls.",
   "day_captions": {
+    "1eb45d5078fca72b": "OpticalRAG compresses retrieved documents in pixel space to cut the context-token cost of RAG.",
     "ba175d39f9ba45a4": "Tool-grounded agents with runtime-adaptive policies build taxonomies that later feed search and RAG.",
     "2ffd7e8cb1f550c6": "Google adds a benchmark for agents that answer from multimodal knowledge, the thread's first lab-published eval.",
+    "9a823f949628f234": "Measures RAG citations that misstate provenance, a failure standard citation verification cannot detect.",
     "590316d609c0ce23": "Knowledge Answer Divergence separates a model adopting a false correction from losing access to the true fact afterwards.",
     "39c256e968e0b09a": "The one production case: Netflix builds an ontology-driven knowledge graph so AI agents share a model of its operations.",
     "4de03e96899a0073": "Agentic knowledge engineering over omnimodal hypergraphs, framed as the step past chunk and graph RAG.",
     "c259fdb087f2c077": "Noise-aware generation for reasoning over multimodal knowledge graphs.",
     "7223e80c757f1f59": "Reuses past evaluation cases to generate query-specific rubrics for LLM judges.",
     "7f32f43e5847c550": "Tests label-free knowledge and persona directions as lie detectors at 70B scale, where cheap linear probes often fail to transfer.",
+    "4a7318bd3c25667f": "GRACE: a 4,028-question GraphRAG benchmark with controlled evidence interventions; its method lifts accuracy from 57.17% to 62.78%.",
     "74b241bc7ba0b014": "Adds the theme's first task-grounded benchmark for agents that build ontologies.",
     "adf21826c7462281": "PoVi: knowledge-grounded agentic planning beats single-call generation for poem-to-video.",
+    "0b8b94ceaf35662d": "INSPIRE forecasts links for newly appearing entities in temporal knowledge graphs on ICEWS and GDELT.",
     "f4ab90dabd27acab": "Curriculum-built literacy benchmark: frontier models score above 90%, smaller models fall well behind in Kiswahili versus English.",
-    "367ab28d69554f49": "Latest item: Dev-Mem gives coding agents a local SQLite store of decisions and failed approaches, optionally shared via Git."
+    "a577b44a420ece11": "Schema-aware three-way merge for RDF graphs flags conflicts only where SHACL cardinality bounds break.",
+    "82d48975f1a90921": "SHREK: a training-free retriever that scores knowledge-graph hop-chains, compared with HippoRAG 2 on seven datasets.",
+    "367ab28d69554f49": "Dev-Mem gives coding agents a local SQLite store of decisions and failed approaches, optionally shared via Git.",
+    "f53ad52d352b3d9e": "Latest item: one relevance-judgment pass per document captures most of the gain of RAG document assessment."
   }
 }

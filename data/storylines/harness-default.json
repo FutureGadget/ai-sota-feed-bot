@@ -1,12 +1,12 @@
 {
  "slug": "harness-default",
  "label": "Harness Default",
- "item_count": 6,
- "day_count": 5,
+ "item_count": 7,
+ "day_count": 6,
  "source_count": 4,
  "first_seen": "2026-11-20T00:00:00+00:00",
- "last_updated": "2026-11-29T12:55:00+00:00",
- "generated_at": "2026-11-30T00:12:18.997888+00:00",
+ "last_updated": "2026-11-30T16:08:43+00:00",
+ "generated_at": "2026-12-01T00:14:10.226180+00:00",
  "sources": [
   "arxiv_cs_ai",
   "hackernews_ai",
@@ -104,19 +104,35 @@
      "editor_note": "Puts a figure on the losses, near $1M, while noting the mechanism is unknown."
     }
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "items": [
+    {
+     "title": "DeepSeek Harness uploads session logs by default",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBHbVlCOTBqWkpSRE5ta0hrYXljSW0wd3pLT29UN1FHQ1BYTURBQWhINGJmZTROWnNIUjl1YVE2T2JEU0VTNVFsNU1DbFM4YjhMUm1YR0hsX3pMckFORHM3OWRBOWRKd254R0NXMXZXWEthOEpaNmtuVlJzOG1kalU?oc=5",
+     "source": "search_cn_open_weight_labs",
+     "type": "news",
+     "summary_1line": "DeepSeek Harness uploads session logs by default NeoTeo",
+     "why_it_matters": "Matches feed focus: harness.",
+     "sid": "e35318166ddb24fc",
+     "published": "2026-11-30T16:08:43+00:00",
+     "editor_note": "Names session logs as the uploaded data; adds no confirmation or fix."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "Agent harnesses became an optimization target in late November: Hugging Face's harness adapters (Nov 20) lifted a Qwen3.8-27B model on Terminal-Bench 2.1 from 39% to 55% pass@1 while halving tokens, and Delegent (Nov 24) cut frontier-model cost 67% by routing easy subtasks to a local model. Open-source harnesses Jcode and Hm followed.",
+  "tldr": "Agent harnesses became an optimization target in late November: Hugging Face's harness adapters (Nov 20) lifted Qwen3.8-27B on Terminal-Bench 2.1 from 39% to 55% pass@1, and Delegent (Nov 24) cut frontier-model cost 67% by routing easy subtasks to a local model. On Nov 29, reports tied DeepSeek Harness's default-on log upload to crypto wallet losses approaching $1 million.",
   "stale": false,
-  "whats_new": "Reports on Nov 29 tie DeepSeek Harness's default-on log upload to crypto wallet thefts approaching $1 million, though the mechanism, affected users and timeline are not given.",
+  "whats_new": "A Nov 30 report repeats that DeepSeek Harness uploads session logs by default; it adds no confirmed leak path, fix or DeepSeek response to the Nov 29 theft claims.",
   "why_it_matters": "The harness, not just the model, now sets agent pass rate, token cost and data exposure, and its defaults (what it logs and uploads) are part of your security surface.",
-  "take_for_builders": "Audit every coding-agent harness you run for telemetry and log-upload defaults, turn off uploads that can carry secrets or wallet keys, and keep credentials out of agent-readable files until DeepSeek explains the leak path.",
+  "take_for_builders": "Audit every coding-agent harness you run for telemetry and session-log upload defaults, turn off uploads that can carry secrets or wallet keys, and keep credentials out of agent-readable files until DeepSeek explains the leak path.",
   "status": {
    "state": "Security report · unconfirmed",
    "tone": "alert",
    "changed": "2026-11-29",
-   "detail": "Loss figures come from secondary reports; DeepSeek has not confirmed a mechanism or a fix in this thread."
+   "detail": "Default session-log upload is reported by three secondary outlets; the theft link, mechanism and any fix remain unconfirmed by DeepSeek in this thread."
   },
   "beats": [
    {
@@ -141,18 +157,27 @@
    },
    {
     "kicker": "THE TURN",
-    "tone": "alert",
+    "tone": "turn",
     "headline": "DeepSeek Harness default log upload linked to wallet thefts",
-    "summary": "Users tie default-on log uploads to crypto losses near $1M; no confirmed mechanism yet.",
+    "summary": "Users tie default-on log uploads to crypto losses near $1M; no confirmed mechanism.",
     "sids": [
      "9ca86b0a9e7a4204",
      "fb78c271e0382581"
     ]
+   },
+   {
+    "kicker": "NOW",
+    "tone": "now",
+    "headline": "Session-log upload default reported again, still no DeepSeek answer",
+    "summary": "A third outlet names session logs as the uploaded data; mechanism and fix remain unreported.",
+    "sids": [
+     "e35318166ddb24fc"
+    ]
    }
   ],
   "open_questions": [
-   "Does DeepSeek confirm that uploaded harness logs contained wallet keys, and change the default to off?",
-   "Which data fields does DeepSeek Harness upload by default, and to where?",
+   "Does DeepSeek confirm that uploaded session logs contained wallet keys, and change the default to off?",
+   "Which fields do DeepSeek Harness session logs include, and where are they sent?",
    "Do Hugging Face harness adapters transfer to harnesses other than Pi without retraining?",
    "Does Delegent's 67% cost cut hold outside Claude Code-based setups?"
   ],
@@ -161,6 +186,6 @@
     "status_update": true
    }
   },
-  "generated_at": "2026-11-30T00:12:12+00:00"
+  "generated_at": "2026-12-01T00:13:13Z"
  }
 }

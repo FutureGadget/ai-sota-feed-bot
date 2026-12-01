@@ -1,58 +1,57 @@
 {
   "slug": "policy-learning",
-  "generated_at": "2026-11-25T00:30:00+00:00",
-  "covers_last_updated": "2026-11-23T18:38:53+00:00",
+  "generated_at": "2026-12-01T00:13:01+00:00",
+  "covers_last_updated": "2026-11-27T18:10:08+00:00",
   "covers_member_sids": [
-    "7ae1983bc20b4540",
-    "4e7cf2bff5db16a6",
-    "9a1617ac0ac4ae2d",
     "3e8eb23833610c66",
-    "a49f8a5d1a19b958",
-    "567190b13cf55806"
+    "567190b13cf55806",
+    "85d3d058369ed192",
+    "0b65d991de4d9ef0"
   ],
-  "tldr": "This is a theme thread, not one event: six November items share the words \"policy learning\" or \"policy improvement\" across speech translation, multi-agent orchestration, robotics, and continual RL. Google's Gemini 4 Argon, framed partly around robot policy improvement, is the only product release in the set.",
-  "whats_new": "CO-GRAFT (Nov 23) swaps RL-trained and pre-RL policies role by role in Search-R1 agents and finds query generation accounts for at most 15% of the RL gain.",
-  "why_it_matters": "For agent builders, the useful strand is attribution: knowing which agent role RL actually improved tells you where to spend fine-tuning and eval effort.",
+  "tldr": "This is a theme thread, not one event: four November arXiv papers that share the phrase \"policy learning\" or \"policy improvement\" across continual RL, search agents, model routing, and game agents. It opened with a general continual-RL replay method and turned agent-specific with CO-GRAFT's role-level attribution of Search-R1's RL gains.",
+  "whats_new": "Two Nov 27 papers apply policy learning to LLM prompt routing, picking the best model per task from actively chosen pairwise preferences, and to visual game agents trained with step-level expert action supervision.",
+  "why_it_matters": "For agent builders, the useful strands are attribution and routing: knowing which agent role RL improved, and which model wins per task, tells you where to spend fine-tuning, eval, and labeling budget.",
   "beats": [
     {
-      "kicker": "EARLY PAPERS",
-      "tone": "launch",
-      "headline": "RL-style policy learning applied to speech translation and agent orchestration",
-      "summary": "Two arXiv papers treat a latency trade-off and an orchestrator's agent selection as learned policies.",
-      "sids": ["7ae1983bc20b4540", "4e7cf2bff5db16a6"]
-    },
-    {
-      "kicker": "RELEASE",
-      "tone": "rising",
-      "headline": "Google ships Gemini 4 Argon for robot control and policy improvement",
-      "sids": ["9a1617ac0ac4ae2d"]
-    },
-    {
       "kicker": "METHODS",
-      "tone": "neutral",
-      "headline": "Continual-RL replay and zero-shot advantage features",
-      "summary": "Two general RL methods papers with no agent-system deployment yet.",
-      "sids": ["3e8eb23833610c66", "a49f8a5d1a19b958"]
+      "tone": "launch",
+      "headline": "Continual-RL replay guided by policy improvement",
+      "summary": "A general RL methods paper with no agent-system deployment.",
+      "sids": [
+        "3e8eb23833610c66"
+      ]
+    },
+    {
+      "kicker": "ATTRIBUTION",
+      "tone": "turn",
+      "headline": "CO-GRAFT attributes search-agent RL gains to individual roles",
+      "summary": "Grafting RL-trained and pre-RL policies role by role shows query generation explains at most 15% of Search-R1's gain.",
+      "sids": [
+        "567190b13cf55806"
+      ]
     },
     {
       "kicker": "NOW",
       "tone": "now",
-      "headline": "CO-GRAFT attributes search-agent RL gains to individual roles",
-      "sids": ["567190b13cf55806"]
+      "headline": "Policy learning reaches prompt routing and keyboard-and-mouse game agents",
+      "summary": "One paper learns a per-task model router from active preference queries; another supervises game agents at the action step.",
+      "sids": [
+        "85d3d058369ed192",
+        "0b65d991de4d9ef0"
+      ]
     }
   ],
   "open_questions": [
     "Does CO-GRAFT's role-level attribution hold for agents beyond Search-R1?",
     "If query generation explains at most 15% of the gain, which role explains the rest?",
-    "Will any learned-orchestration method ship in an open-source agent framework?"
+    "How many pairwise preference labels does the active routing method need to match a fully labeled router on the three LLM benchmarks?",
+    "Will any of these policy-learning methods ship in an open-source agent or routing framework?"
   ],
-  "take_for_builders": "Before RL-tuning a whole search agent, ablate per role (query writing, reading, answering) to find which step the training actually improves.",
+  "take_for_builders": "Before RL-tuning a whole agent or hand-labeling a router, ablate per role and spend preference labels only on the task-model pairs where the ranking is still uncertain.",
   "day_captions": {
-    "7ae1983bc20b4540": "Opens the thread with policy learning for an LLM speech-translation latency trade-off.",
-    "4e7cf2bff5db16a6": "Brings the theme to multi-agent systems: a learned orchestrator choosing agents and their inputs.",
-    "9a1617ac0ac4ae2d": "The only product release: a Google model pitched at robot control and Real2Sim scene construction.",
-    "3e8eb23833610c66": "Adds a continual-RL angle: replay guided by policy improvement, not only knowledge retention.",
-    "a49f8a5d1a19b958": "Proposes reward-independent features for zero-shot policy improvement on control tasks.",
-    "567190b13cf55806": "First agent-specific attribution result: query generation caps at 15% of Search-R1's RL gain."
+    "3e8eb23833610c66": "Opens the thread with a continual-RL angle: replay guided by policy improvement, not only knowledge retention.",
+    "567190b13cf55806": "First agent-specific attribution result: query generation caps at 15% of Search-R1's RL gain.",
+    "85d3d058369ed192": "Brings the theme to model routing: active pairwise preference collection to pick the best model per task.",
+    "0b65d991de4d9ef0": "Extends it to visual game agents, replacing diluted offline imitation with step-level expert action supervision."
   }
 }

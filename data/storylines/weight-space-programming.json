@@ -1,12 +1,12 @@
 {
  "slug": "weight-space-programming",
  "label": "Weight-Space Programming",
- "item_count": 7,
- "day_count": 6,
+ "item_count": 8,
+ "day_count": 7,
  "source_count": 5,
  "first_seen": "2026-11-11T23:47:21+00:00",
- "last_updated": "2026-11-24T17:43:09+00:00",
- "generated_at": "2026-11-26T00:12:44.970528+00:00",
+ "last_updated": "2026-11-27T18:03:35+00:00",
+ "generated_at": "2026-12-01T00:14:10.226180+00:00",
  "sources": [
   "arxiv_cs_ai",
   "arxiv_cs_cl",
@@ -115,14 +115,30 @@
      "editor_note": "Extended the method from building networks to repairing one, recovering most of a 4-bit quantization loss without data."
     }
    ]
+  },
+  {
+   "date": "2026-11-27",
+   "items": [
+    {
+     "title": "Generalization, Explainability and Limitation of Weight-Space Programming",
+     "url": "http://arxiv.org/abs/2611.37841v1",
+     "source": "arxiv_cs_lg",
+     "type": "paper",
+     "summary_1line": "Introduces WEBench, a benchmark of 210 small-network tasks across 56 families, on which the model GPT-6-Astra passed 83% of scored instances, with failures concentrated where answers depend on unseen training data.",
+     "why_it_matters": "Matches feed focus: agentic, eval.",
+     "sid": "eebde0512c3b995e",
+     "published": "2026-11-27T18:03:35+00:00",
+     "editor_note": "First shared benchmark for the method, and the first to locate where it fails: tasks that need unseen training data."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "An MIT report that a frontier LLM can write and read small neural network weights in one reply set off mid-November follow-ups: an open-source instruction set (W-ISA), a game-agent compilation paper, an independent replication, and value-edit and CLIP papers. On Nov 24, MBZUAI showed a Claude Opus 5.5-written transformer solving all of its test mazes for $19.",
+  "tldr": "An MIT report that a frontier LLM can write and read small neural network weights set off November follow-ups: an instruction set (W-ISA), a replication, and game-agent, value-edit and CLIP papers. On Nov 24, MBZUAI showed a Claude Opus 5.5-written transformer solving all its test mazes for $19, and a second paper used weight edits to repair a 4-bit CNN.",
   "stale": false,
-  "whats_new": "A Nov 24 arXiv paper reports Claude-family models, given only a 20k-parameter CIFAR-10 CNN's weights as text and no tools or data, repaired its 4-bit version from 60.4% to 77.95% accuracy, against 81.4% for the float network.",
-  "why_it_matters": "Weight-writing now covers repair as well as construction: an LLM reading raw weights recovered most of a quantization loss without data, and the same method can change a model's behavior with no training trail.",
-  "take_for_builders": "Treat LLM-written weights as a research option for small, verifiable models only; keep your standard quantization pipeline. Add checkpoint hashing and behavior regression evals now, since direct weight edits leave no training trail.",
+  "whats_new": "A Nov 27 paper introduces WEBench, 210 small-network tasks across 56 families: GPT-6-Astra passed 83% of scored instances, failing mostly where the answer depends on training data it never saw.",
+  "why_it_matters": "The method now has a benchmark and a known failure boundary: LLM-written weights work when the function can be derived from rules, and break when it must be learned from data.",
+  "take_for_builders": "Use LLM-written weights only for small models whose behavior follows from known rules, and keep trained models for anything data-dependent. Add checkpoint hashing and behavior regression evals, since direct weight edits leave no training trail.",
   "beats": [
    {
     "kicker": "TOOLING",
@@ -162,22 +178,32 @@
     ]
    },
    {
-    "kicker": "NOW",
-    "tone": "now",
+    "kicker": "REPAIR",
+    "tone": "rising",
     "headline": "Tool-free weight edits repair a 4-bit CNN to 77.95% accuracy",
     "summary": "The best Claude-family model closed most of the gap between a 60.4% naive 4-bit CNN and its 81.4% float original, using only the weights as text.",
     "sids": [
      "d342a12713de08ee"
     ]
+   },
+   {
+    "kicker": "NOW",
+    "tone": "now",
+    "headline": "WEBench maps the limits: 83% pass rate across 210 small-network tasks",
+    "summary": "GPT-6-Astra's failures cluster on tasks whose answers depend on training data the writer never saw.",
+    "sids": [
+     "eebde0512c3b995e"
+    ]
    }
   ],
   "open_questions": [
    "Does weight-space programming work beyond small networks, on production-scale LLM layers?",
+   "Do other models match GPT-6-Astra's 83% WEBench pass rate, and does the training-data failure pattern hold for them?",
    "Does the MBZUAI maze result hold on tasks other than mazes, and has anyone reproduced it?",
    "Does LLM-driven quantization repair scale past a 20k-parameter CNN, and how does it compare with data-driven quantization-aware methods?",
    "Can weight-space edits be detected by inspecting a served checkpoint?",
    "Does W-ISA gain adoption or a reference implementation from a major lab?"
   ],
-  "generated_at": "2026-11-26T00:30:00Z"
+  "generated_at": "2026-12-01T00:13:10Z"
  }
 }

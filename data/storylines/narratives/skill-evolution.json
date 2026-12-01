@@ -1,49 +1,48 @@
 {
   "slug": "skill-evolution",
-  "generated_at": "2026-11-12T00:13:57+00:00",
-  "covers_last_updated": "2026-11-10T12:53:12+00:00",
-  "covers_member_sids": ["187923b6aa7d2a93","1e71fb03632c55bc","10ae15e7aac9f9d9","6097f9821d2ffeb8"],
-  "tldr": "This thread groups independent arXiv papers on one theme, not one event: agents improving their own skills while the model stays fixed. A coding-agent paper (Oct 26) added hierarchical skills, ScienceCUA (Nov 2) built skills from software manuals, and EvoGuard (Nov 4) targeted degradation when skills evolve online.",
-  "whats_new": "Program-Aided Patchable Skill Evolution (Nov 10) is the fourth skill-evolution paper in the thread, pitching skills that are patched with program support, with model parameters left untouched.",
-  "why_it_matters": "Skills are editable artifacts, so agent behavior can change without retraining; online evolution can also make skills worse, so every accepted edit needs a guard.",
+  "generated_at": "2026-12-01T00:13:09Z",
+  "covers_last_updated": "2026-11-27T16:06:37+00:00",
+  "covers_member_sids": [
+    "6097f9821d2ffeb8",
+    "540e2bbfe326a75a",
+    "801e263c081df471"
+  ],
+  "tldr": "This is a topic thread of independent arXiv papers, not one event: each improves agent skills while model weights stay fixed. Program-Aided Patchable Skill Evolution (Nov 10) proposed patching skills with program support, and EGSE (Nov 25) distilled past medical dialogues into a validated skill library.",
+  "whats_new": "SkillACE (Nov 27) builds an adaptive taxonomy of agent error categories, gives each category its own skill, and reports an 11.5-point average gain over no skill on four agentic benchmarks.",
+  "why_it_matters": "Skills are editable artifacts, so agent behavior can improve without retraining; the newer papers make each edit traceable to evidence or a named failure class, which is what makes the edit reviewable.",
   "beats": [
     {
-      "kicker": "CODING",
+      "kicker": "PATCHES",
       "tone": "launch",
-      "headline": "Hierarchical skills separate reusable experience from repo-specific context",
-      "sids": ["187923b6aa7d2a93"]
+      "headline": "Program-aided approach makes skill evolution patchable",
+      "summary": "Skills are adapted by targeted patches rather than by changing model parameters.",
+      "sids": ["6097f9821d2ffeb8"]
     },
     {
-      "kicker": "SCIENCE",
+      "kicker": "VALIDATION",
       "tone": "rising",
-      "headline": "ScienceCUA builds skills from manuals and evolves them by execution",
-      "sids": ["1e71fb03632c55bc"]
-    },
-    {
-      "kicker": "FRICTION",
-      "tone": "turn",
-      "headline": "EvoGuard targets degradation in online skill evolution",
-      "summary": "The first paper in the thread to treat skill evolution itself as a failure source.",
-      "sids": ["10ae15e7aac9f9d9"]
+      "headline": "EGSE grounds skill evolution in evidence from past medical dialogues",
+      "summary": "A validated skill library beats baselines on four chest X-ray benchmarks with fewer tool calls.",
+      "sids": ["540e2bbfe326a75a"]
     },
     {
       "kicker": "NOW",
       "tone": "now",
-      "headline": "A program-aided approach makes skill evolution patchable",
-      "sids": ["6097f9821d2ffeb8"]
+      "headline": "SkillACE assigns one skill per error category from agent failures",
+      "summary": "An 11.5-point average gain over no skill across four agentic benchmarks.",
+      "sids": ["801e263c081df471"]
     }
   ],
   "open_questions": [
-    "Do evolved skills hold up on tasks and repositories outside their training benchmark?",
+    "Do evolved skills hold up on tasks and domains outside their training benchmark?",
     "Does skill evolution beat hand-written skills on a shared benchmark?",
-    "Does EvoGuard's mitigation hold when applied to other skill evolvers?",
+    "Does an error-taxonomy approach like SkillACE stay stable as the taxonomy grows, or do category skills start to conflict?",
     "Do patch-level skill edits degrade less under online evolution than whole-document rewrites?"
   ],
-  "take_for_builders": "Version agent skills like code: keep each evolved edit as a reviewable diff, gate it on a grader or benchmark, and keep a rollback path in case online evolution degrades performance.",
+  "take_for_builders": "Before adopting an automated skill evolver, log agent failures by category and keep each evolved skill edit as a reviewable diff gated on an eval, with a rollback path.",
   "day_captions": {
-    "187923b6aa7d2a93": "Adds hierarchy to disentangle reusable experience from repo context.",
-    "1e71fb03632c55bc": "Extends skill construction to documentation-driven scientific software.",
-    "10ae15e7aac9f9d9": "Names degradation under online evolution as the problem to fix.",
-    "6097f9821d2ffeb8": "Adds a program-aided, patch-based route to adapting skills."
+    "6097f9821d2ffeb8": "Adds a program-aided, patch-based route to adapting skills.",
+    "540e2bbfe326a75a": "First domain result in the thread: evidence-validated skills for medical reasoning, with fewer tool calls.",
+    "801e263c081df471": "Ties each skill to a failure category and reports the thread's first headline number across agentic benchmarks."
   }
 }
