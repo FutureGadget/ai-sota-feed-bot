@@ -15263,6 +15263,22 @@
   "url": "http://arxiv.org/abs/2611.17068v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "622289d96401f31e": {
+  "first_seen": "2026-12-01T14:07:00.710670+00:00",
+  "id": "323bf6d33e536baa",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-11-30T15:19:49+00:00",
+  "sid": "622289d96401f31e",
+  "source": "arxiv_cs_cl",
+  "summary": "Phone-use agents now reach 98% on AndroidWorld and 82% on MobileWorld's GUI tasks, yet the best model we test solves 10.5% of everyday multi-app tasks. We introduce PhoneBench, a benchmark of everyday phone requests on thirteen apps in an Android emulator, including self-hosted open-source stand-ins for Slack, X, Reddit, Instagram, Spotify and Google Drive. Its leaderboard split, PhoneBench-Hard (178 tasks), asks agents to find a phone number, time or name in one app and use it in another while an outdated or look-alike version sits nearby, or to ask the user when the request is ambiguous. Every task is graded by code that checks the requested change and rejects any other, and every checker is tested against executed near-miss end states. On PhoneBench-Hard, the best model's 10.5% is a mean over three tries, and no model solves more than 2.8% of tasks on all three; the best models complete up to 89% of the ordinary steps of multi-app requests but at most 18% of the steps that carry a value. Fine-tuning Qwen3.5-9B on about 3.3K code-graded trajectories from our task generator raises it from 36.3% to 64.1% on AndroidWorld, 8.0% to 44.0% on MobileWorld, 4.7% to 22.2% on VenusBench-Mobile and 0% to 7.9% on PhoneBench-Hard. Our checker tests also find that 32% of MobileWorld GUI tasks and 14% of audited AndroidWorld tasks accept a wrong end state.",
+  "summary_1line": "PhoneBench is a code-graded Android emulator benchmark of multi-app phone tasks, on which the best model solves 10.5% of its hard split.",
+  "title": "PhoneBench: Phone Agents Ace Existing Benchmarks but Fail Everyday Tasks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.41383v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "6225d33bb39d6222": {
   "content_excerpt": "Sentry runs alongside your agent loop to detect failures, guide recovery, and learn reusable lessons from verified recoveries. Sentry is an external runtime failure management layer for LLM agents. It helps agents fix invalid actions and recover when they get stuck in loops, drift from the task, or make unsupported assumptions. Unlike typical runtime monitors with fixed advice, Sentry learns and evolves from recoveries that work. By detecting failures, guiding recovery, and checking that the repair worked, Sentry helps agents become more reliable across tasks without cluttering their context. In outputs/sentry.yaml , replace YOUR_DEPLOYMENT_MODEL_ID with the exact model ID available to your account. Then validate the configuration: Validation prints the resolved configuration as JSON without making a model request. For other providers or a local endpoint, see Model providers . Run this Python example from the repository root. It submits an intentionally malformed action and asks the configured model to rewrite it: The route is hard_repair ; the next action is model-generated and should follow the JSON schema. This example makes one model request and does not execute the returned action. For a real agent, submit each action-observation cycle to Sentry and include any returned guidance when generating the next action. Your application handles action generation, validation, execution, and task completion. Follow Agent integration for the full lifecycle and validity rules. The gu",
   "first_seen": "2026-11-24T01:06:41.558416+00:00",
@@ -15755,7 +15771,7 @@
   ],
   "published": "2026-11-30T18:59:23+00:00",
   "sid": "65739d0229fcd49a",
-  "source": "arxiv_agent_systems_research",
+  "source": "arxiv_cs_ai",
   "summary": "Data-centric recursive self-improvement (RSI) seeks to improve a model by repeatedly turning its evolving behavior into new training data. For tool-using agents, sustaining this process is more difficult because the data are executable environments: each round must preserve a coherent and tight connection from observed behavior to training intent, executable realization, and realized learning outcomes. Our analysis finds that even a capable agent frequently loses this connection, showing an incomplete understanding of model behavior, unfaithful implementation of intended environments, and ineffective use of feedback across iterations. To address these challenges, we introduce \\method{}, a framework that organizes environment evolution around traceable training targets. It combines a traceable behavioral map to expose recurring patterns, iterative environment construction to faithfully realize training targets as executable environments, and target-conditioned context refinement to facilitate accumulated feedback utilization. This turns environment generation from a sequence of isolated attempts into a closed-loop data improvement process that adapts as the target model changes. Extensive experiments on $τ^2$-Bench, BFCL-v4, and AppWorld show that \\method{} yields substantial improvements in the target model's performance, while the vanilla agent baseline shows no consistent improvement trend.",
   "summary_1line": "Proposes EnvOpt, a framework that generates executable training environments for tool-using agents through a closed loop, and reports substantial gains on τ²-Bench, BFCL-v4, and AppWorld where a vanilla baseline did not improve consistently.",
   "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
