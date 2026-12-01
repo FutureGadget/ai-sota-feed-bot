@@ -23007,6 +23007,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2611.05058v1"
  },
+ "95dcd8a2b35bdf72": {
+  "first_seen": "2026-12-01T16:05:04.363812+00:00",
+  "id": "9d93eb3a3643f701",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-11-30T10:19:10+00:00",
+  "sid": "95dcd8a2b35bdf72",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Prompt optimization for robustness across subgroups is often evaluated by the worst-group gain of the best prompt. This statistic selects both the best prompt and the lowest-scoring group from noisy estimates. We analyze what it measures on CivilComments, MultiNLI, and multilingual toxicity, comparing a seed prompt with optimizer-selected prompts and one-line strictness controls. We use a paired bootstrap to estimate the best gain expected by chance and track performance on the initially worst group separately. On CivilComments, the best of 36 prompts gains 1.9 percentage points, below the 2.7 points expected under the selection null. Prompts shift predictions, but no prompt significantly improves whole-test balanced accuracy. On multilingual toxicity, the initially worst language gains 6.1 points, while the worst-group gain is not significant because the minimum moves to another language. On MultiNLI, repartitioning the same examples into ten random groups reduces the number of significant gains from 17 to zero at a fixed test budget. None of four significant group-specific gains on Gemma 3 12B replicates on either of two alternative models, and all eight cross-model effect differences are significant. We provide seven checks for interpreting reported gains, six of which use only existing predictions.",
+  "summary_1line": "Analyzes whether reported worst-group gains from prompt optimization hold up on CivilComments, MultiNLI and multilingual toxicity data, finding gains often match chance selection and fail to replicate across models.",
+  "title": "Inflated, Deflated, Model-Specific: What a Worst-Group Gain from Prompt Optimization Measures",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.40858v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "9601ff2422cc834f": {
   "first_seen": "2026-11-26T09:07:07.952974+00:00",
   "id": "6802804f641956f9",
@@ -26363,6 +26379,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2611.32807v1"
  },
+ "aa0e0eb654e293d2": {
+  "first_seen": "2026-12-01T16:05:04.363812+00:00",
+  "id": "1863d5623452342f",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-11-30T08:34:07+00:00",
+  "sid": "aa0e0eb654e293d2",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Inter-agent communication has become a key factor for the efficiency of growing multi-agent systems. KV-cache communication has recently emerged as a promising alternative, as it avoids the computational overhead of repeated prefill and enables layer-wise information propagation. However, we find that KV-cache communication severely degrades cross-modal performance in the VLM-to-LLM regime. We trace this failure to a persistent visual-language distribution gap in the transferred caches. This gap manifests as cross-modal attention decay, where the receiver under-attends to sender-provided visual states due to a mismatch between receiver queries and sender keys. Guided by this insight, we propose Conditioned-on Visual Language Cache Relay (Civil-Relay). Civil-Relay elicits a brief planning phase under visual context to encode additional information into the KV cache, which a lightweight projector then maps into the receiver's decoding prefix. Across five multimodal benchmarks and two model scales, Civil-Relay consistently outperforms existing methods, improving average accuracy by 7.21 and 4.82 points over naive KV-cache projection at 4B and 8B, respectively.",
+  "summary_1line": "Proposes Civil-Relay, a KV-cache communication method for passing visual context from a VLM sender to an LLM receiver, reporting 7.21 and 4.82 point average accuracy gains over naive projection at 4B and 8B.",
+  "title": "Bridging the Modality Gap in KV-Cache Communication via Visually Conditioned Planning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.40679v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "aa0e7ab947744a98": {
   "first_seen": "2026-11-18T08:06:11.109800+00:00",
   "id": "d75ce55e1cbdff3d",
@@ -27880,6 +27912,22 @@
   "title": "The Iron(wood) Throne: Google's TPU Stakes Its Claim on Inference",
   "type": "news",
   "url": "https://newsletter.semianalysis.com/p/tpu-strikes-the-king"
+ },
+ "b3bf0704a7b73e1f": {
+  "first_seen": "2026-12-01T16:05:04.363812+00:00",
+  "id": "7824c6c8d49fccde",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-11-30T15:11:14+00:00",
+  "sid": "b3bf0704a7b73e1f",
+  "source": "arxiv_cs_cl",
+  "summary": "Retrieval-Augmented Generation (RAG) systems retrieve document chunks by semantic similarity alone, with no mechanism to detect when retrieved chunks contradict each other. We extend a conventional PDF-based RAG system with conflict detection at two pipeline stages: at ingestion time, where a new chunk is compared against similar existing chunks by an LLM-as-a-judge and detected conflicts are resolved by the user before the chunk is admitted, and at retrieval time, where conflicts among top-ranked chunks are surfaced as warnings alongside the answer. We also implement two reranking strategies, a point-wise cross-encoder and a list-wise LLM reranker, and a score-cliff rule that sets context length from cross-encoder scores. The ingestion-time judge reaches an F1 of 81.2% on FEVER and 95.0% on SICK sentence pairs. On multi-claim passages its recall holds near 85% while its precision falls from 92% to 82%, on PDF chunk pairs it attains 95.1% precision and 78.7% recall, and it detects 67.4% of real Wikipedia contradictions. Under the standard TREC-DL protocol, with BM25 retrieval over the full MS MARCO collection, both rerankers raise nDCG@10 from 49.1 to 70.6 and are statistically indistinguishable. The score-cliff rule improves context F1 from 0.57 to 0.64 only after recalibration. End to end, on documents with contradictory revisions, the ingestion check cuts contaminated contexts from 85% to 18% of the affected questions, the list-wise reranker outperforms the cross-encoder b",
+  "summary_1line": "Extends a PDF-based RAG system with LLM-judge conflict detection at ingestion and retrieval, plus cross-encoder and list-wise rerankers; reports detection F1 of 81.2% on FEVER and contaminated contexts falling from 85% to 18%.",
+  "title": "Conflict-Aware Retrieval-Augmented Generation: Knowledge Conflict Detection, Reranking, and Adaptive Context Selection",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.41367v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "b41174690f88ce97": {
   "first_seen": "2026-11-06T07:09:24.149502+00:00",
