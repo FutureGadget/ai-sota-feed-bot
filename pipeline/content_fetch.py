@@ -26,6 +26,9 @@ _NON_CONTENT_RE = re.compile(
     r"|<(script|style|noscript|template|svg|iframe)\b[^>]*>[\s\S]*?</\1\s*>",
     re.I,
 )
+# Site chrome: menus, banners, search and sign-up dialogs, footers.
+_SITE_CHROME_RE = re.compile(r"<(header|nav|aside|footer|dialog)\b[^>]*>[\s\S]*?</\1\s*>", re.I)
+_MAIN_RE = re.compile(r"<main\b[^>]*>([\s\S]*)</main\s*>", re.I)
 _CODE_TOKEN_RE = re.compile(r"=>|\bconst\s|\blet\s|\bvar\s|function\s*\(|\$\{|\)\s*;|[{}]")
 
 
@@ -323,8 +326,22 @@ def fetch_paragraph_text(url: str, timeout: int = 8, max_chars: int = 2500) -> s
 
 
 def extract_paragraphs(raw: str, max_chars: int = 2500) -> str:
-    """Article prose from raw HTML: <p> text minus scripts, chrome and code."""
-    raw = _remove_non_content(raw)
+    """Article prose from raw HTML: <p> text minus scripts, chrome and code.
+
+    Reads ``<main>`` when the page has one, because menus and banners come
+    before the article in document order.
+    """
+    raw = _SITE_CHROME_RE.sub(" ", _remove_non_content(raw))
+    main = _MAIN_RE.search(raw)
+    text = _paragraph_text(main.group(1), max_chars) if main else ""
+    if len(text) < 300:
+        text = _paragraph_text(raw, max_chars)
+    if len(text) < 300:
+        return _strip_html(raw)[:max_chars]
+    return text
+
+
+def _paragraph_text(raw: str, max_chars: int) -> str:
     paragraphs = []
     for match in re.findall(r"<p\b[^>]*>(.*?)</p>", raw, re.I | re.S):
         text = re.sub(r"<[^>]+>", " ", match)
@@ -350,10 +367,7 @@ def extract_paragraphs(raw: str, max_chars: int = 2500) -> str:
         paragraphs.append(text)
         if sum(len(part) for part in paragraphs) >= max_chars:
             break
-    text = " ".join(paragraphs)[:max_chars].strip()
-    if len(text) < 300:
-        return _strip_html(raw)[:max_chars]
-    return text
+    return " ".join(paragraphs)[:max_chars].strip()
 
 
 def build_paragraph_map(
