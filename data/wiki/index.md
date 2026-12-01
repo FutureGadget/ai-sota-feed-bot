@@ -16,13 +16,13 @@ Schema: `config/wiki_schema.md`.
   - theme `consistency-and-autonomy` — Consistency, autonomy limits, and the human role (8)
 
 ### memory
-- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (92 entries, updated 2026-11-30)
+- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (94 entries, updated 2026-12-01)
   → solutions: context-compaction, vector-kb
   - theme `architectures` — Tiered and lifecycle memory architectures (18)
   - theme `local-first-stores` — Build vs. buy: managed services and developer-owned stores (19)
   - theme `shared-memory` — Sharing memory across agents, isolating it between users (11)
-  - theme `recall-and-curation` — What to write, when to revoke, how to recall (21)
-  - theme `memory-integrity` — Poisoned, hidden, and sycophantic memory (14)
+  - theme `recall-and-curation` — What to write, when to revoke, how to recall (22)
+  - theme `memory-integrity` — Poisoned, hidden, and sycophantic memory (15)
   - theme `measuring-memory` — Benchmarks and leaderboards for memory (9)
 
 ### planning
@@ -35,12 +35,12 @@ Schema: `config/wiki_schema.md`.
   - theme `measuring-planning` — Benchmarks for loops and long-horizon procedures (4)
 
 ### tool-use
-- [tool-use](obstacles/tool-use.md) — Agents reach the outside world through fragile, ad-hoc integrations (46 entries, updated 2026-11-30)
+- [tool-use](obstacles/tool-use.md) — Agents reach the outside world through fragile, ad-hoc integrations (48 entries, updated 2026-12-01)
   → solutions: mcp
   - theme `agent-native-surfaces` — Exposing existing systems as agent-callable tools (7)
   - theme `discovery-and-definitions` — Tool discovery and definition quality at scale (9)
-  - theme `calling-reliability` — Making the calling loop reliable (15)
-  - theme `guarding-the-call` — Checking and governing tool calls before they run (10)
+  - theme `calling-reliability` — Making the calling loop reliable (16)
+  - theme `guarding-the-call` — Checking and governing tool calls before they run (11)
   - theme `production-runtimes` — Running tool-calling agents in production (5)
 
 ### grounding
@@ -87,10 +87,10 @@ Schema: `config/wiki_schema.md`.
   - theme `outcome-evidence` — Outcome case studies, and the rollout that raised spend (6)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (67 entries, updated 2026-11-30)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (68 entries, updated 2026-12-01)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (11)
-  - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (18)
+  - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (19)
   - theme `engine-architecture` — Disaggregated and specialized serving engines (12)
   - theme `day-0-support` — Day-0 serving for new models and hardware (11)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (7)
@@ -133,17 +133,17 @@ Schema: `config/wiki_schema.md`.
   - theme `drift-tooling` — Tools to pin, test, and replay against drift (7)
 
 ## Solutions
-- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (77 entries, updated 2026-11-30)
+- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (79 entries, updated 2026-12-01)
   - theme `trusting-the-score` — What a score measures: model, harness, or noise (20)
   - theme `own-workload` — Benchmarking on your own tools and real work (15)
-  - theme `domain-suites` — Domain-specific suites mined from real work (17)
+  - theme `domain-suites` — Domain-specific suites mined from real work (18)
   - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (13)
-  - theme `long-horizon-and-subsystems` — Long horizons and subsystem diagnostics (12)
-- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (31 entries, updated 2026-11-28)
+  - theme `long-horizon-and-subsystems` — Long horizons and subsystem diagnostics (13)
+- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (32 entries, updated 2026-12-01)
   - theme `code-driven` — Coordination written as code, not tool calls (6)
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (8)
   - theme `runtime-substrate` — The durable runtime underneath the agents (8)
-  - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (9)
+  - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (10)
 - [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (91 entries, updated 2026-11-30)
   - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (12)
   - theme `permission-policy` — Scoping what the agent may do (16)
@@ -160,10 +160,10 @@ Schema: `config/wiki_schema.md`.
   - theme `compaction-safety` — The compactor as a safety surface (4)
   - theme `skipping-compaction` — Skipping compaction with bigger windows, dispatch, or digests (6)
   - theme `compressed-serving` — Buying back accuracy lost to compression (2)
-- [cost-controls](solutions/cost-controls.md) — Cost controls: budgets, metering, and per-task attribution (21 entries, updated 2026-11-28)
+- [cost-controls](solutions/cost-controls.md) — Cost controls: budgets, metering, and per-task attribution (22 entries, updated 2026-12-01)
   - theme `vendor-spend-controls` — Vendor consoles add analytics, entitlements, and spend caps (7)
   - theme `attribution` — Attributing spend to the PR, the agent, and the anomaly (4)
-  - theme `hard-caps` — Hard caps that run before the call, not after the bill (5)
+  - theme `hard-caps` — Hard caps that run before the call, not after the bill (6)
   - theme `caching-and-filtering` — Caching and pre-filtering cut fixed overhead (5)
 - [llm-as-judge](solutions/llm-as-judge.md) — LLM-as-judge: model-graded evaluation of traces and outputs (34 entries, updated 2026-11-26)
   - theme `structured-verdicts` — From a 1-5 score to structured, trace-level verdicts (3)
@@ -171,19 +171,19 @@ Schema: `config/wiki_schema.md`.
   - theme `trusting-the-judge` — Auditing the judge, the rubric, and whether you need one (15)
   - theme `scoring-design` — The rubric and scale are part of the judge (4)
   - theme `correcting-judge-error` — Measuring judge error and correcting scores for it (3)
-- [mcp](solutions/mcp.md) — Model Context Protocol: a standard interface for agent tools (42 entries, updated 2026-11-28)
+- [mcp](solutions/mcp.md) — Model Context Protocol: a standard interface for agent tools (43 entries, updated 2026-12-01)
   - theme `stateless-spec` — The stateless spec and what MCP is actually for (7)
   - theme `auth-and-governance` — Authorization and governance of connector fleets (13)
   - theme `webmcp` — WebMCP and the browser as a tool surface (6)
-  - theme `servers-in-production` — Vendor servers and hosted deployments (9)
+  - theme `servers-in-production` — Vendor servers and hosted deployments (10)
   - theme `beyond-tools` — Beyond tool calls - knowledge, memory, work, and computation (7)
-- [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (10 entries, updated 2026-11-26)
-  - theme `serving-default` — Speculation as a production serving default (2)
-  - theme `draft-methods` — Picking and tuning the draft method per model and accelerator (7)
+- [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (12 entries, updated 2026-12-01)
+  - theme `serving-default` — Speculation as a production serving default (3)
+  - theme `draft-methods` — Picking and tuning the draft method per model and accelerator (8)
   - theme `agent-context` — Speculation for long agent contexts (1)
-- [vector-kb](solutions/vector-kb.md) — External knowledge base: vector and graph retrieval (18 entries, updated 2026-11-29)
+- [vector-kb](solutions/vector-kb.md) — External knowledge base: vector and graph retrieval (19 entries, updated 2026-12-01)
   - theme `hybrid-and-graph` — Beyond top-k vectors: hybrid retrieval and knowledge graphs (4)
-  - theme `datastores-you-run` — Retrieval on the datastore you already operate (6)
+  - theme `datastores-you-run` — Retrieval on the datastore you already operate (7)
   - theme `recall-quality` — Recall is won in embeddings and ranking, not the store (4)
   - theme `beyond-vectors` — Structured and non-vector memory designs (4)
 - [version-pinning](solutions/version-pinning.md) — Version pinning, compatibility ranges, and staged upgrades (16 entries, updated 2026-11-28)

@@ -6,14 +6,14 @@ status: active
 obstacles: [agent-latency]
 related_storylines: []
 evidence: []
-updated: 2026-10-06
+updated: 2026-12-01
 themes:
   - key: serving-default
     title: Speculation as a production serving default
-    summary: Speculative decoding now ships in production stacks and in a new model's day-0 vLLM support, with gains tuned to each team's own traffic.
+    summary: Speculation now ships with the model; open drafters arrive alongside trillion-parameter releases and in vLLM day-0 support, so self-hosters rarely train their own.
   - key: draft-methods
     title: Picking and tuning the draft method per model and accelerator
-    summary: MTP, EAGLE-3, DFlash, and DSpark now run on both NVIDIA and AMD GPUs; the fastest method changes by model and task, so tune and measure acceptance per workload.
+    summary: The draft method is a per-workload choice; recent work raises acceptance for structured output, calibrated drafts, and repetitive text without adding a model.
   - key: agent-context
     title: Speculation for long agent contexts
     summary: Research now lets drafter and verifier see different context, aiming to keep full-context accuracy while the expensive model decodes a compressed view.
@@ -27,26 +27,30 @@ changing the output distribution. It attacks the strictly sequential,
 one-token-at-a-time decode that dominates an agent's wall-clock.
 
 ## State of the art
-Speculative decoding has moved from a research trick to a serving default.
-vLLM ships it as part of a new model's day-0 support, and production teams
-report state-of-the-art latency by tuning the draft/verify pair to their own
-traffic.
+Speculative decoding is now part of how open models ship. Trillion-parameter
+releases such as Kimi K3.1 Pro arrive with published DSpark and DFlash2
+drafters, and vLLM ships speculation in a new model's day-0 support.
 
-**The draft method is now a per-workload choice.** Native MTP heads, trained
-EAGLE-3 drafts, and parallel drafters such as DFlash and DSpark all run on
-both NVIDIA and AMD accelerators. Benchmarks show the fastest method changes
-by model and task, with typical speedups of 1.6-2.9x. Vendor headline numbers
-(up to 15x) are ceilings, not planning figures.
+**The draft method is a per-workload choice.** Native MTP heads, EAGLE-3,
+parallel drafters (DFlash, DSpark), and draft-model-free suffix decoding all
+run in vLLM on NVIDIA and AMD. Typical speedups are 1.6-2.9x; vendor
+headlines of up to 15x are ceilings, not planning figures.
 
-**Acceptance rate is the number that matters.** The consensus practice is to
-tune `num_speculative_tokens` per workload and watch mean accepted length and
-per-position acceptance, not only end-to-end throughput. A poorly matched
-draft pays for drafting and verification and can come out slower.
+**Acceptance rate is the number to tune, and agent output is easy to
+predict.** Recent methods raise acceptance without a bigger drafter:
+grammar-forced tokens act as a free second draft for JSON and tool calls,
+temperature-scaling the drafter adds up to ~10%, and GPU suffix decoding
+exploits repeated code and tool output while staying ahead of plain decoding
+at 256 concurrent requests.
 
-**The open problem is long agent context.** Agents compress growing context to
-control cost and lose accuracy doing it. Asymmetric schemes, where a cheap
-drafter reads the full input and the verifier decodes a compressed view, are
-the current research answer. They are not yet a framework feature.
+**Lossy variants carry a security cost.** Relaxed acceptance raises jailbreak
+and injection success faster than it lowers utility, so lossless verification
+stays the safe default.
+
+**The open problem is long agent context.** Drafter KV memory competes with
+the target. Drafters that share the target's cache and sparse attention, and
+asymmetric schemes where drafter and verifier see different context, are the
+current research answers, not yet framework defaults.
 
 ## Trade-offs
 Lossless by construction: the full model still verifies every token, so
