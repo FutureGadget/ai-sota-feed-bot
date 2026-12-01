@@ -2,104 +2,104 @@
 
 Focus: AI Platform Engineering
 
-## 1. Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.535 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
+## 1. Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding
+- Score: 3.468 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
 
 ## 2. Harness Engineering Through Configuration: What VAKRA Taught CUGA
 - Type: research | Source: huggingface_blog
 - URL: https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra
-- Score: 3.896 | Reliability: 1.0
+- Score: 3.799 | Reliability: 1.0
 - Why it matters: Matches feed focus: harness.
 
 ## 3. Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments
 - Type: research | Source: huggingface_blog
 - URL: https://huggingface.co/blog/allenai/dr-tulu2
-- Score: 3.566 | Reliability: 1.0
+- Score: 3.471 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 4. Securing Coding Agents with OpenShell and Databricks Lakewatch
-- Type: news | Source: databricks_blog
-- URL: https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch
-- Score: 3.492 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 5. How OpenAI's VB Actually Works With Codex and Dots
+## 4. How OpenAI's VB Actually Works With Codex and Dots
 - Type: video | Source: ai_native_dev
 - URL: https://youtu.be/jY1NjGkn7hc
-- Score: 3.396 | Reliability: 0.8
+- Score: 3.286 | Reliability: 0.833
 - Why it matters: Matches feed focus: agentic, codex.
 
-## 6. Bridging the Modality Gap in KV-Cache Communication via Visually Conditioned Planning
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.40679v1
-- Score: 3.145 | Reliability: 1.0
+## 5. Accurate scientific data curation and citation verification with Google Antigravity
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
+- Score: 3.285 | Reliability: 1.0
+- Why it matters: 
+
+## 6. Make your agents experts with Databricks Marketplace skills
+- Type: news | Source: databricks_blog
+- URL: https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills
+- Score: 3.281 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 7. Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents
+## 7. Seen Is Set in Stone: Do LLM Agents Know When Not to Look?
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.41883v1
+- Score: 3.025 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 8. Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents
 - Type: news | Source: google_cloud_blog
 - URL: https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/
-- Score: 2.589 | Reliability: 1.0
+- Score: 2.518 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, evaluation.
 
-## 8. langgraph==1.2.25
+## 9. langgraph==1.2.25
 - Type: release | Source: langgraph_releases
 - URL: https://github.com/langchain-ai/langgraph/releases/tag/1.2.25
-- Score: 2.584 | Reliability: 1.0
+- Score: 2.511 | Reliability: 1.0
 - Why it matters: 
 
-## 9. NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit
+## 10. NVIDIA Advances Wireless Networks as Platforms for Physical AI
 - Type: news | Source: nvidia_blog
-- URL: https://blogs.nvidia.com/blog/geonemo-open-toolkit/
-- Score: 2.419 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://blogs.nvidia.com/blog/wireless-networks-physical-ai/
+- Score: 2.274 | Reliability: 1.0
+- Why it matters: 
 
-## 10. What Are Agent Swarms?
+## 11. QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.41884v1
+- Score: 2.707 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 12. Do VLMs Answer Without Looking? Quantifying Language Prior Bias via Shapley Attribution
+- Type: paper | Source: arxiv_llm_reliability
+- URL: http://arxiv.org/abs/2611.40609v1
+- Score: 2.649 | Reliability: 1.0
+- Why it matters: 
+
+## 13. What Are Agent Swarms?
 - Type: news | Source: philschmid
 - URL: https://www.philschmid.de/what-are-agent-swarms
-- Score: 2.253 | Reliability: 1.0
+- Score: 2.241 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 11. Conflict-Aware Retrieval-Augmented Generation: Knowledge Conflict Detection, Reranking, and Adaptive Context Selection
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.41367v1
-- Score: 2.948 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 12. Inflated, Deflated, Model-Specific: What a Worst-Group Gain from Prompt Optimization Measures
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.40858v1
-- Score: 2.721 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 13. codex 0.174.0-alpha.12
+## 14. codex 0.173.0-alpha.4.1
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.12
-- Score: 1.767 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.4.1
+- Score: 2.036 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 14. tencent/Hy-Embodied-Apexio-1.0 released on Hugging Face
+## 15. tencent/Hy-Embodied-Apexio-1.0 released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0
-- Score: 0.957 | Reliability: 1.0
+- Score: 0.951 | Reliability: 1.0
 - Why it matters: 
-
-## 15. claude-code v2.1.332
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.332
-- Score: 0.916 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
 
 ## 16. claude-agent-sdk-python v0.2.189
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189
-- Score: 0.733 | Reliability: 1.0
+- Score: 0.772 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 17. v0.34.1rc0: [Perf][Qwen4Exp] Add SM100 TP=2 and TP=8 skinny GEMM plans (#69529)
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.34.1rc0
-- Score: 0.368 | Reliability: 1.0
+- Score: 0.366 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.

@@ -4,6 +4,11 @@
   "brief_source": "aab928e2fe3815de",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "7614136c26e5a116": {
+  "brief": "Inferact 與 Red Hat AI Speculators 團隊合作，為 Kimi K3.1 Pro 與 Muse Spark Open 推出兩款草稿模型 DSpark 與 DFlash2，用於加速推測式解碼。推測式解碼由小模型預先草擬多個 token，再由大模型在一次前向傳遞中平行驗證，且被接受的 token 與原分布一致，因此不會損失品質。DSpark 結合平行草擬骨幹、捕捉 token 間依賴的 Markov head，以及預測接受機率的 confidence head；DFlash2 則在骨幹中加入區域動態卷積與候選選擇器。Kimi K3.1 Pro 的 DSpark 檢查點每次前向傳遞提出 7 個 token，在 GSM8K 的接受長度為 5.566，在 SPEED-Bench coding 為 4.16。在 InferenceX 的 AgentX 基準測試中，搭配 vLLM 與 NVIDIA Dynamo，使用 24 張 NVIDIA B300 GPU 時達到每秒 3,064 個輸出 token；使用 72 張時最高達每秒 19,371 個。",
+  "brief_source": "346ead87fc7072af",
+  "written_at": "2026-12-01T17:26:43.788123+00:00"
+ },
  "7ba84b2c2c80261c": {
   "brief": "Granite Embedding Vision R2 是一款 748M 參數、採 Apache 2.0 授權的視覺文件檢索模型，直接搜尋頁面影像，省去 OCR、版面偵測、表格擷取與切塊等流程。在單張 NVIDIA H200 上，它每秒可編碼 35.3 頁，快於文中測試的其他 20 款視覺文件檢索模型，並在八項基準測試中取得平均 0.721 nDCG。模型在一次前向傳遞中同時產生單一向量與約 600 個多向量，前者用於快速搜尋，後者用於查詢詞與頁面區域的細粒度比對，因此無需重新編碼即可切換搜尋方式。每頁儲存的多向量約為 149 KiB。吞吐量測試使用 bf16、批次大小 32 並啟用 FlashAttention-2，資料集為 ViDoRe v1 與 v2。",
   "brief_source": "22670939c15fa99e",
