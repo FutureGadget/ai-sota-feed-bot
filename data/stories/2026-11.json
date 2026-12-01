@@ -2542,6 +2542,22 @@
   "url": "http://arxiv.org/abs/2611.26444v1",
   "why_it_matters": "Matches feed focus: agent, harness, evaluation."
  },
+ "10506cb44969b995": {
+  "first_seen": "2026-12-01T04:04:35.344883+00:00",
+  "id": "b6ee6ee89be6edfb",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-11-29T01:11:04+00:00",
+  "sid": "10506cb44969b995",
+  "source": "arxiv_cs_lg",
+  "summary": "Nested quantization of large language models embeds lower-precision models in the bits of a higher-precision one, so one checkpoint serves requests with different latency and accuracy needs without deploying a separate model for each precision. We present NestMSQ (Nested Multi-State Quantization), a post-training quantization (PTQ) method whose INT8 checkpoint provides 4-bit weights for speed and 8-bit weights for accuracy, each with low-bit activations for arithmetic-heavy long prefill (W4A4, W8A8) or with 16-bit activations for bandwidth-heavy low-batch decoding (W4A16, W8A16). The shared checkpoint can switch precision per request and between prefill and decoding without loading another model. During calibration, different weight and activation precisions give the four modes different layer inputs and rounding errors. Compensation-based PTQ offsets rounding errors by adjusting weights still to be quantized. Nested weight precisions already favor different adjustments, while varying activation precision also makes the modes evaluate these errors on different inputs. NestMSQ therefore calibrates each mode on its own inputs and keeps its preferred adjustments separate while choosing each INT8 weight jointly for all modes. Compared with sharing inputs and adjustments, this closes 73% of the W4A4 perplexity gap to a separately quantized model. Across two 8B models, the nested checkpoint stays within 1.3 average-accuracy points of separately quantized models in every mode. For s",
+  "summary_1line": "NestMSQ is a post-training quantization method that produces one INT8 LLM checkpoint containing nested 4-bit and 8-bit weight modes, letting each request switch precision and differ between prefill and decoding without loading another model.",
+  "title": "NestMSQ: Nested Multi-State Quantization for Fast and Accurate LLM Prefill and Decoding",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.39201v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "105d2dd6f5d647be": {
   "first_seen": "2026-11-24T04:08:12.510864+00:00",
   "id": "2d005b3ce2137c28",
@@ -8404,6 +8420,23 @@
   "url": "https://developers.googleblog.com/agent-distraction",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "37475846f652df29": {
+  "first_seen": "2026-12-01T04:04:35.344883+00:00",
+  "id": "095d8850ba52077e",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-11-28T20:46:19+00:00",
+  "sid": "37475846f652df29",
+  "source": "arxiv_cs_ai",
+  "summary": "Repeated planning and verification make LLM agent workflows costly in inference tokens, even for judgments with few possible answers. Jev, a specialized System One model, can handle such judgments to reduce the host's reasoning burden. Existing application-specific studies leave unclear when delegation benefits different hosts and workflows. We organize ten high-level decision functions and evaluate delegation at selected points across six host LLMs on OfficeQA Pro, ALFWorld, and SpreadsheetBench. \\textbf{Jev can narrow capability gaps, but delegation gains depend on the host and workflow.} The same decision can help one host and hurt another, and its effect can reverse across workflows. Even when delegation helps, adding more decisions may not improve performance or save host tokens. These gains may also come from workflow changes rather than Jev's judgments. The key is therefore to choose which decisions Jev should make for each host and workflow. Code is available at https://github.com/0xCavaliers/Jev_Workflow.",
+  "summary_1line": "Introduces Jev, a specialized model that takes over high-level judgments in LLM agent workflows, and finds that its benefit varies by host LLM and workflow, with some decisions helping one host and hurting another.",
+  "title": "When Jev Helps and Hurts: Delegating High-Level Decisions in LLM Agent Workflows",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.39088v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "37a5207d8920956c": {
   "first_seen": "2026-11-05T04:05:26.395389+00:00",
   "id": "7698b917289992ba",
@@ -10073,6 +10106,23 @@
   "type": "news",
   "url": "https://www.rmrfbench.com",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "41d0bf78bb892938": {
+  "first_seen": "2026-12-01T04:04:35.344883+00:00",
+  "id": "839b8db439dfcea4",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-11-28T21:33:28+00:00",
+  "sid": "41d0bf78bb892938",
+  "source": "arxiv_cs_ai",
+  "summary": "Model Context Protocol (MCP) servers connect language models to external tools and services. Prior work has characterized where MCP servers fail, but less is known about how developers repair them or how well automated systems can perform these repairs. We analyze 221 issues with verified fixes and classify 197 of those repairs into 10 repair groups and 60 action patterns using independent open coding and affinity diagramming. Fixes change a median of two files and 59 lines. Patch structure differs across repair groups, but we find no significant differences in repair timing. From a separate corpus of bug reports, we construct MCP-RepairBench, a benchmark of 60 real repair tasks from 25 repositories with pinned buggy and fixed revisions, behavioral evaluators, and reproducible offline environments. An MCP-aware repair agent with evaluator feedback resolves 34 tasks on the first attempt and 41 within three attempts, compared with 18 and 26 for a baseline using the same model and per-attempt limits. Remaining failures often involve configuration, packaging, exact response requirements, or changes that must be coordinated across files.",
+  "summary_1line": "Introduces MCP-RepairBench, a 60-task benchmark of real MCP server repairs, and reports that an MCP-aware repair agent fixes 41 tasks within three attempts versus 26 for a baseline.",
+  "title": "Repairing Model Context Protocol Software: Fix Patterns, Benchmark, and Agent Evaluation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.39113v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "41d42e322cfbc62a": {
   "first_seen": "2026-11-26T04:06:51.450555+00:00",
@@ -12400,6 +12450,23 @@
   "type": "news",
   "url": "https://github.com/gitseed-dev/gitseed",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "52554e114e1840d3": {
+  "first_seen": "2026-12-01T04:04:35.344883+00:00",
+  "id": "1549d210bb99530b",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-11-28T21:01:18+00:00",
+  "sid": "52554e114e1840d3",
+  "source": "arxiv_agent_systems_research",
+  "summary": "With the expanding adoption of multi-agent systems for complex reasoning and decision-making tasks, identifying reliable, accurate, and efficient methods for resolving debate outcomes has become increasingly important. We evaluate different decision-making strategies, including majority voting, consensus, and verbal confidence. In addition, we introduce a judge-based approach and an entropy-based decision protocol, derived from Shannon entropy, where debates are terminated when the entropy of the agents' stance distribution falls below a predefined entropy threshold, indicating convergence. Results demonstrate that the entropy-based method can serve as an efficient alternative to majority voting, especially in multiple-choice tasks with a larger number of agents, while employing language model-backed judges can improve accuracy when used strategically. Overall, we present a set of decision strategies that adapt to the interplay between dataset characteristics, agent count, and efficiency requirements.",
+  "summary_1line": "Compares multi-agent debate decision strategies, including majority voting, consensus, verbal confidence, a judge-based approach, and a Shannon-entropy protocol that ends debates when stance entropy drops below a threshold.",
+  "title": "Stance Entropy and Judge Evaluation in Multi-Agent Debates",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.39096v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "526c07c3667e6cf7": {
   "first_seen": "2026-11-04T00:07:04.928809+00:00",
@@ -20931,6 +20998,22 @@
   "title": "Moonshot AI Releases Full 1.56TB Weights of Kimi K3.1 Pro for Free, Permits Commercial Use With Conditions",
   "type": "release",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1zWlB0WjBqMGFLdm04WlBHU1NoT3hHUXNhS3V3eEQ1M1c5UEQtc055N2k1T2dSR1RiX084MXk2NWZ5bzBfRVp0QjMycU1sZ0ZjbllsU1F4T2x6QTNIQldIMFN1dUtQUVRJWUNUN3BXZTFRV19NalE?oc=5"
+ },
+ "8c68d77bdc08982c": {
+  "first_seen": "2026-12-01T04:04:35.344883+00:00",
+  "id": "aa0bc3ff5708cbd7",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-11-28T23:02:29+00:00",
+  "sid": "8c68d77bdc08982c",
+  "source": "arxiv_cs_lg",
+  "summary": "Long-context LLM serving faces a frustrating trade-off on 4-bit tensor cores: uniform 4-bit attention degrades long-range retrieval, while selective FP16 fallback forces systems to keep a full-precision KV cache and leaves decoding unaccelerated. We show that no FP16 backup is needed. Analyzing why 4-bit retrieval fails reveals two root causes: quantization error concentrates along a few dominant key directions, creating strongly correlated score errors, and retrieval heads operate with narrow score margins where modest 4-bit noise flips the winning key. ZenMargin resolves both directly in 4-bit precision. It smooths keys with causal centering and a lightweight Hadamard transform, then splits every KV pair into a primary 4-bit tensor and a residual 4-bit tensor under a shared scale (two-limb NVFP4). During prefill, an online margin gate reads only the primary 4-bit limb for 95-99% of blocks and refines the remaining 1-5% of near-peak blocks natively on FP4 tensor cores; during decoding, ZenMargin-Cache reuses the exact same split layout with zero repacking. Across six open LLMs on a single RTX 5090 (up to 128K context), ZenMargin is simultaneously fast, compact, and faithful. It reaches 867-967 TFLOPS on real activations (4.0-4.4x FlashAttention-2, 1.5-1.6x SageAttention2++, and faster than FlashInfer NVFP4), holds flat throughput across diffuse and code workloads with zero degradation cliff, and speeds up 64K time-to-first-token by up to 1.9x. By cutting KV-cache memory 44% ",
+  "summary_1line": "Proposes ZenMargin, a two-limb NVFP4 attention method that uses causal centering, a Hadamard transform, and a margin gate to keep long-context attention in 4-bit precision without an FP16 fallback, reporting 867-967 TFLOPS on an RTX 5090.",
+  "title": "ZenMargin: Margin-Refined Two-Limb FP4 Attention for Long-Context Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2611.39144v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "8c9ec9c61eff7614": {
   "first_seen": "2026-11-03T14:05:20.958126+00:00",

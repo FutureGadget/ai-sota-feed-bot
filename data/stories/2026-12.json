@@ -117,6 +117,34 @@
   "type": "news",
   "url": "https://haoailab.com/blogs/rsibox"
  },
+ "d873171dd425dab3": {
+  "first_seen": "2026-12-01T04:04:35.344883+00:00",
+  "id": "8bb26869743cac9b",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-01T03:44:36+00:00",
+  "sid": "d873171dd425dab3",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.174.0-alpha.13",
+  "summary_1line": "Release 0.174.0-alpha.13",
+  "title": "codex rust-v0.174.0-alpha.13",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.13",
+  "why_it_matters": "Matches feed focus: codex."
+ },
+ "ed846439828328b8": {
+  "content_excerpt": "ModelOS: a bare-metal operating system for LLM inference and training. It boots straight into the model, drives the GPU from ring 0 and serves models over HTTP. A bare-metal operating system for LLM inference and training. Boot it on a GPU machine and it comes up serving models. ModelOS is an operating system built for models, written in Rust. It has no processes, no user space and no file system. The machine runs one kernel, and what that kernel manages are models: their weights, KV caches, experts and GPU programs. It drives the GPU itself from ring 0, takes its GPU kernels unchanged from production binaries (cuBLAS, Strata, SGLang), and answers HTTP/SSE requests with tokenization, batching and GPU launch all on one core. Give it a GPU, on bare metal or in a KVM guest with the GPU passed through, and boot it. It is designed for OS-level RSI (recursive self-improvement). ModelOS replaces one general-purpose OS abstraction at a time with one built for models: One OS-wide budget spans every model on the machine: each model holds an equal floor of VRAM and RAM, the rest is lent by demand, idle models park to RAM, and wakes follow the deadlines of the requests waiting for them. The build takes the pinned source and prepared local inputs (toolchain, firmware, weights, licensed programs): see getting started and environment . GPU runs use QEMU/KVM with the GPU passed through by VFIO. Start with the design , then engineering . Contributions are welcome through issues and pull reque",
+  "first_seen": "2026-12-01T04:04:35.344883+00:00",
+  "id": "799690a75a0077e7",
+  "published": "2026-12-01T03:17:52+00:00",
+  "sid": "ed846439828328b8",
+  "source": "hackernews_ai",
+  "summary_1line": "ModelOS is a Rust operating system with no processes, user space or file system that boots directly into LLM inference and training on a GPU machine, managing models rather than general-purpose OS abstractions.",
+  "title": "ModelOS: A bare-metal GPU OS for LLM inference and training",
+  "type": "news",
+  "url": "https://github.com/yunwei37/modelos"
+ },
  "f2dabf227b4dd906": {
   "content_excerpt": "The zero-dependency runtime seatbelt, loop killer, and human-approval gate for AI Agents. AgentGuard protects production AI agents from the quiet failures that dollar caps alone miss—stopping consecutive tool loops, duplicate retries on timeouts, unverified side effects, and unapproved irreversible actions. Aggregate Dollar-Velocity Caps ( max_spend_per_minute ): Stops rapid spend bleed (e.g., ten $2 calls in 60 seconds) even when every single action is under max_spend . Strict Tool Allowlisting ( allowed_tools ): Eliminates keyword whack-a-mole by blocking any tool not explicitly allowlisted. Dry-Run / Shadow Preview Mode ( dry_run=True ): Simulates full agent workflows through every policy check and outputs a projected spend receipt ( get_dry_run_summary() ) before committing real side effects. Consecutive Tool-Loop Detection ( max_consecutive_repeats ): Halts runs when an agent calls the same tool repeatedly—even if arguments change slightly or calls are spaced out. Human-in-the-Loop Approval Gate ( require_approval_for ): Pauses execution on irreversible actions ( send , pay , delete ) until a human approves via callback or webhook. Duplicate-Action Prevention (Idempotency): Automatically hashes (action, args, kwargs) to block double-charges and duplicate emails after API timeouts. Verify-After-Act ( verify_fn ): Runs a lightweight post-execution check to catch silent failures when an agent reports success without the real-world effect occurring. Two-Phase Variable Cost A",
   "first_seen": "2026-12-01T03:07:39.387236+00:00",
