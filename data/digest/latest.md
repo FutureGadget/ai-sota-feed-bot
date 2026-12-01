@@ -5,89 +5,83 @@ Focus: AI Platform Engineering
 ## 1. Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents
 - Type: news | Source: google_cloud_blog
 - URL: https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/
-- Score: 3.186 | Reliability: 1.0
+- Score: 3.052 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, evaluation.
 
-## 2. Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.39784v1
-- Score: 3.505 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 3. Multi-Agent System for Orchestrating Retrieval and Multimodal Reasoning in Cloud Environments
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.39755v1
-- Score: 3.282 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 4. LiveCraft: Benchmarking Long-Horizon Visual Agents in Real-Time Open Worlds
+## 2. MASA: Multi-Agent Asynchronous Structural Adaptation for Efficient Heterogeneous Agent Systems
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.40397v1
-- Score: 3.272 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval, codex.
+- URL: http://arxiv.org/abs/2611.40631v1
+- Score: 3.718 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 5. Building a Harness That Keeps Up With the Latest Models | Nick Carmont, Anthropic
+## 3. TAR: Tool-Attributed Regularization for Search-Efficient Multimodal Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2611.40947v1
+- Score: 3.562 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 4. Beyond Scores and Rankings: Diagnostic Fidelity for Efficient Multilingual Evaluation
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.40346v1
+- Score: 3.383 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 5. Google Reports Ironwood TPU Scaling Efficiency Falls From 96% at 4,096 Chips to 74% at 8,192 Chips
+- Type: news | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMi0AFBVV95cUxPc05SN1kyRjlVZW5jMlR5cXlJeWliS28zQktPbms5NkhrUGVSTVg4LS13bXZ1Rm5xN1RCRnQ1V3doa0pJSl9vZnl3bFFrdlN5d1ZvdVN4UXZCZmxleTNpQjEzeFU4NTRKQ0lHZWU5ejljbmR0ajFIdlI3Q2ZMZXNVS1ZZWlZfOGM0SDhWYUtDdzJFWmRyZG9iS3pTOU9tdDJOaG5aX3FwM3d4dGFPNTJlTnpSSDQzM1dOQVhBdFZZd1RMT0Z6RG51UktxUzUwMVB3?oc=5
+- Score: 3.02 | Reliability: 1.0
+- Why it matters: 
+
+## 6. Building a Harness That Keeps Up With the Latest Models | Nick Carmont, Anthropic
 - Type: video | Source: ai_native_dev
 - URL: https://youtu.be/IiAvs9hiQZ0
-- Score: 3.094 | Reliability: 0.8
+- Score: 2.995 | Reliability: 0.8
 - Why it matters: Matches feed focus: harness, eval, claude code.
 
-## 6. Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2
+## 7. Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2
-- Score: 2.962 | Reliability: 1.0
+- Score: 2.866 | Reliability: 1.0
 - Why it matters: 
 
-## 7. More agents, fewer blind spots: Inside GitHub Copilot code review
-- Type: news | Source: github_blog_ai_ml
-- URL: https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
-- Score: 2.595 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 8. AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive
+- Type: news | Source: semianalysis
+- URL: https://newsletter.semianalysis.com/p/trainium3-inferencex
+- Score: 2.344 | Reliability: 1.0
+- Why it matters: 
 
-## 8. codex rust-v0.174.0-alpha.13
+## 9. codex rust-v0.174.0-alpha.14
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.13
-- Score: 2.101 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.14
+- Score: 2.21 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 9. claude-code v2.1.333
+## 10. claude-code v2.1.333
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.333
-- Score: 2.093 | Reliability: 1.0
+- Score: 1.997 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
 
-## 10. Finding faster quantum algorithms with agents and formal verification
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
-- Score: 1.256 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 11. Clipstral: Image, Video, and Multilingual Text Embedder
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.40240v1
+- Score: 3.378 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 11. How Harnesses Reshape Agentic Search: Training Stateless Large Reasoning Models for Stateful Search
+## 12. Eq.Bot: Model-Agnostic Canonicalization for Equivariant Robotic Manipulation
 - Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2611.39796v1
-- Score: 3.195 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness, eval.
+- URL: http://arxiv.org/abs/2611.40348v1
+- Score: 3.198 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
 
-## 12. BehaviorPilot: Behavior-Guided Data Synthesis for Tool-Using Agents
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.39666v1
-- Score: 3.157 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 13. From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/
-- Score: 1.189 | Reliability: 1.0
-- Why it matters: 
-
-## 14. langgraph-cli==0.4.44
+## 13. langgraph-cli==0.4.44
 - Type: release | Source: langgraph_releases
 - URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44
-- Score: 0.95 | Reliability: 1.0
+- Score: 0.948 | Reliability: 1.0
 - Why it matters: 
 
-## 15. tencent/WePocketModel1.0-4B-MLX released on Hugging Face
+## 14. tencent/WePocketModel1.0-4B-MLX released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/WePocketModel1.0-4B-MLX
-- Score: 0.882 | Reliability: 1.0
+- Score: 0.879 | Reliability: 1.0
 - Why it matters:
