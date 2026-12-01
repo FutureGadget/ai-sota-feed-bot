@@ -9,7 +9,7 @@ on:
       action:
         description: "audit | setup | reconcile | test-send | cleanup"
         type: choice
-        options: [audit, setup, reconcile, test-send, cleanup, migrate-ko, rollback-ko]
+        options: [audit, setup, reconcile, test-send, cleanup]
         default: audit
       edition:
         description: "Edition for test-send / cleanup"
@@ -41,9 +41,6 @@ jobs:
         env:
           EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
           EMAIL_SEGMENT_ID: ${{ secrets.EMAIL_SEGMENT_ID }}
-          # The Korean segment, for migrate-ko / rollback-ko. The archive copy keeps
-          # rollback possible after EMAIL_SEGMENT_ID_KO is unset at the cutover.
-          EMAIL_SEGMENT_ID_KO: ${{ secrets.EMAIL_SEGMENT_ID_KO_ARCHIVE || secrets.EMAIL_SEGMENT_ID_KO }}
           EMAIL_TOPIC_ID_DAILY_KO: ${{ secrets.EMAIL_TOPIC_ID_DAILY_KO }}
           EMAIL_TOPIC_ID_WEEKLY_KO: ${{ secrets.EMAIL_TOPIC_ID_WEEKLY_KO }}
           EMAIL_TOPIC_ID_DAILY: ${{ secrets.EMAIL_TOPIC_ID_DAILY }}

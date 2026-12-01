@@ -423,23 +423,24 @@ single source; the Korean edition reads the agent-written translation of it.
   the recap routine commits the translation, re-dispatch the workflow with
   `locale=ko` to send it. Dry runs and test sends still render the English
   fallback (`email_locale_fallback=en`) so the preview works.
-- **Recipients.** Korean readers are in the Resend segment
-  `EMAIL_SEGMENT_ID_KO`; English readers stay in `EMAIL_SEGMENT_ID`. A contact
-  is in one of the two. Daily/weekly Topics apply to both editions. Without
-  `EMAIL_SEGMENT_ID_KO` the Korean send is skipped (`reason=no_segment`).
+- **Recipients.** Every reader is in the one Resend segment
+  `EMAIL_SEGMENT_ID`. Korean readers are opted in to the Korean daily and
+  weekly topics (`EMAIL_TOPIC_ID_{DAILY,WEEKLY}_KO`) and out of the shared
+  English ones; the Korean send targets the segment with the Korean topic.
+  Without the Korean topic pair the Korean send is off.
 - **Signup.** `/subscribe` has a Language choice (English / 한국어),
   preselected by `?lang=ko` or a Korean browser; every Korean page links to
   `/subscribe?lang=ko`, and the inline form on Korean pages signs up for Korean.
-  `api/subscribe.js` puts a `locale: "ko"` signup in the Korean segment, or in
-  the English one when the Korean segment is not configured.
-- **Switching editions.** An existing subscriber who signs up again with the
-  other language is moved: `api/subscribe.js` adds the contact to the
-  requested edition's segment, then removes it from the other one (join first,
-  so a failure never leaves them with no edition; a failed join returns 502).
-  Every email footer links to the signup page with the other language
-  preselected (`/subscribe?lang=ko` from English, `?lang=en` from Korean) once
-  `EMAIL_SEGMENT_ID_KO` is set, and the signup page says that re-subscribing
-  switches.
+  `api/subscribe.js` opts a `locale: "ko"` signup in to the Korean topics and
+  out of every other edition's, or keeps it English when the Korean topics are
+  not configured.
+- **Switching editions.** An existing subscriber who signs up again with
+  another language is moved: `api/subscribe.js` writes their whole topic plan
+  again (opted in to the requested edition, out of every other) and records
+  the `edition` property; a failed write returns 502. Every email footer links
+  to the signup page with the other language preselected (`/subscribe?lang=ko`
+  from English, `?lang=en` from Korean) once the Korean edition is configured,
+  and the signup page says that re-subscribing switches.
 - **Cursor.** Each edition has its own already-sent guard:
   `daily`/`weekly` (English) and `daily_ko`/`weekly_ko` in
   `data/email/state.json`. Editions send English first, then Korean; a Korean

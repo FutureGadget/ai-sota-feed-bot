@@ -112,7 +112,7 @@ class KoreanEmailTest(unittest.TestCase):
         self.assertIn("이번 주 핵심", body)
         self.assertIn(f"/ko/weekly/{WEEKLY_ID}?utm_source=", body)
 
-    def test_send_targets_each_segment_and_keeps_separate_cursors(self):
+    def test_send_reaches_each_edition_and_keeps_separate_cursors(self):
         built = ("subject", "<p>body</p>", [], DAILY_ID)
         sent = []
 
@@ -121,7 +121,7 @@ class KoreanEmailTest(unittest.TestCase):
             return True
 
         state: dict = {}
-        env = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_SEGMENT_ID_KO": "seg-ko"}
+        env = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_TOPIC_ID_DAILY_KO": "t-daily-ko", "EMAIL_TOPIC_ID_WEEKLY_KO": "t-weekly-ko"}
         with mock.patch.dict(os.environ, env), \
              mock.patch.object(email, "build_daily", return_value=built), \
              mock.patch.object(email, "send_broadcast", side_effect=fake_send), \
@@ -135,10 +135,10 @@ class KoreanEmailTest(unittest.TestCase):
         self.assertEqual(state["daily"]["last_sent_date"], DAILY_ID)
         self.assertEqual(state["daily_ko"]["last_sent_date"], DAILY_ID)
 
-    def test_korean_send_skips_without_segment_and_failure_keeps_english_cursor(self):
+    def test_korean_send_skips_without_topics_and_failure_keeps_english_cursor(self):
         built = ("subject", "<p>body</p>", [], DAILY_ID)
         state: dict = {}
-        env = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_SEGMENT_ID_KO": ""}
+        env = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_TOPIC_ID_DAILY_KO": "", "EMAIL_TOPIC_ID_WEEKLY_KO": ""}
         out = io.StringIO()
         with mock.patch.dict(os.environ, env), \
              mock.patch.object(email, "build_daily", return_value=built), \
@@ -149,7 +149,7 @@ class KoreanEmailTest(unittest.TestCase):
              mock.patch.object(sys, "argv", ["publish_email.py", "--kind", "daily"]), \
              redirect_stdout(out):
             self.assertEqual(email.main(), 0)
-        self.assertIn("locale=ko slot=kst reason=no_segment", out.getvalue())
+        self.assertIn("locale=ko slot=kst reason=not_configured", out.getvalue())
         self.assertNotIn("daily_ko", state)
 
         def ko_fails(cfg, api_key, subject, body, name="", kind="daily", locale="en", slot="kst"):
@@ -158,7 +158,7 @@ class KoreanEmailTest(unittest.TestCase):
             return True
 
         state = {}
-        env["EMAIL_SEGMENT_ID_KO"] = "seg-ko"
+        env.update({"EMAIL_TOPIC_ID_DAILY_KO": "t-daily-ko", "EMAIL_TOPIC_ID_WEEKLY_KO": "t-weekly-ko"})
         with mock.patch.dict(os.environ, env), \
              mock.patch.object(email, "build_daily", return_value=built), \
              mock.patch.object(email, "send_broadcast", side_effect=ko_fails), \
@@ -183,7 +183,7 @@ class KoreanEmailTest(unittest.TestCase):
             return True
 
         state: dict = {}
-        env = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_SEGMENT_ID_KO": "seg-ko"}
+        env = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_TOPIC_ID_DAILY_KO": "t-daily-ko", "EMAIL_TOPIC_ID_WEEKLY_KO": "t-weekly-ko"}
         out = io.StringIO()
         with mock.patch.dict(os.environ, env), \
              mock.patch.object(email, "build_weekly", return_value=built), \
@@ -208,7 +208,7 @@ class LanguageSwitchTest(unittest.TestCase):
         self.week = json.loads((ROOT / "data" / "weekly" / f"{WEEKLY_ID}.json").read_text(encoding="utf-8"))
 
     def test_each_edition_links_to_the_other(self):
-        with mock.patch.dict(os.environ, {"EMAIL_SEGMENT_ID_KO": "seg-ko"}):
+        with mock.patch.dict(os.environ, {"EMAIL_SEGMENT_ID": "seg-en", "EMAIL_TOPIC_ID_DAILY_KO": "t-daily-ko", "EMAIL_TOPIC_ID_WEEKLY_KO": "t-weekly-ko"}):
             _, en_daily = email.render_daily(self.cfg, self.recap, [])
             ko_source, _ = email.localized_or_english("daily", self.recap, DAILY_ID, "ko")
             _, ko_daily = email.render_daily(self.cfg, ko_source, [], "ko")
@@ -223,7 +223,7 @@ class LanguageSwitchTest(unittest.TestCase):
             self.assertIn("Get this email in English", body)
 
     def test_no_switch_link_without_a_korean_edition(self):
-        env = {k: v for k, v in os.environ.items() if k != "EMAIL_SEGMENT_ID_KO"}
+        env = {k: v for k, v in os.environ.items() if not k.endswith("_KO")}
         with mock.patch.dict(os.environ, env, clear=True):
             _, body = email.render_daily(self.cfg, self.recap, [])
         self.assertNotIn("/subscribe?lang=", body)

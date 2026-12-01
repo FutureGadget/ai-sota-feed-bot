@@ -19,7 +19,7 @@ import publish.publish_email as email  # noqa: E402
 
 DAILY_ID = "2026-11-18"
 WEEKLY_ID = "2026-W46"
-ENV = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_SEGMENT_ID_KO": "seg-ko", "EMAIL_SEGMENT_ID_EN_US": "seg-us"}
+ENV = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_TOPIC_ID_DAILY_KO": "t-daily-ko", "EMAIL_TOPIC_ID_WEEKLY_KO": "t-weekly-ko", "EMAIL_SEGMENT_ID_EN_US": "seg-us"}
 THREAD = {"slug": "s", "label": "S", "last_updated": "2026-11-18T10:00:00+00:00", "member_sids": ["a", "b"],
           "latest_title": "T", "item_count": 2, "day_count": 2, "whats_new": "W"}
 
@@ -56,7 +56,7 @@ class SendTimeTest(unittest.TestCase):
         state: dict = {}
         code, sent, _ = run([], state)
         self.assertEqual(code, 0)
-        self.assertEqual(sent, [("en", "kst", "seg-en"), ("ko", "kst", "seg-ko")])
+        self.assertEqual(sent, [("en", "kst", "seg-en"), ("ko", "kst", "seg-en")])
         self.assertEqual(state["daily"]["last_sent_date"], DAILY_ID)
         self.assertEqual(state["storylines"]["seen_sids"], ["a", "b"])
         self.assertNotIn("daily_en_us", state)
@@ -78,7 +78,7 @@ class SendTimeTest(unittest.TestCase):
         state: dict = {}
         _, sent, out = run(["--slot", "us"], state, env)
         self.assertEqual(sent, [])
-        self.assertIn("slot=us reason=no_segment", out)
+        self.assertIn("slot=us reason=not_configured", out)
         self.assertNotIn("daily_en_us", state)
 
     def test_korean_has_no_us_edition(self):

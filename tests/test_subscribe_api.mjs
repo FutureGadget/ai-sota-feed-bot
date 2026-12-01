@@ -109,39 +109,26 @@ test('retries without properties when the provider rejects them', async () => {
   assert.equal(calls[1].email, 'reader@example.com');
 });
 
-test('a Korean signup joins the Korean segment when it is configured', async () => {
-  const saved = { en: process.env.EMAIL_SEGMENT_ID, ko: process.env.EMAIL_SEGMENT_ID_KO };
-  process.env.EMAIL_SEGMENT_ID = 'seg-en';
-  process.env.EMAIL_SEGMENT_ID_KO = 'seg-ko';
-  try {
-    const ko = await invokeCapturing({ email: 'reader@example.com', locale: 'ko' }, [new Response('{}', { status: 201 })]);
-    assert.deepEqual(ko.calls[0].segments, [{ id: 'seg-ko' }]);
-    const en = await invokeCapturing({ email: 'reader@example.com' }, [new Response('{}', { status: 201 })]);
-    assert.deepEqual(en.calls[0].segments, [{ id: 'seg-en' }]);
-    delete process.env.EMAIL_SEGMENT_ID_KO;
-    const fallback = await invokeCapturing({ email: 'reader@example.com', locale: 'ko' }, [new Response('{}', { status: 201 })]);
-    assert.deepEqual(fallback.calls[0].segments, [{ id: 'seg-en' }]);
-  } finally {
-    for (const [key, value] of [['EMAIL_SEGMENT_ID', saved.en], ['EMAIL_SEGMENT_ID_KO', saved.ko]]) {
-      if (value === undefined) delete process.env[key];
-      else process.env[key] = value;
-    }
+async function withEnv(env, fn) {
+  const saved = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));
+  for (const [k, v] of Object.entries(env)) {
+    if (v === undefined) delete process.env[k];
+    else process.env[k] = v;
   }
-});
-
-async function withSegments(fn) {
-  const saved = { en: process.env.EMAIL_SEGMENT_ID, ko: process.env.EMAIL_SEGMENT_ID_KO };
-  process.env.EMAIL_SEGMENT_ID = 'seg-en';
-  process.env.EMAIL_SEGMENT_ID_KO = 'seg-ko';
   try {
     await fn();
   } finally {
-    for (const [key, value] of [['EMAIL_SEGMENT_ID', saved.en], ['EMAIL_SEGMENT_ID_KO', saved.ko]]) {
-      if (value === undefined) delete process.env[key];
-      else process.env[key] = value;
+    for (const [k, v] of Object.entries(saved)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
     }
   }
 }
+
+const KO_TOPICS = {
+  EMAIL_SEGMENT_ID: 'seg-en', EMAIL_TOPIC_ID_DAILY: 't-daily', EMAIL_TOPIC_ID_WEEKLY: 't-weekly',
+  EMAIL_TOPIC_ID_DAILY_KO: 't-daily-ko', EMAIL_TOPIC_ID_WEEKLY_KO: 't-weekly-ko',
+};
 
 function recordingFetch(responses) {
   const calls = [];
@@ -152,72 +139,40 @@ function recordingFetch(responses) {
   return { calls, impl };
 }
 
-test('an existing subscriber who picks Korean moves to the Korean edition', async () => {
-  await withSegments(async () => {
-    const { calls, impl } = recordingFetch([
-      new Response('{}', { status: 409 }),
-      new Response('{}', { status: 200 }),
-      new Response('{}', { status: 200 }),
+test('a Korean signup joins the one segment on the Korean topics', async () => {
+  await withEnv(KO_TOPICS, async () => {
+    const ko = await invokeCapturing({ email: 'reader@example.com', locale: 'ko' }, [new Response('{}', { status: 201 })]);
+    assert.deepEqual(ko.calls[0].segments, [{ id: 'seg-en' }]);
+    assert.deepEqual(ko.calls[0].topics, [
+      { id: 't-daily', subscription: 'opt_out' }, { id: 't-weekly', subscription: 'opt_out' },
+      { id: 't-daily-ko', subscription: 'opt_in' }, { id: 't-weekly-ko', subscription: 'opt_in' },
     ]);
-    const res = await invoke({ email: 'Reader@Example.com', locale: 'ko' }, impl);
-    assert.equal(res.statusCode, 200);
-    assert.deepEqual(res.body, { ok: true });
-    assert.deepEqual(calls.slice(1), [
-      { url: 'https://api.resend.com/contacts/reader%40example.com/segments/seg-ko', method: 'POST' },
-      { url: 'https://api.resend.com/contacts/reader%40example.com/segments/seg-en', method: 'DELETE' },
-    ]);
+  });
+  // Without Korean topics a Korean signup gets the English send.
+  await withEnv({ EMAIL_SEGMENT_ID: 'seg-en', EMAIL_TOPIC_ID_DAILY_KO: undefined, EMAIL_TOPIC_ID_WEEKLY_KO: undefined }, async () => {
+    const fallback = await invokeCapturing({ email: 'reader@example.com', locale: 'ko' }, [new Response('{}', { status: 201 })]);
+    assert.deepEqual(fallback.calls[0].segments, [{ id: 'seg-en' }]);
   });
 });
 
-test('an existing Korean subscriber who picks English moves back', async () => {
-  await withSegments(async () => {
-    const { calls, impl } = recordingFetch([
-      new Response('{}', { status: 409 }),
-      new Response('{}', { status: 422 }),
-      new Response('{}', { status: 404 }),
-    ]);
+test('a leftover per-language segment secret is ignored, and a returning reader is never moved between segments', async () => {
+  await withEnv({ ...KO_TOPICS, EMAIL_SEGMENT_ID_KO: 'seg-ko', EMAIL_SEGMENT_ID_EN_US: undefined }, async () => {
+    const created = await invokeCapturing({ email: 'reader@example.com', locale: 'ko' }, [new Response('{}', { status: 201 })]);
+    assert.deepEqual(created.calls[0].segments, [{ id: 'seg-en' }]);
+    const { calls, impl } = recordingFetch([new Response('{}', { status: 409 })]);
     const res = await invoke({ email: 'reader@example.com', locale: 'en' }, impl);
     assert.equal(res.statusCode, 200);
-    assert.deepEqual(calls.slice(1).map((c) => [c.method, c.url.split('/segments/')[1]]), [
-      ['POST', 'seg-en'],
-      ['DELETE', 'seg-ko'],
-    ]);
-  });
-});
-
-test('a failed join keeps the reader in their current edition', async () => {
-  await withSegments(async () => {
-    const { calls, impl } = recordingFetch([
-      new Response('{}', { status: 409 }),
-      new Response('{}', { status: 500 }),
-    ]);
-    const res = await invoke({ email: 'reader@example.com', locale: 'ko' }, impl);
-    assert.equal(res.statusCode, 502);
-    assert.equal(res.body.error, 'provider_error');
-    assert.equal(calls.length, 2, 'never leaves the old segment when the join failed');
+    assert.ok(calls.every((c) => !c.url.includes('/segments/')), 'no segment join or leave');
   });
 });
 
 test('a new subscriber is not moved between editions', async () => {
-  await withSegments(async () => {
+  await withEnv(KO_TOPICS, async () => {
     const { calls, impl } = recordingFetch([new Response('{}', { status: 201 })]);
     const res = await invoke({ email: 'reader@example.com', locale: 'ko' }, impl);
     assert.equal(res.statusCode, 200);
-    assert.equal(calls.length, 1);
+    assert.ok(calls.every((c) => !c.url.includes('/segments/')));
   });
-});
-
-test('without a Korean segment a duplicate signup makes no segment calls', async () => {
-  const saved = process.env.EMAIL_SEGMENT_ID_KO;
-  delete process.env.EMAIL_SEGMENT_ID_KO;
-  try {
-    const { calls, impl } = recordingFetch([new Response('{}', { status: 409 })]);
-    const res = await invoke({ email: 'reader@example.com', locale: 'ko' }, impl);
-    assert.equal(res.statusCode, 200);
-    assert.equal(calls.length, 1);
-  } finally {
-    if (saved !== undefined) process.env.EMAIL_SEGMENT_ID_KO = saved;
-  }
 });
 
 async function withFrom(fn) {
@@ -292,10 +247,10 @@ test('a failed welcome email never fails the signup', async () => {
 
 
 async function withUsSegment(fn) {
-  const keys = ['EMAIL_SEGMENT_ID', 'EMAIL_SEGMENT_ID_KO', 'EMAIL_SEGMENT_ID_EN_US', 'EMAIL_FROM'];
+  const keys = ['EMAIL_SEGMENT_ID', 'EMAIL_SEGMENT_ID_EN_US', 'EMAIL_FROM'];
   const saved = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
   Object.assign(process.env, {
-    EMAIL_SEGMENT_ID: 'seg-en', EMAIL_SEGMENT_ID_KO: 'seg-ko', EMAIL_SEGMENT_ID_EN_US: 'seg-us',
+    EMAIL_SEGMENT_ID: 'seg-en', EMAIL_SEGMENT_ID_EN_US: 'seg-us',
     EMAIL_FROM: 'LLM Digest <digest@example.com>',
   });
   try {
@@ -320,7 +275,7 @@ test('an English signup can pick the US-morning send', async () => {
     assert.match(def.calls[1].body.text, /8:00 Seoul time \(23:00 UTC\)/);
     const ko = capturingFetch([new Response('{}', { status: 201 }), new Response('{}', { status: 200 })]);
     await invoke({ email: 'reader@example.com', locale: 'ko', send_time: 'us' }, ko.impl);
-    assert.deepEqual(ko.calls[0].body.segments, [{ id: 'seg-ko' }]);
+    assert.deepEqual(ko.calls[0].body.segments, [{ id: 'seg-en' }], 'the US-morning send is English only');
   });
 });
 
@@ -345,15 +300,12 @@ test('an existing reader who switches send time leaves every other edition', asy
     const { calls, impl } = capturingFetch([
       new Response('{}', { status: 409 }),
       new Response('{}', { status: 200 }),
-      new Response('{}', { status: 404 }),
-      new Response('{}', { status: 200 }),
     ]);
     const res = await invoke({ email: 'reader@example.com', send_time: 'us' }, impl);
     assert.equal(res.statusCode, 200);
     assert.deepEqual(calls.slice(1).map((c) => [c.method, c.url.split('/segments/')[1]]), [
       ['POST', 'seg-us'],
       ['DELETE', 'seg-en'],
-      ['DELETE', 'seg-ko'],
     ]);
   });
 });
@@ -376,7 +328,7 @@ test('client config lists the US-morning send only when its segment exists', asy
 
 test('a routed signup creates the contact in the default segment with explicit topics, and a returning reader gets a bare topic array', async () => {
   const env = {
-    EMAIL_SEGMENT_ID: 'seg-general', EMAIL_SEGMENT_ID_KO: 'seg-ko', EMAIL_TOPIC_ID_DAILY: 't-daily', EMAIL_TOPIC_ID_WEEKLY: 't-weekly',
+    EMAIL_SEGMENT_ID: 'seg-general', EMAIL_TOPIC_ID_DAILY: 't-daily', EMAIL_TOPIC_ID_WEEKLY: 't-weekly',
     EMAIL_TOPIC_ID_DAILY_RU: 't-daily-ru', EMAIL_TOPIC_ID_WEEKLY_RU: 't-weekly-ru',
   };
   const saved = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));

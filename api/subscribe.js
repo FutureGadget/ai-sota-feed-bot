@@ -40,7 +40,7 @@ export function editionSegments(env = process.env) {
   const read = (name) => String(env[name] || '').trim();
   const segments = {};
   for (const code of LOCALES) {
-    segments[code] = getLocale(code).email.segment_env.map(read).find(Boolean) || '';
+    segments[code] = (getLocale(code).email.segment_env || []).map(read).find(Boolean) || '';
   }
   segments.enUs = read('EMAIL_SEGMENT_ID_EN_US');
   return segments;

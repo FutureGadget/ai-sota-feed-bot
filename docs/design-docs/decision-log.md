@@ -3425,3 +3425,20 @@ content artifacts stay valid either way.
   translated; summaries stop buying and the English publish continues; the
   static run stops with exit 0. Tests drive each with a client that refuses
   after N requests.
+
+## 2026-12-01 - Drop the per-language segments
+
+- **Decision:** Only the English edition names a Resend segment
+  (`EMAIL_SEGMENT_ID`). Korean, Russian and Chinese are topic pairs inside it;
+  `config/locales.json` no longer gives them a `segment_env`, and a test keeps
+  it that way. The "Korean readers" segment, the `EMAIL_SEGMENT_ID_KO` and
+  `EMAIL_SEGMENT_ID_KO_ARCHIVE` secrets, and the one-time `migrate-ko` /
+  `rollback-ko` actions are removed.
+- **Context / Problem:** The Korean readers moved onto the Korean topics on
+  2026-11-30 (see "New email editions ride topics, not segments"). The
+  2026-12-01 send reached the same 2 Korean readers through the topics. A
+  leftover segment secret would still win over the topics in
+  `email_editions.delivery`, so the old route had to go, not just sit idle.
+- **Rationale:** One delivery model for every language, no rollback path to
+  keep working, and a segment slot freed on the free plan.
+

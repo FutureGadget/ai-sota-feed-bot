@@ -1811,7 +1811,7 @@ def main() -> int:
             print(f"email_skipped=true {where} reason={b['guard_reason']}")
             continue
         if provider == "resend" and not email_editions.delivery(args.kind, locale, slot):
-            print(f"email_send_skipped=true {where} reason=no_segment")
+            print(f"email_send_skipped=true {where} reason=not_configured")
             continue
         if not b["translated"]:
             # Never mail the English recap to a translated edition's readers.

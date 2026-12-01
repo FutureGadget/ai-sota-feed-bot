@@ -26,14 +26,16 @@ class DeliveryTest(unittest.TestCase):
                 want = case["expect"]
                 self.assertEqual(None if got is None else got.__dict__, want)
 
-    def test_routed_ids_cover_only_editions_without_a_segment(self):
-        env = FIXTURE["envs"]["ru_and_us_routed"]
+    def test_routed_ids_cover_every_configured_edition_but_english(self):
+        langs = {"ko": {"daily": "t-daily-ko", "weekly": "t-weekly-ko"},
+                 "ru": {"daily": "t-daily-ru", "weekly": "t-weekly-ru"},
+                 "zh-tw": {"daily": "t-daily-zh", "weekly": "t-weekly-zh"}}
+        self.assertEqual(email_editions.all_routed_topic_ids(FIXTURE["envs"]["today"]), langs)
         self.assertEqual(
-            email_editions.all_routed_topic_ids(env),
-            {"ru": {"daily": "t-daily-ru", "weekly": "t-weekly-ru"}, "zh-tw": {"daily": "t-daily-zh", "weekly": "t-weekly-zh"},
-             "en_us": {"daily": "t-daily-us", "weekly": "t-weekly-us"}},
+            email_editions.all_routed_topic_ids(FIXTURE["envs"]["with_us"]),
+            {**langs, "en_us": {"daily": "t-daily-us", "weekly": "t-weekly-us"}},
         )
-        self.assertEqual(email_editions.all_routed_topic_ids(FIXTURE["envs"]["today"]), {})
+        self.assertEqual(email_editions.all_routed_topic_ids(FIXTURE["envs"]["english_only"]), {})
 
 
 class FakeResend:
@@ -107,28 +109,27 @@ class SendBroadcastTest(unittest.TestCase):
             sent = email.send_broadcast({"provider": "resend"}, "key", "S", "<p>b</p>", name="N", kind=kind, locale=locale)
         return sent, posts, rec
 
-    def test_today_english_and_korean_payloads_are_unchanged(self):
+    def test_english_payload_uses_the_shared_topic_without_reconciling(self):
         env = FIXTURE["envs"]["today"]
-        for locale, segment in (("en", "seg-general"), ("ko", "seg-ko")):
-            for kind in ("daily", "weekly"):
-                with self.subTest(locale=locale, kind=kind):
-                    sent, posts, rec = self.send(env, locale, kind)
-                    self.assertTrue(sent)
-                    self.assertEqual(posts, [{
-                        "segment_id": segment, "from": "LLM Digest <d@x>", "subject": "S", "html": "<p>b</p>",
-                        "text": posts[0]["text"], "send": True, "name": "N", "topic_id": f"t-{kind}",
-                    }])
-                    rec.assert_not_called()
+        for kind in ("daily", "weekly"):
+            with self.subTest(kind=kind):
+                sent, posts, rec = self.send(env, "en", kind)
+                self.assertTrue(sent)
+                self.assertEqual(posts, [{
+                    "segment_id": "seg-general", "from": "LLM Digest <d@x>", "subject": "S", "html": "<p>b</p>",
+                    "text": posts[0]["text"], "send": True, "name": "N", "topic_id": f"t-{kind}",
+                }])
+                rec.assert_not_called()
 
     def test_routed_edition_reconciles_then_sends_with_its_topic(self):
-        sent, posts, rec = self.send(FIXTURE["envs"]["ru_routed"], "ru")
+        sent, posts, rec = self.send(FIXTURE["envs"]["today"], "ru")
         self.assertTrue(sent)
         rec.assert_called_once()
         self.assertEqual(rec.call_args.args[1:], ("seg-general", ["t-daily-ru"]))
         self.assertEqual((posts[0]["segment_id"], posts[0]["topic_id"]), ("seg-general", "t-daily-ru"))
 
     def test_routed_edition_with_no_subscribers_sends_nothing(self):
-        sent, posts, _ = self.send(FIXTURE["envs"]["ru_routed"], "ru", recipients=())
+        sent, posts, _ = self.send(FIXTURE["envs"]["today"], "ru", recipients=())
         self.assertFalse(sent)
         self.assertEqual(posts, [])
 
