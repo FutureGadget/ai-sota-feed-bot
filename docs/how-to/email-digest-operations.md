@@ -11,7 +11,7 @@ How to turn on, verify, and operate the email digest (Resend). Spec:
 | `EMAIL_SEGMENT_ID` | GitHub Actions | **Secret** | send only (broadcast target) |
 | `EMAIL_FROM` | GitHub Actions | **Variable** (`vars.`) | send only — e.g. `LLM Digest <digest@llm-digest.com>` |
 | `EMAIL_TOPIC_ID` | GitHub Actions (optional) | Secret | per-topic unsubscribe |
-| `EMAIL_SEGMENT_ID_KO` | Worker **and** GitHub Actions (optional) | Worker secret / GH **Secret** | Korean edition: signup puts `locale=ko` readers here; the send targets it. Unset = English only |
+| `EMAIL_TOPIC_ID_{DAILY,WEEKLY}_<LANG>` | Worker **and** GitHub Actions (optional) | Worker secret / GH **Secret** | One topic pair per other language (`KO`, `RU`, `ZH_TW`) inside `EMAIL_SEGMENT_ID`. Signup opts the reader in to their language's pair; the send targets it. Unset = that edition is off |
 
 Plus `config/email.yaml → enabled: true` (the second send gate) and a **verified
 domain** in Resend for the `EMAIL_FROM` address.
@@ -78,17 +78,22 @@ hourly schedule.
 - **Same-day re-run sends nothing** → `data/email/state.json` guard
   (`last_sent_date` / `last_sent_week`); use the `--force` CLI flag to override.
 
-## Korean edition
+## Other languages (Korean, Russian, Chinese)
 
-1. In Resend, create a segment for Korean readers and copy its id.
-2. `npx wrangler secret put EMAIL_SEGMENT_ID_KO` (signup) and add the same id as
-   the GitHub secret `EMAIL_SEGMENT_ID_KO` (send).
-3. Preview: `python publish/publish_email.py --kind daily --locale ko --dry-run`.
-4. After the next send, the job log shows `email_sent=true kind=daily locale=ko`.
-   `email_locale_fallback=en` means that day's Korean recap was missing or stale,
-   so the Korean list got the English email. `reason=no_segment` means the
-   secret is not set.
+Every edition lives in the one `EMAIL_SEGMENT_ID` segment. English readers are
+opted in to the shared daily and weekly topics; a Korean, Russian or Chinese
+reader is opted out of those and opted in to their language's own pair. No
+language has a segment of its own: the free plan caps segments at 3.
 
-Existing subscribers stay English. To move a reader to Korean, move the contact
-from the English segment to the Korean one in Resend.
+1. Create the pair with the **Email topics** workflow, `action=setup`, and set
+   the secrets it prints in GitHub and the Worker.
+2. Check routing with `action=test-send edition=<lang>` before real readers
+   join; `action=cleanup` removes the test contacts.
+3. After a send, the job log shows `email_routed_check edition=<lang> ...
+   recipients=N` and `email_sent=true kind=daily locale=<lang>`.
+   `reason=no_topic_subscribers` means nobody reads that edition yet.
+
+To move an existing reader to another language, opt them in to that
+language's pair and out of their old one in Resend (or have them sign up again
+with the other language), and set their `edition` property.
 

@@ -60,7 +60,7 @@ def editions() -> tuple[tuple[str, str], ...]:
 def own_segment(locale: str, slot: str = "kst", env: Mapping[str, str] = os.environ) -> str:
     if slot == "us":
         return _read(env, US_SEGMENT_ENV) if locale == locales.DEFAULT else ""
-    names = locales.get(locale).email["segment_env"]
+    names = locales.get(locale).email.get("segment_env") or ()
     return next((v for v in (_read(env, n) for n in names) if v), "")
 
 

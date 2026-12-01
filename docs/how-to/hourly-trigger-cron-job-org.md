@@ -124,7 +124,7 @@ behaviour:
 The original send goes to every Korean reader and to every English reader who
 did not pick the US-morning time, which includes everyone who subscribed
 before the choice existed. The US-morning send goes only to the
-`EMAIL_SEGMENT_ID_EN_US` segment and is a no-op (`reason=no_segment`) until
+`EMAIL_SEGMENT_ID_EN_US` segment and is a no-op (`reason=not_configured`) until
 that secret is set. Each edition has its own already-sent cursor in
 `data/email/state.json`, so a duplicate trigger is a no-op. Storyline follow
 alerts ride the original daily run only.

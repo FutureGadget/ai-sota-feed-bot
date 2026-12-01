@@ -14,14 +14,26 @@ test('delivery matches the shared fixture', () => {
   }
 });
 
-test("with today's settings a signup is exactly the pre-routing signup", () => {
+test('a signup opts in to its own edition and out of every other', () => {
   const env = FIXTURE.envs.today;
-  const both = [{ id: 't-daily', subscription: 'opt_in' }, { id: 't-weekly', subscription: 'opt_in' }];
-  const weekly = [{ id: 't-daily', subscription: 'opt_out' }, { id: 't-weekly', subscription: 'opt_in' }];
-  assert.deepEqual(contactPlan({ locale: 'en', env }), { edition: 'en', segmentId: 'seg-general', topics: both, routing: false });
-  assert.deepEqual(contactPlan({ locale: 'ko', weeklyOnly: true, env }), { edition: 'ko', segmentId: 'seg-ko', topics: weekly, routing: false });
-  // A Russian signup before Russian email exists joins the English send, as before.
-  assert.deepEqual(contactPlan({ locale: 'ru', env }), { edition: 'ru', segmentId: 'seg-general', topics: both, routing: false });
+  const langs = ['t-daily-ko', 't-weekly-ko', 't-daily-ru', 't-weekly-ru', 't-daily-zh', 't-weekly-zh'];
+  const choices = (plan) => Object.fromEntries(plan.topics.map((t) => [t.id, t.subscription]));
+  const en = contactPlan({ locale: 'en', env });
+  assert.equal(en.segmentId, 'seg-general');
+  assert.deepEqual(choices(en), { 't-daily': 'opt_in', 't-weekly': 'opt_in', ...Object.fromEntries(langs.map((t) => [t, 'opt_out'])) });
+  const ko = contactPlan({ locale: 'ko', weeklyOnly: true, env });
+  assert.equal(ko.segmentId, 'seg-general');
+  assert.deepEqual(
+    { ...choices(ko) },
+    { 't-daily': 'opt_out', 't-weekly': 'opt_out', 't-daily-ko': 'opt_out', 't-weekly-ko': 'opt_in',
+      't-daily-ru': 'opt_out', 't-weekly-ru': 'opt_out', 't-daily-zh': 'opt_out', 't-weekly-zh': 'opt_out' },
+  );
+  // A leftover per-language segment secret changes nothing.
+  assert.deepEqual(contactPlan({ locale: 'ko', env: FIXTURE.envs.stale_segment_secrets }).segmentId, 'seg-general');
+  // English only: a Korean signup joins the English send.
+  const only = contactPlan({ locale: 'ko', env: FIXTURE.envs.english_only });
+  assert.deepEqual(only, { edition: 'ko', segmentId: 'seg-general', topics: [
+    { id: 't-daily', subscription: 'opt_in' }, { id: 't-weekly', subscription: 'opt_in' }], routing: false });
   // The legacy single topic still works when the per-kind ids are unset.
   assert.deepEqual(contactPlan({ locale: 'en', env: { EMAIL_SEGMENT_ID: 's', EMAIL_TOPIC_ID: 'legacy' } }).topics, [
     { id: 'legacy', subscription: 'opt_in' },
@@ -38,7 +50,7 @@ function receives(plan, route) {
   return !choice || choice.subscription !== 'opt_out';
 }
 
-for (const envName of ['ru_routed', 'ru_and_us_routed', 'ru_own_segment_wins', 'ko_routed', 'today']) {
+for (const envName of ['english_only', 'today', 'with_us', 'stale_segment_secrets']) {
   test(`${envName}: every signup gets its own edition and no other`, () => {
     const env = FIXTURE.envs[envName];
     for (const [locale, slot] of editions()) {
@@ -64,8 +76,8 @@ for (const envName of ['ru_routed', 'ru_and_us_routed', 'ru_own_segment_wins', '
 }
 
 test('every signup sets an explicit choice for every routed topic', () => {
-  const env = FIXTURE.envs.ru_and_us_routed;
-  const routedIds = ['t-daily-ru', 't-weekly-ru', 't-daily-zh', 't-weekly-zh', 't-daily-us', 't-weekly-us'];
+  const env = FIXTURE.envs.with_us;
+  const routedIds = ['t-daily-ko', 't-weekly-ko', 't-daily-ru', 't-weekly-ru', 't-daily-zh', 't-weekly-zh', 't-daily-us', 't-weekly-us'];
   for (const [locale, slot] of editions()) {
     const ids = contactPlan({ locale, slot, env }).topics.map((t) => t.id);
     for (const id of routedIds) assert.ok(ids.includes(id), `${editionKey(locale, slot)} lacks ${id}`);

@@ -69,10 +69,8 @@ jobs:
           EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
           # Resend: broadcasts target a Segment (formerly "Audience"); optional Topic.
           EMAIL_SEGMENT_ID: ${{ secrets.EMAIL_SEGMENT_ID }}
-          # Korean readers' segment. Unset = no Korean send (English only).
-          EMAIL_SEGMENT_ID_KO: ${{ secrets.EMAIL_SEGMENT_ID_KO }}
-          # Russian readers' own segment (paid plan). Unset = topic-routed or off.
-          EMAIL_SEGMENT_ID_RU: ${{ secrets.EMAIL_SEGMENT_ID_RU }}
+          # Every other language is a pair of topics inside this segment
+          # (EMAIL_TOPIC_ID_{DAILY,WEEKLY}_<LANG> below); unset = that edition is off.
           # English readers who chose the US-morning send (11:30 UTC). Unset =
           # no such edition; everyone stays on the 23:00 UTC send.
           EMAIL_SEGMENT_ID_EN_US: ${{ secrets.EMAIL_SEGMENT_ID_EN_US }}

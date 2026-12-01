@@ -65,3 +65,15 @@ class LocaleCoverageTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_only_the_default_language_has_an_email_segment(self):
+        # Other editions are topic pairs inside the default segment (decision
+        # log 2026-12-01); a segment of their own would win over the topics.
+        for code in locales.LOCALES:
+            names = locales.get(code).email.get("segment_env")
+            if code == locales.DEFAULT:
+                self.assertTrue(names)
+            else:
+                self.assertFalse(names, code)
+                self.assertTrue(locales.get(code).email.get("topic_env"), code)
+
