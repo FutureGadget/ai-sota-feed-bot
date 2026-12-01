@@ -683,7 +683,9 @@ APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
   accumulated run pool, ordered by `score_at_first_seen`. RSS uses
   `orderWithEditorialCaps` and keeps over-cap admitted items; do not
   reintroduce a primary-only cap that drops them. When the ledger is missing,
-  the run pool is the fallback.
+  or a retained or already-built day has no file, the run pool is the
+  fallback. Today's file before the day's first build is not missing: the
+  ledger still serves across 00:00 UTC (`ledgerCoversWindow`).
 - **`data/served/` is deploy output and must never be committed.**
   `readBriefLedger`, `getRecentItems` and the updates handler return a
   `served/*.json` file when one exists, and `scripts/build_served_data.mjs`

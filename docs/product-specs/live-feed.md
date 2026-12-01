@@ -140,7 +140,10 @@ ledger files, then applies the display caps, the top-band rules
 ten, no paper or long video in the lead) and the front-page source balance.
 
 The run snapshots remain the source for calendar ranges (`Last 3d/7d/30d`,
-explicit dates) and for the fallback when no ledger exists yet. The
+explicit dates) and for the fallback when no ledger exists yet, or when a
+day in the window has no file although a build has already run on it. The
+current UTC day before its first build is not a gap: the Brief stays on the
+ledger across midnight. The
 crawler/no-JS feed seed is an edition snapshot, not the ledger; ledger-only
 stories are reachable through their `/story` pages and the sitemap. Time decay
 still shapes the run ranking; admission freezes freshness at the moment the
