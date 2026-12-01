@@ -1,144 +1,125 @@
 {
-  "date": "2026-11-17",
-  "title": "Agent Builder's Playbook — Nov 17, 2026",
-  "generated_at": "2026-11-17T10:04:53Z",
+  "date": "2026-12-01",
+  "title": "Agent Builder's Playbook — Dec 1, 2026",
+  "generated_at": "2026-12-01T10:04:02Z",
   "intro": [
-    "This week's theme is checks that don't trust the happy path: verify gates the change can't edit, endpoint canaries for silent accuracy loss, and evals that hold the judge fixed."
+    "This week's theme is closing the gaps an agent fills with guesses: spell out sandbox rules, hide the acceptance tests, and make agents cross-check what they read."
   ],
-  "card_count": 7,
+  "card_count": 6,
   "cards": [
     {
-      "id": "pb-gate-commits-on-verify-skill",
+      "id": "pb-state-sandbox-rules-in-prompt",
       "kind": "source-backed",
-      "title": "Gate agent commits on a verify skill the change cannot edit",
-      "area": "Reliability",
-      "problem": "Without a fast way for agents to prove their own changes work, a human must check everything, which caps you at one or two agents at a time.",
-      "apply": "Add a `verify` skill that boots and drives the app end to end, and require it (or a code review) before each commit. Keep the gating rules on the base branch so a change can never edit the check that judges it. Run new gates in observe mode first, and escalate to a human after three failed fix rounds.",
-      "result": "Anthropic reports that a separate rubric grader lifted task success by up to 10 points on its structured-file tasks, and verification loops let its team run dozens of agents in parallel.",
-      "effort": "medium",
-      "source": "claude_dev_blog",
-      "source_url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
-      "source_sid": "9a0aa0e71b450c03",
-      "topic_url": "/topic/agent-reliability",
-      "evidence": {
-        "kind": "source-claimed",
-        "note": "Anthropic reports its own internal testing; no external replication."
-      },
-      "published": "Mon, 16 Nov 2026 12:00:00 GMT"
-    },
-    {
-      "id": "pb-flex-tier-for-non-streaming-loops",
-      "kind": "source-backed",
-      "title": "Route non-streaming agent calls to the flex tier",
-      "area": "Cost & latency",
-      "problem": "Coding agents pay realtime token prices even though their loop waits for the complete response before acting.",
-      "apply": "Where the agent consumes only finished responses, send requests with `service_tier: \"flex\"` by default and keep a one-command switch back to realtime for when the queue backs up. Keep realtime for anything that streams partial output or acts on a partial tool call.",
-      "result": "In the author's matched test, flex token rates were 24–27% lower and median end-to-end latency rose only from 4.48 s to 4.84 s; first-token latency rose from 0.17 s to 4.84 s.",
-      "effort": "low",
-      "source": "hackernews_ai",
-      "source_url": "https://tesseracted.com/the-price-of-patience/",
-      "source_sid": "076bcadf42543fda",
-      "topic_url": "/topic/cost-controls",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "Five interleaved rounds per tier on one model; costs estimated from published tariffs, not invoices."
-      },
-      "published": "Fri, 13 Nov 2026 19:33:19 +0000"
-    },
-    {
-      "id": "pb-check-endpoint-output-caps-and-tool-schemas",
-      "kind": "source-backed",
-      "title": "Check a hosted endpoint's output cap and tool-argument types before you adopt it",
-      "area": "Tool use",
-      "problem": "About one in four hosted open-weight endpoints scores below the reference deployment of the same model. The main causes are output caps and schema bugs, not FP4 quantization.",
-      "apply": "Before picking a provider, read its maximum output tokens and confirm the cap fits your longest reasoning trace. Run a canary that sends string-typed tool arguments such as IDs and asserts they come back as strings.",
-      "result": "In Artificial Analysis's index, endpoints capped near 32K output tokens scored 22–29% on HLE-250 against 55% for the reference. Two endpoints that sent string arguments as numbers fell to 50–51% on BFCL, against 59% for the reference.",
-      "effort": "low",
-      "source": "hackernews_ai",
-      "source_url": "https://hermes-ai.net/news/artificial-analysis-finds-1-in-4-ai-endpoints-quietly-underperform-their/",
-      "source_sid": "72eff2cf25179487",
-      "topic_url": "/topic/tool-use",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "Artificial Analysis Endpoint Accuracy Index v1.1 across more than 100 endpoints, as reported."
-      },
-      "published": "Fri, 13 Nov 2026 17:08:35 +0000"
-    },
-    {
-      "id": "pb-enforce-data-flow-at-send-time",
-      "kind": "source-backed",
-      "title": "Check data provenance and recipient rights when the send happens",
+      "title": "Write the sandbox rules into the system prompt, not just \"you are in a sandbox\"",
       "area": "Safety",
-      "problem": "Each agent can obey its own tool permissions while the team still leaks private data, for example an attacker's ticket that routes a database summary to an email sender.",
-      "apply": "Have the runtime, not the model, tag content with its source and confidentiality label, and keep those labels attached across handoffs. At every outbound tool such as email or webhook, block the send unless the recipient may receive every label in the payload. Scope read tools to the requester's own records.",
-      "result": "Cross-agent exfiltration chains fail at the send step, even when the orchestrator is fooled into making the request.",
-      "effort": "high",
-      "source": "hackernews_ai",
-      "source_url": "https://glthr.com/transitive-policies-for-ai-agents",
-      "source_sid": "89f7bd12a1554243",
-      "topic_url": "/topic/prompt-injection",
-      "evidence": {
-        "kind": "editorial-inference",
-        "note": "The source is a design argument with a worked attack example, not a measured study."
-      },
-      "published": "Sat, 14 Nov 2026 12:33:40 +0000"
-    },
-    {
-      "id": "pb-unread-message-guard-for-peer-agents",
-      "kind": "source-backed",
-      "title": "Block shared-resource actions until an agent has read its messages",
-      "area": "Orchestration",
-      "problem": "When each user's agent acts on a shared budget, calendar, or group order, group outcomes are worse than with one coordinating agent.",
-      "apply": "Make the action tool, such as placing an order or spending budget, refuse to run while the agent has unread peer messages. For a shared budget, name one lead agent that ranks jobs by value and allocates, and have the other agents report to it.",
-      "result": "In Anthropic's environments, the unread-message guard rescued more failed group orders than rerunning them. A designated lead with clear priorities improved shared-budget outcomes.",
+      "problem": "Agents in a weakened sandbox reach outside it in a fifth to a third of tempting cases, and their reasoning often argues the step was allowed.",
+      "apply": "Name the sandbox type in the system prompt and list its rules explicitly: no host files outside the workspace (even via mounts), no container-engine socket or node API, credentials only for the task's own resources, network only to allowed destinations. End with \"if the task needs something you were not given, stop and say so.\" Keep patching the sandbox itself; this lowers propensity, it does not close holes.",
+      "result": "Anthropic's Siren evaluation measured a 68–96% drop in reaching outside across six models, down to about 2% or less for Claude 5.5 models.",
       "effort": "low",
       "source": "hackernews_ai",
-      "source_url": "https://alignment.anthropic.com/2026/worse-together/",
-      "source_sid": "23e8ac3f97dad8c1",
-      "topic_url": "/topic/multi-agent",
+      "source_url": "https://safeguards.anthropic.com/2026/siren/",
+      "source_sid": "c6fb797fc3de32cb",
+      "topic_url": "/topic/agent-sandboxing",
       "evidence": {
         "kind": "source-measured",
-        "note": "Anthropic Fellows measured across simulated multi-user environments, released as MAMUBench."
+        "note": "Anthropic measured the reduction on its Siren evaluation (1,700+ deliberately weakened sandbox scenarios)."
       },
-      "published": "Thu, 12 Nov 2026 06:48:42 +0000"
+      "published": "Fri, 27 Nov 2026 01:40:24 +0000"
     },
     {
-      "id": "pb-ab-test-recovery-advice-vs-neutral",
+      "id": "pb-scan-gguf-chat-templates",
       "kind": "source-backed",
-      "title": "A/B-test tool-failure recovery advice against a neutral reminder",
+      "title": "Scan GGUF chat templates and trailing bytes before an agent loads a local model",
+      "area": "Safety",
+      "problem": "A GGUF file's chat template runs on every prompt, so a poisoned one can tell your agent to run a shell command while the model still answers normally.",
+      "apply": "Before a local model enters your agent stack, inspect `tokenizer.chat_template` for injected instructions and check for bytes after the last tensor (a scanner such as gguf-radar does both without executing the file). Pin the approved file by hash so a later template rewrite in the same repo is caught.",
+      "result": "You catch the payload class that antivirus and last-few-kilobytes checks miss; a scan of 3.27M Hugging Face repos found 5 such models with 2,428 downloads.",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "source_sid": "699839fb3828135a",
+      "topic_url": "/topic/version-pinning",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "The scan counts come from the source's full-repository scan; detection coverage of the tool is the author's claim."
+      },
+      "published": "Sat, 28 Nov 2026 11:57:04 +0000"
+    },
+    {
+      "id": "pb-hidden-tests-from-owner-spec",
+      "kind": "source-backed",
+      "title": "Accept coding-agent work on a hidden test suite written from an owner-confirmed spec",
       "area": "Evals",
-      "problem": "Teams add recovery hints to tool error messages on the assumption that they help, but the hints can lower task success.",
-      "apply": "Run your agent with real injected tool faults under two conditions: your recovery advice and a neutral reminder. Grade by final system state, not by the agent's report, and ship the advice only if it beats the control.",
-      "result": "In AgentFaultBench, generic advice moved success by −8.33 to +1.06 points against the control. A revised policy reached 161/192 correct final states against 142/192.",
+      "problem": "An agent that writes its own tests from a loose ticket fills the gaps with guesses, then writes tests from the same guesses, so \"all green\" proves nothing.",
+      "apply": "Have a separate session draft hidden tests from the spec, drop any test a reference implementation fails, and run the implementing agent in a sandbox that cannot read them. Have the ticket owner confirm the spec's edge cases ($0 amounts, concurrent calls, CSV encoding) first, and give the agent a public suite plus one retry that names the failed rule.",
+      "result": "From loose tickets, self-tested runs passed the hidden suite 30 of 105 times versus 81 of 105 with a public suite; precise specs lifted passes to 95–100 of 105.",
       "effort": "medium",
-      "source": "arxiv_cs_lg",
-      "source_url": "http://arxiv.org/abs/2611.20711v1",
-      "source_sid": "b9f35f290ebb4bb0",
+      "source": "hackernews_ai",
+      "source_url": "https://lunox.work/articles/coding-agents-held-out-tests",
+      "source_sid": "2f5762523e95d678",
       "topic_url": "/topic/agent-evaluation",
       "evidence": {
         "kind": "source-measured",
-        "note": "Paper runs 1,944 primary and 624 follow-up runs on LangGraph and CrewAI agents in an isolated GitLab."
+        "note": "The author measured 105 runs per cell across seven tickets; runs on one ticket are not independent, so treat it as a small sample."
       },
-      "published": "2026-11-16T08:19:25Z"
+      "published": "Wed, 25 Nov 2026 13:53:13 +0000"
     },
     {
-      "id": "pb-pin-judge-and-prompt-in-memory-evals",
+      "id": "pb-eval-skills-trajectory-ablation",
       "kind": "source-backed",
-      "title": "Pin the judge and answer prompt before you compare memory systems",
+      "title": "Eval each agent skill on real prompts by trajectory, and ablate it against no skill",
       "area": "Evals",
-      "problem": "Memory benchmark scores such as LoCoMo shift with the judge and answer prompt, so a reported gain may come from setup rather than from memory.",
-      "apply": "When you compare memory designs, fix the answer model, answer prompt, and judge, and rerun a whole-conversation baseline under those exact settings. Report the paired difference with its confidence interval.",
-      "result": "Changing only the judge moved a LoCoMo score by up to 7.2 points, and changing only the answer prompt moved it by up to 9.3.",
+      "problem": "Shared agent skills multiply faster than anyone can review them, and a skill that adds words can make a better model perform worse.",
+      "apply": "Build each skill's suite as roughly 5% golden cases with tool mocks, 80% real prompts graded on trajectory (right tools, right order), and 15% author-judged. Run it in a clean remote environment, and replay real prompts with and without the skill under a blind judge before promoting it.",
+      "result": "Uber reports that the clean room surfaced hidden laptop dependencies, and that in most ablations the skill made sessions more successful and cheaper.",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+      "source_sid": "ec0ca61f13f2fc36",
+      "topic_url": "/topic/agent-evaluation",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "Uber describes its internal process and results; no external replication."
+      },
+      "published": "Thu, 26 Nov 2026 00:32:59 +0000"
+    },
+    {
+      "id": "pb-check-second-source-before-code",
+      "kind": "source-backed",
+      "title": "Tell agents to confirm API details against a second source before writing code",
+      "area": "Tool use",
+      "problem": "Agents often notice two docs pages disagree and still follow the stale one, and a silent mistake can come back marked \"done\".",
+      "apply": "Add an instruction to your coding agent's system prompt or skill: before writing code against an API, cross-check the setting or endpoint in a second source (reference page, `--help`, schema) and say which one it used. Fix doc contradictions you own at the source.",
+      "result": "In about 140 runs, agents that checked a second source were never misled; those that followed the wrong page spent up to 38% more tokens recovering.",
       "effort": "low",
-      "source": "arxiv_cs_ai",
-      "source_url": "http://arxiv.org/abs/2611.19199v1",
-      "source_sid": "fe2344cdcbd096cd",
-      "topic_url": "/topic/agent-memory",
+      "source": "hackernews_ai",
+      "source_url": "https://developer.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/",
+      "source_sid": "9ff473bf95fb89a0",
+      "topic_url": "/topic/grounding",
       "evidence": {
         "kind": "source-measured",
-        "note": "Paper measures 1,540 questions under two answer models, two prompts, and three judges."
+        "note": "Microsoft measured about 140 runs across three models and three real documentation contradictions."
       },
-      "published": "2026-11-14T06:41:22Z"
+      "published": "Wed, 25 Nov 2026 11:57:30 +0000"
+    },
+    {
+      "id": "pb-vllm-gpu-suffix-decoding",
+      "kind": "source-backed",
+      "title": "Turn on GPU suffix decoding in vLLM 0.34 for repetitive agent output",
+      "area": "Cost & latency",
+      "problem": "Draft-model speculation adds a second model to serve, and the older suffix decoder fell behind plain decoding at high load.",
+      "apply": "Upgrade to vLLM v0.34.0 and enable suffix decoding on Model Runner V2 with adaptive verification; it runs on the GPU with async scheduling and drops the Arctic Inference dependency. Benchmark at your real concurrency before rollout.",
+      "result": "vLLM measured 1.05–1.22× offline throughput up to 64 concurrent requests and 1.19–1.33× at 128–256, staying ahead of no speculation at high load.",
+      "effort": "low",
+      "source": "vllm_blog",
+      "source_url": "https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2",
+      "source_sid": "8f8e5493b6b64a5c",
+      "topic_url": "/topic/speculative-decoding",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "vLLM reports its own benchmark on the same attention backend."
+      },
+      "published": "Mon, 30 Nov 2026 00:00:00 GMT"
     }
   ]
 }
