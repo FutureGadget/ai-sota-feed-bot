@@ -2,104 +2,98 @@
 
 Focus: AI Platform Engineering
 
-## 1. Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.757 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
+## 1. Securing Coding Agents with OpenShell and Databricks Lakewatch
+- Type: news | Source: databricks_blog
+- URL: https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch
+- Score: 3.931 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 2. Optimizing Video Diffusion Models by Utilizing End-to-End NVFP4 Inference
-- Type: news | Source: hackernews_ai
-- URL: https://www.synthesia.io/post/optimising-video-diffusion-models-by-utilizing-end-to-end-nvfp4-inference
-- Score: 3.757 | Reliability: 1.0
-- Why it matters: 
+## 2. How OpenAI's VB Actually Works With Codex and Dots
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/jY1NjGkn7hc
+- Score: 3.629 | Reliability: 0.8
+- Why it matters: Matches feed focus: agentic, codex.
 
-## 3. Don't blame the AI for the accident. Blame its tools
-- Type: news | Source: hackernews_ai
-- URL: https://prspktvs.github.io/helios9-demo/
-- Score: 3.629 | Reliability: 1.0
-- Why it matters: 
-
-## 4. Presentation: AI First, Quality Always: Agentic SDLC Adoption Case Study
+## 3. Presentation: AI First, Quality Always: Agentic SDLC Adoption Case Study
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/presentations/red-hat-agentic-ai-sdlc/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.615 | Reliability: 1.0
+- Score: 3.504 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic, harness, eval.
 
-## 5. Implementing Every 2026 Agent-Web Spec
-- Type: news | Source: hackernews_ai
-- URL: https://notibuddy.app/blog/implementing-every-2026-agent-web-spec
-- Score: 3.477 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 4. No Reset: Evaluating and Training Persistent Agents on Task Sequences
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.41417v1
+- Score: 3.17 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, eval.
 
-## 6. NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device
-- Type: news | Source: nvidia_blog
-- URL: https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/
-- Score: 3.212 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 5. AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2611.41434v1
+- Score: 3.13 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, evaluation.
 
-## 7. What’s new in AI infrastructure and orchestration in November
+## 6. What’s new in AI infrastructure and orchestration in November
 - Type: news | Source: google_cloud_blog
 - URL: https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/
-- Score: 3.002 | Reliability: 1.0
+- Score: 2.973 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic, harness, evaluation.
 
-## 8. Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering
+## 7. ProactiveAudioBench: Evaluating Condition-Driven Responses in Audio Streams
 - Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2611.41729v1
-- Score: 2.88 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2611.41621v1
+- Score: 2.895 | Reliability: 1.0
 - Why it matters: Matches feed focus: evaluation.
 
-## 9. SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2611.41910v1
-- Score: 2.828 | Reliability: 1.0
-- Why it matters: 
+## 8. NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks
+- Type: news | Source: nvidia_blog
+- URL: https://blogs.nvidia.com/blog/open-model-risk-management-framework/
+- Score: 2.792 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
 
-## 10. Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.41768v1
-- Score: 2.74 | Reliability: 1.0
-- Why it matters: 
-
-## 11. Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2611.41870v1
-- Score: 2.664 | Reliability: 1.0
-- Why it matters: 
-
-## 12. T-Lens: Explainable Tool-Call Withholding Beyond Uncertainty
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2611.41747v1
-- Score: 2.656 | Reliability: 1.0
-- Why it matters: 
-
-## 13. codex 0.174.0-alpha.14
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.14
-- Score: 1.883 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 14. Finding faster quantum algorithms with agents and formal verification
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
-- Score: 1.238 | Reliability: 1.0
+## 9. What Are Agent Swarms?
+- Type: news | Source: philschmid
+- URL: https://www.philschmid.de/what-are-agent-swarms
+- Score: 2.322 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. tencent/Hy-Embodied-Apexio-1.0 released on Hugging Face
-- Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0
-- Score: 0.973 | Reliability: 1.0
+## 10. codex rust-v0.173.0-alpha.4.1
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.4.1
+- Score: 1.817 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 11. SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2611.41910v1
+- Score: 2.749 | Reliability: 1.0
 - Why it matters: 
 
-## 16. claude-code v2.1.332
+## 12. Ninety-Six Percent Correct: What an Evaluator's Agreement with Reality Guarantees About Decision Regret
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2611.41627v1
+- Score: 2.686 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 13. From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/
+- Score: 1.223 | Reliability: 1.0
+- Why it matters: 
+
+## 14. tencent/Hy-Embodied-Apexio-1.0 released on Hugging Face
+- Type: release | Source: hf_tencent_hunyuan_releases
+- URL: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0
+- Score: 0.969 | Reliability: 1.0
+- Why it matters: 
+
+## 15. claude-code v2.1.332
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.332
-- Score: 0.89 | Reliability: 1.0
+- Score: 0.878 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
 
-## 17. claude-agent-sdk-python v0.2.189
+## 16. claude-agent-sdk-python v0.2.189
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189
-- Score: 0.705 | Reliability: 1.0
+- Score: 0.694 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
