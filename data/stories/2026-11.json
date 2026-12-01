@@ -505,6 +505,7 @@
   "published": "2026-11-27T18:58:10+00:00",
   "sid": "03ca44f38ad720db",
   "source": "arxiv_cs_cl",
+  "summary": "It is now common to post-train large language models with reinforcement learning with verifiable rewards (RLVR), but its heavy memory use, and hence high cost, is an important bottleneck for RLVR research and a major expense in training frontier models. We introduce PocketRL, a low-cost, memory-efficient RLVR code base that trains a 7B model on a single RTX 5090 and a 27B model on only four, without CPU offloading. PocketRL combines two ideas. First, we project each layer's gradient and optimizer state onto a small basis fitted to the layer's input activations by a QR factorisation, which we call ActGRA, and show that such a basis retains far more of the gradient than the random projections used in prior work. Second, we propose training on 16-bit weights with half an extra byte per weight that carries the rounding error, which prevents small updates from being lost. The same 16-bit weights are used for inference, which saves further memory. Together, these methods reduce memory use for training a 7B model by 84%. This enables us to train a competitive 7B model in less than 8 hours on a single RTX 5090 for just $4.71, less than 9% of the cost of training comparable models. PocketRL also reduces the cost of a 27B training step by more than 77% compared with similar code bases. We open-source our PocketRL code base.",
   "summary_1line": "Introduces PocketRL, an open-source RLVR training codebase that combines a QR-based gradient projection (ActGRA) with 16-bit weights plus a rounding-error byte, cutting 7B training memory by 84%.",
   "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
   "type": "paper",
@@ -7835,7 +7836,7 @@
   "published": "2026-11-27T17:00:53+00:00",
   "sid": "33a011ad6ee37362",
   "source": "arxiv_cs_lg",
-  "summary_1line": "Autoresearch systems, which run experiments and improve their own results, have advanced mostly where every attempt can be scored quickly and cheaply, in runs of days and with no people after launch. Real research differs on all three counts, since it runs for months, its true ev",
+  "summary_1line": "Praxist-RA, a human-steered autoresearch system, ran for a month on the Virtual Cell Challenge 2026, raising its validation score from 0.1041 to 0.2342.",
   "title": "Human-Steered Recursive Improvement in a Month-Long Virtual Cell Research Campaign",
   "type": "paper",
   "url": "http://arxiv.org/abs/2611.37759v1"
@@ -16573,7 +16574,7 @@
   "sid": "6f5de7d7c8c4b109",
   "source": "search_cn_open_weight_labs",
   "summary": "GLM 5.4 Quotas Rise to 1.5x, But Users Still Report Limits Bitcoin Foundation",
-  "summary_1line": "Z.ai reportedly increased usage quotas for its GLM 5.4 model to 1.5 times the previous level, though some users say they still reach limits; no further details are provided.",
+  "summary_1line": "Z.ai reportedly raised usage quotas for its GLM 5.4 model to 1.5x, though some users say they are still hitting limits; the evidence provided is only a page title and does not give further details.",
   "title": "GLM 5.4 Quotas Rise to 1.5x, But Users Still Report Limits",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcjF6NVVqaWttQnNVT29VdGJyYkZ0T0Y5UHRTem40V053ZW9tZHlkdDh5ZHRXUkVCaF9DSUJrWnV2SXZNeF9CcnlkdmJCTDYwNjRsaXEzZWJaYldiWkxVR0VZcVZ2ZWw2THlEMEM0ZEZVZkFxUngzeWdvaGxWSVBFSllMNHhCb2FOMVo3bGhIb0FZcW0tOHBuQ1dja3VWcXFRVXhnQnZOdl84N05oWlE?oc=5"
@@ -19834,13 +19835,19 @@
  "8547dcb8045593ac": {
   "first_seen": "2026-12-01T00:09:08.145980+00:00",
   "id": "434eb13a601ea88b",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
   "published": "2026-11-27T15:32:12+00:00",
   "sid": "8547dcb8045593ac",
   "source": "arxiv_cs_ai",
+  "summary": "Large language model agents can increasingly carry out multi-step research workflows, raising two questions for autonomous research: which problems are worth investigating given a research objective, and how well can agents investigate them? Yet existing evaluations offer limited evidence on how much of an agent's performance reflects its choice of research problem and how much reflects its ability to execute an investigation. We introduce AutoAlphaBench, a benchmark for autonomous research in quantitative factor discovery. In Easy, agents investigate a supplied hypothesis. In Undirected, Directed, and Sequential, agents choose their own hypotheses with different information available at selection. Across 35 batches, nine model configurations, and 3,495 task records, trajectories reveal a striking gap in research allocation: Opus 5.5 repeatedly explores low-yield hypotheses, while Step 5 Preview and DeepSeek V4.1 Flash explore productive research directions more frequently. These findings motivate evaluating how agents allocate investigations across hypotheses alongside how well they execute each investigation.",
   "summary_1line": "AutoAlphaBench is a benchmark for autonomous research in quantitative factor discovery, testing whether LLM agents choose productive hypotheses and execute investigations across nine model configurations and 3,495 task records.",
   "title": "AutoAlphaBench: Can an Agent Find Alpha that Survives the Future?",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2611.37610v1"
+  "url": "http://arxiv.org/abs/2611.37610v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "854a452f65cee3d5": {
   "first_seen": "2026-11-01T10:03:30.273054+00:00",
@@ -28742,7 +28749,7 @@
   "sid": "bda7695a72c54af5",
   "source": "arxiv_cs_ai",
   "summary": "Scaling robot learning requires demonstrations that combine realistic visual observations with reliable action supervision. Simulation-based synthesis faces a substantial visual gap relative to real environments, while video-only generation struggles to maintain physically consistent interactions and provide aligned action labels. We present DemoFoundry, an automated framework that couples coding agents with generative rendering to synthesize photorealistic and physically grounded robot demonstrations. Coding agents both construct aligned real--proxy video pairs from existing robot episodes to train a video renderer and write executable interaction programs to generate new demonstrations. Given a scene reference and task instruction, an agent reconstructs task-relevant geometry and writes a control program without requiring target-task human demonstrations. Program execution in a physics simulator produces proxy videos with aligned robot states and actions. The video renderer translates these proxy videos into scene-consistent, photorealistic observations, reducing the need for detailed appearance modeling in each scene. Automated task-execution checks select successful trajectories for rendering and policy learning. Experiments show improved visual quality and action--video consistency. Policies trained on the generated demonstrations outperform raw-simulation training and approach the performance of training on an equal number of real demonstrations.",
-  "summary_1line": "Scaling robot learning requires demonstrations that combine realistic visual observations with reliable action supervision. Simulation-based synthesis faces a substantial visual gap relative to real environments, while video-only generation struggles to maintain physically consis",
+  "summary_1line": "Scaling robot learning requires demonstrations that combine realistic visual observations with reliable action supervision. Simulation-based synthesis faces a substantial visual gap relative to real environments, whil...",
   "title": "DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering",
   "type": "paper",
   "url": "http://arxiv.org/abs/2611.34671v1",
@@ -30736,16 +30743,16 @@
  },
  "cd7b3ffd63bc44ec": {
   "first_seen": "2026-11-27T16:06:48.178713+00:00",
-  "id": "f74134e152fdb464",
+  "id": "36991221200f92bd",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-11-27T15:52:07+00:00",
+  "published": "2026-11-27T17:01:23+00:00",
   "sid": "cd7b3ffd63bc44ec",
   "source": "openai_codex_releases",
   "summary": "Release 0.174.0-alpha.9",
   "summary_1line": "Release 0.174.0-alpha.9",
-  "title": "codex rust-v0.174.0-alpha.9",
+  "title": "codex 0.174.0-alpha.9",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.9",
   "why_it_matters": "Matches feed focus: codex."
@@ -33453,7 +33460,7 @@
   "sid": "e0d4a96876abacec",
   "source": "search_cn_open_weight_labs",
   "summary": "DeepSeek's Android App Adds Pricing Lookup Feature as Paid Model for LLMs Edges Closer BigGo Finance",
-  "summary_1line": "A BigGo Finance report says DeepSeek's Android app has gained a pricing lookup feature and that a paid tier for its LLMs is nearing launch, though no details on either are given.",
+  "summary_1line": "The source provides only a headline from BigGo Finance, with no details on how the pricing lookup feature works or what the planned paid model would cost.",
   "title": "DeepSeek's Android App Adds Pricing Lookup Feature as Paid Model for LLMs Edges Closer",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DR1U1c3YydC1Iay01VndrMUV4bVJBVTRFU2dVeG5TNmtDc0x5U1IwSUdqQWV0QmZUc05lNkNqT0V4cGgxUzV3LTU0SmVOcWhhUFFoN1dFYkZtQWhCejNoaURnOHhJM1l3bTVYa0Y0ZXRRSDV2b3c?oc=5"
@@ -35258,7 +35265,7 @@
   "sid": "eeca7ffe47912661",
   "source": "search_cn_open_weight_labs",
   "summary": "Sber Releases GigaChat 4 With 1M-Token Window but Lists 35% on Coding Test Where DeepSeek Gets 74% Tech Times",
-  "summary_1line": "Russian lender Sber has released GigaChat 4, a model with a 1-million-token context window, and reports a 35% coding-test score, below the 74% attributed to DeepSeek.",
+  "summary_1line": "Sber Releases GigaChat 4 With 1M-Token Window but Lists 35% on Coding Test Where DeepSeek Gets 74% Tech Times",
   "title": "Sber Releases GigaChat 4 With 1M-Token Window but Lists 35% on Coding Test Where DeepSeek Gets 74%",
   "type": "release",
   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOR0hiM2YzblFobmhCQXZZMFdrOEtEMUVGcFVGcmRqU0lWT0JxbTF3cjJKdWt6U3JVVXNZbGpVTDI5YUVoWkFEUWU1OTdMR2JtTlVVbmEwOHQ0b2poVkF4ckNJME0wYTQ3dmJPb3J2aVJjamlCbEFuZ2RDdE5sYldXSWhQcVp1NEFqOXVtZm5SUjZwNm9lR2VyQ0NvMTRDa2QxbU14RHFVaG1YWGZWTUFCVlJmbmNhWTJvb0kxMDNPY1FoZFo1RHhjcG1raXhVcjdGVzZ4Q0RR?oc=5"
