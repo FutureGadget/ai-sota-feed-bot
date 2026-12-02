@@ -5,83 +5,89 @@ Focus: AI Platform Engineering
 ## 1. Cloudflare Open-Sources Its Kitesurf Browser Engine for AI Agents
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.947 | Reliability: 1.0
+- Score: 3.827 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. As US curbs grow, DeepSeek open-sources code to run AI on Huawei chips
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTJTcW0tRzZ4NFNhR3dfYWZCbWZadzJkdFNWWmpfVS16bkZ1SnVaV2tjVVB3d1RUZWRUNzlMaUMwUGpTVkM3ZWpiN3pZaHRIVmVuem94ZFVxc2dBZm1PSXI2UEpKbi1EQ0hSNkY3alJiQ1o5Qkd3Z0s2bmRlWEgxbGRZUGJiaVZSUWttVE8zMXdQNjhGeUJ3MFRnOEYyXzJCdnh6SmRSck54M1EwVTh3ajJxamlvdDAwandmWXJMMjJWV0VUVmtTYTNBY9IBywFBVV95cUxNSlc2ZXhEUU1WOEpvZ0lzTkE1YzlJbjFzU2tRT1JKQ1ZXY3pBaGRibktBOU12S2VMRWVvdzFqMlFuN2pwdXR0V0libF92Y0JrallMWWtCT05CLThfMGowbVR1Yldoc3Jsb2FCQjkxQWpWVC1taW54NzAzRHRtSEpMa2lDUzlGbmVDOFd3NXhNMGRvXzczWmFMcmQxZUNmVFZFQkVoOHFvZkx4djFiOE9OaF81OWNXb204RnVVNkJrLS1acGpPSmcwcy1Xdw?oc=5
-- Score: 3.045 | Reliability: 1.0
+## 2. Neckbeard – New coding/review agent with some fun tricks
+- Type: news | Source: hackernews_ai
+- URL: https://neckbeard.tech/
+- Score: 3.477 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 3. Troupekit: Open-Source Rust Framework for LLM Agents That Resume After a Crash
+- Type: news | Source: hackernews_ai
+- URL: https://troupekit.org
+- Score: 3.413 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 4. News: Hetzner Inference API
+- Type: news | Source: hackernews_ai
+- URL: https://www.hetzner.com/blog/news-hetzner-inference-api-nutze-open-weight-ki-modelle/
+- Score: 3.389 | Reliability: 1.0
 - Why it matters: 
 
-## 3. Building a Harness That Keeps Up With the Latest Models | Nick Carmont, Anthropic
+## 5. DeepSeek releases open-source tools for Huawei’s Ascend platform
+- Type: release | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMid0FVX3lxTFBMR1plYk5BNVNWX2hXREkwLVVnSTNpMURneEtLMzJ0MG0wY3VnSkx1R1FQS0xLTERKbU03WEd0WUpBZkp5WUM1ZTRPNWpMQlVpc2E2YjRJSzhCd2otM0M0RlVsOUJ0aVA3RkNISnF5SE1qNk9UNy1J?oc=5
+- Score: 3.159 | Reliability: 1.0
+- Why it matters: 
+
+## 6. Building a Harness That Keeps Up With the Latest Models | Nick Carmont, Anthropic
 - Type: video | Source: ai_native_dev
 - URL: https://youtu.be/IiAvs9hiQZ0
-- Score: 2.407 | Reliability: 0.833
+- Score: 2.329 | Reliability: 0.867
 - Why it matters: Matches feed focus: harness, eval, claude code.
 
-## 4. AutoFA: Towards Targeted AI Improvement
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/nvidia/autofa
-- Score: 2.403 | Reliability: 1.0
-- Why it matters: 
+## 7. What’s new in AI infrastructure and orchestration in November
+- Type: news | Source: google_cloud_blog
+- URL: https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/
+- Score: 2.217 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, harness, evaluation.
 
-## 5. NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents
-- Type: news | Source: nvidia_blog
-- URL: https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/
-- Score: 2.341 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 6. How Canva Competes in the AI Era: Models, Evals & MCP
-- Type: news | Source: latent_space
-- URL: https://latent.space/p/canva/
-- Score: 2.227 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 7. State of Open Source on Hugging Face: Fall 2026
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026
-- Score: 2.21 | Reliability: 1.0
-- Why it matters: 
-
-## 8. codex rust-v0.175.0-alpha.4
+## 8. codex rust-v0.175.0-alpha.5
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.4
-- Score: 2.162 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.5
+- Score: 2.169 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 9. AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive
+## 9. NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device
+- Type: news | Source: nvidia_blog
+- URL: https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/
+- Score: 2.153 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 10. State of Open Source on Hugging Face: Fall 2026
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026
+- Score: 2.115 | Reliability: 1.0
+- Why it matters: 
+
+## 11. AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive
 - Type: news | Source: semianalysis
 - URL: https://newsletter.semianalysis.com/p/trainium3-inferencex
-- Score: 2.08 | Reliability: 1.0
+- Score: 2.068 | Reliability: 1.0
 - Why it matters: 
 
-## 10. Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents
-- Type: news | Source: google_cloud_blog
-- URL: https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/
-- Score: 1.938 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+## 12. Edge AI in wonderland
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/Arm/edge-ai-in-wonderland
+- Score: 2.059 | Reliability: 1.0
+- Why it matters: 
 
-## 11. claude-code v2.1.333
+## 13. claude-code v2.1.333
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.333
-- Score: 1.767 | Reliability: 1.0
+- Score: 1.696 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
 
-## 12. tencent/Tencent-Yuanbao-Reranker-v1.5-2B released on Hugging Face
+## 14. tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B
-- Score: 1.572 | Reliability: 1.0
+- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B
+- Score: 1.553 | Reliability: 1.0
 - Why it matters: 
 
-## 13. Databricks Ventures invests in Empirical Security to bring exploitation prediction to the security lakehouse
-- Type: news | Source: databricks_blog
-- URL: https://www.databricks.com/blog/databricks-ventures-invests-empirical-security-bring-exploitation-prediction-security
-- Score: 1.547 | Reliability: 1.0
-- Why it matters: 
-
-## 14. langgraph-cli==0.4.44
+## 15. langgraph-cli==0.4.44
 - Type: release | Source: langgraph_releases
 - URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44
-- Score: 0.983 | Reliability: 1.0
+- Score: 0.982 | Reliability: 1.0
 - Why it matters:
