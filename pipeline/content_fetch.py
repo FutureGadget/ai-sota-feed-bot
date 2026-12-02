@@ -5,6 +5,7 @@ import json
 import re
 import urllib.request
 import time
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,8 @@ _NON_CONTENT_RE = re.compile(
 # Site chrome: menus, banners, search and sign-up dialogs, footers.
 _SITE_CHROME_RE = re.compile(r"<(header|nav|aside|footer|dialog)\b[^>]*>[\s\S]*?</\1\s*>", re.I)
 _MAIN_RE = re.compile(r"<main\b[^>]*>([\s\S]*)</main\s*>", re.I)
+# A tag the read cut off: "<div class="rggn_3433" with no closing ">".
+_CUT_TAG_RE = re.compile(r"<[A-Za-z!/][^>]*\Z")
 _CODE_TOKEN_RE = re.compile(r"=>|\bconst\s|\blet\s|\bvar\s|function\s*\(|\$\{|\)\s*;|[{}]")
 
 
@@ -68,7 +71,7 @@ def strip_leading_code(text: str) -> str:
 
 
 def _strip_html(raw: str) -> str:
-    s = _remove_non_content(raw)
+    s = _CUT_TAG_RE.sub(" ", _remove_non_content(raw))
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)
     s = re.sub(r"\s+", " ", s).strip()
@@ -311,6 +314,12 @@ def _should_fetch_paragraph(item: dict[str, Any]) -> bool:
     return True
 
 
+# AWS blog pages put more than 800 KB of navigation markup before the article.
+# Extraction is linear on HTML (0.06 s at 4 MB) but not on binary bodies
+# (1.2 s at 4 MB, 5 s at 8 MB), so the cap stays at a few megabytes.
+MAX_PAGE_BYTES = 4_000_000
+
+
 def fetch_paragraph_text(url: str, timeout: int = 8, max_chars: int = 2500) -> str:
     """Extract article paragraphs, skipping navigation, tag clouds, and cookie bars."""
     req = urllib.request.Request(
@@ -321,7 +330,7 @@ def fetch_paragraph_text(url: str, timeout: int = 8, max_chars: int = 2500) -> s
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as response:
-        raw = response.read(800_000).decode("utf-8", errors="ignore")
+        raw = response.read(MAX_PAGE_BYTES).decode("utf-8", errors="ignore")
     return extract_paragraphs(raw, max_chars=max_chars)
 
 
@@ -386,7 +395,7 @@ def build_paragraph_map(
     transcript_cache = _load_transcript_cache()
     out: dict[str, str] = {}
     started = time.monotonic()
-    pending: list[str] = []
+    pending: list[tuple[str, str, int]] = []
     video_pending: list[tuple[str, dict[str, Any], str]] = []
 
     for item in items[: max(1, int(top_n))]:
@@ -417,10 +426,11 @@ def build_paragraph_map(
         existing = str(item.get("content_excerpt") or item.get("summary") or "").strip()
         if len(existing) >= 800:
             continue
-        if url in cache and _is_textual(cache[url]):
-            out[url] = cache[url][:max_chars]
+        cached = cache.get(url, "")[:max_chars]
+        if _unusable_reason(cached, len(existing)) is None:
+            out[url] = cached
             continue
-        pending.append(url)
+        pending.append((url, str(item.get("source") or "unknown"), len(existing)))
 
     def fetch_video(url: str, item: dict[str, Any], transcript_url: str) -> tuple[str, str, str, str | None]:
         try:
@@ -451,24 +461,50 @@ def build_paragraph_map(
                 out[url] = digest[:max_chars]
         _save_transcript_cache(transcript_cache)
 
-    def fetch(url: str) -> tuple[str, str | None]:
+    def fetch(url: str, existing_chars: int) -> tuple[str, str, str | None]:
+        """(text, outcome, reason): outcome is ok, thin or failed; text is '' unless ok."""
         try:
             text = fetch_paragraph_text(url, timeout=timeout, max_chars=max_chars)
-            return url, text if _is_textual(text) else None
-        except Exception:
-            return url, None
+        except Exception as exc:
+            code = getattr(exc, "code", None)
+            return "", "failed", f"{type(exc).__name__}:{code}" if isinstance(code, int) else type(exc).__name__
+        reason = _unusable_reason(text, existing_chars)
+        return ("", "thin", reason) if reason else (text, "ok", None)
 
+    outcomes: dict[str, Counter[str]] = defaultdict(Counter)
+    reasons: dict[str, Counter[str]] = defaultdict(Counter)
     with ThreadPoolExecutor(max_workers=max(1, int(workers))) as pool:
         futures = {}
-        for url in pending:
+        for url, source, existing_chars in pending:
             if time.monotonic() - started > max(1, int(time_budget_seconds)):
                 break
-            futures[pool.submit(fetch, url)] = url
+            futures[pool.submit(fetch, url, existing_chars)] = (url, source)
         for future in as_completed(futures):
-            url, text = future.result()
+            url, source = futures[future]
+            text, outcome, reason = future.result()
+            outcomes[source][outcome] += 1
+            if reason:
+                reasons[source][reason] += 1
             if text:
                 cache[url] = text
-                out[url] = text[:max_chars]
+                out[url] = text
+
+    for source in sorted(outcomes):
+        counts = outcomes[source]
+        why = ",".join(f"{r}*{n}" for r, n in sorted(reasons[source].items(), key=lambda kv: (-kv[1], kv[0]))) or "-"
+        print(
+            f"content_fetch_stats source={source} ok={counts['ok']} thin={counts['thin']} "
+            f"failed={counts['failed']} reasons={why}"
+        )
 
     _save_paragraph_cache(cache)
     return out
+
+
+def _unusable_reason(text: str, existing_chars: int) -> str | None:
+    """Why a page excerpt must not replace the item's own text, or None when it may."""
+    if not _is_textual(text):
+        return "not_textual"
+    if len(text) < existing_chars:
+        return "shorter_than_existing"
+    return None
