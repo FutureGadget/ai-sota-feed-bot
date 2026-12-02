@@ -104,6 +104,22 @@
   "type": "release",
   "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25"
  },
+ "092235ea33211ffe": {
+  "first_seen": "2026-12-02T22:07:20.490142+00:00",
+  "id": "39b18d9e34d3bd23",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-02T21:55:46+00:00",
+  "sid": "092235ea33211ffe",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.175.0-alpha.12",
+  "summary_1line": "Release 0.175.0-alpha.12",
+  "title": "codex rust-v0.175.0-alpha.12",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.12",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "0a4f99c93184c6bb": {
   "content_excerpt": "The buyer locks USDC once and reveals one SHA-256 preimage per API call ( ~0.01 ms local check, $0 gas). The seller submits only the final hash on-chain to claim all accumulated calls in one transaction. Exact-match Sourcify contract on Base Mainnet: 0x971BA814Df91c20DcA3aDd870C2B55d643965C50 (0% fee, non-upgradeable). Measured 1,000-call claim receipt: 0xb79a3c01…6256 ($0.0077 total gas). Client SDKs (JS/Python), newsatoshi-paywall proxy, wire spec, and commercial contract usage are MIT-licensed . $0.50 card floor blocks 0.1¢–1¢ calls; even a batched $1 charge loses 32.9% ($0.329) to 2.9% + 30¢ fees. Paying L2 gas and facilitator latency on every individual HTTP 402 request destroys sub-cent margins. 1 SHA-256 hash/call (~0.01 ms, $0 gas; 50M/s Rust bench) settled in 1 Base claim tx. (1 open tx per buyer-seller channel.) Test the real HTTP 402 flow live against our Rust server ( /api/v2/paywords/try-402 ) right now: Step 1 hits the endpoint unpaid and receives a real HTTP 402 Payment Required challenge; Step 2 mints a browser WebCrypto SHA-256 hash chain and unlocks HTTP 200 OK in microseconds — or benchmark 1,000 SHA-256 verifications directly on your own CPU: Put newsatoshi-paywall in front of any FastAPI, Express, Go, Rust, Ollama, vLLM, or Streamable HTTP MCP server with zero code changes . Verifies on-chain USDC funding, blocks replays across restarts, and prints your 1-line USDC withdrawal commands at /_paywall/claim-commands : 1,000-call batch: open(1000) → claim(1000",
   "first_seen": "2026-12-02T21:07:19.844987+00:00",
@@ -313,6 +329,22 @@
   "title": "DeepSeek's AGI ambition goes far beyond large models",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5XUUNoTUdJSWxndlh3dXhqNjVnYnc0aThPM1NvSjdnWUg3UHd6REt5UkFKVmVmdm9uT3pZTnEzYkdGMFpjOEF4WFpnQkJBOFc1dXlj?oc=5"
+ },
+ "1c8617b7d2b030f3": {
+  "first_seen": "2026-12-02T22:07:20.490142+00:00",
+  "id": "fee67b8a53ec75db",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-02T20:54:48+00:00",
+  "sid": "1c8617b7d2b030f3",
+  "source": "x_thorstenball",
+  "summary": "API to create agents in the cloud! Quoting @beyang: Amp now has an HTTP API to create and drive orbs. You can spawn Amp threads from your bots in Slack, CI, PRs, or internal/personal apps. This has been one of our most common requests as folks have found orbs useful for handling all sorts of work across many teams and systems. (https://x.com/beyang/status/2128231067740168527)",
+  "summary_1line": "Amp now offers an HTTP API for creating and driving orbs, letting developers spawn Amp threads from bots in Slack, CI, pull requests, or internal apps.",
+  "title": "API to create agents in the cloud!",
+  "type": "news",
+  "url": "https://x.com/thorstenball/status/2128231431415660624",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "1d06c773ba9e680e": {
   "content_excerpt": "Companies are racing to deploy AI agents in everything from customer service to software engineering , but there’s no reliable way to stop them from misbehaving . Amazon Web Services ( AWS ) is now unveiling a tool that turns developers’ plain-English rules into mathematically verifiable policies that agents can’t break. Unlike traditional software, whose behavior is determined by hand-written, deterministic code, agents are powered by large language models (LLMs), which are probabilistic. Their output can vary from run to run, making it tricky to guarantee they will behave predictably. And while developers have built deterministic scaffolding around the models to keep agents on the straight and narrow, it remains far from foolproof. To mitigate this, companies typically severely constrain agents’ actions or require a human to approve critical steps. This adds friction that can limit their usefulness and introduce “allow fatigue” in human overseers, says Cami Novelli-Killeen , director of product management for neurosymbolic AI at AWS. “Formal methods” offer a promising alternative. These techniques define mathematically what software should do and prove it complies. The challenge is that writing these rules has traditionally required expert mathematicians , says Novelli-Killeen. AWS’s new tool, called Greenlight, sidesteps this by using LLMs to automatically convert rules stated in natural language into formally verified policies that constrain an agent’s behavior at runtime",
@@ -719,6 +751,18 @@
   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "44319a7d482ff544": {
+  "content_excerpt": "Gated DeltaNet maintains a recurrent state matrix for every active request. With the model weights fixed, we calibrate a value basis shared across layers and requests and pair it with a low-rank residual that adapts during generation. Each write introduces at most one new direction. The model reads from the updated factors before reducing the residual by spectral truncation (Spectral) or a single plane rotation (Plane). On Qwen3.5-2B, sharing uses 11.4% less persistent recurrent storage at batch eight than a fully adaptive factorization matched for FP32 storage at batch one. The fully adaptive control scores slightly higher on RULER and similarly on LongBench. Packing the coefficients in INT8 gives $9.17\\times$ compression relative to dense FP32 states at batch eight, including bases and scales. With 4K prompt budgets, Spectral and Plane score 0.09 and 0.26 points below dense on RULER, respectively, and both are within 0.11 points on LongBench. On Qwen3.5-4B at batch one, Plane compresses the recurrent states by $7.21\\times$ and scores 0.04 points below dense on RULER and 0.12 below on LongBench. At batch 64 on Qwen3.5-2B, INT8 Plane reaches $9.49\\times$ compression with near-dense decode throughput under CUDA Graph replay.",
+  "first_seen": "2026-12-02T22:09:40.691449+00:00",
+  "id": "4ba581b5ad31a85d",
+  "published": "2026-12-01T17:47:16+00:00",
+  "sid": "44319a7d482ff544",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Gated DeltaNet maintains a recurrent state matrix for every active request. With the model weights fixed, we calibrate a value basis shared across layers and requests and pair it with a low-rank residual that adapts during generation. Each write introduces at most one new directi",
+  "title": "Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.02307v1"
+ },
  "455ac12a8a62b47c": {
   "content_excerpt": "Troupekit is a Rust framework for building LLM agents that run inside your own program. You describe an agent in Rust with the #[agent] macro, or in a persona TOML file. You give it tools, documents and memory, and run it on a hosted model, on a model on the device, or on whichever of the two a policy picks for each call. The whole stack is one Rust library: there is no Python runtime, no server to deploy and no separate database. Its state lives in memory, or in one SQLite file when you want it to survive a crash. It is for Rust developers who want an agent as part of an app or a service rather than as a hosted product. A desktop app, a backend worker and a tool on a small Linux board all link the same crate. Phone apps can use it too: version 0.4 builds for iOS and Android and has the Swift and Kotlin bindings that let an app call it, built from source for now. An agent run is long and fragile. It makes several model calls, each one slow and paid for, and calls tools between them. If the process dies halfway, because a server restarts or a phone OS kills a background app, a naive loop loses everything and pays for the same calls again. Troupekit records each step of a run as a checkpoint. With the SQLite store, a new process can pick up a run by its id and carry on from the last finished step. The second problem is where the model runs. A hosted model is strong but needs the network and costs money per token. A small local model is free and private but weaker. Troupekit let",
   "first_seen": "2026-12-02T11:06:41.168977+00:00",
@@ -736,6 +780,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "467013efd973c31e": {
+  "content_excerpt": "Recent advances in AI increasingly rely on agents that iteratively refine their responses at test time using feedback from an environment. Yet it remains unclear what type of feedback most effectively enables an agent to make discoveries beyond its existing capabilities. We investigate this question using a controlled testbed of coding problems spanning different difficulty levels. We compare six forms of feedback most commonly used in practice: detailed execution reports, aggregate performance scores, self-reflection, external LLM code review, failures on LLM-generated tests, and ground-truth hints written by human experts. Using this framework, we show that feedback effectiveness depends strongly on problem difficulty: On easy problems, nearly all feedback types enable the agent to reach full accuracy when the agent was unable to solve them in the initial attempt. On medium problems, feedback derived from ground-truth solutions yields the largest improvement (40.4%), followed by feedback from LLM-generated test cases (24.1%). On hard problems, however, even ground-truth hints provide only a marginal improvement (5.3%). In this case, feedback based on LLM-generated test cases remains the most effective (20.4%). Nevertheless, under the same inference budget, best-of-N parallel sampling outperforms every iterative-feedback method in hard problems. In fact, we show that the gains from refinement are proportional to the gap between the initial response and the best solution obta",
   "first_seen": "2026-12-02T16:07:32.365181+00:00",
   "id": "31c86fdee686ccf4",
   "matched_topics": [
@@ -765,6 +810,7 @@
   "url": "https://bjnortier.com/articles/nemotron-3-diarization"
  },
  "496206a731f68373": {
+  "content_excerpt": "Pre-inference defenses provide a lightweight and model-agnostic approach to mitigating prompt injection attacks in Large Language Model (LLM) applications. However, their practical reliability depends not only on detecting adversarial inputs, but also on preserving legitimate requests across heterogeneous data distributions. This paper investigates this challenge through AETHON, a deterministic pre-inference middleware combining rule-based detection with a calibrated TF-IDF/logistic-regression classifier. We extend the analysis of a previously reported experimental evaluation comprising 546 training prompts, 116 calibration prompts, and 7,064 external observations across four benchmarks, without introducing new model inference or experimental runs. Despite achieving an AUROC of 0.9515 on validation data, the detector exhibited substantial degradation under distribution shift, reaching an external macro AUROC of 0.5500. At the selected operating threshold, AETHON achieved a dataset-macro true-positive rate of 0.8098, accompanied by a false-positive rate of 0.6924. Moreover, 69.9% of benign NotInject prompts were incorrectly rejected, while the heuristic layer provided no additional detections beyond the supervised classifier. By distinguishing dataset-macro from pooled evaluation, examining the contribution of individual detection layers, and characterizing threshold-transfer failures, this study exposes critical limitations of conventional guardrail evaluation. The findings e",
   "first_seen": "2026-12-02T16:07:32.365181+00:00",
   "id": "60805008d209afe8",
   "matched_topics": [
@@ -1283,6 +1329,7 @@
   "why_it_matters": "Matches feed focus: eval."
  },
  "7925b1673ccf36b8": {
+  "content_excerpt": "We introduce Lumine 2, an open generalist agent that completes full-length modern AAA games in real time and generalizes across seen and unseen worlds. Operating directly from raw pixels to keyboard and mouse actions, Lumine 2 pairs a 24-second recent history with a multi-minute episodic history. Together with a custom serving engine, our Sliding-And-Sawtooth Hybrid (SASH) inference maintains this two-timescale memory over arbitrarily long sessions while running in real time on a single consumer-grade RTX 5090 GPU shared with the game. Trained on over 10,000 hours of gameplay across 134 games, Lumine 2 is, to our knowledge, the first agent to complete the entire main storylines of modern AAA games, finishing Cyberpunk 2077 in 23.7 hours and Marvel's Spider-Man 2 in about 23 hours. Starting from a fresh account, it completes the Mondstadt storyline of Genshin Impact in 14.3 hours. Notably, it also completes the main storyline of the Cyberpunk 2077: Phantom Liberty expansion, which was never seen during training. Beyond these titles, Lumine 2 delivers strong performance and makes hours of meaningful progress across more than 30 additional games spanning diverse genres, including World of Warcraft, Black Myth: Wukong, The Witcher 3, Diablo IV, and Death Stranding 2, as well as unseen titles such as Honkai: Star Rail and Phantom Blade Zero. Our analysis shows that low-level control is no longer the primary bottleneck; instead, recurring failures point to multimodal memory and in-",
   "first_seen": "2026-12-02T18:06:01.030711+00:00",
   "id": "fa3fc728d99fb299",
   "matched_topics": [
@@ -1347,6 +1394,7 @@
   "why_it_matters": "Matches feed focus: harness."
  },
  "832c34f38b1a7f34": {
+  "content_excerpt": "Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore, answer-only grading misses such failures in the execution process. Therefore, we address this with WebRelay, a plan-first, phrase-last synthesis framework that locks cross-site routes, deliverables, and trajectory-checkable requirements over a 517-site typed information-flow graph before a language model chooses entities and phrases goals, yielding 3,549 tasks. From this pool, we curate LH-LiveWeb, 100 human-audited live-web tasks across 100 distinct hosts with page-grounded, drift-tolerant answer keys, evaluated across artifact, process, and answer layers from recorded trajectories and screenshots. To unify execution, training, and evaluation, we develop BrowseHarness, an integrated browser infrastructure that pairs consistent live interaction with grounding gates filtering covert execution shortcuts from teacher trajectories. On LH-LiveWeb, seven frontier models achieve 45.0% to 70.0% strict success, averaging 56.7%, whereas answer-only grading overstates performance by 18 to 33 percentage points. Comparing four agent harnesses across the same five frontier models reveals a performance spread of nearly 20 points, with BrowseHarness ranking highest in mean delivery and performing on",
   "first_seen": "2026-12-02T18:06:01.030711+00:00",
   "id": "22fbade68fc176c9",
   "matched_topics": [
@@ -1368,13 +1416,18 @@
   "content_excerpt": "Tool-using agents increasingly rely on cloud LLMs to execute complex multi-step workflows, but repeated LLM calls incur substantial monetary cost. Edge-side small models (SMs) offer a cheaper alternative, yet their weaker reasoning can compromise execution quality. Edge-cloud collaboration therefore promises a better quality--cost trade-off, but existing approaches remain inefficient for tool use: iterative execution triggers frequent cloud interactions, while local decision errors can propagate through dependent operations and cause costly replanning. We propose RectifyFlow, a cost-efficient edge--cloud framework that minimizes cloud involvement while containing edge-side execution errors. First, Dual-View Plan Construction produces structured plans that guide the edge SM through multiple dependent operations with limited cloud intervention, avoiding repeated cloud reasoning during execution. Second, when execution deviates from the plan, Dependency-Aware Plan Rectification identifies the deviation source, traces its downstream impact, and selectively repairs only the affected plan components, rather than regenerating the entire plan. Across BFCL and ToolSandbox, RectifyFlow retains 94.6\\% and 91.8\\% of Cloud-only performance while reducing cloud API cost by approximately 2.5$\\times$ and 2.1$\\times$, respectively. Against nine representative baselines, RectifyFlow achieves approximately 1.5$\\times$ higher task performance at 1.3$\\times$ lower cost, demonstrating a substantia",
   "first_seen": "2026-12-02T17:08:44.507742+00:00",
   "id": "5bd5df591fcd02ef",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-01T14:11:23+00:00",
   "sid": "840cbc6dd2d71bb5",
   "source": "arxiv_agent_systems_research",
+  "summary": "Tool-using agents increasingly rely on cloud LLMs to execute complex multi-step workflows, but repeated LLM calls incur substantial monetary cost. Edge-side small models (SMs) offer a cheaper alternative, yet their weaker reasoning can compromise execution quality. Edge-cloud collaboration therefore promises a better quality--cost trade-off, but existing approaches remain inefficient for tool use: iterative execution triggers frequent cloud interactions, while local decision errors can propagate through dependent operations and cause costly replanning. We propose RectifyFlow, a cost-efficient edge--cloud framework that minimizes cloud involvement while containing edge-side execution errors. First, Dual-View Plan Construction produces structured plans that guide the edge SM through multiple dependent operations with limited cloud intervention, avoiding repeated cloud reasoning during execution. Second, when execution deviates from the plan, Dependency-Aware Plan Rectification identifies the deviation source, traces its downstream impact, and selectively repairs only the affected plan components, rather than regenerating the entire plan. Across BFCL and ToolSandbox, RectifyFlow retains 94.6\\% and 91.8\\% of Cloud-only performance while reducing cloud API cost by approximately 2.5$\\times$ and 2.1$\\times$, respectively. Against nine representative baselines, RectifyFlow achieves approximately 1.5$\\times$ higher task performance at 1.3$\\times$ lower cost, demonstrating a substantia",
   "summary_1line": "Tool-using agents increasingly rely on cloud LLMs to execute complex multi-step workflows, but repeated LLM calls incur substantial monetary cost. Edge-side small models (SMs) offer a cheaper alternative, yet their weaker reasoning can compromise execution quality. Edge-cloud col",
   "title": "RectifyFlow: Plan Upfront, Rectify Selectively for Cost-Efficient Edge-Cloud Tool-Using Agents",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.01860v1"
+  "url": "http://arxiv.org/abs/2612.01860v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "85c5516173505dae": {
   "content_excerpt": "An AI support agent can handle 14,823 tickets a month. But do all 14,823 really need your most powerful model? In a benchmark using a real customer workload, we found that a large share of the agent's requests did not need Claude Opus 5.5 . A significantly cheaper model could handle them. By combining both models, we achieved an estimated 45.4% reduction in inference costs , with 99% of requests handled with the same or better quality . The challenge is knowing when to use cheaper models without compromising quality . For an AI-powered support agent, quality is the metric to follow. Reducing inference costs only makes sense if the agent continues to deliver the expected outcomes . But what makes a well-handled support ticket? We evaluate quality across four criteria: For each criterion, AI judges compare the agent's response with the one generated by Opus 5.5 and rate it as better, the same or worse. Ideally, you want to select the model that offers the best value for each request . Using your agent's production requests, Weflayr benchmarks different models using LLMs as judges to evaluate the quality of their responses. Based on these results, Weflayr proposes a routing strategy tailored to your use case. You can customize it according to your quality requirements, cost and margin targets, prompt caching preferences, and fallback rules . For each new request, Weflayr identifies the most similar requests from the benchmark based on their content and structure. It estimates th",
@@ -1541,6 +1594,19 @@
   "url": "http://arxiv.org/abs/2612.02283v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
+ "938e16f66f141fbe": {
+  "content_excerpt": "Databricks Unity Gateway provides capacity for frontier LLMs such as Kimi, GLM, and Qwen, hosted our own inference services and GPUs. We operate at a massive scale, serving more than 125T tokens per year across all our models. To make new frontier models available on day zero, the weights have to be uploaded and replicated to all regions within a few hours of release. As models grew past a terabyte, this has become increasingly challenging: a 600 GB model took more than 12 hours to upload and up to three days to reach every region, and the 1.56 TB Kimi-K3 was effectively too large to ship. The bottleneck was not the network. It was that our HTTP/2 client multiplexed all concurrent transfers onto a single connection, whose shared flow-control window capped throughput no matter how much bandwidth was free. We fixed it by giving each transfer its own connection and window, first by switching the client to HTTP/1.1, and by replicating a model's files in parallel. Throughput rose from about 15 MB/s to about 800 MB/s: Kimi-K3 now uploads in about 32 minutes and reaches every region in a few hours. A model goes through three stages before it serves traffic. First, upload: the weights are copied once into a central \"leader\" region of the Artifact Registry. Second, replication: the registry copies the model out to every serving region. Third, runtime download: when a serving node starts, it pulls the model and loads it to begin answering requests. We had previously invested heavily in",
+  "first_seen": "2026-12-02T22:07:20.490142+00:00",
+  "id": "e8b1a7daf87b42c5",
+  "published": "2026-12-02T21:35:28+00:00",
+  "sid": "938e16f66f141fbe",
+  "source": "databricks_blog",
+  "summary": "Databricks Unity Gateway provides capacity for frontier LLMs such as Kimi, GLM, and...",
+  "summary_1line": "Databricks explains how it cut the upload and cross-region replication time for terabyte-scale LLM weights, after an HTTP/2 single-connection bottleneck limited throughput to about 15 MB/s.",
+  "title": "How we ship terabyte LLM models 50x faster",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster"
+ },
  "95a6cd3e841cee4e": {
   "first_seen": "2026-12-02T14:06:01.884278+00:00",
   "id": "945aa09469457a40",
@@ -1584,13 +1650,35 @@
   "content_excerpt": "Due to a growing range of applications, long-context processing and long-form generation with AI are becoming increasingly common, particularly with the transition to agentic workloads. Agents are long-lived, continuously produce and consume streams of tokens, and base their subsequent responses on their entire interaction history; multi-agent systems can further amplify this token volume. Models capable of processing long contexts are therefore increasingly necessary, but training with larger context windows is expensive, so most models are trained with windows of 32K to 256K tokens. Application demands can extend to millions of tokens, which creates a need for training-free context extension. Training-free context extension presents two key challenges: (1) out-of-distribution context embeddings, where unseen context lengths can shift attention distributions away from those seen during training, and (2) computational complexity, since attention's quadratic cost makes processing millions of tokens expensive. We propose PickPack, which addresses both challenges with two composable operators in a single FlashAttention pass: Pack maps every query-key pair to a relative position inside the trained window, and Pick uses the pre-softmax logits to dynamically decide which key blocks to skip. At 50% sparsity, PickPack is more accurate than Pack alone on seven of eight Qwen3 model sizes and context lengths, and up to 1.2x faster. Against the recipes that released Qwen2.5, Qwen3.5, and",
   "first_seen": "2026-12-02T16:10:00.519838+00:00",
   "id": "5d24dc999d92eb29",
+  "matched_topics": [
+   "agentic"
+  ],
   "published": "2026-12-01T14:25:23+00:00",
   "sid": "98b98e70d160fe0b",
   "source": "arxiv_agent_systems_research",
+  "summary": "Due to a growing range of applications, long-context processing and long-form generation with AI are becoming increasingly common, particularly with the transition to agentic workloads. Agents are long-lived, continuously produce and consume streams of tokens, and base their subsequent responses on their entire interaction history; multi-agent systems can further amplify this token volume. Models capable of processing long contexts are therefore increasingly necessary, but training with larger context windows is expensive, so most models are trained with windows of 32K to 256K tokens. Application demands can extend to millions of tokens, which creates a need for training-free context extension. Training-free context extension presents two key challenges: (1) out-of-distribution context embeddings, where unseen context lengths can shift attention distributions away from those seen during training, and (2) computational complexity, since attention's quadratic cost makes processing millions of tokens expensive. We propose PickPack, which addresses both challenges with two composable operators in a single FlashAttention pass: Pack maps every query-key pair to a relative position inside the trained window, and Pick uses the pre-softmax logits to dynamically decide which key blocks to skip. At 50% sparsity, PickPack is more accurate than Pack alone on seven of eight Qwen3 model sizes and context lengths, and up to 1.2x faster. Against the recipes that released Qwen2.5, Qwen3.5, and",
   "summary_1line": "Due to a growing range of applications, long-context processing and long-form generation with AI are becoming increasingly common, particularly with the transition to agentic workloads. Agents are long-lived, continuously produce and consume streams of tokens, and base their subs",
   "title": "PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.01902v1"
+  "url": "http://arxiv.org/abs/2612.01902v1",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
+ "999d1e0a26a4a174": {
+  "first_seen": "2026-12-02T22:07:20.490142+00:00",
+  "id": "f62fa7f3c95764bd",
+  "matched_topics": [
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-01T17:08:56+00:00",
+  "sid": "999d1e0a26a4a174",
+  "source": "arxiv_cs_lg",
+  "summary": "Large-scale pretraining has enabled foundation models to acquire transferable generative capabilities. Complementing content generation, prediction aims to infer unknown outcomes from observed data and constitutes a fundamental capability of intelligent systems. We present Lattice, a family of tabular foundation models designed as the predictive core of general-purpose predictive systems. Through large-scale synthetic pretraining, Lattice acquires transferable predictive capabilities and adapts to new tasks via in-context learning without fine-tuning. We develop classification and regression models with approximately 10M and 38M parameters. Evaluations on TabArena, TALENT, BeyondArena, and TabBench-Bio show that Lattice outperforms strong task-specific tabular methods and is competitive with tabular foundation models of comparable size, with favorable trade-offs between predictive accuracy and inference efficiency. Our native multi-output model, Lattice-MT, shares computation across targets to substantially reduce inference costs while maintaining competitive predictive quality. Pretrained solely on synthetic tabular tasks, Lattice also transfers directly to frozen image and audio embeddings for few-shot classification without modality-specific training. For broader applications, we introduce the Predictive Harness, which maps domain-specific problems to a unified context-query prediction interface and converts predictions into application-specific outputs or decisions. We de",
+  "summary_1line": "Introduces Lattice, a family of tabular foundation models (about 10M and 38M parameters) pretrained on synthetic data that predict via in-context learning, with a multi-output variant and a Predictive Harness for other domains.",
+  "title": "Lattice: From Tabular Foundation Models to General-Purpose Predictive Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.02229v1",
+  "why_it_matters": "Matches feed focus: harness, evaluation."
  },
  "9a218bb1562c9590": {
   "first_seen": "2026-12-01T23:07:10.323164+00:00",
@@ -1802,6 +1890,23 @@
   "title": "Bel-0 is the first end-to-end encrypted LLM",
   "type": "news",
   "url": "https://bel.belfortlabs.com/about/how-bel-0-works"
+ },
+ "b0d356da6082b4f9": {
+  "first_seen": "2026-12-02T22:07:20.490142+00:00",
+  "id": "ae72d3b95603a984",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-01T17:11:40+00:00",
+  "sid": "b0d356da6082b4f9",
+  "source": "arxiv_cs_cl",
+  "summary": "User simulators for training and evaluating LLM-based conversational agents must perform well off-policy (i.e., when facing novel agents). Recent work has argued that explicitly modeling user latent state can improve simulator fidelity and off-policy robustness, but treating that state as a latent variable in LLM-based user simulation faces challenges such as intractability and unidentifiability given observational data. Consequently, latent-state simulation has generally been approached heuristically. We develop RUSTLeD, a principled probabilistic framework for latent-state learning that formalizes fine-tuning on latent-state labels as posterior-regularized maximization of the marginal likelihood of observed conversational data, smoothly interpolating between teacher distillation and autoencoding. Our self-normalized importance sampling EM algorithm (SNIS-EM) addresses the problems facing current heuristic approaches. Beyond offering sound probabilistic foundations for latent-state simulation, RUSTLeD yields simulators that generalize better to unseen agents than natural baselines, both in the likelihood of held-out human conversations and in reproducing human behavior.",
+  "summary_1line": "Presents RUSTLeD, a probabilistic framework for training LLM-based user simulators with latent-state dynamics, using a self-normalized importance sampling EM algorithm (SNIS-EM), and reports better generalization to unseen agents.",
+  "title": "Robust LLM-based User Simulation With Trained Latent-State Dynamics",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.02238v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "b63be8ae138dbd99": {
   "content_excerpt": "Today, we’re introducing MolmoWeb 2 , a family of visual web agents that can handle long-horizon browsing tasks out of the box and give developers a starting point for building agents of their own. We’re releasing model weights and training data for three sizes, from a compact 4B model to our most capable 27B model. Developers can start with the released agents and adapt them to the websites or workflows they care about. MolmoWeb 2 works with the same pages and controls people do. You could ask it to find two Capitol Hill restaurants in Seattle on Resy with a table for four on Saturday at 7 p.m. and compare their cuisines, price ranges, and ratings. Or you could ask it to find an open-source LLM's capabilities, locate its codebase, and identify how popular it is on GitHub. Handling requests like these takes more than knowing how to click, type, and scroll. Agents need to learn when to apply those skills, navigate unfamiliar websites, and recognize when not to act. With MolmoWeb 2, we show how reinforcement learning (RL), combined with more challenging training examples and safety training, can substantially improve agent performance. In our evaluations, MolmoWeb 2 27B outperforms prior web agents with open training recipes and scores higher than some proprietary models on individual benchmarks. It perfectly completes 46.0% of complex browsing tasks on Odysseys, ahead of Claude Opus 4.6’s reported 44.5%. MolmoWeb 2 27B also refuses 95.5% of harmful requests on WebTailBench-Ref",
