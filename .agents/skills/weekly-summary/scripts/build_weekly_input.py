@@ -33,6 +33,7 @@ from weekly_common import (
     load_json,
     prepare_articles,
     previous_bundle_generated_at,
+    rank_by_importance,
     recap_article_urls,
     week_bounds,
     write_json,
@@ -133,6 +134,8 @@ def main() -> None:
         card = playbook_index.get(article.get("source_sid"))
         article["playbook_card_id"] = card.get("id") if isinstance(card, dict) else None
 
+    articles, must_consider, importance_diag = rank_by_importance(articles, start_dt, end_dt)
+
     # The judge categories replace the single type-based "Industry News"
     # bucket when an item was judged. The agent still owns the final grouping.
     category_hint = deck_category_hint(articles)
@@ -148,6 +151,8 @@ def main() -> None:
         "prior_recap_dedup": not args.no_prior_dedup,
         "prior_recap_urls": len(exclude_urls),
         "article_count": len(articles),
+        "must_consider": must_consider,
+        "importance": importance_diag,
         "late_arrivals": sum(1 for a in articles if a.get("late_arrival")),
         "late_arrival_cutoff": late_after.isoformat() if late_after else None,
         "category_hint": category_hint,

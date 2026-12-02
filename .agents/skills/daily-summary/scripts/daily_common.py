@@ -473,6 +473,18 @@ def prepare_articles(articles, include_types, now):
     return deck_bundle.prepare_articles("daily", articles, include_types, now)
 
 
+def rank_by_importance(articles, start, end):
+    """Rank the bundle by importance (``deck_importance.rank_bundle``).
+
+    Returns (articles, must_consider, diagnostics). Fails open on any error but
+    a missing module.
+    """
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_importance
+
+    return deck_importance.rank_bundle("daily", articles, start, end, root=ROOT)
+
+
 def previous_bundle_generated_at(bundle_id: str):
     """Build time of this desk's previous input bundle, or None."""
     _deck_quality()  # puts pipeline/ on sys.path

@@ -25,6 +25,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "pipeline"))
+import deck_bundle  # noqa: E402
+import deck_importance  # noqa: E402
 from deck_quality import deck_summary, load_quality_index, quality_summary  # noqa: E402
 from story_store import load_store, parse_dt  # noqa: E402
 
@@ -177,7 +179,12 @@ def main() -> None:
     args = ap.parse_args()
 
     quality = load_quality_index(ROOT / "data" / "processed")
+    now = datetime.now(timezone.utc)
     stories = recent_stories(args.days, quality, args.include_dropped)
+    stories, deck_filters = deck_bundle.floor_hn("foundations", stories, now)
+    stories, must_consider, importance = deck_importance.rank_bundle(
+        "foundations", stories, now - timedelta(days=args.days), now, root=ROOT
+    )
     foundations = current_foundations()
     cited: dict[str, list[str]] = {}
     for concept in foundations:
@@ -187,9 +194,12 @@ def main() -> None:
     for story in stories:
         story["cited_in"] = sorted(set(cited.get(story["sid"], [])))
     bundle = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": now.isoformat(),
         "window_days": args.days,
         "candidate_story_count": len(stories),
+        "must_consider": must_consider,
+        "importance": importance,
+        "deck_filters": deck_filters,
         "quality": quality_summary(stories),
         "judge_drop_filter": not args.include_dropped,
         "candidate_stories": stories,
@@ -199,7 +209,7 @@ def main() -> None:
         "cluster_cues": CLUSTER_CUES,
     }
     write_json(INPUT_DIR / "latest.json", bundle)
-    date_id = datetime.now(timezone.utc).date().isoformat()
+    date_id = now.date().isoformat()
     write_json(INPUT_DIR / f"{date_id}.json", bundle)
     print(
         f"foundations input: {len(stories)} candidate stories, "

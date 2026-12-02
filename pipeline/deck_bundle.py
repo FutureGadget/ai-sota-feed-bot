@@ -176,27 +176,44 @@ def prepare_articles(
     Order matters: the floor reads ``hn_points``, so HN reads are joined first.
     Returns (articles, diagnostics for the bundle).
     """
-    spec = bundle_config(deck, cfg)
     articles, types_dropped = deck_quality.filter_deck_types(articles, types)
     for article in articles:
         if not article.get("source_role"):
             role = deck_quality.resolve_role(article)
             if role != "default":
                 article["source_role"] = role
+    articles, hn_diag = floor_hn(deck, articles, now, cfg=cfg, hn_store=hn_store)
+    return articles, {"types_dropped": types_dropped, **hn_diag}
+
+
+def floor_hn(
+    deck: str,
+    articles: list[dict[str, Any]],
+    now: datetime,
+    *,
+    cfg: dict[str, Any] | None = None,
+    hn_store: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Join Hacker News votes onto ``articles``, then apply the vote floor.
+
+    Every desk calls this (the recap builders through ``prepare_articles``).
+    A deck with no entry in ``config/decks.yaml`` reads the defaults.
+    Returns (articles, ``{"hn_annotated", "hn_floor"}`` for the bundle).
+    """
+    spec = bundle_config(deck, cfg)
     annotated = hn_signal.annotate(articles, hn_store)
-    articles, floor_dropped = _apply_hn_floor(articles, spec["hn_min_points"], spec["hn_min_age_hours"], now)
-    return articles, {
-        "types_dropped": types_dropped,
+    kept, dropped = apply_hn_floor(articles, spec["hn_min_points"], spec["hn_min_age_hours"], now)
+    return kept, {
         "hn_annotated": annotated,
         "hn_floor": {
             "min_points": spec["hn_min_points"],
             "min_age_hours": spec["hn_min_age_hours"],
-            "dropped": floor_dropped,
+            "dropped": dropped,
         },
     }
 
 
-def _apply_hn_floor(
+def apply_hn_floor(
     articles: list[dict[str, Any]], min_points: int, min_age_hours: float, now: datetime
 ) -> tuple[list[dict[str, Any]], int]:
     """Drop community stories with a known vote count under the floor.

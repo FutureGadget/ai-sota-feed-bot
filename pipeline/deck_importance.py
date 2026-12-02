@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
@@ -500,3 +501,45 @@ def must_consider(
         }
         for a in chosen
     ]
+
+
+def rank_bundle(
+    deck: str,
+    articles: list[dict[str, Any]],
+    start: datetime,
+    end: datetime,
+    *,
+    root: Path = ROOT,
+    cfg: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Annotate, rank and list must-consider events for one desk's bundle.
+
+    The one call every bundle builder makes. The index window runs from the
+    earlier of ``start`` and the oldest article (late arrivals precede the
+    window) to the later of ``end`` and the newest. Returns (articles ranked by
+    importance, ``must_consider``, diagnostics for the bundle).
+
+    Fails open: any error other than a missing module leaves ``articles`` as
+    given, without ``importance``, with an empty list and the error recorded.
+    """
+    cfg = cfg if cfg is not None else load_config()
+    started = time.perf_counter()
+    diag: dict[str, Any] = {"config_version": cfg.get("version"), "items": 0, "events": 0, "errors": []}
+    try:
+        stamps = [t for t in (_parse_ts(a.get("published") or a.get("first_seen")) for a in articles) if t]
+        window = (min([_utc(start), *stamps]), max([_utc(end), *stamps]))
+        diag["window"] = [w.isoformat() for w in window]
+        index = ImportanceIndex.build(*window, root=root, cfg=cfg)
+        diag["errors"].extend(index.diagnostics.get("errors", []))
+        diag["items"], diag["events"] = index.diagnostics.get("items", 0), index.diagnostics.get("events", 0)
+        annotate(articles, index, deck)
+        ranked, picks = rank(articles), must_consider(articles, deck, cfg)
+    except ImportError:
+        raise
+    except Exception as exc:
+        for article in articles:
+            article.pop("importance", None)
+        diag["errors"].append(f"{type(exc).__name__}: {exc}")
+        ranked, picks = articles, []
+    diag["build_seconds"] = round(time.perf_counter() - started, 2)
+    return ranked, picks, diag
