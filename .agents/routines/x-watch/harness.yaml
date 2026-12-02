@@ -4,9 +4,10 @@ name: "[News Feed Management] X watch"
 description: Read the practitioner X accounts in config/sources/browsed.yaml in the owner's Chrome and commit their posts to data/browsed/x/.
 
 schedule:
-  # 06:40 KST: before the 07:14 KST daily recap and inside the 2-hour feed
-  # ticker's next run. Needs the owner's Mac awake with Chrome open.
-  cron: "40 6 * * *"
+  # Every 4 hours from 06:40 to 22:40 KST. The 06:40 run lands before the
+  # 07:14 KST daily recap; no overnight runs, since they need the owner's Mac
+  # awake with Chrome open.
+  cron: "40 6,10,14,18,22 * * *"
   timezone: Asia/Seoul
   enabled: true
   delivery: best_effort
