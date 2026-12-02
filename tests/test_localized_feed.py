@@ -210,13 +210,14 @@ class BuildLocalizedFeedTest(unittest.TestCase):
         self._root_patch.stop()
         self._tmpdir.cleanup()
 
-    def _run_main(self, items: list[dict], *, client=None) -> None:
-        """Run the builder. `items` is what the English home's default request returns."""
+    def _run_main(self, items: list[dict], *, releases: list[dict] | None = None, client=None) -> None:
+        """Run the builder. `items` is what the English home's default request returns,
+        `releases` what its Releases tab returns."""
         self.fetched: list[dict] = []
 
         def fetch(params):
             self.fetched.append(params)
-            return {"items": items, "runs": []}
+            return {"items": items if params["label"] == "brief" else releases or [], "runs": []}
 
         with patch.object(sys, "argv", ["build_localized_feed.py", "--locale", "ko"]), \
              patch.object(localized, "_fetch_english_feed", side_effect=fetch):
@@ -225,9 +226,18 @@ class BuildLocalizedFeedTest(unittest.TestCase):
     def _store(self) -> dict:
         return json.loads(self.store_path.read_text())
 
-    def test_the_run_fetches_only_the_english_home_default(self) -> None:
+    def test_the_run_fetches_the_english_home_default_and_its_releases_tab(self) -> None:
         self._run_main([_mk_item(0)])
-        self.assertEqual(self.fetched, [localized.home_params(self.now)])
+        self.assertEqual(
+            self.fetched,
+            [localized.home_params(self.now), {**localized.home_params(self.now), "label": "release"}],
+        )
+
+    def test_release_cards_are_translated_after_the_brief_cards(self) -> None:
+        release = {**_mk_item(9), "type": "release"}
+        self._run_main([_mk_item(0)], releases=[release])
+        cards = self._store()["cards"]
+        self.assertEqual(list(cards), [_mk_item(0)["url"], release["url"]])
 
     def test_no_snapshot_or_status_file_is_written(self) -> None:
         self._run_main([_mk_item(0)])

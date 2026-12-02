@@ -88,8 +88,10 @@ def is_fresh(entry: card_store.CardEntry | None, it: dict[str, Any], model: str)
 
 
 # The English home's default view (web/index.html buildFeedUrl): the Brief lens,
-# a rolling 24-hour window keyed by feed arrival, up to 200 cards.
+# a rolling 24-hour window keyed by feed arrival, up to 200 cards. The Brief
+# leaves releases out, so the Releases tab's cards are translated as well.
 HOME_LABEL = "brief"
+RELEASE_LABEL = "release"
 HOME_LIMIT = 200
 HOME_HOURS = 24
 
@@ -106,13 +108,13 @@ GET({ url: url.toString() })
 """
 
 
-def home_params(now: datetime) -> dict[str, str]:
-    """/api/feed params of the English home's default request."""
+def home_params(now: datetime, label: str = HOME_LABEL) -> dict[str, str]:
+    """/api/feed params of the English home's default request, for one tab."""
     def fmt(d: datetime) -> str:
         return d.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
     return {
-        "label": HOME_LABEL,
+        "label": label,
         "limit": str(HOME_LIMIT),
         "window": "arrival",
         "from": fmt(now - timedelta(hours=HOME_HOURS)),
@@ -192,8 +194,12 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
 
     store = card_store.load(store_path, locale)
 
-    print(f"Fetching the English home's default feed (label={HOME_LABEL}, limit={HOME_LIMIT})...")
-    wanted = _unique(_fetch_english_feed(home_params(now)).get("items", []))
+    print(f"Fetching the English home's default feed and its Releases tab (limit={HOME_LIMIT})...")
+    wanted = _unique([
+        it
+        for label in (HOME_LABEL, RELEASE_LABEL)
+        for it in _fetch_english_feed(home_params(now, label)).get("items", [])
+    ])
     if not wanted:
         print("No items in feed!")
         return

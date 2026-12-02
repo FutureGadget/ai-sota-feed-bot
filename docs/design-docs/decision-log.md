@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-02 (Papers and releases get briefs; the Releases tab is translated)
+
+- **Decision:** `brief_ledger` gives a `paper` or `release` card with no page excerpt the feed's own text as `content_excerpt`: the arXiv abstract or the release notes, HTML stripped, capped at 2,500 characters. A card already admitted without one gets it on the next run. `build_localized_feed` translates the Releases tab (`label=release`) after the home's default Brief request.
+- **Context / Problem:** On 2026-12-01, 32 of 79 Brief cards (41%) had a translated brief. The fetcher skips arXiv pages because the feed already carries the abstract, but only `content_excerpt` reached the ledger, so all 28 papers had no brief. Release cards were not translated at all, because the default Brief leaves releases out and only that request was translated.
+- **Rationale:** An abstract is the paper's own summary and release notes are the release itself, so they are the text a brief should come from, and no extra fetch is needed. The change sits in the ledger, after ranking, so judge evidence and keyword gates are unchanged. The 2026-11-23 rule to translate only the home's default request dates from the monthly cap, which was removed on 2026-12-01.
+- **Impact:** `pipeline/brief_ledger.py`, `pipeline/build_localized_feed.py`, tests in `tests/test_brief_ledger.py` and `tests/test_localized_feed.py`, `docs/product-specs/localized-live-feed.md`. A ledger backfill of 2026-11-30 and 2026-12-01 moves brief-length excerpts from 38% to 74% and from 37% to 69% of cards (papers 0 to 23 of 28 on each day; production passes each run's candidates, so it should cover more). About 10 release cards a day join translation, roughly 0.09 USD a day across ko, ru and zh-TW at the median card cost. Most release notes are too short for a brief. Google News results stay without one: every collected link carries Google's opaque article ID, not the publisher URL.
+- **Rollback:** Revert the PR. Papers and releases lose their briefs and release cards return to English.
+
 ## 2026-12-01 (Long translation jobs go out in parts; a cut-off reply is not retried)
 
 - **Decision:** `translator.translate` sends a job's fields in parts of at most `MAX_PART_CHARS` source characters (16,000: the most whose `_max_tokens` budget is not clamped at the 16,000-token SDK limit). Fields stay whole and in order, and a job fails whole when any part fails. When a reply stopped at `max_tokens` does not parse, `request_json` raises at once with `reply hit the N-token output limit` instead of sending the same request again.
