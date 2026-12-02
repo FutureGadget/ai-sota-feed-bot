@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-02 (The x-watch snippet keeps X Articles and reads no UI-language text)
+
+- **Decision:** The x-watch skill's timeline snippet filters in the page and builds each post itself. It keeps an X Article row that has no post text, takes the quoted handle from the quote card when the quote has no status link, detects the pinned post by position (the first article), and drops reposts of other accounts by URL alone. It keeps state in `window.__xw` across scrolls, and the agent reads kept posts one at a time. Article bodies are read in two 750-character parts.
+- **Context / Problem:** The 2026-12-02 run found three gaps. An X Article's timeline row has no `tweetText`, so the "text is not empty" rule dropped Addy Osmani's article before the article step ran. The owner's X UI is Korean ("메인에 올림" for pinned, "재게시" for reposts), so the English pinned/repost checks never matched and the scroll stop fired on the pinned post. Tool results are cut off after about 1,000 characters, which cut a 1,500-character article body and multi-post results.
+- **Rationale:** URL and position are the same in every UI language. Building the post in the page leaves the agent nothing to convert by hand. A repost of the account's own older post is older than `since` and is dropped by the time check.
+- **Impact:** `.agents/skills/x-watch/SKILL.md` only. Checked on the live profiles of addyosmani (article kept) and thorstenball (two posts kept, `stop` true, quoted handle `davidfowl` from the card).
+- **Rollback:** Revert the PR.
+
 ## 2026-12-02 (Papers and releases get briefs; the Releases tab is translated)
 
 - **Decision:** `brief_ledger` gives a `paper` or `release` card with no page excerpt the feed's own text as `content_excerpt`: the arXiv abstract or the release notes, HTML stripped, capped at 2,500 characters. A card already admitted without one gets it on the next run. `build_localized_feed` translates the Releases tab (`label=release`) after the home's default Brief request.
