@@ -51,7 +51,7 @@ For each account in the plan:
    ((handle, since) => {
      const clean = h => h.split('?')[0].replace(/\/(analytics|photo|video)\/.*$/, '');
      const re = new RegExp(`^https://x\\.com/${handle}/status/\\d+$`, 'i');
-     const xw = window.__xw = window.__xw || {seen: {}, kept: [], stop: false};
+     const xw = window.__xw = window.__xw || {seen: {}, kept: [], more: [], stop: false};
      [...document.querySelectorAll('article[data-testid="tweet"]')].forEach((a, i) => {
        const own = [...a.querySelectorAll('time')][0];
        const link = own && own.closest('a');
@@ -78,9 +78,10 @@ For each account in the plan:
          post.quoted = {text: texts[1].innerText, url: qUrl,
            handle: qUrl ? qUrl.split('/')[3] : ((quote.innerText.match(/@(\w+)/) || [])[1] || '')};
        }
+       if (a.querySelector('[data-testid="tweet-text-show-more-link"]')) xw.more.push(url);
        xw.kept.push(post);
      });
-     return JSON.stringify({kept: xw.kept.map((p, i) => [i, p.kind, p.published]), stop: xw.stop});
+     return JSON.stringify({kept: xw.kept.map((p, i) => [i, p.kind, p.published]), more: xw.more, stop: xw.stop});
    })('HANDLE', 'SINCE')
    ```
 
@@ -88,12 +89,15 @@ For each account in the plan:
    X Article cover, and builds each one as a post for step 4. It drops reposts
    of other accounts by URL, so it reads no UI-language text. `stop` turns
    true once one of the account's own posts, other than the pinned first
-   article, is older than `since`.
+   article, is older than `since`. `more` lists the URLs of kept posts that X
+   cut off behind a "show more" link.
 3. If `stop` is false, scroll down with `computer` (`scroll`, down), wait 2
    seconds, and rerun the same snippet. It remembers what it read until the
    next `navigate`. Stop after 5 scrolls.
 4. Read each kept post one at a time, because long results are cut off:
-   `JSON.stringify(window.__xw.kept[N])`. Save it unchanged.
+   `JSON.stringify(window.__xw.kept[N])`. Save it unchanged, except for the
+   `text` of a post listed in `more` (see below). Note the final `more` list
+   before the next `navigate`.
 5. If the page shows a login wall, an error, or no articles after one retry,
    skip the account and note it for the report.
 
@@ -112,6 +116,23 @@ twice, with `PART` set to `0` and then `1`:
 Set `title` to the article title and `text` to the two body parts joined,
 never more than the first 1,500 characters. If the title or body is empty,
 drop the post and note it for the report.
+
+For each URL in the account's `more` list, after finishing the account's
+timeline, `navigate` to that `url`, wait 3 seconds, and run this:
+
+```js
+(() => {
+  const id = location.pathname.split('/').pop();
+  const a = [...document.querySelectorAll('article[data-testid="tweet"]')]
+    .find(a => [...a.querySelectorAll('time')].some(t => (t.closest('a') || {}).href?.split('?')[0].endsWith('/status/' + id)));
+  const t = a && a.querySelector('[data-testid="tweetText"]');
+  return JSON.stringify({id, text: t ? t.innerText : ''});
+})()
+```
+
+Replace that post's `text` with the returned `text` when it is non-empty and
+starts with the saved text; otherwise keep the saved text and note the post
+for the report. Never click "show more" or anything else inside a post.
 
 If `javascript_tool` returns no rows on a page that visibly shows posts, use
 `get_page_text` and build the same fields from it, opening each post's
