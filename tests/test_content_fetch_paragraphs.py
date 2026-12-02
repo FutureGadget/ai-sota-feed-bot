@@ -50,6 +50,64 @@ class ExtractParagraphsTest(unittest.TestCase):
         self.assertFalse(looks_like_code(prose))
 
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "content_fetch"
+# Site chrome long enough (80+ characters) to pass the paragraph length floor.
+MENU = "Learn about artificial intelligence and machine learning across our ecosystem and the wider industry."
+BANNER = "Unlock the full experience by logging in! Stay updated with your favorite authors and topics today."
+
+
+def fixture_excerpt(name: str) -> str:
+    return extract_paragraphs((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+class SiteChromeTest(unittest.TestCase):
+    """Pages whose Brief excerpts (2026-11-28..12-01) opened with site chrome.
+
+    The fixtures were captured from the live pages on 2026-12-02. They keep the
+    element structure around every paragraph of 80+ characters and cut each
+    paragraph to 160 characters.
+    """
+
+    def test_infoq_excerpt_is_the_article_not_the_header_menus(self) -> None:
+        text = fixture_excerpt("infoq_claude_ship.html")
+        self.assertIn("Anthropic has introduced Claude Ship", text[:400], text[:400])
+        for chrome in (
+            "A monthly overview",
+            "Unlock the full InfoQ experience",
+            "Uberto Barbini",
+            "Register Now",
+            "A round-up of last week",
+        ):
+            self.assertNotIn(chrome, text)
+
+    def test_github_blog_excerpt_starts_at_the_article(self) -> None:
+        text = fixture_excerpt("github_blog_copilot_review.html")
+        self.assertTrue(text.startswith("How Copilot code review combines"), text[:200])
+        for chrome in ("across the GitHub ecosystem", "benefits of AI code generation", "Build what's next on GitHub"):
+            self.assertNotIn(chrome, text)
+
+    def test_latent_space_excerpt_starts_at_the_article(self) -> None:
+        text = fixture_excerpt("latent_space_canva.html")
+        self.assertTrue(text.startswith("We talk to Canva"), text[:200])
+        for chrome in ("Keyword matches words", "By and for AI engineers", "We recently moved email providers"):
+            self.assertNotIn(chrome, text)
+
+    def test_page_without_main_still_drops_header_nav_and_footer(self) -> None:
+        raw = (
+            f"<html><body><header><p>{BANNER}</p></header><nav><p>{MENU}</p></nav>"
+            f"<div><p>{PROSE}</p><p>{SECOND}</p></div><footer><p>{MENU}</p></footer></body></html>"
+        )
+        text = extract_paragraphs(raw)
+        self.assertTrue(text.startswith("AI teams already train"), text[:120])
+        self.assertNotIn("logging in", text)
+        self.assertNotIn("wider industry", text)
+
+    def test_thin_main_falls_back_to_the_rest_of_the_page(self) -> None:
+        raw = f"<html><body><main><p>Skip to content</p></main><div><p>{PROSE}</p><p>{SECOND}</p></div></body></html>"
+        text = extract_paragraphs(raw)
+        self.assertTrue(text.startswith("AI teams already train"), text[:120])
+
+
 class StripLeadingCodeTest(unittest.TestCase):
     def test_removes_glued_script_prefix(self) -> None:
         bad = (

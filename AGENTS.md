@@ -187,7 +187,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     a CLI: `backfill --days N`, `prune`, `show`.
   - `enrich.py`, `content_fetch.py` — mechanical enrichment, page excerpts
     (`build_content_map` is called from the collector for `fetch_content`
-    sources; the excerpt feeds keyword gates only, never display)
+    sources; the excerpt feeds keyword gates only, never display).
+    `extract_paragraphs` (judge and summary excerpts) drops `<header>`,
+    `<nav>`, `<aside>`, `<footer>` and `<dialog>`, then reads `<main>` when
+    the page has one
   - `llm_label.py`, `llm_rerank.py` - legacy ranking LLM no-ops; the Jev gate
     is separate (`judge.py` / `editorial_judge.py`)
   - `story_store.py`, `build_storylines.py`, `render_static_pages.py` — durable
