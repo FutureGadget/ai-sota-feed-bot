@@ -76,13 +76,37 @@ that and exit.
 
 ### 2. Write a narrative sidecar per storyline (your editorial work)
 For each storyline with `needs_narrative: true`, read its `timeline[]` in order
-and write `data/storylines/narratives/<slug>.json`:
+and decide first whether the items are **one story**: one event, launch,
+incident, or product that develops across the items. Items that only share a
+phrase or a research topic ("general availability", "technical report",
+"reinforcement learning") are not one story.
+
+If the items are not one story, write a veto and skip every narrative field:
+```json
+{
+  "slug": "general-availability",
+  "generated_at": "<ISO-8601 now>",
+  "covers_last_updated": "<copy last_updated from the bundle entry, verbatim>",
+  "covers_member_sids": ["<every sid in this storyline's timeline>"],
+  "coherent": false,
+  "reason": "One line naming the unrelated stories, e.g. three separate GA launches that share the phrase."
+}
+```
+The build drops a vetoed thread until its members change.
+
+If the items are one story, write the narrative with `"coherent": true`.
+When `reason` is `unreviewed`, the prior narrative is current but predates
+the coherence call: copy `prior_narrative` unchanged and add
+`"coherent": true`, or replace it with a veto.
+
+Write `data/storylines/narratives/<slug>.json`:
 ```json
 {
   "slug": "claude-fable",
   "generated_at": "<ISO-8601 now>",
   "covers_last_updated": "<copy last_updated from the bundle entry, verbatim>",
   "covers_member_sids": ["<every sid in this storyline's timeline>"],
+  "coherent": true,
   "tldr": "2 concise sentences of background: establish the starting point, the major turn, and where the prior context ended. Do not repeat the latest change or builder takeaway.",
   "whats_new": "1 compact sentence led by the newest consequential fact. This is the primary index-card and detail-page update.",
   "why_it_matters": "One line through the AI-platform-engineer lens: what an engineer should take from this.",
@@ -231,9 +255,10 @@ export const meta = {
 const TONE = { type: 'string', enum: ['launch','rising','turn','now','resolved','alert','neutral'] }
 const NARR = {
   type: 'object',
-  required: ['slug', 'generated_at', 'tldr', 'covers_last_updated', 'covers_member_sids'],
+  required: ['slug', 'generated_at', 'covers_last_updated', 'covers_member_sids', 'coherent'],
   properties: {
     slug: { type: 'string' }, tldr: { type: 'string' },
+    coherent: { type: 'boolean' }, reason: { type: 'string' },
     generated_at: { type: 'string' },
     whats_new: { type: 'string' }, why_it_matters: { type: 'string' },
     take_for_builders: { type: 'string' },

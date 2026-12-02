@@ -221,7 +221,9 @@ accumulated ranked pool (calendar ranges):
 - `data/storylines/narratives/<slug>.json` — durable agent-written narrative
   sidecar (the editorial source of truth; never written by the pipeline, only
   overlaid). Carries a `covers_last_updated` + `covers_member_sids` staleness
-  snapshot. Written by the `storyline-editor` routine
+  snapshot and a `coherent` bool. `coherent: false` with a `reason` is a veto:
+  no narrative fields, and the build drops the thread while the snapshot
+  matches. Written by the `storyline-editor` routine
 - `data/storylines/input/latest.json` — bundle of storylines needing a narrative
   (new or stale), each with its timeline and prior narrative; what the agent
   reads on the inline path (excluded from deploys)

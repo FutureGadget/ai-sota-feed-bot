@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-03 (Papers no longer seed storylines, and the storyline editor can veto a thread)
+
+- **Decision:** `build_storylines.cluster()` counts only non-paper nodes toward the item, day and source floor. A paper still joins a thread whose anchor pair non-paper nodes carry. The narrative sidecar gains `coherent`; `coherent: false` with a `reason` is a veto, and `build()` drops a vetoed thread while its `covers_*` snapshot matches, before the 12-thread cap. The editor input marks a current narrative with no `coherent` field as `unreviewed`, so every served thread gets one coherence call.
+- **Context / Problem:** On 2026-12-02, 8 of 12 served storylines had a TL;DR in which the editor said the thread was not one event ("General Availability", "Technical Report", "Blind Spots"). Since 2026-10-01 the 21-day window grew from 899 to 1,823 nodes and arXiv papers went from 13% to 48% of them. The rarity cap is 2% of the window, so it rose from 18 to 36 titles, and technique phrases became anchors. Of 384 articles the daily recaps featured from Nov 10 to Dec 1, 8 sat in a served storyline.
+- **Rationale:** Paper titles describe a technique, not an event, and several arXiv feeds count as separate sources, so paper-only pairs pass the floor as topics. The editor already judges coherence while writing the TL;DR but had no way to act on it. Keying the veto to the snapshot keeps the existing freshness model: a changed thread is shown and re-judged in the same routine run, before the final build is committed.
+- **Impact:** Replay of `main` at 1c24875a with now = 2026-12-02T15:27Z: 12 served threads (6 led by papers, the largest 64 of 67 papers) become 9, none with a paper. With the vetoes the editor's own TL;DRs call for, 7 remain: GLM-5.4 Loop, Amazon Ergo, Vera Rubin, Google Antigravity, Harness Default, Inkling Mini, Tencent Hunyuan Hy4. The page shows fewer than 12 threads. Scout links are unchanged.
+- **Rollback:** Revert the PR, then delete the sidecars that contain `"coherent": false`. The reverted validator rejects them for a missing `tldr` and would fail the storyline routine.
+
 ## 2026-12-02 (The x-watch snippet keeps X Articles and reads no UI-language text)
 
 - **Decision:** The x-watch skill's timeline snippet filters in the page and builds each post itself. It keeps an X Article row that has no post text, takes the quoted handle from the quote card when the quote has no status link, detects the pinned post by position (the first article), and drops reposts of other accounts by URL alone. It keeps state in `window.__xw` across scrolls, and the agent reads kept posts one at a time. Article bodies are read in two 750-character parts.

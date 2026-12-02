@@ -106,6 +106,10 @@ NARRATIVE_SCHEMA = {
     "covers_last_updated": "the storyline's last_updated this narrative was written "
     "against (used to flag the narrative stale when the thread moves on)",
     "covers_member_sids": "array of member sids the narrative covered (staleness snapshot)",
+    "coherent": "true when the timeline is one story; false vetoes the thread for "
+    "this snapshot (then only 'reason' is required, and no narrative fields)",
+    "reason": "required when coherent is false: one line on why the items are "
+    "unrelated stories",
     "tldr": "2-3 sentence arc of the whole thread: what happened, in order",
     "whats_new": "optional: 1-2 sentences on what the most recent update added "
     "(omit on a brand-new thread with nothing to compare against)",
@@ -166,6 +170,21 @@ def validate_narrative(
         if not _is_str(value) or not value.strip():
             errors.append(f"missing required field: {field} (non-empty string)")
 
+    sids = data.get("covers_member_sids")
+    if not isinstance(sids, list) or not sids or not all(_is_str(s) and s for s in sids):
+        errors.append("missing required field: covers_member_sids (non-empty array of strings)")
+
+    coherent = data.get("coherent")
+    if coherent is not None and not isinstance(coherent, bool):
+        errors.append("'coherent' must be a bool")
+    if coherent is False:
+        reason = data.get("reason")
+        if not _is_str(reason) or not reason.strip():
+            errors.append("missing required field for a veto: reason (non-empty string)")
+        elif len(reason) > MAX_LINE:
+            errors.append(f"'reason' is too long ({len(reason)} > {MAX_LINE} chars)")
+        return errors
+
     tldr = data.get("tldr")
     if not tldr or not _is_str(tldr) or not tldr.strip():
         errors.append("missing required field: tldr (non-empty string)")
@@ -180,10 +199,6 @@ def validate_narrative(
             errors.append(f"'{field}' must be a string")
         elif len(v) > MAX_LINE:
             errors.append(f"'{field}' is too long ({len(v)} > {MAX_LINE} chars)")
-
-    sids = data.get("covers_member_sids")
-    if not isinstance(sids, list) or not sids or not all(_is_str(s) and s for s in sids):
-        errors.append("missing required field: covers_member_sids (non-empty array of strings)")
 
     caps = data.get("day_captions")
     if caps is not None:
