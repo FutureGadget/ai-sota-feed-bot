@@ -30,6 +30,7 @@ import re
 import tempfile
 from collections import defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -483,14 +484,21 @@ def _source_priority(source: str, cfg: dict[str, Any]) -> int:
 
 
 def _published_key(item: dict[str, Any]) -> datetime:
+    published, collected = item.get("published"), item.get("collected_at")
+    return _parse_published(str(published) if published else None, str(collected) if collected else None)
+
+
+@lru_cache(maxsize=65536)
+def _parse_published(published: str | None, collected_at: str | None) -> datetime:
+    # Story clustering compares every item with every anchor and parses both
+    # dates each time; dateutil was 80% of a 21-day importance build.
     from dateutil import parser as dt_parser
 
-    for field in ("published", "collected_at"):
-        value = item.get(field)
+    for value in (published, collected_at):
         if not value:
             continue
         try:
-            parsed = dt_parser.parse(str(value))
+            parsed = dt_parser.parse(value)
             if parsed.tzinfo is None:
                 parsed = parsed.replace(tzinfo=timezone.utc)
             return parsed

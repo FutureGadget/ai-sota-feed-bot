@@ -1,0 +1,52 @@
+# Importance signals for the five editor desks (pipeline/deck_importance.py).
+#
+# The packet is a sum of the tier weights below, so every point on an article
+# traces to a reason a reader can check. `judge_score` is deliberately absent:
+# it saturates and ranks at chance against owner grades (AUC 0.53).
+#
+# A tier table maps a threshold to a weight. The article gets the weight of
+# the highest threshold its value reaches, and 0 below the lowest threshold.
+version: importance-v1
+
+tiers:
+  # Distinct publishers covering the same event in the window. Search-role
+  # sources count by their publisher; Hacker News counts once.
+  publishers: {2: 1, 3: 2, 5: 3}
+  # The article's own source is first party.
+  first_party: 1
+  # A first-party or frontier post naming a model with a version. Adds to
+  # first_party, so a lab's own launch post starts at 3.
+  launch: 2
+  # Highest Hacker News points among the event's items (data/processed/hn_signal.json).
+  hn_points: {30: 1, 75: 2, 200: 3}
+  # Daily recaps in the window that carried any article of the event.
+  recap_days: {1: 1, 2: 2}
+
+# Which sources can post a launch. `first_party` is the editorial source role
+# (config/editorial.yaml). Each listed ranking slot adds its `sources`
+# (config/ranking.yaml), the frontier labs' engineering and newsroom feeds
+# that are not all first_party roles.
+launch:
+  source_roles: [first_party]
+  ranking_slots: [frontier_official, frontier_corporate]
+
+# Per desk: whether recap_days counts, and the must-consider list bounds.
+# The daily desk ignores recap_days because an earlier recap there means the
+# story is a follow-up, not that it matters more. `min_score` is the lowest
+# score the list admits; `max_items` caps it. One entry per event.
+decks:
+  daily:
+    recap_days: false
+    must_consider: {min_score: 3, max_items: 6}
+  weekly:
+    recap_days: true
+    must_consider: {min_score: 5, max_items: 10}
+  playbook:
+    recap_days: true
+    must_consider: {min_score: 4, max_items: 8}
+  wiki:
+    recap_days: true
+    must_consider: {min_score: 4, max_items: 8}
+  foundations:
+    recap_days: true
+    must_consider: {min_score: 5, max_items: 8}
