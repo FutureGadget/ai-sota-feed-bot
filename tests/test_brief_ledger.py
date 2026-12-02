@@ -262,6 +262,62 @@ class BriefLedgerTest(unittest.TestCase):
         self.assertEqual(item["judge_verdict"], "keep")
         self.assertNotIn("judge_error", item)
 
+    def test_papers_and_releases_take_their_feed_text_as_the_excerpt(self):
+        abstract = "<p>We study tool-calling agents that ask for clarification. " + "Agents ask, then act. " * 30 + "</p>"
+        notes = "<ul><li>Adds speculative decoding for MoE models.</li><li>" + "Fixes a scheduler race. " * 20 + "</li></ul>"
+        teaser = "A one-line teaser from a news feed."
+        self.write_pool(
+            [
+                _row("https://arxiv.org/abs/1", source="arxiv_cs_ai", role="research", title="Paper", type="paper"),
+                _row(
+                    "https://github.com/v/r/releases/tag/v1",
+                    source="vllm_releases",
+                    role="release",
+                    title="vLLM 1.0",
+                    type="release",
+                    release_tier="major",
+                    category="release_note",
+                ),
+                _row("https://a.com/news", source="simon_willison", role="practitioner", title="News"),
+            ]
+        )
+        candidates = [
+            {"url": "https://arxiv.org/abs/1", "source": "arxiv_cs_ai", "type": "paper", "title": "Paper", "summary": abstract},
+            {
+                "url": "https://github.com/v/r/releases/tag/v1",
+                "source": "vllm_releases",
+                "type": "release",
+                "title": "vLLM 1.0",
+                "summary": notes,
+            },
+            {"url": "https://a.com/news", "source": "simon_willison", "type": "news", "title": "News", "summary": teaser},
+        ]
+        bl.record_run(candidates, None, run_at=RUN_AT, brief_dir=self.brief, pool_dir=self.pool, config_path=self.config)
+        items = {item["url"]: item for item in self.ledger()["items"].values()}
+        paper = items["https://arxiv.org/abs/1"]["content_excerpt"]
+        self.assertTrue(paper.startswith("We study tool-calling agents"), paper[:80])
+        self.assertNotIn("<p>", paper)
+        self.assertLessEqual(len(paper), bl.OWN_TEXT_CHARS)
+        self.assertTrue(items["https://github.com/v/r/releases/tag/v1"]["content_excerpt"].startswith("Adds speculative decoding"))
+        self.assertEqual(items["https://a.com/news"]["content_excerpt"], "")
+
+    def test_a_paper_admitted_without_an_excerpt_gets_its_abstract_on_the_next_run(self):
+        self.write_pool([_row("https://arxiv.org/abs/2", source="arxiv_cs_ai", role="research", title="Paper", type="paper")])
+        self.run_record()
+        (item,) = self.ledger()["items"].values()
+        self.assertEqual(item["content_excerpt"], "")
+        abstract = "Long-context generation is a sampling problem. " * 12
+        bl.record_run(
+            [{"url": "https://arxiv.org/abs/2", "source": "arxiv_cs_ai", "type": "paper", "title": "Paper", "summary": abstract}],
+            None,
+            run_at=f"{DAY}T14:00:00+00:00",
+            brief_dir=self.brief,
+            pool_dir=self.pool,
+            config_path=self.config,
+        )
+        (item,) = self.ledger()["items"].values()
+        self.assertTrue(item["content_excerpt"].startswith("Long-context generation is a sampling problem."))
+
     def test_append_only_and_last_seen_update(self):
         self.write_pool([_row("https://a.com/first", source="simon_willison", role="practitioner", title="First")])
         self.run_record()
