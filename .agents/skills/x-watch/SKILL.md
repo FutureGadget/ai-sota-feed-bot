@@ -44,65 +44,74 @@ nothing.
 For each account in the plan:
 
 1. `navigate` the tab to the account `url`.
-2. Wait 3 seconds, then run this with `javascript_tool`:
+2. Wait 3 seconds, then run this with `javascript_tool`, with `HANDLE` and
+   `SINCE` replaced by the account's `handle` and `since`:
 
    ```js
-   const clean = h => h.split('?')[0].replace(/\/(analytics|photo|video)\/.*$/, '');
-   [...document.querySelectorAll('article[data-testid="tweet"]')].map(a => {
-     const own = [...a.querySelectorAll('time')][0];
-     const link = own && own.closest('a');
-     const texts = a.querySelectorAll('[data-testid="tweetText"]');
-     const quote = [...a.querySelectorAll('div[role="link"]')].find(d => d.querySelector('time'));
-     const qLink = quote && [...quote.querySelectorAll('a')].find(x => /\/status\/\d+/.test(x.href));
-     return {
-       url: link ? clean(link.href) : null,
-       published: own ? own.getAttribute('datetime') : null,
-       text: texts[0] ? texts[0].innerText : '',
-       quoted_text: texts[1] ? texts[1].innerText : '',
-       quoted_url: qLink ? clean(qLink.href) : null,
-       context: (a.querySelector('[data-testid="socialContext"]') || {}).innerText || '',
-       author: (a.querySelector('[data-testid="User-Name"] span') || {}).innerText || '',
-       is_article: !!a.querySelector('[data-testid="article-cover-image"]'),
-     };
-   })
+   ((handle, since) => {
+     const clean = h => h.split('?')[0].replace(/\/(analytics|photo|video)\/.*$/, '');
+     const re = new RegExp(`^https://x\\.com/${handle}/status/\\d+$`, 'i');
+     const xw = window.__xw = window.__xw || {seen: {}, kept: [], stop: false};
+     [...document.querySelectorAll('article[data-testid="tweet"]')].forEach((a, i) => {
+       const own = [...a.querySelectorAll('time')][0];
+       const link = own && own.closest('a');
+       const url = link ? clean(link.href) : null;
+       const published = own ? own.getAttribute('datetime') : null;
+       if (!url || !published || xw.seen[url]) return;
+       xw.seen[url] = true;
+       if (!re.test(url)) return;
+       const old = new Date(published) <= new Date(since);
+       if (old && (i > 0 || xw.kept.length)) xw.stop = true;
+       if (old) return;
+       const texts = a.querySelectorAll('[data-testid="tweetText"]');
+       const isArticle = !!a.querySelector('[data-testid="article-cover-image"]');
+       const text = texts[0] ? texts[0].innerText : '';
+       if (!text && !isArticle) return;
+       const post = {handle, url, text, published,
+         author: (a.querySelector('[data-testid="User-Name"] span') || {}).innerText || '',
+         kind: isArticle ? 'article' : 'post'};
+       const quote = [...a.querySelectorAll('div[role="link"]')].find(d => d.querySelector('time'));
+       if (texts[1] && quote) {
+         const qLink = [...quote.querySelectorAll('a')].find(x => /\/status\/\d+/.test(x.href));
+         const qUrl = qLink ? clean(qLink.href) : null;
+         post.kind = 'quote';
+         post.quoted = {text: texts[1].innerText, url: qUrl,
+           handle: qUrl ? qUrl.split('/')[3] : ((quote.innerText.match(/@(\w+)/) || [])[1] || '')};
+       }
+       xw.kept.push(post);
+     });
+     return JSON.stringify({kept: xw.kept.map((p, i) => [i, p.kind, p.published]), stop: xw.stop});
+   })('HANDLE', 'SINCE')
    ```
 
-3. Keep a row only when all of these hold:
-   - `url` is `https://x.com/<this handle>/status/<id>` (case-insensitive).
-     This drops reposts of other accounts.
-   - `context` does not say the account reposted it.
-   - `published` is after the account's `since`.
-   - `text` is not empty.
-4. If the oldest kept-or-pinned row is still after `since`, scroll down with
-   `computer` (`scroll`, down) and repeat step 2. Stop after 5 scrolls or when
-   a non-pinned row is older than `since`.
+   It keeps the account's own posts published after `since`, with text or an
+   X Article cover, and builds each one as a post for step 4. It drops reposts
+   of other accounts by URL, so it reads no UI-language text. `stop` turns
+   true once one of the account's own posts, other than the pinned first
+   article, is older than `since`.
+3. If `stop` is false, scroll down with `computer` (`scroll`, down), wait 2
+   seconds, and rerun the same snippet. It remembers what it read until the
+   next `navigate`. Stop after 5 scrolls.
+4. Read each kept post one at a time, because long results are cut off:
+   `JSON.stringify(window.__xw.kept[N])`. Save it unchanged.
 5. If the page shows a login wall, an error, or no articles after one retry,
    skip the account and note it for the report.
 
-Convert each kept row to a post:
-
-```json
-{"handle": "<handle>", "url": "<url>", "text": "<text>", "published": "<published>",
- "author": "<author>", "kind": "post",
- "quoted": {"handle": "<from quoted_url>", "text": "<quoted_text>", "url": "<quoted_url>"}}
-```
-
-Set `kind` to `quote` and include `quoted` only when `quoted_text` is not
-empty. Take the quoted handle from the `quoted_url` path.
-
-For a kept row with `is_article: true` (an X Article), after finishing the
-account's timeline, `navigate` to its `url`, wait 3 seconds, and run:
+For a kept post with `kind: "article"` (an X Article), after finishing the
+account's timeline, `navigate` to its `url`, wait 3 seconds, and run this
+twice, with `PART` set to `0` and then `1`:
 
 ```js
-({
-  title: (document.querySelector('[data-testid="twitter-article-title"]') || {}).innerText || '',
-  body: ((document.querySelector('[data-testid="twitterArticleRichTextView"]') || {}).innerText || '').slice(0, 1500),
-})
+((part) => {
+  const title = (document.querySelector('[data-testid="twitter-article-title"]') || {}).innerText || '';
+  const body = ((document.querySelector('[data-testid="twitterArticleRichTextView"]') || {}).innerText || '').slice(0, 1500);
+  return JSON.stringify({title, body: body.slice(part * 750, part * 750 + 750)});
+})(PART)
 ```
 
-Save that post with `kind: "article"`, `title` set to the article title, and
-`text` set to the body. Never save more than the first 1,500 characters. If
-the title or body is empty, save the row as a normal post instead.
+Set `title` to the article title and `text` to the two body parts joined,
+never more than the first 1,500 characters. If the title or body is empty,
+drop the post and note it for the report.
 
 If `javascript_tool` returns no rows on a page that visibly shows posts, use
 `get_page_text` and build the same fields from it, opening each post's
