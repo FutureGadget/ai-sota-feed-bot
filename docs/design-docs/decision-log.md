@@ -16,7 +16,6 @@
 - **Impact:** `pipeline/content_fetch.py`, `tests/test_content_fetch_paragraphs.py` and three fixtures under `tests/fixtures/content_fetch/`, trimmed from the live pages. A JavaScript port of the extractor ran on 15 live pages from the Brief's sources. It reproduced the production excerpts for the three failing sources, and after the change all three start at the article. 10 excerpts are unchanged. Two changed for the better: a GitHub repository page now opens with its README instead of the repository description, and a Databricks post loses its one-sentence subtitle, which sat in an article `<header>`, and keeps the body. Collector excerpts for `fetch_content` sources (`build_content_map`) are unchanged, because the keyword gates score them.
 - **Rollback:** Revert the PR; excerpts read every paragraph in document order again.
 
-
 ## 2026-12-01 (Long translation jobs go out in parts; a cut-off reply is not retried)
 
 - **Decision:** `translator.translate` sends a job's fields in parts of at most `MAX_PART_CHARS` source characters (16,000: the most whose `_max_tokens` budget is not clamped at the 16,000-token SDK limit). Fields stay whole and in order, and a job fails whole when any part fails. When a reply stopped at `max_tokens` does not parse, `request_json` raises at once with `reply hit the N-token output limit` instead of sending the same request again.
