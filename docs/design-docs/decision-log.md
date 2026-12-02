@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-03 (A shared importance packet for the editor desks)
+
+- **Decision:** `pipeline/deck_importance.py` with `config/importance.yaml` computes an importance packet per article for a desk's window: distinct publishers per event, first-party, launch, Hacker News points, daily recaps that carried the event, and a transparent tier-sum score. It also ranks a bundle by that score and returns a short must-consider list, one entry per event. `judge_score` is not an input. This PR adds the module, config, tests and docs. The bundle builders and `SKILL.md` files are unchanged.
+- **Context / Problem:** The 2026-12-03 desk review found one root cause on all five desks: bundles are sorted newest-first and the only number is the Jev score, which ranks at chance against owner grades (AUC 0.53). Story groups come from a title-based `story_key`, so 1 of 2,384 groups was multi-source, and GLM-5.4 had 15 articles under 15 keys. The site already held publisher coverage, HN points and recap history.
+- **Rationale:** Events reuse the feed's clustering (`editorial._same_story_features`) and the `model|version` anchors of `deck_select.event_tokens`, so no new similarity rule was invented. The feed clusterer compares every item with every anchor, which took 31 s for 6,236 items, 80% of it dateutil date parsing. The index compares only items that share two title tokens and memoizes the date parse for the build, which gives the same clusters in 7.6 s. Weights are tiers in config so each point on an article has a stated reason.
+- **Impact:** On the committed data for 2026-11-11..12-01 the GLM-5.4 launch is one event of 37 items from 30 publishers (comparison pieces naming two models stay separate). For 2026-11-14..20, GPT-6.2 Astra and Sol and Gemini 4 Neon lead at 6 points. Launch reads titles only, so a first-party customer story naming a model version counts as a launch. Nothing under `data/` changes.
+- **Rollback:** Delete the module, config and docs; nothing calls them yet.
+
 ## 2026-12-03 (Papers no longer seed storylines, and the storyline editor can veto a thread)
 
 - **Decision:** `build_storylines.cluster()` counts only non-paper nodes toward the item, day and source floor. A paper still joins a thread whose anchor pair non-paper nodes carry. The narrative sidecar gains `coherent`; `coherent: false` with a `reason` is a veto, and `build()` drops a vetoed thread while its `covers_*` snapshot matches, before the 12-thread cap. The editor input marks a current narrative with no `coherent` field as `unreviewed`, so every served thread gets one coherence call.

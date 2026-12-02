@@ -178,6 +178,13 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     (`from_pool: true`, capped per `config/decks.yaml` `bundle`) and tags
     articles naming the same model+version with `event_group`. Adds
     candidates only; the recap agent still chooses
+  - `deck_importance.py` - shared importance packet for the editor desks
+    (`config/importance.yaml`): groups the window's raw, run and pool items into
+    events (the feed's clustering plus `model|version` anchors), then scores
+    each article by distinct publishers, first-party launch, HN points and
+    daily-recap days (never `judge_score`); `annotate`, `rank` and a per-deck
+    `must_consider` list. Not wired into the bundle builders yet. Spec:
+    `docs/product-specs/deck-importance.md`
   - `recap_mix.py` - source-role caps on the cards a published recap chose
     (`config/decks.yaml` `decks.<deck>.recap`); both recap `validate_recap`s
     call it, so the index builders reject a recap over the cap
