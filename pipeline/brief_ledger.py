@@ -37,11 +37,12 @@ try:
     import deck_select
     import editorial
     import judged_pool
+    import story_store
     from content_fetch import strip_leading_code
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"deck_select", "editorial", "judged_pool", "content_fetch"}:
+    if exc.name not in {"deck_select", "editorial", "judged_pool", "story_store", "content_fetch"}:
         raise
-    from pipeline import deck_select, editorial, judged_pool
+    from pipeline import deck_select, editorial, judged_pool, story_store
     from pipeline.content_fetch import strip_leading_code
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +89,11 @@ DISPLAY_FIELDS = (
 )
 
 EMPTY = (None, "", [], {})
+
+# An arXiv abstract and a release's notes are the item's own text. Nothing
+# fetches those pages, so the feed's text is the card's excerpt.
+OWN_TEXT_TYPES = {"paper", "release"}
+OWN_TEXT_CHARS = 2500
 
 
 def load_config(path: Path | None = None) -> dict[str, Any]:
@@ -194,7 +200,16 @@ def _display_row(item: dict[str, Any]) -> dict[str, Any]:
         value = item.get(field)
         if value not in EMPTY:
             row[field] = value
+    if item.get("summary") not in EMPTY:
+        row["feed_text"] = item["summary"]
     return row
+
+
+def _content_excerpt(merged: dict[str, Any]) -> str:
+    excerpt = merged.get("content_excerpt") or merged.get("excerpt")
+    if not excerpt and str(merged.get("type") or "").strip().lower() in OWN_TEXT_TYPES:
+        excerpt = story_store.strip_html(merged.get("feed_text"))[:OWN_TEXT_CHARS]
+    return strip_leading_code(excerpt or "")
 
 
 def _merge_display(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
@@ -424,7 +439,7 @@ def _render_item(
         "published": merged.get("published"),
         "summary_1line": merged.get("summary_1line") or merged.get("summary") or "",
         "why_it_matters": merged.get("why_it_matters") or "",
-        "content_excerpt": strip_leading_code(merged.get("content_excerpt") or merged.get("excerpt") or ""),
+        "content_excerpt": _content_excerpt(merged),
         "llm_category": llm_category,
         "v2_slot": merged.get("slot") or "",
         "slot": merged.get("slot") or "",
@@ -468,6 +483,7 @@ def _render_item(
 def _update_item(item: dict[str, Any], row: dict[str, Any], display: dict[str, Any]) -> bool:
     merged = dict(display)
     merged.update({key: value for key, value in row.items() if value not in EMPTY})
+    merged["content_excerpt"] = _content_excerpt(merged)
     changed = False
 
     last_seen = merged.get("last_seen_run") or item.get("last_seen")
