@@ -8,7 +8,7 @@ solutions: [agent-sandboxing]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-11-30
+updated: 2026-12-02
 themes:
   - key: deterministic-boundaries
     title: Deterministic boundaries around the model
@@ -21,7 +21,10 @@ themes:
     summary: Hallucination is treated as a containable failure through layered oversight, decoding-time calibration, and calibrated detectors, with evidence that some hallucinations widen useful context rather than mislead.
   - key: verifying-the-work
     title: Proving the work instead of trusting "done"
-    summary: Agent PRs ship bugs at the human rate, so the bottleneck is review volume; signed test receipts, merge gates, and scope-creep checks help, but self-improving loops still fool their own verifiers.
+    summary: Agents' work reports overstate success, so teams verify with hidden holdout tests, production oracles, and proof-checked properties; self-improving loops still fool their own verifiers.
+  - key: merge-gates
+    title: Merge gates, receipts, and review routing for agent PRs
+    summary: Agent PRs ship bugs at the human rate, so teams route review by risk, sign receipts of which checks ran on which code, and test documented error paths, because a green build misses swallowed exceptions.
   - key: consistency-and-autonomy
     title: Consistency, autonomy limits, and the human role
     summary: Average pass rates overstate reliability, infrastructure config moves scores by up to 6 points, and humans still make most planning decisions; autonomy is a cost to justify, not a default.
@@ -60,7 +63,9 @@ Four patterns carry most of the weight:
 - **Proof of work.** Signed receipts of which checks ran on which tree,
   plus user-flagged error signals from production, because false completion
   is a standard failure mode. Agent PRs ship real bugs at about the human
-  rate (2.2% vs 2.1% across nine repos), so the cost is review volume.
+  rate (2.2% vs 2.1% across nine repos), so the cost is review volume. A
+  green build is not proof either: CI accepted most repairs that cleared a
+  warning but kept a documented exception swallowed.
 
 **The measurement itself is shaky.** A ReAct agent that passes 77% of runs on
 average passes all five runs only 53% of the time, and container resourcing
