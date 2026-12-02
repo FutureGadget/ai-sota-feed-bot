@@ -506,30 +506,47 @@
   "type": "news",
   "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo"
  },
+ "301f280f1b31ce15": {
+  "content_excerpt": "I tried to bill LLM inference by the hour, the way a server host bills CPU and RAM. Every version I built landed right next to per-token billing. How often do you refresh your token usage to make sure you aren’t going over budget? I do it all the time. I never do that with my DigitalOcean droplets, and my CPU and RAM come from a shared pool of machines too. So why do LLMs bill like bandwidth instead of like a server? At Calendly I work on billing: seats, SKUs, add-ons. A server host bills by slices of CPU and RAM. So I wanted to know: if I sliced a GPU the same way, could customers get a predictable bill while the provider kept its margin? The code and every run behind this post are in dabbers/hourly-llm . I vibed the design around a SKU that looked like qwen2.5-7b-8k-30tps : a 7B model with 8,000 tokens of context at 30 tokens per second. Other tiers raised or lowered the context and TPS. Customers could buy slots on demand or reserve them, the way you’d keep a VM running for your requests. Slots were billed per second of runtime, plus a per-token charge for prompts. I simulated 4 kinds of customers, a chatbot, an agent, a note-taker that summarizes long documents, and batch jobs. The rough architecture is below. At first I targeted my 2080 Ti for free validations, then when scale questions came into play I ran against 4090s on RunPod. My assumption was the output of the LLM was the expensive part. That’s why output tokens cost more, right? Turns out that wasn’t the full sto",
+  "first_seen": "2026-12-02T19:08:25.615509+00:00",
+  "id": "84c481a45de8c1a8",
+  "published": "2026-12-02T18:53:21+00:00",
+  "sid": "301f280f1b31ce15",
+  "source": "hackernews_ai",
+  "summary_1line": "A Calendly billing engineer reports simulating GPU-hour, slot-based billing for LLM inference on 2080 Ti and RunPod 4090 GPUs, finding it still tracked per-token costs because prompt prefill dominated the work.",
+  "title": "I tried billing LLM inference by the GPU-hour; it ended up tracking per-token",
+  "type": "news",
+  "url": "https://davidbarajas.com/writing/tokens-are-just-gpu-seconds-in-disguise"
+ },
  "32434a237a54d96d": {
   "content_excerpt": "Recent advances in AI have enabled a new class of self-evolving agents capable of taking in multimodal inputs and feedback for continuous self-adaptation. However, studies have shown that they do not always evolve as intended, resulting in a deterioration of agent's trustworthiness, which is called misevolution. To date, there is no successful method that detects and prevents misevolution. Further, the extent of misevolution in multimodal agents remains unexplored across different trustworthiness aspects, such as safety, robustness, fairness, privacy, and truthfulness. We address this gap by introducing uncertainty and intent alignment as internal and behavioral anomaly measures that can detect misevolution and by analyzing their effectiveness across several dimensions of trustworthiness. Using this analysis, we propose, ADAPT, an intent-based, uncertainty-aware, trajectory-based framework which reduced misevolution by up to 65 percentage points across four evolutionary pathways (model, tool, workflow and memory). Across all settings, ADAPT outperforms the baseline mitigation across almost all four evolutionary pathways and both modalities, and in several settings even surpasses the trustworthiness of the unevolved base agent, showing that the ADAPT framework can do more than undo misevolution. Our findings reveal critical factors affecting agent evolution. (i) Visual cues provide contextual grounding that can partially mitigate misevolution, but may still be overridden by me",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
   "id": "39afdfecec11eb36",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-01T18:28:10+00:00",
   "sid": "32434a237a54d96d",
   "source": "arxiv_llm_reliability",
+  "summary": "Recent advances in AI have enabled a new class of self-evolving agents capable of taking in multimodal inputs and feedback for continuous self-adaptation. However, studies have shown that they do not always evolve as intended, resulting in a deterioration of agent's trustworthiness, which is called misevolution. To date, there is no successful method that detects and prevents misevolution. Further, the extent of misevolution in multimodal agents remains unexplored across different trustworthiness aspects, such as safety, robustness, fairness, privacy, and truthfulness. We address this gap by introducing uncertainty and intent alignment as internal and behavioral anomaly measures that can detect misevolution and by analyzing their effectiveness across several dimensions of trustworthiness. Using this analysis, we propose, ADAPT, an intent-based, uncertainty-aware, trajectory-based framework which reduced misevolution by up to 65 percentage points across four evolutionary pathways (model, tool, workflow and memory). Across all settings, ADAPT outperforms the baseline mitigation across almost all four evolutionary pathways and both modalities, and in several settings even surpasses the trustworthiness of the unevolved base agent, showing that the ADAPT framework can do more than undo misevolution. Our findings reveal critical factors affecting agent evolution. (i) Visual cues provide contextual grounding that can partially mitigate misevolution, but may still be overridden by me",
   "summary_1line": "Introduces ADAPT, a framework using uncertainty and intent alignment to detect and mitigate misevolution in multimodal self-evolving agents, reporting reductions of up to 65 percentage points across four evolutionary pathways.",
   "title": "Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.02376v1"
+  "url": "http://arxiv.org/abs/2612.02376v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "340d17fad4c3b508": {
   "first_seen": "2026-12-02T16:07:32.365181+00:00",
-  "id": "230c3f31651bc274",
+  "id": "b1e5d24bfeb21ce2",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-02T15:42:20+00:00",
+  "published": "2026-12-02T16:51:07+00:00",
   "sid": "340d17fad4c3b508",
   "source": "openai_codex_releases",
   "summary": "Release 0.175.0-alpha.9",
   "summary_1line": "Release 0.175.0-alpha.9",
-  "title": "codex rust-v0.175.0-alpha.9",
+  "title": "codex 0.175.0-alpha.9",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.9",
   "why_it_matters": "Matches feed focus: codex."
@@ -563,6 +580,23 @@
   "type": "news",
   "url": "https://github.com/plexe-ai/pocketeng",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
+ },
+ "3ab41854096440bb": {
+  "content_excerpt": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf—prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember—and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter—and let it decide everything else . Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17–62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. 11 / 11 highest score 11 / 11 lowest cost +5.1 points vs. first-party, on average −49% cost vs. first-party, on average One benchmark, each family’s first-party harness against Freehand, and only the model changes. On all three lower-tier mode",
+  "first_seen": "2026-12-02T19:08:25.615509+00:00",
+  "id": "8b2b7a2dce46faaf",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-02T18:26:33+00:00",
+  "sid": "3ab41854096440bb",
+  "source": "hackernews_ai",
+  "summary_1line": "Introduces Freehand, an agent harness that gives the model a shell, its own memory, and a cost meter and leaves other decisions to it; it reports higher scores and lower cost than first-party harnesses on frontier models.",
+  "title": "From Crutch to Cage: The Bitter Lesson of Agent Harnesses",
+  "type": "news",
+  "url": "https://microsoft.github.io/FreeHand",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "3fae9eb3c3040db1": {
   "content_excerpt": "“We’re going through a fundamental shift in developing and building software,” said Kari Briski, vice president of open models and software at NVIDIA, opening her spotlight session today at GTC Washington, D.C. For almost 30 years now, “developers were programming logic and instructions into computers,” she said, “and now we have software that reasons and thinks and acts towards a goal. It’s just incredible.” That raises a question for every organization, Briski said: “Who owns that intelligence behind the software?” The publishers of the 2,000 most-downloaded open models on Hugging Face are “all over the place, coming from everywhere. They’re everybody,” she said, calling out researchers, startups, model optimizers, enterprises and individuals running local intelligence. NVIDIA partners across industries are using open models for: protein design for drug discovery, optimizing logistics for national security, saving languages from extinction, designing silicon faster, forecasting weather and more. NVIDIA treats open models like its CUDA-X libraries, Briski said, releasing datasets, training recipes and frameworks along with weights. The company’s open families span Earth-2 for physics, Alpamayo for autonomous vehicles, GR00T for robotics, BioNeMo for biology and Cosmos for world simulation. In particular, Briski highlighted the new BioNeMo RFD4-Proteina protein design model and announced NVIDIA Nemotron 4 for long-running coding and enterprise agents, starting with Nemotron 4",
@@ -814,6 +848,24 @@
   "url": "https://pine.pmnd.re",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "6387bb1006322fb3": {
+  "content_excerpt": "InfoQ Homepage News AWS Context Goes Generally Available With Free Shared Graphs for Business Agents AWS has made AWS Context generally available, a service that builds a shared context graph of how an organization’s data, terms, and rules relate so agents can query that map instead of relying only on hand-written prompts and skills. According to AWS, creating and storing those graphs for eligible first-party database and analytics services carries no additional charge. The service connects to data and documents where they already live. It maps business terms, calculations, and policies into a graph that agents can search and retrieve through MCP tools, including agents built with Amazon Bedrock AgentCore, AWS Quick, AWS Strands, Claude Code, and Kiro. Results inherit the caller’s AWS Identity and Access Management permissions, and AWS says each answer can be traced back to its sources. Context causes most agent failures, not the model. A map of what fields mean and where they came from moves accuracy more than a longer context window, and visible sources are what make an answer reviewable in production. AWS Context is meant to improve as agents and experts use it. Teams can add data dictionaries, query examples, and retrieval instructions. Curation policies with human review decide which changes enter the shared graph, and evaluation tests check context quality. Amazon says an internal version has run for more than a year across more than 9 million nodes and powers millions ",
+  "first_seen": "2026-12-02T19:08:25.615509+00:00",
+  "id": "46a7b9121d2aa412",
+  "image_url": "https://res.infoq.com/news/2026/12/aws-context-ga/en/headerimage/generatedHeaderImage-1796232010020.jpg",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-02T18:14:00+00:00",
+  "sid": "6387bb1006322fb3",
+  "source": "infoq_ai_ml",
+  "summary": "AWS has made AWS Context generally available, a service that builds a shared context graph of how an organization’s data, terms, and rules relate so agents can query that map instead of relying only on hand-written prompts and skills. According to AWS, creating and storing those graphs for eligible first-party database and analytics services carries no additional charge. By Robert Krzaczyński",
+  "summary_1line": "AWS has made AWS Context generally available, a service that builds shared graphs mapping an organization's data, terms and rules for agents to query, with no added charge for eligible first-party database and analytics services.",
+  "title": "AWS Context Goes Generally Available With Free Shared Graphs for Business Agents",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "6421604e0a507e7a": {
   "first_seen": "2026-12-02T07:06:59.254380+00:00",
   "id": "5a5cbff85a2b8185",
@@ -940,13 +992,30 @@
   "content_excerpt": "Single-image corruption benchmarks such as ImageNet-C are a cheap way to choose a robust backbone for a video system, but this shortcut works only if image and video corruptions rank the models the same way. We test how well a model's robustness to single-image corruptions actually predicts its robustness to video corruptions. We evaluate models on image and video corruptions under identical conditions and check whether the single-image robustness ranking predicts the video robustness ranking, using a rank-correlation threshold for reliable prediction. Our central finding is that image robustness transfers to video only under certain corruption conditions. Specifically, we observed that the single-image ranking transfers to video to the extent that a single frame shows the corruption. When a corruption realization is shared across a video clip, the single-image ranking is preserved almost perfectly across seven settings. By contrast, when a corruption disrupts the temporal structure of a clip, the single-image ranking does not reliably predict the video ranking in any setting. These temporal-structure corruptions include frame drop, repetition, and reordering, which damage the frame sequence even though every delivered frame stays clean. Corruptions that a single frame shows only in part give mixed results, for example when the corruption strength drifts over time or the camera shakes. Single-image robustness had essentially no rank correlation with video robustness to tempor",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
   "id": "861f19e2289b2338",
+  "matched_topics": [
+   "evaluation"
+  ],
   "published": "2026-12-01T18:10:46+00:00",
   "sid": "6b7e9f068bf31e7a",
   "source": "arxiv_cs_lg",
+  "summary": "Single-image corruption benchmarks such as ImageNet-C are a cheap way to choose a robust backbone for a video system, but this shortcut works only if image and video corruptions rank the models the same way. We test how well a model's robustness to single-image corruptions actually predicts its robustness to video corruptions. We evaluate models on image and video corruptions under identical conditions and check whether the single-image robustness ranking predicts the video robustness ranking, using a rank-correlation threshold for reliable prediction. Our central finding is that image robustness transfers to video only under certain corruption conditions. Specifically, we observed that the single-image ranking transfers to video to the extent that a single frame shows the corruption. When a corruption realization is shared across a video clip, the single-image ranking is preserved almost perfectly across seven settings. By contrast, when a corruption disrupts the temporal structure of a clip, the single-image ranking does not reliably predict the video ranking in any setting. These temporal-structure corruptions include frame drop, repetition, and reordering, which damage the frame sequence even though every delivered frame stays clean. Corruptions that a single frame shows only in part give mixed results, for example when the corruption strength drifts over time or the camera shakes. Single-image robustness had essentially no rank correlation with video robustness to tempor",
   "summary_1line": "Shows that single-image corruption robustness predicts video robustness only when the corruption appears within each frame, failing for frame drop, repetition, and reordering across 37 video-pretrained 3D backbones.",
   "title": "Image Robustness Does Not Imply Video Robustness: The Limits of Single-Frame Evaluation",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.02350v1"
+  "url": "http://arxiv.org/abs/2612.02350v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "6bff680c84e07b40": {
+  "first_seen": "2026-12-02T19:08:25.615509+00:00",
+  "id": "4819a9c00d47ee24",
+  "published": "2026-12-02T18:17:00+00:00",
+  "sid": "6bff680c84e07b40",
+  "source": "search_cn_open_weight_labs",
+  "summary": "DeepSeek Open-Sources Ascend Inference Code; CNY 117.9 Hourly Revenue per Card Sparks Rally in Huawei Concept Stocks BigGo Finance",
+  "summary_1line": "DeepSeek Open-Sources Ascend Inference Code; CNY 117.9 Hourly Revenue per Card Sparks Rally in Huawei Concept Stocks BigGo Finance",
+  "title": "DeepSeek Open-Sources Ascend Inference Code; CNY 117.9 Hourly Revenue per Card Sparks Rally in Huawei Concept Stocks",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBEMVlIamFBVE5yOUNCekF6dmIxcGcyT0lGcGFyOGtNZlFZZ2JfUGkxdUVXeWtCeTZiRUdkeFJiMnZpMzE3MnBxUnBWdHJqcmtvdHJHWGYxQ0ZfWmxjck90WlBZSVJfNXh6UU56SjBVUUdfcklKUUE?oc=5"
  },
  "6cc649b4455bf284": {
   "content_excerpt": "Arrumo AI Video Editor: a free, open-source desktop app where an AI agent writes, designs, voices and cuts your videos, and you approve every step. Describe the video. An AI agent writes, designs, voices and cuts it in your brand. You approve every step. Every video on our channel is made entirely in Arrumo: the agent wrote the script, designed the animations, voiced and cut it, and wrote the titl",
@@ -1410,6 +1479,22 @@
   "title": "AWS Builds \"New Cloud,\" Also Releases \"American DeepSeek\"",
   "type": "release",
   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQei1ZU2s1Y2NxTTVtV3VQdkd3anNlTnBkNk9DMWxNVDJTZHAxcEQ3Zl9QUExGUUhmZkNCVWlIQTZBT0ptRVJzWE05Zkd2Q2wyb0Y1dmFGZFhaVTF5eVBFVkhGM21DUTV2T0x5YVhrcXdrVm1Eb2xnbUQwMUVhX1loeXgtSGctQnlKdHJtRldQYzBCMHFMclhXWlpGbFB1TUVw?oc=5"
+ },
+ "95c9a5beb05dcd2c": {
+  "content_excerpt": "The entire narrative and all the words were written by me, a human. Claude created the JavaScript and CSS enhancements. On November 3rd, Greenflagged detected a suspicious change released to the server-hemera-mongo package. The initial detection found several signs of a takeover, one of them an obfuscated string that had been added to a .js file, and then eval ’d. After tracking the attack, I created an automated response that will help triage future attacks. The automation validates the threat, and triages a campaign response to that. The unattended agent writes a decoder to recognize the attack across different packages. Since this agent runs unattended on attacker-controlled input, I went ahead and prompt-injected it to see if I could get the agent to see the malicious code as safe. Read on to see how it responded. At 22:00:33 UTC on 2026-11-03 a new release of @adminide-stack/utils landed on npm. This package hadn’t been previously released in years. The attacker took the previous release, added 157 tabs, and then inserted a malicious loader. The attacker didn’t add an install script. The malicious code would run upon being require d by any other code. Over about 9.5 hours the attacker published 12 package versions and used two different loader techniques to hide the payload. Our write-up of the campaign goes into much greater technical detail about the attack. The loader has to be able to get past a person scrolling through a diff and try to dodge automated scanning of k",
+  "first_seen": "2026-12-02T19:08:25.615509+00:00",
+  "id": "2f363a6ed89eb23c",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-02T17:17:12+00:00",
+  "sid": "95c9a5beb05dcd2c",
+  "source": "hackernews_ai",
+  "summary_1line": "A write-up describes how a malicious npm package release hid a base64-encoded loader behind 157 tabs of padding, and how the author tested a Greenflagged triage agent against it with a prompt injection.",
+  "title": "When malware asks your triage agent to look the other way",
+  "type": "news",
+  "url": "https://blog.greenflagged.dev/posts/2026-12-01-when-malware-asks-your-triage-agent-to-look-the-other-way",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "978404e87297ed6f": {
   "first_seen": "2026-12-02T03:07:25.212729+00:00",
