@@ -1,170 +1,108 @@
 {
   "slug": "large-language-2026-11-10",
-  "generated_at": "2026-12-01T00:13:34+00:00",
-  "covers_last_updated": "2026-11-27T14:29:12+00:00",
+  "generated_at": "2026-12-02T00:13:24Z",
+  "covers_last_updated": "2026-12-01T00:00:00+00:00",
   "covers_member_sids": [
-    "501ef39353c40289",
-    "5ddb49a19fc35296",
-    "c4a35e75b732ef4a",
-    "dcfca63926ea22ea",
-    "b6805052b5174dca",
-    "f1908d0038e22f5b",
-    "173841a135ec48af",
-    "046191ac623ca927",
-    "ca54e3a4f2c1d30b",
-    "3985de9df0cd2149",
-    "951243773dcd7469",
-    "53cced15d557cd0b",
-    "fb7a288ad791ee0d",
-    "baf7e4781272e609",
-    "1e13d673398b4485",
-    "8f0034965a63d29c",
-    "0d292c5fdc2bf79f",
+    "018074f62583197d",
     "563c7d3375862838",
-    "f1c00e19e15c137a",
-    "e497c044e025058b",
-    "1d45f44793728555",
-    "7f32f43e5847c550",
-    "45ad90fd8b412dd8",
-    "d43ec4840a23ed16",
-    "cc1d845dd86911fc",
-    "bccb2e92dff08cf7",
-    "77fc0e39997bf0b1",
+    "fb7e5418185abe5a",
+    "c08838a1ebaaf444",
+    "b6559df505fa2a9e",
     "f378fea92addc171",
-    "409ea0c8de755810",
-    "a3483f98b2e0e165",
-    "ac286630ecd22068",
-    "f3919f64a3d29ec3",
-    "5b4989c7a72ddf00",
-    "bb4119c2cfa6e56d",
-    "3426c35ef829147f"
+    "f71af688b338f44d",
+    "f5c599840c08b8e9",
+    "6f4da66d69ee069e",
+    "420b2dee4fa3c677",
+    "758bfcdb3a51f9a3",
+    "bb4c90dec13b8ea7",
+    "233fe199fa73e07f",
+    "7614136c26e5a116"
   ],
-  "tldr": "This is a topic thread, not one event: 35 arXiv papers from Nov 10 to Nov 27 grouped because their titles share \"large language model\". The bulk question how LLMs are evaluated and how to curb hallucination, with smaller groups on safety, agent training and serving cost.",
-  "whats_new": "SnowballCost (Nov 27) measures how responses up to 1M tokens inflate inference cost on vLLM and SGLang and fits a cost model with threshold lengths.",
-  "why_it_matters": "Two practical signals for serving teams: long reasoning outputs have a measurable cost curve on vLLM and SGLang, and several papers show eval scores can move with rater, user or probe behaviour rather than the model.",
+  "tldr": "The thread re-clustered around decoding: from Nov 13 a run of arXiv papers proposed faster speculative drafters, covering parallel draft trees, grammar-forced drafts, draft calibration and KV-sharing drafters. Two hallucination-decoding papers from the earlier LLM-research cluster stayed in as side context.",
+  "whats_new": "Inferact and Red Hat AI released production draft models on Dec 1, DSpark for Kimi K3.1 Pro and DFlash2 for Muse Spark Open, reporting a 5.566 acceptance length on GSM8K for the Kimi draft.",
+  "why_it_matters": "Speculative decoding is moving from paper speedups to ready-made draft checkpoints for named open models, so self-hosted vLLM teams can test it without training a drafter.",
+  "status": {
+    "state": "Drafts shipping",
+    "tone": "launch",
+    "changed": "2026-12-01",
+    "detail": "Research drafters keep landing on arXiv while the first vendor-released drafts reach vLLM users."
+  },
   "beats": [
     {
-      "kicker": "APPLIED",
+      "kicker": "SERVING",
       "tone": "neutral",
-      "headline": "Domain papers point LLMs at fault diagnosis, tabular anomalies and reasoning probes",
-      "summary": "Single-domain studies with little shared method; context, not a trend.",
+      "headline": "Callo drafts on invalidated KV so agent cache misses skip the re-prefill wait",
+      "summary": "Starts the thread from a serving problem: agent context edits invalidate cached KV under prefill-decode disaggregation.",
       "sids": [
-        "5ddb49a19fc35296",
-        "b6805052b5174dca",
-        "ca54e3a4f2c1d30b"
+        "018074f62583197d"
       ]
     },
     {
-      "kicker": "EVALS",
-      "tone": "launch",
-      "headline": "Eval methodology gets questioned: shifting raters, adaptive users, name-only probes",
-      "summary": "The largest group: papers arguing current benchmarks and human ratings measure the wrong thing.",
+      "kicker": "SIDE THREAD",
+      "tone": "neutral",
+      "headline": "Decoding as a reliability and identity tool: hallucination fixes and fingerprints",
+      "summary": "Papers that share the decoding theme but not the speed goal.",
       "sids": [
-        "501ef39353c40289",
-        "dcfca63926ea22ea",
-        "f1908d0038e22f5b",
-        "173841a135ec48af",
-        "046191ac623ca927",
-        "53cced15d557cd0b",
-        "1e13d673398b4485",
-        "f1c00e19e15c137a",
-        "45ad90fd8b412dd8",
-        "ac286630ecd22068"
-      ]
-    },
-    {
-      "kicker": "RELIABILITY",
-      "tone": "rising",
-      "headline": "Hallucination work shifts to calibration, abstention and training-free decoding fixes",
-      "sids": [
-        "3985de9df0cd2149",
-        "0d292c5fdc2bf79f",
         "563c7d3375862838",
-        "1d45f44793728555",
-        "bccb2e92dff08cf7",
-        "f378fea92addc171",
-        "409ea0c8de755810",
-        "bb4119c2cfa6e56d"
+        "fb7e5418185abe5a",
+        "f378fea92addc171"
       ]
     },
     {
-      "kicker": "SAFETY",
-      "tone": "turn",
-      "headline": "Security papers target jailbreak detection, lie probes and quantization backdoors",
-      "sids": [
-        "8f0034965a63d29c",
-        "e497c044e025058b",
-        "7f32f43e5847c550",
-        "a3483f98b2e0e165",
-        "5b4989c7a72ddf00"
-      ]
-    },
-    {
-      "kicker": "AGENTS",
+      "kicker": "DRAFTERS",
       "tone": "rising",
-      "headline": "Agent training and testing: environment scaling, population post-training, verifier-checked proofs",
+      "headline": "A burst of drafter designs: DICE, grammar drafts, corrective attention, Pando trees",
+      "summary": "Nov 20 to 24: each paper raises tokens accepted per verification step by a different route.",
       "sids": [
-        "951243773dcd7469",
-        "baf7e4781272e609",
-        "cc1d845dd86911fc",
-        "77fc0e39997bf0b1",
-        "f3919f64a3d29ec3"
+        "c08838a1ebaaf444",
+        "b6559df505fa2a9e",
+        "f71af688b338f44d",
+        "f5c599840c08b8e9"
+      ]
+    },
+    {
+      "kicker": "TOOLING",
+      "tone": "rising",
+      "headline": "Drafter training gets cheaper and modular: LEGOSpec, calibration, DFly2, SpecZip",
+      "summary": "The work shifts from new decoding schemes to how drafts are built, trained and tuned.",
+      "sids": [
+        "6f4da66d69ee069e",
+        "420b2dee4fa3c677",
+        "758bfcdb3a51f9a3",
+        "bb4c90dec13b8ea7",
+        "233fe199fa73e07f"
       ]
     },
     {
       "kicker": "NOW",
       "tone": "now",
-      "headline": "Serving cost comes into focus: MemOnce memory cache and SnowballCost long-output pricing",
+      "headline": "Inferact and Red Hat AI ship DSpark and DFlash2 drafts for two open models",
       "sids": [
-        "c4a35e75b732ef4a",
-        "fb7a288ad791ee0d",
-        "d43ec4840a23ed16",
-        "3426c35ef829147f"
+        "7614136c26e5a116"
       ]
     }
   ],
   "open_questions": [
-    "Does SnowballCost's cost model hold on hosted APIs, or only self-served vLLM and SGLang?",
-    "Will MemOnce's 6.9x prefill gain at 1M context reproduce beyond Qwen3.5-4B?",
-    "Do quantization-conditioned backdoors show up in public quantized checkpoints, and does ReQOR's repair survive re-quantization?",
-    "Will a shared user-simulator validity test emerge for interactive agent evals?"
+    "Does DSpark's 5.566 GSM8K acceptance length hold on agent and coding traffic, not only math?",
+    "Will GaaD's grammar-forced drafting reach mainline vLLM for JSON and tool-call outputs?",
+    "Do the paper gains over DSpark and DFlash (Corrective Prefix Attention, DFly2) carry over to the released checkpoints?",
+    "Will drafts appear for other open-weight models, or stay limited to Kimi K3.1 Pro and Muse Spark Open?"
   ],
-  "take_for_builders": "If you self-host on vLLM or SGLang, cap max output tokens per route and check SnowballCost's threshold lengths against your long-reasoning traffic before raising limits.",
+  "take_for_builders": "If you serve Kimi K3.1 Pro or Muse Spark Open on vLLM, benchmark the released draft on your own prompt mix and measure acceptance length before enabling it by default.",
   "day_captions": {
-    "501ef39353c40289": "Shows headline framing, not the reported fact, can swing an LLM's news judgment.",
-    "5ddb49a19fc35296": "Applies physics-grounded reasoning chains to engineering fault diagnosis.",
-    "c4a35e75b732ef4a": "Benchmarks simulators that pick training parallelism without full distributed runs.",
-    "dcfca63926ea22ea": "Argues \"the model got worse\" complaints can come from raters raising their bar.",
-    "b6805052b5174dca": "Maps learning-by-thinking behaviour in LLMs onto cognitive mechanisms.",
-    "f1908d0038e22f5b": "Finds unlearning looks complete only when probes use the explicit entity name.",
-    "173841a135ec48af": "Revisits whether perturbation robustness in NLU reflects shortcuts or memorised data.",
-    "046191ac623ca927": "Points out that users adapt their prompts mid-session, which breaks static eval assumptions.",
-    "ca54e3a4f2c1d30b": "Uses f-divergence self-play to apply LLMs to tabular anomaly detection.",
-    "3985de9df0cd2149": "Separates prompt ambiguity from knowledge gaps with black-box ensembles, no logits needed.",
-    "951243773dcd7469": "Uses LM priors for interactive program induction from a few input-output examples.",
-    "53cced15d557cd0b": "Scores whether a model asks for clarification or assumes when a request is ambiguous.",
-    "fb7a288ad791ee0d": "Surveys LLMs used to design and operate training and serving infrastructure.",
-    "baf7e4781272e609": "Scales structured interactive environments for agentic RL post-training.",
-    "1e13d673398b4485": "Ships dhAIBench, a tool for documented, task-specific annotation benchmarks.",
-    "8f0034965a63d29c": "Tests LLMs on budgeted malware triage: clear, flag or escalate.",
-    "0d292c5fdc2bf79f": "Calibrates abstention thresholds for statistical error control on accepted answers.",
-    "563c7d3375862838": "Targets cross-modal hallucination in audio-video-text models via consensus decoding.",
-    "f1c00e19e15c137a": "Asks whether user simulators used to grade interactive agents are themselves valid.",
-    "e497c044e025058b": "Detects jailbreaks from contrastive representations without a separate guard model.",
-    "1d45f44793728555": "Measures hallucination in cyber threat intelligence summaries and Q&A.",
-    "7f32f43e5847c550": "Tests label-free lie-detection probes at 70B scale and on lies about knowledge.",
-    "45ad90fd8b412dd8": "Finds direct monolithic prompting best across 12 languages and seven open-weight models.",
-    "d43ec4840a23ed16": "Reports a 1313x smaller memory cache and 6.9x lower prefill latency at 1M context on Qwen3.5-4B.",
-    "cc1d845dd86911fc": "Reports stronger agents than compute-matched independent RLVR runs on four benchmarks.",
-    "bccb2e92dff08cf7": "Surveys 116 inference-time hallucination fixes by evidence source, access and cost.",
-    "77fc0e39997bf0b1": "Measures how human-like agent choices are in interactive psychology tasks.",
-    "f378fea92addc171": "Adds CONCOR, a controlled benchmark for contrastive decoding in multimodal models.",
-    "409ea0c8de755810": "Proposes Lobals, a training-free layer re-run that revisits visual evidence.",
-    "a3483f98b2e0e165": "Repairs backdoors that only trigger after quantization, tested on four LLMs.",
-    "ac286630ecd22068": "Fits IRT ability scores using both answer probabilities and binary correctness.",
-    "f3919f64a3d29ec3": "Merlin-Bench: 10 frontier LLMs struggle to produce verifier-accepted proofs.",
-    "5b4989c7a72ddf00": "Chinese relational-safety benchmark: 2,050 prompts, eight models, weaker proactive behaviour.",
-    "bb4119c2cfa6e56d": "Position paper framing hallucination, homogenization and over-refusal as miscalibration.",
-    "3426c35ef829147f": "Measures how responses up to 1M tokens raise cost on vLLM and SGLang and fits a cost model."
+    "018074f62583197d": "Frames speculative decoding as a fix for agent-session cache misses under disaggregated serving.",
+    "563c7d3375862838": "Carried over from the earlier cluster: consensus decoding against cross-modal hallucination.",
+    "fb7e5418185abe5a": "Shows models can still be fingerprinted when served with stochastic decoding.",
+    "c08838a1ebaaf444": "DICE pre-samples verification randomness to steer the drafter, reporting up to 24.6pp throughput gains.",
+    "b6559df505fa2a9e": "Merges grammar-forced tokens into drafts for JSON, regex and tool calls in vLLM on TPU v7x.",
+    "f378fea92addc171": "Carried over: CONCOR benchmark for contrastive decoding in multimodal models.",
+    "f71af688b338f44d": "Reports 13-15% more committed tokens per round than DSpark and up to 3.37x speedup on Qwen3.",
+    "f5c599840c08b8e9": "Takes drafting to edge devices: 5.3x speedup and 4.2x lower energy with a 16-node tree.",
+    "6f4da66d69ee069e": "Splits drafts into four swappable parts and yields the DFlux draft for Qwen and Gemma.",
+    "420b2dee4fa3c677": "Temperature-scales the draft model for up to about 10% longer acceptance at almost no cost.",
+    "758bfcdb3a51f9a3": "Adjacent work: warm starts cut decoding layers 14-19% in a recurrent-depth model.",
+    "bb4c90dec13b8ea7": "Drafter reuses the target's KV cache and sparse indices, beating DFlash and DSpark on accepted tokens.",
+    "233fe199fa73e07f": "Trains drafters offline on compressed hidden-state caches with 2-3x less GPU time.",
+    "7614136c26e5a116": "First vendor-released drafts in the thread, for two named open models."
   }
 }

@@ -4,30 +4,14 @@
  "item_count": 4,
  "day_count": 4,
  "source_count": 2,
- "first_seen": "2026-11-09T12:33:26+00:00",
- "last_updated": "2026-11-24T18:51:29+00:00",
- "generated_at": "2026-11-26T00:12:44.970528+00:00",
+ "first_seen": "2026-11-18T15:46:14+00:00",
+ "last_updated": "2026-11-30T17:05:10+00:00",
+ "generated_at": "2026-12-02T00:14:50.101777+00:00",
  "sources": [
   "arxiv_cs_ai",
   "arxiv_cs_cl"
  ],
  "days": [
-  {
-   "date": "2026-11-09",
-   "items": [
-    {
-     "title": "MNN-Pocket-0.3B Technical Report",
-     "url": "http://arxiv.org/abs/2611.12311v1",
-     "source": "arxiv_cs_cl",
-     "type": "paper",
-     "summary_1line": "This technical report presents MNN-Pocket-0.3B, a compact 300M-parameter dense language model designed for efficient on-device deployment and supporting context lengths of up to 32K tokens. With an INT4 deployment foo...",
-     "why_it_matters": "Matches feed focus: evaluation.",
-     "sid": "2f7be7ac68b1edc1",
-     "published": "2026-11-09T12:33:26+00:00",
-     "editor_note": "Opens the thread at the small end: a 300M on-device model with an INT4 path."
-    }
-   ]
-  },
   {
    "date": "2026-11-18",
    "items": [
@@ -40,7 +24,7 @@
      "why_it_matters": "Matches feed focus: agent, evaluation.",
      "sid": "b0b6c263afe6d2d0",
      "published": "2026-11-18T15:46:14+00:00",
-     "editor_note": "Adds a sparse diffusion LM, a different decoding approach from the autoregressive norm."
+     "editor_note": "Opens the thread with a sparse diffusion LM, a different decoding approach from the autoregressive norm."
     }
    ]
   },
@@ -72,30 +56,37 @@
      "why_it_matters": "Matches feed focus: eval.",
      "sid": "8dc412120c61e17c",
      "published": "2026-11-24T18:51:29+00:00",
-     "editor_note": "Latest entry shifts from models to agent memory: lexical retrieval over raw dialogue with benchmark scores."
+     "editor_note": "Shifts from models to agent memory: lexical retrieval over raw dialogue with benchmark scores."
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "items": [
+    {
+     "title": "HoloMotion-2 Technical Report",
+     "url": "http://arxiv.org/abs/2611.41643v1",
+     "source": "arxiv_cs_ai",
+     "type": "paper",
+     "summary_1line": "Achieving general purpose humanoid control requires moving beyond rigid, single format tracking interfaces to serve diverse upstream systems, from teleoperators and motion planners to high level embodied agents. This...",
+     "why_it_matters": "Matches feed focus: agent.",
+     "sid": "79513807ce2fade2",
+     "published": "2026-11-30T17:05:10+00:00",
+     "editor_note": "Latest entry leaves language models entirely for humanoid robot control driven by planners and embodied agents."
     }
    ]
   }
  ],
  "editorial": {
-  "tldr": "This is a loose thread of unrelated arXiv technical reports, not one developing event. It opened Nov 9 with MNN-Pocket-0.3B, a 300M on-device model, then added sparse MoE models: the Clover diffusion LM (35B total, 3B active) and Beam (501.3B total, 23.4B active, 1M-token context).",
+  "tldr": "This is a loose thread of unrelated arXiv technical reports, not one developing event. It opened Nov 18 with sparse MoE models, the Clover diffusion LM (35B total, 3B active) and Beam (501.3B total, 23.4B active, 1M-token context), then added SAG-Mem-1.0, an agent memory layer built on raw dialogue chunks and a lexical index.",
   "stale": false,
-  "whats_new": "SAG-Mem-1.0's report (Nov 24) describes a conversational memory framework that stores raw dialogue chunks behind a lexical index with no LLM processing, reporting 83.08 on LoCoMo and 80.20 on LongMemEval.",
-  "why_it_matters": "The reports span different serving shapes: sub-1B INT4 on-device models, sparse MoE models up to 501B, and a memory layer that skips LLM calls at write time, each with its own runtime and cost profile.",
+  "whats_new": "HoloMotion-2's report (Nov 30) targets general-purpose humanoid control, arguing for interfaces that serve teleoperators, motion planners, and high-level embodied agents rather than one rigid tracking format.",
+  "why_it_matters": "The reports span different serving shapes: sparse MoE models up to 501B, a memory layer that skips LLM calls at write time, and now a humanoid control stack meant to take commands from embodied agents.",
   "take_for_builders": "Treat these as research reads. If you run agent memory, benchmark SAG-Mem's no-LLM chunk-and-index approach against your summarization pipeline on LoCoMo or LongMemEval before paying for write-time LLM calls.",
   "beats": [
    {
-    "kicker": "ON-DEVICE",
-    "tone": "launch",
-    "headline": "MNN-Pocket-0.3B targets on-device deployment at 300M parameters",
-    "summary": "A compact dense model with 32K context and an INT4 deployment path.",
-    "sids": [
-     "2f7be7ac68b1edc1"
-    ]
-   },
-   {
     "kicker": "SPARSE MoE",
-    "tone": "rising",
+    "tone": "launch",
     "headline": "Clover and Beam report sparse mixture-of-experts models at two scales",
     "summary": "Clover is a 35B/3B-active diffusion LM with thinking mode; Beam is a 501.3B/23.4B-active model for coding and agentic tasks with a 1M-token context.",
     "sids": [
@@ -104,22 +95,31 @@
     ]
    },
    {
-    "kicker": "NOW",
-    "tone": "now",
+    "kicker": "AGENT MEMORY",
+    "tone": "rising",
     "headline": "SAG-Mem-1.0: agent memory from raw chunks and a lexical index",
-    "summary": "No LLM summarization at write time; reported 83.08 on LoCoMo and 80.20 on LongMemEval.",
+    "summary": "No LLM processing at write time; reported 83.08 on LoCoMo and 80.20 on LongMemEval.",
     "sids": [
      "8dc412120c61e17c"
+    ]
+   },
+   {
+    "kicker": "NOW",
+    "tone": "now",
+    "headline": "HoloMotion-2 moves the thread to humanoid control",
+    "summary": "A control interface meant to serve teleoperators, motion planners, and high-level embodied agents.",
+    "sids": [
+     "79513807ce2fade2"
     ]
    }
   ],
   "open_questions": [
-   "Are the MNN-Pocket-0.3B, Clover, or Beam weights released under a license that permits commercial use?",
+   "Are the Clover or Beam weights released under a license that permits commercial use?",
    "Do mainstream inference servers support Clover's diffusion decoding, or does it need a custom runtime?",
-   "Do independent evals reproduce MNN-Pocket-0.3B's reported quality at INT4?",
    "Does Beam's 1M-token context hold up on long-context agentic benchmarks run outside the authors' lab?",
-   "Do SAG-Mem's LoCoMo and LongMemEval scores hold up against LLM-summarized memory baselines under independent replication?"
+   "Do SAG-Mem's LoCoMo and LongMemEval scores hold up against LLM-summarized memory baselines under independent replication?",
+   "What command interface does HoloMotion-2 expose to high-level embodied agents, and is its code released?"
   ],
-  "generated_at": "2026-11-26T00:20:00Z"
+  "generated_at": "2026-12-02T00:13:38Z"
  }
 }

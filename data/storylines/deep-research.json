@@ -1,16 +1,17 @@
 {
  "slug": "deep-research",
  "label": "Deep Research",
- "item_count": 3,
- "day_count": 3,
- "source_count": 3,
+ "item_count": 4,
+ "day_count": 4,
+ "source_count": 4,
  "first_seen": "2026-11-12T16:26:27+00:00",
- "last_updated": "2026-11-27T17:08:35+00:00",
- "generated_at": "2026-12-01T00:14:10.226180+00:00",
+ "last_updated": "2026-12-01T15:56:55+00:00",
+ "generated_at": "2026-12-02T00:14:50.101777+00:00",
  "sources": [
   "arxiv_cs_ai",
   "arxiv_cs_cl",
-  "hackernews_ai"
+  "hackernews_ai",
+  "huggingface_blog"
  ],
  "days": [
   {
@@ -60,19 +61,35 @@
      "editor_note": "First practitioner tool in the thread: runs locally and verifies citations sentence by sentence."
     }
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "items": [
+    {
+     "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+     "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+     "source": "huggingface_blog",
+     "type": "research",
+     "summary_1line": "Introduces DR Tulu 2, a 4B-parameter open deep research agent that the post says sets a new state of the art among open agents on 9 of 10 benchmarks, plus DR-Anything, a framework for building simulated search training environments.",
+     "why_it_matters": "Matches feed focus: agent.",
+     "sid": "4429878c784dc5cc",
+     "published": "2026-12-01T15:56:55+00:00",
+     "editor_note": "First open trained model in the thread: 4B parameters, plus a framework for simulated search training environments."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "This is a research-theme thread, not one event: through October and early November, papers reworked deep research agents around iterative state, video sources and page-image input. On Nov 12 and Nov 25 the focus moved to multi-agent coordination and to scoring report coverage.",
+  "tldr": "This is a loose research-theme thread, not one event. A Nov 12 paper framed multi-agent deep research as a coordination problem, DRBench Pro (Nov 25) put a coverage score on reports, and Shandu 4.0 (Nov 27) shipped a local agent that audits every citation.",
   "stale": false,
-  "whats_new": "On Nov 27, Shandu 4.0 shipped as an open-source local deep research agent that checks every cited sentence against its source text, with any LiteLLM-supported model.",
-  "why_it_matters": "Deep research is moving from demos to measurable systems: coordination cost, rubric-scored coverage and per-sentence citation checks are now concrete things to evaluate in your own research agent.",
-  "take_for_builders": "If you ship a research agent, add a per-sentence citation check against retrieved source text before release, and score report coverage with rubrics instead of judging fluency.",
+  "whats_new": "On Dec 1, AllenAI released DR Tulu 2, a 4B-parameter open deep research agent the post says leads open agents on 9 of 10 benchmarks, plus DR-Anything for building simulated search training environments.",
+  "why_it_matters": "Open deep research agents are getting small enough to self-host and are trained in simulated search environments, while coverage rubrics and citation audits give you concrete ways to test them.",
+  "take_for_builders": "If you run a hosted model for research tasks, benchmark a 4B open agent like DR Tulu 2 on your own queries, and gate releases on a per-sentence citation check plus rubric-scored coverage.",
   "status": {
    "state": "Active research",
    "tone": "rising",
-   "changed": "2026-11-27",
-   "detail": "Loosely linked work on how deep research agents split work, get scored and prove their citations."
+   "changed": "2026-12-01",
+   "detail": "Loosely linked work on how deep research agents split work, get scored, prove their citations and get trained."
   },
   "beats": [
    {
@@ -94,21 +111,31 @@
     ]
    },
    {
-    "kicker": "NOW",
-    "tone": "now",
+    "kicker": "TOOLING",
+    "tone": "rising",
     "headline": "Shandu 4.0: a local open-source agent that audits every citation",
     "summary": "CLI and web UI over web, arXiv, PubMed and PDF search, with each cited sentence checked against its source.",
     "sids": [
      "0fe8a1f1febc51fc"
     ]
+   },
+   {
+    "kicker": "NOW",
+    "tone": "now",
+    "headline": "DR Tulu 2: a 4B open deep research agent trained in simulated environments",
+    "summary": "AllenAI claims state of the art among open agents on 9 of 10 benchmarks and releases DR-Anything for building training environments.",
+    "sids": [
+     "4429878c784dc5cc"
+    ]
    }
   ],
   "open_questions": [
+   "What does DR Tulu 2 score on DRBench Pro, against the 57.04% best result?",
+   "Do DR Tulu 2's gains on open benchmarks hold up in independent evaluations?",
    "Does Shandu's citation audit catch unsupported claims that DRBench Pro-style coverage rubrics miss?",
    "Will any multi-agent deep research system report a DRBench Pro score above 57.04%?",
-   "What token or latency overhead does coordinated multi-agent delegation add over a single agent?",
-   "Do page-image (vision-language) inputs from earlier work raise coverage on benchmarks like DRBench Pro?"
+   "What token or latency overhead does coordinated multi-agent delegation add over a single agent?"
   ],
-  "generated_at": "2026-11-28T00:12:11+00:00"
+  "generated_at": "2026-12-02T00:13:42+00:00"
  }
 }

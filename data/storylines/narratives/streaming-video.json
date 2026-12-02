@@ -1,0 +1,42 @@
+{
+  "slug": "streaming-video",
+  "generated_at": "2026-12-02T00:13:37Z",
+  "covers_last_updated": "2026-11-30T17:31:44+00:00",
+  "covers_member_sids": ["2629ba2c887da5dc", "bc060c4d950ab807", "b8fee815584cd18c"],
+  "tldr": "This is a loose research thread, not one developing story: three unrelated arXiv papers from different groups that share the phrase \"streaming video\". It began with AURA 2.0 on Nov 12, an assistant that starts conversations from events in a live video stream instead of waiting for a prompt.",
+  "whats_new": "Dynamics-Claw (Nov 30) answers questions about streaming egocentric video with an agent that tracks objects and their states in a 4D state graph, and reports the best overall accuracy on three benchmarks.",
+  "why_it_matters": "Continuous video input is pushing agents toward persistent state and proactive turns, and pushing serving toward KV-cache cost control, both of which differ from request-response chat.",
+  "beats": [
+    {
+      "kicker": "PROACTIVE",
+      "tone": "launch",
+      "headline": "AURA 2.0: the assistant speaks first when the stream shows something",
+      "summary": "Moves video assistants from user-driven replies to model-initiated conversation.",
+      "sids": ["2629ba2c887da5dc"]
+    },
+    {
+      "kicker": "COST",
+      "tone": "rising",
+      "headline": "ZenAttention runs 4-bit attention on a quantized KV cache for streaming video diffusion",
+      "summary": "Targets the KV cache of past frames, which the paper says takes up to 58% of denoising time.",
+      "sids": ["bc060c4d950ab807"]
+    },
+    {
+      "kicker": "NOW",
+      "tone": "now",
+      "headline": "Dynamics-Claw keeps a 4D state graph of objects to answer questions about live egocentric video",
+      "sids": ["b8fee815584cd18c"]
+    }
+  ],
+  "open_questions": [
+    "Does any of these methods ship with released code or weights?",
+    "Does Dynamics-Claw's state-graph approach hold its benchmark lead under independent evaluation?",
+    "How does ZenAttention's 4-bit KV cache affect output quality on long generations?"
+  ],
+  "take_for_builders": "Treat these as research signals only: if you serve video models, test KV-cache quantization against your quality bar, and wait for released code before planning on proactive or state-graph video agents.",
+  "day_captions": {
+    "2629ba2c887da5dc": "Opens the thread with proactive, model-initiated turns over a video stream.",
+    "bc060c4d950ab807": "Adds the serving-cost side: the frame KV cache dominates denoising time, and this paper quantizes it.",
+    "b8fee815584cd18c": "Adds an agentic framework that keeps explicit object state over time, with benchmark results."
+  }
+}

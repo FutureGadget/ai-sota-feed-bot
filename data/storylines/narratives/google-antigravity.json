@@ -1,55 +1,59 @@
 {
   "slug": "google-antigravity",
-  "generated_at": "2026-10-20T20:20:00+00:00",
-  "covers_last_updated": "2026-10-20T16:00:00+00:00",
+  "generated_at": "2026-12-02T00:13:40+00:00",
+  "covers_last_updated": "2026-12-01T16:58:29+00:00",
   "covers_member_sids": [
-    "72f3ee5066aaa64d",
-    "3b88e63140868036",
-    "80b3cad60ecd1265"
+    "616293296550946f",
+    "5e3b6c9f20fc1150",
+    "8a3a6b050a30c2cc"
   ],
-  "tldr": "Google added local-model support to the Antigravity SDK on Oct 14, letting agent workflows run on a developer's machine and mix in cloud models. DeepMind then used Antigravity for Science on antimicrobial peptide search.",
-  "whats_new": "Google Cloud made Claude Opus 5.5 and Sonnet 5.5 available inside Antigravity on Oct 20, extending it beyond Google's own models.",
-  "why_it_matters": "Antigravity now spans local, Gemini and Claude models in one agent harness, so model routing can live in the harness instead of per-vendor tooling.",
+  "tldr": "In October Antigravity grew from a Google-model agent tool into a harness spanning local, Gemini and Claude models. In late November DeepMind shipped Mass Spec Skills for small-molecule identification, and CLI 1.5.17 users found custom agents billed at 4x Gemini quota per token.",
+  "whats_new": "DeepMind added Scientific Literature customizations and a Paper Finder skill to Antigravity on Dec 1, aimed at extracting data from papers and checking citations with traceable provenance.",
+  "why_it_matters": "Antigravity is becoming a skills platform for domain agents, but the 4x quota charge on custom ACP agents means running your own agent on it now costs more than the default one.",
   "status": {
-    "state": "Expanding",
+    "state": "Expanding · quota friction",
     "tone": "rising",
-    "changed": "2026-10-20",
-    "detail": "Antigravity is widening from a Google-model agent tool to a multi-vendor, local-plus-cloud harness."
+    "changed": "2026-12-01",
+    "detail": "DeepMind keeps shipping science skills while the CLI's custom-agent pricing change, which Google calls intentional, stands."
   },
   "beats": [
     {
-      "kicker": "LOCAL",
+      "kicker": "SKILLS",
       "tone": "launch",
-      "headline": "SDK adds local model support",
+      "headline": "Mass Spec Skills brings spectrum interpretation to Antigravity",
+      "summary": "Built with analytical chemists to identify small molecules from tandem mass spectra, including unannotated signals.",
       "sids": [
-        "72f3ee5066aaa64d"
+        "616293296550946f"
       ]
     },
     {
-      "kicker": "SCIENCE",
-      "tone": "rising",
-      "headline": "DeepMind applies Antigravity for Science to peptide discovery",
+      "kicker": "FRICTION",
+      "tone": "turn",
+      "headline": "CLI 1.5.17 bills custom ACP agents 4x quota per token",
+      "summary": "The default agent is unchanged; Google says the change is intentional, so no rollback is expected.",
       "sids": [
-        "3b88e63140868036"
+        "5e3b6c9f20fc1150"
       ]
     },
     {
       "kicker": "NOW",
       "tone": "now",
-      "headline": "Claude Opus 5.5 and Sonnet 5.5 land in Antigravity",
+      "headline": "Paper Finder and literature skills target citation verification",
       "sids": [
-        "80b3cad60ecd1265"
+        "8a3a6b050a30c2cc"
       ]
     }
   ],
   "open_questions": [
-    "Does Antigravity publish pricing or quota terms for the Claude models?",
-    "Can one agent run mix local and Claude models in a single workflow?"
+    "Will Google document the custom-agent quota multiplier or change it in a later CLI release?",
+    "Does the 4x charge also apply to custom agents running Claude or local models?",
+    "Are the DeepMind science skills available to all Antigravity users or only selected partners?",
+    "Does Antigravity publish pricing or quota terms for the Claude models?"
   ],
-  "take_for_builders": "If you evaluate agent harnesses, rerun your coding evals on Antigravity with Claude selected and compare against local-model runs for cost and code privacy.",
+  "take_for_builders": "If you run custom agents through agy acp, pin CLI 1.5.16 or re-budget Gemini quota at 4x before upgrading to 1.5.17.",
   "day_captions": {
-    "72f3ee5066aaa64d": "Local-model support lets agent workflows run on-device and mix in cloud models.",
-    "3b88e63140868036": "First science use case: antimicrobial peptide search with Antigravity for Science.",
-    "80b3cad60ecd1265": "Google Cloud's own announcement adds Claude Opus 5.5 and Sonnet 5.5."
+    "616293296550946f": "First domain skill pack: DeepMind and chemists package mass-spec interpretation as Antigravity skills.",
+    "5e3b6c9f20fc1150": "Cost regression: a CLI point release quadruples quota for custom agents, and Google confirms it is deliberate.",
+    "8a3a6b050a30c2cc": "Second science skill set, extending Antigravity from lab data to literature extraction and citation checks."
   }
 }
