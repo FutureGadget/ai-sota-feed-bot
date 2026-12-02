@@ -56,8 +56,15 @@ sources:
   - name: anthropic_engineering
     type: sitemap
     url: "https://www.anthropic.com/sitemap.xml"
-    include_prefixes:
-      - "https://www.anthropic.com/engineering/"
+    # Since Oct 2026 engineering posts live under /research/ and the sitemap
+    # lists no /engineering/ URLs. The /engineering page is the only list of
+    # which /research/ posts are engineering, so collect just what it links.
+    # One path segment keeps out the /research/team/* pages it also links.
+    include_patterns:
+      - '^https://www\.anthropic\.com/research/[A-Za-z0-9-]+$'
+    index_pages:
+      - "https://www.anthropic.com/engineering"
+    index_only: true
     extract_published_from_page: true
   - name: anthropic_research
     type: sitemap
@@ -65,6 +72,10 @@ sources:
     extract_published_from_page: true
     include_prefixes:
       - "https://www.anthropic.com/research/"
+    # anthropic_engineering collects the /research/ posts the /engineering
+    # page links; skip them here so they are not collected twice.
+    exclude_linked_from:
+      - "https://www.anthropic.com/engineering"
   - name: google_deepmind_blog
     type: rss
     # Google DeepMind's official blog — frontier-lab signal (Gemini/Gemma

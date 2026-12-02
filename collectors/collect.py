@@ -1250,6 +1250,20 @@ def collect_from_sitemap(source: dict, now: datetime) -> list[dict]:
             r for r in rows if r[0] not in index_set
         ]
 
+    # Two sources can share one sitemap folder and split it by an index page:
+    # Anthropic moved engineering posts under /research/, and only the
+    # /engineering page says which posts are engineering. `index_only` keeps
+    # the URLs the index pages link; `exclude_linked_from` drops the URLs
+    # another page links, so the other source does not collect them again.
+    if source.get("index_only"):
+        index_set = set(index_urls)
+        rows = [r for r in rows if r[0] in index_set]
+    excluded = set(
+        _sitemap_index_page_urls({"index_pages": source.get("exclude_linked_from")}, include)
+    )
+    if excluded:
+        rows = [r for r in rows if r[0] not in excluded]
+
     source_name = source.get("name", "")
     extract_from_page = bool(source.get("extract_published_from_page", False) or source_name == "claude_blog")
     cache_ttl_hours = int(source.get("page_meta_cache_ttl_hours", 24))

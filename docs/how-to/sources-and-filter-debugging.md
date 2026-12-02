@@ -28,6 +28,13 @@ Example (sitemap):
   # post appears before the sitemap lists it. A failed fetch is ignored.
   index_pages:
     - "https://example.com/news"
+  # Optional: keep only the URLs the index pages link (a source defined by
+  # an index page inside a shared folder). An index outage yields no items.
+  index_only: false
+  # Optional: drop the URLs these pages link, so a sibling source that
+  # uses them with `index_only` does not collect them twice.
+  exclude_linked_from:
+    - "https://example.com/engineering"
   weight: 1.1
 ```
 

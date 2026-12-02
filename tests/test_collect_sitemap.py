@@ -299,6 +299,82 @@ class SitemapCollectionTest(unittest.TestCase):
             ],
         )
 
+    # Anthropic serves engineering and research posts from one /research/
+    # folder; only the /engineering page says which posts are engineering.
+    RESEARCH_SITEMAP = """
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>https://www.anthropic.com/research/migrating-api-to-rust</loc><lastmod>2026-11-30</lastmod></url>
+      <url><loc>https://www.anthropic.com/research/tracing-thoughts</loc><lastmod>2026-11-29</lastmod></url>
+      <url><loc>https://www.anthropic.com/research/team/alignment</loc><lastmod>2026-11-28</lastmod></url>
+      <url><loc>https://www.anthropic.com/research/code-execution-with-mcp</loc><lastmod>2026-11-27</lastmod></url>
+    </urlset>
+    """
+    ENGINEERING_INDEX = """
+    <html><body>
+      <a href="/engineering">Engineering</a>
+      <a href="/research/migrating-api-to-rust">Migrating our API to Rust</a>
+      <a href="/research/code-execution-with-mcp">Code execution with MCP</a>
+      <a href="/research/team/alignment">Alignment team</a>
+    </body></html>
+    """
+
+    def _collect_research_split(self, source: dict) -> list[str]:
+        def fake_urlopen(req, timeout=30):
+            url = req.full_url
+            return FakeResponse(self.RESEARCH_SITEMAP if url.endswith("sitemap.xml") else self.ENGINEERING_INDEX)
+
+        now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        with patch.object(collect.urllib.request, "urlopen", side_effect=fake_urlopen):
+            return [i["url"] for i in collect.collect_from_sitemap(source, now)]
+
+    def test_index_only_keeps_just_the_posts_the_index_links(self) -> None:
+        urls = self._collect_research_split(
+            {
+                "name": "anthropic_engineering",
+                "type": "sitemap",
+                "url": "https://www.anthropic.com/sitemap.xml",
+                "include_patterns": [r"^https://www\.anthropic\.com/research/[A-Za-z0-9-]+$"],
+                "index_pages": ["https://www.anthropic.com/engineering"],
+                "index_only": True,
+            }
+        )
+        self.assertEqual(
+            urls,
+            [
+                "https://www.anthropic.com/research/migrating-api-to-rust",
+                "https://www.anthropic.com/research/code-execution-with-mcp",
+            ],
+        )
+
+    def test_exclude_linked_from_skips_the_other_sources_posts(self) -> None:
+        urls = self._collect_research_split(
+            {
+                "name": "anthropic_research",
+                "type": "sitemap",
+                "url": "https://www.anthropic.com/sitemap.xml",
+                "include_prefixes": ["https://www.anthropic.com/research/"],
+                "exclude_linked_from": ["https://www.anthropic.com/engineering"],
+            }
+        )
+        self.assertEqual(urls, ["https://www.anthropic.com/research/tracing-thoughts"])
+
+    def test_index_only_collects_nothing_when_the_index_is_down(self) -> None:
+        source = {
+            "name": "anthropic_engineering",
+            "type": "sitemap",
+            "url": "https://www.anthropic.com/sitemap.xml",
+            "include_patterns": [r"^https://www\.anthropic\.com/research/[A-Za-z0-9-]+$"],
+            "index_pages": ["https://www.anthropic.com/engineering"],
+            "index_only": True,
+        }
+        now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        with patch.object(
+            collect.urllib.request,
+            "urlopen",
+            side_effect=[FakeResponse(self.RESEARCH_SITEMAP), OSError("boom")],
+        ):
+            self.assertEqual(collect.collect_from_sitemap(source, now), [])
+
 
 if __name__ == "__main__":
     unittest.main()
