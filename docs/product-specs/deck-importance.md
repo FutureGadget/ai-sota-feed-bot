@@ -1,7 +1,7 @@
 # Deck importance packet
 
-Status: module and config only (2026-12-03). The five bundle builders and their
-`SKILL.md` files do not call it yet.
+Status: wired into all five desk bundle builders and their `SKILL.md` files
+(2026-12-03).
 
 ## Problem
 
@@ -61,6 +61,48 @@ All weights are in `config/importance.yaml`:
   for one article per event with score at or above the deck's `min_score`, at
   most `max_items`. Prefers the highest score, then a first-party article, then
   the earliest.
+
+## How each desk uses it
+
+`rank_bundle(deck, articles, start, end)` is the one call every builder makes.
+It builds one `ImportanceIndex` over [the earlier of `start` and the oldest
+article, the later of `end` and the newest article], so a late arrival
+published up to 3 days before the window is scored against the coverage around
+its own publication. It annotates the articles, orders them with `rank` and
+returns the `must_consider` list and a diagnostics block. The builder writes
+them to the bundle as `articles` (ranked), `must_consider` and `importance`
+(`items`, `events`, `errors`, `build_seconds`, `config_version`, `window`).
+
+It fails open. If the index or the annotation raises, the bundle builds with
+the old order, no `importance` on the articles, `must_consider: []` and the
+error in `importance.errors`. A missing module (`ImportError`) still stops the
+routine. A degraded index (a source file unreadable, clustering failed) is
+recorded in the same `errors` list, and its packets stay valid with
+`publishers` at 1.
+
+| Desk | Bundle | Window | Ranked list |
+|---|---|---|---|
+| `daily` | `data/daily/input/<date>.json` | the day (+ late arrivals) | `articles` |
+| `weekly` | `data/weekly/input/<week>.json` | the ISO week (+ late arrivals) | `articles` |
+| `playbook` | `data/playbook/input/<date>.json` | the lookback window | `articles` |
+| `wiki` | `data/wiki/input/latest.json` | `--days` back from now | each `stories_by_area[area]`, ranked once over all stories |
+| `foundations` | `data/foundations/input/latest.json` | `--days` back from now | `candidate_stories` |
+
+Each `SKILL.md` tells the agent that articles arrive ranked by
+`importance.score` with `importance.reasons` saying why, to read `must_consider`
+first and give each entry a card or entry unless it is off the audience lens,
+already covered (Playbook and Foundations also: lacks the evidence the desk
+requires), to list each skipped entry with a reason in the run report, and that
+`judge_score` is a junk filter, not a rank. The daily recap leads with a
+frontier-lab or major open-weight launch in `must_consider` and opens
+`highlights` with it. The weekly recap leads with the week's biggest events
+from `must_consider`, then the pattern categories.
+
+The Playbook, wiki and Foundations builders also apply the Hacker News vote
+floor (`deck_bundle.floor_hn`, the recap builders' rule: under 10 points, only
+for stories at least 12 hours old, no stored read keeps the story) after
+joining HN reads. Those decks have no entry in `config/decks.yaml`, so they
+read the defaults. The drops are in `deck_filters.hn_floor.dropped`.
 
 ## Known limits
 

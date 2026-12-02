@@ -253,7 +253,15 @@ accumulated ranked pool (calendar ranges):
   `deck_filters` (`types_dropped`, `hn_annotated`, and `hn_floor` with
   `min_points`, `min_age_hours`, `dropped`). The `news` type admits by source
   role (`deck_quality.deck_admits`), so first-party posts typed `research` or
-  `release` are in. Input bundles also carry the joined judge fields described above, a
+  `release` are in. Every desk bundle also carries `must_consider` (events the
+  agent weighs first: `{url, title, source, score, reasons}`, one per event,
+  best first) and an `importance` block (`items`, `events`, `errors`,
+  `build_seconds`, `config_version`, `window`); each article carries an
+  `importance` packet (`score`, `publishers`, `first_party`, `launch`,
+  `hn_points`, `recap_days`, `event_id`, `reasons`) and `articles` are ordered
+  by `importance.score`, then newest first (`pipeline/deck_importance.py`).
+  When the index fails, `must_consider` is `[]`, articles have no `importance`
+  and keep their old order, and `importance.errors` says why. Input bundles also carry the joined judge fields described above, a
   `summary_source`, `deck_category`, `judge_category_hint`, and a `quality`
   audit block. By default (`config/decks.yaml` `decks.<deck>.bundle`, off
   with `--no-pool`) the builders append judged keeps for the window that no
@@ -303,8 +311,9 @@ accumulated ranked pool (calendar ranges):
   require `{source_url, source_sid, evidence}` and may be embedded in recaps;
   `evergreen` cards require `topic_url` and remain Playbook-only. `index.json` +
   `latest.json` rebuilt by `.agents/skills/playbook/scripts/build_playbook_index.py`;
-  `input/` holds the article bundles the agent reads (excluded from deploys).
-  Served at `/playbook` via `/api/playbook`
+  `input/` holds the article bundles the agent reads (excluded from deploys;
+  they carry `must_consider`, `importance` and `deck_filters` as the recap
+  bundles do). Served at `/playbook` via `/api/playbook`
 - `data/playbook/source-index.json` — deterministic lookup keyed by durable
   story `source_sid`. Contains only validated source-backed cards plus their
   edition id; consumed by static and dynamic daily/weekly recap renderers.
@@ -416,7 +425,9 @@ Source of truth is markdown; `index.json` is the only file served/bundled.
   hand-edit). `data/wiki/log.md` — append-only activity log (one short line per
   curator run). `data/wiki/input/latest.json` — `wiki-curator` ingest bundle
   (recent stories grouped by obstacle area with `filed_in`, judge annotations,
-  and an optional per-topic `focus` dossier; excluded from deploys).
+  and an optional per-topic `focus` dossier; excluded from deploys). Stories
+  carry `importance` and every area list is ordered by it; the bundle adds
+  `must_consider`, `importance` and `deck_filters` (HN floor).
 
 ## Agent Builder Foundations (`data/foundations/`)
 Agent-curated concept explanations; markdown is the source of truth and
@@ -439,8 +450,9 @@ Agent-curated concept explanations; markdown is the source of truth and
   `/api/foundations` and rendered to `web/foundations.html` +
   `web/foundations/<slug>.html`.
 - `data/foundations/input/` — curator input bundles (candidate stories with
-  `cited_in`, judge annotations, current concepts with evidence dates);
-  excluded from deploys.
+  `cited_in`, judge annotations, `importance` and importance order, plus
+  `must_consider`, `importance` and `deck_filters`, current concepts with
+  evidence dates); excluded from deploys.
 
 ## Model Release Radar (`data/models/`)
 Deterministic model-release data joined from first-party announcements,
