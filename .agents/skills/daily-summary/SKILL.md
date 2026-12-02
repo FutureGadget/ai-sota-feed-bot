@@ -98,6 +98,11 @@ substance, never to pick a story on points alone. The bundle also carries
 when additions ran, `pool_additions` (`pool_additions.added` counts the
 `from_pool` articles).
 
+**Importance order.**
+- `articles[]` arrives ranked by `importance.score`, highest first. Each article's `importance.reasons` says why it ranks there.
+- Read `must_consider` first. Give each entry a card unless it is off the audience lens or already covered. List each skipped entry with a one-line reason in your final run report.
+- `judge_score` is a junk filter, not a rank. An unjudged first-party post is not weak.
+
 Write `data/daily/<date>.json` (e.g. `data/daily/2026-06-07.json`):
 ```json
 {
@@ -173,9 +178,10 @@ Write `data/daily/<date>.json` (e.g. `data/daily/2026-06-07.json`):
   them against each other, and keep the best 6. The index builder rejects
   a recap over the cap (`config/decks.yaml` `recap.max_cards_by_role`).
 - Order categories by reader value: agent/platform engineering practice first,
-  then infra/model shifts, then security/policy, then business context. A major
-  frontier-lab release can lead only when it is the day's dominant engineering
-  story.
+  then infra/model shifts, then security/policy, then business context. A
+  frontier-lab or major open-weight launch in `must_consider` leads the recap:
+  put its category first, its card first in that category, and open
+  `highlights` with it.
 - `intro` is the synthesis beside the fast-scan highlights, not a second full
   recap. Tell the reader what actually happened today and connect the major
   signals in 1–2 short paragraphs, ideally under 650 characters total. Use the

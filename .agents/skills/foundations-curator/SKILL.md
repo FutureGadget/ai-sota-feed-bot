@@ -107,6 +107,11 @@ them. Each story carries `judge_verdict`, `judge_category`, `judge_score`,
 and `judge_category_confidence` when judged. The bundle's `quality` field
 reports judged coverage.
 
+**Importance order.**
+- `candidate_stories` arrives ranked by `importance.score`, highest first. Each article's `importance.reasons` says why it ranks there.
+- Read `must_consider` first. Give each entry a concept update or evidence entry unless it is off the audience lens, already cited (`cited_in`), or lacks the evidence tier a concept page needs. List each skipped entry with a one-line reason in your final run report.
+- `judge_score` is a junk filter, not a rank. An unjudged first-party post is not weak.
+
 ### 2. Decide whether to edit
 
 Create or update a page only when the evidence supports a durable concept. Thin

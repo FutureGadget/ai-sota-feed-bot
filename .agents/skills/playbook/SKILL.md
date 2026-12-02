@@ -79,6 +79,11 @@ Read `data/playbook/input/latest.json`. Each entry in `articles[]` has `title`,
 also carries `date`, `range_label`, `article_count`, `area_hints`,
 `judge_category_hint`, and `quality` (judged coverage and verdict mix).
 
+**Importance order.**
+- `articles[]` arrives ranked by `importance.score`, highest first. Each article's `importance.reasons` says why it ranks there.
+- Read `must_consider` first. Give each entry a card unless it is off the audience lens, already covered, or lacks the evidence a problem, apply, result card needs. List each skipped entry with a one-line reason in your final run report.
+- `judge_score` is a junk filter, not a rank. An unjudged first-party post is not weak.
+
 Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
 ```json
 {
@@ -128,7 +133,7 @@ Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
   `area` (use the `area_hints` — Memory, Tool use, Orchestration, Evals,
   Reliability, Cost & latency, Safety, Retrieval), `effort` (`low`/`medium`/
   `high`), `published`, `tags`.
-- Use `judge_category` and `judge_score` as a relevance hint when choosing
+- Use `judge_category` as a relevance hint when choosing
   which articles can yield a card; the card's `area` still comes from the
   agent-engineering takeaway, not from the judge category.
 - Keep `card_count` equal to the number of entries in `cards` — update it
