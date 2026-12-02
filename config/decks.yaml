@@ -68,8 +68,11 @@ decks:
     types: [news]
     # Recap bundle additions: judged keeps the bundle's feed editions did not
     # include (pipeline/deck_bundle.py). The caps bound input size; when they
-    # bind, higher Jev score wins, then newer.
-    bundle: {pool_additions: true, verdicts: [keep], max_additions: 40}
+    # bind, higher Jev score wins, then newer. pool_exclude_roles keeps whole
+    # source roles out of the additions (the pool is 97% Hacker News).
+    # hn_min_points drops Hacker News stories with a stored vote count under
+    # the floor once they are 12 hours old (hn_min_age_hours); 0 turns it off.
+    bundle: {pool_additions: true, verdicts: [keep], max_additions: 40, pool_exclude_roles: [community], hn_min_points: 10}
     # Caps on the cards the recap agent chooses, checked by the index builder
     # (pipeline/recap_mix.py). The bundle stays uncapped so the agent ranks
     # every candidate; recaps dated before `since` are not checked.
@@ -97,7 +100,7 @@ decks:
     types: [news, release, research, paper]
     # Published weeklies carry 34-42 cards; keep the reading material close to
     # that so added papers do not swamp it.
-    bundle: {pool_additions: true, verdicts: [keep], max_additions: 40, max_by_type: {paper: 15, research: 5}}
+    bundle: {pool_additions: true, verdicts: [keep], max_additions: 40, max_by_type: {paper: 15, research: 5}, pool_exclude_roles: [community], hn_min_points: 10}
     recap: {max_cards_by_role: {community: 12}, since: "2026-W48"}
     # Published weekly recaps carry 34-42 cards.
     budget: 40

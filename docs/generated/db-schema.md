@@ -247,14 +247,20 @@ accumulated ranked pool (calendar ranges):
   bundles the agent reads (excluded from deploys). Recap input and output
   articles preserve optional `publisher_name` and `publisher_domain` fields so
   renderers can credit the syndicated outlet instead of the aggregator feed.
-  Input bundles also carry the joined judge fields described above, a
+  Input bundles carry `late_arrivals` (articles flagged `late_arrival: true`:
+  published up to 3 days before the window and first seen in a feed run after
+  the previous bundle's `generated_at`, echoed as `late_arrival_cutoff`) and
+  `deck_filters` (`types_dropped`, `hn_annotated`, and `hn_floor` with
+  `min_points`, `min_age_hours`, `dropped`). The `news` type admits by source
+  role (`deck_quality.deck_admits`), so first-party posts typed `research` or
+  `release` are in. Input bundles also carry the joined judge fields described above, a
   `summary_source`, `deck_category`, `judge_category_hint`, and a `quality`
   audit block. By default (`config/decks.yaml` `decks.<deck>.bundle`, off
   with `--no-pool`) the builders append judged keeps for the window that no
   feed edition held (`pipeline/deck_bundle.py`); those articles carry
   `from_pool: true`, and the bundle's `pool_additions` object reports
   `enabled`, `added`, `capped`, `capped_by_type`, `verdicts`,
-  `pool_candidates`, `from_pool_files`, `by_type`, `by_role`, `event_groups`
+  `pool_candidates`, `from_pool_files`, `by_type`, `by_role`, `excluded_by_role`, `event_groups`
   (or `error`). Articles whose titles name exactly one configured model family
   at the same version share an `event_group` (`kimi|3.1`;
   `config/decks.yaml` `collapse.event_models`; release items are never

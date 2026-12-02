@@ -18,16 +18,28 @@ the gate, which is why this adds candidates instead of choosing them. See
 
 from __future__ import annotations
 
-from datetime import date
-from typing import Any
+import json
+import re
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any, Callable
 
 try:
     import deck_candidates
+    import deck_quality
     import deck_select
+    import hn_signal
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"deck_candidates", "deck_select"}:
+    if exc.name not in {"deck_candidates", "deck_quality", "deck_select", "hn_signal"}:
         raise
-    from pipeline import deck_candidates, deck_select
+    from pipeline import deck_candidates, deck_quality, deck_select, hn_signal
+
+# An item published before the window can still be a late arrival when it was
+# published at most this many days before the window start.
+LATE_LOOKBACK_DAYS = 3
+HN_MIN_AGE_HOURS = 12
+HN_MIN_POINTS = 10
+_BUNDLE_ID_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}|\d{4}-W\d{2})$")
 
 
 def bundle_config(deck: str, cfg: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -38,6 +50,9 @@ def bundle_config(deck: str, cfg: dict[str, Any] | None = None) -> dict[str, Any
         "verdicts": set(spec.get("verdicts") or ["keep"]),
         "max_additions": int(spec.get("max_additions", 0) or 0),
         "max_by_type": {str(k): int(v) for k, v in (spec.get("max_by_type") or {}).items()},
+        "pool_exclude_roles": {str(r) for r in (spec.get("pool_exclude_roles") or [])},
+        "hn_min_points": int(spec.get("hn_min_points", HN_MIN_POINTS) or 0),
+        "hn_min_age_hours": float(spec.get("hn_min_age_hours", HN_MIN_AGE_HOURS)),
     }
 
 
@@ -89,11 +104,16 @@ def pool_additions(
             start, end, types=types, exclude_urls=exclude_urls
         )
         existing = {deck_candidates.normalize_url(u) for u in existing_urls}
-        missing = [
-            row
-            for row in candidates
-            if row.get("judge_verdict") in spec["verdicts"] and row["key"] not in existing
-        ]
+        missing = []
+        excluded_by_role: dict[str, int] = {}
+        for row in candidates:
+            if row.get("judge_verdict") not in spec["verdicts"] or row["key"] in existing:
+                continue
+            role = deck_quality.resolve_role(row)
+            if role in spec["pool_exclude_roles"]:
+                excluded_by_role[role] = excluded_by_role.get(role, 0) + 1
+                continue
+            missing.append(row)
         # The caps bound the agent's reading material. When they bind, the
         # higher Jev score wins, then the newer item. Past the gate the score
         # is a weak signal (owner grades, 2026-10-24..27), so keep caps loose
@@ -128,6 +148,7 @@ def pool_additions(
                 "added": len(missing),
                 "capped": capped,
                 "capped_by_type": capped_by_type,
+                "excluded_by_role": excluded_by_role,
                 "verdicts": sorted(spec["verdicts"]),
                 "pool_candidates": cand_diag.get("candidates", 0),
                 "from_pool_files": cand_diag.get("from_pool", 0),
@@ -139,6 +160,172 @@ def pool_additions(
     except Exception as exc:
         diag.update({"added": 0, "error": str(exc)})
         return [], diag
+
+
+def prepare_articles(
+    deck: str,
+    articles: list[dict[str, Any]],
+    types: set[str] | None,
+    now: datetime,
+    *,
+    cfg: dict[str, Any] | None = None,
+    hn_store: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Deck eligibility, source role and the Hacker News floor for a bundle.
+
+    Order matters: the floor reads ``hn_points``, so HN reads are joined first.
+    Returns (articles, diagnostics for the bundle).
+    """
+    spec = bundle_config(deck, cfg)
+    articles, types_dropped = deck_quality.filter_deck_types(articles, types)
+    for article in articles:
+        if not article.get("source_role"):
+            role = deck_quality.resolve_role(article)
+            if role != "default":
+                article["source_role"] = role
+    annotated = hn_signal.annotate(articles, hn_store)
+    articles, floor_dropped = _apply_hn_floor(articles, spec["hn_min_points"], spec["hn_min_age_hours"], now)
+    return articles, {
+        "types_dropped": types_dropped,
+        "hn_annotated": annotated,
+        "hn_floor": {
+            "min_points": spec["hn_min_points"],
+            "min_age_hours": spec["hn_min_age_hours"],
+            "dropped": floor_dropped,
+        },
+    }
+
+
+def _apply_hn_floor(
+    articles: list[dict[str, Any]], min_points: int, min_age_hours: float, now: datetime
+) -> tuple[list[dict[str, Any]], int]:
+    """Drop community stories with a known vote count under the floor.
+
+    A story younger than ``min_age_hours`` keeps its place (its count is still
+    climbing), and so does one with no stored read.
+    """
+    if min_points <= 0:
+        return articles, 0
+    kept = []
+    for article in articles:
+        points = article.get("hn_points")
+        if points is not None and points < min_points and deck_quality.resolve_role(article) == "community":
+            published = deck_candidates.parse_ts(article.get("published"))
+            if published is not None and now - published >= timedelta(hours=min_age_hours):
+                continue
+        kept.append(article)
+    return kept, len(articles) - len(kept)
+
+
+def previous_bundle_generated_at(input_dir: Path, bundle_id: str) -> datetime | None:
+    """``generated_at`` of the latest bundle of this desk before ``bundle_id``.
+
+    ``input_dir`` is ``data/daily/input`` or ``data/weekly/input``; ids sort
+    chronologically (``2026-12-01``, ``2026-W48``). None when there is none.
+    """
+    try:
+        stems = sorted(
+            (p.stem for p in Path(input_dir).glob("*.json") if _BUNDLE_ID_RE.match(p.stem) and p.stem < bundle_id),
+            reverse=True,
+        )
+    except OSError:
+        return None
+    for stem in stems:
+        try:
+            data = json.loads((Path(input_dir) / f"{stem}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        generated = deck_candidates.parse_ts(data.get("generated_at")) if isinstance(data, dict) else None
+        if generated is not None:
+            return generated
+    return None
+
+
+def collect_window_articles(
+    index: Any,
+    runs_dir: Path,
+    start: datetime,
+    end: datetime,
+    *,
+    clean: Callable[[dict[str, Any], Any], dict[str, Any]],
+    quality: Any,
+    parse_ts: Callable[[Any], datetime | None],
+    norm_url: Callable[[Any], str],
+    load_json: Callable[[Path, Any], Any],
+    require_published_in_window: bool,
+    exclude_urls: set[str] | None,
+    include_dropped: bool,
+    late_after: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Unique articles from the run snapshots that belong to [start, end].
+
+    An article belongs when a run inside the window carried it and (unless
+    ``require_published_in_window`` is off) it was published inside the window.
+    With ``late_after`` (the previous bundle's build time) an article also
+    belongs when no run saw it until after ``late_after`` and it was published
+    at most ``LATE_LOOKBACK_DAYS`` before ``start``: the previous bundle was
+    built before it existed in any run, and the window excludes it by date.
+    Those carry ``late_arrival: True``. Newest published first.
+    """
+    if not isinstance(index, list):
+        return []
+    exclude_urls = exclude_urls or set()
+    late_floor = start - timedelta(days=LATE_LOOKBACK_DAYS)
+    scan_start = min(start, late_floor) if late_after is not None else start
+    runs = []
+    for row in index:
+        run_at = parse_ts(row.get("run_at"))
+        if run_at and scan_start <= run_at <= end:
+            runs.append((run_at, row))
+    runs.sort(key=lambda pair: pair[0])
+
+    first_seen: dict[str, datetime] = {}
+    by_key: dict[str, dict[str, Any]] = {}
+    in_window: set[str] = set()
+    for run_at, row in runs:
+        rel = row.get("path") or row.get("file")
+        if not rel:
+            continue
+        run = load_json(runs_dir / rel, None)
+        items = run.get("items") if isinstance(run, dict) else run
+        if not isinstance(items, list):
+            continue
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            cleaned = clean(it, quality)
+            key = cleaned["url"] or cleaned["id"] or cleaned["title"]
+            if not key:
+                continue
+            first_seen.setdefault(key, run_at)
+            pub = parse_ts(cleaned.get("published"))
+            by_window = run_at >= start and (
+                not require_published_in_window or (pub is not None and start <= pub <= end)
+            )
+            by_late = (
+                late_after is not None
+                and pub is not None
+                and late_floor <= pub < start
+                and first_seen[key] > late_after
+            )
+            if not (by_window or by_late):
+                continue
+            if not include_dropped and quality.is_dropped(cleaned):
+                continue
+            if exclude_urls and norm_url(cleaned["url"]) in exclude_urls:
+                continue
+            if by_window:
+                in_window.add(key)
+            prev = by_key.get(key)
+            # Runs are walked oldest first, so on equal length the newest copy wins.
+            if prev is None or len(cleaned["summary"]) >= len(prev["summary"]):
+                by_key[key] = cleaned
+
+    for key, article in by_key.items():
+        if key not in in_window:
+            article["late_arrival"] = True
+    epoch = datetime.min.replace(tzinfo=start.tzinfo)
+    return sorted(by_key.values(), key=lambda a: parse_ts(a.get("published")) or epoch, reverse=True)
 
 
 def _count(rows: list[dict[str, Any]], field: str) -> dict[str, int]:

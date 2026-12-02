@@ -230,6 +230,7 @@ def collect_week_articles(
     require_published_in_window: bool = True,
     exclude_urls: set[str] | None = None,
     include_dropped: bool = False,
+    late_after: datetime | None = None,
 ) -> list[dict[str, Any]]:
     """Deduped list of unique articles that *happened* in [start, end].
 
@@ -248,50 +249,29 @@ def collect_week_articles(
 
     Known judge drops are removed unless ``include_dropped`` is set. Release
     items and release notes are exempt, and unjudged items pass through.
+
+    ``late_after`` is the previous bundle's build time. An article published
+    up to three days before ``start`` that no run carried until after it is
+    also kept, flagged ``late_arrival`` (``deck_bundle.collect_window_articles``).
     """
-    index = load_json(PROCESSED_RUNS_INDEX, [])
-    if not isinstance(index, list):
-        return []
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_bundle
 
-    quality = _deck_quality().load_quality_index(PROCESSED_DIR)
-    exclude_urls = exclude_urls or set()
-    by_key: dict[str, dict[str, Any]] = {}
-    for row in index:
-        run_at = parse_ts(row.get("run_at"))
-        if not run_at or run_at < start or run_at > end:
-            continue
-        rel = row.get("path") or row.get("file")
-        if not rel:
-            continue
-        run = load_json(PROCESSED_RUNS_DIR / rel, None)
-        items = run.get("items") if isinstance(run, dict) else run
-        if not isinstance(items, list):
-            continue
-        for it in items:
-            if not isinstance(it, dict):
-                continue
-            cleaned = clean_article(it, quality)
-            key = cleaned["url"] or cleaned["id"] or cleaned["title"]
-            if not key:
-                continue
-            # #1: only articles actually published within the week window.
-            if require_published_in_window:
-                pub = parse_ts(cleaned.get("published"))
-                if pub is None or pub < start or pub > end:
-                    continue
-            if not include_dropped and quality.is_dropped(cleaned):
-                continue
-            # #2: skip anything already covered by an earlier week's recap.
-            if exclude_urls and norm_url(cleaned["url"]) in exclude_urls:
-                continue
-            # Prefer the copy with the longer summary (more informative).
-            prev = by_key.get(key)
-            if prev is None or len(cleaned["summary"]) > len(prev["summary"]):
-                by_key[key] = cleaned
-
-    articles = list(by_key.values())
-    articles.sort(key=lambda a: parse_ts(a.get("published")) or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
-    return articles
+    return deck_bundle.collect_window_articles(
+        load_json(PROCESSED_RUNS_INDEX, []),
+        PROCESSED_RUNS_DIR,
+        start,
+        end,
+        clean=clean_article,
+        quality=_deck_quality().load_quality_index(PROCESSED_DIR),
+        parse_ts=parse_ts,
+        norm_url=norm_url,
+        load_json=load_json,
+        require_published_in_window=require_published_in_window,
+        exclude_urls=exclude_urls,
+        include_dropped=include_dropped,
+        late_after=late_after,
+    )
 
 
 def fmt_range(start: date, end: date) -> str:
@@ -394,12 +374,23 @@ def deck_selection(deck: str, start, end, include_types, exclude_urls) -> dict[s
     return deck_select.build_selection(deck, start, end, types=include_types, exclude_urls=exclude_urls)
 
 
-def annotate_hn_signal(articles: list[dict[str, Any]]) -> int:
-    """Add stored Hacker News points/comments (``pipeline/hn_signal.py``)."""
-    _deck_quality()  # puts pipeline/ on sys.path
-    import hn_signal
+def prepare_articles(articles, include_types, now):
+    """Deck eligibility by source role, HN votes and the HN floor.
 
-    return hn_signal.annotate(articles)
+    Returns (articles, diagnostics); see ``deck_bundle.prepare_articles``.
+    """
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_bundle
+
+    return deck_bundle.prepare_articles("weekly", articles, include_types, now)
+
+
+def previous_bundle_generated_at(bundle_id: str):
+    """Build time of this desk's previous input bundle, or None."""
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_bundle
+
+    return deck_bundle.previous_bundle_generated_at(WEEKLY_INPUT_DIR, bundle_id)
 
 
 def add_pool_articles(articles, start, end, include_types, exclude_urls, enabled=None):
