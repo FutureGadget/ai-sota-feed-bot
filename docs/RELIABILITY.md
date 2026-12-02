@@ -10,3 +10,4 @@
 - Track per-source success/failure and stale-source risk via `data/health/source_health.json`
 - Use circuit breaker state (`data/health/circuit_breaker.json`) to suppress repeatedly failing sources during cooldown
 - Emit low-noise degradation alerts (`data/health/latest_alerts.json`) for state transitions and prolonged instability
+- Email the owner (`EMAIL_TEST_TO`) when a source's runs succeed but return 0 items for 3+ days, with a weekly reminder while it lasts (`pipeline/source_alerts.py`, state in `data/health/alerts_state.json` → `zero_yield`)

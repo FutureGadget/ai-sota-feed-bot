@@ -99,6 +99,12 @@ jobs:
           # when the project write key is unset the capture calls no-op cleanly.
           POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}
           POSTHOG_API_HOST: ${{ secrets.POSTHOG_API_HOST }}
+          # pipeline/source_alerts.py emails zero-yield sources to the owner's
+          # test address only. A dry run sends nothing (it could not record
+          # the send, so every dry run would repeat it).
+          EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_TEST_TO: ${{ !inputs.dry_run && secrets.EMAIL_TEST_TO || '' }}
         run: bash skills/ai-feed-digest-local/scripts/run_full.sh
 
       # Pushes made with GITHUB_TOKEN do not trigger other workflows, so the

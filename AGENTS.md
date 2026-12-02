@@ -16,7 +16,7 @@ Single-edition pipeline with a deterministic core and an optional Jev semantic g
 ```text
 collectors/collect.py                  -> data/raw/YYYY-MM-DD/items.json
 pipeline/source_health.py update       -> data/health/* (health, circuit breaker)
-pipeline/source_alerts.py              -> local degradation alert artifacts/logs
+pipeline/source_alerts.py              -> degradation alert artifacts/logs; emails zero-yield sources to EMAIL_TEST_TO
 pipeline/build_digest.py               -> data/processed/latest.json + data/digest/*.md
    raw -> editorial pre-ranking -> Jev gate/category -> ranking -> edition
    (pipeline/judge.py + pipeline/editorial_judge.py; incremental no-delta skip)
