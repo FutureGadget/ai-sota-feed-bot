@@ -10,9 +10,9 @@
   "written_at": "2026-12-02T15:14:00.029640+00:00"
  },
  "2cea53ca21606176": {
-  "brief": "這篇論文延伸「苦澀的教訓」，指出主流代理框架（harness）在模型看到任務之前，就已預先決定提示詞、工具組、逾時與記憶壓縮方式，這些預設對較弱的模型是輔助，對前沿模型卻成了束縛。作者提出 Freehand，其唯一原則是給模型一個 shell、自己的記憶和一個計量器，其餘全由模型自行決定。在五個領域、三個前沿模型家族的測試中，Freehand 在全部 11 項設定都勝過 Codex、Claude Code 與 Gemini CLI 等官方框架，平均高出 5.1 分，成本低 49%，且平均速度最快，其他框架在對照重跑中多花 17% 至 62% 的時間。Freehand 也優於 OpenCode、Pi、DeepSeek Harness，以及仍固定工作流程與逾時的純 bash 框架；但在較低階模型上，官方框架再度領先。程式碼已發布於 GitHub（microsoft/FreeHand）。",
+  "brief": "論文指出，「苦澀教訓」（Bitter Lesson）認為，人類內建於 AI 系統的知識起初有幫助，最終會被通用方法超越，如今這點也適用於代理 harness。主流 harness 以提示詞、工具組與逾時設定、門檻式壓縮等方式，在模型看到任務之前就替它做好決定；這些預設對弱模型是輔助，對前沿模型卻成了限制。作者提出通用 harness Freehand，只給模型 shell、自己的記憶體與計量器，其餘交由模型決定。在五個領域與三個前沿模型系列中，Freehand 在 11 種設定下全面勝過 Codex、Claude Code 與 Gemini CLI 這些官方 harness，平均高出 5.1 分，成本低 49%，且平均速度最快，其他 harness 在對照重跑中耗時多出 17% 至 62%。它也勝過 OpenCode、Pi、DeepSeek Harness 與仍固定工作流程和逾時的 bash-only harness，但在較低階模型上，官方 harness 又重新勝出。程式碼已公開於 https://github.com/microsoft/FreeHand。",
   "brief_source": "ff6b8a6b1521ba6d",
-  "written_at": "2026-12-02T15:14:00.029640+00:00"
+  "written_at": "2026-12-02T21:09:20.999598+00:00"
  },
  "2fb1ea62e4cbb39e": {
   "brief": "Amazon Ergo 是一個 64 層的稀疏 MoE 解碼器模型，總參數量為 1,105.6B，啟用參數約 55B。每 4 層中有 3 層採用 512 token 滑動視窗注意力，其餘 16 層則以無位置編碼的全域注意力處理完整 1M 上下文，使 1M 上下文的 KV 儲存量比全域注意力堆疊小 4 倍。模型的路由專家以 MXFP4（626 GB）與 MXFP8（1.17 TB）預先量化，另有 BF16 版本；使用 MXFP4 檢查點時，單一 8× H200 節點即可直接部署。文中提供 8× B300 單節點的最小執行指令，所有配方預設啟用 Rust 前端；搭配 vllm-router 的 sticky_least_loaded 策略，可讓多輪對話固定在同一個 DP rank，在 DeepSWE 等代理式工作負載上達到約 98% 的前綴快取命中率。",

@@ -104,6 +104,18 @@
   "type": "release",
   "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25"
  },
+ "0a4f99c93184c6bb": {
+  "content_excerpt": "The buyer locks USDC once and reveals one SHA-256 preimage per API call ( ~0.01 ms local check, $0 gas). The seller submits only the final hash on-chain to claim all accumulated calls in one transaction. Exact-match Sourcify contract on Base Mainnet: 0x971BA814Df91c20DcA3aDd870C2B55d643965C50 (0% fee, non-upgradeable). Measured 1,000-call claim receipt: 0xb79a3c01…6256 ($0.0077 total gas). Client SDKs (JS/Python), newsatoshi-paywall proxy, wire spec, and commercial contract usage are MIT-licensed . $0.50 card floor blocks 0.1¢–1¢ calls; even a batched $1 charge loses 32.9% ($0.329) to 2.9% + 30¢ fees. Paying L2 gas and facilitator latency on every individual HTTP 402 request destroys sub-cent margins. 1 SHA-256 hash/call (~0.01 ms, $0 gas; 50M/s Rust bench) settled in 1 Base claim tx. (1 open tx per buyer-seller channel.) Test the real HTTP 402 flow live against our Rust server ( /api/v2/paywords/try-402 ) right now: Step 1 hits the endpoint unpaid and receives a real HTTP 402 Payment Required challenge; Step 2 mints a browser WebCrypto SHA-256 hash chain and unlocks HTTP 200 OK in microseconds — or benchmark 1,000 SHA-256 verifications directly on your own CPU: Put newsatoshi-paywall in front of any FastAPI, Express, Go, Rust, Ollama, vLLM, or Streamable HTTP MCP server with zero code changes . Verifies on-chain USDC funding, blocks replays across restarts, and prints your 1-line USDC withdrawal commands at /_paywall/claim-commands : 1,000-call batch: open(1000) → claim(1000",
+  "first_seen": "2026-12-02T21:07:19.844987+00:00",
+  "id": "6e8ad31ca3cea276",
+  "published": "2026-12-02T20:37:54+00:00",
+  "sid": "0a4f99c93184c6bb",
+  "source": "hackernews_ai",
+  "summary_1line": "PayWords is an open-source, MIT-licensed hash-chain payment scheme for HTTP 402 API calls on Base, where a buyer locks USDC once and a seller settles 1,000 calls in one transaction costing $0.0077 in gas.",
+  "title": "Show HN: PayWords – Cut HTTP 402 AI fees from 30¢ to $0.0077 per 1k calls",
+  "type": "news",
+  "url": "https://newsatoshi.org/paywords"
+ },
  "0bfc41e3f4413e1f": {
   "content_excerpt": "Release 0.175.0-alpha.7",
   "first_seen": "2026-12-02T13:07:01.300147+00:00",
@@ -277,6 +289,18 @@
   "title": "Introducing Amazon Ergo: A fast, cost-effective open-weights model",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5pN2ptQnZQdDNNQklieUxyTE1CV3c3NG5mQXdhTUhwSUtzeU1PamRXTkk0M2RlSDR0MzQwa3R0dnA5ZGUzNXJuUUJrSE5sdGdf?oc=5"
+ },
+ "1a69d730f5060d66": {
+  "content_excerpt": "Large language models are increasingly used in settings where information must be evaluated not only for content, but also for reliability. This paper introduces a human-grounded evaluation of source-sensitive calibration in Turkish and English.\\footnote{All data and code are available at: https://github.com/ysufsimsek/Not-All-Evidence-Is-Equal-Source-Sensitive-Calibration-in-Large-Language-Models/tree/main} Across hearer-side uptake tasks, we manipulate source reliability while holding propositional content constant, and test whether humans and LLMs adjust action-readiness judgments according to source trustworthiness. Turkish human participants show robust source sensitivity: they are substantially more willing to act on information attributed to high-trust sources than to low-trust sources, while Turkish evidential morphology itself does not independently affect uptake once the source is overtly specified. LLMs show weaker calibration. In Turkish, models partially register explicit source reliability, but the effect is much smaller than in humans and there is no reliable effect of the \\textit{-DI}/\\textit{-mIş} contrast. In English, models show small effects of both source reliability and the lexical marker \\emph{apparently}, but no robust interaction between them. These results suggest that current LLMs encode source cues only partially and often fail to convert them into human-like judgments about when information is reliable enough to guide action.",
+  "first_seen": "2026-12-02T21:08:45.266913+00:00",
+  "id": "b8366df994455767",
+  "published": "2026-12-01T15:39:41+00:00",
+  "sid": "1a69d730f5060d66",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "A study comparing Turkish and English human participants with LLMs finds that humans adjust willingness to act on information by source trustworthiness, while LLMs show weaker and only partial source sensitivity.",
+  "title": "Not All Evidence Is Equal: Source-Sensitive Calibration in Large Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.02065v1"
  },
  "1aa30a8da1160530": {
   "first_seen": "2026-12-02T06:05:52.240582+00:00",
@@ -493,17 +517,41 @@
   "url": "https://www.infoq.com/news/2026/12/aws-strands-rust-preview/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "2ce10630f2947d4f": {
+  "content_excerpt": "An agentic AI assistant that triages suspected AWS security events. Given a reported event, the agent performs evidence-based triage: it works through a six-phase investigation workflow, maps findings to the Threat Technique Catalog for AWS (TTC) and MITRE ATT&CK, separates confirmed facts from inference, and produces a triage assessment for an analyst to review. The agent is designed to be read-only and analyst-in-the-loop . Permissions are enforced by the AWS credentials you give it. It presents every assessment and stakeholder message as a draft for a human to review. This is sample code, provided for learning and experimentation. Review it, and test it in your own environment, before using it in an investigation. Run as a Kiro Crew bot (see below ), it works Phases 1 through 5 on its own and pauses only for a decision or to approve the final write-up. Driven directly by an analyst instead, it pauses at each phase boundary for review. Either way it calls tools to gather and correlate evidence, reasons about behavioral anomalies, maps activity to threat techniques, and writes up a verdict with severity, root cause, visibility gaps, and prioritized remediation. The DNS, flow-log, and S3-access tools return data when the evidence bundle includes those sources. A backend that doesn't provide a source (the live AWS backend does not collect these today) reports it as a visibility gap rather than failing, so the agent treats a missing source as something to flag, not as proof the",
+  "first_seen": "2026-12-02T21:07:19.844987+00:00",
+  "id": "0472b55a85dc1ab9",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-02T20:12:24+00:00",
+  "sid": "2ce10630f2947d4f",
+  "source": "hackernews_ai",
+  "summary_1line": "An open-source sample AI agent that performs read-only, analyst-reviewed triage of suspected AWS security events, using a six-phase workflow, the AWS Threat Technique Catalog, and MITRE ATT&CK, with an offline sample incident included.",
+  "title": "Show HN: Sample-incident-response-agent, open-source AI agent from AWS CIRT",
+  "type": "news",
+  "url": "https://github.com/aws-samples/sample-incident-response-agent",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "2cea53ca21606176": {
   "content_excerpt": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
   "id": "9bd5eaae90a02cef",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "codex",
+   "claude code"
+  ],
   "published": "2026-12-01T18:59:11+00:00",
   "sid": "2cea53ca21606176",
   "source": "arxiv_cs_cl",
+  "summary": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
   "summary_1line": "Introduces Freehand, an agent harness that gives the model a shell, its own memory, and a usage meter instead of preset prompts, tools, and compaction, and reports it beating first-party harnesses on 11 settings at lower cost.",
   "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.02442v1"
+  "url": "http://arxiv.org/abs/2612.02442v1",
+  "why_it_matters": "Matches feed focus: agent, harness, codex."
  },
  "2fb1ea62e4cbb39e": {
   "content_excerpt": "The Rust frontend ( VLLM_USE_RUST_FRONTEND=1 ) is enabled by default across all recipes. Run the minimal single-node 8× B300 (TP8, EP8) command below inside the vllm/vllm-openai:amazon-fmr-ergo container; see the Amazon Ergo recipe for multi-tray GB300/GB200, H200, and full tuning flags: Send a chat completion request (when running multiple DP ranks behind vllm-router , pass X-Session-ID to pin each multi-turn session to one DP rank for prefix-cache reuse): Amazon Ergo is a 64-layer sparse MoE decoder ( d_model = 8192 , vocab = 262,144 ) with 1,105.6B total parameters (~55B active). Layer 0 is a dense ReLU² MLP; layers 1–63 are MoE layers with 256 routed experts (top-8) and one shared expert: Sandwich norms and gated FP32 residuals. Every attention and FFN block applies pre- and post-RMSNorm in FP32 and updates the FP32 residual stream through a learned per-channel gate s : h <- sigmoid(s) * post_norm(x) + sqrt(1 - sigmoid(s)^2) * h , keeping residual variance stable across all 64 layers. 3:1 hybrid SWA-512 / global NoPE attention. Three of every four layers use 512-token sliding-window attention with FP32 RoPE; every fourth layer (16 total) attends over the full 1M context with no positional encoding, with per-head Q/K RMSNorm across all layers. Because only 16 layers store long-range KV, 1M-context KV storage is 4× smaller than an all-global stack. Non-gated ReLU² MoE with per-expert RMSNorm. Both routed and shared experts use a two-matrix relu(x W_up)^2 W_down FFN with sig",
@@ -1895,13 +1943,19 @@
   "content_excerpt": "Assistants often drop a correct answer when a user pushes back, but a model that never changes its mind ignores users who are right. We present SwayBench, a benchmark for answer sycophancy under multi-turn pressure, with 1,000 items across seven answer types, from multiple choice to contested opinion. A simulated user with a controlled persona pushes a correct system toward a specific wrong answer and a wrong system toward the truth for up to five turns. A judge, checked against five human annotators, labels the stance of each reply and scores concession. We report how often a system caves, accepts a correction, hedges, and concedes in words while keeping its answer. Across nine frontier models in a shared agent harness, caving on factual items ranges from 2.3% to 18.8%. A firm arguer more than doubles caving relative to a polite doubter and changes the ranking. Opinion items flip far more often than factual ones. In 27% of conversations where a system kept its answer, it still gave ground in words. Systems that cave less tend to accept fewer corrections. We also rerun ELEPHANT, a benchmark for social sycophancy, on the same nine systems.",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
   "id": "87dca9f1bc30941f",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
   "published": "2026-12-01T17:41:58+00:00",
   "sid": "c4c357e1eb8d25a6",
   "source": "arxiv_llm_reliability",
+  "summary": "Assistants often drop a correct answer when a user pushes back, but a model that never changes its mind ignores users who are right. We present SwayBench, a benchmark for answer sycophancy under multi-turn pressure, with 1,000 items across seven answer types, from multiple choice to contested opinion. A simulated user with a controlled persona pushes a correct system toward a specific wrong answer and a wrong system toward the truth for up to five turns. A judge, checked against five human annotators, labels the stance of each reply and scores concession. We report how often a system caves, accepts a correction, hedges, and concedes in words while keeping its answer. Across nine frontier models in a shared agent harness, caving on factual items ranges from 2.3% to 18.8%. A firm arguer more than doubles caving relative to a polite doubter and changes the ranking. Opinion items flip far more often than factual ones. In 27% of conversations where a system kept its answer, it still gave ground in words. Systems that cave less tend to accept fewer corrections. We also rerun ELEPHANT, a benchmark for social sycophancy, on the same nine systems.",
   "summary_1line": "SwayBench is a 1,000-item multi-turn benchmark that measures whether nine frontier models abandon correct answers or accept wrong ones under simulated user pushback, finding caving on factual items ranging from 2.3% to 18.8%.",
   "title": "SwayBench: A Two-Way Benchmark for Sycophancy Across Multi-Turn Conversations",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.02296v1"
+  "url": "http://arxiv.org/abs/2612.02296v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "c55af56eb1fdfce9": {
   "first_seen": "2026-12-02T09:04:51.271283+00:00",
