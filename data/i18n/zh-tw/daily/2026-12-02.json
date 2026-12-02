@@ -1,0 +1,134 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-02",
+  "source_hash": "a2c4e71b900f59137ee3d14689328895dd70f9473485b2f7c992c9b4dfb4756c",
+  "translated_at": "2026-12-02T22:18:51Z",
+  "model": "claude-opus-5-5",
+  "review_status": "machine",
+  "title": "12月2日 AI 每日回顧：DeepSeek 推論走出 NVIDIA",
+  "intro": [
+    "DeepSeek 開源了在 Huawei Ascend 晶片上部署自家模型的程式碼，這是至今最明確的訊號：開放權重推論不再預設使用 NVIDIA。",
+    "AI 代理方面的證據指向同一方向。Microsoft 的 Freehand、一項 Web-Bench 研究與一整年的工作階段紀錄都發現，框架替模型決定得越少，前沿模型表現越好。審查這些產出已成為獨立的工作，GitHub 與 Anthropic 都倚重單純的代理式審查。"
+  ],
+  "highlights": [
+    "DeepSeek 開源 DeepInfer，這是其用於 Huawei Ascend 晶片的推論程式碼。",
+    "Microsoft 的 Freehand 框架在 11 種設定中全數勝過原廠框架，成本低 49%。",
+    "Copilot 程式碼審查混用模型：每個 PR $3 時抓到 66.2% 關鍵錯誤，單一模型為 61.3%。",
+    "LangChain 微調的 GLM 5.3 Flash 在文件代理上逼近 GPT-6.1 Sol，成本低 83%。",
+    "多代理 Claude Code 工具最多快 2 倍，但成本較高，通過率相同。",
+    "Cloudflare 開源 Kitesurf，一款基於 Workers 的 AI 代理瀏覽器引擎。"
+  ],
+  "categories": [
+    {
+      "name": "開放權重服務走出 NVIDIA",
+      "summary": "DeepSeek 公開了在 Huawei Ascend 晶片上部署自家模型的程式碼，託管服務與美國開放權重模型也持續擴大開放模型可執行的選項。",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTJTcW0tRzZ4NFNhR3dfYWZCbWZadzJkdFNWWmpfVS16bkZ1SnVaV2tjVVB3d1RUZWRUNzlMaUMwUGpTVkM3ZWpiN3pZaHRIVmVuem94ZFVxc2dBZm1PSXI2UEpKbi1EQ0hSNkY3alJiQ1o5Qkd3Z0s2bmRlWEgxbGRZUGJiaVZSUWttVE8zMXdQNjhGeUJ3MFRnOEYyXzJCdnh6SmRSck54M1EwVTh3ajJxamlvdDAwandmWXJMMjJWV0VUVmtTYTNBYw?oc=5",
+          "title": "美國管制升溫，DeepSeek 開源在 Huawei 晶片上執行 AI 的程式碼",
+          "summary": "DeepSeek 開源了用於 Huawei Ascend 的推論程式碼 DeepInfer。有媒體報導 Ascend 950DT 的服務速度提升 2.75 倍，約達每秒 6,800 個 token，但未公布量測方法。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONktwMmJ2TzcySjJOQ0daaE9DS0NsdzVGYU5IOXRydGZzNkVmZ2o5ZkxwREM2ckZKZWNHZHV5YVpVU3pyekFGanpWd3VwRDdjdFROOHc4Uy1WT05EVUVvV050RHpSNHY1eVlxNVN2RVZlOTJ5ZmxmWWpiRldwaHNhWUNRLUdHR0hxN184MVd0OXNIbW5RaXc?oc=5",
+          "title": "Fireworks AI 讓 DeepSeek V4.1 Flash 1017 Ultra-Fast 結束預覽",
+          "summary": "Fireworks 將其託管的 DeepSeek V4.1 Flash 1017 端點正式上線，DeepSeek 的高速方案從預覽版成為可用於正式環境的選項。"
+        },
+        {
+          "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+          "title": "[AINews] Amazon Ergo 1.1T-A55B：美國開放權重新龍頭……勝過 Thinky？",
+          "summary": "Artificial Analysis 給 Amazon 的開放權重模型 Ergo 打出 38 分，居美國開放模型之首。但它每項任務約用 139K 個輸出 token，GPT-6.1 Terra 約為 11K。"
+        }
+      ]
+    },
+    {
+      "name": "替模型決定得更少的框架",
+      "summary": "多項實測研究得出相同結論：搭配前沿模型時，固定工作流程、額外的協調層與僵化的工具，成本高於效益。",
+      "articles": [
+        {
+          "url": "https://microsoft.github.io/FreeHand/",
+          "title": "From Crutch to Cage: The Bitter Lesson of Agent Harnesses",
+          "summary": "Microsoft 的 Freehand 框架只給模型 bash、可編輯的對話紀錄與成本計量。它在 11 種設定中全數勝過 Codex、Claude Code 與 Gemini CLI，成本低 49%。"
+        },
+        {
+          "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+          "title": "The Bitter Lesson Ate Your AI Factory",
+          "summary": "一篇論述文章，主張提示詞、框架與規格驅動的工作流程不斷被更強的模型超越，團隊應停止投資複雜的代理「工廠」。"
+        },
+        {
+          "url": "https://research.sideofmydesk.com/edition-2/",
+          "title": "三款 Claude Code 多代理工具與一個一般工作階段的 Web-Bench 對比",
+          "summary": "在 61 項 Web-Bench 任務中，兩款多代理工具比一般 Claude Code 快 1.2–2.0 倍完成，成本為 1.2–1.6 倍，通過率相同。Gas Town 始終未能完成。"
+        },
+        {
+          "url": "https://vegardstikbakke.com/llm-evolution-2026/",
+          "title": "前沿 LLM 的行為在 2026 年改變了",
+          "summary": "分析 4k 個工作階段與 94k 次 bash 呼叫後發現，2026 年前沿模型在單次呼叫中串接更多指令。Opus 5.5 幾乎以 bash 取代了 read 與 edit 工具。"
+        },
+        {
+          "url": "https://developer.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/",
+          "title": "不一致的文件會傷害 AI 程式設計代理嗎？– Microsoft for Developers",
+          "summary": "在約 140 次針對真實文件矛盾的代理執行中，代理常先依照錯誤的頁面行事。無聲的錯誤有時被當成「完成」交付，先查證第二個來源則能避免。"
+        }
+      ]
+    },
+    {
+      "name": "AI 審查 AI 寫的程式碼",
+      "summary": "審查代理產出已成為獨立的工程問題，解法是多個審查者的組合與單純的代理式審查，而非專用工具。",
+      "articles": [
+        {
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "title": "更多代理、更少盲點：GitHub Copilot 程式碼審查的內部運作",
+          "summary": "Copilot 程式碼審查現在以多種模型執行多個獨立審查者。每個 PR $3 時，混用 GPT-6.1 Sol 與 Opus 5.5 抓到 66.2% 的關鍵錯誤，單一模型為 61.3%。"
+        },
+        {
+          "url": "https://www.anthropic.com/research/finding-logic-bugs",
+          "title": "不靠通用錯誤判定機制找出邏輯錯誤",
+          "summary": "Anthropic 以 21 個歷史邏輯錯誤測試 LLM 方法，發現單純的代理式程式碼審查效果最好，並在 Caliptra、macOS、eBPF 與 rustc 中找到新錯誤。"
+        },
+        {
+          "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+          "title": "AI 寫的程式碼越來越多，如何安全地開發？",
+          "summary": "GitHub 表示 2026 年 1 至 10 月偵測到超過 2 億個漏洞，是去年的兩倍，並示範在開 PR 前對代理的變更執行 /security-review。"
+        }
+      ]
+    },
+    {
+      "name": "以正式環境流量打造的評估",
+      "summary": "團隊用真實的追蹤紀錄與真實來電者建立基準測試，並以此作為在正式環境更換模型的依據。",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+          "title": "以文件代理的追蹤紀錄微調開放模型",
+          "summary": "LangChain 以自家文件代理的追蹤紀錄微調 GLM 5.3 Flash。在 128 道保留題上得分 0.735，接近 GPT-6.1 Sol 的 0.748，每 1,000 題成本 $12，便宜 83%。"
+        },
+        {
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "title": "EVA-Bench 支援多語言：英文分數沒告訴你的事",
+          "summary": "ServiceNow 將 EVA-Bench 擴展到非英語來電者，能抓出英文測試不會出現的語音代理失誤，例如把字母誤認為發音相同的數字。"
+        }
+      ]
+    },
+    {
+      "name": "AI 代理的新建構元件",
+      "summary": "瀏覽器引擎、共享上下文與開放網頁代理以元件形式推出，可直接放進自己的技術堆疊。",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Cloudflare 開源 AI 代理瀏覽器引擎 Kitesurf",
+          "summary": "Cloudflare 以 Apache 2.0 授權開源 Kitesurf，這是在 Workers 上執行、供 AI 代理使用的 Chromium 替代方案，支援 Chrome DevTools Protocol，也可用 Wrangler 在本機執行。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "AWS Context 正式上線，免費為商務代理提供共享圖譜",
+          "summary": "AWS Context 正式上線，它把組織的資料、術語與規則建成共享圖譜供代理查詢，對符合資格的 AWS 自有資料服務免費。"
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmoweb2",
+          "title": "MolmoWeb 2 登場：以強化學習推進開放視覺網頁代理",
+          "summary": "Ai2 推出 4B 到 27B 三種尺寸的 MolmoWeb 2 視覺網頁代理，並公開權重與訓練資料，作為長時程瀏覽代理的起點。"
+        }
+      ]
+    }
+  ],
+  "description": "DeepSeek 開源 Huawei Ascend 推論程式碼，多項量測也顯示，框架替模型決定得越少，前沿模型表現越好。"
+}
