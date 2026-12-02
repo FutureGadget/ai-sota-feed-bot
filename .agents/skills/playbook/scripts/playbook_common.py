@@ -263,6 +263,29 @@ def collect_articles(
     return articles
 
 
+def rank_by_importance(articles, start, end):
+    """Rank the bundle by importance (``deck_importance.rank_bundle``).
+
+    Returns (articles, must_consider, diagnostics). Fails open on any error but
+    a missing module.
+    """
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_importance
+
+    return deck_importance.rank_bundle("playbook", articles, start, end, root=ROOT)
+
+
+def floor_hn(articles, now):
+    """Join HN votes and drop old low-vote stories (``deck_bundle.floor_hn``).
+
+    Returns (articles, ``{"hn_annotated", "hn_floor"}``).
+    """
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_bundle
+
+    return deck_bundle.floor_hn("playbook", articles, now)
+
+
 def day_window(day_id: str) -> tuple[datetime, datetime]:
     """Return the [00:00:00, 23:59:59.999999] UTC datetimes for a day id."""
     d = date.fromisoformat(day_id)

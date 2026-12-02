@@ -95,6 +95,12 @@ substance, never to pick a story on points alone. The bundle also carries
 when additions ran, `pool_additions` (`pool_additions.added` counts the
 `from_pool` articles).
 
+**Importance order.**
+- `articles[]` arrives ranked by `importance.score`, highest first. Each article's `importance.reasons` says why it ranks there.
+- Read `must_consider` first. Give each entry a card unless it is off the audience lens or already covered. List each skipped entry with a one-line reason in your final run report.
+- `judge_score` is a junk filter, not a rank. An unjudged first-party post is not weak.
+- Lead the recap with the week's biggest events from `must_consider`, then the pattern categories.
+
 Write `data/weekly/<week>.json` (e.g. `data/weekly/2026-W23.json`):
 ```json
 {

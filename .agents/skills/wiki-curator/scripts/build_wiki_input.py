@@ -27,6 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "pipeline"))
+import deck_bundle  # noqa: E402
+import deck_importance  # noqa: E402
 from deck_quality import deck_summary, load_quality_index, quality_summary  # noqa: E402
 from story_store import load_store, parse_dt  # noqa: E402
 
@@ -195,11 +197,11 @@ def main() -> None:
 
     topics = collect_topics()
     filed = filed_index(topics)
-    cutoff = datetime.now(timezone.utc) - timedelta(days=args.days)
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=args.days)
     store = load_store()
     quality = load_quality_index(ROOT / "data" / "processed")
-    by_area: dict[str, list[dict]] = {}
-    seen_rows: dict[str, dict] = {}
+    candidates: list[tuple[str, dict, list[str]]] = []
     for sid, rec in store.items():
         dt = parse_dt(rec.get("published") or rec.get("first_seen"))
         if dt and dt < cutoff:
@@ -212,14 +214,28 @@ def main() -> None:
             f"{rec.get('summary_1line') or rec.get('summary', '')} "
             f"{rec.get('content_excerpt', '')}"
         )
-        for area in areas_for(blob):
+        areas = areas_for(blob)
+        if areas:
+            candidates.append((sid, row, areas))
+
+    # Old low-vote HN stories leave first, then every story is ranked once; each
+    # area keeps that order.
+    floored, deck_filters = deck_bundle.floor_hn("wiki", [row for _, row, _ in candidates], now)
+    kept = {id(row) for row in floored}
+    candidates = [c for c in candidates if id(c[1]) in kept]
+    ranked, must_consider, importance = deck_importance.rank_bundle(
+        "wiki", [row for _, row, _ in candidates], cutoff, now, root=ROOT
+    )
+    by_row = {id(row): (sid, areas) for sid, row, areas in candidates}
+    by_area: dict[str, list[dict]] = {}
+    seen_rows: dict[str, dict] = {}
+    for row in ranked:
+        sid, areas = by_row[id(row)]
+        for area in areas:
             area_row = dict(row)
             area_row["filed_in"] = filed.get(sid, [])
             by_area.setdefault(area, []).append(area_row)
-            seen_rows[sid] = row
-
-    for area in by_area:
-        by_area[area].sort(key=lambda r: r.get("published") or "", reverse=True)
+        seen_rows[sid] = row
 
     focus = None
     if args.slug:
@@ -229,8 +245,11 @@ def main() -> None:
         focus = focus_dossier(match, store, quality)
 
     bundle = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": now.isoformat(),
         "window_days": args.days,
+        "must_consider": must_consider,
+        "importance": importance,
+        "deck_filters": deck_filters,
         "topics": [{k: v for k, v in t.items() if not k.startswith("_")} for t in topics],
         "stories_by_area": by_area,
         "focus": focus,

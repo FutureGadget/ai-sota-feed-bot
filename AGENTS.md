@@ -159,7 +159,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     and the local `data/quality/classified/<date>.json`
   - `deck_quality.py` - joins the committed judge artifacts into the five
     editor-deck input bundles, attaches verdict/category/score, filters known
-    drops, and supplies judge category hints
+    drops, and supplies judge category hints. `deck_admits` is the one place
+    that decides news-deck eligibility by source role, not slot type
   - `judged_pool.py` - after each edition build, merges the whole post-judge
     Stage A pool (judged and unjudged) with edition membership into the
     committed per-day `data/quality/pool/<run-date>.json`; offline input for
@@ -177,7 +178,18 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     skip): appends judged keeps for the window that no feed edition held
     (`from_pool: true`, capped per `config/decks.yaml` `bundle`) and tags
     articles naming the same model+version with `event_group`. Adds
-    candidates only; the recap agent still chooses
+    candidates only; the recap agent still chooses. Also owns the bundle
+    window walk shared by both recap builders (late arrivals: items first seen
+    after the previous bundle was built) and the Hacker News vote floor
+    (`floor_hn`, applied by all five desk builders)
+  - `deck_importance.py` - shared importance packet for the editor desks
+    (`config/importance.yaml`): groups the window's raw, run and pool items into
+    events (the feed's clustering plus `model|version` anchors), then scores
+    each article by distinct publishers, first-party launch, HN points and
+    daily-recap days (never `judge_score`); `annotate`, `rank` and a per-deck
+    `must_consider` list. `rank_bundle` is the one call all five desk bundle
+    builders make (ranked articles, `must_consider`, `importance` diagnostics;
+    fails open). Spec: `docs/product-specs/deck-importance.md`
   - `recap_mix.py` - source-role caps on the cards a published recap chose
     (`config/decks.yaml` `decks.<deck>.recap`); both recap `validate_recap`s
     call it, so the index builders reject a recap over the cap

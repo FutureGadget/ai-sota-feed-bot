@@ -54,6 +54,11 @@ them. Each story carries `judge_verdict`, `judge_category`, `judge_score`,
 and `judge_category_confidence` when judged. The bundle's `quality` field
 reports judged coverage.
 
+**Importance order.**
+- Stories in each `stories_by_area` list arrive ranked by `importance.score`, highest first. Each article's `importance.reasons` says why it ranks there.
+- Read `must_consider` first. Give each entry a wiki entry unless it is off the audience lens or already filed (`filed_in`). List each skipped entry with a one-line reason in your final run report.
+- `judge_score` is a junk filter, not a rank. An unjudged first-party post is not weak.
+
 ### 2. Ingest — file new sources as entries
 Work only from stories with an empty `filed_in` that are on-brand and carry
 real content (skip title-only aggregator redirects, version-bump changelogs,

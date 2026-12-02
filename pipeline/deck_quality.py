@@ -35,6 +35,14 @@ KEEP_AT = 0.35
 EXEMPT_SOURCE_ROLES = {"release"}
 EXEMPT_CATEGORIES = {"release_note"}
 
+# News-deck eligibility. The feed's `type` comes from the ranking slot, so a
+# first-party post in the research_watch slot is typed `research` and a title
+# containing "release" is typed `release`. The news decks decide by the
+# source's editorial role instead (config/editorial.yaml source_roles).
+NEWS_DECK_ROLES = frozenset({"first_party", "practitioner", "community", "search"})
+NEWS_DECK_EXCLUDED_ROLES = frozenset({"research", "release", "aggregator"})
+NEWS_DECK_EXCLUDED_TYPES = frozenset({"video", "paper"})
+
 CATEGORY_LABELS = {
     "agent_engineering": "Agent engineering",
     "inference_serving": "Inference & serving",
@@ -67,6 +75,71 @@ def normalize_url(value: Any) -> str:
     """Normalize a URL for identity comparison (strip, drop a trailing slash)."""
     url = str(value or "").strip()
     return url[:-1] if url.endswith("/") and len(url) > 1 else url
+
+
+def resolve_role(article: dict[str, Any]) -> str:
+    """The article's editorial source role.
+
+    Judged items carry ``source_role``; for the rest it comes from the source
+    name through ``config/editorial.yaml``. Unknown sources are ``default``.
+    """
+    role = str(article.get("source_role") or "").strip().lower()
+    if role:
+        return role
+    source = str(article.get("source") or "").strip()
+    if not source:
+        return "default"
+    try:
+        try:
+            import editorial
+        except ModuleNotFoundError as exc:
+            if exc.name != "editorial":
+                raise
+            from pipeline import editorial
+        return editorial.source_role(source, _editorial_config(editorial))
+    except Exception:
+        return "default"
+
+
+_EDITORIAL_CONFIG: dict[str, Any] | None = None
+
+
+def _editorial_config(editorial: Any) -> dict[str, Any]:
+    global _EDITORIAL_CONFIG
+    if _EDITORIAL_CONFIG is None:
+        _EDITORIAL_CONFIG = editorial.load_config()
+    return _EDITORIAL_CONFIG
+
+
+def deck_admits(article: dict[str, Any], types: set[str] | None) -> bool:
+    """Whether a deck built for ``types`` takes this article.
+
+    ``None`` takes everything. A non-news type in ``types`` (the weekly's
+    research, release, paper) matches on the item's own type. The ``news``
+    type matches on role: first-party, practitioner, community and search
+    sources are in whatever slot type they landed in; research, release and
+    aggregator roles and video/paper types are out. A source with no role is
+    in only when it is typed ``news``.
+    """
+    if types is None:
+        return True
+    kind = str(article.get("type") or "news").strip().lower()
+    if kind != "news" and kind in types:
+        return True
+    if "news" not in types or kind in NEWS_DECK_EXCLUDED_TYPES:
+        return False
+    role = resolve_role(article)
+    if role in NEWS_DECK_EXCLUDED_ROLES:
+        return False
+    return role in NEWS_DECK_ROLES or kind == "news"
+
+
+def filter_deck_types(
+    articles: list[dict[str, Any]], types: set[str] | None
+) -> tuple[list[dict[str, Any]], int]:
+    """Keep the articles ``deck_admits`` takes. Returns (kept, dropped count)."""
+    kept = [a for a in articles if deck_admits(a, types)]
+    return kept, len(articles) - len(kept)
 
 
 def verdict_for_score(score: Any) -> str:

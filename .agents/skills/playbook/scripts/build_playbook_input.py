@@ -30,8 +30,10 @@ from playbook_common import (
     date_id,
     deck_quality_summary,
     edition_card_urls,
+    floor_hn,
     fmt_day,
     judge_category_hint,
+    rank_by_importance,
     write_json,
 )
 
@@ -94,6 +96,9 @@ def main() -> None:
     )
     if include_types is not None:
         articles = [a for a in articles if a.get("type") in include_types]
+    now = datetime.now(timezone.utc)
+    articles, deck_filters = floor_hn(articles, now)
+    articles, must_consider, importance_diag = rank_by_importance(articles, start_dt, end_dt)
 
     bundle = {
         "date": day,
@@ -102,7 +107,7 @@ def main() -> None:
             if start_d == end_d
             else f"{fmt_day(start_d)} – {fmt_day(end_d)}"
         ),
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": now.isoformat(),
         "included_types": sorted(include_types) if include_types is not None else "all",
         "lookback_days": args.days,
         "published_window": not args.keep_carryover,
@@ -110,6 +115,9 @@ def main() -> None:
         "prior_edition_urls": len(exclude_urls),
         "area_hints": AREAS,
         "article_count": len(articles),
+        "must_consider": must_consider,
+        "importance": importance_diag,
+        "deck_filters": deck_filters,
         "judge_category_hint": judge_category_hint(articles),
         "quality": deck_quality_summary(articles),
         "judge_drop_filter": not args.include_dropped,

@@ -20,7 +20,6 @@ from datetime import date, datetime, time, timedelta, timezone
 
 from weekly_common import (
     add_pool_articles,
-    annotate_hn_signal,
     deck_selection,
     ROOT,
     WEEKLY_DIR,
@@ -32,6 +31,9 @@ from weekly_common import (
     iso_week_id,
     judge_category_hint,
     load_json,
+    prepare_articles,
+    previous_bundle_generated_at,
+    rank_by_importance,
     recap_article_urls,
     week_bounds,
     write_json,
@@ -47,7 +49,9 @@ def main() -> None:
         "--types",
         default="news,release,research,paper",
         help="Comma-separated item types to include, or 'all' "
-        "(default: news,release,research,paper).",
+        "(default: news,release,research,paper). `news` admits first-party, "
+        "practitioner, community and search sources whatever slot type the feed "
+        "gave them; videos and aggregators stay out.",
     )
     ap.add_argument(
         "--keep-carryover",
@@ -107,25 +111,30 @@ def main() -> None:
     # #2: don't re-surface articles a prior week's recap already covered.
     exclude_urls = set() if args.no_prior_dedup else recap_article_urls(exclude_week=week)
 
+    # Items first seen after the previous bundle was built, published up to
+    # three days before this window, still belong to a recap.
+    late_after = previous_bundle_generated_at(week)
     articles = collect_week_articles(
         start_dt,
         end_dt,
         require_published_in_window=not args.keep_carryover,  # #1
         exclude_urls=exclude_urls,
         include_dropped=args.include_dropped,
+        late_after=late_after,
     )
-    if include_types is not None:
-        articles = [a for a in articles if a.get("type") in include_types]
+    now = datetime.now(timezone.utc)
+    articles, deck_filters = prepare_articles(articles, include_types, now)
     articles, pool_diag = add_pool_articles(
         articles, start_d, end_d, include_types, exclude_urls, enabled=False if args.no_pool else None
     )
-    hn_annotated = annotate_hn_signal(articles)
     playbook_index = load_json(ROOT / "data" / "playbook" / "source-index.json", {})
     if not isinstance(playbook_index, dict):
         playbook_index = {}
     for article in articles:
         card = playbook_index.get(article.get("source_sid"))
         article["playbook_card_id"] = card.get("id") if isinstance(card, dict) else None
+
+    articles, must_consider, importance_diag = rank_by_importance(articles, start_dt, end_dt)
 
     # The judge categories replace the single type-based "Industry News"
     # bucket when an item was judged. The agent still owns the final grouping.
@@ -136,17 +145,22 @@ def main() -> None:
         "start": start_d.isoformat(),
         "end": end_d.isoformat(),
         "range_label": fmt_range(start_d, end_d),
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": now.isoformat(),
         "included_types": sorted(include_types) if include_types is not None else "all",
         "published_window": not args.keep_carryover,
         "prior_recap_dedup": not args.no_prior_dedup,
         "prior_recap_urls": len(exclude_urls),
         "article_count": len(articles),
+        "must_consider": must_consider,
+        "importance": importance_diag,
+        "late_arrivals": sum(1 for a in articles if a.get("late_arrival")),
+        "late_arrival_cutoff": late_after.isoformat() if late_after else None,
         "category_hint": category_hint,
         "judge_category_hint": judge_category_hint(articles),
         "quality": deck_quality_summary(articles),
         "judge_drop_filter": not args.include_dropped,
-        "hn_signal_annotated": hn_annotated,
+        "hn_signal_annotated": deck_filters["hn_annotated"],
+        "deck_filters": deck_filters,
         "articles": articles,
     }
     if pool_diag is not None:
@@ -171,6 +185,7 @@ def main() -> None:
                 "prior_recap_dedup": bundle["prior_recap_dedup"],
                 "prior_recap_urls": bundle["prior_recap_urls"],
                 "article_count": len(articles),
+                "late_arrivals": bundle["late_arrivals"],
                 "categories": category_hint,
                 "quality": bundle["quality"],
                 "input_path": f"data/weekly/input/{week}.json",

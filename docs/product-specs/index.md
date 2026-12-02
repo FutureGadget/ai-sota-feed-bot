@@ -22,3 +22,4 @@
 - [Community](community.md)
 - [Weekly explainer video](weekly-video.md)
 - [Watchlist](watchlist.md)
+- [Deck importance packet](deck-importance.md)

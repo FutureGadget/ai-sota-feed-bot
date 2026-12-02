@@ -14,9 +14,10 @@ them, pool fields winning:
 The backfill misses unjudged Stage A items that never reached an edition
 (their verdict is not stored); the pool covers them going forward.
 
-Filters mirror the recap bundle builders: published inside the window, item
-type, URLs already used by an earlier recap, and known judge drops (release
-items exempt, unjudged items pass).
+Filters mirror the recap bundle builders: published inside the window, deck
+eligibility (``deck_quality.deck_admits``: source role for ``news``), URLs
+already used by an earlier recap, and known judge drops (release items
+exempt, unjudged items pass).
 """
 
 from __future__ import annotations
@@ -331,7 +332,7 @@ def filter_rows(
         if published is None or published < lo or published > hi:
             rejects["published_window"] += 1
             continue
-        if types is not None and str(row.get("type") or "news") not in types:
+        if not deck_quality.deck_admits(row, types):
             rejects["type"] += 1
             continue
         if key in exclude:
