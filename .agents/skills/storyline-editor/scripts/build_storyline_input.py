@@ -70,6 +70,8 @@ def _needs_narrative(entry: dict, narrative: dict | None, *, force: bool) -> tup
         return True, "no_narrative"
     if not narrative_is_fresh(narrative, entry):
         return True, "stale"
+    if "coherent" not in narrative:
+        return True, "unreviewed"
     return False, "current"
 
 

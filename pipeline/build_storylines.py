@@ -18,7 +18,10 @@ threads are merged when they share a strong anchor token (so "Claude Fable" and
 "Fable Mythos" fold into one Fable 5 thread) or overlap heavily in members. A
 cluster only becomes a storyline when it has enough items, spans multiple days,
 and draws on multiple sources — single-day echo bursts and one-source columns
-("Quoting …") don't qualify.
+("Quoting …") don't qualify. Only non-paper items count toward that floor; an
+arXiv paper joins a thread that news started but never starts one. The
+storyline editor can veto a thread it judges to be unrelated stories
+(``coherent: false`` in its narrative sidecar).
 
 Outputs (consumed by ``api/storylines.js`` and the /storyline pages):
 
@@ -246,6 +249,7 @@ def dedup_nodes(recs: list[dict]) -> list[dict]:
             "rep": rep,
             "title": rep.get("title") or "",
             "tokens": title_tokens(rep.get("title")),
+            "paper": all(r.get("type") == "paper" for r in members),
             "_dt": min(r["_dt"] for r in members),
             "sources": sorted({r.get("source") for r in members if r.get("source")}),
             "sids": [r.get("sid") for r in members if r.get("sid")],
@@ -279,12 +283,17 @@ def cluster(nodes: list[dict]) -> list[dict]:
             if strong(a) or strong(b):
                 pair_items[(a, b)].add(i)
 
+    # Only non-paper nodes count toward the floor. Paper titles are technique
+    # phrases ("speculative decoding", "technical report") that recur daily
+    # across arXiv feeds, so on their own they pass the floor as topics, not
+    # events. A paper still joins a thread that non-paper nodes anchor.
     candidates = []
     for key, idx in pair_items.items():
-        if len(idx) < MIN_ITEMS:
+        seeds = [i for i in idx if not nodes[i]["paper"]]
+        if len(seeds) < MIN_ITEMS:
             continue
-        days = {nodes[i]["_dt"].date() for i in idx}
-        sources = {s for i in idx for s in nodes[i]["sources"]}
+        days = {nodes[i]["_dt"].date() for i in seeds}
+        sources = {s for i in seeds for s in nodes[i]["sources"]}
         if len(days) >= MIN_DAYS and len(sources) >= MIN_SOURCES:
             candidates.append({"key": key, "idx": set(idx), "scout": False})
 
@@ -440,6 +449,25 @@ def timeline_item(node: dict) -> dict:
     return out
 
 
+def narrative_covers(narr: dict, last_updated, sids) -> bool:
+    """True when a sidecar was written against this exact thread state."""
+    return (
+        narr.get("covers_last_updated") == last_updated
+        and set(narr.get("covers_member_sids") or []) == set(sids)
+    )
+
+
+def editor_vetoed(cluster: dict) -> bool:
+    """True when the storyline editor judged this exact membership to be
+    unrelated stories (``coherent: false`` in its sidecar). A thread that
+    gains or loses members is shown again, so the editor re-judges it."""
+    narr = load_json(NARRATIVE_DIR / f"{cluster['slug']}.json", None)
+    if not isinstance(narr, dict) or narr.get("coherent") is not False:
+        return False
+    sids = [sid for n in cluster["items"] for sid in n["sids"]]
+    return narrative_covers(narr, cluster["items"][-1]["_dt"].isoformat(), sids)
+
+
 def apply_narrative(slug: str, detail: dict, entry: dict) -> None:
     """Overlay an agent-written narrative sidecar onto the served storyline.
 
@@ -457,10 +485,7 @@ def apply_narrative(slug: str, detail: dict, entry: dict) -> None:
         return
 
     current_sids = set(entry.get("member_sids") or [])
-    fresh = (
-        narr.get("covers_last_updated") == entry.get("last_updated")
-        and set(narr.get("covers_member_sids") or []) == current_sids
-    )
+    fresh = narrative_covers(narr, entry.get("last_updated"), current_sids)
     editorial = {"tldr": tldr, "stale": not fresh}
     for k in ("whats_new", "why_it_matters", "take_for_builders"):
         if narr.get(k):
@@ -525,10 +550,12 @@ def build() -> dict:
             c["label"] = cluster_label(c["items"], c["keys"])
         else:
             c["label"] = c.get("scout_hint") or (c["items"][-1].get("title") or "Storyline")
-    # Most recently updated storylines first; cap to keep the page focused.
+    # Most recently updated storylines first. Slugs are assigned before the cap
+    # because the editor's veto is keyed by slug; a vetoed thread frees its
+    # seat for the next one.
     clusters.sort(key=lambda c: c["items"][-1]["_dt"], reverse=True)
-    clusters = clusters[:MAX_STORYLINES]
     carry_over_slugs(clusters)
+    clusters = [c for c in clusters if not editor_vetoed(c)][:MAX_STORYLINES]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     index_entries = []

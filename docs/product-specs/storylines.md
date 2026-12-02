@@ -4,6 +4,25 @@ Storylines answer one reader question: **what happened next?** They are a
 finishable memory surface for platform and agent engineers, not an infinite
 topic feed or an internal agent dashboard.
 
+## Membership (2026-12-03)
+
+A storyline is one developing event, not a topic. `pipeline/build_storylines.py`
+applies two rules on top of the anchor-pair floor:
+
+- Only non-paper items count toward the item, day and source floor. An arXiv
+  paper joins a thread that news, a release or a blog post started, but papers
+  alone never form one. Paper titles are technique phrases that recur across
+  arXiv feeds every day, so they formed topic threads such as "Reinforcement
+  Learning" (64 of its 67 items were papers on 2026-12-02).
+- The storyline editor can veto a thread by writing `coherent: false` and a
+  `reason` in its sidecar. The build drops a vetoed thread while its members
+  and `last_updated` match the sidecar's `covers_*` snapshot, and the next
+  thread takes its seat. When the thread changes, it is shown again and the
+  editor judges it again in the same routine run. Followers of a vetoed thread
+  get no more alerts for it. Its `/storyline/<slug>` page keeps working.
+
+The index can show fewer than 12 storylines.
+
 ## Index
 
 Each `/storylines` card should be decidable without reading a full recap:

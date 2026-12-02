@@ -91,6 +91,7 @@ class StorylineInputSplitTest(unittest.TestCase):
                     "generated_at": "2026-07-01T01:00:00+00:00",
                     "covers_last_updated": "2026-07-01T00:00:00+00:00",
                     "covers_member_sids": ["b1"],
+                    "coherent": True,
                     "tldr": "Beta background.",
                 }
             ),
@@ -145,6 +146,18 @@ class StorylineInputSplitTest(unittest.TestCase):
 
         work = self._load("by-slug", "beta.json")
         self.assertEqual(work["storyline"]["prior_narrative"]["tldr"], "Beta background.")
+
+    def test_fresh_narrative_without_a_coherence_call_needs_review(self) -> None:
+        path = self.root / "narratives" / "beta.json"
+        narrative = json.loads(path.read_text(encoding="utf-8"))
+        del narrative["coherent"]
+        path.write_text(json.dumps(narrative), encoding="utf-8")
+
+        bsi.main([])
+
+        rows = {r["slug"]: r for r in self._load("manifest.json")["storylines"]}
+        self.assertEqual(rows["beta"]["reason"], "unreviewed")
+        self.assertTrue(rows["beta"]["has_prior_narrative"])
 
 
 if __name__ == "__main__":

@@ -56,6 +56,38 @@ class StorylineNarrativeValidationTest(unittest.TestCase):
 
         self.assertTrue(any("more than once" in error and "a" in error for error in errors))
 
+    def _veto(self) -> dict:
+        return {
+            "slug": "example",
+            "generated_at": "2026-12-02T00:00:00+00:00",
+            "covers_last_updated": "2026-12-01T00:00:00+00:00",
+            "covers_member_sids": ["a", "b"],
+            "coherent": False,
+            "reason": "Two unrelated papers that share a phrase.",
+        }
+
+    def test_veto_needs_no_narrative_fields(self) -> None:
+        self.assertEqual(validate_narrative(self._veto(), valid_sids={"a", "b"}), [])
+
+    def test_veto_needs_a_reason(self) -> None:
+        veto = self._veto()
+        del veto["reason"]
+
+        self.assertNotEqual(validate_narrative(veto), [])
+
+    def test_coherent_must_be_a_bool(self) -> None:
+        narrative = self._narrative()
+        narrative["coherent"] = "no"
+
+        self.assertNotEqual(validate_narrative(narrative), [])
+
+    def test_coherent_thread_still_needs_a_tldr(self) -> None:
+        narrative = self._narrative()
+        narrative["coherent"] = True
+        del narrative["tldr"]
+
+        self.assertNotEqual(validate_narrative(narrative), [])
+
 
 if __name__ == "__main__":
     unittest.main()

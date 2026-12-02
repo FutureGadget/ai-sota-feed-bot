@@ -88,7 +88,10 @@ sidecar** `data/storylines/narratives/<slug>.json` (TL;DR arc, what's-new,
 why-it-matters, per-item notes). The 5-hour routine runs
 `build_storylines.py`, which deterministically *overlays* a fresh sidecar onto
 the served files. A `covers_*` snapshot in each sidecar lets the routine detect
-and refresh a narrative once the thread moves on.
+and refresh a narrative once the thread moves on. The editor can also veto a
+thread it judges to be unrelated stories (`coherent: false` + `reason`); the
+build drops it while the snapshot matches. arXiv papers never seed a thread on
+their own: only non-paper items count toward the clustering floor.
 
 Storyline **recall** is a second routine (`.agents/skills/storyline-scout/`): the
 precision-first clustering only links stories on a shared *rare anchor word*, so
