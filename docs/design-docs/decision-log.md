@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-02 (Paragraph excerpts skip site chrome and read `<main>`)
+
+- **Decision:** `content_fetch.extract_paragraphs` removes `<header>`, `<nav>`, `<aside>`, `<footer>` and `<dialog>` elements, then collects paragraphs from `<main>` when the page has one. If `<main>` yields under 300 characters, it reads the rest of the page as before.
+- **Context / Problem:** The extractor collected every `<p>` in document order, so menus and banners came first. On the four Brief days 2026-11-28..12-01, 7 of the 85 cards with a brief-length excerpt opened with site chrome: InfoQ (4 of 4), Latent Space (2 of 2) and GitHub Blog (1). InfoQ's header menus filled the whole 2,500-character budget, so the article never reached the excerpt, and its Russian brief described InfoQ's newsletter and other speakers' talks. On the live pages, every chrome paragraph sits in `<header>`, `<nav>`, `<aside>` or a `<dialog>`, or outside `<main>`. The article sits in `<main>`.
+- **Rationale:** The judge, the card summary and the translated brief all read this excerpt, so fixing extraction fixes all three. The fix uses the page's own landmarks and needs no per-site rule. A check on the excerpt (title overlap, repeated openings per source) would only flag the symptom.
+- **Impact:** `pipeline/content_fetch.py`, `tests/test_content_fetch_paragraphs.py` and three fixtures under `tests/fixtures/content_fetch/`, trimmed from the live pages. A JavaScript port of the extractor ran on 15 live pages from the Brief's sources. It reproduced the production excerpts for the three failing sources, and after the change all three start at the article. 10 excerpts are unchanged. Two changed for the better: a GitHub repository page now opens with its README instead of the repository description, and a Databricks post loses its one-sentence subtitle, which sat in an article `<header>`, and keeps the body. Collector excerpts for `fetch_content` sources (`build_content_map`) are unchanged, because the keyword gates score them.
+- **Rollback:** Revert the PR; excerpts read every paragraph in document order again.
+
 ## 2026-12-01 (Long translation jobs go out in parts; a cut-off reply is not retried)
 
 - **Decision:** `translator.translate` sends a job's fields in parts of at most `MAX_PART_CHARS` source characters (16,000: the most whose `_max_tokens` budget is not clamped at the 16,000-token SDK limit). Fields stay whole and in order, and a job fails whole when any part fails. When a reply stopped at `max_tokens` does not parse, `request_json` raises at once with `reply hit the N-token output limit` instead of sending the same request again.
