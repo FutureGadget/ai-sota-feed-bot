@@ -1,7 +1,7 @@
 ---
 title: "Claude Ship lets a repo policy file decide when Claude's review counts as a merge approval"
 date: 2026-11-28
-theme: verifying-the-work
+theme: merge-gates
 evidence: [6b49f53898430814]
 also: [agent-sandboxing]
 ---

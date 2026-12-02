@@ -1,7 +1,7 @@
 ---
 title: "Agent PRs ship real bugs at the same 2% rate as human PRs; a merge gate could skip review on 60%"
 date: 2026-11-30
-theme: verifying-the-work
+theme: merge-gates
 evidence: [be94e08d0a8de989]
 also: [agent-evaluation]
 ---

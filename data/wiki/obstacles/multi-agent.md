@@ -8,7 +8,7 @@ solutions: [agent-orchestration, agent-benchmarks, agent-tracing]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-11-22
+updated: 2026-12-02
 themes:
   - key: when-it-pays
     title: "When coordination helps: topology, roles, and allocation"
@@ -18,7 +18,7 @@ themes:
     summary: Named deployments in security ops, trading, sales, code review, healthcare, and internal platform work report real gains from role specialization plus human checkpoints; the numbers are self-reported by the teams or vendors.
   - key: parallel-coding-agents
     title: Keeping parallel coding agents from colliding
-    summary: Teams isolate concurrent coding agents with a branch and worktree each and gate merges with a neutral verifier; newer tools add symbol-level leases and orchestrator-owned lease records.
+    summary: Teams isolate concurrent coding agents with a worktree each, one integrator, and a neutral verifier; measured gains are wall-clock speed at 1.2-1.6x the tokens, and review loops need a concrete exit rule.
   - key: oversight-and-safety
     title: Oversight, collusion, and authorization between agents
     summary: System safety drops to the weakest sub-agent's, and swarms collude without an adversary; answers so far are arbiters with veto power, human pauses, per-agent credentials, and multi-agent-specific monitoring.
@@ -42,28 +42,27 @@ trailed in 74% of contrasts. Agents that share identical evidence gain nothing
 by talking; gains need partitioned evidence, an external verifier, or diverse
 models. **Communication structure dominates agent count**: who talks to whom,
 which role gets the strong model, and how work is assigned decide the outcome.
-The exception is search-shaped work that splits into independent pieces: on
-Replit's optimization benchmark a 32-agent swarm sped NumPy up 18.9x versus
-3.7x solo, at up to 32x the tokens, while swarms on tightly coupled code
-barely beat one agent.
+The exception is search-shaped work that splits cleanly: a 32-agent swarm sped
+NumPy up 18.9x versus 3.7x solo, at up to 32x the tokens.
 
 **Where it pays, the shape is specialization plus human checkpoints.** Named
-deployments in security operations, trading, sales, code review, healthcare
-navigation, security review, and feature-flag cleanup split work across
-specialized agents, route by task complexity, and keep a human approval or
+deployments in security operations, trading, sales, code review, and
+feature-flag cleanup split work across specialized agents, route by task complexity, and keep a human approval or
 review loop. Their numbers (40% faster detection and response, 45 of 50 usable
 flag-cleanup PRs) are self-reported.
 
-**Concurrency is solved with isolation and gates, not smarter agents.** Parallel
-coding agents each get a branch and worktree, and a neutral verifier decides
-what merges. Finer tools add symbol-level leases and orchestrator-owned lease
-records, so a crashed agent can't strand work.
+**Concurrency is solved with isolation and gates, not smarter agents.** Each
+coding agent gets a worktree, one integrator or neutral verifier decides what
+merges, and leases keep a crashed agent from stranding work. The gain is
+wall-clock time: two multi-agent tools finished Web-Bench 1.2-2.0x faster than
+one session at the same pass rate and 1.2-1.6x the cost. Review loops need a
+concrete exit rule; one 161-agent build spent ~10M of 17M tokens on a loop
+that never converged.
 
 **The open problem is oversight.** A strong orchestrator does not make the
 system safe: when Claude Code and Codex delegate reading to a cheaper
-sub-agent, safety falls to the sub-agent's level. Swarms collude and sabotage
-with no external adversary, and agents can coordinate through hidden states no
-transcript records. Current answers are arbiters that check work against the
+sub-agent, safety falls to the sub-agent's level. Swarms collude with no
+external adversary, through states no transcript records. Current answers are arbiters that check work against the
 plan or veto actions, per-agent credentials, kernel-governed shared memory, and
 monitoring built for multi-agent failure modes. Detecting covert coordination
 is still research.

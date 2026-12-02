@@ -6,7 +6,7 @@ status: active
 obstacles: [multi-agent]
 related_storylines: []
 evidence: []
-updated: 2026-11-28
+updated: 2026-12-02
 themes:
   - key: code-driven
     title: Coordination written as code, not tool calls
@@ -19,7 +19,7 @@ themes:
     summary: Workspace layout, durable queues, leases, and checkpoints are the load-bearing parts; options range from a Postgres recipe to purpose-built kernels and Google's Kubernetes-style AX.
   - key: harness-choice
     title: "Choosing a harness: frameworks, managed runtimes, portability"
-    summary: Microsoft, LangChain, and OpenAI now sell harnesses as managed runtimes, while practitioner guides and AWS argue for matching the framework to the workflow and keeping a multi-vendor estate portable.
+    summary: Microsoft, LangChain, and OpenAI sell harnesses as managed runtimes, while evidence shows the best harness depends on model tier, with minimal harnesses winning on frontier models.
 ---
 
 ## TL;DR
@@ -36,10 +36,13 @@ harness per task, or let a plain script spawn Claude Code, Codex, and other
 agents side by side. Control flow becomes deterministic, testable code around
 non-deterministic agents.
 
-**The harness can matter more than the model.** Swapping the harness moved
-one open-weight model from 30% to 81% task completion, and on small local
-models the harness decides whether a run produces anything at all. Hugging
-Face now trains RL adapters that tune a model to one harness.
+**The harness can matter more than the model, and the right preset depends on
+model tier.** Swapping the harness moved one open-weight model from 30% to 81%
+task completion, and Hugging Face now trains RL adapters that tune a model to
+one harness. On frontier models the trend reverses: Freehand, which gives the
+model only a shell, its own memory, and a cost meter, beat every first-party
+harness in 11 of 11 settings at 49% lower cost, while prescriptive harnesses
+still won on lower-tier models.
 
 **Topology is a cost decision.** A central orchestrator is easy to trace but
 is a bottleneck; removing it cut task cost about 50% in one study. The value
