@@ -4,6 +4,11 @@
   "brief_source": "f7e3ac69ff2f45df",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "a2c9a9ada259f76c": {
+  "brief": "Switchboard 是放在閘道器前方的單一 MCP 入口，讓代理只看到五個工具，而不必載入數百個工具定義；每次寫入都需要使用者在手機上核准。每個範圍（scope）對應 /mcp/<scope> 端點，並與閘道器路由維持一個長期工作階段：search 以 BM25 依伺服器名稱、描述與工具名稱排序工具，write 則把工具、參數與代理的理由送到 Telegram，若在逾時前（預設 50 秒）收到核准便執行一次呼叫。其 measure 指令會讀取 MCP 用戶端設定、連線至各伺服器，並以字元數除以 4 估算工具在代理開工前佔用的 token，與使用 switchboard 後的情況對照；無法連線的伺服器會列出原因而不使整個執行失敗，標頭值與環境變數中的機密不會顯示。作者說明 pip install switchboard 安裝的是不相關的 PyPI 專案，應使用容器映像檔或複製儲存庫。",
+  "brief_source": "33b67de760b0a001",
+  "written_at": "2026-12-02T07:10:34.630095+00:00"
+ },
  "a659648f06ee7134": {
   "brief": "NVIDIA 推出 Model Risk Bench，這套工具建立在與 Microsoft 的風險管理與評估合作之上，並納入 Open Secure AI Alliance 及更廣泛生態系的貢獻，整合共通的風險定義、評估與針對性後訓練。NVIDIA 與 Microsoft 共同制定了涵蓋網路安全、資料保護、內容、人機互動與偏見的風險分類與評估指引。Artificial Analysis 另行將部分分類與評估方法用於其 Artificial Analysis Safety Index，以一致的測試比較開放權重與專有模型，初期聚焦網路安全與內容相關危害，並同時測試有害與正當請求，以確認更強的防護不會損及模型的實用行為。經後訓練的模型可作為 NVIDIA NIM 微服務，在 Red Hat 及其他作業系統上執行。",
   "brief_source": "776f367bc30f041c",
@@ -13,5 +18,10 @@
   "brief": "Varun Mohan 在 Google DeepMind 負責 Google Antigravity，過去幾週他的團隊在 Antigravity 中推出 Gemini 4 Neon、Hydrogen 與 Carbon，以及 Orchestrator、/swarm 和 Remote Agents 等代理式新功能。這些功能讓開發者在 Antigravity 桌面應用程式、CLI 與 IDE 擴充套件中，執行長時程的程式開發、測試與多代理工作流程，並協調 Gemini 4 模型負責規劃、執行與測試。Mohan 表示，他用 Antigravity 來建構與監控 Antigravity 本身，該產品也能執行自身並迭代自己的 harness 與產品體驗，同時協助他分析使用者回饋資料。他指出，工程師現在能將橫跨整個程式庫的複雜任務交給子代理處理，思考方式從逐行撰寫轉為任務層級。透過 Plugin Marketplace，代理可跨 50 多種開發者工具、雲端服務與 MCP 伺服器取得上下文。",
   "brief_source": "05726db82a23d943",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
+ },
+ "afabcf6e37166105": {
+  "brief": "Bel-0 被稱為全球首個完全在加密資料上運算的 LLM，開放任何人試用。資料在離開使用者裝置前就已加密，並在模型處理期間保持加密狀態，只有使用者能解密最終答案。FHE 讓模型可以直接對密文進行運算，因此伺服器看不到提示詞、模型的啟動值，也看不到答案。",
+  "brief_source": "4cca8994012d63f3",
+  "written_at": "2026-12-02T07:10:34.630095+00:00"
  }
 }
