@@ -30,8 +30,6 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter, defaultdict
-from contextlib import contextmanager
-from functools import lru_cache
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -206,27 +204,6 @@ def _read_yaml(path: Path) -> dict[str, Any]:
 # --- the index ------------------------------------------------------------
 
 
-@contextmanager
-def _cached_epochs():
-    """Memoize ``editorial._published_epoch`` while clustering.
-
-    The pair check parses each item's date with dateutil on every comparison,
-    which was 80% of a 21-day build (85 of 107 profiled seconds). The cache is
-    keyed by the two date strings the parser reads, so results are identical.
-    """
-    original = editorial._published_epoch
-
-    @lru_cache(maxsize=None)
-    def cached(published: Any, collected_at: Any) -> float:
-        return original({"published": published, "collected_at": collected_at})
-
-    editorial._published_epoch = lambda item: cached(item.get("published"), item.get("collected_at"))
-    try:
-        yield
-    finally:
-        editorial._published_epoch = original
-
-
 def _group_stories(items: list[dict[str, Any]], ecfg: dict[str, Any]) -> list[list[int]]:
     """Greedy anchor clustering of ``editorial.cluster_items``, with blocking.
 
@@ -357,8 +334,7 @@ class ImportanceIndex:
 
     def _form_events(self, items: list[dict[str, Any]]) -> None:
         try:
-            with _cached_epochs():
-                clusters = _join_by_event_token(items, _group_stories(items, self._ecfg))
+            clusters = _join_by_event_token(items, _group_stories(items, self._ecfg))
         except Exception as exc:
             self.diagnostics["errors"].append(f"clustering: {type(exc).__name__}: {exc}")
             clusters = [[i] for i in range(len(items))]
