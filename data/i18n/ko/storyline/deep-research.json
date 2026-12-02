@@ -1,22 +1,23 @@
 {
   "locale": "ko",
   "source_path": "/storyline/deep-research",
-  "source_hash": "50381a33b1caf85f033a84cb18ffe69cc97440f92203312374e398cf22e91027",
-  "translated_at": "2026-11-29T03:56:42.855397+00:00",
+  "source_hash": "6d09689cc3be4a8ad3c1bf879365a55c25b79dcc6e778aa7ec7f43d950fbaf65",
+  "translated_at": "2026-12-02T18:38:50.305225+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "deep-research",
   "label": "Deep Research",
-  "item_count": 3,
-  "day_count": 3,
-  "source_count": 3,
+  "item_count": 4,
+  "day_count": 4,
+  "source_count": 4,
   "first_seen": "2026-11-12T16:26:27+00:00",
-  "last_updated": "2026-11-27T17:08:35+00:00",
-  "generated_at": "2026-11-29T00:12:53.307723+00:00",
+  "last_updated": "2026-12-01T15:56:55+00:00",
+  "generated_at": "2026-12-02T00:14:50.101777+00:00",
   "sources": [
     "arxiv_cs_ai",
     "arxiv_cs_cl",
-    "hackernews_ai"
+    "hackernews_ai",
+    "huggingface_blog"
   ],
   "days": [
     {
@@ -31,7 +32,7 @@
           "why_it_matters": "Matches feed focus: agent, eval.",
           "sid": "e267de687efb45c3",
           "published": "2026-11-12T16:26:27+00:00",
-          "editor_note": "멀티 에이전트 설계 문제를 짚는다. 위임은 메인 에이전트의 컨텍스트를 아껴 주지만, 작업 할당을 조율하지 않으면 실패한다는 내용이다."
+          "editor_note": "멀티 에이전트 설계의 문제를 짚는다. 작업을 위임하면 메인 에이전트의 컨텍스트를 아낄 수 있지만, 작업 할당이 조율되지 않으면 실패한다."
         }
       ]
     },
@@ -47,7 +48,7 @@
           "why_it_matters": "Matches feed focus: agent, evaluation.",
           "sid": "b771eb023b90c8cb",
           "published": "2026-11-25T18:25:30+00:00",
-          "editor_note": "커버리지 벤치마크를 추가하고 구체적인 수치를 제시한다. 가장 성능이 좋은 에이전트가 루브릭 지식의 57.04%를 커버한다."
+          "editor_note": "구체적인 수치가 담긴 커버리지 벤치마크를 추가했다. 가장 성능이 좋은 에이전트도 루브릭 지식의 57.04%만 다룬다."
         }
       ]
     },
@@ -63,22 +64,38 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "0fe8a1f1febc51fc",
           "published": "2026-11-27T17:08:35+00:00",
-          "editor_note": "스레드에 올라온 첫 실무자용 도구다. 로컬에서 실행되며 인용을 문장 단위로 검증한다."
+          "editor_note": "이 스레드에서 처음 등장한 실무자용 도구다. 로컬에서 실행되며 인용을 문장 단위로 검증한다."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "items": [
+        {
+          "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "source": "huggingface_blog",
+          "type": "research",
+          "summary_1line": "Introduces DR Tulu 2, a 4B-parameter open deep research agent that the post says sets a new state of the art among open agents on 9 of 10 benchmarks, plus DR-Anything, a framework for building simulated search training environments.",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "4429878c784dc5cc",
+          "published": "2026-12-01T15:56:55+00:00",
+          "editor_note": "이 스레드에서 처음 등장한 오픈 학습 모델이다. 4B 파라미터 모델과 함께 시뮬레이션 검색 학습 환경을 위한 프레임워크도 제공한다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a research-theme thread, not one event: through October and early November, papers reworked deep research agents around iterative state, video sources and page-image input. On Nov 12 and Nov 25 the focus moved to multi-agent coordination and to scoring report coverage.",
+    "tldr": "This is a loose research-theme thread, not one event. A Nov 12 paper framed multi-agent deep research as a coordination problem, DRBench Pro (Nov 25) put a coverage score on reports, and Shandu 4.0 (Nov 27) shipped a local agent that audits every citation.",
     "stale": false,
-    "whats_new": "On Nov 27, Shandu 4.0 shipped as an open-source local deep research agent that checks every cited sentence against its source text, with any LiteLLM-supported model.",
-    "why_it_matters": "Deep research is moving from demos to measurable systems: coordination cost, rubric-scored coverage and per-sentence citation checks are now concrete things to evaluate in your own research agent.",
-    "take_for_builders": "If you ship a research agent, add a per-sentence citation check against retrieved source text before release, and score report coverage with rubrics instead of judging fluency.",
+    "whats_new": "On Dec 1, AllenAI released DR Tulu 2, a 4B-parameter open deep research agent the post says leads open agents on 9 of 10 benchmarks, plus DR-Anything for building simulated search training environments.",
+    "why_it_matters": "Open deep research agents are getting small enough to self-host and are trained in simulated search environments, while coverage rubrics and citation audits give you concrete ways to test them.",
+    "take_for_builders": "If you run a hosted model for research tasks, benchmark a 4B open agent like DR Tulu 2 on your own queries, and gate releases on a per-sentence citation check plus rubric-scored coverage.",
     "status": {
       "state": "Active research",
       "tone": "rising",
-      "changed": "2026-11-27",
-      "detail": "Loosely linked work on how deep research agents split work, get scored and prove their citations."
+      "changed": "2026-12-01",
+      "detail": "Loosely linked work on how deep research agents split work, get scored, prove their citations and get trained."
     },
     "beats": [
       {
@@ -100,21 +117,31 @@
         ]
       },
       {
-        "kicker": "NOW",
-        "tone": "now",
+        "kicker": "TOOLING",
+        "tone": "rising",
         "headline": "Shandu 4.0: a local open-source agent that audits every citation",
         "summary": "CLI and web UI over web, arXiv, PubMed and PDF search, with each cited sentence checked against its source.",
         "sids": [
           "0fe8a1f1febc51fc"
         ]
+      },
+      {
+        "kicker": "NOW",
+        "tone": "now",
+        "headline": "DR Tulu 2: a 4B open deep research agent trained in simulated environments",
+        "summary": "AllenAI claims state of the art among open agents on 9 of 10 benchmarks and releases DR-Anything for building training environments.",
+        "sids": [
+          "4429878c784dc5cc"
+        ]
       }
     ],
     "open_questions": [
+      "What does DR Tulu 2 score on DRBench Pro, against the 57.04% best result?",
+      "Do DR Tulu 2's gains on open benchmarks hold up in independent evaluations?",
       "Does Shandu's citation audit catch unsupported claims that DRBench Pro-style coverage rubrics miss?",
       "Will any multi-agent deep research system report a DRBench Pro score above 57.04%?",
-      "What token or latency overhead does coordinated multi-agent delegation add over a single agent?",
-      "Do page-image (vision-language) inputs from earlier work raise coverage on benchmarks like DRBench Pro?"
+      "What token or latency overhead does coordinated multi-agent delegation add over a single agent?"
     ],
-    "generated_at": "2026-11-28T00:12:11+00:00"
+    "generated_at": "2026-12-02T00:13:42+00:00"
   }
 }
