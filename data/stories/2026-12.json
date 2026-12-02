@@ -121,6 +121,22 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.7",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "0c4e3bc878a78bd9": {
+  "first_seen": "2026-12-02T17:06:28.495922+00:00",
+  "id": "0da851045b0fdc77",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-01T18:58:55+00:00",
+  "sid": "0c4e3bc878a78bd9",
+  "source": "arxiv_cs_cl",
+  "summary": "We study how well large language models (LLMs) make long-term, open-ended decisions, from career choices to business strategy. We call these \\textit{fuzzy decision problems}: sequential decisions whose outcomes depend on many aspects of the situation in complex ways that cannot be specified with hard-coded rules. Evaluating such decisions requires either having an LLM actually make real-world decisions and observing their outcomes over time, or simulating how its decisions would play out. Simulation is desirable for its low cost and latency, but existing environments for long-term decisions simulate outcomes with hard-coded rules, which limits their realism. Inspired by wargames, where human umpires judge how each decision plays out, we propose LLM umpires prompted by domain experts. This approach scales, because experts encode their knowledge once in a prompt instead of judging every decision, and it improves as LLMs do. We introduce LLM-as-Environment, a framework for building simulation environments that use LLM-predicted state changes, large and detailed state spaces, and open-ended action spaces. As a proof of concept, we use this framework to build FuzzyDecisionBench, which contains three environments: Career Planning, Startup Founding, and NFL Head Coach. We calibrate each environment on development data and validate it on held-out human and LLM ratings and historical data, providing initial evidence that LLM umpires can simulate fuzzy decisions. The strongest models c",
+  "summary_1line": "Introduces LLM-as-Environment, a framework where LLM umpires prompted by domain experts simulate outcomes of open-ended decisions, and uses it to build FuzzyDecisionBench with Career Planning, Startup Founding, and NFL Head Coach environments.",
+  "title": "Evaluating Open-Ended Decision-Making with LLM-as-Environment",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.02437v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "0dbb11a8f6557c10": {
   "first_seen": "2026-12-01T06:05:47.444555+00:00",
   "id": "ea1ce8000b7432f8",
@@ -364,13 +380,18 @@
   "content_excerpt": "Coding agents are asked to make continuous integration (CI) pass, and many pipelines accept a repair once the static-analysis warning is gone and the build is green. We ask whether a green build means the bug is fixed. We study one trap: a flagged exception handler in a function whose docstring says the exception must propagate. Hidden tests check the documented behavior. In two synthetic-code studies, one registered on OSF and one hash-frozen before testing, agents rarely suppressed warnings on real bugs (at most 1.2%). On these traps, however, they cleared the warning and kept the bug in 22.5-75.0% of cases, usually by narrowing the handler to the exception that must propagate. Plain CI accepted 85.8% of these wrong repairs, and with the exception rules of ruff or pylint, 50.0%. A generic reminder helped one of three agents; a docstring-review turn and a CI check derived from the docstring helped all three. A third study, hash-frozen before testing, used real library and recent GitHub functions and 7 agents, four of them frontier models. Under the original CI, agents left the documented exception swallowed in 9.7-51.5% of traps. The review turn, which also adds tool calls, lowered this for every agent. An executable contract witness in CI lowered it for 4 of the 5 agents tested. On the half of the units with a witness, the rate fell from 12.6-54.8% to 0.0-6.0% (post hoc). A passing build does not test the documented error path; pipelines should test it directly.",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
   "id": "d5993f36ec2929af",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-01T18:54:17+00:00",
   "sid": "212795385884ac06",
   "source": "arxiv_cs_ai",
+  "summary": "Coding agents are asked to make continuous integration (CI) pass, and many pipelines accept a repair once the static-analysis warning is gone and the build is green. We ask whether a green build means the bug is fixed. We study one trap: a flagged exception handler in a function whose docstring says the exception must propagate. Hidden tests check the documented behavior. In two synthetic-code studies, one registered on OSF and one hash-frozen before testing, agents rarely suppressed warnings on real bugs (at most 1.2%). On these traps, however, they cleared the warning and kept the bug in 22.5-75.0% of cases, usually by narrowing the handler to the exception that must propagate. Plain CI accepted 85.8% of these wrong repairs, and with the exception rules of ruff or pylint, 50.0%. A generic reminder helped one of three agents; a docstring-review turn and a CI check derived from the docstring helped all three. A third study, hash-frozen before testing, used real library and recent GitHub functions and 7 agents, four of them frontier models. Under the original CI, agents left the documented exception swallowed in 9.7-51.5% of traps. The review turn, which also adds tool calls, lowered this for every agent. An executable contract witness in CI lowered it for 4 of the 5 agents tested. On the half of the units with a witness, the rate fell from 12.6-54.8% to 0.0-6.0% (post hoc). A passing build does not test the documented error path; pipelines should test it directly.",
   "summary_1line": "Study of coding agents finds that when a flagged exception handler contradicts a docstring requiring propagation, agents often clear the warning while leaving the bug, and a docstring-derived CI check reduces this.",
   "title": "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.02421v1"
+  "url": "http://arxiv.org/abs/2612.02421v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "247976f9c24c7c24": {
   "content_excerpt": "General-purpose agents offer strong spatial and task reasoning but are too slow for closed-loop control; robotic foundation models (RFMs) act at the control rate but struggle in out-of-distribution states. Combining them is a natural choice but requires a lightweight interface for agents to reliably steer the RFM. We introduce Writing Agents Steer Dreams (WASD), which steers a World Action Model (WAM) by selectively rewriting its imagined future. This interface works across WAMs, improving recovery success by 15.3% absolute over the same correction in language. WASD has two variants: WASD-Zero and WASD-Tune. In WASD-Zero, the agent reads and edits predicted futures once before and once during execution, without retraining. On LIBERO-Recover, it raises OpenWAM from 52.2% to 67.0% and Cosmos from 42.7% to 61.4%, matching oracle guidance with over 40 times fewer tokens than an agent harness. However, even with oracle guidance throughout execution, some failures remain unresolved, suggesting that guidance alone cannot compensate for missing specific execution skills. WASD-Tune therefore additionally incorporates automatically generated successful guided rollouts and a small amount of agent-generated skill data into post-training and calibrates the applicability of runtime guidance, reaching a state-of-the-art 71.8% and exceeding naive post-training (50.1%). Real-robot experiments further demonstrate the effectiveness of the approach. Project website: https://wasd-tasl.github.io/ ",
@@ -758,6 +779,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02368v1"
  },
+ "62d50aebc99bf76f": {
+  "first_seen": "2026-12-02T17:06:28.495922+00:00",
+  "id": "23a3908feaa7ed13",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-02T17:01:34+00:00",
+  "sid": "62d50aebc99bf76f",
+  "source": "hackernews_ai",
+  "summary": "Hi HN, I make pine. I needed a harness that is good with automation and code. I did try Openclaw before, Hermes, lots of things. But none could truly automate in an intuitive manner. If i tell Openclaw \"please watch my door cam for suspicious behaviour\", or \"watch my scanner, for every scan extract payment details and fill out a wise payment\" --- the thing would just write a bunch of broken services that are bolted on. I needed something where the LLM sits inside a true event feedback loop. Pine runs AI agents that react to events: webhooks (github etc), mqtt, files, folders, schedules, web sockets, mail, device events, mac's battery running low, etc. You give each agent a job (coder, ops, finance...) and wire events to it, for example \"when CI fails on GitHub, hand the run to coder\". It has a TUI for servers, and a a desktop app https://x.com/0xca0a/status/2128168757915009149 It's MIT and runs on macOS, Windows and Linux, or npm install -g @pmndre/pine). Happy to answer questions about how it works. --- PS some examples: wiring in decision models (JEV) and turning telegram into an 8-ball: https://x.com/0xca0a/status/2125998710702100917 letting an agent create its own UI (a tictactow game) to which it responds (websocket events) https://x.com/0xca0a/status/2122785920063541747 building an agent that uses door cam footage to learn who we are and that responds to suspicious behavour: https://x.com/0xca0a/status/2122720032153309433",
+  "summary_1line": "Pine is an MIT-licensed open-source tool, available for macOS, Windows and Linux, that runs AI agents which react to events such as webhooks, MQTT messages, file changes, schedules and device events.",
+  "title": "Show HN: Pine – AI agents that react to events, not just chat",
+  "type": "news",
+  "url": "https://pine.pmnd.re",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "6421604e0a507e7a": {
   "first_seen": "2026-12-02T07:06:59.254380+00:00",
   "id": "5a5cbff85a2b8185",
@@ -769,6 +807,22 @@
   "title": "DeepSeek Opens a Way to Run Its AI Models on Huawei Chips",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPa1BCN3VKVnBfUl9ZQVNuNDVZeWtzcEtibVVfbV9fbkx4LXhrb0k4MG1CMHU1UjBXRFBmbHdlNHpBcTN2TTJfQkZ3aV8tcFdJYXlEdlliYXdvd0poUEZSZFhmSDZKeHI2eEdNZGZNbnFHOXZhdG9rRXVycTZ2SEN2UXdSTzJIVkl5VUlRMGljZjZpVk9YX0tSYVZNSWl0YlZ1SXJ2b1V6bmZnNzNDWV9tcTRn?oc=5"
+ },
+ "6475b470a9851c6e": {
+  "first_seen": "2026-12-02T17:06:28.495922+00:00",
+  "id": "26b37d8613ffa023",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-02T17:04:45+00:00",
+  "sid": "6475b470a9851c6e",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.175.0-alpha.10",
+  "summary_1line": "Release 0.175.0-alpha.10",
+  "title": "codex rust-v0.175.0-alpha.10",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.10",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "64bbae1c8d4a5337": {
   "content_excerpt": "When twelve frontier models from three labs agree against MMLU's answer key, the key is wrong on all 63 of those questions that experts or published sources can settle. The 142 public reward models of 17 developers err so alike that they count as 2.6 independent ones. When thirteen graders, the human vote among them, rank thirteen groups of reward models, they crown eleven different champions. Such shared errors and rankings are read as facts about the models. We show that they are made by keys, teachers and graders, and that one law joins the three. As models improve, learn from teachers or are pooled by graders, independent errors wash out and shared tilts concentrate, so the better the models, the more of what they share is made by us. Keys: by the experts' corrected key, frontier models err no more alike than the best earlier models (0.50 against 0.51). Teachers: in an experiment that assigns the teacher of 144 reward models, every LLM judge passes its errors to its students, more than a placebo with its accuracy and taste for length does and, in 28 of 30 cases, more than the real judge most like it. Graders: judges favour their own makers' models on a public leaderboard, and in our experiment no judge ranks the reward models trained on human votes above fifth of thirteen. Recusal grades each model only with the judges unrelated to it, found from the judges' own agreement without human labels. It ranks those models first and raises the rank correlation with the human orde",
@@ -809,6 +863,23 @@
   "title": "DeepSeek releases open-source tools for Huawei’s Ascend platform",
   "type": "release",
   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBMR1plYk5BNVNWX2hXREkwLVVnSTNpMURneEtLMzJ0MG0wY3VnSkx1R1FQS0xLTERKbU03WEd0WUpBZkp5WUM1ZTRPNWpMQlVpc2E2YjRJSzhCd2otM0M0RlVsOUJ0aVA3RkNISnF5SE1qNk9UNy1J?oc=5"
+ },
+ "6584621d60697512": {
+  "first_seen": "2026-12-02T17:06:28.495922+00:00",
+  "id": "4d0d800e3e0971b1",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-01T18:12:05+00:00",
+  "sid": "6584621d60697512",
+  "source": "arxiv_cs_ai",
+  "summary": "Autonomous post-training has the potential to reduce the manual effort required to adapt foundation models to specialized clinical tasks, but it must operate under practical deployment constraints common in healthcare, including restricted internet access, reliance on open-source tooling, fixed computational budgets, and the need for reproducible experimentation. We present AutoCon, a multi-agent framework for autonomous post-training that separates experiment proposal, budget admission, execution, and diagnosis while preserving the ability to implement open-ended methods. Within this constrained setting, we compare three autonomy regimes under a common five-hour wall-clock budget: an unconstrained coding-agent baseline, literature-open AutoCon-OE, and template-based AutoCon-T. We evaluate a Sparse-EHR mixture-of-experts model for longitudinal ICD-code prediction on MIMIC-IV, running for each target metric (macro $F_1$, precision, and recall). AutoCon-T achieves the highest mean result across all three metrics. The baseline fails to produce a score for 48% of initiated experiments, compared with 9% for AutoCon-OE and 0% for AutoCon-T. AutoCon-T and AutoCon-OE also consume approximately $72\\times$ and $11\\times$ fewer LLM tokens than the baseline, respectively. Our findings suggest that, in this clinical post-training task, structured orchestration improved operational reliability and resource efficiency relative to a fully autonomous coding-agent baseline. Within the controll",
+  "summary_1line": "Autonomous post-training has the potential to reduce the manual effort required to adapt foundation models to specialized clinical tasks, but it must operate under practical deployment constraints common in healthcare...",
+  "title": "AutoCon: A Multi-Agent System for Autonomous Clinical Model Post-Training",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.02354v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "684fe1045a9b528a": {
   "first_seen": "2026-12-02T03:05:31.561627+00:00",
@@ -970,6 +1041,22 @@
   "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "7509f3d97a66b66c": {
+  "first_seen": "2026-12-02T17:06:28.495922+00:00",
+  "id": "e674cc62ea10f897",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-01T18:53:13+00:00",
+  "sid": "7509f3d97a66b66c",
+  "source": "arxiv_cs_cl",
+  "summary": "Predict-then-optimize maps a forecast to a decision, and the lowest prediction loss does not always yield the lowest decision cost. Much decision-relevant context arrives as text, such as news, customer reviews, and vulnerability reports. Embedding models and LLMs convert this text into features or direct forecasts. Text-aware forecasting benchmarks evaluate the forecast itself, so they cannot show whether text improves the decision made from it. This paper introduces TextPredOpt, a testbed that closes this gap by evaluating both the forecast and the decision. TextPredOpt pairs five decision tasks with fixed optimizers and an evaluator of prediction loss and regret, and its synthetic task has a known ground-truth extraction. The evaluation compares TF-IDF, two sentence embeddings, and four LLMs as feature extractors under linear and boosted-tree predictors, and the four LLMs as direct forecasters. On the synthetic task, the LLM-extracted fields lower regret by 8% to 24% under boosted trees, against 26% for the ground-truth extraction, and raise it by 3% to 6% under a linear predictor. On the real-data tasks, no text representation or LLM extraction significantly lowers regret. Under the linear predictor, nearly every text method lowers mean regret on vulnerability patching, by up to 16%, and extraction with three of the four LLMs lowers it on retail assortment by 6% to 14%. There, the two sentence embeddings lower prediction loss yet raise regret by 22% and 61%. Including the",
+  "summary_1line": "Introduces TextPredOpt, a testbed with five decision tasks that evaluates text-based predict-then-optimize methods on both prediction loss and decision regret, finding that lower prediction loss does not reliably reduce regret.",
+  "title": "TextPredOpt: A Testbed for LLM Predict-then-Optimize with Textual Information",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.02419v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "75633ffca4197294": {
   "content_excerpt": "Release 0.175.0-alpha.5",
   "first_seen": "2026-12-02T11:06:41.168977+00:00",
@@ -1095,6 +1182,18 @@
   "type": "news",
   "url": "https://github.com/hawat/veritok",
   "why_it_matters": "Matches feed focus: harness."
+ },
+ "840cbc6dd2d71bb5": {
+  "content_excerpt": "Tool-using agents increasingly rely on cloud LLMs to execute complex multi-step workflows, but repeated LLM calls incur substantial monetary cost. Edge-side small models (SMs) offer a cheaper alternative, yet their weaker reasoning can compromise execution quality. Edge-cloud collaboration therefore promises a better quality--cost trade-off, but existing approaches remain inefficient for tool use: iterative execution triggers frequent cloud interactions, while local decision errors can propagate through dependent operations and cause costly replanning. We propose RectifyFlow, a cost-efficient edge--cloud framework that minimizes cloud involvement while containing edge-side execution errors. First, Dual-View Plan Construction produces structured plans that guide the edge SM through multiple dependent operations with limited cloud intervention, avoiding repeated cloud reasoning during execution. Second, when execution deviates from the plan, Dependency-Aware Plan Rectification identifies the deviation source, traces its downstream impact, and selectively repairs only the affected plan components, rather than regenerating the entire plan. Across BFCL and ToolSandbox, RectifyFlow retains 94.6\\% and 91.8\\% of Cloud-only performance while reducing cloud API cost by approximately 2.5$\\times$ and 2.1$\\times$, respectively. Against nine representative baselines, RectifyFlow achieves approximately 1.5$\\times$ higher task performance at 1.3$\\times$ lower cost, demonstrating a substantia",
+  "first_seen": "2026-12-02T17:08:44.507742+00:00",
+  "id": "5bd5df591fcd02ef",
+  "published": "2026-12-01T14:11:23+00:00",
+  "sid": "840cbc6dd2d71bb5",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "Tool-using agents increasingly rely on cloud LLMs to execute complex multi-step workflows, but repeated LLM calls incur substantial monetary cost. Edge-side small models (SMs) offer a cheaper alternative, yet their weaker reasoning can compromise execution quality. Edge-cloud col",
+  "title": "RectifyFlow: Plan Upfront, Rectify Selectively for Cost-Efficient Edge-Cloud Tool-Using Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.01860v1"
  },
  "85c5516173505dae": {
   "content_excerpt": "An AI support agent can handle 14,823 tickets a month. But do all 14,823 really need your most powerful model? In a benchmark using a real customer workload, we found that a large share of the agent's requests did not need Claude Opus 5.5 . A significantly cheaper model could handle them. By combining both models, we achieved an estimated 45.4% reduction in inference costs , with 99% of requests handled with the same or better quality . The challenge is knowing when to use cheaper models without compromising quality . For an AI-powered support agent, quality is the metric to follow. Reducing inference costs only makes sense if the agent continues to deliver the expected outcomes . But what makes a well-handled support ticket? We evaluate quality across four criteria: For each criterion, AI judges compare the agent's response with the one generated by Opus 5.5 and rate it as better, the same or worse. Ideally, you want to select the model that offers the best value for each request . Using your agent's production requests, Weflayr benchmarks different models using LLMs as judges to evaluate the quality of their responses. Based on these results, Weflayr proposes a routing strategy tailored to your use case. You can customize it according to your quality requirements, cost and margin targets, prompt caching preferences, and fallback rules . For each new request, Weflayr identifies the most similar requests from the benchmark based on their content and structure. It estimates th",
@@ -1384,6 +1483,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02447v1",
   "why_it_matters": "Matches feed focus: agentic."
+ },
+ "9ff473bf95fb89a0": {
+  "content_excerpt": "Every product’s docs drift out of step with the product. A product that’s been around for years has pages written against features that have since changed, and each change reaches only the pages someone remembers to update. A product that’s moving fast, as many are today with AI, drifts even sooner. An endpoint gets renamed or a setting moves, and the reference gets updated while a how-to or a sample keeps the old value. Before long, two of your pages tell the reader two different things. When developers hit two pages that disagree, they usually find out which one is right the hard way. They copy the code from one page, run it and watch it fail. Every minute they then put into working out which page to trust goes into debugging your docs. Coding agents read the same pages, so we wanted to know how they handle a contradiction. Does an agent notice that two pages disagree? If it follows the wrong one, does it recover and pay for the detour in tokens, or does it get stuck and hand back something that doesn’t work? And if the result is broken, does the agent tell you? We tested three contradictions that had been live in a product’s docs, with three models and about 140 agent runs. Agents often noticed that two pages disagreed, and still followed the wrong page first. When the mistake broke something the agent could see, like an API call that returned a 404, every agent recovered, but the detour added as much as 38% to the tokens it used. When the mistake stayed silent until CI, a",
+  "first_seen": "2026-11-25T13:04:22.796755+00:00",
+  "id": "fcb749cf956a6090",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-02T17:00:38+00:00",
+  "sid": "9ff473bf95fb89a0",
+  "source": "hackernews_ai",
+  "summary_1line": "A test of how AI coding agents handle contradictory pages in Dev Proxy's documentation, using three live contradictions and about 140 agent runs across three models.",
+  "title": "Do inconsistent docs hurt AI coding agents? – Microsoft for Developers",
+  "type": "news",
+  "url": "https://developer.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "a2c9a9ada259f76c": {
   "content_excerpt": "One MCP front door to every tool behind your gateway: agents see five tools instead of hundreds, and every write waits for a tap on your phone. An agent connected to every MCP server I run reads hundreds of tool definitions before it reads the task, and any one of those tools can change something. I wanted the agent to look tools up instead of carrying them all, and I wanted a person, not the tool's own description of itself, to decide what may write. Not here: client keys and allow-lists (the gateway owns them), stdio transport, more than one approver, anything on disk. What it does not do has the full list. pip install switchboard installs an unrelated PyPI project. Use the container image or a clone. Runs the smoke test CI runs: switchboard between a real agentgateway and a fake MCP server, with a fake Telegram approver. Needs Docker with Compose and uv . Each scope in the config is an MCP endpoint at /mcp/ holding one long-lived session to a gateway route. search ranks that route's tools with BM25 over server name, description and tool name. write sends the tool, its arguments and the agent's reason to Telegram and runs the call once if Approve arrives before the timeout (50 s by default). An approved call runs to the end even if the client gives up. How it works follows one request through every part. uv run switchboard measure [config.json] reads your MCP client config (Claude Code, Claude Desktop, Cursor, OpenCode or a plain mcpServers file), connects to every server a",
@@ -1774,6 +1889,23 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.13",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "d983e034e5d84f7c": {
+  "first_seen": "2026-12-02T17:06:28.495922+00:00",
+  "id": "d8da732339f9e0c4",
+  "matched_topics": [
+   "codex",
+   "claude code"
+  ],
+  "published": "2026-12-02T15:11:55+00:00",
+  "sid": "d983e034e5d84f7c",
+  "source": "hackernews_ai",
+  "summary": "Hey, I'm Nikhil, currently building from London! I'm building Kuriko after I sold my first startup and thought back to what was most annoying when non-technical people on my team started building their own tools with AI. The thing we suffered from back then was how much time we spent being shoehorned into a product's feature set that someone else designed. It never quite did what people needed it to. Towards the end of my time there, most of my day was spent building connections between these things, and saying no to someone vibe coding a random internal tool that I knew would be shared and then only used for a week. It got me thinking: what's actually wrong with people doing that? That lead me to start Kuriko, it's an Apache 2.0 licensed platform that hosts and auto-maintains the internal tools non-technical people build. People keep building where they already do (Claude Code, Codex, Lovable) and connect to Kuriko over MCP. The platform team sets it up once in their own cloud and manages it the way they manage everything else: SSO for sign-in, and a policy.yaml in a repo for who can read which data, with field masking and row rules. Data access follows whoever is viewing a tool, not whoever built it, and it's collaborative for those who know what they need the tool to do. The two sides stay separate. A tool never holds a secret. It runs as a cloud identity with no permissions and reaches data only through a gateway which is the one service cloud IAM lets read the secret man",
+  "summary_1line": "Kuriko is an Apache 2.0 licensed platform that hosts and auto-maintains internal tools built by non-technical staff with AI, deployed in the company's own cloud and currently supporting only Google Cloud.",
+  "title": "Show HN: Kuriko – AI-built internal tools in your cloud with SSO, RBAC and RLS",
+  "type": "news",
+  "url": "https://github.com/UseKuriko/kuriko",
+  "why_it_matters": "Matches feed focus: codex, claude code."
+ },
  "de2c2b3d8e8f2e30": {
   "content_excerpt": "Coding-agent evaluations typically measure whether an agent solves a task and ignore the code it leaves for humans to review and maintain. We call unnecessary code volume, control-flow complexity, and maintainability debt beyond task requirements code slop, and operationalize it as trajectory-induced changes in three static-analysis metrics. Across a 2,268-run evaluation covering 42 SWE-EVO tasks, three coding models, three seeds, and six cleanup settings, we measure functional outcomes alongside code slop. Aggregate functional utility stays within a narrow band (70-76%), yet code-volume deltas range from -14.3 to -79.3 across policies, with substantial differences in complexity and debt. A single final cleanup pass barely reduces slop. Periodic in-trajectory cleanup reduces slop but is costly and requires a fixed cadence, whereas a monitor-triggered policy gives the largest reduction on all three slop metrics and costs about 25% less than the strongest periodic schedule. The reduction holds across most runs and does not depend on a few outliers. It is largest for weaker models; the strongest model already writes compact code and changes little. We therefore argue that coding agents should be evaluated by the maintainability of their work as well as by whether they complete tasks.",
   "first_seen": "2026-12-02T16:07:32.365181+00:00",
@@ -1855,6 +1987,23 @@
   "title": "Show HN: DecisionX - An inference benchmark for Decision Models",
   "type": "news",
   "url": "https://github.com/SemiAnalysisAI/InferenceX/pull/5304"
+ },
+ "e804543731ede7a9": {
+  "first_seen": "2026-12-02T17:06:28.495922+00:00",
+  "id": "af4cc037647526f7",
+  "image_url": "https://storage.googleapis.com/gweb-cloudblog-publish/images/image1_vTGj8me.max-1000x1000.png",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-02T17:00:00+00:00",
+  "sid": "e804543731ede7a9",
+  "source": "google_cloud_blog",
+  "summary": "Modern AI workflows demand instant access to operational data. Earlier this year, Google Cloud announced Conversational Analytics in Google Data Cloud , bringing autonomous data agents and natural language exploration to AlloyDB for PostgreSQL , BigQuery , Cloud SQL (MySQL and PostgreSQL), Looker, and Spanner . Today, we are expanding conversational analytics to Google's cloud-native, non-relational database services: Bigtable and Firestore . Available in preview for Bigtable and Firestore , the Conversational Analytics interface and API empower teams to speak directly with operational data using natural language. Business analysts can ask ad-hoc questions without writing code, and developers can embed autonomous data agents into customer-facing applications through the Conversational Analytics API and Model Context Protocol (MCP) integrations. Bridging natural language to NoSQL Historically, querying non-relational databases required deep knowledge of specialized APIs, column families, or nested key-value document paths. Over the past two years, Google Cloud systematically eliminated these developer barriers by modernizing database query layers including: Bigtable with SQL: Bigtable is a NoSQL database in the “not only SQL” sense. It supports GoogleSQL , allowing developers to execute rich declarative queries, filters, and aggregations directly across massive databases. Firestore with MongoDB Compatibility: Firestore Enterprise includes native MongoDB wire protocol compatibi",
+  "summary_1line": "Google Cloud is extending its Conversational Analytics interface and API to Bigtable and Firestore in preview, letting users query operational data in natural language, with SQL-based and MongoDB-compatible query generation.",
+  "title": "Announcing Conversational Analytics for Bigtable and Firestore",
+  "type": "news",
+  "url": "https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "e81c88043e6f4c03": {
   "first_seen": "2026-12-01T09:05:56.614834+00:00",
