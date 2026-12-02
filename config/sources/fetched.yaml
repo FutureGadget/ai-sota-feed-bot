@@ -123,10 +123,24 @@ sources:
   - name: claude_blog
     type: sitemap
     url: "https://claude.com/sitemap.xml"
-    include_prefixes:
-      - "https://claude.com/blog/"
+    # The Claude blog moved to /resources/articles/ in Oct 2026: /blog/* now
+    # redirects there and the sitemap lists no /blog/ URLs, so the old prefix
+    # collected 0 items a run while health still reported success.
+    # A pattern, not a prefix: the index page also links
+    # /resources/articles/rss.xml, and pattern-only matches must carry a real
+    # page date, so an undated page is skipped instead of stamped "now".
+    include_patterns:
+      - '^https://claude\.com/resources/articles/[A-Za-z0-9-]+$'
+    # The articles RSS (/resources/articles/rss.xml) lags launches by days and
+    # carries no descriptions; the index page links new posts immediately.
+    index_pages:
+      - "https://claude.com/resources/articles"
     extract_published_from_page: true
     page_meta_cache_ttl_hours: 24
+    # The sitemap has no lastmod, so ~300 article dates are backfilled into the
+    # meta cache. Index-page URLs are fetched first, so the cap spreads the
+    # backfill over a few runs without delaying new posts.
+    page_meta_fetch_budget: 75
   - name: claude_dev_blog
     type: rss
     url: "https://claude.dev/rss.xml"
