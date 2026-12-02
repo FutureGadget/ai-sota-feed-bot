@@ -3522,3 +3522,18 @@ content artifacts stay valid either way.
 - **Rationale:** One delivery model for every language, no rollback path to
   keep working, and a segment slot freed on the free plan.
 
+
+## 2026-12-03 - x-watch reads cut-off posts from their own page
+
+- **Decision:** The x-watch timeline snippet lists kept posts that X shows with
+  a "show more" link (`tweet-text-show-more-link`). After the timeline, the
+  routine opens each listed post's own URL and saves the full text from there.
+- **Context:** The profile timeline cuts long posts off mid-sentence, so the
+  judge and the feed saw half a post (for example two of the 2026-12-02 posts
+  from @thorstenball and two from @HamelHusain).
+- **Rationale:** Opening the post's page is plain navigation, which keeps the
+  skill's rule against clicking anything inside a post. It costs one page load
+  per long post.
+- **Impact:** Only `.agents/skills/x-watch/SKILL.md` changes; the file format
+  and `x_watch.py` are unchanged (merge already replaces a post by URL).
+- **Rollback:** Revert the SKILL.md change; posts go back to timeline text.
