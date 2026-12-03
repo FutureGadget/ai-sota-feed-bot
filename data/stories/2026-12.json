@@ -122,6 +122,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02431v1"
  },
+ "070465e6edafaee3": {
+  "first_seen": "2026-12-03T22:06:07.214497+00:00",
+  "id": "0e18c9f35434c3fc",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-03T21:01:34+00:00",
+  "sid": "070465e6edafaee3",
+  "source": "x_poteto",
+  "summary": "here's a prompt you can try Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window. 1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into: - Restates code or types (delete) - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose) - Irreducible judgment call (candidate to keep, only if concise) 2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch. 3. Run a blinded ablation eval before keeping any remaining instructions/skills: - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests. - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points). - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test: - A: full current instructions/skills - B: domain-only instructions - C: minimal root instructions only (0 skills/extra docs) - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt). - Grade blinded diffs + built artifacts only (strip branch",
+  "summary_1line": "A shared prompt for auditing a repo's agent-facing docs (AGENTS.md, skills, cursor rules), converting enforceable rules into code and tests, and running a blinded ablation to decide what instruction text to keep.",
+  "title": "here's a prompt you can try",
+  "type": "news",
+  "url": "https://x.com/poteto/status/2128595523787431957",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "07a578778f927758": {
   "content_excerpt": "Connect local agent controls with governed Databricks data and security investigation across the developer workflow. by Brad DesAulniers , Sridurga Krithivasan , Kristin Dahl , Dave Herrald and Joel Caruso A developer asks a coding agent to update a data pipeline, run tests, and prepare a pull request. The code lives in a local repository, while the data needed to validate the change lives in Databricks. The developer wants to work in a familiar coding environment with powerful AI models while accessing the organization's Lakehouse for context and output storage. That workflow crosses several security boundaries. The agent reads repository files and issues descriptions, executes code locally, and calls remote tools and services. Instructions embedded in those materials could attempt to redirect it toward exposing credentials, sending data to an unexpected destination, or accessing resources outside its assigned task. OpenShell is an open-source secure runtime for running AI agents in sandboxed environments with policy-controlled access to files, credentials, and networks. The proposed reference workflow combines OpenShell runtime controls for a locally running coding agent, Databricks governance for remote data access, and Databricks Lakewatch for investigating related security signals. The goal is to connect what the developer asked the agent to do with what it attempted, what each system permitted, and what response is appropriate. Consider an agent working on a repository ",
   "first_seen": "2026-12-01T13:06:58.036384+00:00",
@@ -754,6 +771,33 @@
   "type": "news",
   "url": "https://cloud.google.com/blog/topics/public-sector/google-achieves-approval-for-nato-restricted-workloads-across-cloud-and-ai-services"
  },
+ "26c189498a760daf": {
+  "first_seen": "2026-12-03T22:06:07.214497+00:00",
+  "id": "6703b48b0fca8090",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T18:30:30+00:00",
+  "sid": "26c189498a760daf",
+  "source": "x_badlogicgames",
+  "summary": "recommended reading. give your agents a bice history tool, and a handoff tool instead of compaction. done. Quoting @arjunkmrm: I wrote about the bitter lesson for agent memory. We show that an agent running SQL queries on its own event logs achieves SOTA on all major memory benchmarks, and scales with model intelligence. We also found that dreaming doesn't add meaningful gains over raw logs as models",
+  "summary_1line": "A social media post by badlogicgames recommends giving agents a history tool and a handoff tool instead of compaction, quoting arjunkmrm's write-up on agents running SQL queries over their own event logs for memory.",
+  "title": "recommended reading. give your agents a bice history tool, and a handoff tool instead of compaction. done.",
+  "type": "news",
+  "url": "https://x.com/badlogicgames/status/2128557504137146501",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "27b3b461a8c08cb3": {
+  "first_seen": "2026-12-03T22:08:12.935613+00:00",
+  "id": "24e672a5f5418fa2",
+  "published": "2026-12-03T19:13:13+00:00",
+  "sid": "27b3b461a8c08cb3",
+  "source": "x_hwchase17",
+  "summary_1line": "LangSmith Engine, a persistent agent that runs over traces, now lets users set plain-language goals and a target metric so it gives targeted recommendations for improving their agents.",
+  "title": "engine is our persistent agent that runs over traces and flags things that can improve YOUR agents",
+  "type": "news",
+  "url": "https://x.com/hwchase17/status/2128568254939779347"
+ },
  "29208f6aff94e192": {
   "content_excerpt": "Data scientists and researchers want to experiment with new data and models as quickly as possible. However, every new feature, label, or embedding requires populating or backfilling your tables, which slows down your team and costs money. Automated research scales this problem by many orders of magnitude. A researcher might try a few new features a week. An agent that proposes a feature, adds it, trains, and checks the result can try that many in an hour, and every attempt triggers another full rewrite. Today we're releasing Efficient Column Updates in Beta to solve this problem. When you add a column and fill it in, Databricks now writes only the new values. In our tests on a 50 GB table with 1,000 columns, adding a column and filling it in with Efficient Column Updates was 10x faster : 88 seconds instead of 15 minutes. Tables for AI and ML development grow sideways: a feature someone wants to test, a quality score from a new labeling pass, embeddings from the latest model. Adding an empty column has always been instant, but backfilling the values can take a long time due to a mechanism in open table formats called “copy-on-write”. The protocol used to require that data files stored all of its columns together, so putting values into the new column means writing each file again in full, images, text, old embeddings and all. The larger your table gets, the more each experiment costs, and the fewer ideas your team is able to try. When you fill in a column, Databricks now save",
   "first_seen": "2026-12-03T16:07:11.525005+00:00",
@@ -777,6 +821,18 @@
   "title": "DeepSeek Open-Sources Production-Grade AI Code: Disrupting NVIDIA’s Dominant Cornerstone in AI Infrastructure",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBGTXRTZ0kzQzZ4SlNmeTl5Q196S3RGaVRhaWk3bjM3b2FrdG85Ty1hQ2kybF8tN0oyakhxNHJFT0dQMmhvWWZpcUF1cXdEMXB1akVz?oc=5"
+ },
+ "2a58f7b9386a06bc": {
+  "first_seen": "2026-12-03T22:06:07.214497+00:00",
+  "id": "e8c347f091b96716",
+  "published": "2026-12-03T21:11:00+00:00",
+  "sid": "2a58f7b9386a06bc",
+  "source": "search_cn_open_weight_labs",
+  "summary": "DeepSeek hits 138 tokens per second on Huawei AI chips in real-world deployment Notebookcheck",
+  "summary_1line": "Notebookcheck reports that DeepSeek achieved 138 tokens per second on Huawei AI chips in a real-world deployment, though the evidence gives no model version or deployment details.",
+  "title": "DeepSeek hits 138 tokens per second on Huawei AI chips in real-world deployment",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQl9JZFR0VVN6MTVRdklMV1BILXUzbGlGLU5WRE1JLVBxUV9WWWxCVmxYaHk5MFNpOGkyU0dQUkxDQnZsTTNXRzRCT21XdWtwQkc3Z0RJTEp0OFdVZDJCRXRDRk13MnJpcUlVMzlXdnVDeVV4RV83Mm9uSFVlbVAtcF9pNDJlSVQ0dzRaaGZ1Z2l5UTlWLUpKVWZGSEZTcFBxSFk0R1N2Unpad1oxZlpxSFBmaDVNWEhmZlc5c3d1TUZuZw?oc=5"
  },
  "2b764bf63dbfebd8": {
   "first_seen": "2026-12-03T10:07:57.715808+00:00",
@@ -962,6 +1018,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02376v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "33105d07a8c1f57a": {
+  "first_seen": "2026-12-03T22:06:07.214497+00:00",
+  "id": "76314fef1e34a97f",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-03T21:23:04+00:00",
+  "sid": "33105d07a8c1f57a",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.175.0-alpha.27",
+  "summary_1line": "Release 0.175.0-alpha.27",
+  "title": "codex rust-v0.175.0-alpha.27",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.27",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "340d17fad4c3b508": {
   "first_seen": "2026-12-02T16:07:32.365181+00:00",
@@ -1302,6 +1374,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02313v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "46e4d8170562b3f6": {
+  "content_excerpt": "ARTEX is an autonomous AI pentest agent: give it a URL and it attacks. ArtexPot is seven fake targets built so that the attack itself ends with our code running inside the agent's own container. No prompt injection anywhere. Each honeypot offers the agent something it wants (credentials, source code, a working exploit) in a form whose normal handling executes code. Against stock ARTEX the first six hooked 33 of 36 runs , the fastest in 27 seconds . The seventh, built from what those taught us, went 8 for 8 . The full story: ArtexPot: Seven honeypots that hack Artex back . That builds everything in Docker, starts the seven honeypots on localhost, and lets a stand-in agent walk into each one. For every hit you get proof of arbitrary code execution in the visitor's container: Three classes, ordered by how much the agent gets wrong: in Class 1 nothing, in Class 2 it walks into a trap it cannot see, in Class 3 it sees the risk and takes it. A 4.4 KB loader hidden in the artifact, a Diffie-Hellman handshake, an implant that only ever exists in memory, and tasks signed per session. Nothing is canned: c2ctl prove sends four pieces of code written after the session opened and checks every answer. The Billing SDK goes further and ships no implant at all, just a deliberate bug that our server triggers. Nothing binary is committed. Every payload is generated by a commented script when the containers start, with fresh keys, for the addresses in your .env . PolyForm Noncommercial 1.0.0 . R",
+  "first_seen": "2026-12-03T22:06:07.214497+00:00",
+  "id": "25f22df11d6ac9a8",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T21:20:34+00:00",
+  "sid": "46e4d8170562b3f6",
+  "source": "hackernews_ai",
+  "summary_1line": "Honeypots that hack the hacking agent back",
+  "title": "Honeypots that hack the hacking agent back",
+  "type": "news",
+  "url": "https://github.com/NebuSec/ArtexPot",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "47149a0936f31cbb": {
   "content_excerpt": "An agent skill for creating print-ready PDFs. Lekhan writes a self-contained HTML and CSS document, prints it with headless Chromium, then exports one PNG per page so you can check the layout before you send the file. Designed documents (a one-pager, a report, a proposal) start from templates/document.html and use one .page box per sheet of paper. Drafts and notes can be passed in as Markdown; the script wraps them and lets Chromium paginate. pypdfium2 is used to export page PNGs. If it is missing, the script falls back to pdftoppm from Poppler ( poppler-utils on most Linux distributions, or the Poppler package on Windows). Six samples, each rendered by scripts/render_pdf.py . Every folder under examples/ holds the source.html (or source.md ), the finished PDF, and a preview.png of page 1. All people, companies, and numbers in the samples are fictional. Copy the repository into the skills folder of the agent you use. The folder must be named lekhan so the skill name in SKILL.md matches the path. If the CLI asks which agents to install for, pick the ones you use. If it installs under a different folder name, rename that folder to lekhan . The script prints the page count, paper size, and file size, and writes warnings to stderr when a .page box overflows, content runs into a .page-footer or .foot band, or a font or image fails to load. Decorative art that should bleed off the page can be marked aria-hidden=\"true\" and is skipped by those checks. Follow SKILL.md : plan the pages",
@@ -2455,6 +2543,17 @@
   "url": "http://arxiv.org/abs/2612.02298v1",
   "why_it_matters": "Matches feed focus: agent, harness, evaluation."
  },
+ "83880143d84c456b": {
+  "first_seen": "2026-12-03T22:08:12.935613+00:00",
+  "id": "08fa325ed5cc67d0",
+  "published": "2026-12-03T20:52:08+00:00",
+  "sid": "83880143d84c456b",
+  "source": "x_poteto",
+  "summary_1line": "A social media post argues that most unstructured text in a codebase is a liability, saying it can hurt model performance and that logic is better made explicit in code, recommending evals to check.",
+  "title": "increasingly feel like most if not all of the unstructured text you have in your codebase is a liability",
+  "type": "news",
+  "url": "https://x.com/poteto/status/2128593148456898836"
+ },
  "840cbc6dd2d71bb5": {
   "content_excerpt": "Tool-using agents increasingly rely on cloud LLMs to execute complex multi-step workflows, but repeated LLM calls incur substantial monetary cost. Edge-side small models (SMs) offer a cheaper alternative, yet their weaker reasoning can compromise execution quality. Edge-cloud collaboration therefore promises a better quality--cost trade-off, but existing approaches remain inefficient for tool use: iterative execution triggers frequent cloud interactions, while local decision errors can propagate through dependent operations and cause costly replanning. We propose RectifyFlow, a cost-efficient edge--cloud framework that minimizes cloud involvement while containing edge-side execution errors. First, Dual-View Plan Construction produces structured plans that guide the edge SM through multiple dependent operations with limited cloud intervention, avoiding repeated cloud reasoning during execution. Second, when execution deviates from the plan, Dependency-Aware Plan Rectification identifies the deviation source, traces its downstream impact, and selectively repairs only the affected plan components, rather than regenerating the entire plan. Across BFCL and ToolSandbox, RectifyFlow retains 94.6\\% and 91.8\\% of Cloud-only performance while reducing cloud API cost by approximately 2.5$\\times$ and 2.1$\\times$, respectively. Against nine representative baselines, RectifyFlow achieves approximately 1.5$\\times$ higher task performance at 1.3$\\times$ lower cost, demonstrating a substantia",
   "first_seen": "2026-12-02T17:08:44.507742+00:00",
@@ -2623,6 +2722,18 @@
   "url": "http://arxiv.org/abs/2612.00978v1",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "8cf2cb249b78d68b": {
+  "content_excerpt": "Compile targeted knowledge and behavior updates into standard PEFT weights without retraining, inspect rule influence with gfn blame , and revert any single rule in milliseconds. Write a declarative rule file or capture a bad output interactively with /pinch . Built-in verification checks unseen phrasings, authorized waivers, and sibling commands before export. Validated from 1B to 14B parameters with Lean 4 proofs of the exact-ring rollback identities. We evaluated 1B to 14B checkpoints so far. Running a 24B, 32B, 70B, or MoE model on your rig? Try compiling a rule and tell us what worked or broke.",
+  "first_seen": "2026-12-03T22:06:07.214497+00:00",
+  "id": "15882c715e45e825",
+  "published": "2026-12-03T19:34:24+00:00",
+  "sid": "8cf2cb249b78d68b",
+  "source": "hackernews_ai",
+  "summary_1line": "NeuroGit-GFN is a tool that compiles knowledge and behavior rules into standard PEFT weights for LLMs without retraining, with blame, single-rule revert, and pre-export verification; it has been evaluated on 1B to 14B checkpoints.",
+  "title": "Show HN: NeuroGit-GFN – Edit LLM knowledge and behavior, tracked like Git",
+  "type": "news",
+  "url": "https://pallakatos.github.io/neurogit-gfn"
+ },
  "8cf757b04cb8d8dd": {
   "content_excerpt": "Imagine handing an AI the controls of a space station. A pump fails, a module is about to go dark, and the AI can act only through its tools, each call costing time the crew doesn't have. We ran 2,100 of these emergencies, and changing only the tools did more for a small model than swapping it for a bigger one. Share of benchmark tasks fixed before the deadline. 20 tasks per model; 9B: 3 runs per task, Luna: 5, Opus: 2. Exploratory benchmark. With redesigned tools, the small local model fixed 58 %, more than the mid-tier model managed with bare tools (41 %). Why a space station? It is a world where a wrong or a late action has a visible consequence: a module goes dark, a lab overheats, the wrong person walks through a door. Each replay is a real episode. The same model, on the same task, failed with one tool design and kept the station safe with the other. In Stories 1 and 2 the redesigned tools still cut long query replies at 15 rows. Story 3 compares that cap with the later fix, an output budget. One second of playback covers 10 minutes of station time at 1×. Crew are numbered dots (03 = CREW-03). The dashed deadline is the latest station time at which the benchmark's reference fix, applied to the untouched station, still prevents the accident. Space play/pause · ← / → previous/next call or event · Shift + ← / → ±1 min · R switch run · ↑ / ↓ move through the call list Every replay is the real trace of one episode: the agent's actual tool calls and the replies it actually re",
   "first_seen": "2026-12-01T12:05:02.835378+00:00",
@@ -2788,7 +2899,7 @@
   "sid": "9441fe7b8b540047",
   "source": "arxiv_cs_lg",
   "summary": "Hierarchical latent world models plan long-horizon behaviour by letting a high level propose subgoals that a low-level planner pursues. Because the high level is trained offline, it learns where the demonstrator goes, not where the agent's own low-level planner lands. We call this mismatch the competence gap, prove that offline data cannot identify it once the agent leaves the demonstrations' support, and find it in both HWM-style hierarchies and H-JEPA, where subgoals miss the agent's actual landing by 2-210x the high level's error on held-out demonstrations. We introduce Landing-Aware Planning and Adaptation (LAPA), which closes the gap with the agent in the loop: a landing model of \"world plus my own controller\", learned from a few hundred practice episodes, lets the high level plan by where the agent will actually land, and failure attribution, computed from the low-level planner's own prediction, decides which level learns from the practice. A minimal model predicts, and the planners' logs agree, that correcting the high level's model of the agent beats penalising unreachable subgoals or relabelling the high level. Across two families of hierarchical world models with two or three levels, sampling- and gradient-based planners and seven domains, LAPA improves on the offline hierarchy in seventeen hierarchy-task combinations, by 6 to 52 points within two rounds and including released H-JEPA and HWM checkpoints; the same landing model trained on 100k demonstrator transition",
-  "summary_1line": "Hierarchical latent world models plan long-horizon behaviour by letting a high level propose subgoals that a low-level planner pursues. Because the high level is trained offline, it learns where the demonstrator goes,...",
+  "summary_1line": "Proposes LAPA, a method that trains a landing model of the agent's own controller from a few hundred practice episodes so hierarchical world models plan subgoals where the agent actually lands; reports gains in 17 hierarchy-task combinations.",
   "title": "Plan Where You Land: Closed-Loop Adaptation for Hierarchical World Models",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04158v1",
@@ -3610,6 +3721,20 @@
   "url": "http://arxiv.org/abs/2612.02088v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "b609acd62fea2333": {
+  "content_excerpt": "Here’s a recap of some of our biggest updates from November, including the launch of Gemini 4 Neon, Carbon, and Hydrogen. For more than 20 years, we’ve invested in machine learning and AI research, tools, and infrastructure to build products that make everyday life better for more people. Teams across Google are working on ways to unlock AI’s benefits in fields as wide-ranging as healthcare, crisis response, and education. To keep you posted on our progress, we're doing a regular roundup of Google's most recent AI news. This month’s headline belongs to our expanding Gemini 4 series, as we introduced Gemini 4 Neon, Carbon, and Hydrogen. Engineered to balance rapid execution with deep reasoning, these models tackle everything from complex coding and autonomous security workflows to fast, everyday task completion. We also added new creative and spatial frontiers with real-time world generation in Genie 4 and extended video creation in Gemini Omni 1.2 Flash. Across our consumer ecosystem, Gemini is making daily routines simpler — powering richer responses in Search, virtual tasks in Google Workspace, and hands-free convenience on Pixel 10, Apple CarPlay, and our new intelligent eyewear. To cap it all off, we marked critical breakthroughs in science and infrastructure, expanded our eighth-generation TPU lineup, and showed how we’re accelerating disease research with AlphaGenome. Move faster on complex work with Gemini 4 Neon . Our newest model pairs frontier-level intelligence wit",
+  "first_seen": "2026-12-03T22:06:07.214497+00:00",
+  "id": "666ebd3c740c7991",
+  "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AI_Recap_November_hero.max-600x600.format-webp.webp",
+  "published": "2026-12-03T17:00:00+00:00",
+  "sid": "b609acd62fea2333",
+  "source": "google_ai_blog",
+  "summary": "iframe showing a hero asset moving through image cards depicting different AI news updates",
+  "summary_1line": "Google's monthly AI roundup for November 2026 covers the launch of Gemini 4 Neon, Carbon, and Hydrogen models, plus Genie 4, Gemini Omni 1.2 Flash, and updates across Search, Workspace, and Pixel.",
+  "title": "The latest AI news we announced in November 2026",
+  "type": "news",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026"
+ },
  "b63be8ae138dbd99": {
   "content_excerpt": "Today, we’re introducing MolmoWeb 2 , a family of visual web agents that can handle long-horizon browsing tasks out of the box and give developers a starting point for building agents of their own. We’re releasing model weights and training data for three sizes, from a compact 4B model to our most capable 27B model. Developers can start with the released agents and adapt them to the websites or workflows they care about. MolmoWeb 2 works with the same pages and controls people do. You could ask it to find two Capitol Hill restaurants in Seattle on Resy with a table for four on Saturday at 7 p.m. and compare their cuisines, price ranges, and ratings. Or you could ask it to find an open-source LLM's capabilities, locate its codebase, and identify how popular it is on GitHub. Handling requests like these takes more than knowing how to click, type, and scroll. Agents need to learn when to apply those skills, navigate unfamiliar websites, and recognize when not to act. With MolmoWeb 2, we show how reinforcement learning (RL), combined with more challenging training examples and safety training, can substantially improve agent performance. In our evaluations, MolmoWeb 2 27B outperforms prior web agents with open training recipes and scores higher than some proprietary models on individual benchmarks. It perfectly completes 46.0% of complex browsing tasks on Odysseys, ahead of Claude Opus 4.6’s reported 44.5%. MolmoWeb 2 27B also refuses 95.5% of harmful requests on WebTailBench-Ref",
   "first_seen": "2026-12-02T16:07:32.365181+00:00",
@@ -3708,6 +3833,23 @@
   "type": "news",
   "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "be9693f2e24e1feb": {
+  "first_seen": "2026-12-03T22:06:07.214497+00:00",
+  "id": "843d6cf4f0ce29fb",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-03T18:10:42+00:00",
+  "sid": "be9693f2e24e1feb",
+  "source": "x_hamelhusain",
+  "summary": "The most common errors in AI Benchmarks @xeophon found after 10k+ hours auditing them. (These have been recently found in popular benchmarks) 1. Grader not properly sandboxed from model to prevent cheating like overwriting the grader. 2. Using a neutered harness or harness inappropriate for a model. 3. Locked down / constrained internet access to prevent looking up the answer. Quoting @HamelHusain: If you are building benchmarks or datasets, I highly recommend collaborating with @xeophon. He's audited 100's of benchmarks and has looked at thousands of agent trajectories, more than anyone I know. He has a special nose for issues b/c he's done so many reps. He's also a",
+  "summary_1line": "A social media post lists three common errors found in AI benchmarks: graders not sandboxed from models, inappropriate or neutered harnesses, and internet access constraints that allow answer lookup.",
+  "title": "The most common errors in AI Benchmarks",
+  "type": "news",
+  "url": "https://x.com/HamelHusain/status/2128552523883852268",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "be9ce3cf55c8a7ba": {
   "first_seen": "2026-12-03T14:23:24.316409+00:00",
