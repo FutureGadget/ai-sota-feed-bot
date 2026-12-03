@@ -280,7 +280,13 @@
     menu.className = "site-language-menu site-bar-language-action";
     const summary = document.createElement("summary");
     summary.setAttribute("aria-label", `Language: ${nativeName(current)}`);
-    summary.textContent = `🌐 ${current.split("-")[0].toUpperCase()}`;
+    const globe = document.createElement("span");
+    globe.setAttribute("aria-hidden", "true");
+    globe.textContent = "🌐";
+    const codeLabel = document.createElement("span");
+    codeLabel.className = "site-language-code";
+    codeLabel.textContent = current.split("-")[0].toUpperCase();
+    summary.append(globe, codeLabel);
     const list = document.createElement("div");
     list.className = "site-language-list";
     const here = document.createElement("span");

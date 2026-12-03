@@ -120,12 +120,17 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn("const refreshFixedSpacer", js)
         self.assertIn('window.addEventListener("resize", refreshFixedSpacer', js)
 
-        # The ordinary <=480px bar uses two rows. Its fixed form must explicitly
-        # undo the 100%-width child rules before switching to a single row.
-        self.assertIn(".site-bar.site-bar-fixed > .site-brand", css)
-        self.assertIn(".site-bar.site-bar-fixed > .site-bar-actions", css)
-        self.assertIn("flex: 1 1 auto", css)
-        self.assertIn("width: auto", css)
+        # On phones the brand never shrinks: actions that do not fit wrap to a
+        # row of their own instead of cutting "LLM Digest" to "L...".
+        phone = css.split("@media (max-width: 640px) {", 1)[1].split("\n}\n", 1)[0]
+        brand = phone.split("  .site-brand {", 1)[1].split("}", 1)[0]
+        self.assertIn("flex: none;", brand)
+        self.assertNotIn("text-overflow: ellipsis", phone)
+        # The language menu shrinks to its globe, and the scrolled bar leaves it
+        # in the header so it stays one row.
+        narrow = css.split("@media (max-width: 480px) {", 1)[1].split("\n}\n", 1)[0]
+        self.assertIn("> .site-language-code", narrow)
+        self.assertIn(".site-bar.site-bar-fixed .site-bar-language-action {\n    display: none;", narrow)
 
     def test_every_hand_written_shell_uses_shared_chrome(self) -> None:
         for filename in SHELLS:
