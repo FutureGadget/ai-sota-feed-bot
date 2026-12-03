@@ -192,6 +192,14 @@ class SkillsPagesTest(unittest.TestCase):
                 },
             )
 
+    def test_shelf_fallback_does_not_repeat_its_counts(self) -> None:
+        artifact = {**self.artifact, "lanes": {**self.artifact["lanes"], "rising": []}}
+        with _web_dir() as tmp:
+            rsp.write_skills_static_json(artifact)
+            top = json.loads((tmp / "skills-top.json").read_text())
+        self.assertTrue(top["rising"], "the strip falls back to the shelf")
+        self.assertEqual({entry["reason"] for entry in top["rising"]}, {""})
+
     def test_feed_shell_hosts_the_strip(self) -> None:
         shell = (ROOT / "web" / "index.html").read_text()
         self.assertIn('id="skillsStrip"', shell)

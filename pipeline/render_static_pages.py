@@ -7836,7 +7836,11 @@ def write_skills_static_json(artifact: dict) -> tuple[int, int]:
         payload["capability_label"] = _skill_capability_label(capability) if capability else ""
         return payload
 
-    top = [top_entry(entry) for entry in (rising or shelf)[:3]]
+    # A shelf reason restates the skill and star counts that the strip's own
+    # count line already shows, so the shelf fallback carries none.
+    top = [top_entry(entry) for entry in rising[:3]] or [
+        {**top_entry(entry), "reason": ""} for entry in shelf[:3]
+    ]
     top_path = WEB_DIR / "skills-top.json"
     top_path.write_text(
         json.dumps(
