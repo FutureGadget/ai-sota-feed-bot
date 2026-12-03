@@ -3054,6 +3054,26 @@
         span.textContent = show ? ` ${n}` : '';
       });
       updateSavedTab();
+      revealActiveTab(current);
+    }
+
+    // On a phone the tab row scrolls sideways, so a lens opened from the URL
+    // (?label=opinion) can be active out of sight. Bring it into view once per
+    // lens change; later re-renders leave the reader's own scroll alone. The
+    // tab counts arrive after the first render and widen the tabs, so a lens
+    // counts as revealed only once a check finds its tab fully in view.
+    let revealedTab;
+    function revealActiveTab(section) {
+      if (section === revealedTab) return;
+      const nav = document.getElementById('sections');
+      const active = viewState === 'saved' ? document.getElementById('savedTab') : nav?.querySelector('button.active');
+      const row = nav?.getBoundingClientRect();
+      const tab = active?.getBoundingClientRect();
+      if (!tab || (tab.left >= row.left && tab.right <= row.right)) {
+        revealedTab = section;
+        return;
+      }
+      nav.scrollLeft += tab.left - row.left - (row.width - tab.width) / 2;
     }
 
     function normalizeLabel(v) {
