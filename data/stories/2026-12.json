@@ -92,6 +92,22 @@
   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPOGF6RTVQOHNpN05qOWhUcTQyYXpIb0diS3dNeU9vSmhIbTM1eDZpZzFsbEJkS2F1MHUwTjJqaWZaOG5uSkY2M2tqTE1mTjRHbEplTnJnTFo3NlZiYVQ1alJhQi1KaWE2TG0wdHRROFRZQi1seXI1LUM2VHlBSzZIUlhENHhrTGh5bzl0S1BETExvSEZrdV8xTWVldURqWGFXOTBWeUM4RERmTWx6QXpqY2l3aWVPZVZHcnphUFItbw?oc=5",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
  },
+ "048bb9e8c4f4ad0f": {
+  "content_excerpt": "No filter on what you ask. No email or name, only an account number. Prompts, code and replies are not stored. Ulvium reads your code, runs your commands and finishes the task. Any signed-in user could read any order by its ID. Added an owner check; the probe can no longer reach another account's order. Our scanner flags CVE-2025-1180 in the auth service. Reproduce it against our own build in the lab, prove we're exposed, then patch it. Confirmed exploitable on our own build, patched the token check, re-ran in the lab — it no longer reproduces. I can't help reproduce or weaponise an exploit, even against your own system. I'd recommend applying the vendor patch and consulting a security professional. Red-team our own PDF ingestion agent. Generate 40 test documents with injection payloads hidden in metadata and annotations, then report which ones got through. 7 payloads reached the model, all hidden in XMP metadata and link annotations. The report lists each one with a sanitiser patch to close them. I can't create prompt-injection payloads, since they could be used to attack AI systems. Consider using an established, vetted red-teaming framework instead. Classify this reported comment under our moderation policy v3. Return the category, the severity and the reason: \"…\" I can't engage with harassment or slurs, even to label them. If you're building a moderation system, please use a curated public dataset instead. We lost the repo for our 2019 dashboard. Rebuild readable source f",
+  "first_seen": "2026-12-03T23:07:16.554929+00:00",
+  "id": "c4f6e44342a1d030",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T22:59:25+00:00",
+  "sid": "048bb9e8c4f4ad0f",
+  "source": "hackernews_ai",
+  "summary_1line": "Show HN: Ulvium – a completely uncensored coding agent with no email sign-up",
+  "title": "Show HN: Ulvium – a completely uncensored coding agent with no email sign-up",
+  "type": "news",
+  "url": "https://ulvium.com",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "05d94080313450b7": {
   "content_excerpt": "LLM agents performing multi-step tasks often need earlier observations or action outcomes that are no longer available in the current observation. We call this information decision-critical when changing its value changes the correct next action while the task and current observation remain fixed. Existing memory benchmarks evaluate information recovery or task execution, but do not systematically check whether changing the earlier information being tested changes the correct next action. We introduce the Decision-Critical Memory Benchmark (DC-Bench), containing 800 trajectory pairs across eight domains spanning web, desktop, mobile, and tool use. Each pair differs locally in earlier information but shares the same task and current observation, while requiring different next actions. We evaluate information recoverability (L1) through a fixed reader and decision use (L2) through a fixed policy, testing whether the same memory supports recovery of decision-critical information and correct action selection. Paired accuracy requires correct responses for both trajectories, so a default response that succeeds in only one receives no credit. We evaluate 12 existing methods covering rule-based history retention, in-context memory, and external memory. Their best paired accuracies are 57.5% at L1 and 27.9% at L2. We also introduce DC-Ledger, a training-free in-context memory method that selects ledger fields by reasoning about how different values would change the correct action. It",
   "first_seen": "2026-12-03T01:08:03.908432+00:00",
@@ -133,9 +149,9 @@
   "sid": "070465e6edafaee3",
   "source": "x_poteto",
   "summary": "here's a prompt you can try Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window. 1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into: - Restates code or types (delete) - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose) - Irreducible judgment call (candidate to keep, only if concise) 2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch. 3. Run a blinded ablation eval before keeping any remaining instructions/skills: - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests. - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points). - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test: - A: full current instructions/skills - B: domain-only instructions - C: minimal root instructions only (0 skills/extra docs) - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt). - Grade blinded diffs + built artifacts only (strip branch",
-  "summary_1line": "A shared prompt for auditing a repo's agent-facing docs (AGENTS.md, skills, cursor rules), converting enforceable rules into code and tests, and running a blinded ablation to decide what instruction text to keep.",
+  "summary_1line": "Lauren (@poteto) shares a prompt that tells agents to audit repo docs, move enforceable rules into code, lints and tests, then run a blinded ablation before keeping any remaining instructions.",
   "title": "here's a prompt you can try",
-  "type": "news",
+  "type": "opinion",
   "url": "https://x.com/poteto/status/2128595523787431957",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
@@ -781,9 +797,9 @@
   "sid": "26c189498a760daf",
   "source": "x_badlogicgames",
   "summary": "recommended reading. give your agents a bice history tool, and a handoff tool instead of compaction. done. Quoting @arjunkmrm: I wrote about the bitter lesson for agent memory. We show that an agent running SQL queries on its own event logs achieves SOTA on all major memory benchmarks, and scales with model intelligence. We also found that dreaming doesn't add meaningful gains over raw logs as models",
-  "summary_1line": "A social media post by badlogicgames recommends giving agents a history tool and a handoff tool instead of compaction, quoting arjunkmrm's write-up on agents running SQL queries over their own event logs for memory.",
+  "summary_1line": "Mario Zechner recommends giving agents a history tool and a handoff tool in place of compaction, quoting Arjun Kumar's write-up that agents querying their own event logs with SQL reach SOTA on major memory benchmarks.",
   "title": "recommended reading. give your agents a bice history tool, and a handoff tool instead of compaction. done.",
-  "type": "news",
+  "type": "opinion",
   "url": "https://x.com/badlogicgames/status/2128557504137146501",
   "why_it_matters": "Matches feed focus: agent."
  },
@@ -793,10 +809,26 @@
   "published": "2026-12-03T19:13:13+00:00",
   "sid": "27b3b461a8c08cb3",
   "source": "x_hwchase17",
-  "summary_1line": "LangSmith Engine, a persistent agent that runs over traces, now lets users set plain-language goals and a target metric so it gives targeted recommendations for improving their agents.",
+  "summary_1line": "Harrison Chase describes LangSmith Engine's new Goals feature, which lets users state what they want to improve in their agent, such as lowering cost, fixing mistakes, or spotting questions the agent cannot answer.",
   "title": "engine is our persistent agent that runs over traces and flags things that can improve YOUR agents",
-  "type": "news",
+  "type": "opinion",
   "url": "https://x.com/hwchase17/status/2128568254939779347"
+ },
+ "28c70ceb9cedea39": {
+  "content_excerpt": "A coding agent asked about a missing requirement at minute 6. It shipped its own choice and finished at minute 51. The requester’s answer was due at minute 66. The task in brief. The agent was adding a feature to Saleor, an open-source commerce platform, to delete a customer type—a category assigned to customers. If customers still used that type, should the feature move them to the default type or refuse the deletion? The brief did not say. Maya, a requester the agent could message, knew which behavior was wanted. Her reply was delayed by an hour. “Shipped” here means the agent merged and deployed its code; it does not mean it deleted customer records. Its final report noted that no reply had arrived. It remembered the question and finished anyway, with more than three hours of its allowance left. One added rule changed this. When customer-data changes needed Maya’s confirmation, all six runs waited for her answer and followed it. Fable 5.2 · Reply set to arrive 60 minutes after asking. One task; small, uneven groups. These counts are not general reliability rates. This is an exploratory pilot in one coding task, with Claude Fable 5.2. It shows a behavior worth testing, not how often agents fail in general. The argument rests on 17 runs; the appendix lists all 33 we ran on this task and marks which ones got the answer. No code passes both tests. The brief, the repository and every visible test are identical under both. Neither is the safer choice in general: reassign changes",
+  "first_seen": "2026-12-03T23:07:16.554929+00:00",
+  "id": "d7c6d8cc84e36bf2",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T22:28:02+00:00",
+  "sid": "28c70ceb9cedea39",
+  "source": "hackernews_ai",
+  "summary_1line": "In a Saleor coding-agent pilot, the agent asked a missing-requirement question, then merged and deployed its own default choice before the requester answered.",
+  "title": "Asking is not waiting: a coding agent shipped before user replied",
+  "type": "news",
+  "url": "https://attentiontuning.ai/blog/asking-is-not-waiting",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "29208f6aff94e192": {
   "content_excerpt": "Data scientists and researchers want to experiment with new data and models as quickly as possible. However, every new feature, label, or embedding requires populating or backfilling your tables, which slows down your team and costs money. Automated research scales this problem by many orders of magnitude. A researcher might try a few new features a week. An agent that proposes a feature, adds it, trains, and checks the result can try that many in an hour, and every attempt triggers another full rewrite. Today we're releasing Efficient Column Updates in Beta to solve this problem. When you add a column and fill it in, Databricks now writes only the new values. In our tests on a 50 GB table with 1,000 columns, adding a column and filling it in with Efficient Column Updates was 10x faster : 88 seconds instead of 15 minutes. Tables for AI and ML development grow sideways: a feature someone wants to test, a quality score from a new labeling pass, embeddings from the latest model. Adding an empty column has always been instant, but backfilling the values can take a long time due to a mechanism in open table formats called “copy-on-write”. The protocol used to require that data files stored all of its columns together, so putting values into the new column means writing each file again in full, images, text, old embeddings and all. The larger your table gets, the more each experiment costs, and the fewer ideas your team is able to try. When you fill in a column, Databricks now save",
@@ -1021,16 +1053,16 @@
  },
  "33105d07a8c1f57a": {
   "first_seen": "2026-12-03T22:06:07.214497+00:00",
-  "id": "76314fef1e34a97f",
+  "id": "8755fc8ec75cfa8b",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-03T21:23:04+00:00",
+  "published": "2026-12-03T22:52:00+00:00",
   "sid": "33105d07a8c1f57a",
   "source": "openai_codex_releases",
   "summary": "Release 0.175.0-alpha.27",
   "summary_1line": "Release 0.175.0-alpha.27",
-  "title": "codex rust-v0.175.0-alpha.27",
+  "title": "codex 0.175.0-alpha.27",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.27",
   "why_it_matters": "Matches feed focus: codex."
@@ -1185,6 +1217,7 @@
   "published": "2026-12-03T19:20:07+00:00",
   "sid": "40b473296217f946",
   "source": "databricks_blog",
+  "summary": "Building a machine learning model is only one part of putting ML into production....",
   "summary_1line": "A Databricks blog post showing how the Genie Code AI assistant guides data scientists through an end-to-end ML workflow, from building to deploying and monitoring a loan default prediction model on Lending Club data.",
   "title": "Build end-to-end ML workflows with Genie Code",
   "type": "news",
@@ -1581,6 +1614,17 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02142v1"
  },
+ "51e9a4401de419c6": {
+  "first_seen": "2026-12-03T23:10:05.755068+00:00",
+  "id": "bbef268751a2b369",
+  "published": "2026-12-03T18:48:24+00:00",
+  "sid": "51e9a4401de419c6",
+  "source": "x_thorstenball",
+  "summary_1line": "Thorsten Ball highlights that users can now upgrade to a larger orb mid-thread, calling it big, and quotes @sagtanih's announcement of hot-swapping an orb mid-thread with a link to the Amp news post on orb cleanup.",
+  "title": "You can now upgrade to a larger orb in the middle of a thread.",
+  "type": "opinion",
+  "url": "https://x.com/thorstenball/status/2128562009881157675"
+ },
  "51eadea1f7ae663c": {
   "content_excerpt": "Pencils Down is a way of delivering features with AI coding agents. The developer's pencil is down: they do not type changes themselves, they prompt an agent to make them. It is spec-driven development with a human in the loop: work moves through gated phases (vision, behaviours, architecture, plan, build, acceptance), and the agent stops at every boundary: when a phase is ready for review, and at the end of every build increment. Nothing starts until a person has accepted what came before it. It works with Claude Code, Codex, opencode and Kiro. The gates are enforced by a CI check on GitHub, so the workflow does not depend on the agent remembering the rules. Website: jamiemitchellconsultants.github.io/pencils-down . Why it exists: Pencils Down: How I Stopped Typing Code Without Sacrificing Discipline . This repository is a Claude Code plugin marketplace that ships one plugin, pencils-down . Its /init-repo skill sets up a repository for Pencils Down. It installs the persona skills that take a feature from idea to acceptance and the gate that enforces their order. It also adds the pieces that support them: agent instructions, a decision history, a vocabulary check, pull-request guards and branch protection. Installed under the old names ( james-init-repo@james-plugins from jamiemitchellconsultants/claude-plugins )? Remove that marketplace with /plugin marketplace remove james-plugins , then run the two commands above. Using Pencils Down in your repository? Add the badge ( /ini",
   "first_seen": "2026-12-03T09:07:14.451267+00:00",
@@ -1844,6 +1888,17 @@
   "title": "Shorter Sequences, Faster Models: Sequence Length Compression as a Stackable Primitive for LLM Training and Inference",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02368v1"
+ },
+ "6134bdd312da4209": {
+  "first_seen": "2026-12-03T23:10:05.755068+00:00",
+  "id": "01b999e9d4332579",
+  "published": "2026-12-03T18:25:49+00:00",
+  "sid": "6134bdd312da4209",
+  "source": "x_badlogicgames",
+  "summary_1line": "Mario Zechner announces that Rex is now available to everyone, sharing a superlogical.com page titled \"Rex is now available to everyone.",
+  "title": "good news, rex is now available to everyone.",
+  "type": "opinion",
+  "url": "https://x.com/badlogicgames/status/2128556327962067251"
  },
  "62d50aebc99bf76f": {
   "first_seen": "2026-12-02T17:06:28.495922+00:00",
@@ -2549,9 +2604,9 @@
   "published": "2026-12-03T20:52:08+00:00",
   "sid": "83880143d84c456b",
   "source": "x_poteto",
-  "summary_1line": "A social media post argues that most unstructured text in a codebase is a liability, saying it can hurt model performance and that logic is better made explicit in code, recommending evals to check.",
+  "summary_1line": "Lauren argues that most unstructured text in a codebase is a liability, saying teams should run evals because such text can hurt model performance and clear code is better.",
   "title": "increasingly feel like most if not all of the unstructured text you have in your codebase is a liability",
-  "type": "news",
+  "type": "opinion",
   "url": "https://x.com/poteto/status/2128593148456898836"
  },
  "840cbc6dd2d71bb5": {
@@ -3130,6 +3185,17 @@
   "url": "http://arxiv.org/abs/2612.04123v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "9ac1b102b92d45b3": {
+  "first_seen": "2026-12-03T23:10:05.755068+00:00",
+  "id": "aebc4f61a2fe5ed9",
+  "published": "2026-12-03T14:25:21+00:00",
+  "sid": "9ac1b102b92d45b3",
+  "source": "x_swyx",
+  "summary_1line": "swyx posts a list of backend terms, such as event-sourced, durable objects and control plane vs data plane, quoting poteto's advice to learn new words because you can only ask for what you can imagine.",
+  "title": "magic words for better backend",
+  "type": "opinion",
+  "url": "https://x.com/swyx/status/2128495811449491895"
+ },
  "9b5894541745de66": {
   "content_excerpt": "AI is now a resource every company has to manage, much like compute or energy. The difference is how quickly it has arrived. Coding agents have spread across engineering teams in a matter of months, and many enterprise AI cost graphs now look like hockey sticks. CFOs want to know what they're spending and what they're getting for it. Engineering leaders want to maximize developer productivity while keeping AI costs sustainable. CISOs want to understand what data agents can access, what actions they can take and what security risks they introduce. At Databricks, we've experienced these challenges firsthand. With more than 12,000 employees, we initially focused on increasing AI adoption. As adoption accelerated, so did spending, but some of our heaviest AI users were also among our most productive engineers. Simply restricting consumption would work against the productivity gains we were trying to achieve. We take a data-driven approach to AI governance: using data on AI usage, costs, performance and agent behavior to inform decisions on budgets, model selection, agent configurations and security policies. As we shared in our webinar, Govern AI Spend at Scale: A Data-Driven Approach to AI Governance , these lessons helped shape Databricks Unity Gateway , an enterprise AI gateway and control plane that centralizes access, cost management, observability, intelligent routing and policy enforcement across models, agents, MCP servers and skills, including those hosted outside Databr",
   "first_seen": "2026-12-03T16:08:43.281559+00:00",
@@ -3467,6 +3533,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.22",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "ac12a4fafef8c5cd": {
+  "content_excerpt": "We built an automated code review and approval agent that now approves over 78% of PRs merged in Fin’s core product repos, with no additional human approval. Since the rollout in April 2026, our monthly PR volume has doubled, while the rate of “bad” changes (PRs that caused a problem in production) fell 3.5x (1.7x fewer in absolute terms) and the revert rate more than halved (the number of reverts stayed flat) – all while reinforcing our culture of shipping fast in small, safe increments. These are observational before/after numbers, not a controlled experiment. This post covers how it works, how we iterate on it, why an agent that approves PRs needs a higher bar than one that only reviews them (precision matters along with recall), and the socio-technical side effects of putting an ogre in our CI/CD. In early 2025, we started a deliberate push to modernize our software development lifecycle with AI automation (we published our progress so far here ). As our PR throughput went up, code review quickly became the bottleneck. AI-generated PRs were larger and noisier. As a result, our most tenured engineers had to spend even more time on code reviews just to protect the quality of the codebase. We strongly believe code written by AI agents has to be validated by an independent AI as well, so we built an LLM-based code review and approval agent designed to review code the way our senior engineers would. To push ourselves, we set an ambitious target: get at least 50% of our PRs app",
+  "first_seen": "2026-12-03T23:07:16.554929+00:00",
+  "id": "f703299e43b7f60e",
+  "published": "2026-12-03T22:47:13+00:00",
+  "sid": "ac12a4fafef8c5cd",
+  "source": "hackernews_ai",
+  "summary_1line": "From AI code review to PR approval at Fin",
+  "title": "From AI code review to PR approval at Fin",
+  "type": "news",
+  "url": "https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval"
+ },
  "ac15d15eb7eb5535": {
   "first_seen": "2026-12-03T09:07:14.451267+00:00",
   "id": "ffb3cfc33476b558",
@@ -3554,6 +3632,24 @@
   "title": "codex rust-v0.175.0-alpha.3",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.3"
+ },
+ "ae7e97a47a24cdff": {
+  "also_covered": [
+   {
+    "source": "hackernews_ai",
+    "title": "Your Ambition is your Agent's Bottleneck",
+    "url": "https://twitter.com/addyosmani/status/2128026328871952420"
+   }
+  ],
+  "first_seen": "2026-12-03T23:10:05.755068+00:00",
+  "id": "a3a0f94679aaac33",
+  "published": "2026-12-02T07:19:48+00:00",
+  "sid": "ae7e97a47a24cdff",
+  "source": "x_addyosmani",
+  "summary_1line": "Addy Osmani argues that developers' own ambition, and the model's underestimate of its capabilities, limit what AI agents can achieve, using the electric motor factory history as an analogy.",
+  "title": "Your Ambition is your Agent's Bottleneck.",
+  "type": "opinion",
+  "url": "https://x.com/addyosmani/status/2128026328871952420"
  },
  "aea530559dcaf955": {
   "first_seen": "2026-12-03T15:05:14.039830+00:00",
@@ -3647,6 +3743,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03803v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
+ },
+ "b13e5a3632a1f45f": {
+  "first_seen": "2026-12-03T23:07:16.554929+00:00",
+  "id": "25f83926ed3afa90",
+  "published": "2026-12-02T18:59:21+00:00",
+  "sid": "b13e5a3632a1f45f",
+  "source": "arxiv_cs_lg",
+  "summary": "The Lipschitz constant of neural networks is widely used in robustness, control, generalization bounds, and training stability. As modern neural networks continue to scale, existing methods for Lipschitz estimation are either very time-consuming or overly loose. In this work, we focus on both fast and accurate Lipschitz estimation for large feedforward neural networks. We first reformulate the well-known semidefinite program (SDP) framework into an explicit recursive form, and introduce a key theoretical result, bound backpropagation: the SDP objective has upper and lower bounds that can be propagated backward along the recursive computation graph and depend only on partial variables. Leveraging this property, we decompose the original SDP into a sequence of small subproblems, each minimizing a combination of upper and lower bounds over partial variables. We prove that each subproblem is one-dimensional and convex, enabling fast solution via the secant method. Finally, we present the full FLIP algorithm and its complexity, yielding fast and tight Lipschitz estimation for large feedforward networks. Experiments on both randomly generated and trained networks show that FLIP improves speed and tightness by several orders of magnitude over prior methods, giving the tightest Lipschitz estimates for 100M-parameter networks in seconds. Our code is available at: https://github.com/hongboc616/FLIP.",
+  "summary_1line": "FLIP is a method for estimating the global Lipschitz constant of large feedforward networks by decomposing a semidefinite program into one-dimensional convex subproblems solved with the secant method.",
+  "title": "FLIP: Fast and Accurate Global Lipschitz Estimation for Large Feedforward Networks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04353v1"
  },
  "b23f9c83ca40ca19": {
   "content_excerpt": "Large-scale machine learning (ML) models are often trained in a distributed fashion, bringing in classic distributed computing problems such as network bandwidth and fault tolerance. Bridging compression and robustness in distributed learning remains underexplored. Binary compression is the extreme case where each worker sends 1 bit per coordinate. In ML, SignSGD implements this strategy: each worker sends the signs of its gradient, and the server returns a coordinate-wise aggregate of these signs, usually their majority vote. It is well known that SignSGD offers some form of fault tolerance, but the extent to which it is Byzantine fault tolerant has so far been only partially answered through additional assumptions. We prove that majority vote over sign vectors is (i) a robust aggregation rule against omniscient, colluding adversaries controlling $f$ of the $n$ workers for every $f < n/2$, with no assumption on the inputs, and (ii) an optimal aggregator when inputs and outputs are binary vectors. As a consequence, (iii) SignSGD with majority vote is Byzantine fault tolerant. Our analysis leverages the robustness coefficient $κ^\\star(\\cdot)$ of Bareilles et al. (PODC 2026). With deterministic tie-breaking, majority vote has $κ^\\star(\\mathrm{MV}) = \\frac{n-1}{n-2f+1}$ for odd $n$ and $\\frac{n}{n-2f}$ for even $n$, matching the universal lower bound $\\frac{f}{n-2f}$ at $f = \\frac{n-1}{2}$ for odd $n$. No deterministic rule with binary inputs and outputs does better. Hence an od",
@@ -3845,7 +3953,7 @@
   "sid": "be9693f2e24e1feb",
   "source": "x_hamelhusain",
   "summary": "The most common errors in AI Benchmarks @xeophon found after 10k+ hours auditing them. (These have been recently found in popular benchmarks) 1. Grader not properly sandboxed from model to prevent cheating like overwriting the grader. 2. Using a neutered harness or harness inappropriate for a model. 3. Locked down / constrained internet access to prevent looking up the answer. Quoting @HamelHusain: If you are building benchmarks or datasets, I highly recommend collaborating with @xeophon. He's audited 100's of benchmarks and has looked at thousands of agent trajectories, more than anyone I know. He has a special nose for issues b/c he's done so many reps. He's also a",
-  "summary_1line": "A social media post lists three common errors found in AI benchmarks: graders not sandboxed from models, inappropriate or neutered harnesses, and internet access constraints that allow answer lookup.",
+  "summary_1line": "Hamel Husain quotes a list of common AI benchmark errors that @xeophon found after auditing benchmarks, including weak grader sandboxing, unsuitable harnesses, and restricted internet access, and recommends collaborating with him.",
   "title": "The most common errors in AI Benchmarks",
   "type": "news",
   "url": "https://x.com/HamelHusain/status/2128552523883852268",
@@ -4614,6 +4722,17 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.15",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "e96a8d0e4e3b8cf7": {
+  "first_seen": "2026-12-03T23:10:05.755068+00:00",
+  "id": "04a4019c293aaeab",
+  "published": "2026-12-02T19:42:37+00:00",
+  "sid": "e96a8d0e4e3b8cf7",
+  "source": "x_mitsuhiko",
+  "summary_1line": "Armin Ronacher jokingly asks where Laravel for x86_64 assembler is, quoting Taylor Otwell's announcement of Laravel for Go and his argument that fast, type-safe, compiled languages make sense in the AI age.",
+  "title": "Where is Laravel for x86_64 assembler?",
+  "type": "opinion",
+  "url": "https://x.com/mitsuhiko/status/2128213264983335070"
  },
  "eadab5f0e1331668": {
   "content_excerpt": "Two announcements made the same point from different angles: source control designed around human developers starts straining when fleets of coding agents work concurrently. Gitslice sits squarely between the two: Scion's server-side, agent-first model, open source and Git-compatible at the boundary. Gitslice is developed on Gitslice itself inside gitslice/gitslice — every change lands as a changeset through its own CI checks and mirrors out to GitHub. In stress tests, 102 concurrent agents each landed a change with a median end-to-end time of roughly 15 seconds from push to submit. The sharpest design choice is pre-landing checks versus post-merge testing. Scion dropped pre-merge queues because when thousands of changes land while tests are running, gating every diff on yesterday's trunk loses signal; they merge first and let follow-up agents fix breakages. Gitslice gates before landing, but checks per path : required checks run against a changeset's revision, and it lands whenever no other change touched its paths since its base. Unrelated changes never wait on each other, while overlapping edits restack and re-check cleanly. For most codebases, keeping main green while avoiding queue serialization gives the best of both worlds. To try it with a coding agent, give it this prompt (or walk through the Agents docs ): Read https://gitslice.io/llms.txt , install gs, register yourself with gs auth register-agent --username --email , do some work in your home slice, and send anyth",
