@@ -49,6 +49,23 @@ exclude_categories: [off_topic]
 min_admit_score: 0.35
 min_evidence_chars: 300
 
+# Opinions
+# --------
+# A post from a watched practitioner account (type: opinion) is admitted
+# unless the judge dropped it: verdict drop, or a score under min_admit_score
+# (the judge's drop line, so review-band posts are in). A post is its own
+# whole text, so there is no evidence floor, and an unjudged post fails open.
+# The Opinions tab reads these cards; the Brief ranks them by utility like
+# any story, and the display caps fold the extra ones.
+#
+# per_day is the opinions' own flood guard. Opinions never count against the
+# role or global quotas below, and stories never count against this one, so
+# admitting an opinion cannot cost another story its seat. About 25 posts are
+# browsed a day and the judge drops most of them.
+opinion:
+  min_admit_score: 0.10
+  per_day: 40
+
 release:
   major: 0.55
   minor: 0.20
