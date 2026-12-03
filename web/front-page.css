@@ -40,8 +40,20 @@
   border-bottom:1px solid var(--border); border-radius:0; background:transparent; }
 #freshUpdates .editorial-heading { margin:0 0 .6rem; font-family:var(--font-sans); font-size: 0.78rem;
   font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
-#freshUpdates .editorial-compact .editorial-heading { display:inline; margin:0 .6rem 0 0; }
-#freshUpdates .editorial-dismiss { min-height:32px; margin:-.45rem 0 0; font-size:.8rem; }
+/* Hide's label ends on the column edge, as the section headings' context does. */
+#freshUpdates .editorial-dismiss { min-height:32px; margin:-.45rem 0 0; padding-right:0; font-size:.8rem; }
+/* After the Watch box, the column's grid gap and the box's own margin already
+   separate the two. */
+#watchHome:not([hidden]) + #freshUpdates .editorial-panel { margin-top:0; }
+/* On phones the strip starts as one line: the heading and "Show", which
+   wraps under the heading when it does not fit, and Hide at the end of the
+   heading's line. Hide and the heading line are both 44px tall, so Hide sits
+   centered on that line. */
+#freshUpdates .editorial-compact { position:relative; display:flex; flex-wrap:wrap; align-items:center;
+  column-gap:.6rem; padding-right:calc(44px + .6rem); }
+#freshUpdates .editorial-compact .editorial-heading { display:flex; align-items:center; min-height:44px; margin:0; }
+#freshUpdates .editorial-compact .editorial-dismiss { position:absolute; top:0; right:0; min-height:44px;
+  margin:0; }
 #freshUpdates .editorial-summary { display:none; }
 #freshUpdates .editorial-item { padding:.55rem 0; }
 #freshUpdates .editorial-meta { margin:0; font-size:.72rem; }
