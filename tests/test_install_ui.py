@@ -16,11 +16,17 @@ from pipeline import locales, render_home
 ROOT = render_home.ROOT
 SHEET_KEYS = (
     "install.title",
+    "install.stepMenu",
+    "install.stepShareViewMore",
+    "install.stepAddWebApp",
+    "install.stepShareCompact",
+    "install.stepViewMoreAdd",
     "install.stepShareSafari",
     "install.stepShareChromium",
     "install.stepAdd",
     "install.loadFailed",
-    "install.shareGlyph",
+    "install.glyphMenu",
+    "install.glyphMore",
 )
 CARD_KEYS = ("install.cardLabel", "install.cardLead", "install.cardBody", "install.cardSkip", "install.button", "install.buttonIos", "install.hint")
 
@@ -39,6 +45,7 @@ class InstallUiTest(unittest.TestCase):
             for key in (*SHEET_KEYS, *CARD_KEYS):
                 self.assertIn(key, strings, f"{code} home page lacks {key}")
 
+
     def test_translations_differ_from_english(self) -> None:
         english = locales.ui(locales.DEFAULT)
         for code in locales.LOCALES:
@@ -53,6 +60,7 @@ class InstallUiTest(unittest.TestCase):
 
     def test_the_sheet_is_a_lazy_script_of_the_chrome(self) -> None:
         self.assertIn("install.js", render_home.LAZY_SCRIPTS["/site-chrome.js"])
+
 
 
 if __name__ == "__main__":

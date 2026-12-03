@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-import { sheetSteps } from '../web/install.js';
+import { safariVersion, sheetSteps } from '../web/install.js';
 
 // The install controller lives in web/site-chrome.js. These tests run the real
 // script against a stub page and read window.aiFeedInstall.
@@ -36,6 +36,9 @@ function boot({ userAgent = '', maxTouchPoints = 0, standalone, displayMode = ''
 const UA = {
   androidChrome: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
   iphoneSafari: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+  // iOS 26 and later freeze the OS token at 18_6; only Version/ moves.
+  iphoneSafari26: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1',
+  iphoneSafari27: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1',
   ipadDesktop: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
   iphoneChrome: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/126.0.6478.153 Mobile/15E148 Safari/604.1',
   iphoneFirefox: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/127.0 Mobile/15E148 Safari/605.1.15',
@@ -143,10 +146,38 @@ test('showCard reads storage, pointer and width', () => {
   assert.equal(install.showCard(), false);
 });
 
-test('sheet steps', () => {
+test('Safari version comes from the Version token, not the frozen OS token', () => {
+  assert.equal(safariVersion(UA.iphoneSafari27), 27);
+  assert.equal(safariVersion(UA.iphoneSafari26), 26);
+  assert.equal(safariVersion(UA.iphoneSafari), 17);
+  assert.equal(safariVersion(UA.iphoneChrome), 0);
+  assert.equal(safariVersion(''), 0);
+});
+
+test('sheet steps per browser and Safari version', () => {
   const ids = (input) => sheetSteps(input).map((step) => step.id);
-  assert.deepEqual(ids({ browser: 'safari' }), ['share', 'add']);
-  assert.deepEqual(ids({ browser: 'chromium' }), ['share', 'add']);
-  assert.equal(sheetSteps({ browser: 'safari' })[0].key, 'install.stepShareSafari');
-  assert.equal(sheetSteps({ browser: 'chromium' })[0].key, 'install.stepShareChromium');
+  assert.deepEqual(ids({ browser: 'safari', version: 27 }), ['menu', 'shareViewMore', 'addWebApp']);
+  assert.deepEqual(ids({ browser: 'safari', version: 28 }), ['menu', 'shareViewMore', 'addWebApp'], 'later Safari keeps the 27 path');
+  assert.deepEqual(ids({ browser: 'safari', version: 26 }), ['shareCompact', 'viewMoreAdd']);
+  assert.deepEqual(ids({ browser: 'safari', version: 18 }), ['shareSafari', 'add']);
+  assert.deepEqual(ids({ browser: 'safari', version: 0 }), ['shareSafari', 'add'], 'no Version token');
+  assert.deepEqual(ids({ browser: 'chromium', version: 27 }), ['shareChromium', 'addWebApp']);
+});
+
+test('each step names the glyphs the sheet draws, and its English fallback is the dictionary text', () => {
+  const english = JSON.parse(fs.readFileSync(new URL('../config/ui/en.json', import.meta.url), 'utf8'));
+  const glyphs = new Set(['share', 'menu', 'more', 'viewMore', 'add']);
+  const seen = new Set();
+  for (const browser of ['safari', 'chromium']) {
+    for (const version of [0, 26, 27]) {
+      for (const step of sheetSteps({ browser, version })) {
+        seen.add(step.id);
+        assert.equal(step.fallback, english[step.key], step.key);
+        for (const [, name] of step.fallback.matchAll(/\{(\w+)\}/g)) assert.ok(glyphs.has(name), `${step.key} names {${name}}`);
+      }
+    }
+  }
+  assert.equal(seen.size, 8);
+  assert.match(english['install.stepMenu'], /\{menu\}/);
+  assert.match(english['install.stepShareCompact'], /\{more\}/);
 });

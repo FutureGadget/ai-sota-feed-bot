@@ -1247,7 +1247,7 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 }
 
 .site-install-row {
-  padding: 0.8rem 0 0.2rem;
+  padding: 0.8rem 0 0.75rem;
 }
 
 .site-install-row[hidden] {
@@ -1268,11 +1268,17 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   color: var(--fg);
   font-family: var(--font-sans);
   text-align: start;
+  /* Site buttons default to nowrap; the hint must wrap on a phone. */
+  white-space: normal;
   cursor: pointer;
 }
 
 .site-install-row .site-nav-text {
   font-size: 0.95rem;
+}
+
+.site-install-row .site-nav-desc {
+  text-wrap: pretty;
 }
 
 .site-install-steps {
@@ -1283,17 +1289,21 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   list-style: decimal;
   color: var(--fg);
   font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .site-install-steps li {
   display: list-item;
 }
 
-.site-install-steps li > * + * {
-  display: block;
-  margin-top: 0.5rem;
-}
-
 .site-install-glyph {
-  vertical-align: -3px;
+  display: inline-block;
+  margin: 0 0.1em;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--fg);
+  vertical-align: -6px;
+  box-sizing: content-box;
 }
