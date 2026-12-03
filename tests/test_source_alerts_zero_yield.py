@@ -37,7 +37,11 @@ class ZeroYieldAlertTest(unittest.TestCase):
             patch.object(source_alerts, "ALERTS_STATE_FILE", self.state_file),
             patch.object(source_alerts, "ALERTS_OUT_FILE", self.out_file),
             patch.object(source_alerts, "CIRCUIT_FILE", d / "circuit_breaker.json"),
-            patch.object(source_alerts, "load_sources", lambda: [{"name": "dead_blog"}, {"name": "live_blog"}]),
+            patch.object(
+                source_alerts,
+                "load_sources",
+                lambda: [{"name": "dead_blog"}, {"name": "live_blog"}, {"name": "x_quiet", "type": "x_watch"}],
+            ),
             patch.object(source_alerts, "now_utc", lambda: self.now),
             patch.object(source_alerts.requests, "post", self._post),
         ):
@@ -114,6 +118,16 @@ class ZeroYieldAlertTest(unittest.TestCase):
         self.write_runs(rows + [run("dead_blog", -24 * 8, items=5), run("dead_blog", -24 * 8.5), run("dead_blog", -24 * 12)])
         self.main()
         self.assertEqual(len(self.sent), 3)
+
+    def test_x_accounts_get_two_weeks_before_alerting(self) -> None:
+        self.write_runs([run("x_quiet", 24 * 5), run("x_quiet", 1)])
+        self.main()
+        self.assertEqual(self.sent, [], "a 5-day quiet spell is normal on X")
+
+        self.write_runs([run("x_quiet", 24 * 15), run("x_quiet", 1)])
+        self.main()
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn("x_quiet: 0 items in 2 runs over 15 days", self.sent[0]["text"])
 
     def test_unsent_alert_is_retried_on_the_next_run(self) -> None:
         self.write_runs([run("dead_blog", 100), run("dead_blog", 1)])

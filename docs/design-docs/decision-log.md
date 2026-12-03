@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-03 (X accounts get 14 days before the zero-yield alert)
+
+- **Decision:** `x_watch` sources alert after 14 days without an item (`ZERO_YIELD_HOURS_BY_TYPE`); every other source keeps 72 hours. The email subject no longer states a single window.
+- **Context / Problem:** The first alert email (2026-12-03 00:07 UTC) flagged `x_karpathy` and `x_bcherny` after 4 days. The x-watch routine has captured 0 posts from either since it began on 2026-11-28, while `x_addyosmani` and `x_hwchase17` had 4 each in the same days. The owner judged that these accounts post less often.
+- **Rationale:** An `x_watch` source reads only the last few days of captured posts, so a quiet account returns 0 items as a matter of course. Unlike an RSS or sitemap source, 0 items there does not mean the feed moved.
+- **Impact:** On the committed run log at 2026-12-03 01:23 UTC only `paperswithcode_latest` remains flagged. A broken x-watch routine also takes 14 days to alert, because every X account goes quiet at once.
+- **Rollback:** Remove the `x_watch` entry from `ZERO_YIELD_HOURS_BY_TYPE`.
+
 ## 2026-12-03 (`anthropic_engineering` reads the posts the /engineering page links)
 
 - **Decision:** `anthropic_engineering` collects the `https://www.anthropic.com/research/<slug>` URLs that the `https://www.anthropic.com/engineering` page links (new `index_only` sitemap option, with a one-segment `include_patterns` regex that keeps out the `/research/team/*` pages the page also links). `anthropic_research` skips those URLs (new `exclude_linked_from` option), so each engineering post is collected once. Slots, biases and roles are unchanged.

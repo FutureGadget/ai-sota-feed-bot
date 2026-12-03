@@ -25,6 +25,9 @@ REPEAT_ALERT_COOLDOWN_HOURS = 12
 # A source whose runs succeed but return nothing never trips the circuit
 # breaker: claude_blog collected 0 items for two months after the blog moved.
 ZERO_YIELD_HOURS = 72
+# X accounts often go a week or two without posting, and an x_watch source
+# only reads the last few days of posts, so quiet is normal there.
+ZERO_YIELD_HOURS_BY_TYPE = {"x_watch": 24 * 14}
 ZERO_YIELD_REMIND_HOURS = 24 * 7
 
 
@@ -126,9 +129,14 @@ def load_runs() -> list[dict]:
     return runs
 
 
-def zero_yield_alerts(runs: list[dict], sources: list[str], tnow: datetime) -> list[dict]:
+def zero_yield_hours(source: dict) -> int:
+    return ZERO_YIELD_HOURS_BY_TYPE.get(source.get("type", "rss"), ZERO_YIELD_HOURS)
+
+
+def zero_yield_alerts(runs: list[dict], sources: dict[str, int], tnow: datetime) -> list[dict]:
     """Configured sources whose latest run succeeded with 0 items and that
-    have returned nothing for at least ZERO_YIELD_HOURS.
+    have returned nothing for at least their window (``sources`` maps each
+    source name to its window in hours).
 
     ``runs`` is ingest_runs.jsonl in append (time) order. Skipped runs
     (cooldown, open circuit) say nothing about yield and are ignored; a failed
@@ -157,7 +165,7 @@ def zero_yield_alerts(runs: list[dict], sources: list[str], tnow: datetime) -> l
             zero_since = r.get("ts")
             zero_runs += 1
         since = parse_ts(zero_since)
-        if since is None or (tnow - since).total_seconds() / 3600.0 < ZERO_YIELD_HOURS:
+        if since is None or (tnow - since).total_seconds() / 3600.0 < sources[src]:
             continue
         alerts.append(
             {
@@ -205,12 +213,13 @@ def send_zero_yield_email(due: list[dict], tnow: datetime) -> bool:
     lines = [_zero_yield_line(a, tnow) for a in due]
     intro = (
         f"These feed sources run without errors but have returned no items for "
-        f"{ZERO_YIELD_HOURS // 24}+ days. The site, path or feed may have moved."
+        f"{ZERO_YIELD_HOURS // 24}+ days ({ZERO_YIELD_HOURS_BY_TYPE['x_watch'] // 24}+ for X accounts). "
+        f"The site, path or feed may have moved."
     )
     payload = {
         "from": from_addr,
         "to": [to],
-        "subject": f"Feed alert: {len(due)} source(s) returned nothing for {ZERO_YIELD_HOURS // 24}+ days",
+        "subject": f"Feed alert: {len(due)} source(s) stopped returning items",
         "text": "\n".join([intro, ""] + [f"- {ln}" for ln in lines]),
         "html": "<p>" + html.escape(intro) + "</p><ul>"
         + "".join(f"<li>{html.escape(ln)}</li>" for ln in lines)
@@ -248,7 +257,8 @@ def main() -> None:
     alerts, next_state = build_alerts()
 
     tnow = now_utc()
-    zero = zero_yield_alerts(load_runs(), [s["name"] for s in load_sources()], tnow)
+    windows = {s["name"]: zero_yield_hours(s) for s in load_sources()}
+    zero = zero_yield_alerts(load_runs(), windows, tnow)
     due, zero_state = due_zero_yield(zero, prev_zero, tnow)
     if due and send_zero_yield_email(due, tnow):
         for a in due:
