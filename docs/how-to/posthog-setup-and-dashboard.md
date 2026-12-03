@@ -12,6 +12,9 @@ This runbook describes how to enable PostHog for `ai-sota-feed-bot`, verify inge
   - `feed_view`
   - `impression_batch`
   - `click`
+  - `brief_open` (a front-page headline opened its brief in place; the same
+    properties as `click`, and deliberately not a `click`, so `auto_tune.py`
+    does not count it as a visit to the source)
   - `engaged_visit` (once per page load, on the first trusted pointer, key,
     wheel or touch input, or after 10 seconds of visible time; properties
     `path`, `trigger`, `ms_since_load`)
