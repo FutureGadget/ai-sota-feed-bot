@@ -133,6 +133,28 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
 #list > article.fp-second { padding-top:.85rem; padding-bottom:.85rem; }
 #list > article.fp-second .rank-no { top:.9rem; }
 #list:has(> article.fp-lead) > :not(article:is(.fp-lead,.fp-second)):not(.fp-head) { clear:both; }
+/* The lead has no side padding, so a selection wash would put its text
+   against the rule. Mark it with the rule alone, in the gutter beside it. */
+#list > article.fp-lead.card-selected { background:transparent;
+  box-shadow:-.6rem 0 0 var(--bg), calc(-.6rem - 3px) 0 0 var(--accent); }
+
+/* Front-page brief: the headline opens it in place. The chevron sits after
+   the last word, which it never wraps away from, and turns up when the brief
+   is open. */
+.brief-tail { white-space:nowrap; }
+.brief-chev { display:inline-block; box-sizing:border-box; width:min(.42em,.7rem); height:min(.42em,.7rem);
+  margin-left:.38em; border:solid var(--muted); border-width:0 clamp(1.5px,.09em,2px) clamp(1.5px,.09em,2px) 0;
+  vertical-align:.2em; transform:translateY(-.1em) rotate(45deg); transition:transform .18s ease; }
+#list > article h3 a:hover .brief-chev { border-color:var(--fg); }
+#list > article h3 a[aria-expanded="true"] .brief-chev { transform:translateY(.14em) rotate(-135deg); }
+#list > article .card-brief { margin:.75rem 0 .1rem; padding-left:.9rem; max-width:40em;
+  border-left:2px solid var(--line-strong); }
+#list > article .card-brief[hidden] { display:none; }
+#list > article .card-brief p { margin:0; font-family:var(--font-sans); font-size:.95rem; line-height:1.6;
+  color:var(--fg); overflow-wrap:anywhere; }
+#list > article .card-brief a { display:inline-block; margin-top:.45rem; font-size:.82rem; font-weight:600;
+  color:var(--accent); text-decoration:none; }
+#list > article .card-brief a:hover { text-decoration:underline; text-underline-offset:3px; }
 
 @media (min-width:860px) {
   #list > article.fp-lead { float:left; width:58%; padding-right:1.8rem; border-bottom:0; }
