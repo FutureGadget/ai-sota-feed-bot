@@ -16,5 +16,3 @@ Follow `.agents/skills/video-common/SKILL.md` for every step, with
 - YouTube title: `LLM Digest Daily Explainer - <Mon D, YYYY>`. Attach title:
   `LLM Digest Daily Explainer: <Mon D, YYYY>`.
 - Page url in the description: `https://www.llm-digest.com/daily/<date>`.
-- Stage only `data/daily/ web/daily/ web/sitemap.xml web/robots.txt`. Commit
-  message: `daily video: <date>`.

@@ -32,6 +32,8 @@ After a successful upload and `attach_video.py`, stage:
 data/daily/
 web/daily/
 web/ko/daily/
+web/ru/daily/
+web/zh-tw/daily/
 web/sitemap.xml
 web/robots.txt
 ```
