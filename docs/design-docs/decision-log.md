@@ -3577,3 +3577,23 @@ content artifacts stay valid either way.
 - **Impact:** Only `.agents/skills/x-watch/SKILL.md` changes; the file format
   and `x_watch.py` are unchanged (merge already replaces a post by URL).
 - **Rollback:** Revert the SKILL.md change; posts go back to timeline text.
+
+
+## 2026-12-03 - Move reading data through a registry of storage keys
+
+- **Decision:** `web/reader-transfer.js` owns a registry of the localStorage
+  keys that move between browsers and the iPhone Home Screen app, each with a
+  merge kind, and a table of keys that stay with the reason. A Python test fails
+  when a key in the code is in neither.
+- **Context:** iOS gives a Home Screen web app empty storage, so saved stories,
+  the Watchlist, follows and the reader id stay in Safari. The design sketch
+  treated every key as written only by a reader's choice; `nav-updates.js`
+  writes `ai_feed_editorial_state_v2` on every load.
+- **Rationale:** A deny list with one generic merge would move new UI-state keys
+  silently and has no place for the reader-id rule. The registry makes the next
+  engineer decide. The `startup` flag keeps a browser "fresh" despite load-time
+  keys, so the app adopts Safari's reader id on first launch.
+- **Impact:** New lazy script `reader-transfer.js`, a Settings button in the
+  Editor's Desk, `transfer.*` UI text, `SITE_CHROME_ASSET_VERSION` bumped.
+- **Rollback:** Remove the button and the script; stored data is untouched.
+

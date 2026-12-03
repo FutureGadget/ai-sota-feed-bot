@@ -22,12 +22,15 @@ them, and `tests/test_home_template.py` fails when a committed page is stale.
 | A link to a page that may have a localized version | `{{href:/path}}` |
 | Inline script | `t('key')` or `t('key', { name: value })` |
 | Inline script, a sentence that holds trusted markup | `tHtml('key', { link: html })` |
-| `web/site-chrome.js`, `nav-updates.js`, `subscribe-inline.js`, `watchlist.js`, `skills-strip.js` | `tr('key', 'English text', vars)` |
+| `web/site-chrome.js`, `nav-updates.js`, `subscribe-inline.js`, `watchlist.js`, `skills-strip.js`, `reader-transfer.js` | `tr('key', 'English text', vars)` |
 
 The build embeds a `window.UI` dictionary in each page. It holds only the keys
 that page's scripts name in a quoted literal, so write the key out in full. Do
 not build one with `'slot.' + name`. Pick between keys with a ternary or a
 lookup table of literals instead.
+
+`reader-transfer.js` is loaded on demand by `site-chrome.js`; `LAZY_SCRIPTS` in
+`pipeline/render_home.py` puts its keys in the page dictionary.
 
 The external scripts also run on pages that have no dictionary. `tr()` shows the
 English text you pass when `t()` does not exist, so that text must equal the
