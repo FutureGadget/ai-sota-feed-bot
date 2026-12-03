@@ -6,14 +6,15 @@
 // intercepted at all. Only a thrown network error falls back to the offline
 // page for the path's language. A non-OK response is returned as it came.
 //
-// Bump VERSION whenever an offline page changes: the browser only installs a
-// new worker when this file changes, and install re-fetches the pages.
+// VERSION is a hash of the four generated offline pages, so a changed page
+// changes this file and the browser installs a new worker that re-fetches
+// them. tests/test_offline_page.py fails until it matches.
 //
 // Deploy-side kill switch: ship a sw.js that unregisters itself (see the
 // 2026-12-03 decision log entry). Reader-side kill switch: open any page with
 // ?sw=off (web/site-chrome.js).
 
-const VERSION = '1';
+const VERSION = 'f017978c86';
 const CACHE = `ld-offline-${VERSION}`;
 const OFFLINE_PAGES = ['/offline', '/ko/offline', '/ru/offline', '/zh-tw/offline'];
 

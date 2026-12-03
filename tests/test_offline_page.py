@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html as htmllib
 import json
 import re
@@ -44,6 +45,14 @@ class OfflinePageTest(unittest.TestCase):
             re.findall(r"'([^']+)'", listed),
             [render_home.page_path(code, "offline") for code in locales.LOCALES],
         )
+
+    def test_the_worker_version_is_the_hash_of_the_offline_pages(self) -> None:
+        # A changed offline page must change sw.js, or installed readers keep
+        # the old copy: the browser only reinstalls a worker whose bytes changed.
+        pages = b"".join(render_home.output_path(code, "offline").read_bytes() for code in locales.LOCALES)
+        expected = hashlib.sha256(pages).hexdigest()[:10]
+        source = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
+        self.assertIn(f"const VERSION = '{expected}';", source, "set VERSION in web/sw.js to " + expected)
 
     def test_the_worker_never_caches_pages_or_data(self) -> None:
         source = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")

@@ -8,6 +8,7 @@ import vm from 'node:vm';
 // the real worker in a sandbox with a fake network and cache storage.
 
 const SOURCE = fs.readFileSync(new URL('../web/sw.js', import.meta.url), 'utf8');
+const CACHE_NAME = `ld-offline-${/const VERSION = '([^']+)'/.exec(SOURCE)[1]}`;
 const ORIGIN = 'https://www.llm-digest.com';
 
 function boot({ offline = false } = {}) {
@@ -80,7 +81,7 @@ async function installed(options) {
 test('install precaches the four offline pages and takes over', async () => {
   const worker = boot();
   await worker.dispatch('install');
-  assert.deepEqual([...worker.stores.get('ld-offline-1').keys()].sort(), ['/ko/offline', '/offline', '/ru/offline', '/zh-tw/offline']);
+  assert.deepEqual([...worker.stores.get(CACHE_NAME).keys()].sort(), ['/ko/offline', '/offline', '/ru/offline', '/zh-tw/offline']);
   assert.equal(worker.state.skipped, true);
 });
 
@@ -90,20 +91,20 @@ test('activate drops every other cache, enables preload and claims clients', asy
   worker.stores.set('something-else', new Map());
   await worker.dispatch('install');
   await worker.dispatch('activate');
-  assert.deepEqual([...worker.stores.keys()], ['ld-offline-1']);
+  assert.deepEqual([...worker.stores.keys()], [CACHE_NAME]);
   assert.equal(worker.state.claimed, true);
   assert.equal(worker.state.preload, true);
 });
 
 test('an online navigation comes from the network, every time, and nothing is cached', async () => {
   const worker = await installed();
-  const before = JSON.stringify([...worker.stores.get('ld-offline-1').keys()]);
+  const before = JSON.stringify([...worker.stores.get(CACHE_NAME).keys()]);
   const first = await text(await worker.dispatch('fetch', navigation('/daily')));
   const second = await text(await worker.dispatch('fetch', navigation('/daily')));
   assert.equal(first, 'network:/daily');
   assert.equal(second, 'network:/daily');
   assert.deepEqual(worker.network, ['/daily', '/daily']);
-  assert.equal(JSON.stringify([...worker.stores.get('ld-offline-1').keys()]), before);
+  assert.equal(JSON.stringify([...worker.stores.get(CACHE_NAME).keys()]), before);
 });
 
 test('navigation preload is used when the browser started one', async () => {
