@@ -158,6 +158,8 @@ const STATIC_REWRITES = [
   [/^\/updates\/?$/, '/web/updates.html'],
   [/^\/voices\/?$/, '/web/voices.html'],
   [/^\/subscribe\/?$/, '/web/subscribe.html'],
+  [/^\/offline\/?$/, '/web/offline.html'],
+  [/^\/(ko|ru|zh-tw)\/offline\/?$/, (m) => `/web/${m[1]}/offline.html`],
   [/^\/(ko|ru|zh-tw)\/subscribe\/?$/, (m) => `/web/${m[1]}/subscribe.html`],
   [/^\/storylines\/?$/, '/web/storyline.html'],
   [/^\/storyline\/([a-z0-9-]+)$/, (m) => `/web/storyline/${m[1]}.html`],

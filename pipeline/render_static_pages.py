@@ -1547,6 +1547,7 @@ def render_head(
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="{render_home.manifest_href(lang)}" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="{escape(og_type)}" />
   <meta property="og:site_name" content="{escape(SITE_NAME)}" />
   <meta property="og:title" content="{escape(title)}" />
