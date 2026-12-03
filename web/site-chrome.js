@@ -436,9 +436,16 @@
 // it skips registration and removes any worker this browser already has.
 (() => {
   if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  // The home page rewrites its query string before this script runs, so read
+  // the URL the browser navigated to.
+  const entry = performance.getEntriesByType("navigation")[0];
+  let off = false;
+  try {
+    off = new URL(entry ? entry.name : location.href).searchParams.get("sw") === "off";
+  } catch {}
   const register = () => {
     try {
-      if (new URLSearchParams(location.search).get("sw") === "off") {
+      if (off) {
         navigator.serviceWorker
           .getRegistrations()
           .then((all) => all.forEach((registration) => registration.unregister()))

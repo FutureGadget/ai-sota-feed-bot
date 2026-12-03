@@ -53,7 +53,8 @@ class OfflinePageTest(unittest.TestCase):
     def test_registration_has_a_reader_kill_switch(self) -> None:
         chrome = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
         self.assertIn('register("/sw.js")', chrome)
-        self.assertIn('"sw") === "off"', chrome)
+        self.assertIn('searchParams.get("sw") === "off"', chrome)
+        self.assertIn('getEntriesByType("navigation")', chrome)
         self.assertIn("unregister()", chrome)
 
 
