@@ -213,6 +213,29 @@ class XWatchScriptTest(unittest.TestCase):
         posts.write_text(json.dumps([dict(base, title="Automate Anything", text="body " * 100)]))
         self.assertEqual(self._run("merge", "--in", str(posts))[0], 0)
 
+    def test_link_card_and_thread_are_optional_but_checked(self):
+        posts = self.base / "posts.json"
+        base = {"handle": "thorstenball", "url": "https://x.com/thorstenball/status/5", "text": "Yes.",
+                "published": "2026-11-29T01:00:00Z"}
+        posts.write_text(json.dumps([
+            dict(base, link={"title": "", "domain": ""}),
+            dict(base, url="https://x.com/thorstenball/status/6", thread=["ok", ""]),
+            dict(base, url="https://x.com/thorstenball/status/7", thread=["x" * 1000, "y" * 501]),
+        ]))
+        code, out = self._run("merge", "--in", str(posts))
+        self.assertEqual(code, 1)
+        self.assertIn("bad_link:https://x.com/thorstenball/status/5", out)
+        self.assertIn("bad_thread:https://x.com/thorstenball/status/6", out)
+        self.assertIn("thread_text_over_1500:https://x.com/thorstenball/status/7", out)
+
+        posts.write_text(json.dumps([
+            base,
+            dict(base, url="https://x.com/thorstenball/status/8", link={"title": "Proof", "domain": "example.com"},
+                 thread=["second", "third"], quoted={"handle": "simonw", "author": "Simon", "text": "q"}),
+        ]))
+        self.assertEqual(self._run("merge", "--in", str(posts))[0], 0)
+        self.assertEqual(self._run("check")[0], 0)
+
     def test_plan_starts_each_account_after_its_newest_saved_post(self):
         _write_day(self.base, "2026-11-28", [
             {"handle": "karpathy", "url": "https://x.com/karpathy/status/1", "text": "a",
