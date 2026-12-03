@@ -609,6 +609,7 @@
       top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
       left: 50%;
       transform: translateX(-50%);
+      width: max-content;
       z-index: 40;
       display: flex;
       align-items: center;
@@ -5004,8 +5005,10 @@
         const { response, data } = await fetchJsonWithTimeout(buildFeedUrl());
         if (!response.ok || !data || Array.isArray(data)) return;
         feedFetchedAt = Date.now();
-        const runId = data.runs?.[0]?.run_at || null;
-        if (runId && runId !== feedCache.runId) showResumePill();
+        // Say "new stories" only when the reply holds a story the page lacks;
+        // a new run can reorder the same stories.
+        const items = Array.isArray(data.items) ? data.items : [];
+        if (items.some((it) => !itemsByKey.has(itemKey(it)))) showResumePill();
       } catch (_) {
         // A failed probe stays silent; the next resume tries again.
       } finally {
