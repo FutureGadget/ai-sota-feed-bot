@@ -10,11 +10,6 @@
     return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
   };
 
-  // "Move reading data" loads web/reader-transfer.js on first use, with the
-  // same ?v= as this script so one version bump refreshes both.
-  const transferUrl = `/reader-transfer.js${document.currentScript?.src ? new URL(document.currentScript.src).search : ""}`;
-  const loadTransfer = () => import(transferUrl);
-
   const root = document.documentElement;
   if (root.classList.contains("site-chrome-enhanced")) return;
 
@@ -494,17 +489,14 @@
   const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
   // Emptied by the theme-button move above; leftover whitespace text nodes
   // defeat the CSS :empty guard, so the bordered container would render as
-  // a stray hairline rule. Settings always holds "Move reading data", so make
-  // a fresh container when the original has nothing left.
+  // a stray hairline rule. Settings holds only the install button, so make a
+  // fresh container when the original has nothing left.
   let settingsList = actions;
   if (!visibleActions.length) {
     actions?.remove();
     settingsList = document.createElement("div");
     settingsList.className = "site-actions-fallback";
   }
-  const transferButton = document.createElement("button");
-  transferButton.type = "button";
-  transferButton.textContent = tr("transfer.open", "Move reading data");
   // Install, from the one controller above. Hidden where install cannot work,
   // and it follows the controller because the prompt can arrive after this runs.
   const installButton = document.createElement("button");
@@ -516,7 +508,7 @@
   };
   syncInstallButton();
   globalThis.aiFeedInstall.onChange(syncInstallButton);
-  settingsList.append(installButton, transferButton);
+  settingsList.append(installButton);
   const settingsSection = document.createElement("section");
   settingsSection.className = "site-nav-group site-actions-group";
   const settingsHeading = document.createElement("p");
@@ -532,27 +524,6 @@
     content: deskContent,
   });
 
-  transferButton.addEventListener("click", () => {
-    loadTransfer().then(
-      (transfer) => {
-        // Open after the desk's own close handler has run, so it cannot undo
-        // the scroll lock the transfer dialog sets.
-        deskDialog.addEventListener("close", () => transfer.openTransferDialog({ mode: "export" }), { once: true });
-        deskDialog.close();
-      },
-      () => {
-        let status = settingsList.querySelector(".site-transfer-status");
-        if (!status) {
-          status = document.createElement("p");
-          status.className = "site-transfer-status";
-          status.setAttribute("role", "status");
-          transferButton.after(status);
-        }
-        status.textContent = tr("transfer.loadFailed", "Couldn't open this. Check your connection and try again.");
-      }
-    );
-  });
-
   browseButton.addEventListener("click", () => {
     if (!installButton.hidden) globalThis.aiFeedInstall.shown("desk");
   });
@@ -566,11 +537,11 @@
       let status = settingsList.querySelector(".site-install-status");
       if (!status) {
         status = document.createElement("p");
-        status.className = "site-transfer-status site-install-status";
+        status.className = "site-install-status";
         status.setAttribute("role", "status");
         installButton.after(status);
       }
-      status.textContent = tr("transfer.loadFailed", "Couldn't open this. Check your connection and try again.");
+      status.textContent = tr("install.loadFailed", "Couldn't open this. Check your connection and try again.");
     });
   });
 
@@ -641,14 +612,6 @@
       { rootMargin: "0px" }
     ).observe(sentinel);
   }
-
-  // iPhone Home Screen app: its storage starts empty while Safari's is not.
-  // Offer the move once (reader-transfer.js decides whether the storage is empty).
-  try {
-    if (navigator.standalone === true && localStorage.getItem("ai_feed_transfer_prompt_done_v1") === null) {
-      loadTransfer().then((transfer) => transfer.showFirstLaunchNotice(), () => {});
-    }
-  } catch {}
 
   root.classList.add("site-chrome-enhanced");
 })();

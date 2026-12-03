@@ -2,31 +2,22 @@
 //
 // iOS has no install API, so this says where to tap. Lazy-loaded by
 // web/site-chrome.js (window.aiFeedInstall.start) when the install state is
-// "ios". When this browser holds saved stories it first offers to copy them,
-// because the Home Screen app starts with empty storage; the copy is encoded
-// when the sheet opens so the tap can write the clipboard (Safari refuses a
-// write that follows an await). Spec: docs/product-specs/home-screen-install.md.
+// "ios". Spec: docs/product-specs/home-screen-install.md.
 
 const tr = (key, fallback, vars) => {
   const text = typeof globalThis.t === "function" ? globalThis.t(key) : fallback;
   return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
 };
 
-// Same URL (and ?v=) site-chrome.js imported, so it is one module instance.
-const transfer = () => import(`/reader-transfer.js${new URL(import.meta.url).search}`);
-
-// The steps, in order, for a browser ("safari" or "chromium") and whether this
-// browser holds reading data worth copying first.
-export function sheetSteps({ browser = "safari", hasData = false } = {}) {
+// The steps, in order, for a browser ("safari" or "chromium").
+export function sheetSteps({ browser = "safari" } = {}) {
   return [
-    ...(hasData ? [{ id: "copy", key: "install.stepCopy" }] : []),
     { id: "share", key: browser === "chromium" ? "install.stepShareChromium" : "install.stepShareSafari" },
     { id: "add", key: "install.stepAdd" },
   ];
 }
 
 const FALLBACK = {
-  "install.stepCopy": "Copy your saved stories first",
   "install.stepShareChromium": "Tap Share in the address bar",
   "install.stepShareSafari": "Tap Share (in the compact tab bar, tap ••• first)",
   "install.stepAdd": "Tap Add to Home Screen, keep Open as Web App on, then tap Add.",
@@ -75,78 +66,20 @@ export function openInstallSheet({ browser = "safari" } = {}) {
   close.type = "button";
   head.append(heading, close);
 
-  const body = el("div", "site-transfer site-install");
+  const body = el("div", "site-install");
   const list = el("ol", "site-install-steps");
-  const status = el("p", "site-transfer-status");
-  status.setAttribute("role", "status");
   panel.append(head, body);
-  body.append(list, status);
+  body.append(list);
   dialog.append(panel);
   document.body.append(dialog);
 
-  let store = {};
-  let isFresh = true;
-  let code = "";
-  let copyButton = null;
-  let manualBox = null;
-
-  const render = () => {
-    list.replaceChildren();
-    for (const step of sheetSteps({ browser, hasData: !isFresh })) {
-      const item = el("li");
-      const text = el("span", "", tr(step.key, FALLBACK[step.key]));
-      if (step.id === "share") text.prepend(shareGlyph(), " ");
-      item.append(text);
-      if (step.id === "copy") {
-        copyButton = el("button", "site-transfer-primary", tr("transfer.copy", "Copy reading data"));
-        copyButton.type = "button";
-        copyButton.disabled = !code;
-        manualBox = el("textarea");
-        manualBox.readOnly = true;
-        manualBox.rows = 3;
-        manualBox.hidden = true;
-        manualBox.setAttribute("aria-label", tr("transfer.copyByHand", "Copy it by hand"));
-        copyButton.addEventListener("click", onCopy);
-        item.append(copyButton, manualBox);
-      }
-      list.append(item);
-    }
-  };
-
-  const onCopy = () => {
-    const done = () => {
-      status.textContent = tr("install.copied", "Copied. Paste it in the app after you open it.");
-      status.classList.remove("is-error");
-    };
-    const byHand = () => {
-      manualBox.value = code;
-      manualBox.hidden = false;
-      manualBox.focus();
-      manualBox.select();
-      status.textContent = tr("transfer.copyFailed", "This browser blocked copying. Select the code and copy it by hand.");
-      status.classList.add("is-error");
-    };
-    if (!navigator.clipboard?.writeText) return byHand();
-    navigator.clipboard.writeText(code).then(done, byHand);
-  };
-
-  render();
-  // Encode now, not on tap: the tap must write the clipboard synchronously.
-  transfer().then(async (mod) => {
-    store = mod.readStore();
-    // Flags like a retired nudge make a store non-fresh; offer the copy only
-    // when there are saved stories, follows or watches to carry.
-    const counts = mod.countStore(store);
-    isFresh = !(counts.saved || counts.follows || counts.watch);
-    if (!isFresh) {
-      try {
-        code = await mod.encodeTransfer(store);
-      } catch {
-        code = "";
-      }
-    }
-    if (dialog.isConnected) render();
-  }, () => {});
+  for (const step of sheetSteps({ browser })) {
+    const item = el("li");
+    const text = el("span", "", tr(step.key, FALLBACK[step.key]));
+    if (step.id === "share") text.prepend(shareGlyph(), " ");
+    item.append(text);
+    list.append(item);
+  }
 
   const root = document.documentElement;
   const shut = () => {

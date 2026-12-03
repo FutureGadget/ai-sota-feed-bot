@@ -2,7 +2,7 @@
 
 The state lives in web/site-chrome.js (tests/test_install.mjs); these tests pin
 the parts that only the build connects: the lazy sheet's text keys reaching each
-language's page, the home card's slot, and the storage keys' transfer decision.
+language's page and the home card's slot.
 """
 
 from __future__ import annotations
@@ -16,11 +16,10 @@ from pipeline import locales, render_home
 ROOT = render_home.ROOT
 SHEET_KEYS = (
     "install.title",
-    "install.stepCopy",
     "install.stepShareSafari",
     "install.stepShareChromium",
     "install.stepAdd",
-    "install.copied",
+    "install.loadFailed",
     "install.shareGlyph",
 )
 CARD_KEYS = ("install.cardLabel", "install.cardLead", "install.cardBody", "install.cardSkip", "install.button", "install.buttonIos")
@@ -54,11 +53,6 @@ class InstallUiTest(unittest.TestCase):
 
     def test_the_sheet_is_a_lazy_script_of_the_chrome(self) -> None:
         self.assertIn("install.js", render_home.LAZY_SCRIPTS["/site-chrome.js"])
-
-    def test_the_install_storage_keys_stay_in_the_browser(self) -> None:
-        module = (ROOT / "web" / "reader-transfer.js").read_text(encoding="utf-8")
-        for key in ("ai_feed_visit_days_v1", "ai_feed_install_card_dismissed_v1", "ai_feed_install_launched_v1"):
-            self.assertRegex(module, rf"(?m)^  {key}:")
 
 
 if __name__ == "__main__":
