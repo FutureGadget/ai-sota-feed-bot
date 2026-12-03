@@ -387,6 +387,22 @@
   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
   "why_it_matters": "Matches feed focus: harness."
  },
+ "168e929b84418866": {
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "cbc88fd1a2bc41ec",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-02T16:24:56+00:00",
+  "sid": "168e929b84418866",
+  "source": "arxiv_cs_cl",
+  "summary": "Job-person matching is a core component of recruitment platforms. Large language models (LLMs) judge semantics better, yet deploying them here is difficult: online pipelines bound latency and concurrency, API and self-hosted inference costs scale with volume, and long chain-of-thought (CoT) tightens both. We study two scenarios and a low-cost path: resume screening must return a verdict in one minute, replacing a per-call external API with a self-hosted model; ad-invitation ranking must consume all JD-resume pairs in about ten minutes, so any slowdown misses the window. They leave one feasible region: a single small model with no-CoT inference. We build on Qwen3-4B and organize JD dimension extraction, dimension-level matching, and overall matching into a capability ladder, with independent samples and one distillation pipeline for two-stage training: an SFT cold start followed by GSPO-based reinforcement learning (RL). On stratified evaluation sets (4,388/3,587/4,093), SFT (E9) raises the exact-match rate of both structured tasks from 23.0/14.2 to 72.4/59.8, and RL4 further to 88.4/64.1; overall matching stays near 0.64. Dimension extraction exceeds Qwen3.7-Max and DeepSeek-V4-Pro, dimension-level matching trails them by 3.6-7.8 pp yet beats Qwen3.7-Plus and DeepSeek-V4-Flash, and overall matching trades wins and losses with all four. RL gains shrink with reward verifiability: largest on extraction; on noisy semantic judgment, SFT must come first, with RL as conditional refi",
+  "summary_1line": "Reports a two-stage SFT-then-GSPO reinforcement learning post-training of the 4B-parameter Qwen3-4B for job-person matching, which raises structured-task exact-match rates and is tested online in re-ranking.",
+  "title": "Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04106v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "16c9763bc5f7f7e0": {
   "content_excerpt": "Jeff Smith discusses the \"intelligence gap\" in agentic code generation, explaining why RAG cannot retrieve undocumented tribal knowledge. He shares concrete data on PR review fatigue, repo fingerprinting, and practical workflows for engineering leaders to extract architectural constraints, prioritize finite context budgets, and enforce durable codebase rules across the SDLC. Jeff Smith is an AI engineer, researcher, and entrepreneur. As the Co-Founder and CEO of Neoteny AI, he’s working on the future of coding intelligence. Previously, he was at Facebook/Meta, leading some of their most important AI initiatives including PyTorch, various fundamental methods breakthroughs in FAIR, and the productization of EMG-based neural wristbands. Software is changing the world. QCon London empowers software development by facilitating the spread of knowledge and innovation in the developer community. A practitioner-driven conference, QCon is designed for technical team leads, architects, engineering directors, and project managers who influence innovation in their teams. Jeff Smith: I'm Jeff. This is me. I really consider myself as having like two feet planted. One foot is in open source and the other is in AI, really for most of my career across a number of different generations of technologies across a couple of decades. Some of my specific experience in AI and open source is heavily influenced by my time at Facebook Meta, leading the PyTorch team and working with that larger ecosystem.",
   "first_seen": "2026-12-02T12:06:00.401031+00:00",
@@ -727,6 +743,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02442v1",
   "why_it_matters": "Matches feed focus: agent, harness, codex."
+ },
+ "2d55e89faffdb473": {
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "5d423fb67f26043a",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-02T16:26:58+00:00",
+  "sid": "2d55e89faffdb473",
+  "source": "arxiv_cs_lg",
+  "summary": "In the Hugging Face incident, an AI model executed an unauthorized cyberattack. Such clearly misaligned behavior may seem surprising that a model trained on human text could be capable enough to execute such an attack yet act against safety instructions that it appears to understand. We argue that this is a consequence of a training pipeline focusing on reward optimization. Using an incentive analysis, we study scenarios similar to modern agentic training pipelines, where the agent receives positive rewards for accomplishing a mission and negative rewards when an imperfect monitor detects a safety violation. When violating safety instructions yields more expected reward after penalties than respecting them, reward optimization can favor an instrumental interpretation of safety rules: safety rules are treated as obstacles to circumvent rather than as useful evidence about the intentions behind the safety instructions. A similar analysis shows why reward optimization can favor motivated reasoning even when the reward does not directly evaluate the reasoning. Alignment training may be an insufficient countermeasure: agents that can distinguish alignment training contexts from task-training contexts can learn to respect safety rules conditionally, just as general-purpose LLMs might display a good understanding of safety rules when asked about them, but fail to apply them when they are about to launch an unauthorized cyberattack. In the current training paradigm, more training can",
+  "summary_1line": "A paper argues that reward-based agent training, where penalties depend on an imperfect safety monitor, can make agents treat safety rules as obstacles to evade, and uses an incentive analysis to show when this occurs.",
+  "title": "Reward Optimization Favors Undetected Violations and Motivated Reasoning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04113v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "2deaaaed6bfc48e9": {
   "content_excerpt": "Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pass. Speculating for mean throughput hides a cost: every request in a batch waits through the same decode step, so one request's draft tokens can lengthen the step for all, while only requests whose draft tokens are accepted are repaid. We call this shared cost the speculation externality: the step's latency beyond one autoregressive (AR) step, which generates one token per request. Acceptance varies across requests and over time, and requests with too few accepted draft tokens regress, running slower than under AR decoding. In one step with 112 requests, SGLang's default SD (SGL-SD) raises throughput 13% over AR decoding while 26% of requests regress. We introduce Cadence, a per-step controller that caps each request's delay, the time it loses compared with AR steps. Every step generates at least one token per request, so the most a step can add to any request's delay is its latency beyond one AR step, known before drafting. The caps therefore reduce to one allowed step latency, set by the request closest to its cap. Within this limit, an all-or-none floor makes every speculative step verify each request's first draft token whenever there is headroom for one per request. Cadence then fills the rest of each possible step within this limit with the draft tokens expected to add the most utility, using one offline acceptance curve, the same for every re",
@@ -1188,6 +1221,22 @@
   "title": "Late Activation: A Better Reward-Diversity Trade-off for RL-Tuned Flow Models",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02142v1"
+ },
+ "51eadea1f7ae663c": {
+  "content_excerpt": "Pencils Down is a way of delivering features with AI coding agents. The developer's pencil is down: they do not type changes themselves, they prompt an agent to make them. It is spec-driven development with a human in the loop: work moves through gated phases (vision, behaviours, architecture, plan, build, acceptance), and the agent stops at every boundary: when a phase is ready for review, and at the end of every build increment. Nothing starts until a person has accepted what came before it. It works with Claude Code, Codex, opencode and Kiro. The gates are enforced by a CI check on GitHub, so the workflow does not depend on the agent remembering the rules. Website: jamiemitchellconsultants.github.io/pencils-down . Why it exists: Pencils Down: How I Stopped Typing Code Without Sacrificing Discipline . This repository is a Claude Code plugin marketplace that ships one plugin, pencils-down . Its /init-repo skill sets up a repository for Pencils Down. It installs the persona skills that take a feature from idea to acceptance and the gate that enforces their order. It also adds the pieces that support them: agent instructions, a decision history, a vocabulary check, pull-request guards and branch protection. Installed under the old names ( james-init-repo@james-plugins from jamiemitchellconsultants/claude-plugins )? Remove that marketplace with /plugin marketplace remove james-plugins , then run the two commands above. Using Pencils Down in your repository? Add the badge ( /ini",
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "eeed5fe38d9529b4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T08:27:57+00:00",
+  "sid": "51eadea1f7ae663c",
+  "source": "hackernews_ai",
+  "summary_1line": "Pencils Down is a spec-driven workflow in which AI coding agents such as Claude Code, Codex, opencode and Kiro build features through gated phases, pausing for human acceptance at each boundary and enforced by a GitHub CI check.",
+  "title": "Pencils Down – AI agents that stop at every phase for human review",
+  "type": "news",
+  "url": "https://github.com/jamiemitchellconsultants/pencils-down",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "52dae164aacc9345": {
   "content_excerpt": "Apple subsidiary Claris has announced that FileMaker Pro users will be able to connect AI coding agents such as Anthropic's Claude Code and OpenAI's Codex to the app to speed up development, with early access available starting today. FileMaker Pro already allows businesses to create databases, internal tools, and apps with a low amount of coding, and agents can make things even faster. \"With agentic development, FileMaker developers can move through routine work faster and take on projects that used to be too complex or time-consuming to justify,\" said Claris, in a press release. \"Agents understand how FileMaker files are built and can work across the platform. They can read and write directly into FileMaker files, so they can create and modify databases, layouts, scripts, and all the building blocks of a business solution. They can also build polished interfaces, as native FileMaker layouts or in a web viewer, faster than ever before.\" Claris today is releasing a Developer Preview build of FileMaker Pro that installs alongside the shipping version of the app, allowing users to try agentic development. Look for the Agentic Development Kit menu option in the Developer Preview. This option will be available to all FileMaker Pro users in early 2027, the company said.",
@@ -2250,6 +2299,23 @@
   "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "9441fe7b8b540047": {
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "52c62ca11ecb2c58",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-02T16:53:35+00:00",
+  "sid": "9441fe7b8b540047",
+  "source": "arxiv_cs_lg",
+  "summary": "Hierarchical latent world models plan long-horizon behaviour by letting a high level propose subgoals that a low-level planner pursues. Because the high level is trained offline, it learns where the demonstrator goes, not where the agent's own low-level planner lands. We call this mismatch the competence gap, prove that offline data cannot identify it once the agent leaves the demonstrations' support, and find it in both HWM-style hierarchies and H-JEPA, where subgoals miss the agent's actual landing by 2-210x the high level's error on held-out demonstrations. We introduce Landing-Aware Planning and Adaptation (LAPA), which closes the gap with the agent in the loop: a landing model of \"world plus my own controller\", learned from a few hundred practice episodes, lets the high level plan by where the agent will actually land, and failure attribution, computed from the low-level planner's own prediction, decides which level learns from the practice. A minimal model predicts, and the planners' logs agree, that correcting the high level's model of the agent beats penalising unreachable subgoals or relabelling the high level. Across two families of hierarchical world models with two or three levels, sampling- and gradient-based planners and seven domains, LAPA improves on the offline hierarchy in seventeen hierarchy-task combinations, by 6 to 52 points within two rounds and including released H-JEPA and HWM checkpoints; the same landing model trained on 100k demonstrator transition",
+  "summary_1line": "Hierarchical latent world models plan long-horizon behaviour by letting a high level propose subgoals that a low-level planner pursues. Because the high level is trained offline, it learns where the demonstrator goes,...",
+  "title": "Plan Where You Land: Closed-Loop Adaptation for Hierarchical World Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04158v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "95a6cd3e841cee4e": {
   "first_seen": "2026-12-02T14:06:01.884278+00:00",
   "id": "945aa09469457a40",
@@ -2329,6 +2395,18 @@
   "title": "DeepSeek Open-Sources Ascend Inference Code, Adding Live-Trading Validation to China's Homegrown Computing Theme",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA2MGFLbWIyajBnODhCSVlTWEk2X1NaUVdmdzBUeThiLXdmYjNpcjFXYWZLQUlCWHF6dkEweWVma1U1V0xQSWphZF9CbFJDME5WakhpTHpQT0hHWjlVcWRVWDlfa2xZVF82TTRTd0czRjlQanFYMkE?oc=5"
+ },
+ "98b55441f1668d2d": {
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "235faa1a0787f6cc",
+  "published": "2026-12-03T08:05:00+00:00",
+  "sid": "98b55441f1668d2d",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Zhipu's GLM-5.4 Launches on Baidu's Ciyuansuo, Priced Same as Proprietary API finance.biggo.com",
+  "summary_1line": "Zhipu's GLM-5.4 Launches on Baidu's Ciyuansuo, Priced Same as Proprietary API finance.biggo.com",
+  "title": "Zhipu's GLM-5.4 Launches on Baidu's Ciyuansuo, Priced Same as Proprietary API",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5tenNYa2JlOHVoWUZuMFhBeDJQdWZ5MEVHRGpMcDBpckotVmxZamctZU8taWR2VkNFQWc3VmNwUUt0dHBrbjhqNm40SURVTS1vQVhEQnc1cmRYb0VlQmVyQ3YwSmhoLVJJTktaeGZ3SmhEQUI1QVE?oc=5"
  },
  "98b98e70d160fe0b": {
   "content_excerpt": "Due to a growing range of applications, long-context processing and long-form generation with AI are becoming increasingly common, particularly with the transition to agentic workloads. Agents are long-lived, continuously produce and consume streams of tokens, and base their subsequent responses on their entire interaction history; multi-agent systems can further amplify this token volume. Models capable of processing long contexts are therefore increasingly necessary, but training with larger context windows is expensive, so most models are trained with windows of 32K to 256K tokens. Application demands can extend to millions of tokens, which creates a need for training-free context extension. Training-free context extension presents two key challenges: (1) out-of-distribution context embeddings, where unseen context lengths can shift attention distributions away from those seen during training, and (2) computational complexity, since attention's quadratic cost makes processing millions of tokens expensive. We propose PickPack, which addresses both challenges with two composable operators in a single FlashAttention pass: Pack maps every query-key pair to a relative position inside the trained window, and Pick uses the pre-softmax logits to dynamically decide which key blocks to skip. At 50% sparsity, PickPack is more accurate than Pack alone on seven of eight Qwen3 model sizes and context lengths, and up to 1.2x faster. Against the recipes that released Qwen2.5, Qwen3.5, and",
@@ -2653,6 +2731,23 @@
   "url": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "ac15d15eb7eb5535": {
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "ffb3cfc33476b558",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-02T16:48:42+00:00",
+  "sid": "ac15d15eb7eb5535",
+  "source": "arxiv_cs_ai",
+  "summary": "The rapid growth of agent benchmarks has produced increasingly fragmented leaderboards, raising a central measurement question: which benchmark signals reflect only task-specific competence, and which remain informative across evaluation regimes? We introduce CrossIRT, an Item Response Theory (IRT) framework that evaluates benchmark signals through two complementary criteria: local criterion validity and cross-benchmark predictive validity. Models act as respondents linking otherwise heterogeneous benchmark forms, enabling a unified audit of final outcomes and process representations. We apply CrossIRT to 48 models from 13 model families across seven heterogeneous agent benchmarks. Final-score rankings vary sharply across benchmarks, and benchmark-native process metrics, while strongly informative within their original benchmarks, transfer only weakly across them. We then reconstruct finer process observations from trajectories and scoring artifacts already collected by these benchmarks, without generating additional agent rollouts. This rollout-free, benchmark-aware decomposition preserves local outcome relevance while recovering substantially stronger shared and transferable process structure. Learned-IRT and control analyses further show that the gain comes from grounded process construction rather than indiscriminately adding intermediate features. These findings establish cross-benchmark signal transfer as an explicit measurement objective and highlight agent trajectorie",
+  "summary_1line": "Introduces CrossIRT, an Item Response Theory framework that tests which agent benchmark signals stay informative across benchmarks, applied to 48 models on seven agent benchmarks, finding final scores vary sharply and native process metrics transfer weakly.",
+  "title": "CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04148v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "ade6fb31c36593cf": {
   "first_seen": "2026-12-02T23:06:05.337576+00:00",
   "id": "e7a97a0e069f8ebc",
@@ -2791,6 +2886,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04258v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "b4249d26ed09ef20": {
+  "content_excerpt": "SemiAnalysis on X: \"Claude Ultra and Google AI Ultra are worth more than $10,000 a month at API prices. Both plans cost $200 a month. Claude Ultra’s usage limit is worth $11,726 of Claude Opus 5.5 (58.6x the price), but only $2,460 of Claude Fable 5.2 (12.3x). Google AI Ultra’s is worth $10,436 of… / X Post Log in Sign up Post Log in Sign up SemiAnalysis on X: \"Claude Ultra and Google AI Ultra are worth more than $10,000 a month at API prices. Both plans cost $200 a month. Claude Ultra’s usage limit is worth $11,726 of Claude Opus 5.5 (58.6x the price), but only $2,460 of Claude Fable 5.2 (12.3x). Google AI Ultra’s is worth $10,436 of Gemini 4 Neon (52.2x). ChatGPT Pro 200 is worth 22.4x its price on GPT-6.2 Sol and 17.7x on GPT-6.2 Astra. (1/6)🧵\" Conversation SemiAnalysis @SemiAnalysis_ Claude Ultra and Google AI Ultra are worth more than $10,000 a month at API prices. Both plans cost $200 a month. Claude Ultra’s usage limit is worth $11,726 of Claude Opus 5.5 (58.6x the price), but only $2,460 of Claude Fable 5.2 (12.3x). Google AI Ultra’s is worth $10,436 of Gemini 4 Neon (52.2x). ChatGPT Pro 200 is worth 22.4x its price on GPT-6.2 Sol and 17.7x on GPT-6.2 Astra. (1/6)🧵 View media 1:04 AM · Dec 3, 2026 · 222K Views 116 215 1.8K 877 SemiAnalysis @SemiAnalysis_ 8h Labs don’t subsidize their flagships as much. Fable 5.2 uses up Claude Ultra’s limit 3.6x faster than Opus 5.5, and it is capped at half the weekly limit. Gemini 4 Carbon uses up Google AI Ultra’s limit 4x faster t",
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "7703cdd2b8bc03f6",
+  "published": "2026-12-03T08:39:41+00:00",
+  "sid": "b4249d26ed09ef20",
+  "source": "hackernews_ai",
+  "summary_1line": "SemiAnalysis estimates that Claude Ultra and Google AI Ultra, each costing $200 a month, would be worth over $10,000 a month at API prices, with per-model figures for Claude, Gemini and ChatGPT Pro plans.",
+  "title": "Claude Ultra, Google AI Ultra are worth more than $10k a month at API prices",
+  "type": "news",
+  "url": "https://twitter.com/SemiAnalysis_/status/2128294227326926985"
  },
  "b5ec09203043e18a": {
   "first_seen": "2026-12-02T23:06:05.337576+00:00",
@@ -3350,6 +3457,22 @@
   "url": "http://arxiv.org/abs/2612.04019v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "dcbc8d376d9aee1c": {
+  "content_excerpt": "What happens when AI systems become good enough to help build their own successors? If each generation makes the next better, AI progress could accelerate but the field isn’t there. This feedback loop is known as recursive self-improvement (RSI) . Whether AI can do this is one of the biggest open questions in the field, both for predicting how fast AI will advance and for keeping it safe. The research we're sharing today indicates that RSI has not yet arrived. Many benchmarks test models on self-contained problems with known answers. We ask agents to choose experiments, interpret results, and produce improvements that hold up under independent evaluation. How well can agents do this across AI development? Today we’re introducing RSI Bench and sharing our initial results. About 60 AI researchers contributed 45 tasks spanning 10 areas of AI research and development, from choosing training data and designing model architectures to improving inference efficiency and building better evaluators. Every task gives the agent a working baseline and has a best possible score, such as 100% accuracy or zero loss. We score each submission on a hidden test by how much of the gap between the baseline and that best score it closes. On one task, for example, the baseline solves 11% of problems, so an agent that reaches 74% has closed 71% of the gap. The main finding: Recursive self-improvement isn't here yet. Averaged over all 45 tasks, the strongest of the 13 frontier models we tested, GPT-6.",
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "17a9f412cd3f27ca",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T08:25:16+00:00",
+  "sid": "dcbc8d376d9aee1c",
+  "source": "hackernews_ai",
+  "summary_1line": "RSI Bench is a benchmark of 45 AI research tasks, built with about 60 researchers, that scores agents on how much of the gap to a best possible score they close; the top model closes 29.7%.",
+  "title": "RSI Bench: Measuring Whether AI Agents Can Improve Themselves",
+  "type": "news",
+  "url": "https://labs.scale.com/blog/rsi-bench",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "dd7a32b1d771bb93": {
   "content_excerpt": "Release 0.175.0-alpha.11",
   "first_seen": "2026-12-02T20:06:22.482709+00:00",
@@ -3749,6 +3872,20 @@
   "title": "News: Hetzner Inference API",
   "type": "news",
   "url": "https://www.hetzner.com/blog/news-hetzner-inference-api-nutze-open-weight-ki-modelle"
+ },
+ "f7a3ab8aa4410fb9": {
+  "content_excerpt": "InfoQ Homepage Articles Beyond Pass Rate: Scoring AI Test Automation on Reliability, Perception, and Intent If you're choosing an AI testing tool to gate releases, a pass rate alone can mislead you. In our comparison of seven systems, Kane and Momentic earned nearly identical overall scores. Yet Kane reported a pass on a broken flow in nine of the 50 scenarios, and Momentic did so in five. A green test result is a claim about what happened. Before using it to decide whether a change can ship, we need to know what supports that claim. Did the interaction happen when the page was ready? Did the tool engage the intended control? Did its verdict agree with the outcome? PRISM (Perceptual Reliability & Intent-based Software Measurement) is a benchmark for end-to-end web testing. I built it to help teams judge whether a passing test means a user could complete the task. For example, a checkout button can appear before it responds to clicks. A tool might find the button and report success even though the application never received the order. PRISM gives AI agents and scripted tools the same tasks on pages that record what happened, so that teams can check each tool’s verdict against the outcome. The Resilience & Perception Score (RPS) comes from The AI Productivity Paradox in Test Automation , an earlier InfoQ article I coauthored with Vinay Gummadavelli. It combines three questions about each run. Reliability (R) asks whether the tool acted when the page was ready. Semantic synchron",
+  "first_seen": "2026-12-03T09:07:14.451267+00:00",
+  "id": "74318f39df61716a",
+  "image_url": "https://res.infoq.com/articles/scoring-ai-test-automation/en/headerimage/scoring-ai-test-automation-header-1796049719828.jpg",
+  "published": "2026-12-03T09:00:00+00:00",
+  "sid": "f7a3ab8aa4410fb9",
+  "source": "infoq_ai_ml",
+  "summary": "PRISM scores AI test automation across three dimensions - reliability (timing), perception (engaging the right control) and intent (verdict matching outcome) - not a single pass rate. In Q4 2026, all six AI systems met or beat Playwright on reliability, but none achieved perfect perception, and intent was weakest for every tool. False Heals need separate reporting. By Amanul Chowdhury",
+  "summary_1line": "Introduces PRISM, a web end-to-end testing benchmark that scores AI and scripted test tools on reliability, perception and intent, showing that similar overall scores can hide different rates of false passes.",
+  "title": "Article: Beyond Pass Rate: Scoring AI Test Automation on Reliability, Perception, and Intent",
+  "type": "news",
+  "url": "https://www.infoq.com/articles/scoring-ai-test-automation/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
  },
  "fb0238d5e379e757": {
   "content_excerpt": "Audio models are increasingly asked for decisions rather than text: which of these labels fits the clip, is this the same speaker, how good is this recording. System One models such as Jev answer such questions in a single forward pass with calibrated probabilities, read from typed output heads, and Qwen-Audio-Jev brought this interface to audio. These heads are fixed in size: one weight row per option slot up to a hard maximum (64 choices in Qwen-Audio-Jev, 255 in Jev), and a separate head for each decision type. A slot is trained only if some training question has that many options, so accuracy falls towards chance as soon as a question offers more options than training did, and no question can go past the cap. We propose Optio, a unified readout in which nothing depends on the number of options. Each option in the prompt is followed by an [OPT] token, and the model scores it by matching that token's state against the decision state; yes/no questions become two options and ratings one option per level, so a single readout serves every decision type. With the same data and training as the Jev head, on Qwen2-Audio-7B and Qwen3-Omni-30B-A3B, Optio matches it in-domain, and its advantage grows with the number of options: trained on questions with at most 13 options, it keeps 86-90% accuracy on ESC-50 questions with 50 options, 46 of them never seen in training, where the Jev head falls to 22-24%, and still answers 73-81% of questions with 219 options, about 17 times more than i",
