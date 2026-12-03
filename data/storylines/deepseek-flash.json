@@ -4,29 +4,14 @@
  "item_count": 3,
  "day_count": 3,
  "source_count": 2,
- "first_seen": "2026-10-29T14:00:00+00:00",
- "last_updated": "2026-11-18T04:56:54+00:00",
- "generated_at": "2026-11-19T00:13:28.317875+00:00",
+ "first_seen": "2026-11-14T12:50:00+00:00",
+ "last_updated": "2026-12-02T19:31:06+00:00",
+ "generated_at": "2026-12-03T00:13:24.462393+00:00",
  "sources": [
   "hackernews_ai",
   "search_cn_open_weight_labs"
  ],
  "days": [
-  {
-   "date": "2026-10-29",
-   "items": [
-    {
-     "title": "Rival.io Launches GraphX, Running DeepSeek V4 Flash on Just Eight NVIDIA L4 GPUs",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOWkd5NkJONUV6dFBKcHA3cUI1Nm5UUmJMV2JzU3pwbk1iVXpoNUdhSWF6WC05alBZYTdrNkMydUx0LVZPNU11YjJBanJiZHpmMkczVGlqYVZIeXVTTHRKcEV2UzJaaDUzdVlIQktnZXlKWjQ0UFh2YVdwWmozQ0ZtRTVqTEw3NDYyMHpHSlBnVElLdk50dFZBSFczeHc?oc=5",
-     "source": "search_cn_open_weight_labs",
-     "type": "news",
-     "summary_1line": "Rival.io Launches GraphX, Running DeepSeek V4 Flash on Just Eight NVIDIA L4 GPUs Yahoo Finance",
-     "sid": "122ec7cea45d8a1a",
-     "published": "2026-10-29T14:00:00+00:00",
-     "editor_note": "First small-footprint serving claim: a vendor says eight L4 GPUs suffice, without published benchmarks."
-    }
-   ]
-  },
   {
    "date": "2026-11-14",
    "items": [
@@ -60,24 +45,36 @@
      "editor_note": "Adds a hosted price point and a modified \"uncensored\" variant from a third-party provider."
     }
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "items": [
+    {
+     "title": "Fireworks AI Takes DeepSeek V4.1 Flash 1017 Ultra-Fast Out of Preview",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONktwMmJ2TzcySjJOQ0daaE9DS0NsdzVGYU5IOXRydGZzNkVmZ2o5ZkxwREM2ckZKZWNHZHV5YVpVU3pyekFGanpWd3VwRDdjdFROOHc4Uy1WT05EVUVvV050RHpSNHY1eVlxNVN2RVZlOTJ5ZmxmWWpiRldwaHNhWUNRLUdHR0hxN184MVd0OXNIbW5RaXc?oc=5",
+     "source": "search_cn_open_weight_labs",
+     "type": "news",
+     "summary_1line": "Fireworks AI has moved its hosted DeepSeek V4.1 Flash 1017 model out of preview, making it generally available, according to a Unite.AI report.",
+     "sid": "231489f28bd34e88",
+     "published": "2026-12-02T19:31:06+00:00",
+     "editor_note": "Moves Flash hosting to general availability on an established inference platform, ending the preview phase there."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "This thread is now a pattern across independent third parties running DeepSeek V4 and V4.1 Flash outside DeepSeek's own API, not one event. It began Oct 29 with Rival.io's GraphX claiming Flash serving on eight NVIDIA L4 GPUs, then a lawyer's private server build on Nov 14 fit 80% of V4.1 Flash on an eight-V100 server at 4-bit NVFP4.",
+  "tldr": "DeepSeek V4.1 Flash is spreading to hosts outside DeepSeek's own API. On Nov 14 a lawyer's private eight-V100 server ran 80% of the model at 4-bit NVFP4, and on Nov 18 hosting provider Lebrel added an uncensored variant from $0.13 per million input tokens.",
   "stale": false,
-  "whats_new": "Hosting provider Lebrel added an uncensored DeepSeek V4.1 Flash on Nov 18 from $0.13 per million input tokens, alongside Alibaba's Qwen4-Max on day one.",
-  "why_it_matters": "Flash is spreading to third-party hosts and modest self-hosted hardware, so price and footprint options are widening while each provider's model variant, safety tuning and performance stay unverified.",
-  "take_for_builders": "Before routing traffic to a third-party Flash host, confirm which checkpoint and safety tuning it serves and rerun your evals on it; treat the L4 and V100 footprints as unbenchmarked until throughput data appears.",
+  "whats_new": "Fireworks AI moved its hosted DeepSeek V4.1 Flash 1017 \"Ultra-Fast\" model out of preview to general availability on Dec 2, per a Unite.AI report.",
+  "why_it_matters": "Flash now has a GA option on an established inference platform alongside a budget uncensored host and self-hosted builds, so teams can pick on price, speed and support terms, but each host's checkpoint and tuning differ.",
+  "take_for_builders": "If you want a supported Flash endpoint, trial the Fireworks GA model against your evals before switching, and confirm whether the 1017 Ultra-Fast build matches the checkpoint you tested elsewhere.",
+  "status": {
+   "state": "Generally available · Fireworks",
+   "tone": "launch",
+   "changed": "2026-12-02",
+   "detail": "Third-party hosting of V4.1 Flash has moved from hobbyist builds and a niche host to a GA endpoint on Fireworks AI."
+  },
   "beats": [
-   {
-    "kicker": "SMALL-GPU CLAIM",
-    "tone": "launch",
-    "headline": "Rival.io's GraphX claims V4 Flash serving on eight NVIDIA L4 GPUs",
-    "summary": "A vendor footprint claim; the coverage carries no throughput or latency numbers.",
-    "sids": [
-     "122ec7cea45d8a1a"
-    ]
-   },
    {
     "kicker": "SELF-HOSTED",
     "tone": "rising",
@@ -88,20 +85,30 @@
     ]
    },
    {
-    "kicker": "NOW",
-    "tone": "now",
+    "kicker": "THIRD-PARTY HOST",
+    "tone": "rising",
     "headline": "Lebrel hosts an uncensored V4.1 Flash from $0.13 per million input tokens",
     "sids": [
      "f98bc560cbed3df7"
     ]
+   },
+   {
+    "kicker": "NOW",
+    "tone": "now",
+    "headline": "Fireworks AI takes V4.1 Flash 1017 Ultra-Fast out of preview",
+    "summary": "The first GA listing of Flash in this thread on a mainstream inference platform.",
+    "sids": [
+     "231489f28bd34e88"
+    ]
    }
   ],
   "open_questions": [
-   "Does GraphX publish throughput and latency numbers for Flash on eight L4 GPUs?",
+   "What price, rate limits and throughput does Fireworks publish for V4.1 Flash 1017 Ultra-Fast at GA?",
+   "What does \"Ultra-Fast\" change from DeepSeek's release: quantization, speculative decoding, or hardware only?",
    "What does Lebrel's \"uncensored\" variant change from DeepSeek's release: weights, fine-tune, or only system prompt?",
    "What is Lebrel's output-token price and rate limit for V4.1 Flash?",
    "Does running 80% of the model on V100s at NVFP4 hold quality on agentic and coding evals?"
   ],
-  "generated_at": "2026-11-19T00:12:35Z"
+  "generated_at": "2026-12-03T00:13:30Z"
  }
 }

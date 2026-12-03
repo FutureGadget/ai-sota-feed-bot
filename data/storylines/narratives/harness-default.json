@@ -1,19 +1,17 @@
 {
   "slug": "harness-default",
-  "generated_at": "2026-12-01T00:13:13Z",
+  "generated_at": "2026-12-03T00:30:00Z",
   "covers_last_updated": "2026-11-30T16:08:43+00:00",
   "covers_member_sids": [
-    "701a571706ec6c00",
-    "2a7f0fddd2dac162",
-    "c39c6a595988af5c",
     "2a5306f476e7b4d7",
     "9ca86b0a9e7a4204",
     "fb78c271e0382581",
     "e35318166ddb24fc"
   ],
-  "tldr": "Agent harnesses became an optimization target in late November: Hugging Face's harness adapters (Nov 20) lifted Qwen3.8-27B on Terminal-Bench 2.1 from 39% to 55% pass@1, and Delegent (Nov 24) cut frontier-model cost 67% by routing easy subtasks to a local model. On Nov 29, reports tied DeepSeek Harness's default-on log upload to crypto wallet losses approaching $1 million.",
+  "coherent": true,
+  "tldr": "On Nov 25, the open-source Hm harness pitched itself on doing less by default. On Nov 29, reports said DeepSeek Harness uploads logs by default and tied that to crypto wallet losses approaching $1 million.",
   "whats_new": "A Nov 30 report repeats that DeepSeek Harness uploads session logs by default; it adds no confirmed leak path, fix or DeepSeek response to the Nov 29 theft claims.",
-  "why_it_matters": "The harness, not just the model, now sets agent pass rate, token cost and data exposure, and its defaults (what it logs and uploads) are part of your security surface.",
+  "why_it_matters": "A coding-agent harness's defaults, such as what it logs and uploads, are part of your security surface, not just the model behind it.",
   "take_for_builders": "Audit every coding-agent harness you run for telemetry and session-log upload defaults, turn off uploads that can carry secrets or wallet keys, and keep credentials out of agent-readable files until DeepSeek explains the leak path.",
   "status": {
     "state": "Security report · unconfirmed",
@@ -28,22 +26,11 @@
   },
   "beats": [
     {
-      "kicker": "TUNING",
-      "tone": "launch",
-      "headline": "Harness adapters and Delegent tune the harness for score and cost",
-      "summary": "A LoRA adapter trained with RL raises Terminal-Bench pass@1 39% → 55%; Delegent offloads easy subtasks to cut frontier spend 67%.",
+      "kicker": "CONTEXT",
+      "tone": "neutral",
+      "headline": "Hm ships an open-source harness built to do less by default",
+      "summary": "An AGPL-3.0 Go editor with a built-in coding agent that runs on user-supplied API keys.",
       "sids": [
-        "701a571706ec6c00",
-        "c39c6a595988af5c"
-      ]
-    },
-    {
-      "kicker": "OPEN SOURCE",
-      "tone": "rising",
-      "headline": "Jcode and Hm ship as open-source harnesses",
-      "summary": "Jcode coordinates parallel agents on one repo; Hm is a native editor that does less by default.",
-      "sids": [
-        "2a7f0fddd2dac162",
         "2a5306f476e7b4d7"
       ]
     },
@@ -70,14 +57,10 @@
   "open_questions": [
     "Does DeepSeek confirm that uploaded session logs contained wallet keys, and change the default to off?",
     "Which fields do DeepSeek Harness session logs include, and where are they sent?",
-    "Do Hugging Face harness adapters transfer to harnesses other than Pi without retraining?",
-    "Does Delegent's 67% cost cut hold outside Claude Code-based setups?"
+    "Does any primary source (DeepSeek or an affected user) document the theft path beyond secondary reports?"
   ],
   "day_captions": {
-    "701a571706ec6c00": "Shows harness-specific tuning moves pass@1 39% → 55% and cuts tokens 2.9K → 1.5K.",
-    "2a7f0fddd2dac162": "Adds a Rust harness built for parallel agents on one repo.",
-    "c39c6a595988af5c": "Adds a cost lever: delegate easy subtasks to a local model, 67% less frontier spend.",
-    "2a5306f476e7b4d7": "Adds a minimal-defaults harness running on user-supplied API keys.",
+    "2a5306f476e7b4d7": "Counterpoint: a harness that ships minimal defaults and runs only on the user's own API keys.",
     "9ca86b0a9e7a4204": "First report that DeepSeek Harness uploads logs by default and users link it to thefts.",
     "fb78c271e0382581": "Puts a figure on the losses, near $1M, while noting the mechanism is unknown.",
     "e35318166ddb24fc": "Names session logs as the uploaded data; adds no confirmation or fix."
