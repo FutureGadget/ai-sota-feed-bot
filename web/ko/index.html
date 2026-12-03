@@ -1957,7 +1957,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261203-new-badge" />
+  <link rel="stylesheet" href="/front-page.css?v=20261203-meta-line" />
   <link rel="stylesheet" href="/skills-strip.css?v=20261102-radar" />
   <link rel="stylesheet" href="/watchlist.css?v=20261110-watch" />
 </head>
@@ -4145,6 +4145,24 @@
       if (el && el.textContent !== text) el.textContent = text;
     }
 
+    // The masthead status joins its parts with " · ". Each separator is a
+    // space with its dot painted as the background, so where the line wraps
+    // the browser drops that space, dot and all, instead of ending a line
+    // with a stray "·".
+    function setMetaLine(text) {
+      const meta = document.getElementById('meta');
+      meta.replaceChildren();
+      text.split(' · ').forEach((part, i) => {
+        if (i) {
+          const sep = document.createElement('span');
+          sep.className = 'meta-sep';
+          sep.textContent = ' ';
+          meta.append(sep);
+        }
+        meta.append(part);
+      });
+    }
+
     const LIST_FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
     function listFocusableControls(root) {
@@ -4813,7 +4831,7 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      document.getElementById('meta').textContent = `${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`;
+      setMetaLine(`${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`);
       setFeedStatus(countText);
       syncSectionTabs();
 
