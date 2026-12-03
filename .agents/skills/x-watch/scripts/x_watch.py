@@ -12,7 +12,8 @@ Usage:
 
 Day file shape:
     {"posts": [{"handle", "url", "text", "published", "author"?, "kind"?,
-                "title"? (kind=article), "quoted"?: {"handle", "text", "url"}}]}
+                "title"? (kind=article), "quoted"?: {"handle", "text", "url", "author"?},
+                "link"?: {"title", "domain"}, "thread"?: ["text", ...]}]}
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ X_DIR = BROWSED_DATA_DIR / "x"
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 KINDS = {"post", "thread", "quote", "article"}
 ARTICLE_TEXT_CHARS = 1500
+THREAD_TEXT_CHARS = 1500
 PLAN_LOOKBACK_DAYS = 7
 DEFAULT_SINCE_HOURS = 48
 
@@ -83,6 +85,19 @@ def validate_post(post: dict, handles: dict[str, str]) -> list[str]:
     quoted = post.get("quoted")
     if quoted is not None and not str((quoted or {}).get("text") or "").strip():
         errors.append(f"empty_quoted_text:{url}")
+    link = post.get("link")
+    if link is not None and not (
+        isinstance(link, dict)
+        and all(isinstance(link.get(k, ""), str) for k in ("title", "domain"))
+        and (str(link.get("title") or "").strip() or str(link.get("domain") or "").strip())
+    ):
+        errors.append(f"bad_link:{url}")
+    thread = post.get("thread")
+    if thread is not None:
+        if not isinstance(thread, list) or not all(isinstance(t, str) and t.strip() for t in thread):
+            errors.append(f"bad_thread:{url}")
+        elif sum(len(t) for t in thread) > THREAD_TEXT_CHARS:
+            errors.append(f"thread_text_over_{THREAD_TEXT_CHARS}:{url}")
     return errors
 
 

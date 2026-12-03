@@ -429,13 +429,67 @@ def _load_transcript_map(source: dict) -> dict[str, dict]:
 
 X_TITLE_CHARS = 120
 
+# X's innerText breaks a link around its hidden parts: "https://", the visible
+# text, the hidden rest, then "…" when the link is shortened. A mention or a
+# link also gets a line of its own inside a sentence.
+_X_SPLIT_URL = re.compile(r"(https?://)[ \t]*\n[ \t]*(\S+?)(?:[ \t]*\n[ \t]*([^\s…]+))?[ \t]*\n?[ \t]*…")
+_X_SPLIT_URL_WHOLE = re.compile(r"(https?://)[ \t]*\n[ \t]*(\S+)")
+_X_INLINE_LINE = re.compile(r"@\w{1,15}|#\w+|https?://\S+")
+_X_URL = re.compile(r"https?://\S+")
 
-def _x_post_title(text: str) -> str:
-    first = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")
+
+def normalize_x_text(text: str) -> str:
+    """Post text as written: whole URLs, and mentions and links back inside their sentence."""
+    text = _X_SPLIT_URL.sub(lambda m: m.group(1) + m.group(2) + (m.group(3) or ""), text)
+    text = _X_SPLIT_URL_WHOLE.sub(lambda m: m.group(1) + m.group(2), text)
+    out: list[str] = []
+    join_next = False
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if line and not stripped:  # the space between two mentions, not a paragraph break
+            continue
+        inline = bool(_X_INLINE_LINE.fullmatch(stripped))
+        if stripped and out and out[-1].strip() and (inline or join_next):
+            out[-1] = f"{out[-1].rstrip()} {stripped}"
+        else:
+            out.append(line.rstrip())
+        join_next = inline
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+
+
+def _x_post_title(text: str, fallback: str = "") -> str:
+    # A post can open with a bare "." to keep a leading @mention from reading as a reply.
+    lines = (" ".join(_X_URL.sub(" ", ln).split()).lstrip(".,;:·•-– ") for ln in text.splitlines())
+    first = next((ln for ln in lines if ln), "") or " ".join(str(fallback or "").split())
     if len(first) <= X_TITLE_CHARS:
         return first
     cut = first[:X_TITLE_CHARS].rsplit(" ", 1)[0]
     return cut.rstrip(" ,;:-") + "…"
+
+
+def _x_post_evidence(text: str, post: dict) -> str:
+    """The post with the context a reader sees around it: the quote, the link card, the thread."""
+    parts = [text]
+    quoted = post.get("quoted") or {}
+    if quoted.get("text"):
+        handle = str(quoted.get("handle") or "").lstrip("@")
+        author = " ".join(str(quoted.get("author") or "").split())
+        who = f"{author} (@{handle})" if author and handle else (author or f"@{handle}")
+        line = f"Quoting {who}: {normalize_x_text(str(quoted['text']))}"
+        if quoted.get("url"):
+            line += f" ({quoted['url']})"
+        parts.append(line)
+    link = post.get("link") or {}
+    link_title = " ".join(str(link.get("title") or "").split())
+    link_domain = str(link.get("domain") or "").strip()
+    if link_title and link_domain:
+        parts.append(f"Shared link: {link_title} ({link_domain})")
+    elif link_title or link_domain:
+        parts.append(f"Shared link: {link_title or link_domain}")
+    thread = [normalize_x_text(str(t)) for t in post.get("thread") or [] if str(t).strip()]
+    if thread:
+        parts.append("The thread continues:\n" + "\n".join(thread))
+    return "\n\n".join(parts)
 
 
 def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
@@ -444,6 +498,7 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
     The collector never contacts X. Each day file holds every watched account's
     posts for that run; this returns the ones for ``source["handle"]`` from the
     last ``lookback_days`` files, so a missed day is picked up by the next run.
+    Every post is an opinion (``sources_config.OPINION_TYPE``).
     """
     handle = str(source["handle"]).lstrip("@").lower()
     lookback = int(source.get("lookback_days", 3) or 3)
@@ -460,25 +515,22 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
             if str(post.get("handle") or "").lstrip("@").lower() != handle:
                 continue
             url = str(post.get("url") or "").strip()
-            text = str(post.get("text") or "").strip()
+            text = normalize_x_text(str(post.get("text") or ""))
             if not url or not text or url in seen:
                 continue
             seen.add(url)
-            summary = text
-            quoted = post.get("quoted") or {}
-            if quoted.get("text"):
-                summary += f"\n\nQuoting @{str(quoted.get('handle') or '').lstrip('@')}: {quoted['text']}"
-                if quoted.get("url"):
-                    summary += f" ({quoted['url']})"
-            author = str(post.get("author") or "").strip()
+            author = " ".join(str(post.get("author") or "").split())
+            shown_handle = str(post.get("handle")).lstrip("@")
+            link_title = str((post.get("link") or {}).get("title") or "")
             out.append(
                 {
-                    "title": str(post.get("title") or "").strip() or _x_post_title(text),
+                    "title": str(post.get("title") or "").strip() or _x_post_title(text, link_title),
                     "url": url,
-                    "summary": summary,
+                    "summary": _x_post_evidence(text, post),
                     "published": post.get("published") or now.isoformat(),
-                    "publisher_name": f"{author} (@{handle})" if author else f"@{handle}",
+                    "publisher_name": f"{author} (@{shown_handle})" if author else f"@{shown_handle}",
                     "publisher_domain": "x.com",
+                    "type": sources_config.OPINION_TYPE,
                     "evidence_complete": True,
                 }
             )

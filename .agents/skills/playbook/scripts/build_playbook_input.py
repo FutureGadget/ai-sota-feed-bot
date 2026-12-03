@@ -49,9 +49,9 @@ def main() -> None:
     )
     ap.add_argument(
         "--types",
-        default="news,release,research,paper",
+        default="news,opinion,release,research,paper",
         help="Comma-separated item types to include, or 'all' "
-        "(default: news,release,research,paper)",
+        "(default: news,opinion,release,research,paper)",
     )
     ap.add_argument(
         "--keep-carryover",

@@ -110,6 +110,44 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertEqual(first["publisher_name"], "Andrej Karpathy (@karpathy)")
         self.assertEqual(first["publisher_domain"], "x.com")
         self.assertEqual(items[1]["published"], NOW.isoformat())
+        self.assertEqual({i["type"] for i in items}, {"opinion"})
+
+    def test_split_links_and_mentions_are_rejoined_and_kept_out_of_the_title(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "HamelHusain", "author": "Hamel Husain", "url": "https://x.com/HamelHusain/status/7",
+             "published": "2026-11-29T01:00:00Z",
+             "text": "This is the Industrial-Evals complex \n\n\nhttps://\nx.com/hamelhusain/st\natus/2128236595153379436\n…"},
+            {"handle": "HamelHusain", "url": "https://x.com/HamelHusain/status/8", "published": "2026-11-29T02:00:00Z",
+             "text": "AI benchmarks need error bars. \n@xeophon\n :  \"most people ignore it\""},
+            {"handle": "HamelHusain", "url": "https://x.com/HamelHusain/status/9", "published": "2026-11-29T03:00:00Z",
+             "text": "https://\nexample.com/evals", "link": {"title": "Evals FAQ", "domain": "example.com"}},
+            {"handle": "HamelHusain", "url": "https://x.com/HamelHusain/status/6", "published": "2026-11-29T04:00:00Z",
+             "text": ". \n@xeophon\n describes the Evals-Industrial Complex."},
+        ])
+        items = {i["url"][-1]: i for i in collect.collect_from_x_watch({"handle": "hamelhusain"}, NOW)}
+
+        self.assertEqual(items["7"]["title"], "This is the Industrial-Evals complex")
+        self.assertIn("https://x.com/hamelhusain/status/2128236595153379436", items["7"]["summary"])
+        self.assertNotIn("…", items["7"]["summary"])
+        self.assertEqual(items["8"]["title"], 'AI benchmarks need error bars. @xeophon : "most people ignore it"')
+        self.assertEqual(items["9"]["title"], "Evals FAQ")
+        self.assertEqual(items["6"]["title"], "@xeophon describes the Evals-Industrial Complex.")
+        self.assertEqual(items["7"]["publisher_name"], "Hamel Husain (@HamelHusain)")
+
+    def test_link_card_thread_and_quoted_author_are_evidence(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "thorstenball", "author": "Thorsten Ball", "url": "https://x.com/thorstenball/status/4",
+             "published": "2026-11-29T01:00:00Z", "text": "Yes. This.",
+             "quoted": {"handle": "simonw", "author": "Simon Willison", "text": "Agents should attach proof.",
+                        "url": "https://x.com/simonw/status/3"},
+             "link": {"title": "Proof of correctness for agent PRs", "domain": "simonwillison.net"},
+             "thread": ["Second post of the thread.", "Third post."]},
+        ])
+        summary = collect.collect_from_x_watch({"handle": "thorstenball"}, NOW)[0]["summary"]
+
+        self.assertIn("Quoting Simon Willison (@simonw): Agents should attach proof.", summary)
+        self.assertIn("Shared link: Proof of correctness for agent PRs (simonwillison.net)", summary)
+        self.assertIn("The thread continues:\nSecond post of the thread.\nThird post.", summary)
 
     def test_an_article_keeps_its_own_title(self):
         _write_day(self.base, "2026-11-29", [
@@ -178,6 +216,29 @@ class XWatchScriptTest(unittest.TestCase):
         self.assertIn("article_text_over_1500", out)
         posts.write_text(json.dumps([dict(base, title="Automate Anything", text="body " * 100)]))
         self.assertEqual(self._run("merge", "--in", str(posts))[0], 0)
+
+    def test_link_card_and_thread_are_optional_but_checked(self):
+        posts = self.base / "posts.json"
+        base = {"handle": "thorstenball", "url": "https://x.com/thorstenball/status/5", "text": "Yes.",
+                "published": "2026-11-29T01:00:00Z"}
+        posts.write_text(json.dumps([
+            dict(base, link={"title": "", "domain": ""}),
+            dict(base, url="https://x.com/thorstenball/status/6", thread=["ok", ""]),
+            dict(base, url="https://x.com/thorstenball/status/7", thread=["x" * 1000, "y" * 501]),
+        ]))
+        code, out = self._run("merge", "--in", str(posts))
+        self.assertEqual(code, 1)
+        self.assertIn("bad_link:https://x.com/thorstenball/status/5", out)
+        self.assertIn("bad_thread:https://x.com/thorstenball/status/6", out)
+        self.assertIn("thread_text_over_1500:https://x.com/thorstenball/status/7", out)
+
+        posts.write_text(json.dumps([
+            base,
+            dict(base, url="https://x.com/thorstenball/status/8", link={"title": "Proof", "domain": "example.com"},
+                 thread=["second", "third"], quoted={"handle": "simonw", "author": "Simon", "text": "q"}),
+        ]))
+        self.assertEqual(self._run("merge", "--in", str(posts))[0], 0)
+        self.assertEqual(self._run("check")[0], 0)
 
     def test_plan_starts_each_account_after_its_newest_saved_post(self):
         _write_day(self.base, "2026-11-28", [

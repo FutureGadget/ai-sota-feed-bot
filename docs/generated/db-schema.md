@@ -10,12 +10,20 @@ available to each function.
 - `data/raw/<YYYY-MM-DD>/items.json` — collector output for the day
 - `data/browsed/x/<YYYY-MM-DD>.json` — X posts saved by the `x-watch` routine
   for that UTC day: `{"posts": [{handle, url, text, published, author?, kind
-  (post|quote|article)?, title? (articles), quoted?: {handle, text, url}}]}`.
+  (post|quote|article)?, title? (articles), quoted?: {handle, text, url,
+  author?}, link?: {title, domain}, thread?: [text, ...]}]}`.
   An X Article stores its title and at most the first 1,500 characters of its
-  body. Validated by
+  body. `link` is the preview card of a link the post shares (at least one of
+  `title` and `domain` is non-empty). `thread` is the author's own posts that
+  continue a self-thread, in order, at most 1,500 characters in total.
+  `quoted.author` is the quoted account's display name. All three are
+  optional; files written before them stay valid. Validated by
   `.agents/skills/x-watch/scripts/x_watch.py check`; read by the collector's
-  `x_watch` sources (last 3 files), which emit items with
-  `publisher_domain: x.com`
+  `x_watch` sources (last 3 files), which emit items with `type: opinion`,
+  `publisher_name` ("Name (@handle)"), `publisher_domain: x.com`, and a
+  `summary` that holds the post text (split links and mentions rejoined) plus
+  the quoted post, the link card and the thread. `type: opinion` marks these
+  posts and nothing else, in every later artifact
   (normalized items: url, title, source, published, summary, …). Google News
   RSS entries may also carry optional `publisher_name` and `publisher_domain`
   values copied from the entry's `<source>` element. These are external display
@@ -76,7 +84,9 @@ available to each function.
 - `data/processed/summaries.json` — durable cache of the Haiku card summaries
   (`pipeline/summaries.py`): `{version, updated_at, entries}` where `entries` is
   keyed by normalized item URL, each `{summary, brief, evidence_hash,
-  evidence_chars, model, summarized_at, last_seen, title}`. `summary` is `""`
+  evidence_chars, model, summarized_at, last_seen, title, prompt?}`. `prompt`
+  is `opinion-v1` on an opinion's entry (written with the opinion prompt, never
+  with a brief); an opinion entry without it is summarized once more. `summary` is `""`
   when the model's answer was rejected or the item had no evidence; the entry
   stops a retry until the evidence grows by 20%. `brief` (3 to 5 sentences) is
   written in the same call when `evidence_chars` is at least
@@ -127,8 +137,8 @@ available to each function.
   pool for the editor decks, written by `pipeline/judged_pool.py` after every
   edition build. Top level: `date`, `schema_version`, `runs`, `updated_at`,
   `item_count`, `items` (keyed by normalized URL). Each row carries the item
-  identity (`id`, `title`, `url`, `source`, `source_role`, `type`,
-  `published`, `story_key`, `story_cluster_id`), the latest judge fields
+  identity (`id`, `title`, `url`, `source`, `source_role`, `publisher_name`,
+  `type`, `published`, `story_key`, `story_cluster_id`), the latest judge fields
   (`judge_score`, `judge_verdict`, `judge_category`,
   `judge_category_confidence`, `judge_signals`, `judge_evidence_chars`,
   `judge_error`, model/rubric/judged_at), `prefilter_score`, `source_tune`,
@@ -156,8 +166,9 @@ available to each function.
   story id) and `diagnostics` (gate/quota counters). Each item carries the
   feed card fields (`id`, `title`, `url`, `source`, `source_role`, `type`,
   `published`, `summary_1line`, `why_it_matters`, `content_excerpt`,
-  `llm_category`, `v2_slot`, `slot`, `also_covered`, `source_count`, and
-  `brief` once `pipeline/summaries.py` wrote one), the
+  `llm_category`, `v2_slot`, `slot`, `also_covered`, `source_count`,
+  `publisher_name` when the collector set one, and `brief` once
+  `pipeline/summaries.py` wrote one; an opinion never has `brief`), the
   judge fields, the admission fields (`admitted_at`, `first_seen`, `last_seen`,
   `seen_count`, `utility`, `utility_basis`, `freshness_at_admission`,
   `admission_rank`, `score_at_first_seen`, `rank_at_first_seen`), and

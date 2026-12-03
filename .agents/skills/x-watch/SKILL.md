@@ -51,7 +51,8 @@ For each account in the plan:
    ((handle, since) => {
      const clean = h => h.split('?')[0].replace(/\/(analytics|photo|video)\/.*$/, '');
      const re = new RegExp(`^https://x\\.com/${handle}/status/\\d+$`, 'i');
-     const xw = window.__xw = window.__xw || {seen: {}, kept: [], more: [], stop: false};
+     const xw = window.__xw = window.__xw || {seen: {}, kept: [], more: [], threads: [], stop: false};
+     const tryRead = f => { try { return f(); } catch (e) { return null; } };
      [...document.querySelectorAll('article[data-testid="tweet"]')].forEach((a, i) => {
        const own = [...a.querySelectorAll('time')][0];
        const link = own && own.closest('a');
@@ -77,11 +78,27 @@ For each account in the plan:
          post.kind = 'quote';
          post.quoted = {text: texts[1].innerText, url: qUrl,
            handle: qUrl ? qUrl.split('/')[3] : ((quote.innerText.match(/@(\w+)/) || [])[1] || '')};
+         const qAuthor = tryRead(() => quote.querySelector('[data-testid="User-Name"] span').innerText.trim());
+         if (qAuthor) post.quoted.author = qAuthor;
        }
+       const preview = tryRead(() => {
+         const card = [...a.querySelectorAll('[data-testid="card.wrapper"]')].find(c => !quote || !quote.contains(c));
+         const lines = card.innerText.split('\n').map(s => s.trim()).filter(Boolean);
+         const isDomain = s => /^([\w-]+\.)+[a-z]{2,}$/i.test(s.split(' ').pop());
+         const domain = (lines.find(isDomain) || '').split(' ').pop();
+         const title = lines.find(s => !isDomain(s)) || '';
+         return title || domain ? {title: title.slice(0, 300), domain} : null;
+       });
+       if (preview) post.link = preview;
        if (a.querySelector('[data-testid="tweet-text-show-more-link"]')) xw.more.push(url);
+       const threaded = tryRead(() => [...a.querySelectorAll('a[href]')].some(x => x.href.split('?')[0] === url
+         && !x.querySelector('time') && x.dataset.testid !== 'tweet-text-show-more-link'
+         && (!quote || !quote.contains(x))));
+       if (threaded) xw.threads.push(url);
        xw.kept.push(post);
      });
-     return JSON.stringify({kept: xw.kept.map((p, i) => [i, p.kind, p.published]), more: xw.more, stop: xw.stop});
+     return JSON.stringify({kept: xw.kept.map((p, i) => [i, p.kind, p.published]), more: xw.more,
+       threads: xw.threads, stop: xw.stop});
    })('HANDLE', 'SINCE')
    ```
 
@@ -90,14 +107,20 @@ For each account in the plan:
    of other accounts by URL, so it reads no UI-language text. `stop` turns
    true once one of the account's own posts, other than the pinned first
    article, is older than `since`. `more` lists the URLs of kept posts that X
-   cut off behind a "show more" link.
+   cut off behind a "show more" link. `threads` lists the URLs of kept posts
+   that start a thread of the author's own posts. A post that shares a link
+   gets `link` (the preview card's title and domain), and a quote gets
+   `quoted.author` (the quoted account's display name). Each of these is
+   read without clicking; when X's page does not have it, the field is left
+   out and the post is still kept.
 3. If `stop` is false, scroll down with `computer` (`scroll`, down), wait 2
    seconds, and rerun the same snippet. It remembers what it read until the
    next `navigate`. Stop after 5 scrolls.
 4. Read each kept post one at a time, because long results are cut off:
    `JSON.stringify(window.__xw.kept[N])`. Save it unchanged, except for the
-   `text` of a post listed in `more` (see below). Note the final `more` list
-   before the next `navigate`.
+   `text` of a post listed in `more` and the `thread` of a post listed in
+   `threads` (see below). Note the final `more` and `threads` lists before
+   the next `navigate`.
 5. If the page shows a login wall, an error, or no articles after one retry,
    skip the account and note it for the report.
 
@@ -133,6 +156,38 @@ timeline, `navigate` to that `url`, wait 3 seconds, and run this:
 Replace that post's `text` with the returned `text` when it is non-empty and
 starts with the saved text; otherwise keep the saved text and note the post
 for the report. Never click "show more" or anything else inside a post.
+
+For each URL in the account's `threads` list, after finishing the account's
+timeline, `navigate` to that `url` (one visit serves a URL that is also in
+`more`), wait 3 seconds, and run this:
+
+```js
+(() => {
+  const id = location.pathname.split('/').pop();
+  const handle = location.pathname.split('/')[1].toLowerCase();
+  const statusOf = a => [...a.querySelectorAll('time')].map(t => (t.closest('a') || {}).href)
+    .find(Boolean)?.split('?')[0] || '';
+  const arts = [...document.querySelectorAll('article[data-testid="tweet"]')];
+  const at = arts.findIndex(a => statusOf(a).endsWith('/status/' + id));
+  const thread = [];
+  let total = 0;
+  for (const a of at < 0 ? [] : arts.slice(at + 1)) {
+    if ((statusOf(a).split('/')[3] || '').toLowerCase() !== handle) break;
+    const t = a.querySelector('[data-testid="tweetText"]');
+    const text = t ? t.innerText.trim() : '';
+    if (!text || total + text.length > 1500) break;
+    thread.push(text);
+    total += text.length;
+  }
+  return JSON.stringify({id, thread});
+})()
+```
+
+It reads the author's own posts that follow the post on its page, in order,
+and stops at the first post by anyone else, the first post without text, or
+before 1,500 characters in total. Set the post's `thread` to the returned
+`thread` when it is non-empty; otherwise leave `thread` out. Never click
+"show replies" or anything else to load more of the thread.
 
 If `javascript_tool` returns no rows on a page that visibly shows posts, use
 `get_page_text` and build the same fields from it, opening each post's

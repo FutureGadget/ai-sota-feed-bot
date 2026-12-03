@@ -356,6 +356,78 @@ class BriefTest(SummarizerCase):
         self.assertEqual(s.stats["errors"], 1)
 
 
+def make_opinion(n: int = 1, **over) -> dict:
+    item = {
+        "url": f"https://x.com/thorstenball/status/{n}",
+        "title": "Yes. This.",
+        "source": "x_thorstenball",
+        "type": "opinion",
+        "publisher_name": "Thorsten Ball (@thorstenball)",
+        "summary": "Yes. This.\n\nQuoting Simon Willison (@simonw): Agents should attach proof of correctness, "
+                   "such as passing tests, to every PR they open. " * 4,
+        "summary_1line": "Yes. This.",
+    }
+    item.update(over)
+    return item
+
+
+class OpinionTest(SummarizerCase):
+    ANSWER = "Thorsten Ball backs a call for agents to attach proof of correctness to their PRs."
+
+    def old_opinion_store(self, item, summary="A post from @x_thorstenball agrees with Simon Willison."):
+        evidence = summaries.evidence_text(item)
+        self.store.write_text(json.dumps({"version": 1, "entries": {item["url"]: {
+            "summary": summary, "brief": "", "evidence_hash": summaries._hash(evidence),
+            "evidence_chars": len(evidence), "model": "claude-haiku-5-5", "summarized_at": NOW.isoformat(),
+            "last_seen": NOW.isoformat(), "title": item["title"]}}}))
+
+    def test_an_opinion_is_summarized_with_its_author_and_never_gets_a_brief(self):
+        client = SummaryClient(lambda title: self.ANSWER)
+        item = make_opinion(brief="An old brief the card must lose.")
+        self.summarizer(client).apply([item])
+
+        call = client.calls[0]
+        user = call["messages"][0]["content"]
+        self.assertIn("Author: Thorsten Ball (@thorstenball)", user)
+        self.assertNotIn("x_thorstenball", user)
+        self.assertFalse(asks_brief(call))
+        self.assertIn("names the author", call["system"][0]["text"])
+        self.assertEqual(item["summary_1line"], self.ANSWER)
+        self.assertNotIn("brief", item)
+
+    def test_an_opinion_summarized_by_the_news_prompt_is_redone_once(self):
+        self.old_opinion_store(make_opinion())
+        client = SummaryClient(lambda title: self.ANSWER)
+        item = make_opinion()
+        s = self.summarizer(client)
+        s.apply([item])
+        s.save()
+        self.assertEqual(len(client.calls), 1)
+        self.assertEqual(item["summary_1line"], self.ANSWER)
+        self.assertEqual(s.stats["opinion_restated"], 1)
+
+        again = SummaryClient()
+        self.summarizer(again).apply([make_opinion()])
+        self.assertEqual(again.calls, [])
+
+    def test_new_cards_take_the_call_cap_before_an_opinion_is_redone(self):
+        self.old_opinion_store(make_opinion())
+        client = SummaryClient()
+        old, new = make_opinion(), make_item(2)
+        s = self.summarizer(client, max_calls=1)
+        s.apply([old, new])
+        self.assertEqual(client.titles(), ["Post 2"])
+        self.assertEqual(old["summary_1line"], "A post from @x_thorstenball agrees with Simon Willison.")
+
+    def test_an_answer_that_opens_with_a_post_from_is_rejected(self):
+        client = SummaryClient(lambda title: "A post from Thorsten Ball agrees with Simon Willison.")
+        item = make_opinion()
+        s = self.summarizer(client)
+        s.apply([item])
+        self.assertEqual(item["summary_1line"], "Yes. This.")
+        self.assertEqual(s.stats["rejected"], 1)
+
+
 class LimitsTest(SummarizerCase):
     def test_the_call_cap_covers_the_whole_build_across_apply_calls(self):
         client = SummaryClient()

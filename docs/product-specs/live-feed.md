@@ -40,6 +40,41 @@ substantive changelog ranks above a bare version bump); the tier never makes
 an item Brief-eligible. Items from older snapshots without a tier behave the
 same way.
 
+### Opinions
+
+A post from a watched practitioner X account (an `x_watch` source in
+`config/sources/browsed.yaml`) is an opinion. The collector sets its item
+`type` to `opinion` (`pipeline/sources_config.py` `OPINION_TYPE`), and no
+other item has that type. Ranking keeps the type, so a post that mentions a
+release or a version is never typed `release`.
+
+- **Lens.** In every `/api/feed` response an opinion has the `opinion` label
+  and no other (`api/feed.js` `labelsFromItem`, `lib/editorial.js`
+  `isOpinionItem`). `label=opinion` returns only opinions. News and Platform
+  do not include them. The Brief lens includes them, and `label_counts`
+  carries an `opinion` count.
+- **Admission.** The ledger admits an opinion unless the judge dropped it
+  (`opinion` in `config/brief.yaml`): verdict `drop`, a score under the drop
+  line (0.10), or the off-topic category. Review-band posts are admitted, so
+  the Opinions tab holds every post the judge kept or held for review. There
+  is no evidence floor, because a post is its own whole text, and an unjudged
+  post fails open. Opinions have their own daily quota (40) and never count
+  against the role or global quotas, so admitting one cannot cost a story its
+  card.
+- **Brief top.** The display caps treat opinions as their own role, not as
+  practitioner blogs: one per account and two in all above the fold
+  (`caps.opinion` and `role_totals.opinion` in `config/editorial.yaml`). The
+  rest stay in the Brief under the "More from ..." fold and in the Opinions
+  tab.
+- **Card text.** `publisher_name` is the author as "Name (@handle)". The
+  one-line summary says what the author argued (see Card summaries). An
+  opinion never has a `brief`.
+
+A card admitted as `news` before the collector set the type becomes an
+opinion on the next build that sees its pool row. Run snapshots written
+before the change keep `type: news`, so a calendar range that reaches back
+before it shows those posts under News.
+
 ## Card summaries
 
 The line under a card's headline is `summary_1line`. Collectors often hand the
@@ -63,6 +98,16 @@ surface `summary` in `config/translation.json`).
   or does and its key fact, in third person, without hype and without facts
   beyond the evidence. An answer that is empty, over 260 characters, or repeats
   the title is rejected and the old text stays.
+- **Opinions.** An opinion gets its own prompt. The model sees the author
+  (`publisher_name`, never the internal source name) and the post with its
+  context: the quoted post, the shared link's card, and the author's thread.
+  It writes one third-person sentence that names the author and says what
+  they argued, for example "Thorsten Ball backs a call for agents to attach
+  proof of correctness, such as passing tests, to their PRs." An answer that
+  opens with "A post from" or "In a post" is rejected. No brief is asked for,
+  and a card that holds one loses it. The cache entry records
+  `prompt: opinion-v1`. An opinion summarized by the news prompt is
+  summarized once more, after the build's new cards and inside the call cap.
 - **Original text.** The replaced teaser moves to `source_summary_1line`.
 - **Brief.** When the evidence holds at least `BRIEF_MIN_CHARS` (400,
   `pipeline/translator.py`) characters, the same call also writes `brief`: 3 to
@@ -138,10 +183,12 @@ one card per story when it first passes:
   (the feed must not empty when Jev is down); present-but-thin evidence is
   still rejected, unless the deterministic ranker gave the story an edition
   seat (`unjudged.admit_edition_picks`). That exception is how `openai_blog`
-  reaches the Brief: the judge cannot fetch its pages.
+  reaches the Brief: the judge cannot fetch its pages. Opinions have their
+  own gate (see Opinions).
 - **Flood guards:** at most 5 admissions per source in any six-hour window,
   per-role daily caps (research 28, first-party 28, practitioner 18, community
   16, release 12, search 4, aggregator 4), and 120 admissions per UTC day.
+  Opinions count only against their own 40 a day.
 
 Admission uses the deck selector's utility (judge score, platform relevance,
 coverage, source tune, in-edition) plus freshness evaluated at admission and a

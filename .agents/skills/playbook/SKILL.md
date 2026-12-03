@@ -42,7 +42,7 @@ python .agents/skills/playbook/scripts/build_playbook_input.py
 # Window ending today (UTC), 3-day lookback, all applicable types. Override:
 #   --date 2026-06-21      (end date)
 #   --days 5               (lookback window ending on --date; default 3)
-#   --types all            (default: news,release,research,paper)
+#   --types all            (default: news,opinion,release,research,paper)
 #   --keep-carryover       (include items published before the window)
 #   --no-prior-dedup       (include items already cited in an earlier edition)
 #   --include-dropped      (debugging: keep judge-dropped items)

@@ -136,7 +136,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   for feeds that publish only a teaser, with optional `content_exclude_regex`
   to strip per-page boilerplate such as an author bio). The `x_watch` type
   reads posts the x-watch routine committed under `data/browsed/x/` and never
-  contacts X)
+  contacts X; it stamps them `type: "opinion"`, the one definition being
+  `sources_config.is_opinion()` in Python and `isOpinionItem()` in
+  `lib/editorial.js`. Opinions stay ranked in the Brief (capped to two above
+  the fold), get their own Opinions tab, leave the News and Platform tabs, and
+  every opinion card shows its `summary_1line`)
 - `pipeline/` — all processing:
   - `ranking.py` — unified ranking engine (stage A prefilter → slot assignment
     → stage C scoring → global merge → top-band constraints)
