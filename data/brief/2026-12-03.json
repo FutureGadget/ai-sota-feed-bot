@@ -1,32 +1,34 @@
 {
  "date": "2026-12-03",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 598,
+  "admitted": 1,
+  "candidates": 608,
   "duplicate_url": 8,
-  "items": 77,
-  "keeps": 279,
-  "new": 0,
-  "off_topic": 89,
+  "items": 78,
+  "keeps": 282,
+  "new": 1,
+  "off_topic": 93,
   "prior_story": 50,
   "rejected_gate": {
-   "insufficient_evidence": 31,
+   "insufficient_evidence": 32,
    "judge_drop": 36,
-   "off_topic": 89,
+   "off_topic": 93,
    "score_low": 122
   },
   "rejected_quota": {
-   "role_quota": 138,
-   "source_quota": 35
+   "role_quota": 140,
+   "source_quota": 37
   },
-  "releases": 48,
-  "reviews": 151,
-  "role_counts": {},
+  "releases": 51,
+  "reviews": 153,
+  "role_counts": {
+   "first_party": 1
+  },
   "run_candidates": 140,
   "stale_story": 16,
-  "stories": 319,
-  "unjudged": 32,
-  "updated": 6,
+  "stories": 324,
+  "unjudged": 34,
+  "updated": 9,
   "written": true
  },
  "items": {
@@ -906,7 +908,7 @@
     "release_lane": 0.35
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T19:08:57.756827+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.996,
@@ -914,7 +916,7 @@
    "rank_at_first_seen": 74,
    "release_tier": null,
    "score_at_first_seen": 1.4775,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "vendor_general_updates",
    "source": "google_ai_blog",
    "source_count": 1,
@@ -955,7 +957,7 @@
     "release_lane": 0.21
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T20:06:18.053516+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.998,
@@ -963,7 +965,7 @@
    "rank_at_first_seen": 70,
    "release_tier": null,
    "score_at_first_seen": 1.2777,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "research_watch",
    "source": "huggingface_blog",
    "source_count": 1,
@@ -1056,7 +1058,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T20:06:18.053516+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.927,
@@ -1064,7 +1066,7 @@
    "rank_at_first_seen": 71,
    "release_tier": null,
    "score_at_first_seen": 1.0658,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "cloud_platform_updates",
    "source": "databricks_blog",
    "source_count": 1,
@@ -1409,7 +1411,7 @@
     "release_lane": 0.23
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T20:06:18.053516+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1419,7 +1421,7 @@
    "rank_at_first_seen": 75,
    "release_tier": null,
    "score_at_first_seen": 1.287,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "cloud_platform_updates",
    "source": "databricks_blog",
    "source_count": 1,
@@ -1437,6 +1439,56 @@
    "utility_basis": "judge",
    "v2_slot": "cloud_platform_updates",
    "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|title:build end to end ml workflows with genie code": {
+   "admission_rank": 78,
+   "admitted_at": "2026-12-03T21:08:49.504800+00:00",
+   "also_covered": [],
+   "content_excerpt": "Building a machine learning model is only one part of putting ML into production. Data scientists also need to engineer features, track experiments, deploy models, automate pipelines and monitor performance over time. Managing these interconnected workflows requires significant engineering effort, often across multiple tools. Genie Code helps data scientists work across the ML lifecycle using natural language. With access to Databricks tools and workspace context, it can help developers explore data, build models, identify potential issues and set up the infrastructure needed to deploy and operate them. Instead of manually connecting every component, developers can guide Genie Code through the workflow, review its decisions and iterate as they go. In this post, we'll demonstrate that process using a loan default prediction model. Starting with a raw dataset, we'll use Genie Code to move through three stages: crawl (build a working model), walk (improve and deploy it) and run (automate retraining and monitor model health). Along the way, you'll see Genie Code act as a design partner for modeling and architecture choices, not just a code generator. Genie Code brings AI-assisted development to the Databricks Platform, combining coding capabilities with an understanding of your organization's data and business context. Powered by Genie Ontology, it can use context from Unity Catalog and your workspace to understand what data means, how assets relate and what's already been built. This helps Genie Code make more informed recommendations based on your specific environment rather than generating code in isolation. Genie Code also works across Databricks ML capabilities, including MLflow, Feature Store and Model Serving. This allows developers to build on their work as they move from experimentation to deployment and monitoring, rather than treating each stage as a separate project. Throughout the process, data scientists stay in control. They can inspect generated code, validate decisions and refine the workflow as requirements evolve. We're using raw Lending Club loan data that ships with every Databricks workspace (in samples/databricks/datasets/lending-club-loan-stats ). Lending Club is a consumer lending marketplace. We'll use its sample loan data to train a binary classifier that predicts whether a borrower will default. The dataset contains 145 columns, including information that could introduce target leakage if used without careful feature selection. Befo",
+   "first_seen": "2026-12-03T21:08:49.504800+00:00",
+   "freshness_at_admission": 0.9657,
+   "id": "ed785dcdf9a54265",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.85,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-03T21:08:20.265345+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.42,
+   "judge_signals": {
+    "corporate_marketing": 0.36,
+    "keep": 0.42,
+    "platform_relevant": 0.97,
+    "release_lane": 0.06
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.945,
+   "published": "Thu, 03 Dec 2026 19:20:07 GMT",
+   "rank_at_first_seen": 78,
+   "release_tier": null,
+   "score_at_first_seen": 0.7961,
+   "seen_count": 1,
+   "slot": "cloud_platform_updates",
+   "source": "databricks_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_summary_1line": "Building a machine learning model is only one part of putting ML into production....",
+   "source_tune": null,
+   "story_cluster_id": "00bddc32c597b474",
+   "story_key": "story|title:build end to end ml workflows with genie code",
+   "summary_1line": "A Databricks blog post showing how the Genie Code AI assistant guides data scientists through an end-to-end ML workflow, from building to deploying and monitoring a loan default prediction model on Lending Club data.",
+   "time_decay_factor": null,
+   "title": "Build end-to-end ML workflows with Genie Code",
+   "type": "news",
+   "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code",
+   "utility": 0.7961,
+   "utility_basis": "judge",
+   "v2_slot": "cloud_platform_updates",
+   "why_it_matters": ""
   },
   "story|title:cadence regulating the speculation externality in llm serving": {
    "admission_rank": 45,
@@ -1815,7 +1867,7 @@
     "release_lane": 0.28
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T19:08:57.756827+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.963,
@@ -1823,7 +1875,7 @@
    "rank_at_first_seen": 66,
    "release_tier": null,
    "score_at_first_seen": 1.4393,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "cloud_platform_updates",
    "source": "databricks_blog",
    "source_count": 1,
@@ -1964,7 +2016,7 @@
     "release_lane": 0.07
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T20:06:18.053516+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "eval"
@@ -1974,7 +2026,7 @@
    "rank_at_first_seen": 77,
    "release_tier": null,
    "score_at_first_seen": 1.0653,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "frontier_official",
    "source": "openai_blog",
    "source_count": 1,
@@ -2926,7 +2978,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T19:08:57.756827+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agentic"
@@ -2936,7 +2988,7 @@
    "rank_at_first_seen": 61,
    "release_tier": null,
    "score_at_first_seen": 1.2254,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -3232,7 +3284,7 @@
     "release_lane": 0.24
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T20:06:18.053516+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -3242,7 +3294,7 @@
    "rank_at_first_seen": 76,
    "release_tier": null,
    "score_at_first_seen": 1.1456,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_analysis",
    "source": "langchain_blog",
    "source_count": 1,
@@ -3540,7 +3592,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T10:10:24.457001+00:00",
+   "last_seen": "2026-12-03T21:08:49.504800+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.886,
@@ -3548,7 +3600,7 @@
    "rank_at_first_seen": 42,
    "release_tier": null,
    "score_at_first_seen": 1.3302,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "research_watch",
    "source": "arxiv_cs_cl",
    "source_count": 1,
@@ -3921,5 +3973,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-03T20:06:18.053516+00:00"
+ "updated_at": "2026-12-03T21:08:49.504800+00:00"
 }
