@@ -633,7 +633,7 @@
   "sid": "24d738a481607819",
   "source": "arxiv_cs_cl",
   "summary": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that match the current screen rather than for actions that are merely plausible for the given task. Specifically, to prevent the agent from earning this reward without reading the screen, GPL first constructs counterfactual state pairs and then trains the agent using the pairs. Each pair keeps the instruction and previous actions the same and contrasts a screenshot and the screen description that the agent writes before acting with a realistic variant. The variant replaces either one sentence of the description with a sentence that describes the previous or next screen, or one interface element in the screenshot with a similar element from another screenshot. We also introduce a new benchmark called CUASense, whose screen sensitivity index measures how much the actions of a CUA change when onl",
-  "summary_1line": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that ar...",
+  "summary_1line": "Proposes Grounded Policy Learning, a reinforcement learning method that rewards computer use agents for actions matching the current screen, using counterfactual screenshot pairs, and reports OSWorld-Verified gains on Qwen3.5-9B and UI-Venus-2-9B.",
   "title": "Grounded Policy Learning for Computer Use Agents",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04357v1",
@@ -2246,6 +2246,22 @@
   "type": "news",
   "url": "https://prspktvs.github.io/helios9-demo"
  },
+ "8d0498c7ccc80dbd": {
+  "first_seen": "2026-12-03T11:05:51.348571+00:00",
+  "id": "b88e7da24c3308a9",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-03T10:32:30+00:00",
+  "sid": "8d0498c7ccc80dbd",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.175.0-alpha.19",
+  "summary_1line": "Release 0.175.0-alpha.19",
+  "title": "codex 0.175.0-alpha.19",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.19",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "8d911eb36001a8ea": {
   "content_excerpt": "Most existing voice agent benchmarks, including the original release of EVA-Bench [1], evaluate agents in English [2][3]. Enterprise voice agents, however, frequently serve callers in many languages, where they face challenges that never arise in English. An agent may confuse a letter with a digit that shares its pronunciation, use a verb form that does not match its configured gender, or alter an English product name that a caller spells out in Hindi. An English-only evaluation never presents an agent with these situations, so it cannot measure how well the voice agent handles them. Today we are releasing a multilingual extension of EVA-Bench, EVA-Multilingual, that covers all 213 enterprise scenarios in 9 languages , English and 8 others. This article describes language-specific challenges for voice agents, the changes we made to EVA’s data and metrics to evaluate them, examples of the errors it surfaces, and results for six voice agent systems. Some voice agent challenges are language-agnostic, such as calling the correct tools and managing turn-taking. Others, however, depend on the language being spoken and do not come up in English-only evaluation. Our multilingual release targets three categories of these language-specific challenges: Entity recognition. Letters, digits, dates and phone numbers are pronounced differently in each language, and some pronunciations overlap. In Japanese, for example, the letter Q and the digit 9 can both be read as kyū. Callers may spell n",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -2942,6 +2958,22 @@
   "title": "Robust Binary-Compressed Communication in Distributed Learning and the Optimality of SignSGD",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02170v1"
+ },
+ "b3f7d7ad28acad0e": {
+  "first_seen": "2026-12-03T11:05:51.348571+00:00",
+  "id": "337bc7a38f01c8b6",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-02T18:50:23+00:00",
+  "sid": "b3f7d7ad28acad0e",
+  "source": "arxiv_cs_ai",
+  "summary": "Anticipating how the world will respond to our actions is a central aspect of physical intelligence. We study this problem through action-conditioned 3D point trajectory prediction: given an initial image, its 3D pointmap, and a sequence of intended human or robot motions, we predict how points in the scene will move. We present AfterMath, which repurposes a pretrained video diffusion backbone to forecast these trajectories in a single forward pass, without iterative denoising. On a single RTX PRO 6000 Blackwell, AfterMath forecasts 21 future frames in one second, with peak GPU memory usage of 8.7 GB. We represent actions through the 3D surface geometry of human hands and robot arms, providing a common geometric input across embodiments. To predict the motion of objects over time, we jointly predict point displacement, velocity, and acceleration, with motion-aware supervision and consistency constraints among these predictions. We evaluate this formulation on human interaction videos and demonstrations from five robot embodiments. On out-of-distribution human evaluations, AfterMath improves dynamics quality (DQS) by 53.3% over state-of-the-art methods. It also reaches comparable dynamics quality with 4.6x fewer training epochs on the human benchmark. Finally, we translate human gestures performed without an object into predicted object trajectories that guide robot execution across five real-world manipulation tasks.",
+  "summary_1line": "AfterMath is a method that predicts how scene points move in 3D from an image, its pointmap, and intended human or robot motions, running in one forward pass and reporting a 53.3% dynamics-quality gain on out-of-distribution human evaluations.",
+  "title": "AfterMath: Predicting 3D World Motion from Human and Robot Actions",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04328v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "b410c85428b993c7": {
   "first_seen": "2026-12-03T05:06:56.140789+00:00",
@@ -3735,7 +3767,7 @@
   "sid": "eb4f406029b06a65",
   "source": "arxiv_cs_ai",
   "summary": "We consider a personal assistant agent that works on the same computer as its user. A request states only part of what the user means. The rest is left to common ground, the knowledge the user assumes the assistant shares. Following the request to the letter can still produce the wrong result. The assistant therefore has to notice the situation on the computer and use it to infer what the user means. We introduce ShellOrScreen, a benchmark in which the situation is in the state of the computer, and no request mentions it. Its 207 tasks test whether an assistant can use the situation to decide what to do, when to do it, and whether to use the shell or the screen. We evaluate 15 models, including flagship models from several developers. The best, Claude Opus 5.5, succeeds on 59.9% of tasks, and 13 of the 15 models succeed on fewer than half. In follow-up experiments on seven of the models, two published rules for choosing between the shell and the screen leave average success close to the unguided baseline. By contrast, giving the models a reminder and the facts of the situation raises average success from 37.5% to 67.9% and narrows the gap between models. Also stating what the user means raises the average to 82.2%, and all seven succeed on at least three-quarters of the tasks. Yet when a user hands over work and leaves the rest unsaid, current models differ widely and often fail.",
-  "summary_1line": "We consider a personal assistant agent that works on the same computer as its user. A request states only part of what the user means. The rest is left to common ground, the knowledge the user assumes the assistant sh...",
+  "summary_1line": "A 207-task benchmark testing whether AI assistants infer unstated user intent from a computer's state; the best of 15 models succeeds on 59.9% of tasks.",
   "title": "Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04217v1",
