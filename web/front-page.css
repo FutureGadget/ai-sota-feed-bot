@@ -80,7 +80,10 @@
 #list > article:first-of-type { border-top:0; }
 #list > article.big-story::after { display:none; }
 #list > article .card-main { order:1; gap:0; }
-#list > article .card-top { order:2; align-items:center; margin:.45rem 0 0; padding-right:0; }
+/* ☆ and ⋯ center on the first meta line, however many lines it wraps to.
+   The zero-width character gives the actions a baseline at their middle, and
+   the card-top baseline alignment puts it on the source line's baseline. */
+#list > article .card-top { order:2; align-items:baseline; margin:.45rem 0 0; padding-right:0; }
 #list > article .rank-no { top:1.2rem; width:2rem; font-family:var(--font-mono);
   font-size:.78rem; font-weight:500; color:var(--muted); }
 #list > article h3 { margin:0; font-family:var(--font-sans); font-size:1.05rem; line-height:1.35;
@@ -104,6 +107,8 @@
 #list > article .when { font-size:.75rem; }
 #list > article .card-top .badge { font-size:.72rem; }
 #list > article .card-actions { gap:.75rem; align-items:center; }
+#list > article .card-actions::before { content:"\200b"; margin-right:-.75rem;
+  font-family:var(--font-sans); font-size:.8rem; }
 #list > article .save-btn { font-size:1.05rem; }
 /* The older dark-theme pill outranks the inline override; keep it a red link. */
 html[data-theme="dark"] #list a.badge-storyline { border:0; background:transparent; color:var(--accent); }
@@ -218,10 +223,7 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   #list > article.fp-lead h3 { font-size:1.65rem; }
   #list > article h3 { font-size:1rem; }
   /* The storyline badge does not fit beside source and time on a phone. Give
-     it its own line (its dot falls in the clipped slot), and keep ☆ and ⋯ on
-     the first line instead of floating between the two. */
-  #list > article .card-top { align-items:flex-start; }
-  #list > article .card-actions { margin-top:-.4rem; }
+     it its own line; its dot falls in the clipped slot. */
   #list > article .card-meta a.badge-storyline { flex-basis:100%; justify-content:flex-start; min-height:2rem; }
 }
 
