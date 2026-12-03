@@ -1,34 +1,34 @@
 {
  "date": "2026-12-03",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 551,
+  "admitted": 2,
+  "candidates": 559,
   "duplicate_url": 8,
-  "items": 73,
-  "keeps": 266,
-  "new": 1,
-  "off_topic": 76,
+  "items": 75,
+  "keeps": 268,
+  "new": 2,
+  "off_topic": 79,
   "prior_story": 49,
   "rejected_gate": {
    "insufficient_evidence": 26,
    "judge_drop": 31,
-   "off_topic": 76,
-   "score_low": 115
+   "off_topic": 79,
+   "score_low": 116
   },
   "rejected_quota": {
-   "role_quota": 134,
+   "role_quota": 136,
    "source_quota": 28
   },
-  "releases": 43,
-  "reviews": 138,
+  "releases": 46,
+  "reviews": 141,
   "role_counts": {
-   "first_party": 1
+   "first_party": 2
   },
   "run_candidates": 140,
   "stale_story": 16,
-  "stories": 303,
+  "stories": 307,
   "unjudged": 27,
-  "updated": 7,
+  "updated": 9,
   "written": true
  },
  "items": {
@@ -55,7 +55,7 @@
     "release_lane": 0.74
    },
    "judge_verdict": "review",
-   "last_seen": "2026-12-03T17:07:40.126745+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "release_note",
    "matched_topics": [],
    "prefilter_score": 1.674,
@@ -63,7 +63,7 @@
    "rank_at_first_seen": 23,
    "release_tier": null,
    "score_at_first_seen": 0.7291,
-   "seen_count": 10,
+   "seen_count": 11,
    "slot": "community_signal",
    "source": "search_agent_engineering_news",
    "source_count": 1,
@@ -885,6 +885,55 @@
    "v2_slot": "community_signal",
    "why_it_matters": ""
   },
+  "model:gemini|title:introducing mid conversation instructions in the gemini api": {
+   "admission_rank": 74,
+   "admitted_at": "2026-12-03T18:07:14.784645+00:00",
+   "also_covered": [],
+   "content_excerpt": "Developers can now update system instructions or tools in the middle of a conversation while keeping the prompt cache intact. Today, mid-conversation system instruction and tool changes are available in preview in the Gemini API through the Interactions API . This lets agents adapt to new rules and tools mid-session without re-reading the entire conversation or driving up costs. Long-running agents often work across dozens, if not hundreds, of turns. Along the way, rules, permissions and available tools change. Until now, you couldn't give the model a new system instruction or update tools without invalidating the cache. The Interactions API now allows you to send a system_input step at any turn with system instruction or tool changes. It carries the same authority as your top-level system instruction and takes precedence over user messages, while earlier turns stay cached. To send an instruction mid-conversation, pass the previous turn's ID in previous_interaction_id and place a system_input step directly before user_input in the input array. Keep your top-level system_instruction unchanged across turns so the prompt prefix stays valid in the cache: Each system_input appends to the conversation history as its own step and stays active for the rest of the session alongside the top-level system_instruction . Rules that cover different topics remain in effect together. When a newer system_input conflicts with an earlier instruction, the model favors the most recent instruction. When you retrieve an interaction with client.interactions.get(id=turn2.id) , each system_input step appears in order alongside user_input and model_output , making multi-turn agent traces straightforward to audit and debug: Because system_input appends at the current turn boundary, all preceding tokens remain identical from turn to turn and reuse the prompt cache. You can send one system_input step per turn directly before user_input , containing text content, tool updates, or both. Tool declarations sit at the start of the prompt, so changing the top-level tools list between turns breaks the prompt cache. With system_input , we recommend you leave the same top-level tools list on every turn and use added_tools and removed_tools to update which functions the model can call as the session evolves. Only updating function tools via added_tools and removed_tools is currently supported and not MCP server tools. In this example, a support agent starts with get_store_hours and issue_refund .",
+   "first_seen": "2026-12-03T18:07:14.784645+00:00",
+   "freshness_at_admission": 0.9977,
+   "id": "0a17825c9b8ed2ee",
+   "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.max-600x600.format-webp.webp",
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.5,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-03T18:06:53.274995+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.94,
+   "judge_signals": {
+    "corporate_marketing": 0.02,
+    "keep": 0.94,
+    "platform_relevant": 0.98,
+    "release_lane": 0.35
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.996,
+   "published": "Thu, 03 Dec 2026 18:00:00 +0000",
+   "rank_at_first_seen": 74,
+   "release_tier": null,
+   "score_at_first_seen": 1.4775,
+   "seen_count": 1,
+   "slot": "vendor_general_updates",
+   "source": "google_ai_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "ef13563e4a1c739e",
+   "story_key": "model:gemini|title:introducing mid conversation instructions in the gemini api",
+   "summary_1line": "Google's Gemini API now lets developers change system instructions or function tools mid-conversation via a system_input step in the Interactions API, in preview, without invalidating the prompt cache.",
+   "time_decay_factor": 0.998,
+   "title": "Introducing mid-conversation instructions in the Gemini API",
+   "type": "news",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/",
+   "utility": 1.4775,
+   "utility_basis": "judge",
+   "v2_slot": "vendor_general_updates",
+   "why_it_matters": ""
+  },
   "model:molmo|ver:3|variant:vision|title:molmo 3 bringing 3d understanding and grounding to an open vision language model": {
    "admission_rank": 70,
    "admitted_at": "2026-12-03T16:08:43.281559+00:00",
@@ -908,7 +957,7 @@
     "release_lane": 0.21
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T17:07:40.126745+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.998,
@@ -916,7 +965,7 @@
    "rank_at_first_seen": 70,
    "release_tier": null,
    "score_at_first_seen": 1.2777,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "huggingface_blog",
    "source_count": 1,
@@ -1009,7 +1058,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T17:07:40.126745+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.927,
@@ -1017,7 +1066,7 @@
    "rank_at_first_seen": 71,
    "release_tier": null,
    "score_at_first_seen": 1.0658,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "cloud_platform_updates",
    "source": "databricks_blog",
    "source_count": 1,
@@ -1339,6 +1388,57 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:beyond the semantic model composable metrics for ai agents": {
+   "admission_rank": 75,
+   "admitted_at": "2026-12-03T18:07:14.784645+00:00",
+   "also_covered": [],
+   "content_excerpt": "Traditional semantic models bring together the tables, relationships, and metrics needed to answer a set of business questions. This approach has worked well for BI, where the scope of analysis is often known when a model is built. But with AI agents, the scope of analysis is increasingly determined at query time. Users can ask questions spanning sales, support tickets, and product usage, even when the corresponding metrics are defined and governed independently by different teams. Anticipating every combination of metrics and dimensions at modeling time would require either unwieldy semantic models or a proliferation of redundant ones. At Databricks, we’re taking a different approach to semantic modeling. In April, we released Unity Catalog metric views , a SQL-first way to define and govern business metrics. Since then, many customers have adopted metric views as the foundation of their semantic layer. Today, we're excited to announce two new features in Unity Catalog Semantics that enable agents to compose independently governed metrics directly in SQL at query time: Together, these features separate the governance of business metrics and relationships from the scope of individual analyses. Data modelers govern these definitions in Unity Catalog, while AI agents, including those powered by Genie, can combine them at query time to answer new business questions. A common problem in business analytics is combining metrics from different data sources. Suppose your company stores sales transactions and support tickets in two separate tables, but you want to consolidate them and view both broken down by region. A natural way to write this query in SQL would be to join the two tables on region, then compute the total sales amount and count all the support tickets: Unfortunately, this simple query can produce wrong results. If a region has multiple sales and multiple tickets, then the join duplicates sales and tickets, producing incorrect aggregates. This unexpected behavior is commonly referred to as a chasm trap and often trips up an unsuspecting user. Traditional semantic models address this problem by controlling how queries are constructed and how measures are evaluated. This typically requires users and tools to query through model-specific interfaces or drag-and-drop UI. Unity Catalog Semantics takes a different approach: the protection against join-induced duplication is built into the SQL engine itself. Users, agents, and BI tools can construct rich SQ",
+   "first_seen": "2026-12-03T18:07:14.784645+00:00",
+   "freshness_at_admission": 1.0,
+   "id": "6c053c1554f2127f",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.65,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-03T18:06:53.274726+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.71,
+   "judge_signals": {
+    "corporate_marketing": 0.1,
+    "keep": 0.71,
+    "platform_relevant": 0.94,
+    "release_lane": 0.23
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 2.0,
+   "published": "Thu, 03 Dec 2026 21:17:56 GMT",
+   "rank_at_first_seen": 75,
+   "release_tier": null,
+   "score_at_first_seen": 1.287,
+   "seen_count": 1,
+   "slot": "cloud_platform_updates",
+   "source": "databricks_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.15,
+   "story_cluster_id": "cc3c5863409a71a9",
+   "story_key": "story|title:beyond the semantic model composable metrics for ai agents",
+   "summary_1line": "Traditional semantic models bring together the tables, relationships, and metrics...",
+   "time_decay_factor": 1.0,
+   "title": "Beyond the semantic model: composable metrics for AI agents",
+   "type": "news",
+   "url": "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents",
+   "utility": 1.287,
+   "utility_basis": "judge",
+   "v2_slot": "cloud_platform_updates",
+   "why_it_matters": "Matches feed focus: agent."
+  },
   "story|title:cadence regulating the speculation externality in llm serving": {
    "admission_rank": 45,
    "admitted_at": "2026-12-03T07:10:43.784716+00:00",
@@ -1411,7 +1511,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T17:07:40.126745+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agent"
@@ -1421,7 +1521,7 @@
    "rank_at_first_seen": 73,
    "release_tier": null,
    "score_at_first_seen": 1.3148,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "anthropic_research",
    "source_count": 1,
@@ -1665,7 +1765,7 @@
     "release_lane": 0.21
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T16:08:43.281559+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agentic"
@@ -1675,7 +1775,7 @@
    "rank_at_first_seen": 63,
    "release_tier": null,
    "score_at_first_seen": 1.2414,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -1716,7 +1816,7 @@
     "release_lane": 0.28
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T17:07:40.126745+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.963,
@@ -1724,7 +1824,7 @@
    "rank_at_first_seen": 66,
    "release_tier": null,
    "score_at_first_seen": 1.4393,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "cloud_platform_updates",
    "source": "databricks_blog",
    "source_count": 1,
@@ -2069,7 +2169,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T17:07:40.126745+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.89,
@@ -2077,7 +2177,7 @@
    "rank_at_first_seen": 40,
    "release_tier": null,
    "score_at_first_seen": 1.3776,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "research_watch",
    "source": "arxiv_cs_ai",
    "source_count": 1,
@@ -2776,7 +2876,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T16:08:43.281559+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agentic"
@@ -2786,7 +2886,7 @@
    "rank_at_first_seen": 61,
    "release_tier": null,
    "score_at_first_seen": 1.2254,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -3082,7 +3182,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-03T06:07:05.291463+00:00",
+   "last_seen": "2026-12-03T18:07:14.784645+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agentic",
@@ -3093,7 +3193,7 @@
    "rank_at_first_seen": 46,
    "release_tier": null,
    "score_at_first_seen": 1.4138,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
    "source_count": 1,
@@ -3720,5 +3820,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-03T17:07:40.126745+00:00"
+ "updated_at": "2026-12-03T18:07:14.784645+00:00"
 }

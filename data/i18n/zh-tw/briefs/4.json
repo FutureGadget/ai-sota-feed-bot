@@ -4,6 +4,11 @@
   "brief_source": "ed8d7a98e569416d",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "4423ff500a05e7a8": {
+  "brief": "Gemini API 透過 Interactions API 推出預覽功能，開發者可在對話進行中更新系統指令或工具，同時保留提示詞快取。過去若在對話中途提供新的系統指令或更新工具，快取就會失效，長時間執行的代理往往要跨越數十甚至數百輪對話，規則、權限與可用工具也會隨之改變。新的做法是在任一輪次傳送 system_input 步驟，並放在 input 陣列中 user_input 之前，同時以 previous_interaction_id 帶入上一輪的 ID。頂層的 system_instruction 與 tools 清單應維持不變，工具異動則透過 added_tools 與 removed_tools 處理；每個 system_input 會附加到對話歷史並持續生效，新舊指令衝突時模型以最新者為準。目前僅支援以此方式更新函式工具，不支援 MCP 伺服器工具。",
+  "brief_source": "7977e579e18f249c",
+  "written_at": "2026-12-03T18:07:37.095422+00:00"
+ },
  "4429878c784dc5cc": {
   "brief": "Ai2 推出 DR Tulu 2 與 DR-Anything。DR Tulu 2 是完全開放的深度研究（DR）代理，其 4B 參數的 DR-Tulu2-4B 模型未使用任何蒸餾，據稱在 10 項高難度基準測試中的 9 項創下開放 DR 代理的最佳成績。DR-Anything 是用來自動建構並擴充模擬訓練環境的框架：只需提供文件集合與少量種子問題，就能產生本地搜尋環境，包含訓練問題與評分標準。這讓訓練階段不必再依賴商用網路搜尋 API，可避免高成本、速率限制與第三方服務依賴，研究人員也能完整掌控訓練環境。此次發表是「Beyond the Model」活動四項發表中的第二項，該活動為期一週，發表完全開放的研究成果。",
   "brief_source": "d7434ee9d68bd374",
