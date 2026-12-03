@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 import unittest
 from unittest import mock
 
@@ -76,6 +77,80 @@ class TokenTest(unittest.TestCase):
         html = self.build(template, {"used.key": "one", "static.key": "two", "other.key": "three"})
         embedded = json.loads(re.search(r"window\.UI = (\{.*?\n    \});", html, re.S).group(1))
         self.assertEqual(embedded["strings"], {"used.key": "one"})
+
+
+class ManifestTest(unittest.TestCase):
+    def test_every_language_has_a_manifest_that_opens_its_own_home(self) -> None:
+        from pipeline import locales
+
+        for code in locales.LOCALES:
+            with self.subTest(code=code):
+                data = json.loads(render_home.manifest_path(code).read_text(encoding="utf-8"))
+                root = render_home.page_path(code)
+                self.assertEqual((data["lang"], data["id"], data["start_url"]), (code, root, root))
+                self.assertEqual(data["scope"], "/")
+                self.assertEqual(data["description"], locales.ui(code)["meta.description"])
+        self.assertEqual(render_home.manifest(DEFAULT)["start_url"], "/")
+        self.assertEqual(render_home.manifest("ko")["start_url"], "/ko/")
+
+    def test_a_stale_manifest_is_reported(self) -> None:
+        path = render_home.manifest_path("ko")
+        original = path.read_text(encoding="utf-8")
+        self.assertNotIn(path, render_home.stale_pages())
+        try:
+            path.write_text(original.replace('"/ko/"', '"/"'), encoding="utf-8")
+            self.assertIn(path, render_home.stale_pages())
+        finally:
+            path.write_text(original, encoding="utf-8")
+
+    def test_each_generated_page_links_its_own_languages_manifest(self) -> None:
+        from pipeline import locales
+
+        for page in render_home.PAGES:
+            for code in locales.LOCALES:
+                with self.subTest(page=page, code=code):
+                    html = render_home.output_path(code, page).read_text(encoding="utf-8")
+                    self.assertEqual(re.findall(r'<link rel="manifest" href="([^"]+)"', html), [render_home.manifest_href(code)])
+
+    def test_static_page_head_links_the_pages_language_manifest(self) -> None:
+        from pipeline import render_static_pages as render
+
+        def head(lang: str) -> str:
+            return render.render_head(
+                title="T", description="D", canonical="https://www.llm-digest.com/x", published=None, lang=lang
+            )
+
+        self.assertIn('rel="manifest" href="/site.webmanifest"', head("en"))
+        self.assertIn('rel="manifest" href="/site-ru.webmanifest"', head("ru"))
+
+    def test_the_hand_edited_korean_shell_links_the_korean_manifest(self) -> None:
+        html = (render_home.WEB_DIR / "ko" / "playbook.html").read_text(encoding="utf-8")
+        self.assertIn('rel="manifest" href="/site-ko.webmanifest"', html)
+
+    def test_a_localized_copy_of_an_english_page_links_its_languages_manifest(self) -> None:
+        import tempfile
+        from unittest import mock
+
+        from pipeline import render_static_pages as render
+
+        english = render.render_page(
+            title="T", description="D", canonical="https://www.llm-digest.com/story/abc", published=None,
+            h1="T", meta_line="", json_href="", archive="", recap_title="", recap_range="", intro_html="", body_html="",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "story" / "abc.html"
+            source.parent.mkdir(parents=True)
+            source.write_text(english, encoding="utf-8")
+            page = {
+                "source_path": "/story/abc",
+                "canonical_path": "/ko/story/abc",
+                "locale": "ko",
+                "artifact": {"title": "제목", "description": "설명"},
+            }
+            # localized_og_rel would draw a share card into web/og/.
+            with mock.patch.object(render, "WEB_DIR", Path(tmp)), mock.patch.object(render, "localized_og_rel", return_value=""):
+                html = render.localize_static_html_page("https://www.llm-digest.com", page)
+        self.assertEqual(re.findall(r'<link rel="manifest" href="([^"]+)"', html), ["/site-ko.webmanifest"])
 
 
 if __name__ == "__main__":

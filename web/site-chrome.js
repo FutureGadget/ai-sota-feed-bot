@@ -10,6 +10,11 @@
     return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
   };
 
+  // "Move reading data" loads web/reader-transfer.js on first use, with the
+  // same ?v= as this script so one version bump refreshes both.
+  const transferUrl = `/reader-transfer.js${document.currentScript?.src ? new URL(document.currentScript.src).search : ""}`;
+  const loadTransfer = () => import(transferUrl);
+
   const root = document.documentElement;
   if (root.classList.contains("site-chrome-enhanced")) return;
 
@@ -298,26 +303,54 @@
   deskContent.className = "site-desk-content";
   deskContent.append(nav);
   const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
-  if (visibleActions.length) {
-    const section = document.createElement("section");
-    section.className = "site-nav-group site-actions-group";
-    const heading = document.createElement("p");
-    heading.className = "site-nav-group-label";
-    heading.textContent = tr("chrome.settings", "Settings");
-    section.append(heading, actions);
-    deskContent.append(section);
-  } else if (actions) {
-    // Emptied by the theme-button move above; leftover whitespace text nodes
-    // defeat the CSS :empty guard, so the bordered container would render as
-    // a stray hairline rule.
-    actions.remove();
+  // Emptied by the theme-button move above; leftover whitespace text nodes
+  // defeat the CSS :empty guard, so the bordered container would render as
+  // a stray hairline rule. Settings always holds "Move reading data", so make
+  // a fresh container when the original has nothing left.
+  let settingsList = actions;
+  if (!visibleActions.length) {
+    actions?.remove();
+    settingsList = document.createElement("div");
+    settingsList.className = "site-actions-fallback";
   }
+  const transferButton = document.createElement("button");
+  transferButton.type = "button";
+  transferButton.textContent = tr("transfer.open", "Move reading data");
+  settingsList.append(transferButton);
+  const settingsSection = document.createElement("section");
+  settingsSection.className = "site-nav-group site-actions-group";
+  const settingsHeading = document.createElement("p");
+  settingsHeading.className = "site-nav-group-label";
+  settingsHeading.textContent = tr("chrome.settings", "Settings");
+  settingsSection.append(settingsHeading, settingsList);
+  deskContent.append(settingsSection);
 
-  createDialog({
+  const deskDialog = createDialog({
     className: "site-browse-dialog",
     title: tr("chrome.desk", "Editor's Desk"),
     trigger: browseButton,
     content: deskContent,
+  });
+
+  transferButton.addEventListener("click", () => {
+    loadTransfer().then(
+      (transfer) => {
+        // Open after the desk's own close handler has run, so it cannot undo
+        // the scroll lock the transfer dialog sets.
+        deskDialog.addEventListener("close", () => transfer.openTransferDialog({ mode: "export" }), { once: true });
+        deskDialog.close();
+      },
+      () => {
+        let status = settingsList.querySelector(".site-transfer-status");
+        if (!status) {
+          status = document.createElement("p");
+          status.className = "site-transfer-status";
+          status.setAttribute("role", "status");
+          transferButton.after(status);
+        }
+        status.textContent = tr("transfer.loadFailed", "Couldn't open this. Check your connection and try again.");
+      }
+    );
   });
 
   const updateDeskCount = () => {
@@ -387,6 +420,14 @@
       { rootMargin: "0px" }
     ).observe(sentinel);
   }
+
+  // iPhone Home Screen app: its storage starts empty while Safari's is not.
+  // Offer the move once (reader-transfer.js decides whether the storage is empty).
+  try {
+    if (navigator.standalone === true && localStorage.getItem("ai_feed_transfer_prompt_done_v1") === null) {
+      loadTransfer().then((transfer) => transfer.showFirstLaunchNotice(), () => {});
+    }
+  } catch {}
 
   root.classList.add("site-chrome-enhanced");
 })();

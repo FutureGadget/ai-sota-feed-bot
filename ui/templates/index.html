@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="{{var:manifest_href}}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="{{t:meta.title}}" />
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261119-readable" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261203-transfer" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -73,8 +73,8 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261119-readable"></script>
-  <script defer src="/subscribe-inline.js?v=20261119-readable"></script>
+  <script defer src="/site-chrome.js?v=20261203-transfer"></script>
+  <script defer src="/subscribe-inline.js?v=20261203-transfer"></script>
   <style>
     html {
       font-size: 16px;
@@ -225,6 +225,36 @@
       background: color-mix(in srgb, var(--accent) 9%, var(--card));
       font-size: 0.9rem;
       line-height: 1.45;
+    }
+    .resume-pill {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      max-width: calc(100vw - 1.5rem);
+      padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 9%, var(--card));
+      color: var(--fg);
+      font-size: 0.9rem;
+      line-height: 1.3;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .resume-pill button {
+      min-height: 44px;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+      font: inherit;
+      cursor: pointer;
     }
     .trust-banner-content {
       flex: 1;
@@ -1504,7 +1534,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261119-readable" />
+  <link rel="stylesheet" href="/front-page.css?v=20261203-transfer" />
   <link rel="stylesheet" href="/skills-strip.css?v=20261102-radar" />
   <link rel="stylesheet" href="/watchlist.css?v=20261110-watch" />
 </head>
@@ -4485,6 +4515,8 @@
         labelCounts: (data.label_counts && typeof data.label_counts === 'object') ? data.label_counts : null,
       };
       itemsByKey = new Map(items.map((it) => [itemKey(it), it]));
+      feedFetchedAt = Date.now();
+      removeResumePill();
       renderFeedList();
       renderReaderTuningNote(data.reader_tuning);
       maybeHighlightSharedItem();
@@ -4519,6 +4551,78 @@
           renderFeedList();
         }).catch(() => {});
       }
+    }
+
+    // Resume refresh. An iOS Home Screen app has no reload button, so a page
+    // that comes back after RESUME_REFRESH_MS re-fetches the feed. Near the top
+    // it re-renders in place; further down it only offers a pill, so the
+    // reader's place is never yanked away.
+    const RESUME_REFRESH_MS = 10 * 60 * 1000;
+    const RESUME_TOP_PX = 200;
+    let feedFetchedAt = 0;
+    let resumeProbing = false;
+
+    function resumeDecision({ viewState: view, dialogOpen, now, fetchedAt, scrollY }) {
+      if (view !== 'feed' || dialogOpen) return 'none';
+      if (!fetchedAt || now - fetchedAt < RESUME_REFRESH_MS) return 'none';
+      return scrollY < RESUME_TOP_PX ? 'refresh' : 'probe';
+    }
+
+    function removeResumePill() {
+      document.querySelector('[data-resume-pill]')?.remove();
+    }
+
+    function showResumePill() {
+      if (document.querySelector('[data-resume-pill]')) return;
+      const pill = document.createElement('div');
+      pill.className = 'resume-pill';
+      pill.setAttribute('role', 'status');
+      pill.dataset.resumePill = '1';
+      const text = document.createElement('span');
+      text.textContent = t('feed.resumeNew');
+      const show = document.createElement('button');
+      show.type = 'button';
+      show.textContent = t('feed.resumeShow');
+      show.addEventListener('click', () => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        removeResumePill();
+        refreshFeed({ exitSaved: true });
+      });
+      pill.append(text, show);
+      // The site bar is fixed and its height varies; sit just under it.
+      const bar = document.querySelector('.site-bar-fixed');
+      if (bar) pill.style.top = `${Math.round(bar.getBoundingClientRect().bottom) + 8}px`;
+      document.body.append(pill);
+    }
+
+    async function probeFeedForNewRun() {
+      if (resumeProbing || runInFlight) return;
+      resumeProbing = true;
+      try {
+        const { response, data } = await fetchJsonWithTimeout(buildFeedUrl());
+        if (!response.ok || !data || Array.isArray(data)) return;
+        feedFetchedAt = Date.now();
+        // Say "new stories" only when the reply holds a story the page lacks;
+        // a new run can reorder the same stories.
+        const items = Array.isArray(data.items) ? data.items : [];
+        if (items.some((it) => !itemsByKey.has(itemKey(it)))) showResumePill();
+      } catch (_) {
+      } finally {
+        resumeProbing = false;
+      }
+    }
+
+    function onPageResume() {
+      const action = resumeDecision({
+        viewState,
+        dialogOpen: Boolean(document.querySelector('dialog[open]')),
+        now: Date.now(),
+        fetchedAt: feedFetchedAt,
+        scrollY: window.scrollY,
+      });
+      if (action === 'refresh') refreshFeed();
+      else if (action === 'probe') probeFeedForNewRun();
     }
 
     // exitSaved: filter interactions leave the saved view and go back to the feed.
@@ -4977,6 +5081,12 @@
     readFiltersFromUrl();
     initFilters();
     initClickTracking();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') onPageResume();
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) onPageResume();
+    });
     window.addEventListener('pageshow', (event) => {
       if (!event.persisted) return;
       const promo = document.querySelector('[data-skill-lab-promo]');

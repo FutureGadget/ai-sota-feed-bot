@@ -16,7 +16,13 @@ The template marks it with tokens that this module substitutes:
 ``{{href:/path}}`` the path in this language, where that page exists
 ``{{var:name}}``   a per-language value (``lang``, ``canonical``,
                    ``alternate_links``, ``language_switch``, ``ui_data``,
-                   ``locale_query``)
+                   ``locale_query``, ``manifest_href``)
+
+It also owns the web app manifest of each language (:func:`manifest`), so an app
+installed from a Korean page opens ``/ko/``. The shared fields live in
+``config/webmanifest.json``; ``web/site.webmanifest`` and
+``web/site-<code>.webmanifest`` are generated and sit in the ``web/`` root,
+which ``scripts/build_site.py`` copies to the public root.
 
 Scripts read their text through ``t(key, vars)`` over ``window.UI.strings``;
 only the keys a page's scripts name are embedded.
@@ -47,6 +53,7 @@ TEMPLATE_DIR = ROOT / "ui" / "templates"
 TEMPLATE_PATH = TEMPLATE_DIR / "index.html"
 WEB_DIR = ROOT / "web"
 SITE_URL = "https://www.llm-digest.com"
+MANIFEST_BASE_PATH = ROOT / "config" / "webmanifest.json"
 
 # The crawler-visible feed snapshot lives between these markers inside
 # ``<section id="list">``. ``render_static_pages.py`` owns its content (it
@@ -92,6 +99,36 @@ def page_path(code: str, page: str = "index") -> str:
     path = PAGES[page][2]
     prefix = locales.get(code).path_prefix
     return f"{prefix}/" if path == "/" else f"{prefix}{path}"
+
+
+def manifest_href(code: str) -> str:
+    """Public path of a language's web app manifest."""
+    return "/site.webmanifest" if code == locales.DEFAULT else f"/site-{code}.webmanifest"
+
+
+def manifest_path(code: str) -> Path:
+    return WEB_DIR / manifest_href(code).lstrip("/")
+
+
+def manifest(code: str) -> dict:
+    """The web app manifest for one language.
+
+    ``id`` and ``start_url`` are the language's root path. English keeps ``/``,
+    the id Chrome already computed for existing installs.
+    """
+    root = page_path(code)
+    return {
+        **json.loads(MANIFEST_BASE_PATH.read_text(encoding="utf-8")),
+        "lang": code,
+        "dir": "ltr",
+        "description": locales.ui(code)["meta.description"],
+        "id": root,
+        "start_url": root,
+    }
+
+
+def _manifest_text(code: str) -> str:
+    return json.dumps(manifest(code), ensure_ascii=False, indent=2) + "\n"
 
 
 def page_url(code: str, page: str = "index") -> str:
@@ -159,6 +196,11 @@ def _language_switch(code: str, page: str = "index") -> str:
     return "\n        ".join(rows)
 
 
+# Scripts a loaded script imports on demand. Their text keys must reach the
+# page's dictionary even though no <script src> names them.
+LAZY_SCRIPTS = {"/site-chrome.js": ("reader-transfer.js",)}
+
+
 def script_text(html: str) -> str:
     """Every script a page runs: its inline scripts plus the local files it loads."""
     parts = []
@@ -170,6 +212,8 @@ def script_text(html: str) -> str:
             file = WEB_DIR / src.group(1).lstrip("/")
             if file.is_file():
                 parts.append(file.read_text(encoding="utf-8"))
+            for lazy in LAZY_SCRIPTS.get(src.group(1), ()):
+                parts.append((WEB_DIR / lazy).read_text(encoding="utf-8"))
     return "\n".join(parts)
 
 
@@ -203,6 +247,7 @@ def substitute(template: str, code: str, page: str = "index") -> str:
         "alternate_links": _alternate_links(code, page),
         "language_switch": _language_switch(code, page),
         "locale_query": "" if code == locales.DEFAULT else f"?locale={code}",
+        "manifest_href": manifest_href(code),
     }
 
     def replace(match: re.Match[str]) -> str:
@@ -268,6 +313,12 @@ def render(code: str, template: str, *, seed: str | None = None, page: str = "in
 def write_pages(seeds: Mapping[str, str] | None = None) -> list[Path]:
     """Write every page in every language; returns the paths that changed."""
     changed: list[Path] = []
+    for code in locales.LOCALES:
+        path = manifest_path(code)
+        text = _manifest_text(code)
+        if not path.is_file() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
+            changed.append(path)
     for page in PAGES:
         template = template_path(page).read_text(encoding="utf-8")
         for code in locales.LOCALES:
@@ -283,11 +334,15 @@ def write_pages(seeds: Mapping[str, str] | None = None) -> list[Path]:
 
 
 def stale_pages() -> list[Path]:
-    """Generated pages that differ from what their template produces now.
+    """Generated pages and manifests that differ from what their template produces now.
 
     The feed snapshot is data, not template, so it is compared as committed.
     """
-    stale = []
+    stale = [
+        manifest_path(code)
+        for code in locales.LOCALES
+        if not manifest_path(code).is_file() or manifest_path(code).read_text(encoding="utf-8") != _manifest_text(code)
+    ]
     for page in PAGES:
         template = template_path(page).read_text(encoding="utf-8")
         for code in locales.LOCALES:

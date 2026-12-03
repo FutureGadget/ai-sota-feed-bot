@@ -26,7 +26,7 @@ pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission 
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
-pipeline/render_home.py                -> web/{index,subscribe}.html + web/<locale>/{index,subscribe}.html (home and subscribe pages, every language, from ui/templates/)
+pipeline/render_home.py                -> web/{index,subscribe}.html + web/<locale>/{index,subscribe}.html (home and subscribe pages, every language, from ui/templates/) + web/site[-<code>].webmanifest (one web app manifest per language)
 pipeline/build_foundations.py          -> data/foundations/index.json (deterministic concept compiler)
 
 Claude Code storyline routine (every 5h, outside GitHub Actions):
@@ -347,6 +347,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `skills-strip.js` + `skills-strip.css` render the feed's `Skill Radar · rising
   this week` band from `/skills-top.json`; it starts hidden and stays hidden when
   the artifact is missing, so a radar outage costs no empty box.
+  `reader-transfer.js` (lazy, imported by `site-chrome.js` on first use) is the
+  "Move reading data" feature: a registry of the localStorage keys that move
+  between browsers and the iPhone Home Screen app, with a merge kind each
+  (`docs/product-specs/reader-data-transfer.md`). A new storage key must join
+  `TRANSFER_KEYS` or `NOT_TRANSFERRED` there; `tests/test_reader_transfer_registry.py`
+  fails otherwise.
   (`docs/product-specs/email-digest.md`). The API derives this
   catalog through `lib/editorial-catalog.js` from every producer's existing
   published outputs; no extra skill step or staging path is required.

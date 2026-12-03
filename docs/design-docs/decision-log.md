@@ -1,5 +1,39 @@
 # Decision Log
 
+## 2026-12-03 (One web app manifest per reader language)
+
+- **Decision:** `pipeline/render_home.py` writes one manifest per language from `config/webmanifest.json` plus the language's `meta.description`: `web/site.webmanifest` for English and `web/site-<code>.webmanifest` for the others. Each sets `id` and `start_url` to the language's root and `scope` to `/`. Home and subscribe pages link theirs through `{{var:manifest_href}}`, and `render_head(lang=...)` does the same for static pages.
+- **Context / Problem:** Every page linked one manifest whose `start_url` was `/`, so a reader who added a `/ko/`, `/ru/` or `/zh-tw/` page to the Home Screen got an app that opened the English feed.
+- **Rationale:** The files sit in the `web/` root because `scripts/build_site.py` copies only root-level asset files to the public root, and the Worker has no route for `/ko/<file>`. English keeps `id: "/"`, the id Chrome computed for installs made before this change. A shared `scope` keeps a language switch inside the app.
+- **Impact:** A full static render rewrites the 91 committed localized daily, weekly and community pages with only the manifest link changed; the next pipeline run commits them. `tests/test_home_template.py` fails on a stale manifest or a wrong link.
+- **Rollback:** Point the token and `render_head` back at `/site.webmanifest` and delete the three localized manifests.
+
+## 2026-12-03 (Refresh the home feed when the page comes back)
+
+- **Decision:** The home page records when its feed fetch last succeeded. On `visibilitychange` to visible, or `pageshow` from the back-forward cache, it acts only when the feed view shows, no dialog is open, and the fetch is at least 10 minutes old. Within 200px of the top it refreshes in place. Further down it fetches once and shows a "New stories since you left" pill when the reply holds a story the page lacks.
+- **Context / Problem:** An iOS Home Screen web app has no reload button and no pull-to-refresh, so a reader who reopens it sees the feed from when it was last loaded. Mobile browser tabs restore the same way.
+- **Rationale:** Refreshing a reader who is mid-list would move the story they are reading, so below the top the page only offers the refresh. The pill compares stories, not run ids, because a new run can reorder the same stories.
+- **Impact:** At most one extra `/api/feed` request per return after 10 minutes away. `tests/test_home_resume_refresh.mjs` pins the 10-minute and near-top rules.
+- **Rollback:** Remove the two listeners that call `onPageResume()`.
+
+## 2026-12-03 (Move reading data through a registry of storage keys)
+
+- **Decision:** `web/reader-transfer.js` owns a registry of the localStorage
+  keys that move between browsers and the iPhone Home Screen app, each with a
+  merge kind, and a table of keys that stay with the reason. A Python test fails
+  when a key in the code is in neither.
+- **Context:** iOS gives a Home Screen web app empty storage, so saved stories,
+  the Watchlist, follows and the reader id stay in Safari. The design sketch
+  treated every key as written only by a reader's choice; `nav-updates.js`
+  writes `ai_feed_editorial_state_v2` on every load.
+- **Rationale:** A deny list with one generic merge would move new UI-state keys
+  silently and has no place for the reader-id rule. The registry makes the next
+  engineer decide. The `startup` flag keeps a browser "fresh" despite load-time
+  keys, so the app adopts Safari's reader id on first launch.
+- **Impact:** New lazy script `reader-transfer.js`, a Settings button in the
+  Editor's Desk, `transfer.*` UI text, `SITE_CHROME_ASSET_VERSION` bumped.
+- **Rollback:** Remove the button and the script; stored data is untouched.
+
 ## 2026-12-03 (Alert when the x-watch routine stops saving posts)
 
 - **Decision:** `pipeline/source_alerts.py` adds an `x-watch routine` entry to the zero-yield email when the newest `data/browsed/x/<YYYY-MM-DD>.json` file is 2 or more UTC days old (`X_ROUTINE_STALE_DAYS`). It shares the email, the weekly reminder and the `alerts_state.json → zero_yield` state with the per-source alerts.
