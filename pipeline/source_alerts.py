@@ -18,6 +18,7 @@ CIRCUIT_FILE = ROOT / "data" / "health" / "circuit_breaker.json"
 ALERTS_STATE_FILE = ROOT / "data" / "health" / "alerts_state.json"
 ALERTS_OUT_FILE = ROOT / "data" / "health" / "latest_alerts.json"
 RUNS_FILE = ROOT / "data" / "health" / "ingest_runs.jsonl"
+X_DIR = ROOT / "data" / "browsed" / "x"
 
 OPEN_TOO_LONG_HOURS = 12
 REPEAT_ALERT_COOLDOWN_HOURS = 12
@@ -28,6 +29,10 @@ ZERO_YIELD_HOURS = 72
 # X accounts often go a week or two without posting, and an x_watch source
 # only reads the last few days of posts, so quiet is normal there.
 ZERO_YIELD_HOURS_BY_TYPE = {"x_watch": 24 * 14}
+# The x-watch routine runs in the owner's Chrome several times a day and
+# writes one file per UTC day with new posts. When it stops, every X account
+# goes quiet at once, so the routine gets its own, shorter check.
+X_ROUTINE_STALE_DAYS = 2
 ZERO_YIELD_REMIND_HOURS = 24 * 7
 
 
@@ -167,18 +172,41 @@ def zero_yield_alerts(runs: list[dict], sources: dict[str, int], tnow: datetime)
         since = parse_ts(zero_since)
         if since is None or (tnow - since).total_seconds() / 3600.0 < sources[src]:
             continue
-        alerts.append(
-            {
-                "kind": "zero_yield",
-                "severity": "warning",
-                "source": src,
-                "url": rows[-1].get("url"),
-                "zero_since": zero_since,
-                "zero_runs": zero_runs,
-                "last_item_at": last_item_at,
-            }
-        )
+        alert = {
+            "kind": "zero_yield",
+            "severity": "warning",
+            "source": src,
+            "url": rows[-1].get("url"),
+            "zero_since": zero_since,
+            "zero_runs": zero_runs,
+            "last_item_at": last_item_at,
+        }
+        alert["message"] = _zero_yield_line(alert, tnow)
+        alerts.append(alert)
     return alerts
+
+
+def x_routine_alert(tnow: datetime) -> list[dict]:
+    """Flag the x-watch routine when its newest day file is
+    X_ROUTINE_STALE_DAYS or more UTC days old."""
+    days = sorted(p.stem for p in X_DIR.glob("*.json")) if X_DIR.exists() else []
+    if not days:
+        return []
+    gap = (tnow.date() - datetime.strptime(days[-1], "%Y-%m-%d").date()).days
+    if gap < X_ROUTINE_STALE_DAYS:
+        return []
+    return [
+        {
+            "kind": "zero_yield",
+            "severity": "warning",
+            "source": "x-watch routine",
+            "last_item_at": days[-1],
+            "message": (
+                f"x-watch routine: no X posts saved for {gap} days (newest file "
+                f"data/browsed/x/{days[-1]}.json). It needs the owner's Mac awake with Chrome open."
+            ),
+        }
+    ]
 
 
 def due_zero_yield(alerts: list[dict], prev: dict, tnow: datetime) -> tuple[list[dict], dict]:
@@ -201,7 +229,7 @@ def _zero_yield_line(a: dict, tnow: datetime) -> str:
     return f"{a['source']}: 0 items in {a['zero_runs']} runs over {days:.0f} days ({last}). {a.get('url') or ''}".strip()
 
 
-def send_zero_yield_email(due: list[dict], tnow: datetime) -> bool:
+def send_zero_yield_email(due: list[dict]) -> bool:
     """Email the due zero-yield sources to EMAIL_TEST_TO through Resend.
     Returns True only when Resend accepted the email; never raises."""
     api_key = os.getenv("EMAIL_API_KEY", "").strip()
@@ -210,7 +238,7 @@ def send_zero_yield_email(due: list[dict], tnow: datetime) -> bool:
     if not (api_key and from_addr and to):
         print("zero_yield_email_skipped=true reason=not_configured")
         return False
-    lines = [_zero_yield_line(a, tnow) for a in due]
+    lines = [a["message"] for a in due]
     intro = (
         f"These feed sources run without errors but have returned no items for "
         f"{ZERO_YIELD_HOURS // 24}+ days ({ZERO_YIELD_HOURS_BY_TYPE['x_watch'] // 24}+ for X accounts). "
@@ -244,7 +272,7 @@ def format_alert_text(alerts: list[dict]) -> str:
     lines = ["⚠️ AI Feed Source Alert"]
     for a in alerts:
         detail = (
-            f"zero_since={a.get('zero_since')}, zero_runs={a.get('zero_runs')}"
+            a["message"]
             if a["kind"] == "zero_yield"
             else f"reason={a.get('reason')}, open_until={a.get('open_until')}"
         )
@@ -258,9 +286,9 @@ def main() -> None:
 
     tnow = now_utc()
     windows = {s["name"]: zero_yield_hours(s) for s in load_sources()}
-    zero = zero_yield_alerts(load_runs(), windows, tnow)
+    zero = zero_yield_alerts(load_runs(), windows, tnow) + x_routine_alert(tnow)
     due, zero_state = due_zero_yield(zero, prev_zero, tnow)
-    if due and send_zero_yield_email(due, tnow):
+    if due and send_zero_yield_email(due):
         for a in due:
             zero_state[a["source"]]["alerted_at"] = tnow.isoformat()
     next_state["zero_yield"] = zero_state

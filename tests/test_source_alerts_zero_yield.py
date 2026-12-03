@@ -30,6 +30,8 @@ class ZeroYieldAlertTest(unittest.TestCase):
         self.runs_file = d / "ingest_runs.jsonl"
         self.state_file = d / "alerts_state.json"
         self.out_file = d / "latest_alerts.json"
+        self.x_dir = d / "x"
+        self.x_dir.mkdir()
         self.sent: list[dict] = []
         self.now = NOW
         for p in (
@@ -37,6 +39,7 @@ class ZeroYieldAlertTest(unittest.TestCase):
             patch.object(source_alerts, "ALERTS_STATE_FILE", self.state_file),
             patch.object(source_alerts, "ALERTS_OUT_FILE", self.out_file),
             patch.object(source_alerts, "CIRCUIT_FILE", d / "circuit_breaker.json"),
+            patch.object(source_alerts, "X_DIR", self.x_dir),
             patch.object(
                 source_alerts,
                 "load_sources",
@@ -128,6 +131,18 @@ class ZeroYieldAlertTest(unittest.TestCase):
         self.main()
         self.assertEqual(len(self.sent), 1)
         self.assertIn("x_quiet: 0 items in 2 runs over 15 days", self.sent[0]["text"])
+
+    def test_alerts_when_the_x_routine_stops_saving_posts(self) -> None:
+        self.write_runs([])
+        (self.x_dir / "2026-12-02.json").write_text("{}")
+        self.main()
+        self.assertEqual(self.sent, [], "yesterday's file is fresh enough")
+
+        (self.x_dir / "2026-12-01.json").write_text("{}")
+        (self.x_dir / "2026-12-02.json").unlink()
+        self.main()
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn("x-watch routine: no X posts saved for 2 days", self.sent[0]["text"])
 
     def test_unsent_alert_is_retried_on_the_next_run(self) -> None:
         self.write_runs([run("dead_blog", 100), run("dead_blog", 1)])

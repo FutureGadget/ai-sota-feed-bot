@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-03 (Alert when the x-watch routine stops saving posts)
+
+- **Decision:** `pipeline/source_alerts.py` adds an `x-watch routine` entry to the zero-yield email when the newest `data/browsed/x/<YYYY-MM-DD>.json` file is 2 or more UTC days old (`X_ROUTINE_STALE_DAYS`). It shares the email, the weekly reminder and the `alerts_state.json → zero_yield` state with the per-source alerts.
+- **Context / Problem:** The entry above gives each X account 14 days before it alerts. When the routine itself stops (it needs the owner's Mac awake with Chrome open), every account goes quiet at once, and the per-account check would take 14 days to notice.
+- **Rationale:** The routine runs 5 times a day and writes the day file whenever any of the 10 accounts posts; from 2026-11-28 to 2026-12-03 it saved 16 to 43 posts a day, so a missing day file means the routine stopped, not that X went quiet. The file date is a direct signal; the run log would only show it once the collector's 3-day lookback emptied.
+- **Impact:** At 2026-12-03 07:00 UTC the newest file is 2026-12-03, so nothing fires. A routine that stops today alerts on the first pipeline run of 2026-12-05 UTC.
+- **Rollback:** Drop `x_routine_alert(tnow)` from `main()`.
+
 ## 2026-12-03 (X accounts get 14 days before the zero-yield alert)
 
 - **Decision:** `x_watch` sources alert after 14 days without an item (`ZERO_YIELD_HOURS_BY_TYPE`); every other source keeps 72 hours. The email subject no longer states a single window.
