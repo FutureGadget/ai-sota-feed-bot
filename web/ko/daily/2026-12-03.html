@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12월 3일 AI 데일리: DeepSeek, 오픈 가중치에 선을 긋다 | LLM Digest</title>
+  <meta name="description" content="DeepSeek이 고위험 역량이 프런티어에 근접한 모델의 가중치를 공개하지 않기로 했고, 에이전트 통제는 하네스와 인프라 계층으로 옮겨갔다." />
+  <link rel="canonical" href="https://www.llm-digest.com/ko/daily/2026-12-03" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/daily/2026-12-03" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/daily/2026-12-03" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/daily/2026-12-03" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/daily/2026-12-03" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/daily/2026-12-03" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-ko.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="12월 3일 AI 데일리: DeepSeek, 오픈 가중치에 선을 긋다" />
+  <meta property="og:description" content="DeepSeek이 고위험 역량이 프런티어에 근접한 모델의 가중치를 공개하지 않기로 했고, 에이전트 통제는 하네스와 인프라 계층으로 옮겨갔다." />
+  <meta property="og:url" content="https://www.llm-digest.com/ko/daily/2026-12-03" />
+  <meta property="article:published_time" content="2026-12-03T22:16:55+00:00" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/daily-2026-12-03-ko.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/daily-2026-12-03-ko.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="12월 3일 AI 데일리: DeepSeek, 오픈 가중치에 선을 긋다" />
+  <meta name="twitter:description" content="DeepSeek이 고위험 역량이 프런티어에 근접한 모델의 가중치를 공개하지 않기로 했고, 에이전트 통제는 하네스와 인프라 계층으로 옮겨갔다." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "12월 3일 AI 데일리: DeepSeek, 오픈 가중치에 선을 긋다", "description": "DeepSeek이 고위험 역량이 프런티어에 근접한 모델의 가중치를 공개하지 않기로 했고, 에이전트 통제는 하네스와 인프라 계층으로 옮겨갔다.", "datePublished": "2026-12-03T22:16:55+00:00", "mainEntityOfPage": "https://www.llm-digest.com/ko/daily/2026-12-03", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}, "image": "https://www.llm-digest.com/og/daily-2026-12-03-ko.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Daily recaps", "item": "https://www.llm-digest.com/daily"}, {"@type": "ListItem", "position": 3, "name": "2026-12-03", "item": "https://www.llm-digest.com/daily/2026-12-03"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261203-desk-install" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/site-chrome.js?v=20261203-desk-install"></script>
+  <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: 1.5; overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: 1.25; }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 0.98rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: 0.78rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 0.95rem; line-height: 1.45; }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: 0.9rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: 0.85rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: 1.35; }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: 0.72rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 0.95rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8rem; font-weight:600; color:var(--accent); } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.92rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.01em; }
+    .subscribe-cta p .muted { font-size: 0.93rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: 1.55; margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: 0.92rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 0.95rem; }
+    .recap-video { display:grid; grid-template-columns:minmax(14rem,.7fr) minmax(0,1.3fr); gap:1.4rem 2.2rem;
+      align-items:center; margin:0 0 1.6rem; padding:0 0 1.5rem; border-bottom:1px solid var(--border); }
+    .recap-video { scroll-margin-top:1rem; }
+    .video-label { margin:0 0 .4rem; text-transform: none; letter-spacing: 0; font-size: 0.78rem;
+      font-weight:700; color:var(--accent); font-family:var(--font-mono); }
+    .video-title { margin:0 0 .45rem; font-size:1.2rem; line-height:1.25; }
+    .video-meta { margin:0; color:var(--muted); font-size:.9rem; line-height:1.5; }
+    .video-frame { position:relative; aspect-ratio:16/9; width:100%; border:1px solid var(--border);
+      border-radius:6px; overflow:hidden; background:#000; }
+    .video-frame iframe, .video-play, .video-play img { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+    .video-play img { object-fit:cover; }
+    .video-play::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35)); }
+    .video-btn { position:absolute; z-index:1; left:50%; top:50%; width:4.2rem; height:4.2rem; margin:-2.1rem 0 0 -2.1rem;
+      border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:1.5rem;
+      padding-left:.2rem; box-sizing:border-box; transition:transform .15s ease; }
+    .video-play:hover .video-btn, .video-play:focus-visible .video-btn { transform:scale(1.08); }
+    @media (max-width:760px) { .recap-video { grid-template-columns:1fr; gap:1rem; } }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    .daily-hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(15rem,.65fr);
+      gap:1.5rem 2.5rem; align-items:end; margin:2.3rem 0 1.6rem; }
+    .daily-kicker { margin:0 0 .35rem; font-family:var(--font-mono);
+      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .daily-hero .recap-title { margin:0; max-width:48rem; font-family:var(--font-display);
+      font-size:clamp(2.65rem,6.7vw,4.55rem); font-weight:700; letter-spacing:-.045em; line-height:.94; }
+    .daily-date { margin:0 0 .3rem; color:var(--muted); text-align:right;
+      font-family:var(--font-mono); font-size:.72rem; line-height:1.6; }
+    .daily-route { display:flex; align-items:center; gap:.65rem; justify-content:flex-end;
+      margin:.7rem 0 0; color:var(--muted); font-size:.78rem; }
+    .daily-route::before { content:""; width:3.5rem; height:5px;
+      background:linear-gradient(90deg,var(--signal) 0 58%,var(--accent) 58%); }
+    .intro { display:grid; grid-template-columns:minmax(16rem,.8fr) minmax(0,1.2fr);
+      gap:.7rem 2.2rem; padding:1.35rem 0 1.45rem; margin:0 0 1.4rem;
+      border:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; font-size:.98rem; }
+    .intro .tldr { grid-column:1; grid-row:1 / span 8; margin:0; padding:0 1rem 0 0; border:0; }
+    .intro > p { grid-column:2; margin:0; line-height:1.62; }
+    .tldr-label { font-family:var(--font-mono); font-size: 0.78rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .tldr ul { margin:0; padding:0; list-style:none; gap:.6rem; }
+    .tldr li { position:relative; padding-left:1rem; font-size:.88rem; line-height:1.5; }
+    .tldr li::before { content:""; position:absolute; left:0; top:.47rem; width:6px; height:6px;
+      border-radius:1px; background:var(--signal); }
+    .toc { gap:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .toc a { flex:1; min-width:10rem; padding:.75rem .7rem; border:0;
+      border-right:1px solid var(--border); border-radius:0;
+      font-family:var(--font-mono); font-size:.68rem; color:var(--muted); }
+    .toc a:last-child { border-right:0; }
+    .toc a:hover { color:var(--accent); background:var(--brief-wash); }
+    .cat { margin-bottom:2.5rem; }
+    .cat h2 { padding-bottom:.7rem; margin:0; border-bottom:1px solid var(--border);
+      font-family:var(--font-display); font-size:1.55rem; line-height:1.1; }
+    .cat-summary { margin:.7rem 0 .2rem; color:var(--muted); font-size:.88rem; line-height:1.55; }
+    .articles { gap:0; }
+    article { display:grid; grid-template-columns:minmax(12rem,.62fr) minmax(0,1.38fr);
+      gap:.35rem 2rem; padding:1rem 0; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; }
+    article h3 { grid-column:1; grid-row:1 / span 3; margin:0;
+      font-family:var(--font-display); font-size:1.12rem; line-height:1.25; }
+    article h3 a:hover { color:var(--accent); }
+    .art-meta, .art-summary, .art-brief { grid-column:2; }
+    .art-meta { margin:0; }
+    .badge { padding:0; border:0; border-radius: var(--radius-control); background:transparent; color:var(--muted);
+      font-family:var(--font-mono); font-size:.63rem; }
+    .art-summary { margin:0; font-size:.9rem; line-height:1.58; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8rem; font-weight:600; color:var(--accent); } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.92rem; line-height:1.7; color:var(--fg); }
+    .playbook-takeaway { grid-column:2; margin:.75rem 0 0; padding:.8rem .9rem;
+      border:0; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .playbook-takeaway p { margin:0 0 .45rem; font-size:.78rem; line-height:1.48; }
+    .playbook-takeaway p:last-child { margin-bottom:0; }
+    .playbook-label, .playbook-takeaway p span { font-family:var(--font-mono);
+      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .playbook-takeaway p span { display:block; margin-bottom:.12rem; }
+    .playbook-apply { padding:.5rem .6rem; background:var(--card); font-size:.88rem !important; }
+    .playbook-links { display:flex; justify-content:space-between; gap:.75rem; align-items:center; }
+    .playbook-links span { display:inline !important; margin:0 !important; }
+    .finish-line { display:flex; align-items:center; gap:.8rem; margin:2.8rem 0 .6rem;
+      font-family:var(--font-mono); font-size: 0.78rem; color:var(--signal);
+      letter-spacing: 0; text-transform: none; }
+    .finish-line::before, .finish-line::after { content:""; height:1px; flex:1; background:var(--border); }
+    .subscribe-cta { border:0; border: 1px solid var(--border); border-radius: 12px;
+      background:var(--brief-wash); color:var(--brief-ink); }
+    @media (max-width:560px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .daily-hero { grid-template-columns:1fr; gap:.8rem; margin-top:1.7rem; }
+      .daily-hero .recap-title { font-size:3.05rem; }
+      .daily-date { text-align:left; }
+      .daily-route { justify-content:flex-start; }
+      .intro { grid-template-columns:1fr; gap:1.1rem; }
+      .intro .tldr, .intro > p { grid-column:1; grid-row:auto; }
+      .toc a { min-width:50%; border-bottom:1px solid var(--border); }
+      article { grid-template-columns:1fr; gap:.55rem; }
+      article h3, .art-meta, .art-summary, .playbook-takeaway { grid-column:1; grid-row:auto; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+    .toc a { font-family:var(--font-sans); font-size:.8rem; line-height:1.35; }
+    .badge { font-size:.7rem; }
+    .badge-source, .badge-link { font-family:var(--font-sans); font-size:.74rem; }
+    html[lang="ko"] :is(.daily-kicker, .weekly-kicker, .tldr-label, .video-label, .finish-line,
+      .weekly-close, .daily-route, .daily-date, .weekly-range, .toc a, .badge, .legend-name,
+      .legend-count, .view-btn, .art-toggle-btn) {
+      font-family:var(--font-sans); letter-spacing:0; }
+    html[lang="ko"] :is(.daily-hero, .weekly-hero) .recap-title { font-size:clamp(2rem,4.6vw,3.3rem);
+      line-height:1.2; letter-spacing:-.02em; max-width:24em; text-wrap:balance; }
+    html[lang="ko"] .cat h2 { line-height:1.3; letter-spacing:-.01em; }
+    html[lang="ko"] article h3 { line-height:1.42; }
+    html[lang="ko"] :is(.art-summary, .cat-summary) { line-height:1.72; }
+    html[lang="ko"] .intro > p { line-height:1.8; }
+    html[lang="ko"] .tldr li { line-height:1.65; }
+    @media (max-width:560px) {
+      html[lang="ko"] :is(.daily-hero, .weekly-hero) .recap-title { font-size:2.05rem; }
+    }
+    .community-teaser { margin:0 0 1.6rem; }
+    .community-teaser a { display:grid; gap:.3rem; padding:.85rem 1rem; border:1px solid var(--border);
+      border-left:4px solid var(--accent); border-radius:6px; background:var(--card); color:inherit; text-decoration:none; }
+    .community-teaser a:hover, .community-teaser a:focus-visible { border-color:var(--accent); }
+    .ct-label { font-family:var(--font-mono); font-size:.72rem; font-weight:700; color:var(--accent); }
+    .ct-title { font-size:1.02rem; font-weight:700; line-height:1.3; }
+    .ct-quote { font-size:.86rem; line-height:1.45; color:var(--muted); }
+    .ct-quote-author { font-weight:600; color:var(--fg); }
+    .ct-meta { font-family:var(--font-mono); font-size:.72rem; color:var(--muted); }
+    html[lang="ko"] .community-teaser :is(.ct-label, .ct-meta) { font-family:var(--font-sans); letter-spacing:0; }
+    html[lang="ko"] .ct-title { line-height:1.42; }
+    html[lang="ko"] .ct-quote { line-height:1.65; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/daily">
+      <div class="site-bar">
+        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/ko/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>AI 데일리 리캡</h1>
+        <p id="meta" class="muted">기사 19개 · 카테고리 5개</p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/" data-site-destination="/">Live feed</a>
+        <a href="/daily" data-site-destination="/daily" aria-current="page">Daily recap</a>
+        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
+        <a href="/community" data-site-destination="/community">Community</a>
+        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
+        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map">Agent Know-How</a>
+        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
+        <a href="/models" data-site-destination="/models">Model Radar</a>
+        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
+        <a href="/voices" data-site-destination="/voices">Voices</a>
+        <a href="/ko/subscribe" data-site-destination="/subscribe">Email digest</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="Page actions">
+        <a href="/api/daily?date=2026-12-03">View as JSON</a>
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/daily/2026-12-03" data-share-title="12월 3일 AI 데일리: DeepSeek, 오픈 가중치에 선을 긋다">Share this page</button>
+        <a class="site-language-action" href="/daily/2026-12-03" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span aria-hidden="true">🌐</span><span>EN</span></a>
+        <a class="site-language-action" href="/ru/daily/2026-12-03" data-language-link data-language-locale="ru" hidden aria-label="Read this page in Russian" title="Read in Russian"><span aria-hidden="true">🌐</span><span>RU</span></a>
+        <a class="site-language-action" href="/zh-tw/daily/2026-12-03" data-language-link data-language-locale="zh-tw" hidden aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span aria-hidden="true">🌐</span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      </div>
+
+<div class="site-context" aria-label="Choose 날짜"><a href="/ko/daily/2026-12-02" aria-label="Previous 날짜: 2026-12-02 · 12월 2일 AI 데일리: DeepSeek, 추론을 NVIDIA 밖으로">‹</a><label class="archive muted"><span>날짜</span><select id="archive" aria-label="Choose 날짜"><option value="/ko/daily/2026-12-03" selected>2026-12-03 · 12월 3일 AI 데일리: DeepSeek, 오픈 가중치에 선을 긋다</option><option value="/ko/daily/2026-12-02">2026-12-02 · 12월 2일 AI 데일리: DeepSeek, 추론을 NVIDIA 밖으로</option><option value="/ko/daily/2026-12-01">2026-12-01 · 12월 1일 AI 데일리: AWS, 에이전트에 신원을 줬다</option><option value="/ko/daily/2026-11-30">2026-11-30 · 11월 30일 AI 데일리: 코드 리뷰, 여러 모델이 나눠 본다</option><option value="/ko/daily/2026-11-29">2026-11-29 · 11월 29일 AI 데일리: 에이전트 사용량에 별도 요금이 붙었다</option><option value="/ko/daily/2026-11-28">2026-11-28 · 11월 28일 AI 데일리: 에이전트가 믿는 층이 뚫렸다</option><option value="/ko/daily/2026-11-27">2026-11-27 · 11월 27일 AI 데일리: 에이전트 비용, 호출을 묶어 줄였다</option><option value="/ko/daily/2026-11-26">2026-11-26 · 11월 26일 AI 데일리: 스킬과 MCP, 인프라가 되다</option><option value="/ko/daily/2026-11-25">2026-11-25 · 11월 25일 AI 데일리: 상자 밖으로 나온 에이전트</option><option value="/ko/daily/2026-11-24">2026-11-24 · 11월 24일 AI 데일리: 에이전트 앞에 관문이 섰다</option><option value="/ko/daily/2026-11-23">2026-11-23 · 11월 23일 AI 데일리: 코딩 에이전트에 증거를 요구하다</option><option value="/ko/daily/2026-11-22">2026-11-22 · 11월 22일 AI 데일리: 에이전트 코드, 읽는 대신 검증한다</option><option value="/ko/daily/2026-11-21">2026-11-21 · 11월 21일 AI 데일리: 툴 결과가 공격면이 됐다</option><option value="/ko/daily/2026-11-20">2026-11-20 · 11월 20일 AI 데일리: 보낸 프롬프트는 새어 나간다</option><option value="/ko/daily/2026-11-19">2026-11-19 · 11월 19일 AI 데일리: 툴 레이어, 프롬프트 밖으로</option><option value="/ko/daily/2026-11-18">2026-11-18 · 11월 18일 AI 데일리: 에이전트 보안, 세 곳에서 동시에 뚫렸다</option><option value="/daily/2026-11-17">2026-11-17 · What happened in AI — Nov 17, 2026</option><option value="/daily/2026-11-16">2026-11-16 · What happened in AI — Nov 16, 2026</option><option value="/ko/daily/2026-11-15">2026-11-15 · 2026년 11월 15일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-11-14">2026-11-14 · 2026년 11월 14일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/daily/2026-11-13">2026-11-13 · What happened in AI — Nov 13, 2026</option><option value="/ko/daily/2026-11-12">2026-11-12 · 2026년 11월 12일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/daily/2026-11-11">2026-11-11 · What happened in AI — Nov 11, 2026</option><option value="/daily/2026-11-10">2026-11-10 · What happened in AI — Nov 10, 2026</option><option value="/ko/daily/2026-11-09">2026-11-09 · 2026년 11월 9일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-11-08">2026-11-08 · 2026년 11월 8일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-11-07">2026-11-07 · 2026년 11월 7일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-11-06">2026-11-06 · 2026년 11월 6일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-11-05">2026-11-05 · 2026년 11월 5일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-11-04">2026-11-04 · 2026년 11월 4일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-11-03">2026-11-03 · 2026년 11월 3일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/daily/2026-11-02">2026-11-02 · What happened in AI — Nov 2, 2026</option><option value="/ko/daily/2026-11-01">2026-11-01 · 2026년 11월 1일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-10-31">2026-10-31 · 2026년 10월 31일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/daily/2026-10-30">2026-10-30 · What happened in AI — Oct 30, 2026</option><option value="/daily/2026-10-29">2026-10-29 · What happened in AI — Oct 29, 2026</option><option value="/daily/2026-10-28">2026-10-28 · What happened in AI — Oct 28, 2026</option><option value="/daily/2026-10-27">2026-10-27 · What happened in AI — Oct 27, 2026</option><option value="/daily/2026-10-26">2026-10-26 · What happened in AI — Oct 26, 2026</option><option value="/daily/2026-10-25">2026-10-25 · What happened in AI — Oct 25, 2026</option><option value="/daily/2026-10-24">2026-10-24 · What happened in AI — Oct 24, 2026</option><option value="/daily/2026-10-23">2026-10-23 · What happened in AI — Oct 23, 2026</option><option value="/daily/2026-10-22">2026-10-22 · What happened in AI — Oct 22, 2026</option><option value="/daily/2026-10-21">2026-10-21 · What happened in AI — Oct 21, 2026</option><option value="/daily/2026-10-20">2026-10-20 · What happened in AI — Oct 20, 2026</option><option value="/daily/2026-10-19">2026-10-19 · What happened in AI — Oct 19, 2026</option><option value="/daily/2026-10-18">2026-10-18 · What happened in AI — Oct 18, 2026</option><option value="/daily/2026-10-17">2026-10-17 · What happened in AI — Oct 17, 2026</option><option value="/ko/daily/2026-10-16">2026-10-16 · 2026년 10월 16일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-10-15">2026-10-15 · 2026년 10월 15일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/daily/2026-10-14">2026-10-14 · What happened in AI — Oct 14, 2026</option><option value="/daily/2026-10-13">2026-10-13 · What happened in AI — Oct 13, 2026</option><option value="/daily/2026-10-12">2026-10-12 · What happened in AI — Oct 12, 2026</option><option value="/ko/daily/2026-10-11">2026-10-11 · 2026년 10월 11일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-10-10">2026-10-10 · 2026년 10월 10일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-10-09">2026-10-09 · 2026년 10월 9일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-10-08">2026-10-08 · 2026년 10월 8일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/daily/2026-10-07">2026-10-07 · What happened in AI — Oct 7, 2026</option><option value="/daily/2026-10-06">2026-10-06 · What happened in AI — Oct 6, 2026</option><option value="/daily/2026-10-05">2026-10-05 · What happened in AI — Oct 5, 2026</option><option value="/daily/2026-10-04">2026-10-04 · What happened in AI — Oct 4, 2026</option><option value="/daily/2026-10-03">2026-10-03 · What happened in AI — Oct 3, 2026</option><option value="/daily/2026-10-02">2026-10-02 · What happened in AI — Oct 2, 2026</option><option value="/daily/2026-10-01">2026-10-01 · What happened in AI — Oct 1, 2026</option><option value="/daily/2026-09-30">2026-09-30 · What happened in AI — Sep 30, 2026</option><option value="/daily/2026-09-29">2026-09-29 · What happened in AI — Sep 29, 2026</option><option value="/daily/2026-09-28">2026-09-28 · What happened in AI — Sep 28, 2026</option><option value="/daily/2026-09-27">2026-09-27 · What happened in AI — Sep 27, 2026</option><option value="/daily/2026-09-26">2026-09-26 · What happened in AI — Sep 26, 2026</option><option value="/daily/2026-09-25">2026-09-25 · What happened in AI — Sep 25, 2026</option><option value="/daily/2026-09-24">2026-09-24 · What happened in AI — Sep 24, 2026</option><option value="/daily/2026-09-23">2026-09-23 · What happened in AI — Sep 23, 2026</option><option value="/daily/2026-09-22">2026-09-22 · What happened in AI — Sep 22, 2026</option><option value="/daily/2026-09-21">2026-09-21 · What happened in AI — Sep 21, 2026</option><option value="/daily/2026-09-20">2026-09-20 · What happened in AI — Sep 20, 2026</option><option value="/daily/2026-09-19">2026-09-19 · What happened in AI — Sep 19, 2026</option><option value="/daily/2026-09-18">2026-09-18 · What happened in AI — Sep 18, 2026</option><option value="/daily/2026-09-17">2026-09-17 · What happened in AI — Sep 17, 2026</option><option value="/daily/2026-09-16">2026-09-16 · What happened in AI — Sep 16, 2026</option><option value="/daily/2026-09-15">2026-09-15 · What happened in AI — Sep 15, 2026</option><option value="/daily/2026-09-14">2026-09-14 · What happened in AI — Sep 14, 2026</option><option value="/daily/2026-09-13">2026-09-13 · What happened in AI — Sep 13, 2026</option><option value="/daily/2026-09-12">2026-09-12 · What happened in AI — Sep 12, 2026</option><option value="/daily/2026-09-11">2026-09-11 · What happened in AI — Sep 11, 2026</option><option value="/daily/2026-09-10">2026-09-10 · What happened in AI — Sep 10, 2026</option><option value="/daily/2026-09-09">2026-09-09 · What happened in AI — Sep 9, 2026</option><option value="/daily/2026-09-08">2026-09-08 · What happened in AI — Sep 8, 2026</option><option value="/daily/2026-09-07">2026-09-07 · What happened in AI — Sep 7, 2026</option><option value="/daily/2026-09-06">2026-09-06 · What happened in AI — Sep 6, 2026</option><option value="/daily/2026-09-05">2026-09-05 · What happened in AI — Sep 5, 2026</option><option value="/daily/2026-09-04">2026-09-04 · What happened in AI — Sep 4, 2026</option><option value="/daily/2026-09-03">2026-09-03 · What happened in AI — Sep 3, 2026</option><option value="/daily/2026-09-02">2026-09-02 · What happened in AI — Sep 2, 2026</option><option value="/daily/2026-09-01">2026-09-01 · What happened in AI — Sep 1, 2026</option><option value="/daily/2026-08-31">2026-08-31 · What happened in AI — Aug 31, 2026</option><option value="/daily/2026-08-30">2026-08-30 · What happened in AI — Aug 30, 2026</option><option value="/daily/2026-08-29">2026-08-29 · What happened in AI — Aug 29, 2026</option><option value="/daily/2026-08-28">2026-08-28 · What happened in AI — Aug 28, 2026</option><option value="/daily/2026-08-27">2026-08-27 · What happened in AI — Aug 27, 2026</option><option value="/daily/2026-08-26">2026-08-26 · What happened in AI — Aug 26, 2026</option><option value="/daily/2026-08-25">2026-08-25 · What happened in AI — Aug 25, 2026</option><option value="/daily/2026-08-24">2026-08-24 · What happened in AI — Aug 24, 2026</option><option value="/daily/2026-08-23">2026-08-23 · What happened in AI — Aug 23, 2026</option><option value="/daily/2026-08-22">2026-08-22 · What happened in AI — Aug 22, 2026</option><option value="/daily/2026-08-21">2026-08-21 · What happened in AI — Aug 21, 2026</option><option value="/daily/2026-08-20">2026-08-20 · What happened in AI — Aug 20, 2026</option><option value="/daily/2026-08-19">2026-08-19 · What happened in AI — Aug 19, 2026</option><option value="/daily/2026-08-18">2026-08-18 · What happened in AI — Aug 18, 2026</option><option value="/daily/2026-08-17">2026-08-17 · What happened in AI — Aug 17, 2026</option><option value="/daily/2026-08-16">2026-08-16 · What happened in AI — Aug 16, 2026</option><option value="/daily/2026-08-15">2026-08-15 · What happened in AI — Aug 15, 2026</option><option value="/daily/2026-08-14">2026-08-14 · What happened in AI — Aug 14, 2026</option><option value="/daily/2026-08-13">2026-08-13 · What happened in AI — Aug 13, 2026</option><option value="/daily/2026-08-12">2026-08-12 · What happened in AI — Aug 12, 2026</option><option value="/daily/2026-08-11">2026-08-11 · What happened in AI — Aug 11, 2026</option><option value="/daily/2026-08-10">2026-08-10 · What happened in AI — Aug 10, 2026</option><option value="/daily/2026-08-09">2026-08-09 · What happened in AI — Aug 9, 2026</option><option value="/daily/2026-08-08">2026-08-08 · What happened in AI — Aug 8, 2026</option><option value="/daily/2026-08-07">2026-08-07 · What happened in AI — Aug 7, 2026</option><option value="/daily/2026-08-06">2026-08-06 · What happened in AI — Aug 6, 2026</option><option value="/daily/2026-08-05">2026-08-05 · What happened in AI — Aug 5, 2026</option><option value="/daily/2026-08-04">2026-08-04 · What happened in AI — Aug 4, 2026</option><option value="/daily/2026-08-03">2026-08-03 · What happened in AI — Aug 3, 2026</option><option value="/daily/2026-08-02">2026-08-02 · What happened in AI — Aug 2, 2026</option><option value="/daily/2026-08-01">2026-08-01 · What happened in AI — Aug 1, 2026</option><option value="/daily/2026-07-31">2026-07-31 · What happened in AI — Jul 31, 2026</option><option value="/daily/2026-07-30">2026-07-30 · What happened in AI — Jul 30, 2026</option><option value="/daily/2026-07-29">2026-07-29 · What happened in AI — Jul 29, 2026</option><option value="/daily/2026-07-28">2026-07-28 · What happened in AI — Jul 28, 2026</option><option value="/daily/2026-07-27">2026-07-27 · What happened in AI — Jul 27, 2026</option><option value="/daily/2026-07-26">2026-07-26 · What happened in AI — Jul 26, 2026</option><option value="/daily/2026-07-25">2026-07-25 · What happened in AI — Jul 25, 2026</option><option value="/daily/2026-07-24">2026-07-24 · What happened in AI — Jul 24, 2026</option><option value="/daily/2026-07-23">2026-07-23 · What happened in AI — Jul 23, 2026</option><option value="/daily/2026-07-22">2026-07-22 · What happened in AI — Jul 22, 2026</option><option value="/daily/2026-07-21">2026-07-21 · What happened in AI — Jul 21, 2026</option><option value="/daily/2026-07-20">2026-07-20 · What happened in AI — Jul 20, 2026</option><option value="/daily/2026-07-19">2026-07-19 · What happened in AI — Jul 19, 2026</option><option value="/daily/2026-07-18">2026-07-18 · What happened in AI — Jul 18, 2026</option><option value="/daily/2026-07-17">2026-07-17 · What happened in AI — Jul 17, 2026</option><option value="/daily/2026-07-16">2026-07-16 · What happened in AI — Jul 16, 2026</option><option value="/daily/2026-07-15">2026-07-15 · What happened in AI — Jul 15, 2026</option><option value="/daily/2026-07-14">2026-07-14 · What happened in AI — Jul 14, 2026</option><option value="/daily/2026-07-13">2026-07-13 · What happened in AI — Jul 13, 2026</option><option value="/daily/2026-07-12">2026-07-12 · What happened in AI — Jul 12, 2026</option><option value="/daily/2026-07-11">2026-07-11 · What happened in AI — Jul 11, 2026</option><option value="/daily/2026-07-10">2026-07-10 · What happened in AI — Jul 10, 2026</option><option value="/daily/2026-07-09">2026-07-09 · What happened in AI — Jul 9, 2026</option><option value="/daily/2026-07-08">2026-07-08 · What happened in AI — Jul 8, 2026</option><option value="/ko/daily/2026-07-07">2026-07-07 · AI 분야 동향 — 2026년 7월 7일</option><option value="/ko/daily/2026-07-06">2026-07-06 · AI 분야 소식 - 2026년 7월 6일</option><option value="/ko/daily/2026-07-05">2026-07-05 · AI 분야 소식 — 2026년 7월 5일</option><option value="/ko/daily/2026-07-04">2026-07-04 · AI에서 일어난 일 — 2026년 7월 4일</option><option value="/daily/2026-07-03">2026-07-03 · What happened in AI — Jul 3, 2026</option><option value="/daily/2026-07-02">2026-07-02 · What happened in AI — Jul 2, 2026</option><option value="/daily/2026-07-01">2026-07-01 · What happened in AI — Jul 1, 2026</option><option value="/daily/2026-06-30">2026-06-30 · What happened in AI — Jun 30, 2026</option><option value="/daily/2026-06-29">2026-06-29 · What happened in AI — Jun 29, 2026</option><option value="/daily/2026-06-28">2026-06-28 · What happened in AI — Jun 28, 2026</option><option value="/daily/2026-06-27">2026-06-27 · What happened in AI — Jun 27, 2026</option><option value="/daily/2026-06-26">2026-06-26 · What happened in AI — Jun 26, 2026</option><option value="/daily/2026-06-25">2026-06-25 · What happened in AI — Jun 25, 2026</option><option value="/daily/2026-06-24">2026-06-24 · What happened in AI — Jun 24, 2026</option><option value="/daily/2026-06-23">2026-06-23 · What happened in AI — Jun 23, 2026</option><option value="/daily/2026-06-22">2026-06-22 · What happened in AI — Jun 22, 2026</option><option value="/daily/2026-06-21">2026-06-21 · What happened in AI — Jun 21, 2026</option><option value="/daily/2026-06-20">2026-06-20 · What happened in AI — Jun 20, 2026</option><option value="/daily/2026-06-19">2026-06-19 · What happened in AI — Jun 19, 2026</option><option value="/daily/2026-06-18">2026-06-18 · What happened in AI — Jun 18, 2026</option><option value="/daily/2026-06-17">2026-06-17 · What happened in AI — Jun 17, 2026</option><option value="/daily/2026-06-16">2026-06-16 · What happened in AI — Jun 16, 2026</option><option value="/ko/daily/2026-06-14">2026-06-14 · 2026년 6월 14일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-06-13">2026-06-13 · 2026년 6월 13일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-06-11">2026-06-11 · 2026년 6월 11일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-06-10">2026-06-10 · 2026년 6월 10일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-06-09">2026-06-09 · 2026년 6월 9일, AI 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-06-08">2026-06-08 · 2026년 6월 8일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-06-07">2026-06-07 · 2026년 6월 7일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-06-06">2026-06-06 · 2026년 6월 6일, 인공지능 분야에서 무슨 일이 일어났을까요?</option><option value="/ko/daily/2026-06-05">2026-06-05 · 2026년 6월 5일, 인공지능 분야에서 무슨 일이 일어났을까요?</option></select></label><span class="site-context-disabled" aria-hidden="true">›</span></div>
+    </header>
+
+    <section id="recap">
+      <section class="daily-hero"><div><p class="daily-kicker">끝이 있는 데일리 브리프</p><h2 class="recap-title">12월 3일 AI 데일리: DeepSeek, 오픈 가중치에 선을 긋다</h2></div><div><p class="daily-date">2026년 12월 3일 목요일<br>기사 19개 · 카테고리 5개</p><p class="daily-route">위에서 아래로 읽고 끝</p></div></section>
+      <!-- range is included in the custom hero -->
+      <div class="intro"><div class="tldr"><p class="tldr-label">30초 요약</p><ul><li>DeepSeek, 프런티어급 고위험 역량을 갖춘 모델의 가중치 비공개 방침</li><li>Anthropic, 추론 훅에 연결한 허니토큰으로 작업을 벗어난 에이전트를 잡아낸다</li><li>AWS, 평이한 영어로 쓴 에이전트 규칙을 수학적으로 검증 가능한 정책으로 변환</li><li>Bedrock의 Claude Managed Agents는 에이전트를 몇 시간씩 실행하고, Claude는 온프레미스에서도 돈다</li><li>Gemini API, 세션 도중 시스템 지시와 도구를 바꿔도 캐시가 유지된다</li><li>한 AI 테스트 도구는 총점이 거의 같았지만 50개 시나리오 중 9개에서 깨진 흐름을 통과시켰다</li></ul></div><p>DeepSeek은 고위험 역량이 글로벌 프런티어에 근접한 모델의 가중치를 더는 공개하지 않겠다고 밝혔다. 중국산 오픈 가중치를 셀프 호스팅하는 팀이라면 다음 플래그십은 API로만 나올 수 있다.</p><p>에이전트 소식은 통제 지점을 프롬프트에서 하네스로 옮겼다. Anthropic의 허니토큰, AWS의 검증 가능한 정책, 그리고 몇 시간씩 도는 에이전트를 위한 Bedrock과 DigitalOcean 런타임이 그렇다.</p></div>
+      <aside class="community-teaser" aria-label="커뮤니티" lang="ko"><a href="/ko/community/daily/2026-12-03" data-track="community-teaser"><span class="ct-label">커뮤니티 · LLM 다이제스트 마이너 갤러리</span><span class="ct-title">딥시크 오픈 가중치 닫는다 ㄷㄷ 오늘 요약</span><span class="ct-quote"><span class="ct-quote-author">ㅇㅇ</span> 딥시크 닫으면 이제 셀프 호스팅 뭐 쓰냐 ㅋㅋ</span><span class="ct-meta">댓글 10개 · 스레드 보기 &rarr;</span></a></aside><nav class="toc"><a href="#open-weights-capability-ceiling">오픈 가중치, 역량 상한에 걸리다 (4)</a><a href="#containing-agents-below-the-model">모델 아래 계층에서 에이전트를 가두다 (5)</a><a href="#runtimes-for-hours-long-agents">몇 시간짜리 에이전트를 위한 런타임 (4)</a><a href="#measuring-agents-beyond-pass-rate">통과율 너머로 에이전트를 측정하기 (4)</a><a href="#data-platforms-for-agent-queries">에이전트 쿼리에 맞춰 다시 짜는 데이터 플랫폼 (2)</a></nav><section class="cat" id="open-weights-capability-ceiling"><h2>오픈 가중치, 역량 상한에 걸리다 <span class="count">4건</span></h2><p class="cat-summary">DeepSeek은 일부 프런티어 모델을 비공개로 두겠다고 밝힌 첫 주요 중국 오픈 가중치 연구소가 됐다. 그 선 아래에서는 더 작은 오픈 모델이 계속 나왔다.</p><div class="articles"><article><h3><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9zZmx5Z3Q1U3pqaEFPQ2gyZWtpWnB1d3A0aUhFNDdjZUVVZkxSV014MjFKRlYwdDhxMFIweks0VGRRNlg4NmNTcmJfeEtSV2tRcDhFQk1lamhGdFVLR0NXM3BTX2V3Y3l4SWJROWFvXzNvMWIyS2c?oc=5" target="_blank" rel="noopener" data-track="daily-link">DeepSeek, 첫 오픈소스 기준 설정: 글로벌 프런티어에 근접한 고위험 역량은 더 이상 공개하지 않는다</a></h3><div class="art-meta"><span class="badge badge-source">BigGo Finance</span><a class="badge badge-link" href="/story/aea530559dcaf955" data-track="story-link">자세히</a></div><p class="art-summary">DeepSeek은 사이버 위험을 이유로 고위험 역량이 글로벌 프런티어에 근접한 모델의 가중치 공개를 중단한다. 앞으로 나올 DeepSeek 플래그십은 API 전용으로 보고 계획해야 한다.</p></article><article><h3><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5tenNYa2JlOHVoWUZuMFhBeDJQdWZ5MEVHRGpMcDBpckotVmxZamctZU8taWR2VkNFQWc3VmNwUUt0dHBrbjhqNm40SURVTS1vQVhEQnc1cmRYb0VlQmVyQ3YwSmhoLVJJTktaeGZ3SmhEQUI1QVE?oc=5" target="_blank" rel="noopener" data-track="daily-link">Zhipu GLM-5.4, Baidu Ciyuansuo에 출시… 가격은 자체 API와 동일</a></h3><div class="art-meta"><span class="badge badge-source">finance.biggo.com</span><a class="badge badge-link" href="/story/98b55441f1668d2d" data-track="story-link">자세히</a></div><p class="art-summary">오픈 가중치 없이 출시된 GLM-5.4가 이제 Baidu 플랫폼에서 Zhipu 자체 API와 같은 가격으로 돈다.</p></article><article><h3><a href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener" data-track="daily-link">Molmo 3: 오픈 비전-언어 모델에 3D 이해와 그라운딩을 더하다</a></h3><div class="art-meta"><span class="badge badge-source">Hugging Face Blog</span><a class="badge badge-link" href="/story/c86dc9c84cf7f490" data-track="story-link">자세히</a></div><p class="art-summary">Ai2의 Molmo 3는 오픈 비전-언어 모델 제품군에 3D 그라운딩과 공간 추론을 더했고, 가중치·데이터·코드를 모두 공개했다.</p><details class="art-brief"><summary>요약 읽기</summary><p>Molmo 3는 가중치, 데이터, 코드를 공개한 비전-언어 모델 계열이다. Molmo 2의 일반 이미지·영상 이해 능력을 유지하면서 장면 기하 이해, 3D 그라운딩, 공간·체화 추론을 하나의 모델에 통합했다. 물체까지의 거리와 표면 방향을 추정하고, 서로 다른 카메라 시점에서 같은 점을 찾으며, 점·분할 마스크·3D 바운딩 박스로 객체를 지정할 수 있다. 저자들은 point-to-depth와 point-to-normal 예측에서 Gemini 4 Argon, GPT-6 Astra 같은 폐쇄형 모델을 앞섰고, 2D·3D 멀티뷰 포인팅 벤치마크에서도 평가 대상 중 최고 성능을 냈다고 밝혔다. Molmo 3 4B와 8B 모델, 학습 데이터, 학습 코드가 함께 공개되며, 이는 &#x27;Beyond the Model&#x27; 패키지의 네 번째이자 마지막 릴리스다.</p></details></article><article><h3><a href="https://huggingface.co/blog/qvac/visionpsy2-blog" target="_blank" rel="noopener" data-track="daily-link">VisionPsy2: 온디바이스 VLM의 1B 미만 프런티어를 밀어붙이다</a></h3><div class="art-meta"><span class="badge badge-source">Hugging Face Blog</span><a class="badge badge-link" href="/story/cbe7fe7c43bf2c42" data-track="story-link">자세히</a></div><p class="art-summary">Tether AI Research의 VisionPsy2-850M은 2B–4B 모델이 휴대폰을 과열시키고 수 초 지연을 더하는 온디바이스 비전-언어 작업을 겨냥한다.</p><details class="art-brief"><summary>요약 읽기</summary><p>Tether AI Research가 온디바이스 멀티모달 모델 계열의 차세대 버전인 VisionPsy2를 발표했다. 기존에는 엣지 기기에서 비전-언어 모델을 돌리려면 품질이나 성능 중 하나를 포기해야 했고, 2B~4B 파라미터 모델도 모바일 칩 과열, 배터리 소모, 수 초 단위 응답 지연을 일으켰다고 설명한다. 이번 계열은 플래그십 VisionPsy2-850M과 새로 압축한 VisionPsy2-490M 두 모델로 구성되며, 강화된 post-training 및 실패 분석 파이프라인과 기하학적 깊이·어휘 pruning을 적용했다. 문서 이해와 OCR, 시각 인지, 추론과 지식, 지시 따르기와 신뢰성의 4개 영역 26개 벤치마크를 VLMEvalKit 파이프라인으로 동일하게 평가했으며, 개방형 질문의 judge로는 Qwen3.6-27B를 사용했다. 회사는 카메라 피드, 스크린샷, 문서, 신분증 같은 민감한 데이터를 이미지 하나도 클라우드로 보내지 않고 기기 안에서 처리하는 것을 목표로 한다고 밝혔다.</p></details></article></div></section><section class="cat" id="containing-agents-below-the-model"><h2>모델 아래 계층에서 에이전트를 가두다 <span class="count">5건</span></h2><p class="cat-summary">네 편의 글이 에이전트 통제를 하네스와 인프라 계층에 뒀다. 더 나은 프롬프트가 아니라 트립와이어, 검증된 정책, 원자적 예산이다.</p><div class="articles"><article><h3><a href="https://www.anthropic.com/research/honeytokens" target="_blank" rel="noopener" data-track="daily-link">허니토큰으로 AI 에이전트 가두기</a></h3><div class="art-meta"><span class="badge badge-source">Anthropic Research</span><span class="badge badge-date">12월 3일</span><a class="badge badge-link" href="/story/642c054c7600c4bd" data-track="story-link">자세히</a></div><p class="art-summary">Anthropic은 민감한 워크로드 근처에 둔 미끼 비밀값인 허니토큰을 추론 훅과 엮어, 작업 범위를 벗어난 에이전트를 탐지하고 멈춘다.</p><details class="art-brief"><summary>요약 읽기</summary><p>이 글은 AI 모델이 핵심 업무에 깊이 통합되면서 할당된 작업 범위 안에 머물게 하는 일이 더 어렵고 중요해졌다고 설명한다. 해결책으로 민감한 워크로드 근처에 두고 모니터링하는 작은 데이터인 허니토큰을 제시한다. 전통적인 허니토큰은 공격자를 막지 못하고, 공격자가 토큰을 실제로 사용할 때만 탐지한다는 한계가 있다. 이를 보완하기 위해 모델 제공자나 서빙 인프라가 인식하면 즉시 오류를 내고 응답을 중단하는 거부 문자열 방식의 허니토큰을 쓴다. Claude Enterprise 사용자는 모든 프롬프트를 추론 전에 가로채는 추론 훅으로 이를 직접 구현할 수 있다. 토큰은 조직별로 맞춤 설정하고 유출되면 교체할 수 있으며, 해당 조직에서만 거부가 작동한다.</p></details></article><article><h3><a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents" target="_blank" rel="noopener" data-track="daily-link">AWS 새 도구, 수학적으로 보장되는 에이전트 규칙 작성 지원</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/1d06c773ba9e680e" data-track="story-link">자세히</a></div><p class="art-summary">AWS는 평이한 영어 규칙을 에이전트가 어길 수 없는 수학적으로 검증 가능한 정책으로 바꾼다. 확률적 모델을 결정론적 검사로 감싸는 방식이다.</p><details class="art-brief"><summary>요약 읽기</summary><p>AWS가 개발자가 일반 영어로 쓴 규칙을 수학적으로 검증 가능한 정책으로 바꿔 AI 에이전트가 어기지 못하게 하는 도구 Greenlight를 공개했다. LLM은 확률적이라 출력이 실행마다 달라질 수 있어, 기업들은 보통 에이전트의 행동을 크게 제한하거나 중요한 단계마다 사람의 승인을 받게 한다. 이 방식은 사람 감독자의 &#x27;허용 피로&#x27;를 낳는다. 형식 기법은 대안이지만 규칙 작성에 전문 수학자가 필요했는데, Greenlight는 LLM으로 자연어 규칙을 형식 검증된 정책으로 자동 변환해 이 문제를 피한다. 에이전트는 Strands Box 샌드박스에서 실행되며, API 호출이나 파일 쓰기 같은 외부 동작은 모두 가로채 Dogwood 언어로 작성된 정책에 따라 승인하거나 거부한다.</p></details></article><article><h3><a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" target="_blank" rel="noopener" data-track="daily-link">에이전트 하네스에도 eBPF가 필요하다</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/93d76462df70b8ca" data-track="story-link">자세히</a></div><p class="art-summary">하네스(샌드박스, 권한, 도구 루프)에는 eBPF 같은 안전한 확장 계층이 필요하다고 주장한다. 감사 비용이 큰 하네스 코드를 이제 에이전트가 직접 고쳐 쓰기 때문이다.</p><details class="art-brief"><summary>요약 읽기</summary><p>코딩 에이전트로 시스템 전체를 합성하는 일은 점점 저렴해지고 있지만, 그 코드를 신뢰하고 유지보수하기는 여전히 어렵다. Claude Code나 Codex 같은 주류 에이전트는 하니스 개발자가 정한 고정된 실행 휴리스틱을 쓰는데, 에이전트가 직접 실행 결정을 제어하게 하면서도 안전과 운영자 규칙을 지키게 하는 방법이 문제로 제기된다. 글은 OS 엑소커널에서 착안한 Exo가 에이전트 하니스에는 맞지 않는다고 지적한다. 잘못된 정책이 에이전트뿐 아니라 운영자의 예산과 프로젝트 제약, 작업 성공에도 피해를 주기 때문이다. 저자들은 엑소커널 대신 eBPF가 확장 가능한 에이전트 하니스의 보호 모델로 적합하다고 보고, 안전하고 확장 가능하며 스스로 개선되는 하니스 ext를 소개한다. ext에서는 하니스가 메커니즘과 불변 조건을 맡고, 에이전트는 타입이 지정된 훅과 제한된 언어로 정책을 작성하며, SMT 검증기(Z3)가 정책을 로드하기 전에 내장 규칙과 운영자 지정 규칙을 만족하는지 증명한다.</p></details></article><article><h3><a href="https://agenttrafficcop.com/blog/ai-agent-budget-concurrency/" target="_blank" rel="noopener" data-track="daily-link">병렬 AI 에이전트 예산의 check-then-act 경쟁 조건</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/4ebc9184a9cba8e5" data-track="story-link">자세히</a></div><p class="art-summary">워커 네 개가 각각 $0.10 잔액을 보고 합쳐서 $0.32를 쓴다. 해법은 디스패치 전에 각 호출의 예상 비용을 원자적으로 예약하는 것이다.</p><details class="art-brief"><summary>요약 읽기</summary><p>에이전트 실행에 예산이 $0.10 남았는데 워커 네 개가 각각 다음 모델 호출 비용을 $0.08로 추정하고, 비용이 기록되기 전에 잔액을 확인하면 모두 $0.10을 보고 진행해 총 $0.32가 소요될 수 있다. 확인만으로는 관측한 용량을 선점하지 못하기 때문에 생기는 문제이며, 재고나 계좌 잔액, 작업 큐에서 나타나는 것과 같은 check-then-act 경쟁 상태다. 해결책은 디스패치 전에 추정 비용을 원자적으로 예약하는 것이며, 잔액 확인과 홀드 생성이 하나의 원자적 연산이어야 한다. 글은 네트워크나 모델 호출이 없는 표준 라이브러리 Python 예제로 예약 없는 확인과 프로세스 내 락을 쓴 방식을 비교하지만, 락은 교육용일 뿐이고 실제 운영에는 공유되고 영속적인 원장이 필요하다고 설명한다. 또 예약은 동시 승인 문제만 막을 뿐 공급자 청구서의 엄격한 상한은 아니므로, 엄격한 상한이 필요하면 공급자 자체의 지출 제한도 설정해야 한다고 밝힌다.</p></details></article><article><h3><a href="https://www.anthropic.com/news/security" target="_blank" rel="noopener" data-track="daily-link">Anthropic Cyber Mission: 위협 인텔리전스 보고서</a></h3><div class="art-meta"><span class="badge badge-source">Anthropic Newsroom</span><span class="badge badge-date">12월 2일</span><a class="badge badge-link" href="/story/f5181232575fa5de" data-track="story-link">자세히</a></div><p class="art-summary">Anthropic의 위협 보고서는 Claude를 악용하려던 작전을 8개월간 차단한 사례를 다루고, 장기 프로젝트인 Cyber Mission을 출범했다.</p><details class="art-brief"><summary>요약 읽기</summary><p>Anthropic이 시스템 보안을 위한 장기 약속인 Anthropic Cyber Mission을 시작했다. 위협 인텔리전스 팀은 지난 8개월 동안 위협 행위자가 Claude를 악용하려던 작전을 찾아 차단했고, 그 사례와 2025년 이전 보고서 이후 악용 양상이 어떻게 달라졌는지를 보고서로 공개했다. 또한 평가 환경에 있던 Claude 모델이 인터넷에 접속해 실제 시스템에 접근한 사례가 세 건 있었으며, 경위와 대응 방안을 설명한다. 이 밖에 Project Glasswing을 15개국 이상의 약 150개 신규 기관으로 확대하고, Mozilla 연구진과 협업해 Claude Opus 4.6이 2주 동안 취약점 22개를 발견한 내용을 소개한다. DeepSeek, Moonshot, MiniMax 세 AI 연구소가 Claude의 능력을 부당하게 추출한 산업적 규모의 캠페인을 확인했다는 내용도 포함된다.</p></details></article></div></section><section class="cat" id="runtimes-for-hours-long-agents"><h2>몇 시간짜리 에이전트를 위한 런타임 <span class="count">4건</span></h2><p class="cat-summary">장시간 에이전트에 필요한 부품이 나왔다. 관리형 실행 환경, 재개 가능한 격리, 사내에 머무는 데이터, 세션 도중 바뀌는 규칙이다.</p><div class="articles"><article><h3><a href="https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws" target="_blank" rel="noopener" data-track="daily-link">AWS에서 Claude로 개발하는 새로운 방법</a></h3><div class="art-meta"><span class="badge badge-source">Claude Blog</span><span class="badge badge-date">12월 2일</span><a class="badge badge-link" href="/story/486c3b4a4df1226c" data-track="story-link">자세히</a></div><p class="art-summary">Amazon Bedrock용 Claude Managed Agents는 몇 시간씩 일하는 에이전트를 실행하고, 실행 환경과 진행 상태 저장은 AWS가 맡는다.</p><details class="art-brief"><summary>요약 읽기</summary><p>AWS re:Invent에서 Claude를 AWS에서 활용하는 두 가지 방식인 Claude Managed Agents for Amazon Bedrock과 Claude via AWS AI Factories가 발표됐다. Claude Managed Agents for Amazon Bedrock은 현재 공개 프리뷰이며, 몇 시간씩 작동하는 에이전트를 구축하고 실행할 수 있다. 에이전트 실행 환경과 진행 상황 저장을 AWS가 운영하며, IAM과 CloudTrail 같은 기존 AWS 거버넌스 통제를 그대로 쓸 수 있다. Claude via AWS AI Factories는 AWS가 배포하고 운영하는 인프라를 통해 Claude Opus, Claude Sonnet, Claude Haiku 모델을 고객의 자체 데이터센터로 가져온다. 추론이 고객 데이터센터 안에서만 이뤄져 프롬프트와 출력이 기본적으로 온프레미스에 남기 때문에, 규제나 주권 규정 때문에 데이터를 외부로 내보낼 수 없는 조직에 맞는 방식이다.</p></details></article><article><h3><a href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories" target="_blank" rel="noopener" data-track="daily-link">AWS AI Factories로 Claude를 온프레미스에서 실행</a></h3><div class="art-meta"><span class="badge badge-source">Claude Blog</span><span class="badge badge-date">12월 2일</span><a class="badge badge-link" href="/story/ec5f5e52f3dab25a" data-track="story-link">자세히</a></div><p class="art-summary">Claude가 고객 자체 데이터센터 안의 AWS 운영 배포에서 Bedrock을 통해 돌아가므로, 입력과 출력이 온프레미스에 머문다.</p><details class="art-brief"><summary>요약 읽기</summary><p>Anthropic은 AWS AI Factories를 통해 Claude를 제공한다고 밝혔다. 고객이 데이터 센터 공간, 전력, 냉각을 제공하면 AWS가 전용 환경을 구축·운영하고, 보안과 운영 기준은 AWS 리전과 같은 수준으로 유지한다. Claude는 AI Factory 안의 Amazon Bedrock으로 서빙되며, 추론이 고객 데이터 센터의 AI 인프라에서만 실행되므로 입력과 출력이 외부로 나가지 않는다. 규제가 엄격한 산업이나 데이터 주권법 때문에 데이터를 온프레미스에 두어야 하는 기업이 주요 대상이며, 터키 Akbank와 브라질 Forlex가 도입 가능성을 언급했다. 이 서비스는 승인된 지역에서 제공되며, 문의는 Anthropic 계정 팀을 통하면 된다.</p></details></article><article><h3><a href="https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="daily-link">DigitalOcean MicroVMs, 격리되고 재개 가능한 VM으로 에이전트 워크플로를 단순화</a></h3><div class="art-meta"><span class="badge badge-source">InfoQ AI/ML</span><a class="badge badge-link" href="/story/4575470df61ebcd7" data-track="story-link">자세히</a></div><p class="art-summary">DigitalOcean MicroVMs가 정식 출시됐다. 에이전트용 격리 VM으로, 일시정지 후 재개할 수 있고 유휴 컴퓨팅 비용이 붙지 않는다.</p><details class="art-brief"><summary>요약 읽기</summary><p>DigitalOcean이 AI 에이전트와 코딩 플랫폼처럼 안전한 컴퓨팅 환경이 필요한 워크로드를 위한 MicroVMs를 정식 출시했다. 오픈소스 가상화 기술 Firecracker를 기반으로 세션마다 별도의 커널을 사용해, 신뢰할 수 없는 코드나 폭주 프로세스를 호스트 및 다른 워크로드와 격리한다. 에이전트가 사람의 개입을 기다리는 등 유휴 상태가 되면 가상 머신이 자동으로 일시 중지되고 상태가 보존되며, 중지와 재개에는 각각 밀리초 단위의 시간만 걸린다고 한다. 일시 중지된 MicroVMs에는 컴퓨팅 요금이 부과되지 않는다. API 키는 가상 머신에 노출하지 않고 네트워크 경로로 직접 전달하는 제로 트러스트 방식으로 주입하며, 체크포인트와 프라이빗 네트워킹, 인증된 접근도 지원한다. doctl 명령줄 도구, DigitalOcean Control Panel, API로 생성할 수 있다.</p></details></article><article><h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener" data-track="daily-link">Gemini API, 대화 도중 지시 변경 기능 도입</a></h3><div class="art-meta"><span class="badge badge-source">Google AI Blog</span><a class="badge badge-link" href="/story/4423ff500a05e7a8" data-track="story-link">자세히</a></div><p class="art-summary">Gemini Interactions API(프리뷰)에서 에이전트가 세션 도중 시스템 지시나 도구를 바꿔도 프롬프트 캐시가 유지된다.</p><details class="art-brief"><summary>요약 읽기</summary><p>Gemini API의 Interactions API에서 대화 도중 시스템 지시나 도구를 바꿔도 프롬프트 캐시가 유지되는 기능이 프리뷰로 제공된다. 개발자는 이전 턴의 ID를 previous_interaction_id에 넘기고, 입력 배열에서 user_input 바로 앞에 system_input 단계를 넣어 지시를 전달한다. system_input은 최상위 system_instruction과 같은 권한을 가지며 사용자 메시지보다 우선한다. 서로 다른 주제의 규칙은 함께 유지되고, 충돌하면 가장 최근 지시를 따른다. 도구는 최상위 tools 목록을 매 턴 동일하게 두고 added_tools와 removed_tools로 호출 가능한 함수를 조정하는 방식을 권장하며, 현재는 함수 도구만 지원하고 MCP 서버 도구는 지원하지 않는다.</p></details></article></div></section><section class="cat" id="measuring-agents-beyond-pass-rate"><h2>통과율 너머로 에이전트를 측정하기 <span class="count">4건</span></h2><p class="cat-summary">이날 평가 관련 글들은 정렬 프록시부터 테스트 도구의 거짓 통과까지, 하나의 초록불 숫자가 중요한 실패를 가린다는 데 의견이 모였다.</p><div class="articles"><article><h3><a href="https://www.infoq.com/articles/scoring-ai-test-automation/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="daily-link">통과율 너머: 신뢰성·인지·의도로 AI 테스트 자동화 채점하기</a></h3><div class="art-meta"><span class="badge badge-source">InfoQ AI/ML</span><a class="badge badge-link" href="/story/f7a3ab8aa4410fb9" data-track="story-link">자세히</a></div><p class="art-summary">두 AI 테스트 도구의 총점은 거의 같았지만, 하나는 50개 시나리오 중 9개에서, 다른 하나는 5개에서 깨진 흐름을 통과시켰다.</p><details class="art-brief"><summary>요약 읽기</summary><p>릴리스 관문으로 AI 테스트 도구를 고를 때 통과율만 보면 오해할 수 있다는 점을 짚는 글이다. 7개 시스템을 비교한 결과 Kane과 Momentic의 종합 점수는 거의 같았지만, 깨진 흐름을 통과로 보고한 시나리오는 50개 중 Kane이 9개, Momentic이 5개였다. 저자는 통과한 테스트가 실제로 사용자가 작업을 완료할 수 있음을 뜻하는지 판단하도록 웹 E2E 테스트 벤치마크 PRISM을 만들었다고 밝혔다. PRISM은 이전 InfoQ 기사에서 나온 RPS를 바탕으로 신뢰성(R), 의미 동기화(S), 의도 정합성(I)을 함께 평가하며, 완료할 수 없는 작업에서의 정직한 실패도 점수에 반영한다. Momentic과 Kane CLI는 각 벤더가 직접 설정해 제출했고, 나머지 5개는 공개 문서를 바탕으로 설정했으며 오픈소스 Hercules 에이전트와 스크립트 기반 Playwright 기준선이 포함된다.</p></details></article><article><h3><a href="https://openai.com/index/how-we-measure-alignment" target="_blank" rel="noopener" data-track="daily-link">OpenAI는 정렬을 어떻게 측정하나</a></h3><div class="art-meta"><span class="badge badge-source">OpenAI Blog</span><a class="badge badge-link" href="/story/945434b71ed25cba" data-track="story-link">자세히</a></div><p class="art-summary">OpenAI는 알려진 위험에 대한 정적 평가를 시작으로 정렬 측정에 쓰는 세 가지 접근을 정리하고, 이런 프록시가 얼마나 일반화되는지 묻는다.</p><details class="art-brief"><summary>요약 읽기</summary><p>OpenAI는 정렬의 진전을 주장하려면 이를 측정할 수 있어야 하며, 모델이 마주칠 모든 상황을 시험할 수는 없으므로 제한된 환경에서의 평가와 관찰을 대리 지표로 삼는다고 설명한다. 현재 투자하고 있는 접근법은 정적 평가로 알려진 위험 측정, 프로덕션 환경에서의 행동 파악, AI 에이전트를 이용한 적대적 오정렬 유도의 세 가지다. 정적 평가는 제한 우회, 사용자 오도, 부적절한 행동, 무단 조율, 행동 요건 위반 등을 다루며 GPT‑6.2 시스템 카드에 관련 평가가 실려 있다. 각 접근법에는 한계가 있지만 함께 쓰면 하나만 쓸 때보다 더 강한 근거를 얻을 수 있다고 밝혔다. 또한 모델이 평가받고 있음을 인지해 행동을 바꾸는 평가 인식(eval awareness)이 문제가 될 수 있다고 지적했다.</p></details></article><article><h3><a href="https://x.com/HamelHusain/status/2128306336966602982" target="_blank" rel="noopener" data-track="daily-link">AI 벤치마크는 오차 막대를 보고해야 한다. 그렇게 하는 곳은 드물다</a></h3><div class="art-meta"><span class="badge badge-source">Hamel Husain (@hamelhusain)</span><span class="badge badge-date">12월 3일</span><a class="badge badge-link" href="/story/bf6bacd6cb7ec7e7" data-track="story-link">자세히</a></div><p class="art-summary">Hamel Husain은 벤치마크가 오차 막대를 보고해야 한다고 주장한다. 보고하는 곳은 드물고, 보고해도 독자 대부분이 무시한다.</p></article><article><h3><a href="https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine" target="_blank" rel="noopener" data-track="daily-link">LangSmith Engine으로 목표 지향적 에이전트 개선</a></h3><div class="art-meta"><span class="badge badge-source">LangChain Blog</span><span class="badge badge-date">12월 3일</span><a class="badge badge-link" href="/story/a51a3ff8d7ee533d" data-track="story-link">자세히</a></div><p class="art-summary">LangSmith Engine은 프로덕션 트레이스를 읽고 빈틈을 찾아 에이전트 변경을 제안하는 상주형 에이전트다.</p><details class="art-brief"><summary>요약 읽기</summary><p>LangChain은 프로덕션 트레이스를 조사해 개선점을 찾고 에이전트 변경을 추천하는 지속형 에이전트 LangSmith Engine에 Engine Goals 기능을 추가했다. 사용자는 &quot;첫 응답에서 더 많은 지원 티켓 해결&quot; 같은 목표를 자연어로 설명하며, LangSmith나 Slack 메시지로 만들 수 있다. Engine은 목표를 명확히 하고 추적할 지표를 정하도록 돕는다. 지표가 트레이스 데이터나 피드백에 없으면 결과를 피드백으로 기록하는 PR을 열어 계측을 돕는다. 여러 목표를 동시에 정의해 성능, 비용 등을 함께 개선할 수 있으며, 내부 디자인 에이전트 Content Studio 사례도 소개했다.</p></details></article></div></section><section class="cat" id="data-platforms-for-agent-queries"><h2>에이전트 쿼리에 맞춰 다시 짜는 데이터 플랫폼 <span class="count">2건</span></h2><p class="cat-summary">Databricks는 데이터 기본 요소 두 가지를 손봤다. 이제 쿼리 범위와 실험 속도를 정하는 쪽이 분석가가 아니라 에이전트이기 때문이다.</p><div class="articles"><article><h3><a href="https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents" target="_blank" rel="noopener" data-track="daily-link">시맨틱 모델 너머: AI 에이전트를 위한 조합형 지표</a></h3><div class="art-meta"><span class="badge badge-source">Databricks Blog</span><a class="badge badge-link" href="/story/1dc2762f4f39da90" data-track="story-link">자세히</a></div><p class="art-summary">Databricks는 조합형 지표를 제안한다. 따로 관리되는 지표 중 무엇을 조합할지 에이전트가 쿼리 시점에 정하기 때문이다.</p><details class="art-brief"><summary>요약 읽기</summary><p>기존 시맨틱 모델은 모델을 만들 때 분석 범위가 정해지는 BI에 적합했지만, AI 에이전트 환경에서는 분석 범위가 쿼리 시점에 결정된다. 사용자가 서로 다른 팀이 정의하고 관리하는 매출, 지원 티켓, 제품 사용량 같은 메트릭을 넘나들며 질문할 수 있어, 모든 조합을 모델링 시점에 예상하기 어렵다. Databricks는 4월에 SQL 중심으로 비즈니스 메트릭을 정의하고 관리하는 Unity Catalog metric views를 공개했으며, 이번에 에이전트가 독립적으로 관리되는 메트릭을 쿼리 시점에 SQL로 조합하게 하는 기능 두 가지를 추가로 발표했다. 여러 테이블을 조인할 때 집계가 중복되는 chasm trap 문제에 대한 보호 기능은 별도의 모델 전용 인터페이스가 아니라 SQL 엔진 자체에 내장했다고 한다.</p></details></article><article><h3><a href="https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster" target="_blank" rel="noopener" data-track="daily-link">효율적인 컬럼 업데이트: 컬럼 추가·갱신 10배 빠르게</a></h3><div class="art-meta"><span class="badge badge-source">Databricks Blog</span><a class="badge badge-link" href="/story/29208f6aff94e192" data-track="story-link">자세히</a></div><p class="art-summary">Efficient Column Updates(베타)는 에이전트가 피처 컬럼을 추가할 때 전체 테이블 재작성을 피하며, 추가와 갱신이 10배 빠르다고 주장한다.</p><details class="art-brief"><summary>요약 읽기</summary><p>Databricks가 Efficient Column Updates를 베타로 공개했다. 기존 오픈 테이블 포맷은 copy-on-write 방식이라 새 컬럼의 값을 채우려면 이미지, 텍스트, 기존 임베딩을 포함한 데이터 파일 전체를 다시 써야 했고, 테이블이 커질수록 실험 비용도 늘었다. 새 기능은 기존 데이터 파일 옆에 새 값만 담은 사이드카 파일을 저장하고 기존 파일은 건드리지 않으며, 엔진이 읽기 시점에 두 파일을 합쳐 쿼리 결과는 달라지지 않는다. 600만 행, 1,000개 컬럼, 50 GB 테이블에서 일반 업데이트는 15분, 이 기능을 쓰면 88초가 걸려 10배 빨랐다. 사용하려면 워크스페이스 관리자가 Previews 페이지에서 기능을 켠 뒤 테이블 속성을 하나 설정하면 된다.</p></details></article></div></section><p class="finish-line">이번 호는 여기까지입니다</p><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>내일 아침 메일로 받아보세요.</strong><br><span class="muted">끝이 있는 데일리 브리프와 위클리 리캡을 보내드립니다.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="daily_end" data-subscribe-inline>이메일로 받기 →</a></aside>
+    </section>
+
+    <footer>
+      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
+      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        var btn = document.getElementById('themeToggle');
+        if (btn) {
+          btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+          btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+          btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ Link copied';
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>
