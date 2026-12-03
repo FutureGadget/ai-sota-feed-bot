@@ -9,6 +9,11 @@
   "brief_source": "eacbce70b3257ef1",
   "written_at": "2026-12-02T19:12:55.186267+00:00"
  },
+ "34db84aa2f72e719": {
+  "brief": "Agni 是一款可在終端機與 macOS 上使用的程式開發代理，可用來探索程式碼庫、進行修改，或研究代理如何從提示詞產出修補。桌面版將對話與由 px0 驅動的檔案樹和 Git diff 並排顯示，且桌面版與 CLI 共用同一套 harness。使用者需在 .env.local 設定相容 OpenAI 的 Chat Completions 端點 AGNI_LLM_URL 與 AGNI_LLM_KEY，並使用支援函式呼叫的模型。文中指出，早期 Agni harness 搭配 GLM-5.2 在 Harbor 0.24.0 的 SWE-bench Verified 上，500 個任務解決了 351 個（70.2%），維護者回報的 API 花費約 165 美元，平均每個任務約 0.33 美元。專案另提供不需供應商帳號、以本機 HTTP 伺服器執行的分段串流整合測試，可用來追蹤代理迴圈。",
+  "brief_source": "a3549129b4f3e795",
+  "written_at": "2026-12-03T16:10:02.887017+00:00"
+ },
  "37c691023a63f570": {
   "brief": "MergeSeal 為 AI 程式碼代理的每次變更產生簽章收據，記錄執行了哪些檢查、哪些通過，以及對應的確切程式碼；只要改動一行，簽章就會失效。驗證可在離線狀態下於 0.5 毫秒內完成，不會上傳原始碼、提示詞、diff 或宣告值。預設以 MERGESEAL_KEY 簽署，過程不開啟 socket；選用的無金鑰簽署僅限 GitHub Actions，會透過 OIDC token 與 Sigstore Fulcio 取得短期憑證，並在本機檢查憑證鏈、SAN 與簽章。CLI 需要 Node.js 22 或更新版本，可用 npx mergeseal 執行，離線驗證器 mergeseal-portable 則以 cargo install 安裝；線上展示僅為離線測試預覽，示範金鑰並非正式憑證。",
   "brief_source": "70b34715a7138367",
@@ -23,6 +28,11 @@
   "brief": "本文訪談 Canva 的 AI 研究負責人 Stef Corazza，探討這家設計平台如何因應 AI 時代的競爭。Canva 去年成立內部研究實驗室，並推出兩款新模型：負責規劃與生成圖像的 Craft，以及負責編輯設計的 Brush，同時持續進行使用者回饋評估，並透過 MCP 將旗下 AI 產品連接到 AI 助理。Canva 2025 年底有 2.6 億月活躍使用者，目前估值約 330 億美元，但面臨前沿實驗室的競爭壓力。Craft 上線時在 DesignArena 圖像排行榜名列第四，如今降至第 12 名，不過每張圖像成本為 3 美分，低於 OpenAI 領先的圖像模型（0.053 美元）與 Microsoft 的 MAI-Image-2.7（0.035 美元）。",
   "brief_source": "995a9ae5ca10bce9",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
+ },
+ "3ab41854096440bb": {
+  "brief": "文章主張「苦澀的教訓」如今也適用於代理 harness：主流 harness 在模型看到任務之前，就已預先固定提示詞、工具組、逾時設定與壓縮記憶的門檻，這對較弱的模型是助力，對前沿模型卻成為束縛。作者提出通用 harness Freehand，核心規則是只給模型 shell、自己的記憶與計量器，其餘決策由模型自行決定。在五個領域、三個前沿模型家族的測試中，Freehand 在全部 11 項設定都勝過 Codex、Claude Code 與 Gemini CLI 等第一方 harness，平均高出 5.1 分，成本低 49%，平均速度也最快；其他 harness 在對照重跑中耗時多出 17–62%。不過在較低階模型上，第一方 harness 仍領先 Freehand 5.1 至 6.7 分，而在前沿模型上則是 Freehand 領先 2.5 至 7.6 分。",
+  "brief_source": "b1e6eef704bfa508",
+  "written_at": "2026-12-03T16:10:02.887017+00:00"
  },
  "3fae9eb3c3040db1": {
   "brief": "NVIDIA 開放模型與軟體副總裁 Kari Briski 在 GTC Washington, D.C. 的專題演講中表示，軟體開發正經歷根本轉變，軟體已能針對目標進行推理與行動，因此組織必須思考誰擁有軟體背後的智慧。她指出，NVIDIA 將開放模型比照 CUDA-X 函式庫，除權重外也釋出資料集、訓練配方與框架，開放系列涵蓋 Earth-2、Alpamayo、GR00T、BioNeMo 與 Cosmos。她宣布了用於長時間執行的程式開發與企業代理的 Nemotron 4（Nemotron 4 Super 預計 2027 年初推出），以及協助代理快速做出準確決策的 Nemotron 3.5 Decision，後者將於 12 月 15 日（週二）開放。她也提到近十幾個經後訓練後準確度勝過前沿模型的案例，包括 CodeRabbit 僅花 100 美元微調 Nemotron 模型，並強調代理需要能力與知識基礎，且模型與代理的安全至關重要。",

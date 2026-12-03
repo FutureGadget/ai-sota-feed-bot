@@ -6,7 +6,7 @@ status: active
 obstacles: [agent-latency]
 related_storylines: []
 evidence: []
-updated: 2026-12-01
+updated: 2026-12-03
 themes:
   - key: serving-default
     title: Speculation as a production serving default
@@ -16,7 +16,7 @@ themes:
     summary: The draft method is a per-workload choice; recent work raises acceptance for structured output, calibrated drafts, and repetitive text without adding a model.
   - key: agent-context
     title: Speculation for long agent contexts
-    summary: Research now lets drafter and verifier see different context, aiming to keep full-context accuracy while the expensive model decodes a compressed view.
+    summary: Drafter acceptance drops with distance to the needed text; research answers include shared caches and letting drafter and verifier see different context.
 ---
 
 ## TL;DR
@@ -43,11 +43,17 @@ temperature-scaling the drafter adds up to ~10%, and GPU suffix decoding
 exploits repeated code and tool output while staying ahead of plain decoding
 at 256 concurrent requests.
 
+**Mean throughput hides tail regressions.** In a batch, one request's drafts
+lengthen the step for all; SGLang's default slowed about a quarter of requests
+while raising throughput 13%. Per-request delay caps keep the gain and cut
+regressions below 1%.
+
 **Lossy variants carry a security cost.** Relaxed acceptance raises jailbreak
 and injection success faster than it lowers utility, so lossless verification
 stays the safe default.
 
-**The open problem is long agent context.** Drafter KV memory competes with
+**The open problem is long agent context.** Drafter acceptance falls with
+the distance back to the text it needs, and drafter KV memory competes with
 the target. Drafters that share the target's cache and sparse attention, and
 asymmetric schemes where drafter and verifier see different context, are the
 current research answers, not yet framework defaults.
