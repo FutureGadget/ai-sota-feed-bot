@@ -60,8 +60,10 @@ On those cards the headline opens the brief in place:
 - A plain click, Enter, or Space on the headline toggles the brief. Several
   briefs can be open at once.
 - The open panel sits under the headline (under the lead's standfirst, which
-  stays): the brief, then one link, "Read at <source> ↗", which opens the
-  article in a new tab. A thin rule on its left sets it apart from the
+  stays): the brief, then one link, "Read the original ↗" (`card.briefOriginal`),
+  which opens the article in a new tab. The label names no source: for an
+  aggregator item the card's source is the aggregator, while the link opens
+  the article itself. A thin rule on its left sets it apart from the
   standfirst.
 - The headline stays a real link to the article. Cmd/ctrl/shift/alt-click,
   middle click, long-press, and the `o` shortcut open the article as before.
@@ -121,7 +123,7 @@ Briefs:
   from it. A feed refresh, a lens round trip, or a save/hide re-render keeps
   every open brief open, with no jump.
 - Opening a brief sends `brief_open` with the same fields as `click`. Closing
-  sends nothing. "Read at <source>" and modified headline clicks send
+  sends nothing. "Read the original" and modified headline clicks send
   `click`. `pipeline/auto_tune.py` counts only `click`, so a brief read never
   counts as a visit to the source.
 - Opening a brief does not select the card. Clicking anywhere else on a card
