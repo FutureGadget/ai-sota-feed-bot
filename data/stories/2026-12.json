@@ -1,4 +1,20 @@
 {
+ "010f1793dafbd74e": {
+  "first_seen": "2026-12-03T05:06:56.140789+00:00",
+  "id": "eb594f0d3fab5ae1",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-03T04:41:13+00:00",
+  "sid": "010f1793dafbd74e",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.175.0-alpha.16",
+  "summary_1line": "Release 0.175.0-alpha.16",
+  "title": "codex rust-v0.175.0-alpha.16",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.16",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "02aec8b53abe4b23": {
   "content_excerpt": "We’re bringing dots to ChatGPT Plus worldwide and expanding availability across plans to the European Economic Area (EEA), the UK, and Switzerland. Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans and are enabled by default on ChatGPT Enterprise. Dots are remarkably capable, proactive personal assistants that can take on ongoing responsibilities. They learn what matters to you, get things done your way, and find ways to help before you ask. Save you money by catching an unexpected increase in your internet bill and look for a better deal. Notice that a TV you bought a few weeks ago is on sale for $300 cheaper, check the store’s price-match policy, and start a refund request once you approve. Keep an eye out for apartments across websites that match your budget and preferences. Spot a scheduling conflict at the volunteer event you’re organizing and help rearrange shifts. Help you build a website and create a launch video to get your side hustle off the ground, then keep looking for leads as your business grows. Find a promising lead overnight and help you tailor your pitch, update your deck, edit a short demo, and identify a partner who could help you win the deal. Flag a bug that could disrupt your launch and help fix it before your announcement goes out. Keep your sales pipeline moving by tracking what you’ve promised each prospect, flagging deals that go quiet, and drafting follow-ups that pick up where you left off. Your dot spots",
   "first_seen": "2026-12-02T15:07:07.427135+00:00",
@@ -150,6 +166,22 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.12",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "09e99fdd696d02a4": {
+  "first_seen": "2026-12-03T05:06:56.140789+00:00",
+  "id": "852aa6d53b0d3ed0",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-02T17:02:56+00:00",
+  "sid": "09e99fdd696d02a4",
+  "source": "arxiv_cs_ai",
+  "summary": "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models. We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails. We condition video models on this codec memory, which spans the whole history, in place of dense attention over every token of every past frame. On our benchmark that jointly tests retrieval, tracking, and spatial memory with up to 60 s of context, CodecMem ranks first among 12 compressed-memory baselines with 18$\\times$ fewer inference FLOPs than dense attention, surpassing it on tracking beyond the training length. It also learns the best long-context policy among world action models (WAMs) on RoboMME, enables in-context learning over multiple trials, and preserves subject consistency better than dense attention in long video generation at lower cost.",
+  "summary_1line": "CodecMem is a motion-compensated tubelet codec for video and world models that stores memory only where frame warping fails, reportedly ranking first among 12 compressed-memory baselines with 18× fewer inference FLOPs than dense attention.",
+  "title": "Fast and Adaptive Visual Memory for Video and World Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04174v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "0a4f99c93184c6bb": {
   "content_excerpt": "The buyer locks USDC once and reveals one SHA-256 preimage per API call ( ~0.01 ms local check, $0 gas). The seller submits only the final hash on-chain to claim all accumulated calls in one transaction. Exact-match Sourcify contract on Base Mainnet: 0x971BA814Df91c20DcA3aDd870C2B55d643965C50 (0% fee, non-upgradeable). Measured 1,000-call claim receipt: 0xb79a3c01…6256 ($0.0077 total gas). Client SDKs (JS/Python), newsatoshi-paywall proxy, wire spec, and commercial contract usage are MIT-licensed . $0.50 card floor blocks 0.1¢–1¢ calls; even a batched $1 charge loses 32.9% ($0.329) to 2.9% + 30¢ fees. Paying L2 gas and facilitator latency on every individual HTTP 402 request destroys sub-cent margins. 1 SHA-256 hash/call (~0.01 ms, $0 gas; 50M/s Rust bench) settled in 1 Base claim tx. (1 open tx per buyer-seller channel.) Test the real HTTP 402 flow live against our Rust server ( /api/v2/paywords/try-402 ) right now: Step 1 hits the endpoint unpaid and receives a real HTTP 402 Payment Required challenge; Step 2 mints a browser WebCrypto SHA-256 hash chain and unlocks HTTP 200 OK in microseconds — or benchmark 1,000 SHA-256 verifications directly on your own CPU: Put newsatoshi-paywall in front of any FastAPI, Express, Go, Rust, Ollama, vLLM, or Streamable HTTP MCP server with zero code changes . Verifies on-chain USDC funding, blocks replays across restarts, and prints your 1-line USDC withdrawal commands at /_paywall/claim-commands : 1,000-call batch: open(1000) → claim(1000",
   "first_seen": "2026-12-02T21:07:19.844987+00:00",
@@ -292,6 +324,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "152f1483ec8d87b1": {
+  "content_excerpt": "Coding agents are moving from issue-level fixes to long-horizon development, but training environments with real-project complexity, clear goals, runnable workspaces, and reliable evaluation remain scarce. We introduce ProgramGen, a scalable and efficient pipeline that turns real repositories into such environments, where coding agents learn forward and reverse engineering. In forward mode, the agent implements a repository from a specification, and the repository tests grade the result. In reverse mode, the agent reimplements a reference program without seeing the source code, and tests generated by the proposed pipeline grade the result. ProgramGen constructs both modes in three steps: building the repository, generating the task, and validating the result. To keep the cost low, ProgramGen regenerates only the parts of a task that fail validation and uses rule-based programs to install dependencies, extract interfaces, and run the checks. Empirically, we show that with merely 2,585 trajectories, the mean pass rates of Qwen3.8-27B can be effectively boosted, i.e., $39.3\\% \\rightarrow 46.6\\%$ on NL2Repo and $48.0\\% \\rightarrow 61.0\\%$ on ProgramBench, respectively. The model also exhibits good generalization on SWE-related benchmarks, e.g., $41.6\\% \\rightarrow 60.2\\%$ on DeepSWE, $60.7\\% \\rightarrow 70.8\\%$ on Terminal-Bench 2.1, and $76.5\\% \\rightarrow 84.3\\%$ on SWE-bench Pro V2 Hard. We open source the tasks, trajectories, model, and code for community research.",
   "first_seen": "2026-12-03T04:05:48.427984+00:00",
   "id": "626f5c8ead2ce91e",
   "matched_topics": [
@@ -302,7 +335,7 @@
   "sid": "152f1483ec8d87b1",
   "source": "arxiv_cs_cl",
   "summary": "Coding agents are moving from issue-level fixes to long-horizon development, but training environments with real-project complexity, clear goals, runnable workspaces, and reliable evaluation remain scarce. We introduce ProgramGen, a scalable and efficient pipeline that turns real repositories into such environments, where coding agents learn forward and reverse engineering. In forward mode, the agent implements a repository from a specification, and the repository tests grade the result. In reverse mode, the agent reimplements a reference program without seeing the source code, and tests generated by the proposed pipeline grade the result. ProgramGen constructs both modes in three steps: building the repository, generating the task, and validating the result. To keep the cost low, ProgramGen regenerates only the parts of a task that fail validation and uses rule-based programs to install dependencies, extract interfaces, and run the checks. Empirically, we show that with merely 2,585 trajectories, the mean pass rates of Qwen3.8-27B can be effectively boosted, i.e., $39.3\\% \\rightarrow 46.6\\%$ on NL2Repo and $48.0\\% \\rightarrow 61.0\\%$ on ProgramBench, respectively. The model also exhibits good generalization on SWE-related benchmarks, e.g., $41.6\\% \\rightarrow 60.2\\%$ on DeepSWE, $60.7\\% \\rightarrow 70.8\\%$ on Terminal-Bench 2.1, and $76.5\\% \\rightarrow 84.3\\%$ on SWE-bench Pro V2 Hard. We open source the tasks, trajectories, model, and code for community research.",
-  "summary_1line": "Coding agents are moving from issue-level fixes to long-horizon development, but training environments with real-project complexity, clear goals, runnable workspaces, and reliable evaluation remain scarce. We introduc...",
+  "summary_1line": "Introduces ProgramGen, a pipeline that turns real code repositories into forward and reverse engineering training environments for coding agents, reporting pass-rate gains for Qwen3.8-27B from 2,585 trajectories.",
   "title": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03336v1",
@@ -1111,6 +1144,7 @@
   "url": "https://github.com/ValeroisAI/Heimdall2"
  },
  "5a801d238691b1bb": {
+  "content_excerpt": "Growing data-privacy and governance demands increasingly compel institutions to self-host language models rather than transmitting sensitive queries and proprietary knowledge graphs (KGs) to external cloud services; under practical hardware and serving-cost constraints, locally deployed 8B-27B small-to-medium language models (SLMs) offer economical choices yet operate under tight context-memory limits. However, existing KG retrieval methods suffer from slow traversal speed, complex fine-tuning or multi-agent deployment, and heavy prompt token consumption that inflates inference latency, raising a central hypothesis: can accurate multi-hop KG retrieval be achieved with fewer tokens, faster speed, and simpler training-free deployment? To test this hypothesis, we propose Coupled Activation-Flow Gated Memory Knowledge Retrieval (CAF-GMKR), a single-step, training-free framework that couples unique-predicate hybrid priors and one-hop compound value type (CVT) sibling lookahead with a forgetting-contracted graph memory, multi-parent atomic path blocks, and twin-greedy submodular knapsack selection under exact byte-pair encoding (BPE) ceilings. Across locked evaluations on WebQSP (N=1,639) and zero-shot MetaQA (N=3,000) spanning three local 5-bit SLMs (Qwen3-27B, Qwen3-8B, and Llama-3.1-8B-Instruct) and five BPE ceilings (1k-12k), CAF-GMKR attains 0.6817-0.7458 Set F1 on 27B (0.8063-0.8093 on two-hop CVTs at 8k-12k), outperforming nine single-step baselines (p <= 0.0002) and iterati",
   "first_seen": "2026-12-03T04:05:48.427984+00:00",
   "id": "e46ae10778e84115",
   "matched_topics": [
@@ -1126,6 +1160,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03321v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "5af3f1d86d073758": {
+  "content_excerpt": "Speculative decoding speeds up large language models: a small drafter proposes several tokens, and the target model verifies them in one step. However, the acceptance of widely used drafters drops sharply on long inputs that the target handles well. We find that this drop comes mainly from distance: a drafter keeps its acceptance while the text it needs lies well within its effective range, the farthest distance it met in training and can attend to, and loses much of it once this text lies farther back. A longer input also lowers acceptance, but less. We observe this proximity law in EAGLE-3, DFlash and DSpark drafters of several targets, whether training or an attention window sets the range. It leads to a placement principle: a method restores much of the lost acceptance when it places the needed text within the effective range. As one way to apply this principle, we propose FreeLong, a training-free and lossless method that moves the needed text into the drafter's effective range. The target picks the needed sentences with its own attention, and the drafter reads only these sentences and the most recent tokens, in a 2K token working set. Across ten released drafters at 32K and 128K tokens, FreeLong raises acceptance to 1.8-2.6 times that of the original drafters on RULER and 1.2-2.6 times on AgentLongBench. In SGLang, it decodes 1.6-6.6 times faster than the target alone and 1.2-2.3 times faster than the original drafters.",
+  "first_seen": "2026-12-03T05:09:33.246717+00:00",
+  "id": "392d8c818f12c706",
+  "published": "2026-12-02T10:35:12+00:00",
+  "sid": "5af3f1d86d073758",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Finds that speculative decoding drafters lose acceptance on long inputs mainly because the needed text lies far back, and proposes training-free FreeLong, which selects relevant sentences into a 2K working set.",
+  "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.03576v1"
  },
  "5db9d8e3291412af": {
   "content_excerpt": "A deployed diffusion model is rarely the model that was trained: quantization, pruning or distillation make it an approximate denoiser, yet it still samples on the schedule tuned for the full-precision (FP) model. We ask whether such a denoiser needs its own schedule, and whether a fixed compute budget is better spent on more reduced-precision steps or on fewer FP steps. We show that the exact strided evidence lower bound (ELBO) of a diffusion sampler is separable across steps, derive the exact change a perturbation of the denoiser causes, and prove that, to leading order in the number of steps, reusing the FP schedule multiplies the schedule-dependent part of the bound by $1+\\mathrm{CV}^2(\\sqrt{\\tilde r})$, where CV is the coefficient of variation and $\\tilde r$ is the slope-corrected ratio of the perturbed to the FP error along the noise axis. The same law holds for masked diffusion language models. The effect on the bound is second order, and in pre-registered experiments on LLaDA-8B, PixArt-$α$ and SDXL, own schedules, ELBO-optimal schedules, a trajectory-matching dynamic program and a joint step-and-precision program give no gain over a fixed hand-designed schedule. At an equal modelled B200 cost on six text-to-image backbones, more steps with 8-bit activations beat fewer FP16 steps in all 12 backbone-weight-width cases, decisively on both KID and PickScore, whereas 4-bit MXFP4 activations lose on PixArt-$α$ and SDXL. The 8-bit advantage holds for three 8-bit quantizers,",
@@ -2128,6 +2174,22 @@
   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
   "why_it_matters": "Matches feed focus: agent, claude code."
  },
+ "9a27cdc0da3cecba": {
+  "first_seen": "2026-12-03T05:06:56.140789+00:00",
+  "id": "2856700dd9378ba2",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-02T16:33:41+00:00",
+  "sid": "9a27cdc0da3cecba",
+  "source": "arxiv_cs_cl",
+  "summary": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.",
+  "summary_1line": "Introduces Atomic Proposition Embeddings (APE), a model that encodes sentences as variable-size bags of vectors, one per atomic proposition, and reports it matches or beats sentence encoders up to 15x larger on PAWS-Wiki and SNLI.",
+  "title": "Variable-size Discovery and Representation of Atomic Propositions",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04123v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "9d22a16041644b5e": {
   "first_seen": "2026-12-01T06:05:47.444555+00:00",
   "id": "17bd3653e0f73229",
@@ -2208,6 +2270,23 @@
   "url": "http://arxiv.org/abs/2612.02447v1",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "9fc9bd2c60e28efd": {
+  "first_seen": "2026-12-03T05:06:56.140789+00:00",
+  "id": "96d136ccb6001ef2",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-02T16:30:43+00:00",
+  "sid": "9fc9bd2c60e28efd",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Teams build agentic systems on a frontier language model, then move to a smaller and cheaper one for production. Performance drops, and neither benchmark scores nor raw execution traces tell a developer which part of the system broke. We present comparison analytics, a capability deployed in IBM AgMentor that treats a successful run as a demonstration and finds where a failed run of the same task first departs from it. Comparing the two runs component by component localizes the earliest behavioral difference rather than the symptoms that follow from it, and pooling those differences across many runs yields recurring failure patterns with proposed changes that a developer reviews, applies and revalidates. Across three agentic systems, trace-guided changes improve task success and run-to-run reliability. In the CUGA backbone-migration experiment, they recover roughly $40\\%$ of the AppWorld performance lost when the backbone is swapped; in self-comparison, they substantially improve run-to-run consistency. The results suggest that the approach is most useful when failures reflect unreliable behavior rather than a fundamental capability gap.",
+  "summary_1line": "Describes comparison analytics in IBM AgMentor that contrasts a failed agent run with a successful run of the same task to locate the earliest divergence, recovering about 40% of AppWorld performance lost in a backbone swap.",
+  "title": "Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04118v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
+ },
  "9ff473bf95fb89a0": {
   "content_excerpt": "Every product’s docs drift out of step with the product. A product that’s been around for years has pages written against features that have since changed, and each change reaches only the pages someone remembers to update. A product that’s moving fast, as many are today with AI, drifts even sooner. An endpoint gets renamed or a setting moves, and the reference gets updated while a how-to or a sample keeps the old value. Before long, two of your pages tell the reader two different things. When developers hit two pages that disagree, they usually find out which one is right the hard way. They copy the code from one page, run it and watch it fail. Every minute they then put into working out which page to trust goes into debugging your docs. Coding agents read the same pages, so we wanted to know how they handle a contradiction. Does an agent notice that two pages disagree? If it follows the wrong one, does it recover and pay for the detour in tokens, or does it get stuck and hand back something that doesn’t work? And if the result is broken, does the agent tell you? We tested three contradictions that had been live in a product’s docs, with three models and about 140 agent runs. Agents often noticed that two pages disagreed, and still followed the wrong page first. When the mistake broke something the agent could see, like an API call that returned a 404, every agent recovered, but the detour added as much as 38% to the tokens it used. When the mistake stayed silent until CI, a",
   "first_seen": "2026-11-25T13:04:22.796755+00:00",
@@ -2241,6 +2320,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02303v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "a1c0596273ab0851": {
+  "first_seen": "2026-12-03T05:06:56.140789+00:00",
+  "id": "a565db77d02f69f7",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-02T18:55:16+00:00",
+  "sid": "a1c0596273ab0851",
+  "source": "arxiv_cs_lg",
+  "summary": "Spatial reasoning remains challenging for frontier vision-language models (VLMs). Recent hand-designed harnesses substantially improve spatial reasoning, suggesting that much of the gap is procedural, not perceptual: the model often sees the right evidence but combines it wrongly. We study whether autonomous harness evolution, which has improved other reasoning-heavy tasks, can close this gap, and what it discovers when it does. In SpatialDarwin, a VLM coding agent evolves the spatial reasoning harness around a frozen policy under three conditions: prompt-alone, prompt-and-tools, and prompt + tools + code. Evolution improves held-out performance in every condition. Across independent runs, the harnesses converge on well-known multi-view procedures and evolved tools echo classical vision, including SIFT matching and optical flow. Starting from a minimal seed harness, our evolved harnesses approach the strongest expert-designed harness on MMSI-Bench (69.3% mean over three runs vs 70.6%) while using more than 12x fewer inference tokens per question. Because it reflects the structure of the problem rather than quirks of a benchmark or model, it transfers zero-shot to five unseen benchmarks and five unseen policies. Project page: [https://spatialdarwin.github.io](https://spatialdarwin.github.io)",
+  "summary_1line": "Introduces SpatialDarwin, where a VLM coding agent autonomously evolves a spatial reasoning harness around a frozen model, reaching 69.3% mean on MMSI-Bench, close to an expert-designed harness's 70.6%, with over 12x fewer tokens per question.",
+  "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04338v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "a2c9a9ada259f76c": {
   "content_excerpt": "One MCP front door to every tool behind your gateway: agents see five tools instead of hundreds, and every write waits for a tap on your phone. An agent connected to every MCP server I run reads hundreds of tool definitions before it reads the task, and any one of those tools can change something. I wanted the agent to look tools up instead of carrying them all, and I wanted a person, not the tool's own description of itself, to decide what may write. Not here: client keys and allow-lists (the gateway owns them), stdio transport, more than one approver, anything on disk. What it does not do has the full list. pip install switchboard installs an unrelated PyPI project. Use the container image or a clone. Runs the smoke test CI runs: switchboard between a real agentgateway and a fake MCP server, with a fake Telegram approver. Needs Docker with Compose and uv . Each scope in the config is an MCP endpoint at /mcp/ holding one long-lived session to a gateway route. search ranks that route's tools with BM25 over server name, description and tool name. write sends the tool, its arguments and the agent's reason to Telegram and runs the call once if Approve arrives before the timeout (50 s by default). An approved call runs to the end even if the client gives up. How it works follows one request through every part. uv run switchboard measure [config.json] reads your MCP client config (Claude Code, Claude Desktop, Cursor, OpenCode or a plain mcpServers file), connects to every server a",
@@ -2448,6 +2544,23 @@
   "title": "Robust Binary-Compressed Communication in Distributed Learning and the Optimality of SignSGD",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02170v1"
+ },
+ "b410c85428b993c7": {
+  "first_seen": "2026-12-03T05:06:56.140789+00:00",
+  "id": "2ad9378888a5f0b0",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-02T18:02:05+00:00",
+  "sid": "b410c85428b993c7",
+  "source": "arxiv_cs_lg",
+  "summary": "As AI-assisted development accelerates code churn, log templates and failure modes evolve too quickly for supervised anomaly detectors, which break down on unseen systems. 7B-8B LLM-based detectors transfer better but are too slow and expensive to run on GPUs over high-volume log streams, and existing cross-system methods rely on offline warm-up splits rather than adapting live. Meanwhile, LLM agents can now act as automated alert investigators that return triage feedback online, letting a fast CPU first-stage model catch novel faults from day one while keeping investigator calls low. We present Superlog Photon 1.0 (Photon), a CPU-first log anomaly detection model built for this two-stage triage loop on unseen systems with no offline warm-up. Photon pairs a compact 33.4M-parameter text encoder for zero-shot scoring with lightweight online adaptation from investigator feedback and simple window-level signals. Evaluated online from the first log line across 29.7 million log lines from four unseen systems (BGL, Liberty, Spirit, Thunderbird), with each model trained only on the other three, Photon achieves 0.9894 Mean F1 (0.9871 +/- 0.0018 across 3 seeds), 0.9813 Mean Recall, and 0.23% mean window false discovery rate, at 0.068-0.103 ms per 100-line window on a single CPU core (10x-85x faster than LSTM/MoE baselines). Versus escalating every unseen template to an investigator, Photon cuts calls 39.5x (6,011 to 152, filtering 98.3% of benign templates); versus Claude Opus with ver",
+  "summary_1line": "Superlog Photon 1.0 is a CPU-first log anomaly detection model that uses a 33.4M-parameter encoder and online adaptation from investigator feedback, tested on four unseen log systems with no offline warm-up.",
+  "title": "Superlog Photon 1.0: Matching Frontier LLM Accuracy in Log Anomaly Detection at 65,000x Lower Latency on CPU",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04258v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "b5ec09203043e18a": {
   "first_seen": "2026-12-02T23:06:05.337576+00:00",
@@ -2722,6 +2835,18 @@
   "title": "As US curbs grow, DeepSeek open-sources code to run AI on Huawei chips",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTJTcW0tRzZ4NFNhR3dfYWZCbWZadzJkdFNWWmpfVS16bkZ1SnVaV2tjVVB3d1RUZWRUNzlMaUMwUGpTVkM3ZWpiN3pZaHRIVmVuem94ZFVxc2dBZm1PSXI2UEpKbi1EQ0hSNkY3alJiQ1o5Qkd3Z0s2bmRlWEgxbGRZUGJiaVZSUWttVE8zMXdQNjhGeUJ3MFRnOEYyXzJCdnh6SmRSck54M1EwVTh3ajJxamlvdDAwandmWXJMMjJWV0VUVmtTYTNBY9IBywFBVV95cUxNSlc2ZXhEUU1WOEpvZ0lzTkE1YzlJbjFzU2tRT1JKQ1ZXY3pBaGRibktBOU12S2VMRWVvdzFqMlFuN2pwdXR0V0libF92Y0JrallMWWtCT05CLThfMGowbVR1Yldoc3Jsb2FCQjkxQWpWVC1taW54NzAzRHRtSEpMa2lDUzlGbmVDOFd3NXhNMGRvXzczWmFMcmQxZUNmVFZFQkVoOHFvZkx4djFiOE9OaF81OWNXb204RnVVNkJrLS1acGpPSmcwcy1Xdw?oc=5"
+ },
+ "cbe7fe7c43bf2c42": {
+  "content_excerpt": "Today, Tether AI Research is proud to announce VisionPsy2, the next generation of our lightweight, on-device multimodal model family. Until now, running vision-language models on edge devices meant choosing between poor quality or poor performance. Small models struggle with basic tasks and even 2B–4B parameter models overheat mobile chips, drain battery life, and introduce unacceptable multi-second response delays. VisionPsy2 solves these problems. VisionPsy2 introduces two state-of-the-art models engineered specifically for edge execution: our flagship VisionPsy2-850M and our newly compressed, ultra-compact VisionPsy2-490M . Built upon an extensively enhanced post-training and failure-analysis pipeline, coupled with principled geometric depth and vocabulary pruning, these models set a new standard for intelligence per parameter. We will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email data-apps@tether.io identifying and describing both the copyrighted work and alleged infringing content to file a notice of infringement. Building on VisionPsy2, Tether Data, S.A. de C.V. (“Tether AI Research”, “we”, “our”) is working toward a basic principle: visual intelligence should live where the images are, right on the user’s own device. Camera feeds, screenshots, documents and IDs represent some of our most sensitive data. VisionPsy2 ",
+  "first_seen": "2026-12-03T05:09:33.246717+00:00",
+  "id": "d87b7fde07d66102",
+  "published": "2026-12-03T05:01:31+00:00",
+  "sid": "cbe7fe7c43bf2c42",
+  "source": "huggingface_blog",
+  "summary_1line": "Tether AI Research introduces VisionPsy2, an on-device vision-language model family with an 850M-parameter flagship and a 490M compact version, evaluated across 26 benchmarks.",
+  "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+  "type": "research",
+  "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
  },
  "cff518066e3bcd49": {
   "content_excerpt": "Use your existing Google (Gemini), ChatGPT (Codex), and Claude subscriptions as selectable agents inside Claude Code and claude.ai — with $0 API billing and zero API proxying. Pay-per-token API proxies get expensive fast when you already pay for monthly AI subscriptions. From the author of deepclaude (★2,200+), subagents-mcp exposes your locally signed-in subscription CLIs ( agy , codex , claude ) over the standard Model Context Protocol (MCP) so you can select and message Gemini, Codex, and Claude side by side with multi-turn session resume. Install and sign in (via subscription login, no API keys ) to whichever CLIs you want available — any missing CLI is skipped cleanly at startup: Optional — copy the bundled subagent presets so gemini and codex show up directly in Claude Code's /agents picker: claude.ai Custom Connectors require OAuth 2.1 over HTTPS. subagents-mcp includes a built-in single-owner OAuth 2.1 server (Dynamic Client Registration, PKCE, scrypt owner passphrase consent, refresh token rotation, and brute-force lockout). (For a permanent hostname, use a named Cloudflare Tunnel pointing to http://127.0.0.1:3456 .) Want to route unused legacy slots ( Opus 5 , Sonnet 5 , Haiku 4.5 ) in local Claude Code CLI ( /model or --model ) to subscription-backed Gemini 4 Neon , Gemini 4 Carbon , or Codex at $0 API billing while keeping Opus 5.5 / Sonnet 5.5 / Haiku 5.5 untouched on Anthropic? Measured limitation on claude.ai/code ( claude remote-control ): Claude Code 2.1.331+",
@@ -3225,6 +3350,18 @@
   "url": "https://github.com/nemor1-bit/agentguard",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "f3d6b107629804ac": {
+  "content_excerpt": "Large language model (LLM) merging has become a key technique in modern LLM development pipelines, enabling the integration of multiple task- or domain-specific expert models without retraining. However, as the number of experts grows, existing merging implementations treat model parameters as unstructured files and execute merges in a stateless, one-shot manner, leading to excessive I/O, redundant parameter scans, and poor scalability. In this paper, we present MergePipe, a data management system for scalable LLM merging. MergePipe is the first system that treats LLM merging as a data management and execution problem, and introduces a catalog-driven abstraction over model parameters, merge plans, and execution lineage. At its core, MergePipe employs a cost-aware planner that explicitly models expert parameter I/O and enforces user-specified I/O budgets, followed by an execution engine that materializes complete merged checkpoints with replayable manifests. Our key insight is that while base model reads and output writes are unavoidable, expert parameter reads dominate merge cost and constitute the primary controllable optimization target. By making expert access budget-aware throughout planning and execution, MergePipe reduces repeated full-expert scans. On real-world foundation-model checkpoints with growing pools of specialized experts, MergePipe reduces expert reads by up to 78.7% under a 25% I/O budget and achieves a 6.86x end-to-end speedup when repeated merges reuse op",
+  "first_seen": "2026-12-03T05:09:33.246717+00:00",
+  "id": "d143367dd9110934",
+  "published": "2026-12-02T16:07:42+00:00",
+  "sid": "f3d6b107629804ac",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "MergePipe is a data management system that plans and executes LLM merges under user-set I/O budgets, cutting expert parameter reads by up to 78.7% at a 25% budget, with a 6.86x speedup on repeated merges.",
+  "title": "MergePipe: A Budget-Aware Data Management System for Scalable LLM Merging",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04074v1"
+ },
  "f68299a96217b37a": {
   "content_excerpt": "Install governed skills in Databricks Marketplace from partners like NVIDIA into Unity Catalog and use them in Genie Code, Claude Code, and other agents. Unity Gateway Skills are now on Databricks Marketplace. See how providers publish governed skills and how teams use them, starting with NVIDIA. Agents are only as good as what they know. Today's models can write code and query data, but they don't know how data from external vendors fits together or how to configure a specific training framework. That knowledge lives with the external vendors i.e. data providers who built the data and the tools. Today we're announcing skills on Databricks Marketplace . Providers can now share that knowledge with any Databricks customer as skills, and NVIDIA is the first to contribute. A skill is a set of instructions that teaches an agent to do a specific task well, such as analyzing a dataset, following a runbook, or configuring a training job. Each skill is a folder with a SKILL.md file, plus optional reference files, that follows the open Agent Skills specification . Agents read a skill only when a task calls for it, so one agent can draw on many skills without crowding its context. Databricks Marketplace is an open marketplace for data and AI, built on OpenSharing. Providers list tables, volumes, notebooks, AI models, MCP servers, and apps, and customers use them in their own workspace without copying data or building pipelines On Databricks, Unity Gateway Skills make each skill a Unity ",
   "first_seen": "2026-12-01T17:23:19.673291+00:00",
@@ -3271,6 +3408,18 @@
   "title": "News: Hetzner Inference API",
   "type": "news",
   "url": "https://www.hetzner.com/blog/news-hetzner-inference-api-nutze-open-weight-ki-modelle"
+ },
+ "fb0238d5e379e757": {
+  "content_excerpt": "Audio models are increasingly asked for decisions rather than text: which of these labels fits the clip, is this the same speaker, how good is this recording. System One models such as Jev answer such questions in a single forward pass with calibrated probabilities, read from typed output heads, and Qwen-Audio-Jev brought this interface to audio. These heads are fixed in size: one weight row per option slot up to a hard maximum (64 choices in Qwen-Audio-Jev, 255 in Jev), and a separate head for each decision type. A slot is trained only if some training question has that many options, so accuracy falls towards chance as soon as a question offers more options than training did, and no question can go past the cap. We propose Optio, a unified readout in which nothing depends on the number of options. Each option in the prompt is followed by an [OPT] token, and the model scores it by matching that token's state against the decision state; yes/no questions become two options and ratings one option per level, so a single readout serves every decision type. With the same data and training as the Jev head, on Qwen2-Audio-7B and Qwen3-Omni-30B-A3B, Optio matches it in-domain, and its advantage grows with the number of options: trained on questions with at most 13 options, it keeps 86-90% accuracy on ESC-50 questions with 50 options, 46 of them never seen in training, where the Jev head falls to 22-24%, and still answers 73-81% of questions with 219 options, about 17 times more than i",
+  "first_seen": "2026-12-03T05:09:33.246717+00:00",
+  "id": "d46665d4adf2e073",
+  "published": "2026-12-02T15:39:07+00:00",
+  "sid": "fb0238d5e379e757",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Proposes Optio, a readout for audio models that scores each option with an [OPT] token instead of fixed-size heads, keeping 73-81% accuracy on questions with 219 options after training on at most 13.",
+  "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04027v1"
  },
  "fd0e751992e85dd1": {
   "first_seen": "2026-12-01T22:07:12.691997+00:00",
