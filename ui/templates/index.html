@@ -1215,6 +1215,7 @@
       color:var(--muted); }
     .mr-rail-meta { display:block; margin-top:.1rem; font-family:var(--font-mono);
       font-size:.75rem; color:var(--muted); }
+    .mr-rail-part { white-space:nowrap; }
     .mr-rail-badge { display:inline-flex; align-items:center; margin-left:.4rem; font-size:.75rem;
       font-weight:700; padding:.04rem .38rem; border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
       border-radius:999px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--card)); }
@@ -1509,7 +1510,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261203-meta-line" />
+  <link rel="stylesheet" href="/front-page.css?v=20261203-radar-line" />
   <link rel="stylesheet" href="/skills-strip.css?v=20261102-radar" />
   <link rel="stylesheet" href="/watchlist.css?v=20261110-watch" />
 </head>
@@ -5385,7 +5386,10 @@
       var shortLabel = capIsIndex ? t('radar.indexShort') : t('radar.elo');
       // Keep the input qualifier visible so this cannot read as a blended rate.
       var shortPrice = price;
-      var metric = capDisplay + ' ' + shortLabel + (shortPrice ? ' &middot; ' + mrEsc(shortPrice) : '');
+      // The rail is too narrow for both: the price then takes a line of its
+      // own, and the separator (see setMetaLine) drops at the break.
+      var metric = '<span class="mr-rail-part">' + capDisplay + ' ' + shortLabel + '</span>' +
+        (shortPrice ? '<span class="meta-sep"> </span><span class="mr-rail-part">' + mrEsc(shortPrice) + '</span>' : '');
       return (
         '<li class="mr-rail-row">' +
           '<a class="mr-rail-link" href="' + mrDetailUrl(m) + '" data-model-radar-target="detail" data-model-radar-model="' + mrEsc(modelSlug) + '">' +
