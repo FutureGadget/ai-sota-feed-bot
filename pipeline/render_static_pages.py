@@ -1504,6 +1504,7 @@ def render_head(
     json_ld: list[dict] | None = None,
     extra_css: str = "",
     alternate_links: list[tuple[str, str]] | None = None,
+    lang: str = "en",
 ) -> str:
     og_published = (
         f'\n  <meta property="article:published_time" content="{escape(published)}" />'
@@ -1545,7 +1546,7 @@ def render_head(
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="{render_home.manifest_href(lang)}" />
   <meta property="og:type" content="{escape(og_type)}" />
   <meta property="og:site_name" content="{escape(SITE_NAME)}" />
   <meta property="og:title" content="{escape(title)}" />
@@ -1624,7 +1625,7 @@ def render_page(
     page = f"""<!doctype html>
 <html lang="{escape(lang)}">
 <head>
-{render_head(title=title, description=description, canonical=canonical, published=published, image=image, og_type=og_type, robots=robots, json_ld=json_ld, extra_css=extra_css, alternate_links=alternate_links)}
+{render_head(title=title, description=description, canonical=canonical, published=published, image=image, og_type=og_type, robots=robots, json_ld=json_ld, extra_css=extra_css, alternate_links=alternate_links, lang=lang)}
 </head>
 <body>
   <main>

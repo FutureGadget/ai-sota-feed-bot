@@ -80,3 +80,52 @@ class TokenTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ManifestTest(unittest.TestCase):
+    def test_every_language_has_a_manifest_that_opens_its_own_home(self) -> None:
+        from pipeline import locales
+
+        for code in locales.LOCALES:
+            with self.subTest(code=code):
+                data = json.loads(render_home.manifest_path(code).read_text(encoding="utf-8"))
+                root = render_home.page_path(code)
+                self.assertEqual((data["lang"], data["id"], data["start_url"]), (code, root, root))
+                self.assertEqual(data["scope"], "/")
+                self.assertEqual(data["description"], locales.ui(code)["meta.description"])
+        self.assertEqual(render_home.manifest(DEFAULT)["start_url"], "/")
+        self.assertEqual(render_home.manifest("ko")["start_url"], "/ko/")
+
+    def test_a_stale_manifest_is_reported(self) -> None:
+        path = render_home.manifest_path("ko")
+        original = path.read_text(encoding="utf-8")
+        self.assertNotIn(path, render_home.stale_pages())
+        try:
+            path.write_text(original.replace('"/ko/"', '"/"'), encoding="utf-8")
+            self.assertIn(path, render_home.stale_pages())
+        finally:
+            path.write_text(original, encoding="utf-8")
+
+    def test_each_generated_page_links_its_own_languages_manifest(self) -> None:
+        from pipeline import locales
+
+        for page in render_home.PAGES:
+            for code in locales.LOCALES:
+                with self.subTest(page=page, code=code):
+                    html = render_home.output_path(code, page).read_text(encoding="utf-8")
+                    self.assertEqual(re.findall(r'<link rel="manifest" href="([^"]+)"', html), [render_home.manifest_href(code)])
+
+    def test_static_page_head_links_the_pages_language_manifest(self) -> None:
+        from pipeline import render_static_pages as render
+
+        def head(lang: str) -> str:
+            return render.render_head(
+                title="T", description="D", canonical="https://www.llm-digest.com/x", published=None, lang=lang
+            )
+
+        self.assertIn('rel="manifest" href="/site.webmanifest"', head("en"))
+        self.assertIn('rel="manifest" href="/site-ru.webmanifest"', head("ru"))
+
+    def test_the_hand_edited_korean_shell_links_the_korean_manifest(self) -> None:
+        html = (render_home.WEB_DIR / "ko" / "playbook.html").read_text(encoding="utf-8")
+        self.assertIn('rel="manifest" href="/site-ko.webmanifest"', html)
