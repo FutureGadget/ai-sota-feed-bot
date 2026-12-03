@@ -12,13 +12,15 @@ The Brief's first five stories are set like a newspaper front page. Ranking
 and item selection are unchanged; the API supplies a stable admission order,
 and a top-band pass keeps one source from taking more than three of the five
 slots. Only the presentation differs from the rest of the list. Each story
-reads as a headline plus one source line; only the lead carries a standfirst. The standfirst is `summary_1line`; when that
+reads as a headline plus one source line; only the lead carries a standfirst
+(an opinion always shows its summary, see [Opinions](#opinions)). The standfirst is `summary_1line`; when that
 echoes the title or is empty, the lead uses the first sentence of the Jev
 `content_excerpt` (HN link posts often need this).
 
 | Element | Treatment |
 |---|---|
 | Masthead | Left-aligned Geist "The daily paper for AI engineers." with the status line (story count, last update) set small on the right (below it on phones). No kicker or promise line. A 1px rule above the lens controls; the active lens is a filled pill |
+| Lens row | Brief, Platform, Research, Releases, News, Opinions, All, then Saved, each with its count. On phones the row scrolls sideways and brings the active lens into view when the lens changes |
 | Filter chips | Hidden on the default Brief; shown only for a non-default lens or pinned topics |
 | Editor's Desk strip | Red sentence-case heading and three headlines in columns (one column on phones), no box, no summaries |
 | Section heading | "Front page" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
@@ -36,6 +38,8 @@ Every card in the list, front page or not, is:
 - the headline (Geist semibold), with a small Geist Mono rank to its left, then
 - one source line: source (muted), time, type and New badges, the
   storyline badge, then ☆ save and a "⋯" button.
+
+An opinion card adds its summary between the two (see [Opinions](#opinions)).
 
 "⋯" opens a small panel holding everything a reader wants once: Share, Hide,
 the ranked-because line, the fresh/trend/boost signals, "Also covered by", and
@@ -72,6 +76,39 @@ Screenshots: `docs/assets/feed-top-briefs-2026-12-03/`
 (`en-desktop-closed.jpg`, `en-desktop-light.jpg`, `en-mobile-dark.jpg`,
 `ko-mobile-light.jpg`, `zh-tw-mobile-light.jpg`).
 
+### Opinions
+
+A post from a practitioner the feed watches on X is an opinion: the API sets
+`type: 'opinion'`, with the author in `publisher_name` ("Thorsten Ball
+(@thorstenball)") and a third-person `summary_1line` that says what the person
+said and in what context. Opinions stay ranked in the Brief and have their own
+tab, Opinions (`label=opinion`), between News and All. News no longer
+includes them.
+
+An opinion card differs from a story card in four ways, in every view that
+shows one (Brief, front page, Opinions, All, search, Saved):
+
+- The source line names the author ("Thorsten Ball"), not the feed slug. The
+  handle is the name's tooltip. Without `publisher_name`, the handle from the
+  post URL stands in.
+- The type badge reads "Opinion" (`badge.opinion`). As the front-page lead,
+  the kicker reads "Opinion" instead, and the badge is left out.
+- The summary is always visible under the headline, muted, at list size
+  (`.opinion-summary`; the lead keeps its standfirst style). A post's title is
+  its first words ("thanks", "Hell yes!"), so the summary carries the context.
+  It is cleaned like any card summary: a summary that only echoes the title
+  is dropped, and the card is then the headline and the source line. The lead
+  never falls back to the page excerpt.
+- The headline is a plain link to the post on X and sends `click`. An opinion
+  never opens a brief, on the front page or anywhere else.
+
+Screenshots: `docs/assets/feed-opinions-2026-12-03/`
+(`en-desktop-lead-light.jpg`, `en-desktop-headline-dark.jpg`,
+`en-desktop-opinions-tab-light.jpg`, `en-mobile-headline-dark.jpg`,
+`ko-desktop-lead-dark.jpg`, `ko-mobile-opinions-tab-light.jpg`). They were
+taken before the API sent `type: 'opinion'`, with the browser marking the
+committed X posts as opinions and placing one in the top five.
+
 Screenshots: `docs/assets/feed-front-page-2026-10-09/` (the experiment
 comparison), `docs/assets/broadsheet-theme-2026-10-10/` (every page type) and
 `docs/assets/feed-simplified-2026-10-10/` (the broadsheet layout), and
@@ -96,8 +133,8 @@ the front page renders as a lead plus three headlines and the "rest of the
 brief" heading is omitted. Fewer than four falls back to the ordinary ledger,
 which is clearer than a front page with too little to fill it.
 
-Saved, Platform/Research/Releases/News/All, and search views never use the front
-page; they use the same headline cards. Feed companions that would land inside
+Saved, Platform/Research/Releases/News/Opinions/All, and search views never use
+the front page; they use the same headline cards. Feed companions that would land inside
 it (first-visit prompt, subscribe nudge, mobile Model Radar, Editor's Desk
 notes) move three stories past the "rest of the brief" heading, so nothing
 interrupts the front page or the heading. The finish line is unchanged.
