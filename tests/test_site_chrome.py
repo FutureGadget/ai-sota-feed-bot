@@ -608,3 +608,34 @@ class UiGlitchRegressionTest(unittest.TestCase):
         block = self.chrome.split(".site-desk-count {", 1)[1].split("}", 1)[0]
         self.assertIn("margin-left: 0;", block)
         self.assertIn("border-radius: 4px;", block)
+
+
+class AssetVersionTest(unittest.TestCase):
+    """A script edit needs its ?v= bumped, or browsers keep the old copy.
+
+    Covers every template and every hand-edited page (web/*.html and the
+    per-language top-level pages), so a page missing from a hand-kept list
+    cannot lag behind the constant.
+    """
+
+    VERSIONED = {
+        "posthog-client.js": render.POSTHOG_CLIENT_ASSET_VERSION,
+        "site-chrome.js": render.SITE_CHROME_ASSET_VERSION,
+        "site-chrome.css": render.SITE_CHROME_ASSET_VERSION,
+    }
+
+    def pages(self) -> list[Path]:
+        pages = sorted((ROOT / "ui" / "templates").glob("*.html"))
+        pages += sorted((ROOT / "web").glob("*.html"))
+        pages += sorted((ROOT / "web").glob("*/*.html"))
+        return [page for page in pages if page.parent.name not in {"models", "skills", "community", "story", "storyline", "topic", "daily", "weekly", "foundations"}]
+
+    def test_every_page_names_the_current_script_versions(self) -> None:
+        checked = 0
+        for page in self.pages():
+            html = page.read_text(encoding="utf-8")
+            for asset, version in self.VERSIONED.items():
+                for found in re.findall(rf"/{re.escape(asset)}\?v=([\w-]+)", html):
+                    checked += 1
+                    self.assertEqual(found, version, f"{page.relative_to(ROOT)} loads {asset}?v={found}")
+        self.assertGreater(checked, 40)

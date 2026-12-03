@@ -689,6 +689,7 @@ code, kbd, samp, pre {
 
 .site-desk-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
 }
 
@@ -1332,105 +1333,45 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   background-size: 14px;
 }
 
-/* ---- Move reading data (web/reader-transfer.js) ------------------------
-   The dialog reuses .site-dialog; these rules only lay out its body and the
-   one-time notice the iPhone Home Screen app shows on first launch. */
-.site-transfer {
-  display: grid;
-  gap: 0.75rem;
+/* ---- Home Screen install (web/install.js) ------------------------------
+   The sheet reuses .site-dialog. */
+.site-install {
   padding: 0.9rem 0 0;
 }
 
-.site-transfer p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.site-transfer label {
-  color: var(--fg);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.site-transfer textarea {
-  width: 100%;
-  padding: 0.55rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--card);
-  color: var(--fg);
-  font-family: var(--font-mono);
-  /* 16px keeps iOS from zooming the page when the box is focused. */
-  font-size: 16px;
-}
-
-.site-transfer button,
-.site-transfer-notice button {
-  min-height: 44px;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--fg);
-  cursor: pointer;
-}
-
-.site-transfer button:disabled {
-  cursor: default;
-  opacity: 0.55;
-}
-
-.site-transfer .site-transfer-primary,
-.site-transfer-notice .site-transfer-primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--bg);
-}
-
-.site-transfer-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.site-transfer-status {
-  min-height: 1.4em;
-}
-
-.site-transfer .site-transfer-status.is-error {
-  color: var(--err);
-}
-
-.site-transfer-notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.5rem 0;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--card);
-  color: var(--fg);
-  font-size: 0.9rem;
-}
-
-.site-transfer-notice p {
-  flex: 1 1 14rem;
-  margin: 0;
-}
-
-.site-transfer-status {
+.site-install-status {
   margin: 0.4rem 0 0;
   color: var(--muted);
   font-size: 0.85rem;
 }
 
-/* ---- Home Screen install (web/install.js) ------------------------------
-   The sheet reuses .site-dialog and the .site-transfer body rules. */
-.site-actions-fallback > button[hidden] {
+.site-install-row {
+  padding: 0.8rem 0 0.2rem;
+}
+
+.site-install-row[hidden] {
   display: none;
+}
+
+.site-install-row > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--feed-wash, var(--brief-wash, transparent));
+  color: var(--fg);
+  font-family: var(--font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+
+.site-install-row .site-nav-text {
+  font-size: 0.95rem;
 }
 
 .site-install-steps {
@@ -1450,10 +1391,6 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 .site-install-steps li > * + * {
   display: block;
   margin-top: 0.5rem;
-}
-
-.site-install-steps textarea {
-  box-sizing: border-box;
 }
 
 .site-install-glyph {

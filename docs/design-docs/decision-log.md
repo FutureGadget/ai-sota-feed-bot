@@ -1,5 +1,20 @@
 # Decision Log
 
+## 2026-12-03 (Drop Move reading data)
+
+- **Decision:** Remove "Move reading data" (`web/reader-transfer.js`, its
+  Desk button, the iPhone first-launch notice, the "copy your saved stories"
+  step of the install sheet, the `transfer.*` text keys and the product spec).
+  The owner decided the site does not need it.
+- **Also:** The install control moved from the bottom Settings section to a
+  full-width first row of the Editor's Desk (`prompt` and `ios` states only),
+  because an iPhone reader could not find Add to Home Screen.
+- **Impact:** An iPhone Home Screen app now starts with empty storage: no saved
+  stories, Watchlist or follows, and a new reader id, so analytics counts Safari
+  and the app as two readers. The older entries below that describe the feature
+  stay as history.
+- **Rollback:** Revert this commit.
+
 ## 2026-12-03 (Home Screen install UI reads one controller)
 
 - **Decision:** `window.aiFeedInstall` in `web/site-chrome.js` is the only place

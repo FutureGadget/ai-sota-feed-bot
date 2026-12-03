@@ -145,8 +145,8 @@ test('showCard reads storage, pointer and width', () => {
 
 test('sheet steps', () => {
   const ids = (input) => sheetSteps(input).map((step) => step.id);
-  assert.deepEqual(ids({ browser: 'safari', hasData: false }), ['share', 'add']);
-  assert.deepEqual(ids({ browser: 'safari', hasData: true }), ['copy', 'share', 'add']);
+  assert.deepEqual(ids({ browser: 'safari' }), ['share', 'add']);
+  assert.deepEqual(ids({ browser: 'chromium' }), ['share', 'add']);
   assert.equal(sheetSteps({ browser: 'safari' })[0].key, 'install.stepShareSafari');
   assert.equal(sheetSteps({ browser: 'chromium' })[0].key, 'install.stepShareChromium');
 });

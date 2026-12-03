@@ -26,21 +26,26 @@ single use) or lazy-loads `web/install.js` for the sheet.
 
 ## Surfaces
 
-- Editor's Desk, Settings: "Install app" or "Add to Home Screen", before "Move
-  reading data". Hidden in `installed` and `none`; follows `onChange`.
+- Editor's Desk, first row, above "Latest updates": one full-width button,
+  "Install app" (`prompt`) or "Add to Home Screen" (`ios`), with the hint "Open
+  LLM Digest from your Home Screen like an app". Hidden in `installed` and
+  `none`; follows `onChange`. It is the only install control in the Desk; the
+  Settings section no longer holds one. The Desk closes only after `prompt()`
+  ran or the sheet module loaded.
 - Home feed card: third in `onboardingHtml() || subscribeNudgeHtml() ||
   installCardHtml()`. Shows when the state is `prompt` or `ios`, the pointer is
   coarse, the viewport is under 768px, the reader visited on 3 different days
   or has a saved story or Watchlist entry, and "Not now" was not tapped in the
   last 90 days.
-- iPhone sheet (`web/install.js`): optional "Copy your saved stories first"
-  (when `isFreshStore` is false; encoded at open so the tap can write the
-  clipboard), the Share step for Safari or Chrome/Edge, and Add to Home Screen.
+- iPhone sheet (`web/install.js`): two steps, the Share step for Safari or
+  Chrome/Edge, then Add to Home Screen. There is no step to copy saved stories:
+  the Home Screen app starts with empty storage (see the 2026-12-03 decision
+  "Drop Move reading data").
 
 ## Storage and analytics
 
 Keys `ai_feed_visit_days_v1`, `ai_feed_install_card_dismissed_v1` and
-`ai_feed_install_launched_v1` are in `NOT_TRANSFERRED`. Events:
+`ai_feed_install_launched_v1` stay in the browser. Events:
 `install_cta_shown`, `install_cta_clicked` (`surface`, `state`),
 `install_prompt_result` (`outcome`), `app_installed`, `standalone_first_launch`;
 `display_mode` (`browser` or `standalone`) is a super property. Counts and
