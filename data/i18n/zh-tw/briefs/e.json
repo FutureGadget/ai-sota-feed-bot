@@ -19,6 +19,11 @@
   "brief_source": "c8066e4f3fe143e4",
   "written_at": "2026-12-02T15:14:00.029640+00:00"
  },
+ "ec5f5e52f3dab25a": {
+  "brief": "Claude 現已可透過 AWS AI Factories 使用，企業能在自己的資料中心內執行 Claude。客戶提供機房空間、電力與散熱，AWS 則建置並營運專用部署，安全與營運標準與任何 AWS Region 相同。Claude 透過 Amazon Bedrock 提供服務，推論完全在客戶機房的 AI 基礎設施上進行，輸入與輸出都留在內部。此方案適合需要專用運算資源、受高度監管或受資料主權法規限制的客戶，Akbank 與 Forlex 都表達了採用意願。目前僅在核准的地區提供，需洽詢 Anthropic 客戶團隊。",
+  "brief_source": "297ec03b71c47f9c",
+  "written_at": "2026-12-03T01:11:00.501767+00:00"
+ },
  "ed846439828328b8": {
   "brief": "ModelOS 是以 Rust 撰寫、專為 LLM 推論與訓練打造的裸機作業系統，在 GPU 機器上開機後即直接提供模型服務。它沒有行程、使用者空間與檔案系統，整台機器只執行一個核心，管理的對象是模型的權重、KV cache、專家與 GPU 程式。核心從 ring 0 直接驅動 GPU，沿用 cuBLAS、Strata、SGLang 等正式環境二進位檔中的 GPU kernel，並在單一核心上完成 HTTP/SSE 請求處理、tokenization、批次處理與 GPU 啟動。資源上採用全系統統一預算：每個模型保有等量的 VRAM 與 RAM 保底額度，其餘依需求出借，閒置模型會停放到 RAM，喚醒順序則依等待中請求的期限決定。專案可在裸機或透過 VFIO 直通 GPU 的 KVM 客體機上執行，並設計用於作業系統層級的遞迴自我改進（RSI），歡迎透過 issue 與 pull request 參與貢獻。",
   "brief_source": "f0c9ca49b2ed931a",
