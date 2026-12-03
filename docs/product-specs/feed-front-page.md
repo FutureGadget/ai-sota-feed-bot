@@ -41,11 +41,36 @@ Every card in the list, front page or not, is:
 the ranked-because line, the fresh/trend/boost signals, "Also covered by", and
 the Useful / Not relevant / Hype row. One panel is open at a time; an outside
 click or Escape closes it (Escape returns focus to "⋯"). A vote from an email
-link opens the panel of the voted card. Thumbnails are not shown.
+link opens the panel of the voted card. Thumbnails are not shown. Every
+language edition uses the same cards and the same panel.
 
-The Korean feed (`/ko/`) has no panel: its front-page cards show the source
-line (source, date, New, storyline) and drop the ranking signals; the lead
-keeps its summary.
+### Briefs on the front page
+
+A feed item may carry `brief`, a 3-5 sentence summary of the article in the
+card's language. Only the five front-page cards show it, and only when the
+item has one. Every other card, and every view without a front page, shows no
+brief and no control for one.
+
+On those cards the headline opens the brief in place:
+
+- A small muted chevron follows the headline's last word. It points down when
+  the brief is closed and up when it is open. The chevron and the last word
+  never wrap apart; a title with no spaces keeps its last two characters with
+  the chevron.
+- A plain click, Enter, or Space on the headline toggles the brief. Several
+  briefs can be open at once.
+- The open panel sits under the headline (under the lead's standfirst, which
+  stays): the brief, then one link, "Read the original ↗" (`card.briefOriginal`),
+  which opens the article in a new tab. The label names no source: for an
+  aggregator item the card's source is the aggregator, while the link opens
+  the article itself. A thin rule on its left sets it apart from the
+  standfirst.
+- The headline stays a real link to the article. Cmd/ctrl/shift/alt-click,
+  middle click, long-press, and the `o` shortcut open the article as before.
+
+Screenshots: `docs/assets/feed-top-briefs-2026-12-03/`
+(`en-desktop-closed.jpg`, `en-desktop-light.jpg`, `en-mobile-dark.jpg`,
+`ko-mobile-light.jpg`, `zh-tw-mobile-light.jpg`).
 
 Screenshots: `docs/assets/feed-front-page-2026-10-09/` (the experiment
 comparison), `docs/assets/broadsheet-theme-2026-10-10/` (every page type) and
@@ -89,6 +114,23 @@ The Useful / Not relevant / Hype buttons live in the "⋯" panel on every card.
 They stay in the DOM (inside the closed `<details>`), because they feed
 `auto_tune`.
 
+Briefs:
+
+- The headline carries `data-brief-toggle`, `aria-expanded`, and
+  `aria-controls` pointing at the panel (`fp-brief-<rank>`, `hidden` while
+  closed). Screen readers hear it as a link that is expanded or collapsed.
+- Open state is a set of item keys (`openBriefKeys`), and the cards render
+  from it. A feed refresh, a lens round trip, or a save/hide re-render keeps
+  every open brief open, with no jump.
+- Opening a brief sends `brief_open` with the same fields as `click`. Closing
+  sends nothing. "Read the original" and modified headline clicks send
+  `click`. `pipeline/auto_tune.py` counts only `click`, so a brief read never
+  counts as a visit to the source.
+- Opening a brief does not select the card. Clicking anywhere else on a card
+  still selects it for the keyboard shortcuts. Enter on a focused control
+  belongs to that control; Enter on a selected card with nothing focused, and
+  `o` always, open the article.
+
 Below 860px the front page is a single column in rank order. At no width may it
 add horizontal scrolling.
 
@@ -102,5 +144,5 @@ If votes per reader drop sharply, bring the row back onto the lead card first.
 ## Out of scope
 
 - The crawler/no-JS feed seed keeps its plain list.
-- Web fonts: system serif stacks only (Iowan Old Style/Charter/Georgia; Bodoni
-  or Didot for the display face where installed). No new font download.
+- Web fonts: the front page uses the site's self-hosted Geist
+  (`docs/FRONTEND.md`) and adds no font of its own.

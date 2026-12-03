@@ -1,5 +1,20 @@
 # Decision Log
 
+## 2026-12-03 (Briefs on the front page five, opened from the headline)
+
+- **Decision:** Every feed card with at least `translator.BRIEF_MIN_CHARS` (400) characters of evidence gets an English `brief` (3 to 5 sentences), written by Claude Haiku in the same call as `summary_1line` (`pipeline/summaries.py`). The feed shows a brief only on the five front-page cards, in every language. A plain click on one of those headlines opens the brief in place, with a link to the original. Cmd, ctrl and middle clicks still open the article. Every other card has no brief and its headline links out as before. The old "Read the brief" toggle on every localized card is gone.
+- **Rationale:** The top five get most of the attention, and a brief lets a reader finish the story without opening a tab, which is the finishable job. Showing a brief on every card made the list long. Briefs are still written for every card, because localized briefs also feed the recap pages (`pipeline/brief_archive.py`) and the call is already paid. A translated card shows only its translated brief, never the English one, and `brief` is not part of the translation hash, so English briefs cause no retranslation.
+- **Impact:** Opening a brief logs `brief_open`, not `click`. `pipeline/auto_tune.py` counts only `click`, so front-page sources earn CTR only when a reader goes to the article from the brief or with a modified click. Expect fewer `click` events on ranks 1 to 5. Cards admitted before the deploy get a brief only while they are in the build's day ledger, so for up to 24 hours some front-page cards from the previous UTC day link out directly. Specs: `docs/product-specs/feed-front-page.md`, `docs/product-specs/live-feed.md` ("Card summaries").
+- **Rollback:** Revert the commits. Entries in `data/processed/summaries.json` keep a `brief` key that nothing else reads; no migration.
+
+## 2026-12-03 (Separators that drop at a line break; a phone header that never cuts the brand)
+
+- **Decision:** A " · " between parts of a wrapping line is never a glyph a wrap can strand. Card meta lines (`web/front-page.css`) give every item a leading slot holding its dot, shift the line left by one slot, and clip there, so an item that starts a line loses its dot. The masthead status and the Model Radar rail use `.meta-sep`, a space whose dot is its background, which the browser drops at a break. In the site bar (`web/site-chrome.css`) the brand never shrinks: actions that do not fit wrap to their own row. Below 481px the language menu is its globe alone, and the scrolled bar leaves it in the header.
+- **Context / Problem:** The owner's review found "· Paper" starting a line under a long source name, the status line ending in "·", and "L..." for "LLM Digest" in the 390px header on pages with the language menu.
+- **Rationale:** Both separator fixes hold for any text length and language without measuring in script. Wrapping the bar instead of truncating makes the brand's visibility structural rather than a per-locale width budget; the globe and the scrolled-bar rule keep the common phones to one row.
+- **Impact:** At 390px the English, Korean and Chinese home bars are one row; Russian wraps its buttons under the brand at the top. The language menu summary now shares the bar's button rules (sans label, 36px desktop height, single border).
+- **Rollback:** Revert the commits; no data or storage change.
+
 ## 2026-12-03 (Drop Move reading data)
 
 - **Decision:** Remove "Move reading data" (`web/reader-transfer.js`, its

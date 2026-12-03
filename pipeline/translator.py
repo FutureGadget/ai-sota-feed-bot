@@ -69,6 +69,9 @@ INSTRUCTION = (
 # Field the model writes from the article context instead of translating.
 BRIEF = "brief"
 BRIEF_REQUEST = "Write the brief of the article context."
+# Article text shorter than this says no more than the card's summary already
+# does, so no brief is written from it (English or localized).
+BRIEF_MIN_CHARS = 400
 
 
 @dataclass(frozen=True)

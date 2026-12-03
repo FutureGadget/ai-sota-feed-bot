@@ -64,12 +64,29 @@ surface `summary` in `config/translation.json`).
   beyond the evidence. An answer that is empty, over 260 characters, or repeats
   the title is rejected and the old text stays.
 - **Original text.** The replaced teaser moves to `source_summary_1line`.
-- **Cache.** `data/processed/summaries.json` maps the item URL to its summary and
-  the evidence it came from. A card is summarized once. It is summarized again
-  only when its evidence is at least 20% longer than before (a fetched article
-  after a snippet). Entries unseen for 30 days are dropped. The Korean card
-  translation is keyed by a hash of `summary_1line`, so a new summary
-  retranslates the card.
+- **Brief.** When the evidence holds at least `BRIEF_MIN_CHARS` (400,
+  `pipeline/translator.py`) characters, the same call also writes `brief`: 3 to
+  5 plain sentences on what the article says, in the model's own words, with
+  only facts the evidence states. It gives the specifics (who shipped or found
+  what, names, versions, numbers) without hype and without a "This article"
+  opener. It is written from the same evidence as the summary: the judged page
+  excerpt, the fetched article, or the collector's own text (an arXiv abstract,
+  release notes, a full-text feed). A brief shorter than 150 or longer than
+  1,200 characters, one that repeats the title or the summary, or one copied
+  verbatim from the evidence is dropped, and the summary still applies. A card
+  with no brief, under the floor or dropped, has no `brief` key. The front page
+  shows the brief on its top five cards.
+- **Cache.** `data/processed/summaries.json` maps the item URL to its summary,
+  its brief, and the evidence they came from. A card is summarized once. It is
+  summarized again only when its evidence is at least 20% longer than before (a
+  fetched article after a snippet). An entry written before briefs existed is
+  asked once more for its brief when its evidence clears the floor. That call
+  keeps the entry's existing summary, and these backfills run after the build's
+  new cards inside the same call cap. A rejected brief is not requested again
+  until the evidence grows. Entries unseen for 30 days are dropped. The Korean
+  card translation is keyed by a hash of `summary_1line`, so a new summary
+  retranslates the card. The hash leaves `brief` out, so an English brief never
+  retranslates a card.
 - **Limits.** At most `summaries.max_calls_per_run` (80) calls per build. Spend
   goes to the shared USD ledger (`docs/how-to/translation-budget-and-quota.md`).
   At the monthly cap, with no credentials (`summary_skipped

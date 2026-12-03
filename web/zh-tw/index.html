@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261203-desk-install" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261203-header" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -51,7 +51,7 @@
         "card.alsoCovered": "其他報導來源",
         "card.boostBadge": "👍 讀者推升",
         "card.boostTitle": "讀者的點擊與回饋提升了 {source} 的排序",
-        "card.briefToggle": "閱讀摘要",
+        "card.briefOriginal": "閱讀原文",
         "card.climbingLabel": "。兩次更新之間從第 {prev} 名升到第 {last} 名",
         "card.climbingTitle": "兩次更新之間從第 {prev} 名升到第 {last} 名",
         "card.englishTag": "English",
@@ -449,7 +449,7 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261203-desk-install"></script>
+  <script defer src="/site-chrome.js?v=20261203-header"></script>
   <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
@@ -867,31 +867,6 @@
       border-color: var(--border);
       color: var(--muted);
       background: transparent;
-    }
-    /* Reset the site's boxed disclosure: a text toggle that opens a quiet panel. */
-    .card-brief { margin-top: 8px; border: 0; border-radius: 0; overflow: visible; }
-    .card-brief > summary {
-      display: inline-flex;
-      justify-content: flex-start;
-      gap: 4px;
-      padding: 2px 0;
-      border: 0;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .card-brief > summary:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
-    .card-brief[open] > summary { border-bottom: 0; }
-    .card-brief > summary::after { width: 0.85em; height: 0.85em; }
-    .card-brief > p {
-      margin: 8px 0 0;
-      padding: 10px 14px;
-      border-left: 2px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      background: color-mix(in srgb, var(--fg) 4%, transparent);
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--fg);
     }
     a.badge-storyline {
       text-decoration: none;
@@ -1615,6 +1590,7 @@
       color:var(--muted); }
     .mr-rail-meta { display:block; margin-top:.1rem; font-family:var(--font-mono);
       font-size:.75rem; color:var(--muted); }
+    .mr-rail-part { white-space:nowrap; }
     .mr-rail-badge { display:inline-flex; align-items:center; margin-left:.4rem; font-size:.75rem;
       font-weight:700; padding:.04rem .38rem; border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
       border-radius:999px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--card)); }
@@ -1665,7 +1641,6 @@
     .card-top .badge, .badge { border:0; border-radius: var(--radius-control); padding:.05rem 0;
       background:transparent; font-family:var(--font-mono);
       font-size:.75rem; }
-    .card-top .badge::before { content:"· "; color:var(--border); }
     /* Storyline badge is the one tappable control inside .card-meta: give it
        a real 44px-tall hit box (WCAG 2.5.8 AAA / iOS HIG), not a halo, so the
        whole pill - including its meta-row line height - is the target. */
@@ -1910,7 +1885,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261203-desk-install" />
+  <link rel="stylesheet" href="/front-page.css?v=20261203-radar-line" />
   <link rel="stylesheet" href="/skills-strip.css?v=20261102-radar" />
   <link rel="stylesheet" href="/watchlist.css?v=20261110-watch" />
 </head>
@@ -2554,6 +2529,9 @@
     }
 
     let selectedItemKey = null;
+    // Front-page briefs the reader has opened, by item key. Cards render their
+    // open state from this, so a feed refresh or lens round trip keeps them open.
+    const openBriefKeys = new Set();
 
     function getVisibleCards() {
       const list = document.getElementById('list');
@@ -2642,12 +2620,16 @@
           moveCardSelection(-1);
         } else if (e.key === 'o' || e.key === 'Enter') {
           if (!selectedItemKey) return;
+          // Enter on a focused control is that control's own action (a
+          // front-page headline opens its brief); `o` always opens the article.
+          if (e.key === 'Enter' && target?.closest?.('a[href], button, summary')) return;
           const cards = getVisibleCards();
           const current = cards.find((c) => c.dataset.itemKey === selectedItemKey);
-          const link = current?.querySelector('a[data-track="item-link"]');
+          const link = current?.querySelector('h3 a[data-track="item-link"]');
           if (link) {
             e.preventDefault();
-            link.click();
+            trackItemLink(link, 'click');
+            window.open(link.href, '_blank', 'noopener');
           }
         } else if (e.key === 's') {
           if (!selectedItemKey) return;
@@ -3264,8 +3246,10 @@
         });
       } else {
         for (const ev of events) {
-          if (ev.event_type !== 'click') continue;
-          posthogCapture('click', {
+          // `click` alone feeds auto_tune.py's per-source CTR; opening a
+          // brief in place is not a visit to the source.
+          if (ev.event_type !== 'click' && ev.event_type !== 'brief_open') continue;
+          posthogCapture(ev.event_type, {
             item_id: ev.item_id || null,
             source: ev.source || null,
             rank_position: ev.rank_position || null,
@@ -3274,6 +3258,32 @@
           });
         }
       }
+    }
+
+    function trackItemLink(a, eventType) {
+      captureEvents([{
+        event_type: eventType,
+        item_id: a.dataset.itemId || null,
+        title: a.dataset.title || null,
+        url: a.getAttribute('href') || null,
+        source: a.dataset.source || null,
+        rank_position: Number(a.dataset.rank || 0) || null,
+        run_id: a.dataset.runId || null,
+        ts: new Date().toISOString(),
+      }]);
+    }
+
+    // Returns whether the brief is now open.
+    function toggleBrief(link) {
+      const key = link.closest('article[data-item-key]')?.dataset.itemKey;
+      const panel = document.getElementById(link.getAttribute('aria-controls') || '');
+      if (!key || !panel) return false;
+      const open = link.getAttribute('aria-expanded') !== 'true';
+      if (open) openBriefKeys.add(key);
+      else openBriefKeys.delete(key);
+      link.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+      return open;
     }
 
     // Human display names for source slugs (config/sources.yaml). Raw ids
@@ -3897,6 +3907,20 @@
       };
     }
 
+    // The chevron shares an unbreakable run with the headline's last word, so
+    // it never wraps onto a line by itself. A word joiner does not hold an
+    // inline-block in Chrome. Titles without spaces (Chinese) glue only their
+    // last two characters, which keeps the rest of the headline wrappable.
+    function titleWithChevronHtml(plainTitle) {
+      const text = String(plainTitle).trim();
+      const cut = text.search(/\S+$/);
+      let tail = cut >= 0 ? text.slice(cut) : '';
+      const chars = Array.from(tail);
+      if (chars.length > 12) tail = chars.slice(-2).join('');
+      const head = text.slice(0, text.length - tail.length);
+      return `${esc(head)}<span class="brief-tail">${esc(tail)}<span class="brief-chev" aria-hidden="true"></span></span>`;
+    }
+
     function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '' } = {}) {
       const key = itemKey(it);
       const rawTitle = String(it.title || t('card.untitled'));
@@ -3976,6 +4000,11 @@
       // Release items without a real excerpt render as compact rows, not
       // full cards; class-only so save/share/hide/swipe handlers keep working.
       const isReleaseRow = type === 'release' && (!summaryRaw || isGenericReleaseNotes(summaryRaw));
+      // Only the front page carries a brief: there the headline opens it in
+      // place, and everywhere else the headline is a plain article link.
+      const brief = frontPage && rank !== null ? String(it.brief || '').trim() : '';
+      const briefId = brief ? `fp-brief-${rank}` : '';
+      const briefOpen = !!brief && openBriefKeys.has(key);
       const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', it.beyond_cap ? 'beyond-cap-card' : '', frontPage ? `fp-${frontPage}` : ''].filter(Boolean).join(' ');
       const kicker = frontPage
         ? (FRONT_PAGE_CATEGORY_LABELS[String(it.judge_category || '').toLowerCase()]
@@ -3988,8 +4017,7 @@
           ${frontPage !== 'lead' && rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
-              <span class="src">${source}</span>
-              ${published ? `<span class="when">${esc(published)}</span>` : ''}
+              <span class="card-byline"><span class="src">${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
               ${watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : ''}
               ${type !== 'news' ? `<span class="badge">${typeLabel}</span>` : ''}
               ${languageTag}
@@ -4020,9 +4048,12 @@
           </div>
           <div class="card-main">
             <div class="card-text">
-              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${title}</a></h3>
+              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url)) : title}</a></h3>
               ${summary && frontPage === 'lead' ? `<p class="why"${enAttr}>${summary}</p>` : ''}
-              ${it.brief ? `<details class="card-brief"><summary>${esc(t('card.briefToggle'))}</summary><p>${esc(it.brief)}</p></details>` : ''}
+              ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
+                <p>${esc(brief)}</p>
+                <a href="${href}" target="_blank" rel="noopener" data-track="item-link" data-brief-source data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${esc(t('card.briefOriginal'))}<span aria-hidden="true">&nbsp;↗</span></a>
+              </div>` : ''}
             </div>
           </div>
         </article>`;
@@ -4044,12 +4075,30 @@
       if (el && el.textContent !== text) el.textContent = text;
     }
 
+    // The masthead status joins its parts with " · ". Each separator is a
+    // space with its dot painted as the background, so where the line wraps
+    // the browser drops that space, dot and all, instead of ending a line
+    // with a stray "·".
+    function setMetaLine(text) {
+      const meta = document.getElementById('meta');
+      meta.replaceChildren();
+      text.split(' · ').forEach((part, i) => {
+        if (i) {
+          const sep = document.createElement('span');
+          sep.className = 'meta-sep';
+          sep.textContent = ' ';
+          meta.append(sep);
+        }
+        meta.append(part);
+      });
+    }
+
     const LIST_FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
     function listFocusableControls(root) {
       if (!root) return [];
       return Array.from(root.querySelectorAll(LIST_FOCUSABLE_SELECTOR))
-        .filter((control) => !control.hidden && control.getAttribute('aria-hidden') !== 'true');
+        .filter((control) => !control.closest('[hidden]') && control.getAttribute('aria-hidden') !== 'true');
     }
 
     function focusSelectorForControl(control) {
@@ -4059,7 +4108,8 @@
       for (const name of ['data-save-id', 'data-share-id', 'data-hide-id']) {
         if (control.hasAttribute(name)) return `[${name}]`;
       }
-      if (control.matches('a[data-track="item-link"]')) return 'a[data-track="item-link"]';
+      if (control.matches('a[data-brief-source]')) return 'a[data-brief-source]';
+      if (control.matches('h3 a[data-track="item-link"]')) return 'h3 a[data-track="item-link"]';
       for (const name of ['data-export-saved', 'data-copy-saved', 'data-clear-filters', 'data-toggle-hidden', 'data-clear-hidden', 'data-search-action']) {
         if (control.hasAttribute(name)) return `[${name}]`;
       }
@@ -4711,7 +4761,7 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      document.getElementById('meta').textContent = `${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`;
+      setMetaLine(`${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`);
       setFeedStatus(countText);
       syncSectionTabs();
 
@@ -5364,25 +5414,31 @@
           return;
         }
 
+        const a = e.target.closest('a[data-track="item-link"]');
+        // A plain click on a front-page headline opens its brief instead of
+        // the article; cmd/ctrl/shift/alt and middle clicks still open the link.
+        // The open brief is the feedback, so the card is not also selected.
+        const plainClick = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+        if (plainClick && a?.hasAttribute('data-brief-toggle')) {
+          e.preventDefault();
+          if (toggleBrief(a)) trackItemLink(a, 'brief_open');
+          return;
+        }
+
         const clickedCard = e.target.closest('#list > article[data-item-key]');
         if (clickedCard) {
           selectCard(clickedCard, { scroll: false });
         }
+        if (a) trackItemLink(a, 'click');
+      });
 
-        const a = e.target.closest('a[data-track="item-link"]');
+      // Space activates a button but not a link; the brief headline is both.
+      list.addEventListener('keydown', (e) => {
+        if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey) return;
+        const a = e.target.closest?.('a[data-brief-toggle]');
         if (!a) return;
-
-        const event = {
-          event_type: 'click',
-          item_id: a.dataset.itemId || null,
-          title: a.dataset.title || null,
-          url: a.getAttribute('href') || null,
-          source: a.dataset.source || null,
-          rank_position: Number(a.dataset.rank || 0) || null,
-          run_id: a.dataset.runId || null,
-          ts: new Date().toISOString(),
-        };
-        captureEvents([event]);
+        e.preventDefault();
+        if (toggleBrief(a)) trackItemLink(a, 'brief_open');
       });
 
       initSwipeToHide();
@@ -5731,7 +5787,10 @@
       var shortLabel = capIsIndex ? t('radar.indexShort') : t('radar.elo');
       // Keep the input qualifier visible so this cannot read as a blended rate.
       var shortPrice = price;
-      var metric = capDisplay + ' ' + shortLabel + (shortPrice ? ' &middot; ' + mrEsc(shortPrice) : '');
+      // The rail is too narrow for both: the price then takes a line of its
+      // own, and the separator (see setMetaLine) drops at the break.
+      var metric = '<span class="mr-rail-part">' + capDisplay + ' ' + shortLabel + '</span>' +
+        (shortPrice ? '<span class="meta-sep"> </span><span class="mr-rail-part">' + mrEsc(shortPrice) + '</span>' : '');
       return (
         '<li class="mr-rail-row">' +
           '<a class="mr-rail-link" href="' + mrDetailUrl(m) + '" data-model-radar-target="detail" data-model-radar-model="' + mrEsc(modelSlug) + '">' +

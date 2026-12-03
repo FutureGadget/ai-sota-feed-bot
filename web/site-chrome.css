@@ -216,6 +216,7 @@ code, kbd, samp, pre {
 
 .site-bar-actions > button,
 .site-bar-actions > a,
+.site-bar-actions > .site-language-menu > summary,
 .site-actions-fallback > button,
 .site-actions-fallback > a {
   display: inline-flex;
@@ -238,6 +239,8 @@ code, kbd, samp, pre {
 
 .site-bar-actions > button:hover,
 .site-bar-actions > a:hover,
+.site-bar-actions > .site-language-menu > summary:hover,
+.site-bar-actions > .site-language-menu[open] > summary,
 .site-actions-fallback > button:hover,
 .site-actions-fallback > a:hover {
   border-color: var(--accent);
@@ -269,52 +272,32 @@ code, kbd, samp, pre {
   letter-spacing: 0;
 }
 
-.site-bar-actions > .site-bar-language-action {
-  gap: 0.3rem;
-  font-weight: 700;
-}
-
-/* The language menu (site-chrome.js): a closed summary that looks like the
-   other bar buttons, and a list of every language below it. */
+/* The language menu (site-chrome.js): a closed summary that is one more bar
+   button, and a list of every language below it. The UI library's boxed
+   <details> defaults (border, clipping, chevron row, inset content) are
+   undone here so the menu matches its sibling buttons. */
 .site-language-menu {
   position: relative;
-  /* Chrome's default styles for <details> clip its content box. */
+  border: 0;
+  border-radius: 0;
   overflow: visible;
 }
 
-.site-language-menu > summary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-height: 44px;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  color: var(--fg);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1;
+.site-bar-actions > .site-language-menu > summary {
+  gap: 0.3rem;
   list-style: none;
-  cursor: pointer;
+  user-select: none;
 }
 
 .site-language-menu > summary::-webkit-details-marker {
   display: none;
 }
 
-.site-language-menu > summary:hover,
-.site-language-menu[open] > summary {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 .site-language-list {
   position: absolute;
   top: calc(100% + 0.35rem);
   right: 0;
+  margin: 0;
   z-index: 60;
   display: grid;
   min-width: 11rem;
@@ -773,6 +756,7 @@ code, kbd, samp, pre {
 
 .site-bar-actions > button,
 .site-bar-actions > a,
+.site-bar-actions > .site-language-menu > summary,
 .site-actions-fallback > button,
 .site-actions-fallback > a,
 .site-context > a,
@@ -790,6 +774,8 @@ code, kbd, samp, pre {
 
 .site-bar-actions > button:hover,
 .site-bar-actions > a:hover,
+.site-bar-actions > .site-language-menu > summary:hover,
+.site-bar-actions > .site-language-menu[open] > summary,
 .site-actions-fallback > button:hover,
 .site-actions-fallback > a:hover,
 .site-context > a:hover,
@@ -910,7 +896,8 @@ code, kbd, samp, pre {
 /* Pointer devices get compact 36px controls; touch keeps 44px targets. */
 @media (pointer: fine) and (min-width: 641px) {
   .site-bar-actions > button,
-  .site-bar-actions > a {
+  .site-bar-actions > a,
+  .site-bar-actions > .site-language-menu > summary {
     min-height: 36px;
     padding: 0.4rem 0.8rem;
   }
@@ -928,43 +915,32 @@ code, kbd, samp, pre {
 }
 
 @media (max-width: 640px) {
-  /* Brand + actions share one line on most phones; below 480px the extra
-     language action gets its own controls row so the brand remains visible. */
+  /* The brand never shrinks. When brand and actions do not fit on one line
+     the actions wrap to a row of their own, and space-between starts a lone
+     item at the left edge, so "LLM Digest" is never cut short. */
   .site-bar {
     margin-left: 0;
     margin-right: 0;
-    flex-wrap: nowrap;
     gap: 0.5rem;
   }
 
   .site-brand {
+    flex: none;
     font-size: 1rem;
-    flex-shrink: 1;
-    overflow: hidden;
-  }
-
-  .site-brand > span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .site-bar-actions {
-    gap: 0.35rem;
+    flex: none;
     flex-wrap: nowrap;
-    flex-shrink: 0;
-    justify-content: flex-end;
+    gap: 0.35rem;
   }
 
   .site-bar-actions > button,
-  .site-bar-actions > a {
+  .site-bar-actions > a,
+  .site-bar-actions > .site-language-menu > summary {
     padding-right: 0.6rem;
     padding-left: 0.6rem;
     font-size: 0.8rem;
-  }
-
-  .site-bar-actions > .site-subscribe-action {
-    padding-right: 0.6rem;
-    padding-left: 0.6rem;
   }
 
   .site-desk-full {
@@ -1019,108 +995,33 @@ code, kbd, samp, pre {
 }
 
 @media (max-width: 480px) {
-  .site-bar {
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .site-bar.site-bar-fixed {
-    flex-wrap: nowrap;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .site-bar.site-bar-fixed > .site-brand {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-  }
-
-  .site-bar.site-bar-fixed > .site-brand > span:last-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .site-bar.site-bar-fixed > .site-bar-actions {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    width: auto;
-    max-width: calc(100% - 2rem);
-    justify-content: flex-end;
-  }
-
-  .site-brand {
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .site-brand > span:last-child {
-    overflow: visible;
-    text-overflow: clip;
-  }
-
   .site-bar-actions {
-    width: 100%;
-    justify-content: flex-start;
     gap: 0.3rem;
   }
 
   .site-bar-actions > button,
-  .site-bar-actions > a {
+  .site-bar-actions > a,
+  .site-bar-actions > .site-language-menu > summary {
     padding-right: 0.5rem;
     padding-left: 0.5rem;
   }
 
-  .site-bar-actions > .site-theme-toggle {
+  /* The language menu shrinks to its globe; the summary's aria-label still
+     names the current language. */
+  .site-bar-actions > .site-language-menu > summary {
     width: 44px;
-    min-width: 44px;
+    padding-right: 0;
+    padding-left: 0;
+    font-size: 1rem;
   }
 
-  .site-bar-actions > .site-bar-language-action {
-    min-width: 3.65rem;
+  .site-bar-actions > .site-language-menu > summary > .site-language-code,
+  .site-bar-actions > .site-language-menu > summary::after {
+    display: none;
   }
 
-  .site-chrome-enhanced [data-site-browse-open] {
-    min-width: 5.15rem;
-  }
-}
-
-/* Precision phone bar: brand and actions share one row whenever they fit
-   (no language action, 370px and up). Narrower phones and pages with the
-   extra language action keep the two-row layout above. */
-@media (min-width: 370px) and (max-width: 480px) {
-  .site-bar:not(:has(.site-bar-language-action)) {
-    flex-wrap: nowrap;
-    align-items: center;
-  }
-
-  .site-bar:not(:has(.site-bar-language-action)) > .site-brand {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-  }
-
-  .site-bar:not(:has(.site-bar-language-action)) > .site-brand > span:last-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .site-bar:not(:has(.site-bar-language-action)) > .site-bar-actions {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    width: auto;
-    justify-content: flex-end;
-  }
-}
-
-@media (max-width: 360px) {
-  /* Keep the brand and primary subscribe action legible in the compact bar.
-     The language action remains available in the in-flow header above. */
+  /* The scrolled bar keeps one row: the language menu stays in the header at
+     the top of the page. */
   .site-bar.site-bar-fixed .site-bar-language-action {
     display: none;
   }

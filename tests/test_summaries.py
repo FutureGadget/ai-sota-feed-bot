@@ -32,18 +32,32 @@ def reply(payload, **usage):
     return SimpleNamespace(content=[SimpleNamespace(type="text", text=text)], usage=SimpleNamespace(**u))
 
 
+def asks_brief(call: dict) -> bool:
+    return '"brief"' in call["messages"][0]["content"].rsplit("\n", 1)[-1]
+
+
 class APILimit(RuntimeError):
     """Stands in for the Anthropic API refusing a request at the key's limit."""
 
     status_code = 429
 
 
-class SummaryClient:
-    """Answers each request with ``answer(title)``; records every request."""
+def default_brief(title: str) -> str:
+    return (
+        f"{title} describes an on-device runtime for language models. It runs models on phones with no "
+        "network connection. The team says the runtime ships as an SDK for iOS and Android."
+    )
 
-    def __init__(self, answer=lambda title: f"{title} covers one topic in a sentence.", error=None, **usage):
+
+class SummaryClient:
+    """Answers each request with ``answer(title)``, plus ``brief(title)`` when the request asks
+    for a brief; records every request."""
+
+    def __init__(self, answer=lambda title: f"{title} covers one topic in a sentence.", error=None,
+                 brief=default_brief, **usage):
         self.calls: list[dict] = []
         self.answer = answer
+        self.brief = brief
         self.error = error
         self.usage = usage
         self.messages = self
@@ -55,7 +69,12 @@ class SummaryClient:
         user = kwargs["messages"][0]["content"]
         title = user.split("\n", 1)[0].removeprefix("Title: ")
         answer = self.answer(title)
-        return reply(answer[4:] if answer.startswith("RAW:") else {"summary": answer}, **self.usage)
+        if answer.startswith("RAW:"):
+            return reply(answer[4:], **self.usage)
+        payload = {"summary": answer}
+        if asks_brief(kwargs):
+            payload["brief"] = self.brief(title)
+        return reply(payload, **self.usage)
 
     def titles(self) -> list[str]:
         return [c["messages"][0]["content"].split("\n", 1)[0].removeprefix("Title: ") for c in self.calls]
@@ -180,7 +199,7 @@ class RejectionTest(SummarizerCase):
             with self.subTest(answer=answer):
                 item = make_item()
                 old = item["summary_1line"]
-                s = self.summarizer(SummaryClient(lambda title, a=answer: a))
+                s = self.summarizer(SummaryClient(lambda title, a=answer: a, brief=lambda title: ""))
                 self.assertEqual(s.apply([item]), 0)
                 self.assertEqual(item["summary_1line"], old)
                 self.assertNotIn("source_summary_1line", item)
@@ -188,7 +207,7 @@ class RejectionTest(SummarizerCase):
 
     def test_an_overlong_answer_is_rejected(self):
         item = make_item()
-        s = self.summarizer(SummaryClient(lambda title: "word " * 80))
+        s = self.summarizer(SummaryClient(lambda title: "word " * 80, brief=lambda title: ""))
         self.assertEqual(s.apply([item]), 0)
         self.assertTrue(item["summary_1line"].startswith("Hi HN"))
 
@@ -212,6 +231,129 @@ class RejectionTest(SummarizerCase):
         self.assertEqual(items[1]["summary_1line"], "Post 2 covers one post.")
         self.assertEqual(s.stats["errors"], 1)
         self.assertNotIn(items[0]["url"], s.entries)
+
+
+class BriefTest(SummarizerCase):
+    def legacy_store(self, *items, summary="Old summary sentence for this card."):
+        """A store written before briefs existed: entries with no ``brief`` key."""
+        entries = {}
+        for item in items:
+            evidence = summaries.evidence_text(item)
+            entries[item["url"]] = {
+                "summary": summary, "evidence_hash": summaries._hash(evidence), "evidence_chars": len(evidence),
+                "model": "claude-haiku-5-5", "summarized_at": NOW.isoformat(), "last_seen": NOW.isoformat(),
+                "title": item["title"],
+            }
+        self.store.write_text(json.dumps({"version": 1, "entries": entries}))
+
+    def test_the_brief_is_written_in_the_same_call_as_the_summary(self):
+        client = SummaryClient()
+        item = make_item()
+        self.summarizer(client).apply([item])
+        self.assertEqual(len(client.calls), 1)
+        self.assertTrue(asks_brief(client.calls[0]))
+        self.assertEqual(item["summary_1line"], "Post 1 covers one topic in a sentence.")
+        self.assertEqual(item["brief"], default_brief("Post 1"))
+
+    def test_evidence_under_the_floor_asks_for_no_brief_and_the_item_gets_none(self):
+        floor = translator.BRIEF_MIN_CHARS
+        for chars, asked in ((floor - 1, False), (floor, True)):
+            with self.subTest(chars=chars):
+                client = SummaryClient()
+                item = make_item(summary="Evidence " + "x" * (chars - len("Evidence ")))
+                s = summaries.Summarizer(client=client, store_path=Path(self.tmp.name) / f"s{chars}.json",
+                                         now=self.clock, ledger=self.ledger())
+                s.apply([item])
+                self.assertEqual(asks_brief(client.calls[0]), asked)
+                self.assertEqual("brief" in item, asked)
+                self.assertEqual(item["summary_1line"], "Post 1 covers one topic in a sentence.")
+
+    def test_a_cached_brief_is_applied_with_no_call(self):
+        warm = self.summarizer(SummaryClient())
+        warm.apply([make_item()])
+        warm.save()
+        client = SummaryClient()
+        item = make_item()
+        self.summarizer(client).apply([item])
+        self.assertEqual(client.calls, [])
+        self.assertEqual(item["brief"], default_brief("Post 1"))
+
+    def test_an_entry_written_before_briefs_is_redone_for_its_brief_and_keeps_its_summary(self):
+        self.legacy_store(make_item())
+        client = SummaryClient(lambda title: "A different summary the backfill must not use.")
+        item = make_item()
+        s = self.summarizer(client)
+        self.assertEqual(s.apply([item]), 1)
+        s.save()
+        self.assertEqual(len(client.calls), 1)
+        self.assertEqual(item["brief"], default_brief("Post 1"))
+        self.assertEqual(item["summary_1line"], "Old summary sentence for this card.")
+        again = SummaryClient()
+        self.summarizer(again).apply([make_item()])
+        self.assertEqual(again.calls, [])
+
+    def test_an_entry_written_before_briefs_with_short_evidence_is_not_redone(self):
+        short = make_item(summary="A short teaser about running models on phones offline.")
+        self.legacy_store(short)
+        client = SummaryClient()
+        item = make_item(summary=short["summary"])
+        self.summarizer(client).apply([item])
+        self.assertEqual(client.calls, [])
+        self.assertEqual(item["summary_1line"], "Old summary sentence for this card.")
+        self.assertNotIn("brief", item)
+
+    def test_new_cards_take_the_call_cap_before_brief_backfills(self):
+        self.legacy_store(make_item(1))
+        client = SummaryClient()
+        owed, new = make_item(1), make_item(2)
+        s = self.summarizer(client, max_calls=1)
+        s.apply([owed, new])
+        self.assertEqual(client.titles(), ["Post 2"])
+        self.assertEqual(new["brief"], default_brief("Post 2"))
+        self.assertEqual(owed["summary_1line"], "Old summary sentence for this card.")
+        self.assertNotIn("brief", owed)
+        self.assertEqual(s.stats["skipped_cap"], 1)
+
+    def test_a_failed_backfill_call_still_applies_the_cached_summary(self):
+        self.legacy_store(make_item())
+        item = make_item()
+        s = self.summarizer(SummaryClient(error=RuntimeError("503 overloaded")))
+        self.run_quiet(lambda: s.apply([item]))
+        self.assertEqual(item["summary_1line"], "Old summary sentence for this card.")
+        self.assertNotIn("brief", item)
+
+    def test_an_invalid_brief_is_dropped_the_summary_kept_and_the_brief_not_asked_again(self):
+        bad = {
+            "empty": "",
+            "too short": "Runs models on phones.",
+            "title echo": "Post 1",
+            "copied evidence": LONG[:300],
+            "the summary again": "Post 1 covers one topic in a sentence.",
+            "too long": "RunAnywhere ships an SDK that runs models on phones. " * 30,
+        }
+        for name, brief in bad.items():
+            with self.subTest(name):
+                store = Path(self.tmp.name) / f"{name}.json"
+                client = SummaryClient(brief=lambda title, b=brief: b)
+                item = make_item()
+                s = summaries.Summarizer(client=client, store_path=store, now=self.clock, ledger=self.ledger())
+                s.apply([item])
+                s.save()
+                self.assertEqual(item["summary_1line"], "Post 1 covers one topic in a sentence.")
+                self.assertNotIn("brief", item)
+                self.assertEqual(s.stats["brief_rejected"], 1)
+                again = summaries.Summarizer(client=client, store_path=store, now=self.clock, ledger=self.ledger())
+                again.apply([make_item()])
+                self.assertEqual(len(client.calls), 1)
+
+    def test_a_brief_reply_missing_its_key_fails_that_item_without_raising(self):
+        client = SummaryClient()
+        client.create = lambda **kw: (client.calls.append(kw), reply({"summary": "Only a summary here."}))[1]
+        item = make_item()
+        s = self.summarizer(client)
+        self.run_quiet(lambda: s.apply([item]))
+        self.assertTrue(item["summary_1line"].startswith("Hi HN"))
+        self.assertEqual(s.stats["errors"], 1)
 
 
 class LimitsTest(SummarizerCase):
@@ -399,7 +541,10 @@ class StoreTest(SummarizerCase):
         self.assertEqual(entry["model"], "claude-haiku-5-5")
         self.assertEqual(entry["summary"], "Post 1 covers one topic in a sentence.")
         self.assertEqual(entry["evidence_chars"], len(summaries.evidence_text(make_item(1))))
-        self.assertEqual(set(entry), {"summary", "evidence_hash", "evidence_chars", "model", "summarized_at", "last_seen", "title"})
+        self.assertEqual(entry["brief"], default_brief("Post 1"))
+        self.assertEqual(
+            set(entry), {"summary", "brief", "evidence_hash", "evidence_chars", "model", "summarized_at", "last_seen", "title"}
+        )
 
 
 class LedgerTest(SummarizerCase):
@@ -425,6 +570,7 @@ class LedgerTest(SummarizerCase):
         saved = json.loads((brief_dir / "2026-11-20.json").read_text())["items"]["s1"]
         self.assertEqual(saved["summary_1line"], "Post 1 covers one topic in a sentence.")
         self.assertEqual(saved["source_summary_1line"], "Hi HN, Sanchit here")
+        self.assertEqual(saved["brief"], default_brief("Post 1"))
         self.assertIn("RunAnywhere runs language models", client.calls[0]["messages"][0]["content"])
 
     def test_a_ledger_card_already_summarized_in_the_edition_pass_costs_no_second_call(self):
@@ -439,6 +585,18 @@ class LedgerTest(SummarizerCase):
         self.assertEqual(len(client.calls), 1)
         saved = json.loads((brief_dir / "2026-11-20.json").read_text())["items"]["s1"]
         self.assertEqual(saved["summary_1line"], "Post 1 covers one topic in a sentence.")
+        self.assertEqual(saved["brief"], default_brief("Post 1"))
+
+    def test_a_ledger_card_whose_summary_matches_still_gets_its_brief_written(self):
+        warm = self.summarizer(SummaryClient())
+        warm.apply([make_item(1)])
+        card = {"url": "https://example.com/post-1", "title": "Post 1", "story_key": "s1",
+                "summary_1line": "Post 1 covers one topic in a sentence."}
+        brief_dir = self._ledger_file({"s1": card})
+        changed = summaries.apply_to_ledger(warm, "2026-11-20T12:00:00+00:00", {}, brief_dir=brief_dir)
+        self.assertEqual(changed, 1)
+        saved = json.loads((brief_dir / "2026-11-20.json").read_text())["items"]["s1"]
+        self.assertEqual(saved["brief"], default_brief("Post 1"))
 
     def test_an_unchanged_ledger_is_not_rewritten(self):
         brief_dir = self._ledger_file({})
@@ -495,6 +653,8 @@ class BuildWiringTest(SummarizerCase):
         self.assertEqual(card["summary_1line"], "RunAnywhere runs language models on phones offline.")
         self.assertEqual(card["source_summary_1line"], "Hi HN, Sanchit here from RunAnywhere, we have been building")
         self.assertEqual(ledger_card["summary_1line"], card["summary_1line"])
+        self.assertEqual(card["brief"], default_brief("Post 1"))
+        self.assertEqual(ledger_card["brief"], card["brief"])
         self.assertEqual(len(client.calls), 1)  # the edition pass paid; the ledger pass hit the cache
         self.assertIn("summary_stats", log)
         self.assertEqual(list(summaries.load_store(self.store)), ["https://example.com/post-1"])

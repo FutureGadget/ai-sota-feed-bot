@@ -32,7 +32,7 @@ const TITLE = 'DeepSeek slashes api pricing for its reasoning model tier today';
 
 // Two clustered cards (they collapse into A, which gains also_covered from
 // coverage decoration) and one unrelated card C, in the run pool.
-function fixture(t, { cards } = {}) {
+function fixture(t, { briefs = {} } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-card-i18n-'));
   const oldCwd = process.cwd();
   t.after(() => {
@@ -42,7 +42,8 @@ function fixture(t, { cards } = {}) {
   const runAt = new Date().toISOString();
   const item = (id, url, extra) => ({
     id, url, source: 'google_news', type: 'news', published: runAt,
-    summary_1line: `Summary ${id}`, why_it_matters: `Why ${id}`, ...extra,
+    summary_1line: `Summary ${id}`, why_it_matters: `Why ${id}`,
+    ...(briefs[id] ? { brief: briefs[id] } : {}), ...extra,
   });
   writeJson(path.join(tmp, 'data', 'processed', 'runs_index.json'), [{ path: '2026/08/run.json' }]);
   writeJson(path.join(tmp, 'data', 'processed', 'runs', '2026', '08', 'run.json'), {
@@ -106,6 +107,35 @@ test('a stored brief rides on the overlaid card; a card without one gets none', 
   const ko = await invoke({ locale: 'ko', limit: '20' });
   assert.equal(byId(ko.body, 'a').brief, 'KO brief a');
   assert.equal('brief' in byId(ko.body, 'c'), false);
+});
+
+test('a translated card never carries the English brief; an untranslated card keeps it', async (t) => {
+  const { writeCards } = fixture(t, { briefs: { a: 'EN brief a', c: 'EN brief c' } });
+  const english = await invoke({ limit: '20' });
+  const a = byId(english.body, 'a');
+  const c = byId(english.body, 'c');
+  assert.equal(a.brief, 'EN brief a');
+  assert.equal(c.brief, 'EN brief c');
+
+  writeCards({ [A]: entryFor(a, { brief: '' }) });
+  const ko = await invoke({ locale: 'ko', limit: '20' });
+  const koA = byId(ko.body, 'a');
+  assert.equal(koA.i18n.translated, true);
+  assert.equal('brief' in koA, false, 'translated without a localized brief: no brief at all');
+  const koC = byId(ko.body, 'c');
+  assert.equal(koC.i18n.translated, false);
+  assert.equal(koC.brief, 'EN brief c');
+
+  writeCards({ [A]: entryFor(a, { brief: 'KO brief a' }) });
+  assert.equal(byId((await invoke({ locale: 'ko', limit: '20' })).body, 'a').brief, 'KO brief a');
+});
+
+test('the English brief is not part of the translation hash', async (t) => {
+  fixture(t, { briefs: { c: 'EN brief c' } });
+  const c = byId((await invoke({ limit: '20' })).body, 'c');
+  const { brief, ...withoutBrief } = c;
+  assert.equal(brief, 'EN brief c');
+  assert.equal(sourceHash(c), sourceHash(withoutBrief));
 });
 
 test('a stale hash is ignored and the card stays English, marked untranslated', async (t) => {
@@ -210,6 +240,7 @@ test('the arrival-window ledger path, the English home default, is overlaid too'
         admitted_at: '2026-10-24T09:00:00Z', first_seen: '2026-10-24T09:00:00Z',
         last_seen: '2026-10-24T09:00:00Z', utility: 1, score_at_first_seen: 1, rank_at_first_seen: 1,
         summary_1line: 'Ledger summary', why_it_matters: 'Ledger why', also_covered: [],
+        brief: 'Ledger English brief',
       },
     },
   });
@@ -220,6 +251,7 @@ test('the arrival-window ledger path, the English home default, is overlaid too'
   const english = (await invoke(params)).body;
   assert.equal(english.mode, 'history');
   assert.ok(english.ledger, 'served from the ledger');
+  assert.equal(english.items[0].brief, 'Ledger English brief');
   writeJson(path.join(tmp, 'data', 'i18n', 'ko', 'feed', 'cards.json'), {
     locale: 'ko', updated_at: '', cards: { [url]: entryFor({ ...english.items[0] }) },
   });
@@ -227,4 +259,5 @@ test('the arrival-window ledger path, the English home default, is overlaid too'
   const ko = (await invoke({ ...params, locale: 'ko' })).body;
   assert.equal(ko.items[0].title, `KO ${english.items[0].id}`);
   assert.deepEqual(ko.items[0].i18n, { locale: 'ko', translated: true });
+  assert.equal('brief' in ko.items[0], false);
 });

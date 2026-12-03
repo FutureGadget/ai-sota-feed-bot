@@ -30,8 +30,6 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ("title", "summary_1line", "why_it_matters")
 MAX_TRANSLATIONS = 60
-# Page text shorter than this is no more than the card's summary already says.
-BRIEF_MIN_CHARS = 400
 
 def _norm_url(url: str | None) -> str:
     s = str(url or "").strip()
@@ -77,7 +75,7 @@ def _excerpt(it: dict[str, Any]) -> str:
 def brief_source(it: dict[str, Any]) -> str:
     """Hash of the page text a brief is written from; empty when it is too short for one."""
     text = _excerpt(it)
-    if len(text) < BRIEF_MIN_CHARS:
+    if len(text) < translator.BRIEF_MIN_CHARS:
         return ""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 

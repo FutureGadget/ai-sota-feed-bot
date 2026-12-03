@@ -435,7 +435,12 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         """
         row = _run_node(script)
         self.assertIn('<span class="mr-rail-org">lab-a</span>', row)
-        self.assertIn("63.1 AA index &middot; $10/1M input", row)
+        # Each half stays whole; the separator between them drops at a wrap.
+        self.assertIn(
+            '<span class="mr-rail-part">63.1 AA index</span><span class="meta-sep"> </span>'
+            '<span class="mr-rail-part">$10/1M input</span>',
+            row,
+        )
 
     def test_model_radar_rail_badge_is_separated_from_the_model_name(self) -> None:
         # Rendered as "Kimi K3Open weights" before - the badge was concatenated
