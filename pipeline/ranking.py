@@ -22,6 +22,11 @@ try:
 except Exception:
     from pipeline.release_policy import classify_release_tier
 
+try:
+    from sources_config import OPINION_TYPE, is_opinion
+except Exception:
+    from pipeline.sources_config import OPINION_TYPE, is_opinion
+
 ROOT = Path(__file__).resolve().parents[1]
 RANKING_CFG_FILE = ROOT / "config" / "ranking.yaml"
 PRESETS_DIR = ROOT / "config" / "presets"
@@ -431,10 +436,12 @@ def _summary_has_eval_tone(s: str) -> bool:
 
 
 def _infer_item_type(item: dict[str, Any], slot: str) -> str:
-    # The collector sets this before the judge because the judge needs the
-    # medium, and the card/UI needs it before ranking. Do not overwrite it.
+    # The collector sets these before the judge because the judge needs the
+    # medium, and the card/UI needs it before ranking. Do not overwrite them.
     if str(item.get("type") or item.get("content_kind") or "").lower() == "video":
         return "video"
+    if is_opinion(item):
+        return OPINION_TYPE
     src = str(item.get("source", "")).lower()
     title = str(item.get("title", "")).lower()
     url = str(item.get("url", "")).lower()

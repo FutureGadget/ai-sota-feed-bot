@@ -27,6 +27,17 @@ class RankingReleaseClassificationTest(unittest.TestCase):
 
         self.assertEqual(_infer_item_type(item, "practitioner_analysis"), "news")
 
+    def test_an_opinion_stays_an_opinion_even_when_it_talks_about_a_release(self) -> None:
+        item = {
+            "source": "x_mitsuhiko",
+            "type": "opinion",
+            "title": "Release notes for the new version are out",
+            "summary": "Release: v2.0 changelog",
+            "url": "https://x.com/mitsuhiko/status/1",
+        }
+
+        self.assertEqual(_infer_item_type(item, "practitioner_posts"), "opinion")
+
     def test_inferred_release_type_is_authoritative_for_served_category(self) -> None:
         item = {
             "id": "sqlite-utils-4-1",

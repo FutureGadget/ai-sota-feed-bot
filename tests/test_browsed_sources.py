@@ -110,6 +110,40 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertEqual(first["publisher_name"], "Andrej Karpathy (@karpathy)")
         self.assertEqual(first["publisher_domain"], "x.com")
         self.assertEqual(items[1]["published"], NOW.isoformat())
+        self.assertEqual({i["type"] for i in items}, {"opinion"})
+
+    def test_split_links_and_mentions_are_rejoined_and_kept_out_of_the_title(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "HamelHusain", "author": "Hamel Husain", "url": "https://x.com/HamelHusain/status/7",
+             "published": "2026-11-29T01:00:00Z",
+             "text": "This is the Industrial-Evals complex \n\n\nhttps://\nx.com/hamelhusain/st\natus/2128236595153379436\n…"},
+            {"handle": "HamelHusain", "url": "https://x.com/HamelHusain/status/8", "published": "2026-11-29T02:00:00Z",
+             "text": "AI benchmarks need error bars. \n@xeophon\n :  \"most people ignore it\""},
+            {"handle": "HamelHusain", "url": "https://x.com/HamelHusain/status/9", "published": "2026-11-29T03:00:00Z",
+             "text": "https://\nexample.com/evals", "link": {"title": "Evals FAQ", "domain": "example.com"}},
+        ])
+        items = {i["url"][-1]: i for i in collect.collect_from_x_watch({"handle": "hamelhusain"}, NOW)}
+
+        self.assertEqual(items["7"]["title"], "This is the Industrial-Evals complex")
+        self.assertIn("https://x.com/hamelhusain/status/2128236595153379436", items["7"]["summary"])
+        self.assertNotIn("…", items["7"]["summary"])
+        self.assertEqual(items["8"]["title"], 'AI benchmarks need error bars. @xeophon : "most people ignore it"')
+        self.assertEqual(items["9"]["title"], "Evals FAQ")
+
+    def test_link_card_thread_and_quoted_author_are_evidence(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "thorstenball", "author": "Thorsten Ball", "url": "https://x.com/thorstenball/status/4",
+             "published": "2026-11-29T01:00:00Z", "text": "Yes. This.",
+             "quoted": {"handle": "simonw", "author": "Simon Willison", "text": "Agents should attach proof.",
+                        "url": "https://x.com/simonw/status/3"},
+             "link": {"title": "Proof of correctness for agent PRs", "domain": "simonwillison.net"},
+             "thread": ["Second post of the thread.", "Third post."]},
+        ])
+        summary = collect.collect_from_x_watch({"handle": "thorstenball"}, NOW)[0]["summary"]
+
+        self.assertIn("Quoting Simon Willison (@simonw): Agents should attach proof.", summary)
+        self.assertIn("Shared link: Proof of correctness for agent PRs (simonwillison.net)", summary)
+        self.assertIn("The thread continues:\nSecond post of the thread.\nThird post.", summary)
 
     def test_an_article_keeps_its_own_title(self):
         _write_day(self.base, "2026-11-29", [
