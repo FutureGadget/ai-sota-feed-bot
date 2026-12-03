@@ -112,16 +112,16 @@ async function load(href = 'https://www.llm-digest.com/daily/2026-11-13', { stor
 
 test('registers profile_state before the first pageview', async () => {
   const fresh = await load();
-  assert.deepEqual(fresh.registered, [{ profile_state: 'fresh' }]);
+  assert.deepEqual(fresh.registered, [{ profile_state: 'fresh', display_mode: 'browser' }]);
 
   const returning = await load(undefined, { stored: { ai_feed_anon_user_id: 'anon_existing' } });
-  assert.deepEqual(returning.registered, [{ profile_state: 'returning' }]);
+  assert.deepEqual(returning.registered, [{ profile_state: 'returning', display_mode: 'browser' }]);
 });
 
 test('an email rid link counts as a returning reader in a new browser', async () => {
   const h = await load(`https://www.llm-digest.com/daily/2026-11-13?utm_source=email&rid=${READER_ID}`);
   assert.equal(h.api.getProfileState(), 'returning');
-  assert.deepEqual(h.registered, [{ profile_state: 'returning' }]);
+  assert.deepEqual(h.registered, [{ profile_state: 'returning', display_mode: 'browser' }]);
 });
 
 test('a page left inside the dwell window without input is never engaged', async () => {

@@ -67,6 +67,9 @@ export const NOT_TRANSFERRED = {
   ai_feed_editor_desk_dismissed_v1: "per-visit dismissal (sessionStorage, key prefix)",
   ai_feed_skill_lab_promo_seen_v1: "per-item promo flag (key prefix)",
   ai_feed_transfer_prompt_done_v1: "this feature's own prompt",
+  ai_feed_visit_days_v1: "per-browser visit record; the Home Screen app starts its own",
+  ai_feed_install_card_dismissed_v1: "per-browser dismissal of the install card",
+  ai_feed_install_launched_v1: "per-install first-launch marker",
 };
 
 export const PROMPT_DONE_KEY = "ai_feed_transfer_prompt_done_v1";
@@ -525,7 +528,7 @@ export function showFirstLaunchNotice() {
   const text = element(
     "p",
     "",
-    tr("transfer.notice", "Saved stories in Safari? Copy them from Safari's Editor's Desk, then paste them here.")
+    tr("transfer.notice", "Copied your saved stories in Safari? Tap Paste. Otherwise copy them from Safari's Editor's Desk first.")
   );
   const paste = button(tr("transfer.paste", "Paste"), "site-transfer-primary");
   const close = button(tr("common.close", "Close"));

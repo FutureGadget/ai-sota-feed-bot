@@ -355,7 +355,7 @@
         loaded: function (sdk) {
           // Registered before the initial `$pageview`, so every event from
           // this page carries it.
-          sdk.register({ profile_state: profileState });
+          sdk.register({ profile_state: profileState, display_mode: displayMode() });
           var anon = getAnonUserId();
           sdk.identify(anon);
           window.__posthogEnabled = true;
@@ -368,6 +368,18 @@
       disabled = true;
       pending = [];
       console.debug('posthog_init_failed', e);
+    }
+  }
+
+  // 'standalone' in an installed Home Screen app, else 'browser'.
+  function displayMode() {
+    try {
+      if (navigator.standalone === true) return 'standalone';
+      return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches
+        ? 'standalone'
+        : 'browser';
+    } catch (e) {
+      return 'browser';
     }
   }
 
