@@ -183,6 +183,21 @@ items that are genuinely new to the feed. Card display dates, storyline day
 numbering, and Saved snapshots still show `published` first - those answer
 "when was this written", not "is this new to me".
 
+## Refresh on return
+
+A reopened home page must not keep showing a feed it loaded hours ago. An iOS
+Home Screen web app has no reload button and no pull-to-refresh.
+
+- On `visibilitychange` to visible, or `pageshow` from the back-forward cache,
+  the page acts only when the feed view shows, no dialog is open, and the last
+  successful feed fetch is at least 10 minutes old (`RESUME_REFRESH_MS`).
+- Within 200px of the top (`RESUME_TOP_PX`) it refreshes the feed in place.
+- Further down it fetches the feed once. When the reply holds a story the page
+  does not show, one "New stories since you left" pill appears under the site
+  bar; "Show" scrolls to the top and refreshes. A failed fetch shows nothing.
+- `resumeDecision()` holds the rule; `tests/test_home_resume_refresh.mjs`
+  tests it.
+
 ## Behavioral invariants
 
 - Existing date ranges, topic pinning, search, Saved items, feedback, sharing,
