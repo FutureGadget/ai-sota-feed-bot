@@ -3866,6 +3866,39 @@
         </section>`;
     }
 
+    // Home Screen install card: window.aiFeedInstall (site-chrome.js) owns the
+    // state and the eligibility rule; this only draws it. Third in line after
+    // the onboarding and subscribe prompts, so at most one promo shows.
+    function installCardHtml() {
+      const install = window.aiFeedInstall;
+      if (!install?.showCard()) return '';
+      install.shown('card');
+      const label = install.state() === 'ios' ? t('install.buttonIos') : t('install.button');
+      return `
+        <section class="onboard" aria-label="${esc(t('install.cardLabel'))}">
+          <div class="onboard-head"><strong>${esc(t('install.cardLead'))}</strong> <span>${esc(t('install.cardBody'))}</span></div>
+          <div class="onboard-chips">
+            <button type="button" data-install-start="1">${esc(label)}</button>
+            <button type="button" data-install-skip="1">${esc(t('install.cardSkip'))}</button>
+          </div>
+        </section>`;
+    }
+
+    // The prompt can arrive after the first render; redraw only when the card
+    // would appear or go away.
+    {
+      let installCardShown = false;
+      const syncInstallCard = () => {
+        const next = Boolean(window.aiFeedInstall?.showCard());
+        if (next === installCardShown) return;
+        installCardShown = next;
+        if (viewState === 'feed' && feedCache.items.length) renderFeedList();
+      };
+      const watchInstall = () => window.aiFeedInstall?.onChange(syncInstallCard);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchInstall);
+      else watchInstall();
+    }
+
     // "Catch me up": a dismissable brief of the most important stories that
     // arrived since the reader's previous visit. Importance = cross-source
     // coverage first, then the feed's own ranking.
@@ -4340,7 +4373,7 @@
           // rendered-card index. That keeps the Radar directly after story 4
           // even when the first-visit prompt follows story 3.
           const feedInserts = [];
-          const promo = onboardingHtml() || subscribeNudgeHtml();
+          const promo = onboardingHtml() || subscribeNudgeHtml() || installCardHtml();
           if (promo) feedInserts.push({ after: 3, html: promo });
           if (modelRadarInlineHtml && viewState === 'feed') {
             feedInserts.push({ after: 4, html: modelRadarInlineHtml });
@@ -4784,6 +4817,18 @@
           markSubscribeNudgeDone();
           posthogCapture('subscribe_nudge_dismiss', {});
           renderFeedList();
+          return;
+        }
+
+        if (e.target.closest('button[data-install-skip]')) {
+          window.aiFeedInstall?.dismissCard();
+          posthogCapture('install_card_dismiss', {});
+          renderFeedList();
+          return;
+        }
+
+        if (e.target.closest('button[data-install-start]')) {
+          window.aiFeedInstall?.start('card')?.catch(() => {});
           return;
         }
 

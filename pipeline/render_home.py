@@ -215,7 +215,7 @@ def _language_switch(code: str, page: str = "index") -> str:
 
 # Scripts a loaded script imports on demand. Their text keys must reach the
 # page's dictionary even though no <script src> names them.
-LAZY_SCRIPTS = {"/site-chrome.js": ("reader-transfer.js",)}
+LAZY_SCRIPTS = {"/site-chrome.js": ("reader-transfer.js", "install.js")}
 
 
 def script_text(html: str) -> str:

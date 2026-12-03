@@ -188,6 +188,19 @@
         "hidden.hideAgain": "다시 숨기기",
         "hidden.restoreAll": "모두 복원",
         "hidden.show": "숨긴 기사 보기",
+        "install.button": "앱 설치",
+        "install.buttonIos": "홈 화면에 추가",
+        "install.cardBody": "LLM Digest를 홈 화면에 추가하세요. 앱처럼 열립니다.",
+        "install.cardLabel": "LLM Digest 설치",
+        "install.cardLead": "오늘의 신문을 한 번에",
+        "install.cardSkip": "나중에",
+        "install.copied": "복사했습니다. 앱을 연 뒤 붙여 넣으세요.",
+        "install.shareGlyph": "공유",
+        "install.stepAdd": "홈 화면에 추가를 누르고, 웹 앱으로 열기를 켠 채 추가를 누르세요.",
+        "install.stepCopy": "먼저 저장한 기사를 복사하세요",
+        "install.stepShareChromium": "주소 표시줄의 공유를 누르세요",
+        "install.stepShareSafari": "공유를 누르세요 (작은 탭 막대에서는 먼저 •••를 누르세요)",
+        "install.title": "LLM Digest를 홈 화면에 추가",
         "meta.filtered": "기사 {total}건 중 {n}건",
         "meta.hidden": "숨김 {n}건",
         "meta.newSince": "지난 방문 이후 새 기사 {n}건",
@@ -343,7 +356,7 @@
         "transfer.intro": "저장한 기사, 워치리스트, 팔로우는 이 브라우저에만 있습니다. 여기서 복사해 다른 브라우저나 홈 화면 앱에 붙여 넣으세요.",
         "transfer.loadFailed": "열지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
         "transfer.nothingNew": "추가할 새 데이터가 없습니다. 이 브라우저에 이미 있습니다.",
-        "transfer.notice": "Safari에 저장한 기사가 있나요? Safari의 Editor's Desk에서 복사한 뒤 여기에 붙여 넣으세요.",
+        "transfer.notice": "Safari에서 저장한 기사를 복사했나요? 붙여넣기를 누르세요. 아니라면 먼저 Safari의 Editor's Desk에서 복사하세요.",
         "transfer.open": "읽기 데이터 옮기기",
         "transfer.paste": "붙여넣기",
         "transfer.pasteBlocked": "이 브라우저가 클립보드 읽기를 허용하지 않았습니다. 입력란에 직접 붙여 넣으세요.",
@@ -4346,6 +4359,39 @@
         </section>`;
     }
 
+    // Home Screen install card: window.aiFeedInstall (site-chrome.js) owns the
+    // state and the eligibility rule; this only draws it. Third in line after
+    // the onboarding and subscribe prompts, so at most one promo shows.
+    function installCardHtml() {
+      const install = window.aiFeedInstall;
+      if (!install?.showCard()) return '';
+      install.shown('card');
+      const label = install.state() === 'ios' ? t('install.buttonIos') : t('install.button');
+      return `
+        <section class="onboard" aria-label="${esc(t('install.cardLabel'))}">
+          <div class="onboard-head"><strong>${esc(t('install.cardLead'))}</strong> <span>${esc(t('install.cardBody'))}</span></div>
+          <div class="onboard-chips">
+            <button type="button" data-install-start="1">${esc(label)}</button>
+            <button type="button" data-install-skip="1">${esc(t('install.cardSkip'))}</button>
+          </div>
+        </section>`;
+    }
+
+    // The prompt can arrive after the first render; redraw only when the card
+    // would appear or go away.
+    {
+      let installCardShown = false;
+      const syncInstallCard = () => {
+        const next = Boolean(window.aiFeedInstall?.showCard());
+        if (next === installCardShown) return;
+        installCardShown = next;
+        if (viewState === 'feed' && feedCache.items.length) renderFeedList();
+      };
+      const watchInstall = () => window.aiFeedInstall?.onChange(syncInstallCard);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchInstall);
+      else watchInstall();
+    }
+
     // "Catch me up": a dismissable brief of the most important stories that
     // arrived since the reader's previous visit. Importance = cross-source
     // coverage first, then the feed's own ranking.
@@ -4820,7 +4866,7 @@
           // rendered-card index. That keeps the Radar directly after story 4
           // even when the first-visit prompt follows story 3.
           const feedInserts = [];
-          const promo = onboardingHtml() || subscribeNudgeHtml();
+          const promo = onboardingHtml() || subscribeNudgeHtml() || installCardHtml();
           if (promo) feedInserts.push({ after: 3, html: promo });
           if (modelRadarInlineHtml && viewState === 'feed') {
             feedInserts.push({ after: 4, html: modelRadarInlineHtml });
@@ -5264,6 +5310,18 @@
           markSubscribeNudgeDone();
           posthogCapture('subscribe_nudge_dismiss', {});
           renderFeedList();
+          return;
+        }
+
+        if (e.target.closest('button[data-install-skip]')) {
+          window.aiFeedInstall?.dismissCard();
+          posthogCapture('install_card_dismiss', {});
+          renderFeedList();
+          return;
+        }
+
+        if (e.target.closest('button[data-install-start]')) {
+          window.aiFeedInstall?.start('card')?.catch(() => {});
           return;
         }
 
