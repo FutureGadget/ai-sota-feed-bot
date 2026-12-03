@@ -689,6 +689,7 @@ code, kbd, samp, pre {
 
 .site-desk-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
 }
 
@@ -1344,8 +1345,33 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   font-size: 0.85rem;
 }
 
-.site-actions-fallback > button[hidden] {
+.site-install-row {
+  padding: 0.8rem 0 0.2rem;
+}
+
+.site-install-row[hidden] {
   display: none;
+}
+
+.site-install-row > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--feed-wash, var(--brief-wash, transparent));
+  color: var(--fg);
+  font-family: var(--font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+
+.site-install-row .site-nav-text {
+  font-size: 0.95rem;
 }
 
 .site-install-steps {

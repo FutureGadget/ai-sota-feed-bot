@@ -489,33 +489,41 @@
   const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
   // Emptied by the theme-button move above; leftover whitespace text nodes
   // defeat the CSS :empty guard, so the bordered container would render as
-  // a stray hairline rule. Settings holds only the install button, so make a
-  // fresh container when the original has nothing left.
-  let settingsList = actions;
-  if (!visibleActions.length) {
-    actions?.remove();
-    settingsList = document.createElement("div");
-    settingsList.className = "site-actions-fallback";
+  // a stray hairline rule.
+  if (visibleActions.length) {
+    const settingsSection = document.createElement("section");
+    settingsSection.className = "site-nav-group site-actions-group";
+    const settingsHeading = document.createElement("p");
+    settingsHeading.className = "site-nav-group-label";
+    settingsHeading.textContent = tr("chrome.settings", "Settings");
+    settingsSection.append(settingsHeading, actions);
+    deskContent.append(settingsSection);
+  } else if (actions) {
+    actions.remove();
   }
-  // Install, from the one controller above. Hidden where install cannot work,
-  // and it follows the controller because the prompt can arrive after this runs.
+
+  // Install, from the one controller above, as the first row of the Desk so a
+  // reader finds it without scrolling. Hidden where install cannot work, and it
+  // follows the controller because the prompt can arrive after this runs.
+  const installRow = document.createElement("div");
+  installRow.className = "site-install-row";
   const installButton = document.createElement("button");
   installButton.type = "button";
-  const syncInstallButton = () => {
+  const installLabel = document.createElement("span");
+  installLabel.className = "site-nav-text";
+  const installHint = document.createElement("span");
+  installHint.className = "site-nav-desc";
+  installHint.textContent = tr("install.hint", "Open LLM Digest from your Home Screen like an app");
+  installButton.append(installLabel, installHint);
+  installRow.append(installButton);
+  const syncInstallRow = () => {
     const state = globalThis.aiFeedInstall.state();
-    installButton.hidden = state !== "prompt" && state !== "ios";
-    installButton.textContent = state === "ios" ? tr("install.buttonIos", "Add to Home Screen") : tr("install.button", "Install app");
+    installRow.hidden = state !== "prompt" && state !== "ios";
+    installLabel.textContent = state === "ios" ? tr("install.buttonIos", "Add to Home Screen") : tr("install.button", "Install app");
   };
-  syncInstallButton();
-  globalThis.aiFeedInstall.onChange(syncInstallButton);
-  settingsList.append(installButton);
-  const settingsSection = document.createElement("section");
-  settingsSection.className = "site-nav-group site-actions-group";
-  const settingsHeading = document.createElement("p");
-  settingsHeading.className = "site-nav-group-label";
-  settingsHeading.textContent = tr("chrome.settings", "Settings");
-  settingsSection.append(settingsHeading, settingsList);
-  deskContent.append(settingsSection);
+  syncInstallRow();
+  globalThis.aiFeedInstall.onChange(syncInstallRow);
+  deskContent.prepend(installRow);
 
   const deskDialog = createDialog({
     className: "site-browse-dialog",
@@ -525,7 +533,7 @@
   });
 
   browseButton.addEventListener("click", () => {
-    if (!installButton.hidden) globalThis.aiFeedInstall.shown("desk");
+    if (!installRow.hidden) globalThis.aiFeedInstall.shown("desk");
   });
   installButton.addEventListener("click", () => {
     const closeDesk = () =>
@@ -534,12 +542,12 @@
         deskDialog.close();
       });
     globalThis.aiFeedInstall.start("desk", closeDesk).catch(() => {
-      let status = settingsList.querySelector(".site-install-status");
+      let status = installRow.querySelector(".site-install-status");
       if (!status) {
         status = document.createElement("p");
         status.className = "site-install-status";
         status.setAttribute("role", "status");
-        installButton.after(status);
+        installRow.append(status);
       }
       status.textContent = tr("install.loadFailed", "Couldn't open this. Check your connection and try again.");
     });

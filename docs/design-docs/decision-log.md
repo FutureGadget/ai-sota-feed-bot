@@ -6,6 +6,9 @@
   Desk button, the iPhone first-launch notice, the "copy your saved stories"
   step of the install sheet, the `transfer.*` text keys and the product spec).
   The owner decided the site does not need it.
+- **Also:** The install control moved from the bottom Settings section to a
+  full-width first row of the Editor's Desk (`prompt` and `ios` states only),
+  because an iPhone reader could not find Add to Home Screen.
 - **Impact:** An iPhone Home Screen app now starts with empty storage: no saved
   stories, Watchlist or follows, and a new reader id, so analytics counts Safari
   and the app as two readers. The older entries below that describe the feature

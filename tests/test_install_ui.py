@@ -22,7 +22,7 @@ SHEET_KEYS = (
     "install.loadFailed",
     "install.shareGlyph",
 )
-CARD_KEYS = ("install.cardLabel", "install.cardLead", "install.cardBody", "install.cardSkip", "install.button", "install.buttonIos")
+CARD_KEYS = ("install.cardLabel", "install.cardLead", "install.cardBody", "install.cardSkip", "install.button", "install.buttonIos", "install.hint")
 
 
 def page_strings(code: str) -> dict[str, str]:

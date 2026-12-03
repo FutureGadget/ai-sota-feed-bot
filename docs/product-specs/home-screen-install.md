@@ -26,8 +26,12 @@ single use) or lazy-loads `web/install.js` for the sheet.
 
 ## Surfaces
 
-- Editor's Desk, Settings: "Install app" or "Add to Home Screen". Hidden in
-  `installed` and `none`; follows `onChange`.
+- Editor's Desk, first row, above "Latest updates": one full-width button,
+  "Install app" (`prompt`) or "Add to Home Screen" (`ios`), with the hint "Open
+  LLM Digest from your Home Screen like an app". Hidden in `installed` and
+  `none`; follows `onChange`. It is the only install control in the Desk; the
+  Settings section no longer holds one. The Desk closes only after `prompt()`
+  ran or the sheet module loaded.
 - Home feed card: third in `onboardingHtml() || subscribeNudgeHtml() ||
   installCardHtml()`. Shows when the state is `prompt` or `ios`, the pointer is
   coarse, the viewport is under 768px, the reader visited on 3 different days
