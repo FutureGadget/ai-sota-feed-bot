@@ -88,6 +88,7 @@ test('latest mode applies date bounds consistently to items, totals, and label c
       research: 0,
       release: 0,
       news: 1,
+      opinion: 0,
     });
   } finally {
     process.chdir(oldCwd);
