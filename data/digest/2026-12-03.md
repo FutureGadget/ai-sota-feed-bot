@@ -2,98 +2,134 @@
 
 Focus: AI Platform Engineering
 
-## 1. DigitalOcean MicroVMs Simplify Agentic Workflows with Isolated, Resumable Virtual Machines
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.566 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
+## 1. Show HN: Running a 27B LLM with 176K context on a single RTX 4090
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/spk-c/ninfer-all-rtx4090
+- Score: 4.061 | Reliability: 1.0
+- Why it matters: 
 
-## 2. Security in GitHub Agentic Workflows | Landon Cox, GitHub Next
+## 2. Agent Management Science: The New Science of Managing Agents
+- Type: news | Source: hackernews_ai
+- URL: https://agent-sciences.org/blog/ams/
+- Score: 3.306 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 3. How we measure alignment
+- Type: news | Source: openai_blog
+- URL: https://openai.com/index/how-we-measure-alignment
+- Score: 3.293 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 4. The bitter lesson for agent memory
+- Type: news | Source: hackernews_ai
+- URL: https://hatchery.build/blog/the-bitter-lesson-for-agent-memory
+- Score: 3.291 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 5. Toward goal-oriented agent improvement with LangSmith Engine
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
+- Score: 3.207 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 6. Variable-size Discovery and Representation of Atomic Propositions
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.04123v1
+- Score: 3.128 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 7. Security in GitHub Agentic Workflows | Landon Cox, GitHub Next
 - Type: video | Source: ai_native_dev
 - URL: https://youtu.be/hM-xZk3Wv0I
-- Score: 3.562 | Reliability: 0.833
+- Score: 3.098 | Reliability: 0.833
 - Why it matters: Matches feed focus: agentic.
 
-## 3. New tool from AWS lets developers write mathematically guaranteed agent rules
-- Type: news | Source: hackernews_ai
-- URL: https://spectrum.ieee.org/aws-greenlight-formal-logic-agents
-- Score: 3.482 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 8. claude-code v2.1.336
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.336
+- Score: 3.011 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval, claude code.
 
-## 4. The Zero-Trust Economy: sharing with a stranger's agent
-- Type: news | Source: hackernews_ai
-- URL: https://niyikiza.com/posts/zero-trust-economy/
-- Score: 3.46 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 5. One Tech Lead, Many Workers: My AI Coding Workflow
-- Type: news | Source: hackernews_ai
-- URL: https://fengjiachun.github.io/posts/tech-lead-ai-workflow/
-- Score: 3.379 | Reliability: 1.0
+## 9. StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.04220v1
+- Score: 2.988 | Reliability: 1.0
 - Why it matters: 
 
-## 6. One attempt isn't enough: Letting coding agents try again changes the leaderboard
+## 10. Efficient column updates: add and update columns 10x faster
 - Type: news | Source: databricks_blog
-- URL: https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard
-- Score: 3.334 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 7. DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.03206v1
-- Score: 3.159 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, eval.
-
-## 8. Beyond Visual Hallucinations: Benchmarking Video Understanding via Knowledge Conflicts
-- Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.03202v1
-- Score: 2.725 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 9. VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/qvac/visionpsy2-blog
-- Score: 2.474 | Reliability: 1.0
+- URL: https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster
+- Score: 2.796 | Reliability: 1.0
 - Why it matters: 
 
-## 10. codex 0.175.0-alpha.22
+## 11. Introducing mid-conversation instructions in the Gemini API
+- Type: news | Source: google_ai_blog
+- URL: https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
+- Score: 2.789 | Reliability: 1.0
+- Why it matters: 
+
+## 12. DeepSeek May Halt Open-Weight Release of Frontier Models Over Cyber Risks
+- Type: release | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMiywFBVV95cUxONFo0aHJSQzhOOVlPdHgtaDVoZjVsQkhCVi1PWlpKbkwybGtubnRMQUZRTnczR29FUmRLM2JEOFRQWHcwSi1obXdDN2F5MkxTQ25BVFdKTTVrM2ctdmJmWVJqTXdSS3FkRDJ5T09IRUdSNXdNVFFqTm5pMHRja19KYWstM0w3U2RBVGdfU01nRmNYS1kwX3hwT0h0RWxPMy1TbEZCVnhReEVqYlV6eWF2WTlNYnpKMHBIZVFDaFdyVFJmbHJrN3l5MkFXRQ?oc=5
+- Score: 2.737 | Reliability: 1.0
+- Why it matters: 
+
+## 13. Finding logic bugs without general-purpose bug oracles
+- Type: research | Source: anthropic_research
+- URL: https://www.anthropic.com/research/finding-logic-bugs
+- Score: 2.725 | Reliability: 1.0
+- Why it matters: 
+
+## 14. Molmo 3: Bringing 3D understanding and grounding to an open vision-language model
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/allenai/molmo3
+- Score: 2.63 | Reliability: 1.0
+- Why it matters: 
+
+## 15. Quoting Matthew Prince
+- Type: news | Source: simon_willison
+- URL: https://simonwillison.net/2026/Dec/3/matthew-prince/
+- Score: 2.213 | Reliability: 1.0
+- Why it matters: 
+
+## 16. codex 0.175.0-alpha.26
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.22
-- Score: 2.134 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.26
+- Score: 2.183 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 11. What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.04322v1
-- Score: 2.44 | Reliability: 1.0
-- Why it matters: 
-
-## 12. Additive write-time verification corrects early-committed visual errors
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.04227v1
-- Score: 2.43 | Reliability: 1.0
-- Why it matters: 
-
-## 13. What’s new in AI infrastructure and orchestration in November
+## 17. Announcing Conversational Analytics for Bigtable and Firestore
 - Type: news | Source: google_cloud_blog
-- URL: https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/
-- Score: 2.05 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness, evaluation.
+- URL: https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud/
+- Score: 2.043 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 14. Day 0 support for Amazon Ergo on vLLM
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-01-amazon-ergo
-- Score: 2.027 | Reliability: 1.0
+## 18. Accurate scientific data curation and citation verification with Google Antigravity
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
+- Score: 1.612 | Reliability: 1.0
 - Why it matters: 
 
-## 15. claude-code v2.1.333
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.333
-- Score: 1.547 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
+## 19. langgraph==1.2.25
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.2.25
+- Score: 1.393 | Reliability: 1.0
+- Why it matters: 
 
-## 16. tencent/Hy-Embodied-Apexio-1.0-nano-umt5 released on Hugging Face
+## 20. From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/
+- Score: 1.273 | Reliability: 1.0
+- Why it matters: 
+
+## 21. tencent/Hy-Embodied-Apexio-1.0-nano-hy05 released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-nano-umt5
-- Score: 1.038 | Reliability: 1.0
-- Why it matters:
+- URL: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-nano-hy05
+- Score: 0.996 | Reliability: 1.0
+- Why it matters: 
+
+## 22. v0.34.1rc0: [Perf][Qwen4Exp] Add SM100 TP=2 and TP=8 skinny GEMM plans (#69529)
+- Type: release | Source: vllm_releases
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.34.1rc0
+- Score: 0.337 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.

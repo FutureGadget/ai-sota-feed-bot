@@ -6,11 +6,14 @@ status: active
 obstacles: [agent-evaluation]
 related_storylines: []
 evidence: []
-updated: 2026-11-25
+updated: 2026-12-03
 themes:
   - key: trusting-the-score
-    title: "What a score measures: model, harness, or noise"
-    summary: Grader bugs, overspecified tests, leaked test sets, harness choice, and run-to-run noise can each outweigh model differences; audited graders, end-state diffs, replays, and paired trials are how scores earn trust.
+    title: "What a score measures: graders, leaks, and noise"
+    summary: Grader bugs, overspecified tests, leaked test sets, and run-to-run noise can each outweigh model differences; audited graders, end-state diffs, replays, and paired trials are how scores earn trust.
+  - key: harness-effects
+    title: The harness and execution contract move the score
+    summary: The same model gains in one harness and loses in another, and conclusions can flip under a new execution contract; compare harnesses on shared tasks and recheck results before porting them.
   - key: own-workload
     title: Benchmarking on your own tools and real work
     summary: Public leaderboards overstate out-of-distribution performance; suites built from your own tools, real sessions, and held-out environments predict production better, and authoring them is getting cheaper.
