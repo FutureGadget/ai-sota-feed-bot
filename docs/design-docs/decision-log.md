@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-04 (X posts become Opinions)
+
+- **Decision:** Posts from the watched X accounts are typed `opinion` at the collector (`collect_from_x_watch`). They stay ranked in the Brief, where `config/editorial.yaml` caps them as their own role (one per account, two above the fold), and get their own Opinions tab (`label=opinion`). They leave the News and Platform tabs. Every opinion card shows its one-line summary under the headline, never a click-to-open brief; the headline opens the post on X and the byline is the author's name. The Brief ledger admits every opinion the judge did not drop (`config/brief.yaml` `opinion`, its own 40-a-day quota outside the role and global quotas). Summaries for opinions use their own prompt (author name and handle, what they argued and its context), and x-watch now also saves the link card, the author's self-thread and the quoted author.
+- **Rationale:** The owner wanted practitioner posts separated from news while still reaching the Brief. The judge's article rubric drops about 74% of posts, so the old path admitted 1-2 a day and an Opinions tab would have been empty. A separate cap lane keeps opinions from taking practitioner-blog seats. A post's own words are often context-free ("thanks", "uff"), so the always-visible summary carries the meaning.
+- **Impact:** Replay over 2026-11-28 to 12-03: 32 of 34 non-dropped posts get a card (12 before); non-opinion admissions unchanged; the Brief top 10 unchanged at 8 of 12 sample times, with the two-opinion cap the main mover. About 60 recent X posts are judged once more and their summaries redone once. The new x-watch JS and the opinion prompt have not run against live X or the live model yet.
+- **Rollback:** Revert the commits. Ledger cards typed `opinion` read as their own label until they leave the 3-day retention; no migration.
+
 ## 2026-12-03 (Briefs on the front page five, opened from the headline)
 
 - **Decision:** Every feed card with at least `translator.BRIEF_MIN_CHARS` (400) characters of evidence gets an English `brief` (3 to 5 sentences), written by Claude Haiku in the same call as `summary_1line` (`pipeline/summaries.py`). The feed shows a brief only on the five front-page cards, in every language. A plain click on one of those headlines opens the brief in place, with a link to the original. Cmd, ctrl and middle clicks still open the article. Every other card has no brief and its headline links out as before. The old "Read the brief" toggle on every localized card is gone.
