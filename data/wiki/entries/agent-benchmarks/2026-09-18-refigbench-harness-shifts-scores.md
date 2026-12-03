@@ -1,7 +1,7 @@
 ---
 title: "ReFigBench: the same model gains in one harness and loses in another"
 date: 2026-09-18
-theme: trusting-the-score
+theme: harness-effects
 evidence: [8953d96ac6a84322]
 ---
 **ReFigBench** has coding agents reconstruct 1,000 real arXiv overview figures as editable PowerPoint slides. It runs the strongest model inside two commercial harnesses under two workflows (direct code generation and a specialized PPTX pipeline), ten configurations in all.
