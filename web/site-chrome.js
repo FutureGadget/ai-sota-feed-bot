@@ -18,6 +18,195 @@
   const root = document.documentElement;
   if (root.classList.contains("site-chrome-enhanced")) return;
 
+  // ------------------------------------------------------------------ install
+  // One owner of "can this reader put the site on the Home Screen". Every
+  // surface (Editor's Desk, the home feed card, the iPhone sheet) reads
+  // window.aiFeedInstall instead of detecting again.
+  //
+  //   installed  running as an installed app (display-mode standalone or
+  //              fullscreen, or navigator.standalone)
+  //   prompt     a beforeinstallprompt event is stashed (Chromium)
+  //   ios        iPhone/iPad Safari, or Chrome/Edge on iOS: install is the
+  //              Share sheet's Add to Home Screen, which a page cannot open
+  //   none       everything else, including in-app browsers and Firefox on iOS
+  const IN_APP_BROWSER = /KAKAOTALK|NAVER|FBAN|FBAV|Instagram|\bLine\/|\bGSA\/|LinkedInApp|Snapchat/i;
+  const IOS_CHROMIUM = /CriOS|EdgiOS/;
+  const INSTALL_CARD_MIN_DAYS = 3;
+  const INSTALL_CARD_QUIET_MS = 90 * 24 * 60 * 60 * 1000;
+  const INSTALL_CARD_MAX_WIDTH = 768;
+  const VISIT_DAYS_KEY = "ai_feed_visit_days_v1";
+  const VISIT_DAYS_KEPT = 5;
+  const CARD_DISMISSED_KEY = "ai_feed_install_card_dismissed_v1";
+  const LAUNCHED_KEY = "ai_feed_install_launched_v1";
+
+  const detectInstallState = ({ userAgent = "", maxTouchPoints = 0, standalone = false, displayModeStandalone = false, hasPrompt = false } = {}) => {
+    if (standalone === true || displayModeStandalone) return "installed";
+    if (IN_APP_BROWSER.test(userAgent)) return "none";
+    if (hasPrompt) return "prompt";
+    // iPadOS asks for the desktop site and reports a Mac.
+    const ios = /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+    if (!ios) return "none";
+    // Safari names its version; Chrome and Edge name themselves. Firefox and
+    // other WebKit shells do neither, and iOS gives them no Add to Home Screen.
+    return IOS_CHROMIUM.test(userAgent) || (/Version\//.test(userAgent) && /Safari\//.test(userAgent)) ? "ios" : "none";
+  };
+
+  // The home feed card: only where install works, on a phone, for a reader who
+  // has shown they stay, and not again for 90 days after "Not now".
+  const installCardEligible = ({ state, coarse, width, visitDays = 0, hasSaves = false, hasWatch = false, dismissedAt = 0, now = Date.now() } = {}) =>
+    (state === "prompt" || state === "ios") &&
+    Boolean(coarse) &&
+    width < INSTALL_CARD_MAX_WIDTH &&
+    (visitDays >= INSTALL_CARD_MIN_DAYS || hasSaves || hasWatch) &&
+    !(dismissedAt > 0 && now - dismissedAt < INSTALL_CARD_QUIET_MS);
+
+  const installCapture = (event, props) => {
+    try {
+      globalThis.aiFeedPostHog?.capture?.(event, props);
+    } catch {}
+  };
+  const storedJson = (key) => {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value && typeof value === "object" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+  const localDay = (ms) => {
+    const day = new Date(ms);
+    return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+  };
+  const visitDays = () => {
+    const days = storedJson(VISIT_DAYS_KEY);
+    return Array.isArray(days) ? days.filter((day) => typeof day === "string") : [];
+  };
+  try {
+    const today = localDay(Date.now());
+    const days = visitDays();
+    if (!days.includes(today)) localStorage.setItem(VISIT_DAYS_KEY, JSON.stringify([...days, today].slice(-VISIT_DAYS_KEPT)));
+  } catch {}
+
+  const installListeners = new Set();
+  const installShown = new Set();
+  let installPrompt = null;
+  let justInstalled = false;
+  const installInputs = () => ({
+    userAgent: navigator.userAgent || "",
+    maxTouchPoints: navigator.maxTouchPoints || 0,
+    standalone: navigator.standalone === true,
+    displayModeStandalone:
+      justInstalled || ["standalone", "fullscreen"].some((mode) => Boolean(globalThis.matchMedia?.(`(display-mode: ${mode})`)?.matches)),
+    hasPrompt: installPrompt !== null,
+  });
+  let installState = detectInstallState(installInputs());
+  const refreshInstallState = () => {
+    const next = detectInstallState(installInputs());
+    if (next === installState) return;
+    installState = next;
+    installListeners.forEach((listener) => {
+      try {
+        listener(next);
+      } catch {}
+    });
+  };
+
+  const installUrl = `/install.js${document.currentScript?.src ? new URL(document.currentScript.src).search : ""}`;
+  // beforeInstall runs once the tap has done its part: after the browser's own
+  // dialog is asked for, or after the sheet's module loaded, so a caller can
+  // close its own dialog without losing the tap or hiding a load failure.
+  const startInstall = (surface, beforeInstall) => {
+    const state = installState;
+    installCapture("install_cta_clicked", { surface, state });
+    if (state === "prompt" && installPrompt) {
+      const event = installPrompt;
+      // prompt() has to run inside the tap, and the event works once.
+      let asked;
+      try {
+        asked = Promise.resolve(event.prompt());
+      } catch (error) {
+        asked = Promise.reject(error);
+      }
+      installPrompt = null;
+      refreshInstallState();
+      beforeInstall?.();
+      return Promise.all([asked, event.userChoice]).then(
+        ([, choice]) => {
+          const outcome = choice?.outcome || "unknown";
+          installCapture("install_prompt_result", { surface, outcome });
+          if (surface === "card" && outcome === "dismissed") globalThis.aiFeedInstall?.dismissCard?.();
+        },
+        () => {}
+      );
+    }
+    if (state === "ios") {
+      const browser = IOS_CHROMIUM.test(navigator.userAgent || "") ? "chromium" : "safari";
+      return import(installUrl).then(async (sheet) => {
+        await beforeInstall?.();
+        sheet.openInstallSheet({ browser });
+      });
+    }
+    return Promise.resolve();
+  };
+
+  globalThis.addEventListener?.("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    refreshInstallState();
+  });
+  globalThis.addEventListener?.("appinstalled", () => {
+    installPrompt = null;
+    justInstalled = true;
+    installCapture("app_installed", { surface: "browser" });
+    refreshInstallState();
+  });
+
+  globalThis.aiFeedInstall = {
+    state: () => installState,
+    start: startInstall,
+    onChange: (listener) => {
+      installListeners.add(listener);
+      return () => installListeners.delete(listener);
+    },
+    // Counts a CTA once per page and surface.
+    shown: (surface) => {
+      if (installShown.has(surface)) return;
+      installShown.add(surface);
+      installCapture("install_cta_shown", { surface, state: installState });
+    },
+    showCard: () => {
+      try {
+        return installCardEligible({
+          state: installState,
+          coarse: globalThis.matchMedia?.("(pointer: coarse)")?.matches,
+          width: globalThis.innerWidth,
+          visitDays: visitDays().length,
+          hasSaves: Object.keys(storedJson("ai_feed_saved_items_v1") || {}).length > 0,
+          hasWatch: Object.keys(storedJson("ai_feed_watchlist_v1") || {}).length > 0,
+          dismissedAt: Number(localStorage.getItem(CARD_DISMISSED_KEY)) || 0,
+          now: Date.now(),
+        });
+      } catch {
+        return false;
+      }
+    },
+    dismissCard: () => {
+      try {
+        localStorage.setItem(CARD_DISMISSED_KEY, String(Date.now()));
+      } catch {}
+    },
+    detect: detectInstallState,
+    cardEligible: installCardEligible,
+  };
+
+  // The installed app, first launch ever.
+  try {
+    if (installState === "installed" && localStorage.getItem(LAUNCHED_KEY) === null) {
+      localStorage.setItem(LAUNCHED_KEY, "1");
+      installCapture("standalone_first_launch", {});
+    }
+  } catch {}
+
   const chrome = document.querySelector(".site-chrome");
   const nav = chrome?.querySelector(".site-nav-fallback");
   const actions = chrome?.querySelector(".site-actions-fallback");
@@ -316,7 +505,18 @@
   const transferButton = document.createElement("button");
   transferButton.type = "button";
   transferButton.textContent = tr("transfer.open", "Move reading data");
-  settingsList.append(transferButton);
+  // Install, from the one controller above. Hidden where install cannot work,
+  // and it follows the controller because the prompt can arrive after this runs.
+  const installButton = document.createElement("button");
+  installButton.type = "button";
+  const syncInstallButton = () => {
+    const state = globalThis.aiFeedInstall.state();
+    installButton.hidden = state !== "prompt" && state !== "ios";
+    installButton.textContent = state === "ios" ? tr("install.buttonIos", "Add to Home Screen") : tr("install.button", "Install app");
+  };
+  syncInstallButton();
+  globalThis.aiFeedInstall.onChange(syncInstallButton);
+  settingsList.append(installButton, transferButton);
   const settingsSection = document.createElement("section");
   settingsSection.className = "site-nav-group site-actions-group";
   const settingsHeading = document.createElement("p");
@@ -351,6 +551,27 @@
         status.textContent = tr("transfer.loadFailed", "Couldn't open this. Check your connection and try again.");
       }
     );
+  });
+
+  browseButton.addEventListener("click", () => {
+    if (!installButton.hidden) globalThis.aiFeedInstall.shown("desk");
+  });
+  installButton.addEventListener("click", () => {
+    const closeDesk = () =>
+      new Promise((resolve) => {
+        deskDialog.addEventListener("close", resolve, { once: true });
+        deskDialog.close();
+      });
+    globalThis.aiFeedInstall.start("desk", closeDesk).catch(() => {
+      let status = settingsList.querySelector(".site-install-status");
+      if (!status) {
+        status = document.createElement("p");
+        status.className = "site-transfer-status site-install-status";
+        status.setAttribute("role", "status");
+        installButton.after(status);
+      }
+      status.textContent = tr("transfer.loadFailed", "Couldn't open this. Check your connection and try again.");
+    });
   });
 
   const updateDeskCount = () => {
@@ -430,4 +651,32 @@
   } catch {}
 
   root.classList.add("site-chrome-enhanced");
+})();
+
+// Offline fallback worker (web/sw.js). `?sw=off` is the reader-side kill switch:
+// it skips registration and removes any worker this browser already has.
+(() => {
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  // The home page rewrites its query string before this script runs, so read
+  // the URL the browser navigated to.
+  const entry = performance.getEntriesByType("navigation")[0];
+  let off = false;
+  try {
+    off = new URL(entry ? entry.name : location.href).searchParams.get("sw") === "off";
+  } catch {}
+  const register = () => {
+    try {
+      if (off) {
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((all) => all.forEach((registration) => registration.unregister()))
+          .catch(() => {});
+        return;
+      }
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    } catch {}
+  };
+  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(register) : setTimeout(register, 1));
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
 })();

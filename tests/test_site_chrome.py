@@ -62,9 +62,10 @@ class SiteChromeContractTest(unittest.TestCase):
         render_src = (ROOT / "pipeline" / "render_static_pages.py").read_text(encoding="utf-8")
         # Every hand-written shell, the Korean ones included: a fixed list
         # missed ko/playbook.html. map.html and foundations.html are generated.
-        generated = {"map.html", "foundations.html"}
+        # offline.html is self-contained on purpose: it must render with no network.
+        generated = {"map.html", "foundations.html", "offline.html"}
         shells = [p for p in sorted((ROOT / "web").glob("*.html")) if p.name not in generated]
-        shells += sorted((ROOT / "web" / "ko").glob("*.html"))
+        shells += [p for p in sorted((ROOT / "web" / "ko").glob("*.html")) if p.name not in generated]
         for name, html in [*((str(p.relative_to(ROOT / "web")), p.read_text(encoding="utf-8")) for p in shells),
                            ("render_static_pages.py", render_src)]:
             with self.subTest(shell=name):

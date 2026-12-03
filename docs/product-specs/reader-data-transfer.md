@@ -13,7 +13,7 @@ same feature moves the data between any two browsers.
    this browser**. The page reloads, because pages read storage once at start-up.
 
 The iPhone Home Screen app shows a one-time notice on first launch when its
-storage holds nothing the reader chose: "Saved stories in Safari? ..." with a
+storage holds nothing the reader chose: "Copied your saved stories in Safari? Tap Paste. ..." with a
 Paste button. Any choice sets `ai_feed_transfer_prompt_done_v1`.
 
 ## Code

@@ -16,6 +16,7 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="LLM Digest — AI news feed for platform and agent engineers" />
@@ -33,7 +34,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261203-transfer" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261203-install" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -187,6 +188,19 @@
         "hidden.hideAgain": "Hide them again",
         "hidden.restoreAll": "Restore all",
         "hidden.show": "Show hidden",
+        "install.button": "Install app",
+        "install.buttonIos": "Add to Home Screen",
+        "install.cardBody": "Put LLM Digest on your Home Screen. It opens like an app.",
+        "install.cardLabel": "Install LLM Digest",
+        "install.cardLead": "Today's paper in one tap",
+        "install.cardSkip": "Not now",
+        "install.copied": "Copied. Paste it in the app after you open it.",
+        "install.shareGlyph": "Share",
+        "install.stepAdd": "Tap Add to Home Screen, keep Open as Web App on, then tap Add.",
+        "install.stepCopy": "Copy your saved stories first",
+        "install.stepShareChromium": "Tap Share in the address bar",
+        "install.stepShareSafari": "Tap Share (in the compact tab bar, tap ••• first)",
+        "install.title": "Put LLM Digest on your Home Screen",
         "meta.filtered": "{n} of {total} stories",
         "meta.hidden": "{n} hidden",
         "meta.newSince": "{n} new since your last visit",
@@ -342,7 +356,7 @@
         "transfer.intro": "Your saved stories, Watchlist and follows live in this browser only. Copy them here, then paste them in another browser or in the Home Screen app.",
         "transfer.loadFailed": "Couldn't open this. Check your connection and try again.",
         "transfer.nothingNew": "Nothing new to add. This browser already has that data.",
-        "transfer.notice": "Saved stories in Safari? Copy them from Safari's Editor's Desk, then paste them here.",
+        "transfer.notice": "Copied your saved stories in Safari? Tap Paste. Otherwise copy them from Safari's Editor's Desk first.",
         "transfer.open": "Move reading data",
         "transfer.paste": "Paste",
         "transfer.pasteBlocked": "This browser would not let the page read the clipboard. Paste into the box instead.",
@@ -452,8 +466,8 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261203-transfer"></script>
-  <script defer src="/subscribe-inline.js?v=20261203-transfer"></script>
+  <script defer src="/site-chrome.js?v=20261203-install"></script>
+  <script defer src="/subscribe-inline.js?v=20261203-install"></script>
   <style>
     html {
       font-size: 16px;
@@ -1913,7 +1927,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261203-transfer" />
+  <link rel="stylesheet" href="/front-page.css?v=20261203-install" />
   <link rel="stylesheet" href="/skills-strip.css?v=20261102-radar" />
   <link rel="stylesheet" href="/watchlist.css?v=20261110-watch" />
 </head>
@@ -4267,6 +4281,39 @@
         </section>`;
     }
 
+    // Home Screen install card: window.aiFeedInstall (site-chrome.js) owns the
+    // state and the eligibility rule; this only draws it. Third in line after
+    // the onboarding and subscribe prompts, so at most one promo shows.
+    function installCardHtml() {
+      const install = window.aiFeedInstall;
+      if (!install?.showCard()) return '';
+      install.shown('card');
+      const label = install.state() === 'ios' ? t('install.buttonIos') : t('install.button');
+      return `
+        <section class="onboard" aria-label="${esc(t('install.cardLabel'))}">
+          <div class="onboard-head"><strong>${esc(t('install.cardLead'))}</strong> <span>${esc(t('install.cardBody'))}</span></div>
+          <div class="onboard-chips">
+            <button type="button" data-install-start="1">${esc(label)}</button>
+            <button type="button" data-install-skip="1">${esc(t('install.cardSkip'))}</button>
+          </div>
+        </section>`;
+    }
+
+    // The prompt can arrive after the first render; redraw only when the card
+    // would appear or go away.
+    {
+      let installCardShown = false;
+      const syncInstallCard = () => {
+        const next = Boolean(window.aiFeedInstall?.showCard());
+        if (next === installCardShown) return;
+        installCardShown = next;
+        if (viewState === 'feed' && feedCache.items.length) renderFeedList();
+      };
+      const watchInstall = () => window.aiFeedInstall?.onChange(syncInstallCard);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchInstall);
+      else watchInstall();
+    }
+
     // "Catch me up": a dismissable brief of the most important stories that
     // arrived since the reader's previous visit. Importance = cross-source
     // coverage first, then the feed's own ranking.
@@ -4741,7 +4788,7 @@
           // rendered-card index. That keeps the Radar directly after story 4
           // even when the first-visit prompt follows story 3.
           const feedInserts = [];
-          const promo = onboardingHtml() || subscribeNudgeHtml();
+          const promo = onboardingHtml() || subscribeNudgeHtml() || installCardHtml();
           if (promo) feedInserts.push({ after: 3, html: promo });
           if (modelRadarInlineHtml && viewState === 'feed') {
             feedInserts.push({ after: 4, html: modelRadarInlineHtml });
@@ -5185,6 +5232,18 @@
           markSubscribeNudgeDone();
           posthogCapture('subscribe_nudge_dismiss', {});
           renderFeedList();
+          return;
+        }
+
+        if (e.target.closest('button[data-install-skip]')) {
+          window.aiFeedInstall?.dismissCard();
+          posthogCapture('install_card_dismiss', {});
+          renderFeedList();
+          return;
+        }
+
+        if (e.target.closest('button[data-install-start]')) {
+          window.aiFeedInstall?.start('card')?.catch(() => {});
           return;
         }
 

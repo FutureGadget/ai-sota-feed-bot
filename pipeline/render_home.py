@@ -66,6 +66,9 @@ FEED_SEED_END = "<!-- feed-seed:end -->"
 PAGES = {
     "index": ("index.html", "index.html", "/"),
     "subscribe": ("subscribe.html", "subscribe.html", "/subscribe"),
+    # What the service worker (web/sw.js) shows when a page navigation has no
+    # network. Self-contained, noindex, and never in the sitemap.
+    "offline": ("offline.html", "offline.html", "/offline"),
 }
 
 
@@ -101,6 +104,10 @@ def page_path(code: str, page: str = "index") -> str:
     return f"{prefix}/" if path == "/" else f"{prefix}{path}"
 
 
+# Launcher shortcuts (long-press the Android app icon): ui key, English path.
+MANIFEST_SHORTCUTS = (("nav.daily", "/daily"), ("nav.weekly", "/weekly"), ("nav.models", "/models"))
+
+
 def manifest_href(code: str) -> str:
     """Public path of a language's web app manifest."""
     return "/site.webmanifest" if code == locales.DEFAULT else f"/site-{code}.webmanifest"
@@ -117,6 +124,15 @@ def manifest(code: str) -> dict:
     the id Chrome already computed for existing installs.
     """
     root = page_path(code)
+    strings = locales.ui(code)
+    shortcuts = [
+        {
+            "name": strings[key],
+            "url": localize(code, path),
+            "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}],
+        }
+        for key, path in MANIFEST_SHORTCUTS
+    ]
     return {
         **json.loads(MANIFEST_BASE_PATH.read_text(encoding="utf-8")),
         "lang": code,
@@ -124,6 +140,7 @@ def manifest(code: str) -> dict:
         "description": locales.ui(code)["meta.description"],
         "id": root,
         "start_url": root,
+        "shortcuts": shortcuts,
     }
 
 
@@ -198,7 +215,7 @@ def _language_switch(code: str, page: str = "index") -> str:
 
 # Scripts a loaded script imports on demand. Their text keys must reach the
 # page's dictionary even though no <script src> names them.
-LAZY_SCRIPTS = {"/site-chrome.js": ("reader-transfer.js",)}
+LAZY_SCRIPTS = {"/site-chrome.js": ("reader-transfer.js", "install.js")}
 
 
 def script_text(html: str) -> str:
