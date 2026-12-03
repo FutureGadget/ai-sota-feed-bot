@@ -95,7 +95,7 @@ export function openInstallSheet({ browser = "safari" } = {}) {
     for (const step of sheetSteps({ browser, hasData: !isFresh })) {
       const item = el("li");
       const text = el("span", "", tr(step.key, FALLBACK[step.key]));
-      if (step.id === "share") text.append(" ", shareGlyph());
+      if (step.id === "share") text.prepend(shareGlyph(), " ");
       item.append(text);
       if (step.id === "copy") {
         copyButton = el("button", "site-transfer-primary", tr("transfer.copy", "Copy reading data"));
