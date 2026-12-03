@@ -141,8 +141,10 @@ function overlayCard(item, entry, locale) {
     return { ...item, i18n: { locale, translated: false } };
   }
   const stored = Array.isArray(entry.also_covered) ? entry.also_covered : [];
+  // A translated card shows only its translated brief, never the English one.
+  const { brief: _englishBrief, ...english } = item;
   const overlaid = {
-    ...item,
+    ...english,
     title: entry.title || item.title,
     summary_1line: entry.summary_1line || item.summary_1line,
     why_it_matters: entry.why_it_matters || item.why_it_matters,
@@ -487,6 +489,7 @@ export function accumulateItems(runs) {
           prev.score_at_last_seen = itemScore(it);
           prev.why_it_matters = it.why_it_matters || prev.why_it_matters;
           prev.summary_1line = it.summary_1line || prev.summary_1line;
+          if (it.brief) prev.brief = it.brief;
           prev.also_covered = it.also_covered || prev.also_covered;
           prev.score = it.score ?? prev.score;
           prev.v2_final_score = it.v2_final_score ?? prev.v2_final_score;
