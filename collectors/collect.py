@@ -458,7 +458,8 @@ def normalize_x_text(text: str) -> str:
 
 
 def _x_post_title(text: str, fallback: str = "") -> str:
-    lines = (" ".join(_X_URL.sub(" ", ln).split()) for ln in text.splitlines())
+    # A post can open with a bare "." to keep a leading @mention from reading as a reply.
+    lines = (" ".join(_X_URL.sub(" ", ln).split()).lstrip(".,;:·•-– ") for ln in text.splitlines())
     first = next((ln for ln in lines if ln), "") or " ".join(str(fallback or "").split())
     if len(first) <= X_TITLE_CHARS:
         return first

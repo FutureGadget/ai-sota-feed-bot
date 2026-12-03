@@ -121,6 +121,8 @@ class XWatchCollectorTest(unittest.TestCase):
              "text": "AI benchmarks need error bars. \n@xeophon\n :  \"most people ignore it\""},
             {"handle": "HamelHusain", "url": "https://x.com/HamelHusain/status/9", "published": "2026-11-29T03:00:00Z",
              "text": "https://\nexample.com/evals", "link": {"title": "Evals FAQ", "domain": "example.com"}},
+            {"handle": "HamelHusain", "url": "https://x.com/HamelHusain/status/6", "published": "2026-11-29T04:00:00Z",
+             "text": ". \n@xeophon\n describes the Evals-Industrial Complex."},
         ])
         items = {i["url"][-1]: i for i in collect.collect_from_x_watch({"handle": "hamelhusain"}, NOW)}
 
@@ -129,6 +131,7 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertNotIn("…", items["7"]["summary"])
         self.assertEqual(items["8"]["title"], 'AI benchmarks need error bars. @xeophon : "most people ignore it"')
         self.assertEqual(items["9"]["title"], "Evals FAQ")
+        self.assertEqual(items["6"]["title"], "@xeophon describes the Evals-Industrial Complex.")
         self.assertEqual(items["7"]["publisher_name"], "Hamel Husain (@HamelHusain)")
 
     def test_link_card_thread_and_quoted_author_are_evidence(self):
