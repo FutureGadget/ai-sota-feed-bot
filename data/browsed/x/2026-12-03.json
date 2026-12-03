@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "handle": "badlogicgames",
+      "url": "https://x.com/badlogicgames/status/2128556327962067251",
+      "text": "good news, rex is now available to everyone.",
+      "published": "2026-12-03T18:25:49.000Z",
+      "author": "Mario Zechner",
+      "kind": "post"
+    },
+    {
+      "handle": "badlogicgames",
+      "url": "https://x.com/badlogicgames/status/2128556667365392882",
+      "text": "should teach myself how to do that. it's excellent advise from a more civilized age.",
+      "published": "2026-12-03T18:27:10.000Z",
+      "author": "Mario Zechner",
+      "kind": "quote",
+      "quoted": {
+        "text": "AI does something with all of us psychologically. Every day something is on fire or hot and creates new levels of urgency. To paraphrase @badlogicgames: “calm the fuck down”.",
+        "url": null,
+        "handle": "mitsuhiko"
+      }
+    },
+    {
+      "handle": "badlogicgames",
+      "url": "https://x.com/badlogicgames/status/2128557504137146501",
+      "text": "recommended reading. give your agents a bice history tool, and a handoff tool instead of compaction. done.",
+      "published": "2026-12-03T18:30:30.000Z",
+      "author": "Mario Zechner",
+      "kind": "quote",
+      "quoted": {
+        "text": "I wrote about the bitter lesson for agent memory.\n\nWe show that an agent running SQL queries on its own event logs achieves SOTA on all major memory benchmarks, and scales with model intelligence.\n\nWe also found that dreaming doesn't add meaningful gains over raw logs as models",
+        "url": null,
+        "handle": "arjunkmrm"
+      }
+    },
+    {
       "handle": "HamelHusain",
       "url": "https://x.com/HamelHusain/status/2128245693462769865",
       "text": "This is the Industrial-Evals complex \n\n\nhttps://\nx.com/hamelhusain/st\natus/2128236595153379436\n…",
@@ -53,6 +87,32 @@
       }
     },
     {
+      "handle": "HamelHusain",
+      "url": "https://x.com/HamelHusain/status/2128552523883852268",
+      "text": "The most common errors in AI Benchmarks \n@xeophon\n found after 10k+ hours auditing them.  (These have been recently found in popular benchmarks)\n\n1. Grader not properly sandboxed from model to prevent cheating like overwriting the grader.\n\n2. Using a neutered harness or harness inappropriate for a model.\n\n3. Locked down / constrained internet access to prevent looking up the answer.",
+      "published": "2026-12-03T18:10:42.000Z",
+      "author": "Hamel Husain",
+      "kind": "quote",
+      "quoted": {
+        "text": "If you are building benchmarks or datasets, I highly recommend collaborating with @xeophon.  He's audited 100's of benchmarks and has looked at thousands of agent trajectories, more than anyone I know.\n\nHe has a special nose for issues b/c he's done so many reps.\n\nHe's also a",
+        "url": null,
+        "handle": "HamelHusain"
+      }
+    },
+    {
+      "handle": "hwchase17",
+      "url": "https://x.com/hwchase17/status/2128568254939779347",
+      "text": "engine is our persistent agent that runs over traces and flags things that can improve YOUR agents\n\nwith goals, you can explicitly say what you care about and have engine work towards that\n\ntheres many different axes you may want to improve your agent on:\n- make it cheaper\n- fix any mistakes it makes\n- see what types of questions people ask that its not qualified to answer\n\ngoals lets you be more specific in your desires, and get back better answers",
+      "published": "2026-12-03T19:13:13.000Z",
+      "author": "Harrison Chase",
+      "kind": "quote",
+      "quoted": {
+        "text": "New in LangSmith Engine: Goals.\n\nTell Engine what you want to improve in your agent, and it will provide targeted recommendations to drive progress against that goal.\n\n1️⃣ Describe your goal in plain language and select a target metric to track\n\n2️⃣ Get and review recommended agent",
+        "url": null,
+        "handle": "LangChain"
+      }
+    },
+    {
       "handle": "mitsuhiko",
       "url": "https://x.com/mitsuhiko/status/2128379687235723538",
       "text": "So presumably LLMs haven’t built a quantum computer so someone give me some educated guesses what might be happening.",
@@ -90,6 +150,22 @@
       "kind": "post"
     },
     {
+      "handle": "poteto",
+      "url": "https://x.com/poteto/status/2128593148456898836",
+      "text": "increasingly feel like most if not all of the unstructured text you have in your codebase is a liability\n\nif you're being disciplined about it you should run evals. you may be surprised to see that it can hurt model performance\n\nmuch better to make it obvious in code so no text is needed",
+      "published": "2026-12-03T20:52:08.000Z",
+      "author": "lauren",
+      "kind": "post"
+    },
+    {
+      "handle": "poteto",
+      "url": "https://x.com/poteto/status/2128595523787431957",
+      "text": "here's a prompt you can try\n\nAudit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.",
+      "published": "2026-12-03T21:01:34.000Z",
+      "author": "lauren",
+      "kind": "post"
+    },
+    {
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2128377580181233756",
       "text": "presenting: the future CEO of Microsoft",
@@ -111,12 +187,46 @@
       "kind": "post"
     },
     {
+      "handle": "swyx",
+      "url": "https://x.com/swyx/status/2128495811449491895",
+      "text": "magic words for better backend\n\n• effect-ts\n• audit log\n• local-first\n• cloudflare\n• feature flag\n• gemini neon\n• observability\n• context layer\n• event-sourced\n• authn vs authz\n• durable objects\n• chaos engineering \n• anomaly detection\n• PII/secret redaction\n• versioning schemas\n• batching db queries\n• NSA CNSA Suite 2.0\n• explicit state machine\n• composable primitives\n• workflow orchestration\n• preemptive pluralization\n• control plane vs data plane\n• I/O bound vs compute bound",
+      "published": "2026-12-03T14:25:21.000Z",
+      "author": "swyx",
+      "kind": "quote",
+      "quoted": {
+        "text": "learn new words. you can only ask for what you can imagine\n\n• coyote time\n• hitstop\n• impact frame\n• perceived latency\n• optimistic UI\n• graceful degradation\n• progressive disclosure\n• information scent\n• liveness\n• deadlock freedom\n• linearizability\n• vacuously true",
+        "url": null,
+        "handle": "poteto"
+      }
+    },
+    {
       "handle": "thorstenball",
       "url": "https://x.com/thorstenball/status/2128444020607406528",
       "text": "Who's going to be at AIE in Sydney on Monday?\n\nI'm giving a talk there about agents and how to get the most out of them in Dec 2026.",
       "published": "2026-12-03T10:59:33.000Z",
       "author": "Thorsten Ball",
       "kind": "post"
+    },
+    {
+      "handle": "thorstenball",
+      "url": "https://x.com/thorstenball/status/2128504246916288757",
+      "text": "Working with Amp on slides in an orb.\n\nRecorded myself doing a practice run. Screen, mic, cam, and transcript.\n\nWhile going through the talk, I made meta-comments like this slide is too busy.\n\nNow uploading the video to the orb and asking Amp to help me improve the presentation.",
+      "published": "2026-12-03T14:58:52.000Z",
+      "author": "Thorsten Ball",
+      "kind": "post"
+    },
+    {
+      "handle": "thorstenball",
+      "url": "https://x.com/thorstenball/status/2128562009881157675",
+      "text": "You can now upgrade to a larger orb in the middle of a thread.\n\nThat's big!",
+      "published": "2026-12-03T18:48:24.000Z",
+      "author": "Thorsten Ball",
+      "kind": "quote",
+      "quoted": {
+        "text": "Hot-swap an orb mid-thread!\n\n\nhttps://\nampcode.com/news/orb-clean\nup\n…",
+        "url": "https://x.com/sagtanih/status/2128555960478359865",
+        "handle": "sagtanih"
+      }
     }
   ]
 }
