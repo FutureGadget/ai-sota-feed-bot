@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-03 (Briefs on the front page five, opened from the headline)
+
+- **Decision:** Every feed card with at least `translator.BRIEF_MIN_CHARS` (400) characters of evidence gets an English `brief` (3 to 5 sentences), written by Claude Haiku in the same call as `summary_1line` (`pipeline/summaries.py`). The feed shows a brief only on the five front-page cards, in every language. A plain click on one of those headlines opens the brief in place, with a link to the original. Cmd, ctrl and middle clicks still open the article. Every other card has no brief and its headline links out as before. The old "Read the brief" toggle on every localized card is gone.
+- **Rationale:** The top five get most of the attention, and a brief lets a reader finish the story without opening a tab, which is the finishable job. Showing a brief on every card made the list long. Briefs are still written for every card, because localized briefs also feed the recap pages (`pipeline/brief_archive.py`) and the call is already paid. A translated card shows only its translated brief, never the English one, and `brief` is not part of the translation hash, so English briefs cause no retranslation.
+- **Impact:** Opening a brief logs `brief_open`, not `click`. `pipeline/auto_tune.py` counts only `click`, so front-page sources earn CTR only when a reader goes to the article from the brief or with a modified click. Expect fewer `click` events on ranks 1 to 5. Cards admitted before the deploy get a brief only while they are in the build's day ledger, so for up to 24 hours some front-page cards from the previous UTC day link out directly. Specs: `docs/product-specs/feed-front-page.md`, `docs/product-specs/live-feed.md` ("Card summaries").
+- **Rollback:** Revert the commits. Entries in `data/processed/summaries.json` keep a `brief` key that nothing else reads; no migration.
+
 ## 2026-12-03 (Drop Move reading data)
 
 - **Decision:** Remove "Move reading data" (`web/reader-transfer.js`, its

@@ -20,7 +20,7 @@ pipeline/source_alerts.py              -> degradation alert artifacts/logs; emai
 pipeline/build_digest.py               -> data/processed/latest.json + data/digest/*.md
    raw -> editorial pre-ranking -> Jev gate/category -> ranking -> edition
    (pipeline/judge.py + pipeline/editorial_judge.py; incremental no-delta skip)
-   then pipeline/summaries.py: Haiku summary_1line per edition + ledger card
+   then pipeline/summaries.py: Haiku summary_1line + brief per edition + ledger card
    (cache data/processed/summaries.json; shared USD ledger; fail-open)
 pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission ledger)
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
@@ -236,7 +236,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `build_skill_lab.py` - validates Agent Skill Lab protocol/result records,
     binds sources to index rows with SHA-256, and replaces the derived
     `data/playbook/lab/{index,latest}.json` files after full validation
-  - `summaries.py` - one-sentence English `summary_1line` per feed card, written
+  - `summaries.py` - one-sentence English `summary_1line` per feed card, plus a
+    3-5 sentence `brief` in the same call when the evidence holds 400+ characters
+    (the feed shows briefs only on the five front-page cards, opened from the
+    headline), written
     by Claude Haiku (surface `summary`) from the evidence the build holds; run by
     `build_digest.py` on the edition and the Brief ledger cards; cache
     `data/processed/summaries.json`; calls through `translator.request_json`, so
