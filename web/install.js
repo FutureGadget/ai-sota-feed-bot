@@ -134,7 +134,10 @@ export function openInstallSheet({ browser = "safari" } = {}) {
   // Encode now, not on tap: the tap must write the clipboard synchronously.
   transfer().then(async (mod) => {
     store = mod.readStore();
-    isFresh = mod.isFreshStore(store);
+    // Flags like a retired nudge make a store non-fresh; offer the copy only
+    // when there are saved stories, follows or watches to carry.
+    const counts = mod.countStore(store);
+    isFresh = !(counts.saved || counts.follows || counts.watch);
     if (!isFresh) {
       try {
         code = await mod.encodeTransfer(store);

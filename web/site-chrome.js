@@ -121,12 +121,21 @@
     if (state === "prompt" && installPrompt) {
       const event = installPrompt;
       // prompt() has to run inside the tap, and the event works once.
-      const asked = Promise.resolve(event.prompt());
+      let asked;
+      try {
+        asked = Promise.resolve(event.prompt());
+      } catch (error) {
+        asked = Promise.reject(error);
+      }
       installPrompt = null;
       refreshInstallState();
       beforeInstall?.();
       return Promise.all([asked, event.userChoice]).then(
-        ([, choice]) => installCapture("install_prompt_result", { surface, outcome: choice?.outcome || "unknown" }),
+        ([, choice]) => {
+          const outcome = choice?.outcome || "unknown";
+          installCapture("install_prompt_result", { surface, outcome });
+          if (surface === "card" && outcome === "dismissed") globalThis.aiFeedInstall?.dismissCard?.();
+        },
         () => {}
       );
     }
