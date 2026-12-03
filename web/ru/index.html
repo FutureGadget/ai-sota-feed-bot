@@ -1640,7 +1640,6 @@
     .card-top .badge, .badge { border:0; border-radius: var(--radius-control); padding:.05rem 0;
       background:transparent; font-family:var(--font-mono);
       font-size:.75rem; }
-    .card-top .badge::before { content:"· "; color:var(--border); }
     /* Storyline badge is the one tappable control inside .card-meta: give it
        a real 44px-tall hit box (WCAG 2.5.8 AAA / iOS HIG), not a halo, so the
        whole pill - including its meta-row line height - is the target. */
@@ -1885,7 +1884,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261203-briefs" />
+  <link rel="stylesheet" href="/front-page.css?v=20261203-meta" />
   <link rel="stylesheet" href="/skills-strip.css?v=20261102-radar" />
   <link rel="stylesheet" href="/watchlist.css?v=20261110-watch" />
 </head>
@@ -4015,8 +4014,7 @@
           ${frontPage !== 'lead' && rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
-              <span class="src">${source}</span>
-              ${published ? `<span class="when">${esc(published)}</span>` : ''}
+              <span class="card-byline"><span class="src">${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
               ${watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : ''}
               ${type !== 'news' ? `<span class="badge">${typeLabel}</span>` : ''}
               ${languageTag}

@@ -76,7 +76,17 @@
 #list > article h3 a { font-weight:600; color:var(--fg); }
 #list > article h3 a:hover { color:var(--fg); text-decoration:underline;
   text-decoration-color:var(--line-strong); text-underline-offset:4px; }
-#list > article .card-meta { gap:.2rem .55rem; align-items:center; }
+/* Meta line: the source and time, then badges after a "·". Each item has a
+   leading slot of --meta-sep that holds its dot, and the line is shifted left
+   by one slot and clipped there, so a badge that wraps to the start of a line
+   loses its dot instead of starting the line with it. */
+#list > article .card-meta { --meta-sep:1.3rem; gap:.2rem 0; align-items:baseline;
+  margin-left:calc(-1 * var(--meta-sep)); clip-path:inset(-1rem -1rem -1rem var(--meta-sep)); }
+#list > article .card-meta > * { position:relative; padding-left:var(--meta-sep); }
+#list > article .card-meta > .badge::before { content:"·"; position:absolute; top:0; bottom:0; left:0;
+  display:flex; align-items:center; justify-content:center; width:var(--meta-sep); color:var(--border); }
+#list > article .card-byline { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .55rem;
+  min-width:0; }
 #list > article .card-top .src { font-family:var(--font-sans); font-size:.8rem; font-weight:500;
   letter-spacing:0; text-transform:none; color:var(--muted); }
 #list > article .when { font-size:.75rem; }
@@ -110,7 +120,6 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
 #list > article .card-more-panel .matters { max-width:none; margin:0; padding:0; border:0;
   background:transparent; color:var(--muted); font-family:var(--font-sans); font-size:.8rem; line-height:1.5; }
 .card-signals { display:flex; flex-wrap:wrap; gap:.3rem .7rem; margin:0; }
-.card-signals .badge::before { content:none; }
 #list > article .card-more-panel .also { margin:0; font-size:.75rem; color:var(--muted); }
 #list > article .card-more-panel .fb-row { opacity:1; margin:0; padding-top:.55rem;
   border-top:1px solid var(--border); }
@@ -197,12 +206,11 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   #list > article.fp-lead h3 { font-size:1.65rem; }
   #list > article h3 { font-size:1rem; }
   /* The storyline badge does not fit beside source and time on a phone. Give
-     it its own line with no leading separator, and keep ☆ and ⋯ on the first
-     line instead of floating between the two. */
+     it its own line (its dot falls in the clipped slot), and keep ☆ and ⋯ on
+     the first line instead of floating between the two. */
   #list > article .card-top { align-items:flex-start; }
   #list > article .card-actions { margin-top:-.4rem; }
   #list > article .card-meta a.badge-storyline { flex-basis:100%; justify-content:flex-start; min-height:2rem; }
-  #list > article .card-meta a.badge-storyline::before { content:none; }
 }
 
 /* fp-second rows sit beside the lead: flat rows, no card chrome. */

@@ -590,7 +590,10 @@ class UiGlitchRegressionTest(unittest.TestCase):
 
     def test_feed_modules_and_storyline_badge_on_phones(self) -> None:
         self.assertIn("#list > .model-radar-inline { margin:1rem 0; }", self.front)
-        self.assertIn("a.badge-storyline::before { content:none; }", self.front)
+        self.assertIn("a.badge-storyline { flex-basis:100%;", self.front)
+        # A badge that wraps to the start of a line drops its dot into the
+        # meta line's clipped leading slot.
+        self.assertIn("clip-path:inset(-1rem -1rem -1rem var(--meta-sep))", self.front)
 
     def test_cta_note_clears_the_subscribe_button(self) -> None:
         self.assertIn(".subscribe-cta .subscribe-inline-note {\n  margin-top: 0.5rem;", self.chrome)
