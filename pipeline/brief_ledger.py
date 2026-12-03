@@ -593,7 +593,6 @@ def _quota_reason(
     if per_source > 0 and _within_six_hours(all_items, source, admitted_at) >= per_source:
         return "source_quota"
     today = list(existing.values()) + list(new_items.values())
-    # Opinions have a quota of their own and never take a role or global seat.
     if is_opinion(row):
         opinion_cap = int((config.get("opinion") or {}).get("per_day", 0) or 0)
         if opinion_cap > 0 and sum(1 for item in today if is_opinion(item)) >= opinion_cap:
