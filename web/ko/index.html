@@ -144,6 +144,8 @@
         "feed.couldNotLoad": "지금은 피드를 불러올 수 없습니다.",
         "feed.failedJustNow": "라이브 피드를 불러오지 못했습니다.",
         "feed.failedShowingLast": "라이브 피드를 불러오지 못했습니다. 마지막으로 불러온 브리프를 표시합니다.",
+        "feed.resumeNew": "자리를 비운 사이 새 소식이 올라왔어요",
+        "feed.resumeShow": "보기",
         "feed.retry": "다시 시도",
         "feed.sharedAgedOut": "공유받은 기사가 라이브 피드에서 내려갔습니다. 대신 새 소식을 보여 드립니다.",
         "feed.showingLastGood": "마지막으로 불러온 브리프를 표시합니다",
@@ -658,6 +660,34 @@
       background: color-mix(in srgb, var(--accent) 9%, var(--card));
       font-size: 0.9rem;
       line-height: 1.45;
+    }
+    .resume-pill {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      max-width: calc(100vw - 1.5rem);
+      padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 9%, var(--card));
+      color: var(--fg);
+      font-size: 0.9rem;
+      line-height: 1.3;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .resume-pill button {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+      font: inherit;
+      cursor: pointer;
     }
     .trust-banner-content {
       flex: 1;
@@ -4943,6 +4973,8 @@
         labelCounts: (data.label_counts && typeof data.label_counts === 'object') ? data.label_counts : null,
       };
       itemsByKey = new Map(items.map((it) => [itemKey(it), it]));
+      feedFetchedAt = Date.now();
+      removeResumePill();
       renderFeedList();
       renderReaderTuningNote(data.reader_tuning);
       maybeHighlightSharedItem();
@@ -4977,6 +5009,74 @@
           renderFeedList();
         }).catch(() => {});
       }
+    }
+
+    // Resume refresh. An iOS Home Screen app has no reload button, so a page
+    // that comes back after RESUME_REFRESH_MS re-fetches the feed. Near the top
+    // it re-renders in place; further down it only offers a pill, so the
+    // reader's place is never yanked away.
+    const RESUME_REFRESH_MS = 10 * 60 * 1000;
+    const RESUME_TOP_PX = 200;
+    let feedFetchedAt = 0;
+    let resumeProbing = false;
+
+    function resumeDecision({ viewState: view, dialogOpen, now, fetchedAt, scrollY }) {
+      if (view !== 'feed' || dialogOpen) return 'none';
+      if (!fetchedAt || now - fetchedAt < RESUME_REFRESH_MS) return 'none';
+      return scrollY < RESUME_TOP_PX ? 'refresh' : 'probe';
+    }
+
+    function removeResumePill() {
+      document.querySelector('[data-resume-pill]')?.remove();
+    }
+
+    function showResumePill() {
+      if (document.querySelector('[data-resume-pill]')) return;
+      const pill = document.createElement('div');
+      pill.className = 'resume-pill';
+      pill.setAttribute('role', 'status');
+      pill.dataset.resumePill = '1';
+      const text = document.createElement('span');
+      text.textContent = t('feed.resumeNew');
+      const show = document.createElement('button');
+      show.type = 'button';
+      show.textContent = t('feed.resumeShow');
+      show.addEventListener('click', () => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        removeResumePill();
+        refreshFeed();
+      });
+      pill.append(text, show);
+      document.body.append(pill);
+    }
+
+    async function probeFeedForNewRun() {
+      if (resumeProbing || runInFlight) return;
+      resumeProbing = true;
+      try {
+        const { response, data } = await fetchJsonWithTimeout(buildFeedUrl());
+        if (!response.ok || !data || Array.isArray(data)) return;
+        feedFetchedAt = Date.now();
+        const runId = data.runs?.[0]?.run_at || null;
+        if (runId && runId !== feedCache.runId) showResumePill();
+      } catch (_) {
+        // A failed probe stays silent; the next resume tries again.
+      } finally {
+        resumeProbing = false;
+      }
+    }
+
+    function onPageResume() {
+      const action = resumeDecision({
+        viewState,
+        dialogOpen: Boolean(document.querySelector('dialog[open]')),
+        now: Date.now(),
+        fetchedAt: feedFetchedAt,
+        scrollY: window.scrollY,
+      });
+      if (action === 'refresh') refreshFeed();
+      else if (action === 'probe') probeFeedForNewRun();
     }
 
     // exitSaved: filter interactions leave the saved view and go back to the feed.
@@ -5435,6 +5535,12 @@
     readFiltersFromUrl();
     initFilters();
     initClickTracking();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') onPageResume();
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) onPageResume();
+    });
     window.addEventListener('pageshow', (event) => {
       if (!event.persisted) return;
       const promo = document.querySelector('[data-skill-lab-promo]');
