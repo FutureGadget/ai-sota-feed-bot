@@ -44,6 +44,7 @@
       "locale": "zh-tw",
       "defaultLocale": "en",
       "strings": {
+        "badge.opinion": "觀點",
         "badge.paper": "論文",
         "badge.release": "發布",
         "badge.research": "研究",
@@ -326,6 +327,7 @@
         "swipe.release": "🙈 放開即可隱藏",
         "tabs.brief": "簡報",
         "tabs.news": "新聞",
+        "tabs.opinion": "觀點",
         "tabs.platform": "平台",
         "tabs.release": "發布",
         "tabs.research": "研究",
@@ -1885,7 +1887,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261203-radar-line" />
+  <link rel="stylesheet" href="/front-page.css?v=20261203-opinions" />
   <link rel="stylesheet" href="/skills-strip.css?v=20261102-radar" />
   <link rel="stylesheet" href="/watchlist.css?v=20261110-watch" />
 </head>
@@ -1937,6 +1939,7 @@
           <button type="button" data-section="research" aria-pressed="false" title="論文與研究文章">研究</button>
           <button type="button" data-section="release" aria-pressed="false">發布</button>
           <button type="button" data-section="news" aria-pressed="false">新聞</button>
+          <button type="button" data-section="opinion" aria-pressed="false" title="我們追蹤的實務工作者在 X 上的貼文">觀點</button>
           <button type="button" data-section="" aria-pressed="false" title="完整資訊流，包含發布說明">全部</button>
           <button type="button" id="savedTab" aria-pressed="false">⭐ 收藏</button>
         </nav>
@@ -2285,6 +2288,7 @@
         title: it.title || '',
         url: it.url || '',
         source: it.source || '',
+        publisher_name: it.publisher_name || '',
         type: it.type || 'news',
         summary_1line: it.summary_1line || '',
         why_it_matters: it.why_it_matters || '',
@@ -2990,11 +2994,11 @@
     }
 
     // Section tabs are a quick-select over the existing label filter. Each maps
-    // to a single label value: 'platform'/'research'/'release'/'news' are real
-    // llm_category/type labels; 'brief' is a synthetic lens the feed API expands
-    // to "everything except releases" (the finishable default). Papers are folded
-    // into Research (every paper carries llm_category=research).
-    const SECTION_VALUES = new Set(['brief', 'platform', 'release', 'research', 'news']);
+    // to a single label value: 'platform'/'research'/'release'/'news'/'opinion'
+    // are real llm_category/type labels; 'brief' is a synthetic lens the feed API
+    // expands to "everything except releases" (the finishable default). Papers
+    // are folded into Research (every paper carries llm_category=research).
+    const SECTION_VALUES = new Set(['brief', 'platform', 'release', 'research', 'news', 'opinion']);
 
     // The homepage default when the reader hasn't pinned their own topics.
     const DEFAULT_SECTION_LABELS = ['brief'];
@@ -3004,7 +3008,19 @@
     // so it reads as a proper label rather than a lowercase token.
     const TYPE_BADGE_LABELS = {
       paper: t('badge.paper'), release: t('badge.release'), research: t('badge.research'), video: t('badge.video'),
+      opinion: t('badge.opinion'),
     };
+
+    // Tab names for the section labels, where a raw label value would
+    // otherwise reach the reader ("Nothing under opinion").
+    const SECTION_NAMES = {
+      brief: t('tabs.brief'), platform: t('tabs.platform'), research: t('tabs.research'),
+      release: t('tabs.release'), news: t('tabs.news'), opinion: t('tabs.opinion'),
+    };
+
+    function labelDisplayName(label) {
+      return SECTION_NAMES[label] || label;
+    }
 
     function activeSection() {
       const labels = getSelectedLabels();
@@ -3665,6 +3681,7 @@
       const s = String(slug || '').trim();
       if (!s) return t('source.unknown');
       if (SOURCE_NAMES[s]) return SOURCE_NAMES[s];
+      if (s.startsWith('x_')) return `@${s.slice(2)}`;
       // Unknown slug: best-effort prettify so new sources degrade gracefully.
       return s.split(/[_\s]+/)
         .filter(Boolean)
@@ -3751,10 +3768,26 @@
       return t;
     }
 
+    function isOpinionItem(it) {
+      return String(it?.type || '').toLowerCase() === 'opinion';
+    }
+
+    // An opinion's publisher_name reads "Thorsten Ball (@thorstenball)": the
+    // byline shows the name and keeps the handle for its tooltip.
+    function opinionAuthor(it) {
+      const pub = cleanText(it?.publisher_name);
+      const named = /^(.+?)\s*\((@[^()\s]+)\)$/.exec(pub);
+      if (named) return { name: named[1], handle: named[2] };
+      if (pub) return { name: pub, handle: '' };
+      const fromUrl = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w{1,15})\//i.exec(String(it?.url || ''));
+      return { name: fromUrl ? `@${fromUrl[1]}` : sourceDisplayName(it?.source), handle: '' };
+    }
+
     // Card byline: Google News items should name the real outlet, not the
     // aggregator or the raw feed slug. New items carry captured publisher
     // fields; older ones degrade to the friendly search-feed label.
     function cardSourceLabel(it) {
+      if (isOpinionItem(it)) return opinionAuthor(it).name;
       const pub = String(it?.publisher_name || '').trim() || String(it?.publisher_domain || '').trim();
       if (pub) return pub;
       if (isNewsGoogleHost(itemUrlHost(it?.url))) {
@@ -3926,6 +3959,8 @@
       const source = esc(cardSourceLabel(it));
       const sourceSlug = esc(it.source || 'unknown');
       const rawType = String(it.type || 'news').toLowerCase();
+      const isOpinion = isOpinionItem(it);
+      const authorHandle = isOpinion ? opinionAuthor(it).handle : '';
       const type = esc(rawType);
       const typeLabel = TYPE_BADGE_LABELS[type] || (type.charAt(0).toUpperCase() + type.slice(1));
       const summaryRaw0 = cleanText(it.summary_1line);
@@ -3952,8 +3987,11 @@
       if (echoesTitle(it.title, summaryRaw0)) summaryRaw = '';
       // The excerpt is the article's own English text: never put it under a
       // translated headline.
-      if (!summaryRaw && frontPage === 'lead' && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
+      if (!summaryRaw && frontPage === 'lead' && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
       const summary = esc(summaryRaw);
+      // Only the lead carries a standfirst, except that an opinion always shows
+      // its summary: the headline is the post's first words and needs context.
+      const summaryClass = frontPage === 'lead' ? 'why' : isOpinion ? 'opinion-summary' : '';
       const published = fmtCardDate(it.published || it.first_seen || it.last_seen);
       const watchDuration = fmtWatchDuration(it.duration_s);
       const whyRaw = whyItMattersText(it);
@@ -4000,11 +4038,13 @@
       const isReleaseRow = type === 'release' && (!summaryRaw || isGenericReleaseNotes(summaryRaw));
       // Only the front page carries a brief: there the headline opens it in
       // place, and everywhere else the headline is a plain article link.
-      const brief = frontPage && rank !== null ? String(it.brief || '').trim() : '';
+      const brief = frontPage && rank !== null && !isOpinion ? String(it.brief || '').trim() : '';
       const briefId = brief ? `fp-brief-${rank}` : '';
       const briefOpen = !!brief && openBriefKeys.has(key);
       const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', it.beyond_cap ? 'beyond-cap-card' : '', frontPage ? `fp-${frontPage}` : ''].filter(Boolean).join(' ');
-      const kicker = frontPage
+      // An opinion lead's kicker already reads "Opinion"; a second badge would repeat it.
+      const showTypeBadge = type !== 'news' && !(isOpinion && frontPage === 'lead');
+      const kicker = isOpinion ? typeLabel : frontPage
         ? (FRONT_PAGE_CATEGORY_LABELS[String(it.judge_category || '').toLowerCase()]
           || SLOT_LABELS[it.slot]
           || (type !== 'news' ? typeLabel : t('tabs.news')))
@@ -4015,9 +4055,9 @@
           ${frontPage !== 'lead' && rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
-              <span class="card-byline"><span class="src">${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
+              <span class="card-byline"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
               ${watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : ''}
-              ${type !== 'news' ? `<span class="badge">${typeLabel}</span>` : ''}
+              ${showTypeBadge ? `<span class="badge">${typeLabel}</span>` : ''}
               ${languageTag}
               ${isNew ? `<span class="badge badge-new">${esc(t('card.new'))}</span>` : ''}
               ${storylineBadge}
@@ -4047,7 +4087,7 @@
           <div class="card-main">
             <div class="card-text">
               <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url)) : title}</a></h3>
-              ${summary && frontPage === 'lead' ? `<p class="why"${enAttr}>${summary}</p>` : ''}
+              ${summary && summaryClass ? `<p class="${summaryClass}"${enAttr}>${summary}</p>` : ''}
               ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
                 <p>${esc(brief)}</p>
                 <a href="${href}" target="_blank" rel="noopener" data-track="item-link" data-brief-source data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${esc(t('card.briefOriginal'))}<span aria-hidden="true">&nbsp;↗</span></a>
@@ -4059,7 +4099,7 @@
 
     function matchesQuery(it, q) {
       if (!q) return true;
-      const hay = `${it.title || ''} ${it.summary_1line || ''} ${it.why_it_matters || ''} ${it.source || ''}`.toLowerCase();
+      const hay = `${it.title || ''} ${it.summary_1line || ''} ${it.why_it_matters || ''} ${it.source || ''} ${it.publisher_name || ''}`.toLowerCase();
       return q.split(/\s+/).every((w) => hay.includes(w));
     }
 
@@ -4229,6 +4269,7 @@
       { value: 'research', label: t('tabs.research') },
       { value: 'release', label: t('tabs.release') },
       { value: 'news', label: t('tabs.news') },
+      { value: 'opinion', label: t('tabs.opinion') },
     ];
     let onboardSelection = new Set();
 
@@ -4427,7 +4468,9 @@
         const summaryFallback = looksLikeKeywordList(summaryRaw0) || echoesTitle(it.title, summaryRaw0)
           ? ''
           : cleanReleaseSummary(summaryRaw0, it.type);
-        const lineRaw = whyRaw || rankedBecauseText(it) || summaryFallback;
+        const lineRaw = isOpinionItem(it)
+          ? summaryFallback
+          : (whyRaw || rankedBecauseText(it) || summaryFallback);
         const short = lineRaw.length > 110 ? `${lineRaw.slice(0, 110).trimEnd()}…` : lineRaw;
         const flames = sources >= 2 ? ` <span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sources }))}">${esc(t('card.trendBadge', { n: sources }))}</span>` : '';
         return `<li><a href="${safeUrl(it.url)}" target="_blank" rel="noopener" data-track="item-link" data-item-id="${esc(itemKey(it))}" data-source="${esc(it.source || '')}" data-title="${esc(it.title || '')}">${esc(trimTitleSuffix(it.title || t('card.untitled'), it.source, it.url))}</a>${flames}${short ? ` <span class="catchup-summary">— ${esc(short)}</span>` : ''}</li>`;
@@ -4465,7 +4508,7 @@
       for (const it of items) {
         const title = String(it.title || t('card.untitled')).replace(/[\[\]]/g, '');
         const date = fmtCompactDate(it.published || it.saved_at);
-        lines.push(`- [${title}](${it.url || ''})${it.source ? ` — ${sourceDisplayName(it.source)}` : ''}${date ? `, ${date}` : ''}`);
+        lines.push(`- [${title}](${it.url || ''})${it.source ? ` — ${cardSourceLabel(it)}` : ''}${date ? `, ${date}` : ''}`);
         const summary = cleanText(it.summary_1line);
         if (summary) lines.push(`  ${summary}`);
       }
@@ -4745,7 +4788,7 @@
       const selectedLabels = getSelectedLabels();
       // "brief" is the default lens, not a reader-chosen topic — keep it out of
       // the "topics:" note so the default view doesn't claim a topic filter.
-      const noteTopics = selectedLabels.filter((l) => l !== 'brief');
+      const noteTopics = selectedLabels.filter((l) => l !== 'brief').map(labelDisplayName);
       const labelNote = noteTopics.length ? ` · ${t('meta.topics', { labels: noteTopics.join(', ') })}` : '';
       // "159 stories" alone reads as homework; naming the window frames it
       // as coverage ("everything from the last 7 days") instead of a backlog.
@@ -4772,13 +4815,9 @@
             + `<div class="state">${esc(t('state.allHidden', { action: t('hidden.show') }))}</div>`;
         } else if (q) {
           const currentTab = activeSection();
-          const sectionNames = {
-            brief: t('tabs.brief'), platform: t('tabs.platform'), research: t('tabs.research'),
-            release: t('tabs.release'), news: t('tabs.news'),
-          };
           const tabName = currentTab === ''
             ? t('search.allStories')
-            : (sectionNames[currentTab] || t('search.selectedTopics'));
+            : (SECTION_NAMES[currentTab] || t('search.selectedTopics'));
           const hasSectionFilter = currentTab !== '';
           const hasNarrowRange = presetDaysState !== '30' && presetDaysState !== 'all';
           const scopeLabel = rangeLabel ? t('search.scope', { tab: tabName, range: rangeLabel }) : tabName;

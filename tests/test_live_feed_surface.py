@@ -112,7 +112,7 @@ class LiveFeedSurfaceTest(unittest.TestCase):
 
     def test_section_and_saved_tabs_have_an_initial_pressed_state(self) -> None:
         buttons = re.findall(r'<button[^>]+(?:data-section="[^"]*"|id="savedTab")[^>]*>', self.html)
-        self.assertEqual(len(buttons), 7)
+        self.assertEqual(len(buttons), 8)
         self.assertTrue(all('aria-pressed=' in button for button in buttons))
         brief = next(button for button in buttons if 'data-section="brief"' in button)
         self.assertIn('aria-pressed="true"', brief)
@@ -206,8 +206,9 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         css = (ROOT / "web" / "front-page.css").read_text(encoding="utf-8")
         self.assertNotIn("text-transform:uppercase", css)  # Precision: sentence case
         self.assertIn("function leadExcerpt(it)", self.html)
-        # The English excerpt is the fallback standfirst, never under a translated headline.
-        self.assertIn("if (!summaryRaw && frontPage === 'lead' && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);", self.html)
+        # The English excerpt is the fallback standfirst, never under a translated
+        # headline, and never for an opinion (tests/test_feed_opinion_card.mjs).
+        self.assertIn("if (!summaryRaw && frontPage === 'lead' && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);", self.html)
         self.assertIn("const FRONT_PAGE_CATEGORY_LABELS = {", self.html)
         clean = _extract_js_function(self.html, "cleanText")
         keywords = _extract_js_function(self.html, "looksLikeKeywordList")
@@ -238,8 +239,9 @@ class LiveFeedSurfaceTest(unittest.TestCase):
 
     def test_story_cards_are_a_headline_and_one_source_line(self) -> None:
         card = self.html.split("function cardHtml(", 1)[1].split("function matchesQuery(", 1)[0]
-        # Only the lead story carries its summary; thumbnails are gone.
-        self.assertIn("${summary && frontPage === 'lead' ? `<p class=\"why\"${enAttr}>${summary}</p>` : ''}", card)
+        # Only the lead story and opinions carry their summary; thumbnails are gone.
+        self.assertIn("const summaryClass = frontPage === 'lead' ? 'why' : isOpinion ? 'opinion-summary' : '';", card)
+        self.assertIn("${summary && summaryClass ? `<p class=\"${summaryClass}\"${enAttr}>${summary}</p>` : ''}", card)
         self.assertNotIn('class="thumb"', card)
         # Save stays one tap away; everything else sits in the card's "⋯" panel.
         more = card.split('<details class="card-more">', 1)[1].split("</details>", 1)[0]
