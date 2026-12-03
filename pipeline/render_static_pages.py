@@ -6802,6 +6802,12 @@ def localize_static_html_page(base_url: str, page: dict) -> str | None:
     og_rel = localized_og_rel(source_path, locale, title=title)
     og_image = f"{base_url}{og_rel}" if og_rel else ""
     html = re.sub(r'<html lang="[^"]+">', f'<html lang="{escape(locale)}">', html, count=1)
+    html = re.sub(
+        r'<link rel="manifest" href="[^"]*" />',
+        f'<link rel="manifest" href="{render_home.manifest_href(locale)}" />',
+        html,
+        count=1,
+    )
     if title:
         old_title = re.search(r"<title>(.*?) \| LLM Digest</title>", html)
         if old_title:
