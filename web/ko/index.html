@@ -663,7 +663,7 @@
     }
     .resume-pill {
       position: fixed;
-      top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+      top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
       left: 50%;
       transform: translateX(-50%);
       z-index: 40;
@@ -5048,6 +5048,9 @@
         refreshFeed();
       });
       pill.append(text, show);
+      // The site bar is fixed and its height varies; sit just under it.
+      const bar = document.querySelector('.site-bar-fixed');
+      if (bar) pill.style.top = `${Math.round(bar.getBoundingClientRect().bottom) + 8}px`;
       document.body.append(pill);
     }
 
