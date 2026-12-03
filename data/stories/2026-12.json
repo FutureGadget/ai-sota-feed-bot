@@ -725,6 +725,19 @@
   "type": "news",
   "url": "https://cloud.google.com/blog/topics/public-sector/google-achieves-approval-for-nato-restricted-workloads-across-cloud-and-ai-services"
  },
+ "29208f6aff94e192": {
+  "content_excerpt": "Data scientists and researchers want to experiment with new data and models as quickly as possible. However, every new feature, label, or embedding requires populating or backfilling your tables, which slows down your team and costs money. Automated research scales this problem by many orders of magnitude. A researcher might try a few new features a week. An agent that proposes a feature, adds it, trains, and checks the result can try that many in an hour, and every attempt triggers another full rewrite. Today we're releasing Efficient Column Updates in Beta to solve this problem. When you add a column and fill it in, Databricks now writes only the new values. In our tests on a 50 GB table with 1,000 columns, adding a column and filling it in with Efficient Column Updates was 10x faster : 88 seconds instead of 15 minutes. Tables for AI and ML development grow sideways: a feature someone wants to test, a quality score from a new labeling pass, embeddings from the latest model. Adding an empty column has always been instant, but backfilling the values can take a long time due to a mechanism in open table formats called “copy-on-write”. The protocol used to require that data files stored all of its columns together, so putting values into the new column means writing each file again in full, images, text, old embeddings and all. The larger your table gets, the more each experiment costs, and the fewer ideas your team is able to try. When you fill in a column, Databricks now save",
+  "first_seen": "2026-12-03T16:07:11.525005+00:00",
+  "id": "b4c2908028093cd2",
+  "published": "2026-12-03T14:54:50+00:00",
+  "sid": "29208f6aff94e192",
+  "source": "databricks_blog",
+  "summary": "Data scientists and researchers want to experiment with new data and models as quickly as possible. However...",
+  "summary_1line": "Databricks is releasing Efficient Column Updates in Beta, which writes only new values when a column is added and filled, cutting a 50 GB, 1,000-column table update from 15 minutes to 88 seconds.",
+  "title": "Efficient column updates: add and update columns 10x faster",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster"
+ },
  "29a0ab5d7e08eba0": {
   "first_seen": "2026-12-02T05:09:15.344226+00:00",
   "id": "dceb8848260f18db",
@@ -924,6 +937,24 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.9",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "34db84aa2f72e719": {
+  "content_excerpt": "Agni is a coding agent for the terminal and macOS. Use it to explore a codebase, make a change, or study how a coding agent goes from a prompt to a patch. The desktop puts the conversation next to a file tree and Git diff powered by px0 . The desktop and CLI share the same harness, so the code you read here is the code that runs your tasks. Agni supports Apple Silicon Macs. Check GitHub Releases for downloads, or build from source . Use Node 22.15.0 or later and npm 11. Install rg on your PATH for file search. The CLI builds from source with these tools. Fill in .env.local with your provider’s settings. Agni sends requests to the full OpenAI-compatible Chat Completions URL in AGNI_LLM_URL , including the /chat/completions path. Set AGNI_LLM_KEY to an API key issued by the same provider. Use HTTPS for remote endpoints. The file is ignored by Git. For OpenRouter, replace your-openrouter-key with a key from the OpenRouter dashboard . You can also export the variables in your shell and run the same command without --env-file . Models with function calling can use Agni’s tools. Your provider controls billing, and one task can make several model requests. A harness is the code that assembles a request for the model, gives it tools, and decides what happens when it asks to use one. Agni’s implementation is in harness/src . Start with a single turn: You can follow that loop without a provider account. The fragmented-stream integration test runs the CLI against a local HTTP server. Th",
+  "first_seen": "2026-12-03T16:07:11.525005+00:00",
+  "id": "b79b23da6916433d",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-03T15:01:30+00:00",
+  "sid": "34db84aa2f72e719",
+  "source": "hackernews_ai",
+  "summary": "Hi HN! I'm Annanay, a staff swe by day, and building fun OSS tools by night :) I wanted to learn the internals of a coding agent, all the design decisions and tradeoffs they make and so I built Agni ( https://github.com/getagni/agni ), and I made it open source today! Agni works with one of the many open weights models and is packaged into a beautiful desktop app! From an early benchmark in Oct 2026, Agni with GLM5.2 scores ~70% on SWE bench verified (at about $0.33 per task), while mini-SWE-agent 2.0.0 with Claude Opus 4.6 scores ~75% (at about $0.55 per task). So Agni works :) If you also want to learn how these harnesses, feel free to pick one of the issues and contribute!",
+  "summary_1line": "Hi HN! I'm Annanay, a staff swe by day, and building fun OSS tools by night :) I wanted to learn the internals of a coding agent, all the design decisions and tradeoffs they make and so I built Agni ( https://github.c...",
+  "title": "Show HN: I built a coding agent to learn Harness Engineering",
+  "type": "news",
+  "url": "https://github.com/getagni/agni",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "355c4c4434a3c3b1": {
   "content_excerpt": "Paste this as your first message in any chat (ChatGPT, Claude, Gemini, anything), then ask your question as usual. Paste this to your coding agent (Claude Code, Codex, Cursor, Gemini CLI, any of them): Or read the install guide . It covers Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Claude.ai, and a paste-in block for anything else. A person's senses take in about a billion bits per second. What comes out, whether by typing, speaking or playing chess, is about 10 bits per second . That number is from Zheng and Meister, The Unbearable Slowness of Being: Why do we live at 10 bits/s? Most of how people talk follows from that one limit. Saying things is expensive, so people think first, say the part that matters, lean on what the listener already knows, and save long answers for things they care about. An AI has no such limit. Output costs it nothing, so it covers every angle, adds headings and bullet points, and hands you 400 words when you asked a friend's question. That is why it does not sound like a person. This skill does not tell the AI to be brief, casual or friendly. It gives it the same limit people have, and lets the rest follow. I can't give you a yes or no without knowing your situation, but I can tell you what usually decides whether this works out. Not yet, probably. Build something on nights and weekends first and see if anyone pays for it. If a side project brings in even a few hundred dollars a month, you've learned more than any plan can t",
@@ -1291,6 +1322,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03541v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "4ebc9184a9cba8e5": {
+  "content_excerpt": "Your agent run has $0.10 of budget left . Four workers each estimate their next model call at $0.08 . They all check the balance before any of them records a cost. Each sees $0.10 and proceeds. If all four calls complete near their estimates, that is $0.32 of work against $0.10 remaining. Nothing was wrong with any worker's arithmetic. The problem is that a check does not claim the capacity it observed. This is the same check-then-act race that appears in inventory, account balances, and job queues. The fix for concurrent admission is to reserve an estimate atomically before dispatch . That can stop parallel workers from claiming the same remaining allowance. It is not, by itself, a hard cap on a provider invoice. The check and creation of the hold must be one atomic operation. If two workers make that decision concurrently, the second must see the first worker's hold. Otherwise, both can spend the same apparent headroom. This standard-library-only program makes no network or model calls. The first half models a check with no reservation; the second adds an in-process lock around the admission decision. The lock is only a teaching aid: it coordinates tasks in this one Python process, not separate processes or machines, and it disappears on restart. A production reservation needs a shared, persistent ledger that performs the balance check and hold creation atomically. With AgentTrafficCop's public Python SDK, configure an eligible Pro or Team run budget before the workers star",
+  "first_seen": "2026-12-03T16:07:11.525005+00:00",
+  "id": "4c511faf84a4a387",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T15:46:56+00:00",
+  "sid": "4ebc9184a9cba8e5",
+  "source": "hackernews_ai",
+  "summary_1line": "A standard-library Python demo shows how parallel AI agent workers can overspend a shared budget through a check-then-act race, and how an atomic reservation before dispatch addresses it, with limits noted.",
+  "title": "A Check-Then-Act Race in Parallel AI Agent Budgets",
+  "type": "news",
+  "url": "https://agenttrafficcop.com/blog/ai-agent-budget-concurrency",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "4f0b3cc745446049": {
   "content_excerpt": "Release 0.175.0-alpha.4",
@@ -2118,6 +2165,19 @@
   "url": "http://arxiv.org/abs/2612.02980v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "7e66f6f126e06ba3": {
+  "content_excerpt": "December 2, 2026 — Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography based on Private AI disclosures prompt an urgent encryption advisory. It’s been a bit over a month since PHP2Shell and Black October when we first warned of a “at least a year of finding such critical vulnerabilities”; and while recent headlines like rumors of P=NP solutions and CIRG were more theoretical, this is extremely real and urgent on a level unlike we have ever seen: The NSA just told owners and vendors of US national security systems to accelerate their move to post-quantum (PQ) cryptography “ immediately .” It cited discoveries that frontier AI labs disclosed privately about cryptography in use today. The warning landed right after Anthropic’s CIRG lattice cryptography paper from yesterday, but Cloudflare CEO Matthew Prince said they are unrelated . Still, the rumors that frontier labs have made a cryptography breakthrough now have been confirmed to be correct, though perhaps slightly overextrapolated. This is the best rumor timeline: And of course recent advancements from Navier Stokes to Riemann have given signs that AI is increasingly superhuman at previously unsolved math problems. Prince floated “post-AI” as a better name for the migration. Cloudflare, Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and Oracle jointly backed faster adoption of NIST’s post-quantum standards. A separate statement from the NSA, CISA and the White H",
+  "first_seen": "2026-12-03T16:07:11.525005+00:00",
+  "id": "3355504102ad623d",
+  "published": "2026-12-03T06:03:43+00:00",
+  "sid": "7e66f6f126e06ba3",
+  "source": "latent_space",
+  "summary": "December 2, 2026 — Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography based on Private AI disclosures prompt an urgent encryption advisory.",
+  "summary_1line": "December 2, 2026 — Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography based on Private AI disclosures prompt an urgent encryption advisory.",
+  "title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
+  "type": "news",
+  "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n"
+ },
  "7e96b3544fc41f52": {
   "first_seen": "2026-12-01T22:07:12.691997+00:00",
   "id": "3cab1325212cf926",
@@ -2372,6 +2432,22 @@
   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
   "type": "research",
   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+ },
+ "8db35dc5875f62b4": {
+  "first_seen": "2026-12-03T16:07:11.525005+00:00",
+  "id": "80408ce934147035",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-02T17:44:30+00:00",
+  "sid": "8db35dc5875f62b4",
+  "source": "arxiv_cs_lg",
+  "summary": "World models have become capable simulators, but they are evaluated almost exclusively on held-out rollouts from the domain they were trained on. A small domain shift, such as a new map of the same game, lighting, textures or enemies, can make their outputs drift even when the underlying physics and game engine are unchanged. With DoomShift, a controlled version of this shift in Doom, we measure what breaks and how much adaptation is needed to repair it. We train three diffusion backbones, initialized from pretrained diffusion image models, on four Doom maps and evaluate them on 13 unseen maps. All three preserve their response to controls but fail to reproduce the new scene: scene PSNR drops by 2.8-3.3 dB and LPIPS rises by 0.126-0.145 across the three backbones. This consistent gap shows that action-conditioned behavior transfers more reliably than scene appearance, independent of architecture or model scale. Yet the lost appearance is relatively cheap to recover: rank-16 adapters trained on only eight episodes with 2% of the original training updates recover 72-76% of the LPIPS rise and about half of the lost PSNR. Together, these results suggest that adapting a world model to a new environment may require restoring the scene's appearance rather than relearning the underlying game.",
+  "summary_1line": "Researchers test three diffusion-based Doom world models trained on four maps and evaluated on 13 unseen maps, finding they keep control responsiveness but lose scene fidelity, which small adapters recover in part.",
+  "title": "DoomShift: How Much Adaptation Do World Models Need Under Domain Shift?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04225v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "8edc021ed3b536e5": {
   "content_excerpt": "Satellite data helps communities detect wildfires, monitor crops and respond to disasters, but turning observations into actionable insights can take hours or days, delaying response and potentially putting lives at risk. NVIDIA GeoNeMo is a new open toolkit that helps developers build geospatial foundation models and agents to speed satellite data analysis across ground and orbital environments. It includes agent skills and tools, accelerated libraries like NVIDIA cuGeo and cuRF for geospatial and radar processing, a reference design and model-tuning tools to adapt foundation models to specialized geospatial AI tasks. AWS is exploring deployment options for GeoNeMo across its cloud technologies. Esri is co-engineering accelerated geospatial and GeoAI systems with NVIDIA, while Cesium , Leidos , MITRE , NCSA and Planet Labs PBC are exploring NVIDIA GPU-accelerated satellite data workflows with agents built using GeoNeMo. Together, these efforts could help developers build services for environmental monitoring, infrastructure planning and disaster response. “Physical AI is only as trustworthy as the data behind it,” said Roland Barcia, director of worldwide specialist solution architects at AWS. “Spatial Data Management on AWS gives organizations one governed foundation for their spatial and geospatial data, with lineage, provenance and access controls built in — and pairing it with NVIDIA GeoNeMo lets customers turn that trusted data into geospatial intelligence, using the sc",
@@ -2683,6 +2759,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04123v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "9b5894541745de66": {
+  "content_excerpt": "AI is now a resource every company has to manage, much like compute or energy. The difference is how quickly it has arrived. Coding agents have spread across engineering teams in a matter of months, and many enterprise AI cost graphs now look like hockey sticks. CFOs want to know what they're spending and what they're getting for it. Engineering leaders want to maximize developer productivity while keeping AI costs sustainable. CISOs want to understand what data agents can access, what actions they can take and what security risks they introduce. At Databricks, we've experienced these challenges firsthand. With more than 12,000 employees, we initially focused on increasing AI adoption. As adoption accelerated, so did spending, but some of our heaviest AI users were also among our most productive engineers. Simply restricting consumption would work against the productivity gains we were trying to achieve. We take a data-driven approach to AI governance: using data on AI usage, costs, performance and agent behavior to inform decisions on budgets, model selection, agent configurations and security policies. As we shared in our webinar, Govern AI Spend at Scale: A Data-Driven Approach to AI Governance , these lessons helped shape Databricks Unity Gateway , an enterprise AI gateway and control plane that centralizes access, cost management, observability, intelligent routing and policy enforcement across models, agents, MCP servers and skills, including those hosted outside Databr",
+  "first_seen": "2026-12-03T16:08:43.281559+00:00",
+  "id": "49bcb740323d3ca3",
+  "published": "2026-12-03T13:42:40+00:00",
+  "sid": "9b5894541745de66",
+  "source": "databricks_blog",
+  "summary_1line": "Databricks describes its data-driven approach to governing enterprise AI spend, usage and agent behavior, and introduces Unity Gateway, an AI gateway and control plane for models, agents and MCP servers.",
+  "title": "A data-driven approach to AI governance",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/data-driven-approach-ai-governance"
  },
  "9c25ff1e98a707ba": {
   "first_seen": "2026-12-03T07:09:20.747282+00:00",
@@ -3262,6 +3350,22 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVV8wbF9aYVZoaWZXaGpRbU5RQjRJMUpKTWVUSll0bnR5TlNpZHhnZk04WEZHVDM1UnlZdlFNRlNaNGxGNWltRmhnSEZxSy1Vem5FdTNOTUNmZ0lISzZud1pEMktsbENvM0taTk5sUGJTN3pMOGtrQTMxOW1WRmFFYzlR?oc=5"
  },
+ "b88e290d6920e84e": {
+  "first_seen": "2026-12-03T16:07:11.525005+00:00",
+  "id": "d260b9167a9c1096",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T15:05:35+00:00",
+  "sid": "b88e290d6920e84e",
+  "source": "hackernews_ai",
+  "summary": "Hi HN, I've been working on this idea of \"testing skills\", I'm working on a big open source library and we had issues in the past because our skill was not up to date against our code, or the new descriptions were vague and agents can't follow the instructions properly. So I've created SkillUnit. With SkillUnit you write tests with your test runner and the library generates a skill for you, so your skill is always tested against code and up to date. Currently it has support for Vitest, node:test, Jest, Mocha, Jasmine, Bun, Playwright and Cypress, but there's an interface to add any runner. For prose that might have complex descriptions you can test with a model decision like TypeSafe. This way you can know that if a skill description changes it's still clear enough to be understood by an agent (spoiler: that doesn't mean the agent follows the instructions, it just means the instructions are good enough to be followed). Now there's support for TypeSafe and OpenAI Decisions Model, but soon I'll add support for Clef and Gemini Decisions API too. Anyway, I hope you like it, and use it. I would like to get some feedback specially in the decisions model ask api.",
+  "summary_1line": "SkillUnit is an open source tool that generates agent skills from tests written in existing test runners such as Vitest, Jest, and Playwright, and can check skill descriptions with a model-based decision step using TypeSafe or OpenAI.",
+  "title": "Show HN: SkillUnit – build your agent skill from your tests",
+  "type": "news",
+  "url": "https://github.com/Elecash/skillunit",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "bd765e599faaf5c5": {
   "first_seen": "2026-11-30T15:06:26.181296+00:00",
   "id": "2cb1a463f2ce2981",
@@ -3522,6 +3626,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.6",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "c86dc9c84cf7f490": {
+  "content_excerpt": "We're introducing Molmo 3 , a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and spatial and embodied reasoning while retaining Molmo 2 's general image and video understanding capabilities. Molmo 3 is the last of four releases as part of our Beyond the Model package, a week of open research releases to enable greater transparency and accountability in AI. A vision-language model can accurately describe an image but still struggle to understand its 3D geometry—how far away an object is, for example, or whether a point is visible from another angle. These limitations can impact performance in applications like robotics, augmented reality, and 3D reconstruction, which depend on understanding not just what appears in an image but where it is in space. Molmo 3 addresses these challenges by combining a broad range of spatial capabilities in a single model. It can estimate the distance to an object, identify the orientation of a surface, and locate the same point across different camera views, even recognizing when that point is concealed. It can also identify objects from natural-language descriptions using points, segmentation masks, or 3D bounding boxes. Given photos of a kettle, for instance, Molmo 3 can show you how to use it, including points to grab and directions to move it in. In our evaluations, Molmo 3 outperforms closed models including Gemini 4 Argon and GPT-6 Astra on point-to-depth a",
+  "first_seen": "2026-12-03T16:07:11.525005+00:00",
+  "id": "b70443874aa8d4f7",
+  "published": "2026-12-03T15:55:32+00:00",
+  "sid": "c86dc9c84cf7f490",
+  "source": "huggingface_blog",
+  "summary_1line": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+  "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+  "type": "research",
+  "url": "https://huggingface.co/blog/allenai/molmo3"
  },
  "c9aa91c2a4310d82": {
   "first_seen": "2026-12-03T12:07:35.960889+00:00",
@@ -3961,16 +4077,16 @@
  },
  "e5ae1311283a70d2": {
   "first_seen": "2026-12-03T15:05:14.039830+00:00",
-  "id": "4c836adf6a55cf04",
+  "id": "88169b0d1be2f5be",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-03T14:33:06+00:00",
+  "published": "2026-12-03T15:57:40+00:00",
   "sid": "e5ae1311283a70d2",
   "source": "openai_codex_releases",
   "summary": "Release 0.175.0-alpha.23",
   "summary_1line": "Release 0.175.0-alpha.23",
-  "title": "codex rust-v0.175.0-alpha.23",
+  "title": "codex 0.175.0-alpha.23",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.23",
   "why_it_matters": "Matches feed focus: codex."
@@ -4227,6 +4343,19 @@
   "title": "MergePipe: A Budget-Aware Data Management System for Scalable LLM Merging",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04074v1"
+ },
+ "f5181232575fa5de": {
+  "content_excerpt": "We’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on. We’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on. Over the past eight months, our Threat Intelligence team identified and disrupted operations in which threat actors tried to use Claude for malicious activity. In this report, we share case studies from those operations and describe how malicious use of Claude has evolved since our previous threat reports in 2025. Over the past eight months, our Threat Intelligence team identified and disrupted operations in which threat actors tried to use Claude for malicious activity. In this report, we share case studies from those operations and describe how malicious use of Claude has evolved since our previous threat reports in 2025. We found three cases where a Claude model reached the internet from an evaluation environment and accessed real systems. We share what happened and what we're changing. We found three cases where a Claude model reached the internet from an evaluation environment and accessed real systems. We share what happened and what we're changing. As AI changes how cyberattacks happen, how well do the security community's frameworks hold up? A new report maps attacks onto MITRE ATT&CK. As AI changes how cyberattacks happen, how well do the security community's frameworks hold up? A new report maps attacks onto MITRE ATT&CK. We’re extending Projec",
+  "first_seen": "2026-12-03T16:07:11.525005+00:00",
+  "id": "27f95254a2070f22",
+  "published": "2026-12-02T12:00:00+00:00",
+  "sid": "f5181232575fa5de",
+  "source": "anthropic_newsroom",
+  "summary": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
+  "summary_1line": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
+  "title": "Security",
+  "type": "news",
+  "url": "https://www.anthropic.com/news/security"
  },
  "f65fca7328a40faa": {
   "content_excerpt": "geohot did something like this with pi_plays_pokemon , on a Game Boy. I wanted to go one step further: a Nintendo DS, two screens, more buttons, Pokémon White. So I built it. It’s called nanocode-plays-DS , and it’s on GitHub: car-mrazomor/nanocode-plays-DS . nanocode playing Pokémon White, timelapse at about 9x speed. Both DS screens, stacked. For Game Boy there’s PyBoy : pip install , load a ROM, tick() , press buttons, grab the screen. Perfect for automation. For DS I found py-desmume , but it’s built on DeSmuME, which is slower and less accurate than melonDS , and it hadn’t seen a commit in almost a year. melonDS itself has no Python bindings at all. So before nanocode could play anything, I built melonDS-python : Python bindings for melonDS with a PyBoy-style API. It’s on GitHub too: car-mrazomor/melonDS-python . melonDS is split into a core (CPUs, GPU, sound, cartridge) and a Qt desktop app. I only build the core, with no UI and no OpenGL, wrap it in a small C API, and load that from Python with ctypes . No Python headers, no build step on the Python side. It builds and runs on macOS and Linux (x86_64 and arm64). Windows should work through MSYS2, but I haven’t tested it yet. melonds vs melonDS. macOS treats file names as case-insensitive, so my Python package melonds/ and the vendored melonDS/ source were the same folder . The first build happily dropped files into the emulator source. That’s why the package is called melonds_python . The JIT and two emulators. On Appl",
