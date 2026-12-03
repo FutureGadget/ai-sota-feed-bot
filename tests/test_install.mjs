@@ -3,18 +3,20 @@ import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-import { sheetSteps } from '../web/install.js';
+import { safariVersion, sheetSteps } from '../web/install.js';
 
 // The install controller lives in web/site-chrome.js. These tests run the real
 // script against a stub page and read window.aiFeedInstall.
 
 const SCRIPT = fs.readFileSync(new URL('../web/site-chrome.js', import.meta.url), 'utf8');
 
-function boot({ userAgent = '', maxTouchPoints = 0, standalone, displayMode = '', storage = {} } = {}) {
+function boot({ userAgent = '', maxTouchPoints = 0, standalone, displayMode = '', storage = {}, clipboard, ClipboardItem } = {}) {
   const listeners = {};
   const events = [];  // plain copies: objects made inside the vm are another realm
   const context = vm.createContext({
-    navigator: { userAgent, maxTouchPoints, standalone, languages: ['en'], language: 'en' },
+    navigator: { userAgent, maxTouchPoints, standalone, languages: ['en'], language: 'en', clipboard },
+    ClipboardItem,
+    Blob,
     document: {
       documentElement: { classList: { contains: () => false, add() {} } },
       querySelector: () => null,
@@ -30,12 +32,15 @@ function boot({ userAgent = '', maxTouchPoints = 0, standalone, displayMode = ''
     aiFeedPostHog: { capture: (name, props) => events.push([name, JSON.parse(JSON.stringify(props))]) },
   });
   vm.runInContext(SCRIPT, context);
-  return { install: context.aiFeedInstall, listeners, events, storage };
+  return { install: context.aiFeedInstall, transfer: context.aiFeedTransfer, listeners, events, storage };
 }
 
 const UA = {
   androidChrome: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
   iphoneSafari: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+  // iOS 26 and later freeze the OS token at 18_6; only Version/ moves.
+  iphoneSafari26: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1',
+  iphoneSafari27: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1',
   ipadDesktop: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
   iphoneChrome: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/126.0.6478.153 Mobile/15E148 Safari/604.1',
   iphoneFirefox: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/127.0 Mobile/15E148 Safari/605.1.15',
@@ -143,10 +148,96 @@ test('showCard reads storage, pointer and width', () => {
   assert.equal(install.showCard(), false);
 });
 
-test('sheet steps', () => {
+test('Safari version comes from the Version token, not the frozen OS token', () => {
+  assert.equal(safariVersion(UA.iphoneSafari27), 27);
+  assert.equal(safariVersion(UA.iphoneSafari26), 26);
+  assert.equal(safariVersion(UA.iphoneSafari), 17);
+  assert.equal(safariVersion(UA.iphoneChrome), 0);
+  assert.equal(safariVersion(''), 0);
+});
+
+test('sheet steps per browser and Safari version', () => {
   const ids = (input) => sheetSteps(input).map((step) => step.id);
-  assert.deepEqual(ids({ browser: 'safari' }), ['share', 'add']);
-  assert.deepEqual(ids({ browser: 'chromium' }), ['share', 'add']);
-  assert.equal(sheetSteps({ browser: 'safari' })[0].key, 'install.stepShareSafari');
-  assert.equal(sheetSteps({ browser: 'chromium' })[0].key, 'install.stepShareChromium');
+  assert.deepEqual(ids({ browser: 'safari', version: 27 }), ['menu', 'shareViewMore', 'addWebApp']);
+  assert.deepEqual(ids({ browser: 'safari', version: 28 }), ['menu', 'shareViewMore', 'addWebApp'], 'later Safari keeps the 27 path');
+  assert.deepEqual(ids({ browser: 'safari', version: 26 }), ['shareCompact', 'viewMoreAdd']);
+  assert.deepEqual(ids({ browser: 'safari', version: 18 }), ['shareSafari', 'add']);
+  assert.deepEqual(ids({ browser: 'safari', version: 0 }), ['shareSafari', 'add'], 'no Version token');
+  assert.deepEqual(ids({ browser: 'chromium', version: 27 }), ['shareChromium', 'addWebApp']);
+});
+
+test('each step names the glyphs the sheet draws, and its English fallback is the dictionary text', () => {
+  const english = JSON.parse(fs.readFileSync(new URL('../config/ui/en.json', import.meta.url), 'utf8'));
+  const glyphs = new Set(['share', 'menu', 'more', 'viewMore', 'add']);
+  const seen = new Set();
+  for (const browser of ['safari', 'chromium']) {
+    for (const version of [0, 26, 27]) {
+      for (const step of sheetSteps({ browser, version })) {
+        seen.add(step.id);
+        assert.equal(step.fallback, english[step.key], step.key);
+        for (const [, name] of step.fallback.matchAll(/\{(\w+)\}/g)) assert.ok(glyphs.has(name), `${step.key} names {${name}}`);
+      }
+    }
+  }
+  assert.equal(seen.size, 8);
+  assert.match(english['install.stepMenu'], /\{menu\}/);
+  assert.match(english['install.stepShareCompact'], /\{more\}/);
+});
+
+function fakeClipboard({ refuse = false } = {}) {
+  const writes = [];
+  return {
+    writes,
+    clipboard: {
+      write: (items) => {
+        writes.push(items);
+        return refuse ? Promise.reject(new Error('NotAllowedError')) : Promise.resolve();
+      },
+    },
+    ClipboardItem: class {
+      constructor(data) {
+        this.data = data;
+      }
+    },
+  };
+}
+
+test('the iPhone install tap starts the clipboard write inside the tap when there is reading data', async () => {
+  const fake = fakeClipboard();
+  const storage = { ai_feed_watchlist_v1: JSON.stringify({ mcp: { added_at: 't' } }) };
+  const { install, events } = boot({ userAgent: UA.iphoneSafari27, storage, ...fake });
+  assert.equal(install.state(), 'ios');
+  const done = install.start('desk');
+  assert.equal(fake.writes.length, 1, 'the write is called before the tap handler returns');
+  const item = fake.writes[0][0];
+  assert.equal(typeof item.data['text/plain'].then, 'function', 'the item holds a promise of the code');
+  await done.catch(() => {});
+  assert.deepEqual(events[0], ['install_cta_clicked', { surface: 'desk', state: 'ios' }]);
+});
+
+test('the install tap copies nothing when there is nothing to move', async () => {
+  for (const storage of [{}, { ai_feed_saved_items_v1: '{}', ai_feed_onboarding_done_v1: '1', theme: 'dark' }]) {
+    const fake = fakeClipboard();
+    const { install } = boot({ userAgent: UA.iphoneSafari26, storage, ...fake });
+    await install.start('card').catch(() => {});
+    assert.equal(fake.writes.length, 0, JSON.stringify(storage));
+  }
+});
+
+test('the reading-data check counts saved stories, the Watchlist and follows', () => {
+  const has = (storage) => boot({ storage }).transfer.hasData();
+  assert.equal(has({}), false);
+  assert.equal(has({ ai_feed_pinned_labels_v1: JSON.stringify(['agents']) }), false);
+  assert.equal(has({ ai_feed_saved_items_v1: JSON.stringify({ a: {} }) }), true);
+  assert.equal(has({ ai_feed_watchlist_v1: JSON.stringify({ mcp: {} }) }), true);
+  assert.equal(has({ ai_feed_storyline_follows_v1: JSON.stringify({ loom: {} }) }), true);
+  assert.equal(has({ ai_feed_saved_items_v1: '{broken' }), false);
+});
+
+test('a refused or impossible copy reports not copied instead of throwing', async () => {
+  const storage = { ai_feed_saved_items_v1: JSON.stringify({ a: {} }) };
+  const refused = boot({ storage, ...fakeClipboard({ refuse: true }) }).transfer.copy();
+  assert.equal(await refused.copied, false);
+  const missing = boot({ storage }).transfer.copy();
+  assert.equal(await missing.copied, false);
 });

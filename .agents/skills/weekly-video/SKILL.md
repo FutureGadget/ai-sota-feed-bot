@@ -24,5 +24,3 @@ values apply:
 - YouTube title: `LLM Digest Weekly Explainer - <Mon D>-<Mon D, YYYY>` from the
   recap `start` and `end`. Attach title: the same with `:` before the dates.
 - Page url in the description: `https://www.llm-digest.com/weekly/<week>`.
-- Stage only `data/weekly/ web/weekly/ web/sitemap.xml web/robots.txt`. Commit
-  message: `weekly video: <week>`.

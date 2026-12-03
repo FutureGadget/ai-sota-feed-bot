@@ -1,27 +1,110 @@
 // The iPhone "Add to Home Screen" sheet.
 //
-// iOS has no install API, so this says where to tap. Lazy-loaded by
-// web/site-chrome.js (window.aiFeedInstall.start) when the install state is
-// "ios". Spec: docs/product-specs/home-screen-install.md.
+// iOS has no install API, so this says where to tap, with a drawing of each
+// button. Lazy-loaded by web/site-chrome.js (window.aiFeedInstall.start) when
+// the install state is "ios". When the tap also copied the reader's saved
+// stories (the Home Screen app starts with empty storage), the sheet's first
+// line says so. Spec: docs/product-specs/home-screen-install.md.
 
 const tr = (key, fallback, vars) => {
   const text = typeof globalThis.t === "function" ? globalThis.t(key) : fallback;
   return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
 };
 
-// The steps, in order, for a browser ("safari" or "chromium").
-export function sheetSteps({ browser = "safari" } = {}) {
-  return [
-    { id: "share", key: browser === "chromium" ? "install.stepShareChromium" : "install.stepShareSafari" },
-    { id: "add", key: "install.stepAdd" },
-  ];
+// Same URL (and ?v=) site-chrome.js imports, so it is one module instance.
+const transfer = () => import(`/reader-transfer.js${new URL(import.meta.url).search}`);
+
+// Safari's major version from its Version/NN token. iOS 26 froze the OS version
+// in the user agent, so the iPhone OS token cannot tell 26 from 27.
+export function safariVersion(userAgent = "") {
+  const match = /\bVersion\/(\d+)/.exec(userAgent);
+  return match ? Number(match[1]) : 0;
 }
 
-const FALLBACK = {
-  "install.stepShareChromium": "Tap Share in the address bar",
-  "install.stepShareSafari": "Tap Share (in the compact tab bar, tap ••• first)",
-  "install.stepAdd": "Tap Add to Home Screen, keep Open as Web App on, then tap Add.",
+// Each step's text names its buttons as {glyph} placeholders, drawn inline.
+// fallback is the English text, for pages without a dictionary.
+const STEP = {
+  menu: { key: "install.stepMenu", fallback: "Tap {menu} on the left of the address bar. If the bar has shrunk, tap the address first." },
+  shareViewMore: { key: "install.stepShareViewMore", fallback: "Tap {share} Share, then {viewMore} View More." },
+  addWebApp: { key: "install.stepAddWebApp", fallback: "Tap {add} Add to Home Screen, keep Open as Web App on, then tap Add." },
+  shareCompact: { key: "install.stepShareCompact", fallback: "Tap {share} Share. If you only see {more} next to the address, tap it first." },
+  viewMoreAdd: { key: "install.stepViewMoreAdd", fallback: "Tap {viewMore} View More, then {add} Add to Home Screen. Keep Open as Web App on and tap Add." },
+  shareSafari: { key: "install.stepShareSafari", fallback: "Tap {share} Share." },
+  add: { key: "install.stepAdd", fallback: "Tap {add} Add to Home Screen, then tap Add." },
+  shareChromium: { key: "install.stepShareChromium", fallback: "Tap {share} Share in the address bar." },
 };
+
+// The steps, in order, for a browser ("safari" or "chromium") and Safari's
+// major version. Safari 27 moved Share into the menu left of the address bar;
+// 26 added View More; older Safari shows Share in the toolbar.
+export function sheetSteps({ browser = "safari", version = 0 } = {}) {
+  const ids =
+    browser === "chromium"
+      ? ["shareChromium", "addWebApp"]
+      : version >= 27
+        ? ["menu", "shareViewMore", "addWebApp"]
+        : version === 26
+          ? ["shareCompact", "viewMoreAdd"]
+          : ["shareSafari", "add"];
+  return ids.map((id) => ({ id, ...STEP[id] }));
+}
+
+// iOS button drawings: what the reader looks for on screen.
+const GLYPHS = {
+  share: { d: "M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2" },
+  menu: { d: "M4 7h16M4 12h16M4 17h16" },
+  more: { dots: true },
+  viewMore: { d: "M8.5 10.5l3.5 3.5 3.5-3.5", circle: true },
+  add: { d: "M12 8.5v7M8.5 12h7", square: true },
+};
+
+function glyph(name) {
+  const spec = GLYPHS[name];
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  for (const [attr, value] of Object.entries({
+    viewBox: "0 0 24 24",
+    width: "20",
+    height: "20",
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": "2",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+  })) {
+    svg.setAttribute(attr, value);
+  }
+  // The step text names Share, View More and Add to Home Screen beside their
+  // drawing; only the two bare buttons need a spoken name.
+  const label = name === "menu" ? tr("install.glyphMenu", "Menu button") : name === "more" ? tr("install.glyphMore", "More button") : "";
+  if (label) {
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", label);
+  } else {
+    svg.setAttribute("aria-hidden", "true");
+  }
+  svg.classList.add("site-install-glyph");
+  const shape = (tag, attrs) => {
+    const node = document.createElementNS(ns, tag);
+    for (const [attr, value] of Object.entries(attrs)) node.setAttribute(attr, value);
+    svg.append(node);
+  };
+  if (spec.circle) shape("circle", { cx: "12", cy: "12", r: "9" });
+  if (spec.square) shape("rect", { x: "4", y: "4", width: "16", height: "16", rx: "4" });
+  if (spec.dots) for (const cx of ["5", "12", "19"]) shape("circle", { cx, cy: "12", r: "1.6", fill: "currentColor", stroke: "none" });
+  if (spec.d) shape("path", { d: spec.d });
+  return svg;
+}
+
+// Text with {glyph} placeholders, as nodes. An unknown placeholder stays text.
+function withGlyphs(text) {
+  const nodes = [];
+  for (const [i, part] of text.split(/\{(\w+)\}/).entries()) {
+    if (i % 2 && GLYPHS[part]) nodes.push(glyph(part));
+    else if (part) nodes.push(i % 2 ? `{${part}}` : part);
+  }
+  return nodes;
+}
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -30,28 +113,9 @@ function el(tag, className, text) {
   return node;
 }
 
-// A square with an up arrow, like the iOS share glyph.
-function shareGlyph() {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("width", "18");
-  svg.setAttribute("height", "18");
-  svg.setAttribute("fill", "none");
-  svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "2");
-  svg.setAttribute("stroke-linecap", "round");
-  svg.setAttribute("stroke-linejoin", "round");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", tr("install.shareGlyph", "Share"));
-  svg.classList.add("site-install-glyph");
-  const path = document.createElementNS(ns, "path");
-  path.setAttribute("d", "M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2");
-  svg.append(path);
-  return svg;
-}
-
-export function openInstallSheet({ browser = "safari" } = {}) {
+// copy is what window.aiFeedTransfer.copy() returned inside the install tap,
+// or null when there was nothing to move.
+export function openInstallSheet({ browser = "safari", version = safariVersion(navigator.userAgent), copy = null } = {}) {
   const existing = document.querySelector("dialog.site-install-dialog");
   if (existing?.open) return existing;
   existing?.remove();
@@ -69,14 +133,23 @@ export function openInstallSheet({ browser = "safari" } = {}) {
   const body = el("div", "site-install");
   const list = el("ol", "site-install-steps");
   panel.append(head, body);
+  if (copy) {
+    const slot = el("div", "site-transfer-slot site-install-copy");
+    body.append(slot);
+    transfer().then(
+      (mod) => mod.showCopyResult(slot, copy, { forApp: true, retry: true, surface: "install" }),
+      () => slot.remove()
+    );
+  }
   body.append(list);
   dialog.append(panel);
   document.body.append(dialog);
 
-  for (const step of sheetSteps({ browser })) {
+  for (const step of sheetSteps({ browser, version })) {
     const item = el("li");
-    const text = el("span", "", tr(step.key, FALLBACK[step.key]));
-    if (step.id === "share") text.prepend(shareGlyph(), " ");
+    item.dataset.step = step.id;
+    const text = el("span");
+    text.append(...withGlyphs(tr(step.key, step.fallback)));
     item.append(text);
     list.append(item);
   }
