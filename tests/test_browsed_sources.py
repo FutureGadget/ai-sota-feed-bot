@@ -129,6 +129,7 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertNotIn("…", items["7"]["summary"])
         self.assertEqual(items["8"]["title"], 'AI benchmarks need error bars. @xeophon : "most people ignore it"')
         self.assertEqual(items["9"]["title"], "Evals FAQ")
+        self.assertEqual(items["7"]["publisher_name"], "Hamel Husain (@HamelHusain)")
 
     def test_link_card_thread_and_quoted_author_are_evidence(self):
         _write_day(self.base, "2026-11-29", [

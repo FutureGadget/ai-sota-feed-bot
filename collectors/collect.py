@@ -519,6 +519,7 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
                 continue
             seen.add(url)
             author = " ".join(str(post.get("author") or "").split())
+            shown_handle = str(post.get("handle")).lstrip("@")
             link_title = str((post.get("link") or {}).get("title") or "")
             out.append(
                 {
@@ -526,7 +527,7 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
                     "url": url,
                     "summary": _x_post_evidence(text, post),
                     "published": post.get("published") or now.isoformat(),
-                    "publisher_name": f"{author} (@{handle})" if author else f"@{handle}",
+                    "publisher_name": f"{author} (@{shown_handle})" if author else f"@{shown_handle}",
                     "publisher_domain": "x.com",
                     "type": sources_config.OPINION_TYPE,
                     "evidence_complete": True,
