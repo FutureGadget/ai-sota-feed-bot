@@ -3620,3 +3620,17 @@ content artifacts stay valid either way.
 - **Impact:** Only `.agents/skills/x-watch/SKILL.md` changes; the file format
   and `x_watch.py` are unchanged (merge already replaces a post by URL).
 - **Rollback:** Revert the SKILL.md change; posts go back to timeline text.
+
+## 2026-12-03 - Home Screen install UI reads one controller
+
+- **Decision:** `window.aiFeedInstall` in `web/site-chrome.js` is the only place
+  that detects install support (`prompt`, `ios`, `installed`, `none`). The Desk
+  button, the home card and the iPhone sheet read it. The sheet is lazy
+  (`web/install.js`).
+- **Rationale:** `beforeinstallprompt` fires once and early, so the controller
+  must run on every page; a second detector would disagree with the first.
+  In-app browsers are checked before the prompt so they never show a dead
+  button. The card is a third promo option, so at most one promo shows.
+- **Impact:** New storage keys (not transferred), five analytics events, a
+  `display_mode` super property. Spec: `docs/product-specs/home-screen-install.md`.
+- **Rollback:** Revert the commit; no data migration. Stored keys are inert.
