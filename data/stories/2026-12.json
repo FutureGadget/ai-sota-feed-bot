@@ -320,6 +320,18 @@
   "url": "https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "1215c6864dc08c4d": {
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "cef73be660750175",
+  "published": "2026-12-02T18:47:33+00:00",
+  "sid": "1215c6864dc08c4d",
+  "source": "arxiv_cs_cl",
+  "summary": "Deleting a record read at inference time is important for language model assistants when a user has entered wrong or sensitive information. Softmax attention can drop the keys and values of the record, but linear attention mixes every token into fixed-size recurrent states without per-token entries. We identify two limitations of the existing remedies: (i) replay reprocesses everything read after the record, and (ii) cheaper remedies subtract a difference saved when the record is read and miss the record's effect on later tokens. We propose Unwrite, which addresses both limitations by maintaining the record-free state alongside the model as it reads the text. Specifically, Unwrite runs the model on a copy of its state that skips the record and stores the difference between the two states at low rank. This copy reads every later token in the same forward pass as the model and thus captures the record's effect on these tokens. While needing neither the text nor a checkpoint, a single deletion is one addition that equals replay at full rank on purely recurrent models. Empirically, Unwrite matches replay on answers on three linear attention models and removes more of the record's effect than attention masking on a hybrid model. Since its extra work is done during reading, a deletion takes about 1.4 ms and is up to $739\\times$ faster than checkpoint replay on Gated DeltaNet 1.3B.",
+  "summary_1line": "Unwrite deletes a record from a linear attention model's recurrent state by tracking a record-free copy while the text is read, taking about 1.4 ms per deletion.",
+  "title": "Unwrite: Deleting Records from Linear Attention Memory without Replay",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04321v1"
+ },
  "12c92bdef06e2423": {
   "content_excerpt": "EDGAR: an open-source AI engineer that works your tickets, alerts and failed checks EDGAR reads a card from your tracker, works out what to change, and opens a pull request that passed your checks and a code review. A person merges it. When EDGAR is stuck, it stops and asks a person one clear question. It runs on your own server, works with the coding agent you already use (Claude Code, the Claude Agent SDK or Codex), and keeps everything in one Postgres database. EDGAR is early: get it from Releases . The engine, the API, the command line, the sandbox, the card-to-pull-request workflow and the extensions work today. See Status . A card goes through these stages. Each agent stage is its own session, in its own sandbox. Each step is saved in Postgres before the next one starts, so a run survives a crash or a restart and goes on from where it stopped. When EDGAR is stuck at any stage, it stops and asks a person. Workflows lists every step. edgar init writes a workspace that you can read and change. You keep it in Git, except for .env . You mount extensions in TypeScript. EDGAR checks every option when it loads the file, and so does your editor once you install the SDK from npm : A project names its repository, where its work comes from, and the checks a change must pass: You need Bun 1.4.5, Git and Docker. On Linux, agent sessions run in a systemd sandbox. Open this repository in your coding agent and ask it to set up EDGAR with the edgar-quickstart skill. The agent runs the co",
   "first_seen": "2026-12-02T00:09:34.977347+00:00",
@@ -331,6 +343,18 @@
   "title": "Edgar the On-Call AI Software Engineer",
   "type": "news",
   "url": "https://github.com/kana-ai/edgar"
+ },
+ "142045e5af38ba3b": {
+  "content_excerpt": "Generate SVGs on your Mac, then edit individual layers in the browser. Click a shape to recolor, move, rotate, stretch or skew it. You can also type the same edit as a command. Generation runs on Metal with BF16, Q8 or mixed Q4 weights through the workbench , CLI or local HTTP service . On a 16 GB Apple M5, all three weights decoded fastest on the toy rocket in the benchmarks below. BF16 110.53 tok/s · Q8 141.87 tok/s · mixed Q4 155.45 tok/s . Generate. Watch the BF16 model draw the strawberry hamster, with the input, vector preview and SVG source side by side. Edit. The Q8 drawing appears layer by layer. Then the editor turns the sun into a crescent, lights the harbor windows and adds a fourth sail. The text field shows each edit. Full edit recording (MP4) · Original PNG · Daylight SVG · Moonlit SVG Choose Riviera regatta to edit the daytime drawing or Moonlit regatta · edited to start with the night scene. Click a sail to select its outline. Drag to move it, use Scale / stretch , Rotate or Skew to change its shape, or type Recolor main-sail to ivory . Each gesture updates the text command below the canvas. Undo steps back one edit. I ran these conversions on a 16 GB Apple M5 with the weights loaded and greedy decoding. Each thumbnail opens the original PNG or generated SVG. tok/s measures decoding after the first token, TTFT includes image encoding and prompt processing, and TPOT is the average time per subsequent token. The Q8 rocket and the quantized frog and chart result",
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "ebf232ff8bf5fe50",
+  "published": "2026-12-03T10:26:15+00:00",
+  "sid": "142045e5af38ba3b",
+  "source": "hackernews_ai",
+  "summary_1line": "A local tool that generates SVG drawings on a Mac using a 0.5B Baidu Unlimited-SVG model on Apple MLX, with browser-based layer editing; a 16 GB Apple M5 decodes at 110 to 155 tokens/s depending on weight format.",
+  "title": "A 0.5B LLM Photoshop on Mac (150token/s)",
+  "type": "news",
+  "url": "https://github.com/Ziang-Chen/ultimate-svg-metal"
  },
  "1477321453d1d5e6": {
   "content_excerpt": "I shipped seventeen 2026 agent-web specs on one site and checked Cloudflare logs to see which ones real agents fetch. In late November I was polishing the website and hosted MCP server for NotiBuddy , and over a few days I tried implementing every 2026 “agent-ready web” specification I could find on that one live domain, all the way down to DNSSEC-signed DNS records. Standards groups, browser teams, CDNs, and independent developers have spent the past year proposing new ways for sites to advertise documentation, APIs, authentication, and browser tools to AI agents, and reading the proposals one at a time makes it hard to tell how they fit together in practice. A few of them are settled standards that real tools already rely on. Most of the rest are early drafts or grassroots conventions that changed paths mid-year or describe the same service in slightly different JSON shapes. I ended up shipping seventeen across the main site, the hosted MCP subdomain, and DNS, and crawlers still hit 404s looking for another dozen competing proposals. Adding the HTTP endpoints to an Astro site and two Cloudflare Workers took only a handful of commits, since most of the formats are small static files plus a few response headers. Most of what I learned came later, once everything was live: HTTP caching collided with Markdown content negotiation, and I went through Cloudflare’s edge logs to see which endpoints real agents actually requested. Only a few items on the 2026 checklist are settled st",
@@ -2002,6 +2026,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02428v1"
  },
+ "7d8124cf4e45215b": {
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "ac1b01f20be4e466",
+  "published": "2026-12-03T10:03:52+00:00",
+  "sid": "7d8124cf4e45215b",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Qwen-Audio-3.1-Live: $0.000710/Sec, 5 WebSockets shattered.io",
+  "summary_1line": "Qwen-Audio-3.1-Live: $0.000710/Sec, 5 WebSockets shattered.io",
+  "title": "Qwen-Audio-3.1-Live: $0.000710/Sec, 5 WebSockets",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVTBLTGVIeU03VS1yLUhZMDZkd3BOSHhVemdiUm5zZHRyYjFmVEktWWRZbWlwYlc1a0NRM0R1S0hPRWhBeFBlT3FfMkVmcUlHZVNqdXZMcERIYnBQOVBmXzhXcHpyZW1QX2xoLUc4T05scW1tRlBhcktOYnBwVHFpUDcxelhhYXRfeGhtRjU3M0hiRUZyV3drMzl4dzd6elE?oc=5"
+ },
  "7de3d52923b44c62": {
   "first_seen": "2026-12-03T08:06:24.852864+00:00",
   "id": "36e050cb76b2a275",
@@ -2307,6 +2343,22 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.17",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "918b7731398dd339": {
+  "content_excerpt": "I run a small software factory on my Mac. One agent session there acts as coordinator: it takes what I want and helps me shape my intent. Then it splits it into threads (kind of like in Claude Code’s new projects feature), and writes an assignment for each thread. Every thread gets its own lead: a separate agent session that owns the result from first read to rollout. The coordinator runs on Claude Opus 5.5. The leads run on Opus 5.5 or Fable 5.2, and sometimes a GPT-6.2 model gets asked for a second opinion. So most prompts in this factory are not written by me. They are written by a frontier model, for a frontier model. Agents organising agents: that is a social system of its own. After a few days of watching the threads, I had a gut feeling that the coordinator might be doing it wrong: it over-prompted the leads. It literally, in the worst case, micromanaged them! When we make a human directly responsible for something, we do that for a reason. They may find a better solution than the one their manager had in mind. A manager can still pass along first ideas and suspicions, as long as it is clear that nobody has to follow them. The coordinator read Anthropic’s prompting guides for Opus 5.5 and Fable 5.2 and held its own recent assignments against them. It came back with three findings: So it went like it always ends, in (human) organizations: the leads had become hesitant. Three of them stopped and asked the coordinator to decide technical questions that were well inside th",
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "450216a54d922834",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T09:48:52+00:00",
+  "sid": "918b7731398dd339",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer describes a multi-agent setup on a Mac in which a coordinator agent split their work into threads and wrote over-detailed assignments, leading the leads to hesitate and ask for decisions.",
+  "title": "My coordinator agent was a micromanager",
+  "type": "news",
+  "url": "https://www.robert-glaser.de/my-coordinator-agent-was-a-micromanager",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "9366519b79858dfb": {
   "content_excerpt": "LLM agents increasingly rely on long procedural skills: prompts packaging tool schemas and invocation instructions that consume extensive context on every request. KV-cache compaction promises to reclaim this budget by emitting a compacted KV prefix for unseen skills in a single forward pass, yet existing methods perform poorly on procedural skills, producing missing or inaccurate tool calls. We identify a key training mechanism behind this, the anchoring effect: when knowledge-preservation (reconstruction) and instruction-following (tool-calling) objectives are trained sequentially, the second stage erases most of what the first stage stored, leading to suboptimal final tool-call accuracy. We therefore present ANCHOR (Amortized Neural KV Compaction with Held-On Reconstruction), an emitter network trained with on-policy distillation anchored by a low-weight reconstruction objective that keeps stored knowledge intact while improving tool-call fidelity. We also find that evaluating skill compaction remains an open problem: on some existing agentic benchmarks, strong base models score nearly as well without the skill in context, leaving no headroom to measure what a compacted prefix preserves. We therefore propose DomainBench: 716 tasks from 100 procedural skills, answerable only with the skill in context and graded on tool calls at three nested granularities: tool name, argument keys, and argument values. At 4x compaction, ANCHOR recovers 65.1% and 58.9% of full-context tool-us",
@@ -2854,6 +2906,20 @@
   "url": "http://arxiv.org/abs/2612.01725v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "adfe746be16b54ef": {
+  "content_excerpt": "InfoQ Homepage News Looks Good to Me: Why Judging AI Output Takes Knowledge of Your Own Critical thinking about AI output depends on strong long-term memory links; offloading something to generative AI builds no links, Barbara Oakley said in her keynote Grokking the Brain: What AI Reveals about How You Really Learn at GOTO Copenhagen . Grokking, where an AI neural network trained well past memorization compresses data into a simple pattern that can analyze data not seen before, may mirror how the hippocampus distills knowledge for the basal ganglia’s intuition. She suggests having a large language model ask you questions to ensure you understand what you’re doing and deepen your expertise. A nurse working out a dose of medicine types 10 times 10 into a calculator and, after a slip of the finger, gets 1,000. In Oakley’s telling of the story, the nurse looks at the number and goes, \"Looks good to me.\" The nurse’s mistake is a case of missing links between neurons: If you learn to take a derivative in math or conjugate a verb in a foreign language or how to play a musical instrument, these are all just connected neurons in long-term memory. You need to have nice, strong links in long-term memory, because without them, you cannot think critically about AI or the results provided by a calculator. A nurse who memorized the multiplication tables has the internal set of neural links, or knowledge, that makes 1,000 look wrong as the answer to 10 times 10. Oakley likes to say, \"AI can ",
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "fca1b2b30114458d",
+  "image_url": "https://res.infoq.com/news/2026/12/judging-ai-output/en/headerimage/header-1796111957196.jpg",
+  "published": "2026-12-03T11:38:00+00:00",
+  "sid": "adfe746be16b54ef",
+  "source": "infoq_ai_ml",
+  "summary": "Critical thinking about AI output depends on strong long-term memory links; offloading something to generative AI builds no links. Grokking, where an AI neural network trained well past memorization compresses data into a simple pattern that can analyze data not seen before, may mirror how the hippocampus distills knowledge for the basal ganglia’s intuition. By Ben Linders",
+  "summary_1line": "Barbara Oakley's GOTO Copenhagen keynote argues that judging AI output requires strong long-term memory knowledge, since offloading tasks to generative AI builds no such links.",
+  "title": "Looks Good to Me: Why Judging AI Output Takes Knowledge of Your Own",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/12/judging-ai-output/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+ },
  "ae54f381f016e364": {
   "content_excerpt": "Release 0.175.0-alpha.3",
   "first_seen": "2026-12-02T08:23:33.903313+00:00",
@@ -3257,6 +3323,22 @@
   "url": "http://arxiv.org/abs/2612.02296v1",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "c4d0004c2c9de46d": {
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "79b82be5333244a9",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-03T11:43:16+00:00",
+  "sid": "c4d0004c2c9de46d",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.175.0-alpha.21",
+  "summary_1line": "Release 0.175.0-alpha.21",
+  "title": "codex rust-v0.175.0-alpha.21",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.21",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "c55af56eb1fdfce9": {
   "first_seen": "2026-12-02T09:04:51.271283+00:00",
   "id": "5f8a2c761014ca29",
@@ -3298,6 +3380,22 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.6",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "c9aa91c2a4310d82": {
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "1e434715f9123545",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-02T17:46:05+00:00",
+  "sid": "c9aa91c2a4310d82",
+  "source": "arxiv_cs_ai",
+  "summary": "Single-player, multi-player, and source-video-based world exploration share a common challenge in modeling and managing observation context across views and time. We introduce Synchro, a video world model that unifies these settings through view-time autoregression. Synchro generates one video chunk of any view at a time, conditioned on a shared memory of all given and generated observations. This formulation facilitates joint learning of single- and multi-view generation, using shared context to maintain long-term consistency and cross-view synchronization. To support open-domain learning, we construct SyncOpenVid by re-rendering real-world videos into synchronized multi-view groups. We further introduce sparse view-time attention for efficient memory retrieval and marginal distribution matching distillation, which enables learning a many-view student from a two-view teacher. Together, these allow Synchro to generate up to four views in real time from open-domain images or videos over long rollouts, with only a 1.3B backbone. The same model also supports applications such as sparse-view and panorama-based exploration, joint first- and third-person generation, and out-of-sight dynamics. Synchro matches or outperforms recent models in memory consistency, cross-view synchronization, and camera control. Strong length extrapolation also emerges, as Synchro sustains consistent 60-second single-view rollouts despite training on clips of up to 20 seconds.",
+  "summary_1line": "Synchro is a 1.3B-parameter video world model that generates multi-view video in real time, up to four views, from open-domain images or videos using view-time autoregression and a shared memory of observations.",
+  "title": "Synchro: Learning a Unified Video World Model with View-Time Autoregression",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.04228v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "ca079ea68e8589fd": {
   "first_seen": "2026-12-02T10:05:53.880481+00:00",
   "id": "20a941267e4b2ca9",
@@ -3337,6 +3435,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03203v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "cf34e2313e39c905": {
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "f350b4ef849111ad",
+  "published": "2026-12-01T19:49:38+00:00",
+  "sid": "cf34e2313e39c905",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Black-box prompt optimization is limited by both the quality of generated candidates and the reliability of candidate selection. Direct reflection-based rewriting often produces similar local variants, restricting the search space available to the optimizer. Meanwhile, Bayesian optimization (BO) based only on prompt behavior over a small minibatch can exhibit high posterior uncertainty when observations are sparse. We present DualBO, a prompt-search framework that addresses both limitations. First, staged strategy-oriented generation proposes distinct rewriting strategies before instantiating them as prompt candidates, reducing average pairwise F1 from 0.68 to 0.32. Second, a dual-view Gaussian Process surrogate combines task-grounded correctness vectors with semantic prompt embeddings for more stable candidate selection. Experiments over 10 runs on ETHOS, ARC, MMLU-Pro, and HotpotQA show that DualBO consistently outperforms behavior-only and semantic-only BO and is competitive with reflection-based optimizers while using substantially fewer model calls. Code for our work is available at: https://github.com/manulife-ai/dualbo.",
+  "summary_1line": "Black-box prompt optimization is limited by both the quality of generated candidates and the reliability of candidate selection. Direct reflection-based rewriting often produces similar local variants, restricting the...",
+  "title": "DualBO: Diversity-Aware Candidate Generation and Semantics-Behavior Coupled Bayesian Optimization for Prompt Search",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.02673v1"
  },
  "cff518066e3bcd49": {
   "content_excerpt": "Use your existing Google (Gemini), ChatGPT (Codex), and Claude subscriptions as selectable agents inside Claude Code and claude.ai — with $0 API billing and zero API proxying. Pay-per-token API proxies get expensive fast when you already pay for monthly AI subscriptions. From the author of deepclaude (★2,200+), subagents-mcp exposes your locally signed-in subscription CLIs ( agy , codex , claude ) over the standard Model Context Protocol (MCP) so you can select and message Gemini, Codex, and Claude side by side with multi-turn session resume. Install and sign in (via subscription login, no API keys ) to whichever CLIs you want available — any missing CLI is skipped cleanly at startup: Optional — copy the bundled subagent presets so gemini and codex show up directly in Claude Code's /agents picker: claude.ai Custom Connectors require OAuth 2.1 over HTTPS. subagents-mcp includes a built-in single-owner OAuth 2.1 server (Dynamic Client Registration, PKCE, scrypt owner passphrase consent, refresh token rotation, and brute-force lockout). (For a permanent hostname, use a named Cloudflare Tunnel pointing to http://127.0.0.1:3456 .) Want to route unused legacy slots ( Opus 5 , Sonnet 5 , Haiku 4.5 ) in local Claude Code CLI ( /model or --model ) to subscription-backed Gemini 4 Neon , Gemini 4 Carbon , or Codex at $0 API billing while keeping Opus 5.5 / Sonnet 5.5 / Haiku 5.5 untouched on Anthropic? Measured limitation on claude.ai/code ( claude remote-control ): Claude Code 2.1.331+",
@@ -3946,6 +4056,22 @@
   "title": "MergePipe: A Budget-Aware Data Management System for Scalable LLM Merging",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04074v1"
+ },
+ "f65fca7328a40faa": {
+  "content_excerpt": "geohot did something like this with pi_plays_pokemon , on a Game Boy. I wanted to go one step further: a Nintendo DS, two screens, more buttons, Pokémon White. So I built it. It’s called nanocode-plays-DS , and it’s on GitHub: car-mrazomor/nanocode-plays-DS . nanocode playing Pokémon White, timelapse at about 9x speed. Both DS screens, stacked. For Game Boy there’s PyBoy : pip install , load a ROM, tick() , press buttons, grab the screen. Perfect for automation. For DS I found py-desmume , but it’s built on DeSmuME, which is slower and less accurate than melonDS , and it hadn’t seen a commit in almost a year. melonDS itself has no Python bindings at all. So before nanocode could play anything, I built melonDS-python : Python bindings for melonDS with a PyBoy-style API. It’s on GitHub too: car-mrazomor/melonDS-python . melonDS is split into a core (CPUs, GPU, sound, cartridge) and a Qt desktop app. I only build the core, with no UI and no OpenGL, wrap it in a small C API, and load that from Python with ctypes . No Python headers, no build step on the Python side. It builds and runs on macOS and Linux (x86_64 and arm64). Windows should work through MSYS2, but I haven’t tested it yet. melonds vs melonDS. macOS treats file names as case-insensitive, so my Python package melonds/ and the vendored melonDS/ source were the same folder . The first build happily dropped files into the emulator source. That’s why the package is called melonds_python . The JIT and two emulators. On Appl",
+  "first_seen": "2026-12-03T12:07:35.960889+00:00",
+  "id": "b381efa41d8bc77f",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T12:07:06+00:00",
+  "sid": "f65fca7328a40faa",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer built melonDS-python, Python bindings for the melonDS Nintendo DS emulator, which the nanocode agent uses to play Pokémon White, with code on GitHub for macOS and Linux.",
+  "title": "Using Python and nanocode Agent to automate playing NDS",
+  "type": "news",
+  "url": "https://ivek.gg/blog/projects/python/automation/2026/11/21/nanocode-plays-ds.html",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "f68299a96217b37a": {
   "content_excerpt": "Install governed skills in Databricks Marketplace from partners like NVIDIA into Unity Catalog and use them in Genie Code, Claude Code, and other agents. Unity Gateway Skills are now on Databricks Marketplace. See how providers publish governed skills and how teams use them, starting with NVIDIA. Agents are only as good as what they know. Today's models can write code and query data, but they don't know how data from external vendors fits together or how to configure a specific training framework. That knowledge lives with the external vendors i.e. data providers who built the data and the tools. Today we're announcing skills on Databricks Marketplace . Providers can now share that knowledge with any Databricks customer as skills, and NVIDIA is the first to contribute. A skill is a set of instructions that teaches an agent to do a specific task well, such as analyzing a dataset, following a runbook, or configuring a training job. Each skill is a folder with a SKILL.md file, plus optional reference files, that follows the open Agent Skills specification . Agents read a skill only when a task calls for it, so one agent can draw on many skills without crowding its context. Databricks Marketplace is an open marketplace for data and AI, built on OpenSharing. Providers list tables, volumes, notebooks, AI models, MCP servers, and apps, and customers use them in their own workspace without copying data or building pipelines On Databricks, Unity Gateway Skills make each skill a Unity ",
