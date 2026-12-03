@@ -431,3 +431,24 @@
 
   root.classList.add("site-chrome-enhanced");
 })();
+
+// Offline fallback worker (web/sw.js). `?sw=off` is the reader-side kill switch:
+// it skips registration and removes any worker this browser already has.
+(() => {
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  const register = () => {
+    try {
+      if (new URLSearchParams(location.search).get("sw") === "off") {
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((all) => all.forEach((registration) => registration.unregister()))
+          .catch(() => {});
+        return;
+      }
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    } catch {}
+  };
+  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(register) : setTimeout(register, 1));
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+})();
