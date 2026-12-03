@@ -340,7 +340,16 @@
         deskDialog.addEventListener("close", () => transfer.openTransferDialog({ mode: "export" }), { once: true });
         deskDialog.close();
       },
-      () => {}
+      () => {
+        let status = settingsList.querySelector(".site-transfer-status");
+        if (!status) {
+          status = document.createElement("p");
+          status.className = "site-transfer-status";
+          status.setAttribute("role", "status");
+          transferButton.after(status);
+        }
+        status.textContent = tr("transfer.loadFailed", "Couldn't open this. Check your connection and try again.");
+      }
     );
   });
 

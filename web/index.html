@@ -340,6 +340,7 @@
         "transfer.import": "Add to this browser",
         "transfer.imported": "Added. Saved stories {saved}, watched topics {watch}, followed storylines {follows}. Reloading.",
         "transfer.intro": "Your saved stories, Watchlist and follows live in this browser only. Copy them here, then paste them in another browser or in the Home Screen app.",
+        "transfer.loadFailed": "Couldn't open this. Check your connection and try again.",
         "transfer.nothingNew": "Nothing new to add. This browser already has that data.",
         "transfer.notice": "Saved stories in Safari? Copy them from Safari's Editor's Desk, then paste them here.",
         "transfer.open": "Move reading data",
@@ -625,7 +626,8 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
     .resume-pill button {
-      padding: 0.25rem 0.75rem;
+      min-height: 44px;
+      padding: 0.25rem 0.9rem;
       border-radius: 999px;
       border: 1px solid var(--accent);
       background: var(--accent);
@@ -4989,7 +4991,7 @@
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
         removeResumePill();
-        refreshFeed();
+        refreshFeed({ exitSaved: true });
       });
       pill.append(text, show);
       // The site bar is fixed and its height varies; sit just under it.
@@ -5010,7 +5012,6 @@
         const items = Array.isArray(data.items) ? data.items : [];
         if (items.some((it) => !itemsByKey.has(itemKey(it)))) showResumePill();
       } catch (_) {
-        // A failed probe stays silent; the next resume tries again.
       } finally {
         resumeProbing = false;
       }

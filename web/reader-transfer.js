@@ -95,7 +95,7 @@ function mergeJson(local, incoming) {
     for (const key of Object.keys(local)) if (key !== "__proto__") out[key] = local[key];
     for (const key of Object.keys(incoming)) {
       if (key === "__proto__") continue;
-      out[key] = key in out ? mergeJson(out[key], incoming[key]) : incoming[key];
+      out[key] = Object.hasOwn(out, key) ? mergeJson(out[key], incoming[key]) : incoming[key];
     }
     return out;
   }
@@ -424,7 +424,7 @@ export function openTransferDialog({ mode = "export" } = {}) {
   // Encode on open, so the Copy tap writes the clipboard in the same gesture.
   // Safari refuses a clipboard write that follows an await.
   const store = readStore();
-  const codePromise = Object.keys(store).length ? encodeTransfer(store) : Promise.resolve("");
+  const codePromise = isFreshStore(store) ? Promise.resolve("") : encodeTransfer(store);
   let code = "";
   codePromise.then(
     (value) => {

@@ -340,6 +340,7 @@
         "transfer.import": "Добавить в этот браузер",
         "transfer.imported": "Добавлено. Сохранённых материалов {saved}, тем в наблюдении {watch}, сюжетов в подписке {follows}. Перезагрузка.",
         "transfer.intro": "Сохранённые материалы, список наблюдения и подписки хранятся только в этом браузере. Скопируйте их здесь и вставьте в другом браузере или в приложении на экране «Домой».",
+        "transfer.loadFailed": "Не удалось открыть. Проверьте подключение и попробуйте снова.",
         "transfer.nothingNew": "Нечего добавлять. Эти данные уже есть в этом браузере.",
         "transfer.notice": "Есть сохранённое в Safari? Скопируйте это в разделе «Редакция» в Safari и вставьте сюда.",
         "transfer.open": "Перенести данные чтения",
@@ -630,7 +631,8 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
     .resume-pill button {
-      padding: 0.25rem 0.75rem;
+      min-height: 44px;
+      padding: 0.25rem 0.9rem;
       border-radius: 999px;
       border: 1px solid var(--accent);
       background: var(--accent);
@@ -4994,7 +4996,7 @@
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
         removeResumePill();
-        refreshFeed();
+        refreshFeed({ exitSaved: true });
       });
       pill.append(text, show);
       // The site bar is fixed and its height varies; sit just under it.
@@ -5015,7 +5017,6 @@
         const items = Array.isArray(data.items) ? data.items : [];
         if (items.some((it) => !itemsByKey.has(itemKey(it)))) showResumePill();
       } catch (_) {
-        // A failed probe stays silent; the next resume tries again.
       } finally {
         resumeProbing = false;
       }

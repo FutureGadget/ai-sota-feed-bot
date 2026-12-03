@@ -340,6 +340,7 @@
         "transfer.import": "이 브라우저에 추가",
         "transfer.imported": "추가했습니다. 저장한 기사 {saved}, 워치 주제 {watch}, 팔로우한 스토리라인 {follows}. 새로고침합니다.",
         "transfer.intro": "저장한 기사, 워치리스트, 팔로우는 이 브라우저에만 있습니다. 여기서 복사해 다른 브라우저나 홈 화면 앱에 붙여 넣으세요.",
+        "transfer.loadFailed": "열지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
         "transfer.nothingNew": "추가할 새 데이터가 없습니다. 이 브라우저에 이미 있습니다.",
         "transfer.notice": "Safari에 저장한 기사가 있나요? Safari의 Editor's Desk에서 복사한 뒤 여기에 붙여 넣으세요.",
         "transfer.open": "읽기 데이터 옮기기",
@@ -703,7 +704,8 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
     .resume-pill button {
-      padding: 0.25rem 0.75rem;
+      min-height: 44px;
+      padding: 0.25rem 0.9rem;
       border-radius: 999px;
       border: 1px solid var(--accent);
       background: var(--accent);
@@ -5067,7 +5069,7 @@
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
         removeResumePill();
-        refreshFeed();
+        refreshFeed({ exitSaved: true });
       });
       pill.append(text, show);
       // The site bar is fixed and its height varies; sit just under it.
@@ -5088,7 +5090,6 @@
         const items = Array.isArray(data.items) ? data.items : [];
         if (items.some((it) => !itemsByKey.has(itemKey(it)))) showResumePill();
       } catch (_) {
-        // A failed probe stays silent; the next resume tries again.
       } finally {
         resumeProbing = false;
       }
