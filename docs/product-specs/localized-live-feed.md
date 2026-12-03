@@ -99,6 +99,13 @@ leaves the English text with `translated: false`. The two hash implementations
 `tests/test_source_hash_parity.py`. The default locale and unknown locales get no
 overlay and no `i18n` field.
 
+The `brief` follows the headline's language. A translated card carries the
+stored localized `brief` when the entry has one, and no `brief` key otherwise.
+The English brief is never shown under a translated headline. An untranslated
+card (`translated: false`) keeps the English `brief` from
+`pipeline/summaries.py`. Neither hash includes `brief`, so writing or
+rewriting an English brief never makes a card stale.
+
 ## Translation pipeline
 
 `pipeline/build_localized_feed.py` runs in the hourly feed workflow after the

@@ -75,13 +75,18 @@ available to each function.
   `hn_points`/`hn_comments`. Not served by any API.
 - `data/processed/summaries.json` — durable cache of the Haiku card summaries
   (`pipeline/summaries.py`): `{version, updated_at, entries}` where `entries` is
-  keyed by normalized item URL, each `{summary, evidence_hash, evidence_chars,
-  model, summarized_at, last_seen, title}`. `summary` is `""` when the model's
-  answer was rejected or the item had no evidence; the entry stops a retry until
-  the evidence grows by 20%. Entries unseen for `summaries.prune_days` (30) are
+  keyed by normalized item URL, each `{summary, brief, evidence_hash,
+  evidence_chars, model, summarized_at, last_seen, title}`. `summary` is `""`
+  when the model's answer was rejected or the item had no evidence; the entry
+  stops a retry until the evidence grows by 20%. `brief` (3 to 5 sentences) is
+  written in the same call when `evidence_chars` is at least
+  `translator.BRIEF_MIN_CHARS` (400), and is `""` when it was not requested or
+  was rejected. Entries written before briefs have no `brief` key and are asked
+  once for one. Entries unseen for `summaries.prune_days` (30) are
   dropped. Committed so CI reuses summaries. The summary replaces `summary_1line`
-  in `latest.json`, the run snapshots and `data/brief/<date>.json`; the replaced
-  teaser stays in `source_summary_1line`.
+  and a non-empty brief sets `brief` in `latest.json`, the run snapshots and
+  `data/brief/<date>.json`; the replaced teaser stays in
+  `source_summary_1line`. A card with no brief has no `brief` key.
 - `data/processed/classified.json` — compact, committed judge artifact for
   editor-deck routines: model/rubric version, category and verdict counts, and
   up to 120 top-scored judged items (`story_key`, `url`, `title`, `source`,
@@ -151,7 +156,8 @@ available to each function.
   story id) and `diagnostics` (gate/quota counters). Each item carries the
   feed card fields (`id`, `title`, `url`, `source`, `source_role`, `type`,
   `published`, `summary_1line`, `why_it_matters`, `content_excerpt`,
-  `llm_category`, `v2_slot`, `slot`, `also_covered`, `source_count`), the
+  `llm_category`, `v2_slot`, `slot`, `also_covered`, `source_count`, and
+  `brief` once `pipeline/summaries.py` wrote one), the
   judge fields, the admission fields (`admitted_at`, `first_seen`, `last_seen`,
   `seen_count`, `utility`, `utility_basis`, `freshness_at_admission`,
   `admission_rank`, `score_at_first_seen`, `rank_at_first_seen`), and
@@ -354,7 +360,10 @@ accumulated ranked pool (calendar ranges):
 - `data/i18n/<locale>/feed/cards.json` — per-card translations of the English
   home feed, separate from static-page artifacts. Shape: `{locale, updated_at,
   cards: {<translation_key>: {source_hash, model, translated_at, last_seen,
-  title, summary_1line, why_it_matters, also_covered[{url, title}]}}}`.
+  title, summary_1line, why_it_matters, brief, brief_source, also_covered[{url,
+  title}]}}}`. `brief` is the localized 3 to 5 sentence brief (`""` when the
+  card's page text is under `translator.BRIEF_MIN_CHARS`), and `brief_source`
+  hashes the page text it was written from.
   `translation_key` is the card URL without a trailing slash. `/api/feed?locale=`
   overlays an entry onto a live card only while `source_hash` equals the card's
   current English hash; entries unseen for 14 days are pruned. Written by
