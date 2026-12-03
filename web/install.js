@@ -2,12 +2,17 @@
 //
 // iOS has no install API, so this says where to tap, with a drawing of each
 // button. Lazy-loaded by web/site-chrome.js (window.aiFeedInstall.start) when
-// the install state is "ios". Spec: docs/product-specs/home-screen-install.md.
+// the install state is "ios". When the tap also copied the reader's saved
+// stories (the Home Screen app starts with empty storage), the sheet's first
+// line says so. Spec: docs/product-specs/home-screen-install.md.
 
 const tr = (key, fallback, vars) => {
   const text = typeof globalThis.t === "function" ? globalThis.t(key) : fallback;
   return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
 };
+
+// Same URL (and ?v=) site-chrome.js imports, so it is one module instance.
+const transfer = () => import(`/reader-transfer.js${new URL(import.meta.url).search}`);
 
 // Safari's major version from its Version/NN token. iOS 26 froze the OS version
 // in the user agent, so the iPhone OS token cannot tell 26 from 27.
@@ -108,7 +113,9 @@ function el(tag, className, text) {
   return node;
 }
 
-export function openInstallSheet({ browser = "safari", version = safariVersion(navigator.userAgent) } = {}) {
+// copy is what window.aiFeedTransfer.copy() returned inside the install tap,
+// or null when there was nothing to move.
+export function openInstallSheet({ browser = "safari", version = safariVersion(navigator.userAgent), copy = null } = {}) {
   const existing = document.querySelector("dialog.site-install-dialog");
   if (existing?.open) return existing;
   existing?.remove();
@@ -126,6 +133,14 @@ export function openInstallSheet({ browser = "safari", version = safariVersion(n
   const body = el("div", "site-install");
   const list = el("ol", "site-install-steps");
   panel.append(head, body);
+  if (copy) {
+    const slot = el("div", "site-transfer-slot site-install-copy");
+    body.append(slot);
+    transfer().then(
+      (mod) => mod.showCopyResult(slot, copy, { forApp: true, retry: true, surface: "install" }),
+      () => slot.remove()
+    );
+  }
   body.append(list);
   dialog.append(panel);
   document.body.append(dialog);

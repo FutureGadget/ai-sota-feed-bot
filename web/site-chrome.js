@@ -68,6 +68,46 @@
       return null;
     }
   };
+  // ------------------------------------------------------------ reading data
+  // web/reader-transfer.js moves saved stories, the Watchlist and follows to
+  // another browser or the iPhone Home Screen app. It loads lazily, but WebKit
+  // refuses a clipboard call that starts after an await, so a tap starts the
+  // call here and hands the promise to the module.
+  const transferUrl = `/reader-transfer.js${document.currentScript?.src ? new URL(document.currentScript.src).search : ""}`;
+  const loadTransfer = () => import(transferUrl);
+  // TRANSFER_KEYS entries with a label; tests/test_reader_transfer.mjs keeps
+  // the two lists equal.
+  const READING_DATA_KEYS = ["ai_feed_saved_items_v1", "ai_feed_watchlist_v1", "ai_feed_storyline_follows_v1"];
+  const hasReadingData = () => READING_DATA_KEYS.some((key) => Object.keys(storedJson(key) || {}).length > 0);
+  // The clipboard item holds a promise of the code, so the write starts in the
+  // tap and ends once the module has encoded it. The writeText fallback, where
+  // ClipboardItem is missing, can only start after the encode.
+  const copyReadingData = () => {
+    const code = loadTransfer().then((transfer) => transfer.encodeTransfer(transfer.readStore()));
+    const blob = code.then((text) => new Blob([text], { type: "text/plain" }));
+    // A failure surfaces through copied; these only keep it off the console.
+    code.catch(() => {});
+    blob.catch(() => {});
+    let written;
+    try {
+      written =
+        typeof ClipboardItem === "function" && navigator.clipboard?.write
+          ? navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })])
+          : code.then((text) => navigator.clipboard.writeText(text));
+    } catch (error) {
+      written = Promise.reject(error);
+    }
+    return { code, copied: written.then(() => true, () => false) };
+  };
+  const readClipboard = () => {
+    try {
+      return navigator.clipboard.readText();
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  };
+  globalThis.aiFeedTransfer = { hasData: hasReadingData, copy: copyReadingData };
+
   const localDay = (ms) => {
     const day = new Date(ms);
     return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
@@ -135,10 +175,13 @@
       );
     }
     if (state === "ios") {
+      // The Home Screen app starts with empty storage, so the same tap copies
+      // what the reader would miss there.
+      const copy = hasReadingData() ? copyReadingData() : null;
       const browser = IOS_CHROMIUM.test(navigator.userAgent || "") ? "chromium" : "safari";
       return import(installUrl).then(async (sheet) => {
         await beforeInstall?.();
-        sheet.openInstallSheet({ browser });
+        sheet.openInstallSheet({ browser, copy });
       });
     }
     return Promise.resolve();
@@ -193,6 +236,17 @@
     detect: detectInstallState,
     cardEligible: installCardEligible,
   };
+
+  // iOS sets navigator.standalone only in a Home Screen web app.
+  const inApp = navigator.standalone === true;
+
+  // The iPhone Home Screen app starts with empty storage: offer to paste what
+  // the reader copied in Safari until this app holds reading data of its own.
+  try {
+    if (inApp && !hasReadingData() && localStorage.getItem("ai_feed_transfer_card_dismissed_v1") === null) {
+      loadTransfer().then((transfer) => transfer.mountPasteCard(), () => {});
+    }
+  } catch {}
 
   // The installed app, first launch ever.
   try {
@@ -492,6 +546,55 @@
   const deskContent = document.createElement("div");
   deskContent.className = "site-desk-content";
   deskContent.append(nav);
+
+  // Move reading data: one primary action for where the reader is. In the
+  // iPhone Home Screen app that is Paste; in a browser, Copy.
+  const transferSection = document.createElement("section");
+  transferSection.className = "site-nav-group site-transfer-group";
+  const transferHeading = document.createElement("p");
+  transferHeading.className = "site-nav-group-label";
+  transferHeading.textContent = tr("transfer.title", "Move reading data");
+  const transferHint = document.createElement("p");
+  transferHint.className = "site-transfer-hint";
+  transferHint.textContent = inApp
+    ? tr("transfer.hintApp", "Copy your saved stories, Watchlist and follows in Safari, then paste them here.")
+    : tr("transfer.hintBrowser", "Your saved stories, Watchlist and follows stay in this browser. Copy them here, then paste them in the other one.");
+  const transferActions = document.createElement("div");
+  transferActions.className = "site-transfer-actions";
+  const copyButton = document.createElement("button");
+  copyButton.type = "button";
+  copyButton.textContent = tr("transfer.copy", "Copy reading data");
+  const pasteButton = document.createElement("button");
+  pasteButton.type = "button";
+  pasteButton.textContent = tr("transfer.pasteAction", "Paste reading data");
+  copyButton.className = inApp ? "site-transfer-quiet" : "site-transfer-primary";
+  pasteButton.className = inApp ? "site-transfer-primary" : "site-transfer-quiet";
+  transferActions.append(...(inApp ? [pasteButton, copyButton] : [copyButton, pasteButton]));
+  const transferSlot = document.createElement("div");
+  transferSlot.className = "site-transfer-slot";
+  transferSection.append(transferHeading, transferHint, transferActions, transferSlot);
+  deskContent.append(transferSection);
+
+  const transferStatus = (text, isError) => {
+    const line = document.createElement("p");
+    line.className = isError ? "site-transfer-status is-error" : "site-transfer-status";
+    line.setAttribute("role", "status");
+    line.textContent = text;
+    transferSlot.replaceChildren(line);
+  };
+  const transferLoadFailed = () => transferStatus(tr("transfer.loadFailed", "Couldn't open this. Check your connection and try again."), true);
+  copyButton.addEventListener("click", () => {
+    if (!hasReadingData()) {
+      transferStatus(tr("transfer.empty", "Nothing to copy yet. Save a story or watch a topic first."), false);
+      return;
+    }
+    const copy = copyReadingData();
+    loadTransfer().then((transfer) => transfer.showCopyResult(transferSlot, copy, { surface: "desk" }), transferLoadFailed);
+  });
+  pasteButton.addEventListener("click", () => {
+    const read = readClipboard();
+    loadTransfer().then((transfer) => transfer.pasteInto(transferSlot, read, { inApp, surface: "desk" }), transferLoadFailed);
+  });
   const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
   // Emptied by the theme-button move above; leftover whitespace text nodes
   // defeat the CSS :empty guard, so the bordered container would render as

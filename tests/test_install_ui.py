@@ -1,8 +1,9 @@
 """The Home Screen install UI is wired through the generated pages.
 
 The state lives in web/site-chrome.js (tests/test_install.mjs); these tests pin
-the parts that only the build connects: the lazy sheet's text keys reaching each
-language's page and the home card's slot.
+the parts that only the build connects: the lazy sheet's and the lazy
+reading-data module's text keys reaching each language's page, the home card's
+slot, and the install storage keys' transfer decision.
 """
 
 from __future__ import annotations
@@ -45,6 +46,13 @@ class InstallUiTest(unittest.TestCase):
             for key in (*SHEET_KEYS, *CARD_KEYS):
                 self.assertIn(key, strings, f"{code} home page lacks {key}")
 
+    def test_every_language_page_carries_the_reading_data_text(self) -> None:
+        keys = sorted(key for key in locales.ui(locales.DEFAULT) if key.startswith("transfer."))
+        self.assertGreater(len(keys), 30)
+        for code in locales.LOCALES:
+            strings = page_strings(code)
+            for key in keys:
+                self.assertIn(key, strings, f"{code} home page lacks {key}")
 
     def test_translations_differ_from_english(self) -> None:
         english = locales.ui(locales.DEFAULT)
@@ -60,7 +68,13 @@ class InstallUiTest(unittest.TestCase):
 
     def test_the_sheet_is_a_lazy_script_of_the_chrome(self) -> None:
         self.assertIn("install.js", render_home.LAZY_SCRIPTS["/site-chrome.js"])
+        self.assertIn("reader-transfer.js", render_home.LAZY_SCRIPTS["/site-chrome.js"])
 
+    def test_the_install_storage_keys_stay_in_the_browser(self) -> None:
+        module = (ROOT / "web" / "reader-transfer.js").read_text(encoding="utf-8")
+        not_transferred = module.split("export const NOT_TRANSFERRED = {", 1)[1].split("\n};", 1)[0]
+        for key in ("ai_feed_visit_days_v1", "ai_feed_install_card_dismissed_v1", "ai_feed_install_launched_v1"):
+            self.assertRegex(not_transferred, rf"(?m)^  {key}:")
 
 
 if __name__ == "__main__":

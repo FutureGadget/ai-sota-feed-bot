@@ -10,11 +10,13 @@ import { safariVersion, sheetSteps } from '../web/install.js';
 
 const SCRIPT = fs.readFileSync(new URL('../web/site-chrome.js', import.meta.url), 'utf8');
 
-function boot({ userAgent = '', maxTouchPoints = 0, standalone, displayMode = '', storage = {} } = {}) {
+function boot({ userAgent = '', maxTouchPoints = 0, standalone, displayMode = '', storage = {}, clipboard, ClipboardItem } = {}) {
   const listeners = {};
   const events = [];  // plain copies: objects made inside the vm are another realm
   const context = vm.createContext({
-    navigator: { userAgent, maxTouchPoints, standalone, languages: ['en'], language: 'en' },
+    navigator: { userAgent, maxTouchPoints, standalone, languages: ['en'], language: 'en', clipboard },
+    ClipboardItem,
+    Blob,
     document: {
       documentElement: { classList: { contains: () => false, add() {} } },
       querySelector: () => null,
@@ -30,7 +32,7 @@ function boot({ userAgent = '', maxTouchPoints = 0, standalone, displayMode = ''
     aiFeedPostHog: { capture: (name, props) => events.push([name, JSON.parse(JSON.stringify(props))]) },
   });
   vm.runInContext(SCRIPT, context);
-  return { install: context.aiFeedInstall, listeners, events, storage };
+  return { install: context.aiFeedInstall, transfer: context.aiFeedTransfer, listeners, events, storage };
 }
 
 const UA = {
@@ -180,4 +182,62 @@ test('each step names the glyphs the sheet draws, and its English fallback is th
   assert.equal(seen.size, 8);
   assert.match(english['install.stepMenu'], /\{menu\}/);
   assert.match(english['install.stepShareCompact'], /\{more\}/);
+});
+
+function fakeClipboard({ refuse = false } = {}) {
+  const writes = [];
+  return {
+    writes,
+    clipboard: {
+      write: (items) => {
+        writes.push(items);
+        return refuse ? Promise.reject(new Error('NotAllowedError')) : Promise.resolve();
+      },
+    },
+    ClipboardItem: class {
+      constructor(data) {
+        this.data = data;
+      }
+    },
+  };
+}
+
+test('the iPhone install tap starts the clipboard write inside the tap when there is reading data', async () => {
+  const fake = fakeClipboard();
+  const storage = { ai_feed_watchlist_v1: JSON.stringify({ mcp: { added_at: 't' } }) };
+  const { install, events } = boot({ userAgent: UA.iphoneSafari27, storage, ...fake });
+  assert.equal(install.state(), 'ios');
+  const done = install.start('desk');
+  assert.equal(fake.writes.length, 1, 'the write is called before the tap handler returns');
+  const item = fake.writes[0][0];
+  assert.equal(typeof item.data['text/plain'].then, 'function', 'the item holds a promise of the code');
+  await done.catch(() => {});
+  assert.deepEqual(events[0], ['install_cta_clicked', { surface: 'desk', state: 'ios' }]);
+});
+
+test('the install tap copies nothing when there is nothing to move', async () => {
+  for (const storage of [{}, { ai_feed_saved_items_v1: '{}', ai_feed_onboarding_done_v1: '1', theme: 'dark' }]) {
+    const fake = fakeClipboard();
+    const { install } = boot({ userAgent: UA.iphoneSafari26, storage, ...fake });
+    await install.start('card').catch(() => {});
+    assert.equal(fake.writes.length, 0, JSON.stringify(storage));
+  }
+});
+
+test('the reading-data check counts saved stories, the Watchlist and follows', () => {
+  const has = (storage) => boot({ storage }).transfer.hasData();
+  assert.equal(has({}), false);
+  assert.equal(has({ ai_feed_pinned_labels_v1: JSON.stringify(['agents']) }), false);
+  assert.equal(has({ ai_feed_saved_items_v1: JSON.stringify({ a: {} }) }), true);
+  assert.equal(has({ ai_feed_watchlist_v1: JSON.stringify({ mcp: {} }) }), true);
+  assert.equal(has({ ai_feed_storyline_follows_v1: JSON.stringify({ loom: {} }) }), true);
+  assert.equal(has({ ai_feed_saved_items_v1: '{broken' }), false);
+});
+
+test('a refused or impossible copy reports not copied instead of throwing', async () => {
+  const storage = { ai_feed_saved_items_v1: JSON.stringify({ a: {} }) };
+  const refused = boot({ storage, ...fakeClipboard({ refuse: true }) }).transfer.copy();
+  assert.equal(await refused.copied, false);
+  const missing = boot({ storage }).transfer.copy();
+  assert.equal(await missing.copied, false);
 });
