@@ -3104,7 +3104,7 @@ def render_story_pages(
             description = " · ".join(
                 b for b in (source_label(rec, url), kind or "story", fmt_story_date(story_dt(rec))) if b
             ) + " — tracked on LLM Digest"
-        meta_bits = [b for b in (source, fmt_story_date(story_dt(rec)), kind) if b]
+        meta_bits = [b for b in (source and gnews_source_badge_label(rec), fmt_story_date(story_dt(rec)), kind) if b]
         image = str(rec.get("image_url") or "")
         # Members are substantive (storyline up-link + co-thread related), so they
         # stay indexable; a non-member with no body is a thin shell -> noindex.
