@@ -87,6 +87,7 @@ let permission = 'default';
 let answer = 'granted';
 let browserSub = null;
 let postStatus = 200;
+let subGate = null; // a promise getSubscription waits for
 
 const subscriptionFor = (endpoint, key = VAPID) => ({
   endpoint,
@@ -100,7 +101,12 @@ const subscriptionFor = (endpoint, key = VAPID) => ({
 });
 const registration = {
   pushManager: {
-    getSubscription: async () => browserSub,
+    getSubscription: async () => {
+      const wait = subGate;
+      subGate = null; // only the first caller waits
+      if (wait) await wait;
+      return browserSub;
+    },
     subscribe: async (options) => {
       calls.push(['subscribe', options.userVisibleOnly, Buffer.from(options.applicationServerKey).toString('base64url')]);
       browserSub = subscriptionFor('https://fcm.googleapis.com/fcm/send/new');
@@ -126,9 +132,13 @@ globalThis.Notification = {
     return Promise.resolve(answer);
   },
 };
+let serverKey = VAPID;
+let configStatus = 200;
+let gate = null; // a promise the next /api/push response waits for
 globalThis.fetch = async (url, options = {}) => {
-  if (url === '/api/client-config') return new Response(JSON.stringify({ push: { vapid_public_key: VAPID } }));
+  if (url === '/api/client-config') return new Response(JSON.stringify({ push: { vapid_public_key: serverKey } }), { status: configStatus });
   posts.push(JSON.parse(options.body));
+  if (gate) await gate;
   return new Response('{}', { status: postStatus });
 };
 globalThis.aiFeedPostHog = { capture: (name, props) => events.push([name, props]) };
@@ -145,8 +155,60 @@ function reset() {
   answer = 'granted';
   browserSub = null;
   postStatus = 200;
+  serverKey = VAPID;
+  configStatus = 200;
+  gate = null;
+  subGate = null;
   globalThis.UI = { locale: 'ko' };
 }
+
+// These two run first: a key, once fetched, is kept for the page's life.
+test('without a server key the app card never mounts', async () => {
+  reset();
+  serverKey = null;
+  assert.equal(await push.mountPushCard(), null);
+});
+
+test('a failed config fetch is asked again next time', async () => {
+  reset();
+  configStatus = 503;
+  assert.equal(await push.vapidKey(), null);
+  configStatus = 200;
+  assert.equal(await push.vapidKey(), VAPID);
+});
+
+test('a switch flipped while a sync is in flight is what the server ends up with', async () => {
+  reset();
+  await push.turnOn('desk');
+  store.ai_feed_watchlist_v1 = JSON.stringify({ gemini: {} });
+  let open;
+  gate = new Promise((resolve) => (open = resolve));
+  const loading = push.sync();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const flipped = push.setPref('front', false);
+  gate = null;
+  open();
+  await loading;
+  assert.equal(await flipped, true);
+  assert.equal(push.readState().prefs.front, false);
+  assert.equal(posts.at(-1).prefs.front, false);
+});
+
+test('turning off while a sync is in flight leaves no record behind', async () => {
+  reset();
+  await push.turnOn('desk');
+  store.ai_feed_watchlist_v1 = JSON.stringify({ gemini: {} });
+  let open;
+  subGate = new Promise((resolve) => (open = resolve));
+  const loading = push.sync();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const off = push.turnOff();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  open();
+  await Promise.all([loading, off]);
+  assert.equal(posts.at(-1).action, 'unsubscribe');
+  assert.equal(await push.sync(), 'off');
+});
 
 test('turning on asks first, subscribes with the server key, and saves the whole record', async () => {
   reset();

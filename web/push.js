@@ -90,12 +90,17 @@ export function applicationServerKey(base64url) {
 }
 
 // ------------------------------------------------------------------ server
+// Only a key is remembered: a failed fetch or an empty key is asked again on
+// the next Desk open.
 let configPromise = null;
 export function vapidKey() {
   configPromise ||= fetch("/api/client-config", { headers: { accept: "application/json" } })
     .then((r) => (r.ok ? r.json() : null))
-    .then((config) => config?.push?.vapid_public_key || null)
-    .catch(() => null);
+    .then((config) => config?.push?.vapid_public_key || null, () => null)
+    .then((key) => {
+      if (!key) configPromise = null;
+      return key;
+    });
   return configPromise;
 }
 
@@ -133,30 +138,39 @@ async function browserSubscription({ create }) {
   return registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: applicationServerKey(key) });
 }
 
-// Sends the record when anything in it changed since the last send. Safe to
-// call any time: it converges to one record that matches this browser. Calls
-// run one after another, each reading the state it starts with.
-let syncing = Promise.resolve();
-export function sync({ keepalive = false } = {}) {
-  syncing = syncing.then(async () => {
-    const state = readState();
-    if (!state.on) return "off";
-    if (globalThis.Notification?.permission !== "granted") {
-      // Turned off in the system settings: forget it here too.
-      writeState({ ...state, on: false, synced: "" });
-      return "revoked";
-    }
-    const subscription = await browserSubscription({ create: true });
-    if (!subscription) return "failed";
-    const next = { ...state, locale: readerLocale(state) };
-    const body = subscriptionBody(subscription, next);
-    const fingerprint = JSON.stringify(body);
-    if (fingerprint === state.synced) return "current";
-    if (!(await post(body, { keepalive }))) return "failed";
-    writeState({ ...next, synced: fingerprint });
-    return "synced";
-  }).catch(() => "failed");
-  return syncing;
+// Every change to ai_feed_push_v1 and to the server record runs in this one
+// queue, so a sync that started before a switch flipped can never write the
+// old value back, and a sync cannot recreate a record turnOff just deleted.
+let queue = Promise.resolve();
+const serial = (task) => {
+  const run = queue.then(task);
+  queue = run.catch(() => {});
+  return run;
+};
+
+// Sends the record when anything in it changed since the last send. It
+// converges to one record that matches this browser.
+async function syncNow({ keepalive = false } = {}) {
+  const state = readState();
+  if (!state.on) return "off";
+  if (globalThis.Notification?.permission !== "granted") {
+    // Turned off in the system settings: forget it here too.
+    writeState({ ...state, on: false, synced: "" });
+    return "revoked";
+  }
+  const subscription = await browserSubscription({ create: true });
+  if (!subscription) return "failed";
+  const locale = readerLocale(state);
+  const body = subscriptionBody(subscription, { ...state, locale });
+  const fingerprint = JSON.stringify(body);
+  if (fingerprint === state.synced) return "current";
+  if (!(await post(body, { keepalive }))) return "failed";
+  writeState({ ...readState(), locale, synced: fingerprint });
+  return "synced";
+}
+
+export function sync(options) {
+  return serial(() => syncNow(options)).catch(() => "failed");
 }
 
 // The tap that turns notifications on. Returns on | blocked | dismissed | failed.
@@ -167,46 +181,51 @@ export function turnOn(surface) {
   } catch (error) {
     asked = Promise.reject(error);
   }
-  return asked.then(
-    async (permission) => {
+  return asked
+    .then((permission) => {
       if (permission === "denied") return "blocked";
       if (permission !== "granted") return "dismissed";
-      const state = readState();
-      writeState({ ...state, on: true, locale: readerLocale(state), synced: "" });
-      const result = await sync();
-      if (result !== "synced" && result !== "current") {
-        writeState({ ...readState(), on: false, synced: "" });
-        return "failed";
-      }
-      capture("push_enabled", { surface });
-      return "on";
-    },
-    () => "failed"
-  );
+      return serial(async () => {
+        const state = readState();
+        writeState({ ...state, on: true, locale: readerLocale(state), synced: "" });
+        const result = await syncNow();
+        if (result !== "synced" && result !== "current") {
+          writeState({ ...readState(), on: false, synced: "" });
+          return "failed";
+        }
+        capture("push_enabled", { surface });
+        return "on";
+      });
+    })
+    .catch(() => "failed");
 }
 
-export async function turnOff() {
-  const subscription = await browserSubscription({ create: false }).catch(() => null);
-  if (subscription) {
-    if (!(await post({ action: "unsubscribe", endpoint: subscription.endpoint }))) return false;
-    await subscription.unsubscribe().catch(() => {});
-  }
-  writeState({ ...readState(), on: false, synced: "" });
-  capture("push_disabled", {});
-  return true;
+export function turnOff() {
+  return serial(async () => {
+    const subscription = await browserSubscription({ create: false }).catch(() => null);
+    if (subscription) {
+      if (!(await post({ action: "unsubscribe", endpoint: subscription.endpoint }))) return false;
+      await subscription.unsubscribe().catch(() => {});
+    }
+    writeState({ ...readState(), on: false, synced: "" });
+    capture("push_disabled", {});
+    return true;
+  }).catch(() => false);
 }
 
-export async function setPref(name, value) {
-  const state = readState();
-  const previous = state.prefs[name];
-  writeState({ ...state, prefs: { ...state.prefs, [name]: value } });
-  const result = await sync();
-  if (result === "failed") {
-    writeState({ ...readState(), prefs: { ...readState().prefs, [name]: previous } });
-    return false;
-  }
-  capture("push_prefs_changed", { pref: name, value });
-  return true;
+export function setPref(name, value) {
+  return serial(async () => {
+    const state = readState();
+    const previous = state.prefs[name];
+    writeState({ ...state, prefs: { ...state.prefs, [name]: value } });
+    if ((await syncNow()) === "failed") {
+      const now = readState();
+      writeState({ ...now, prefs: { ...now.prefs, [name]: previous } });
+      return false;
+    }
+    capture("push_prefs_changed", { pref: name, value });
+    return true;
+  }).catch(() => false);
 }
 
 // Watch and follow changes happen on other pages' scripts; the record catches
@@ -247,8 +266,11 @@ const OUTCOME_TEXT = {
 };
 
 // The installed app's one-time offer, under the site header where the Paste
-// card would be. window.aiFeedPush decides it may show.
-export function mountPushCard() {
+// card would be. window.aiFeedPush decides it may show; it stays away while
+// the server has no push key, since a granted permission could not be used and
+// the card could never be offered again.
+export async function mountPushCard() {
+  if (!(await vapidKey())) return null;
   if (document.querySelector(".site-push-card, .site-transfer-card")) return null;
   const bar = document.querySelector(".site-chrome");
   if (!bar) return null;
@@ -311,13 +333,18 @@ function switchRow(label, hint, checked) {
   return { row, input };
 }
 
-// Fills the Desk's Notifications section. support is window.aiFeedPush's:
-// "ready" or "needs-app". Hidden while push is off on the server side.
+// Fills the Desk's Notifications section once; a later Desk open redraws it
+// from the stored state unless a change is still being saved. support is
+// window.aiFeedPush's: "ready" or "needs-app". Hidden while the server has no
+// push key.
+const desks = new WeakMap(); // section -> redraw
 export async function renderDeskSection(section, { support, startInstall } = {}) {
+  if (desks.has(section)) return desks.get(section)();
   if (!(await vapidKey())) {
     section.hidden = true;
     return;
   }
+  if (desks.has(section)) return desks.get(section)();
   const heading = element("p", "site-nav-group-label", tr("push.title", "Notifications"));
   const body = element("div", "site-push-body");
   const slot = element("div", "site-transfer-slot");
@@ -335,8 +362,15 @@ export async function renderDeskSection(section, { support, startInstall } = {})
     const actions = element("div", "site-transfer-actions");
     actions.append(add);
     body.replaceChildren(hint, actions);
+    desks.set(section, () => {});
     return;
   }
+
+  let busy = false;
+  const settle = () => {
+    busy = false;
+    draw();
+  };
 
   const draw = () => {
     const state = readState();
@@ -355,14 +389,15 @@ export async function renderDeskSection(section, { support, startInstall } = {})
     master.input.addEventListener("change", () => {
       slot.replaceChildren();
       master.input.disabled = true;
+      busy = true;
       if (master.input.checked) {
         turnOn("desk").then((outcome) => {
-          draw();
+          settle();
           if (OUTCOME_TEXT[outcome]) status(slot, OUTCOME_TEXT[outcome](), true);
         });
       } else {
         turnOff().then((ok) => {
-          draw();
+          settle();
           if (!ok) status(slot, tr("push.saveFailed", "Couldn't save this change. Check your connection and try again."), true);
         });
       }
@@ -389,8 +424,9 @@ export async function renderDeskSection(section, { support, startInstall } = {})
         input.addEventListener("change", () => {
           slot.replaceChildren();
           rows.forEach(([, r]) => (r.input.disabled = true));
+          busy = true;
           setPref(name, input.checked).then((ok) => {
-            draw();
+            settle();
             if (!ok) status(slot, tr("push.saveFailed", "Couldn't save this change. Check your connection and try again."), true);
           });
         });
@@ -400,5 +436,10 @@ export async function renderDeskSection(section, { support, startInstall } = {})
     }
     body.replaceChildren(...parts);
   };
+  desks.set(section, () => {
+    if (busy) return;
+    slot.replaceChildren();
+    draw();
+  });
   draw();
 }
