@@ -60,8 +60,8 @@ class SiteChromeContractTest(unittest.TestCase):
         for asset in ("oat.min.css", "oat.min.js", "oat.LICENSE.txt"):
             self.assertFalse((ROOT / "web" / asset).exists(), f"retired asset still present: {asset}")
         render_src = (ROOT / "pipeline" / "render_static_pages.py").read_text(encoding="utf-8")
-        # Every hand-written shell, the Korean ones included: a fixed list
-        # missed ko/playbook.html. map.html and foundations.html are generated.
+        # Every page in web/ and web/ko/, discovered rather than listed.
+        # map.html and foundations.html are generated.
         # offline.html is self-contained on purpose: it must render with no network.
         generated = {"map.html", "foundations.html", "offline.html"}
         shells = [p for p in sorted((ROOT / "web").glob("*.html")) if p.name not in generated]
@@ -120,11 +120,20 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn("const refreshFixedSpacer", js)
         self.assertIn('window.addEventListener("resize", refreshFixedSpacer', js)
 
-        # On phones the brand never shrinks: actions that do not fit wrap to a
-        # row of their own instead of cutting "LLM Digest" to "L...".
-        phone = css.split("@media (max-width: 640px) {", 1)[1].split("\n}\n", 1)[0]
+        # On phones the bar is one row in every language ("Подписаться" once
+        # pushed the actions to a second row). The brand gives up its name,
+        # whole, when it does not fit: the name wraps to a clipped second line
+        # instead of being cut to "L...".
+        phone = next(
+            block.split("\n}\n", 1)[0]
+            for block in css.split("@media (max-width: 640px) {")[1:]
+            if "  .site-brand {" in block.split("\n}\n", 1)[0]
+        )
+        bar = phone.split("  .site-bar {", 1)[1].split("}", 1)[0]
+        self.assertIn("flex-wrap: nowrap;", bar)
         brand = phone.split("  .site-brand {", 1)[1].split("}", 1)[0]
-        self.assertIn("flex: none;", brand)
+        for rule in ("flex: 0 1 auto;", "flex-wrap: wrap;", "min-width: 44px;", "height: 44px;", "overflow: hidden;"):
+            self.assertIn(rule, brand)
         self.assertNotIn("text-overflow: ellipsis", phone)
         # The language menu shrinks to its globe, and the scrolled bar leaves it
         # in the header so it stays one row.
@@ -223,7 +232,7 @@ class SiteChromeContractTest(unittest.TestCase):
     def test_updates_shell_does_not_load_editorial_styles_twice(self) -> None:
         html = (ROOT / "web" / "updates.html").read_text(encoding="utf-8")
         js = (ROOT / "web" / "nav-updates.js").read_text(encoding="utf-8")
-        self.assertIn('href="/editorial-updates.css?v=20261107-glitch-sweep"', html)
+        self.assertIn('href="/editorial-updates.css?v=20261205-glitch"', html)
         self.assertIn("document.querySelector('link[href^=\"/editorial-updates.css\"]')", js)
 
     def test_dynamic_archive_surfaces_keep_visible_direction_controls(self) -> None:
@@ -389,7 +398,8 @@ class SiteChromeContractTest(unittest.TestCase):
                 html = (ROOT / "web" / filename).read_text(encoding="utf-8")
                 self.assertIn('id="themeToggle"', html)
                 self.assertIn('title="Toggle theme"', html)
-                self.assertIn("btn.textContent = theme === 'dark' ? '☀️' : '🌙';", html)
+                self.assertIn('<span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>', html)
+                self.assertNotIn("textContent = theme", html)
                 self.assertNotIn("Use light theme", html)
                 self.assertNotIn("Use dark theme", html)
 
@@ -419,7 +429,7 @@ THEMED_SOURCES = (
     "web/daily.html",
     "web/weekly.html",
     "web/storyline.html",
-    "web/playbook.html",
+    "ui/templates/playbook.html",
     "web/playbook-lab.html",
     "web/voices.html",
     "web/subscribe.html",
@@ -431,7 +441,7 @@ THEMED_SOURCES = (
     "ui/site.css",
     "pipeline/render_static_pages.py",
 )
-SHARED_TOKENS = ("bg", "card", "border", "separator", "accent", "muted", "fg", "signal", "warm", "brief-wash", "brief-ink")
+SHARED_TOKENS = ("bg", "card", "border", "separator", "accent", "on-accent", "muted", "fg", "signal", "warm", "brief-wash", "brief-ink")
 
 
 def _theme_block(css: str, selector: str) -> dict[str, str]:
@@ -456,6 +466,192 @@ def _contrast(fg: str, bg: str) -> float:
     return (hi + 0.05) / (lo + 0.05)
 
 
+PROFILE_SELECTORS = {
+    "default": ":root,\n[lang]",
+    "ru": "[lang]:lang(ru)",
+    "ko": "[lang]:lang(ko)",
+    "zh": "[lang]:lang(zh)",
+}
+PROFILE_TOKENS = ("tight", "lead", "lead-floor", "display-scale", "font-code")
+KOREAN_FAMILIES = ("Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic")
+CHINESE_FAMILIES = ("PingFang", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Hiragino")
+
+# Every source the 2026-12-05 type sweep rewrote: page CSS, hand-edited
+# shells, templates and the renderers' CSS strings.
+TYPE_SOURCES = (
+    "web/site-chrome.css",
+    "web/front-page.css",
+    "web/watchlist.css",
+    "web/editorial-updates.css",
+    "web/model-comparison.css",
+    "ui/site.css",
+    "ui/templates/index.html",
+    "ui/templates/offline.html",
+    "ui/templates/subscribe.html",
+    "ui/templates/playbook.html",
+    "web/daily.html",
+    "web/weekly.html",
+    "web/storyline.html",
+    "web/playbook-lab.html",
+    "web/voices.html",
+    "web/updates.html",
+    "web/models.html",
+    "web/models-compare.html",
+    "pipeline/render_static_pages.py",
+    "pipeline/render_home.py",
+    "pipeline/community.py",
+)
+
+
+def _profile_block(css: str, profile: str) -> dict[str, str]:
+    return _theme_block(css, PROFILE_SELECTORS[profile])
+
+
+def _px(value: str, unit: str) -> float:
+    return float(value) * (16 if unit == "rem" else 1)
+
+
+def _type_violations(text: str) -> list[str]:
+    """Return every declaration that breaks the script-profile type rules."""
+    found = []
+    simple = r"(\d+\.?\d*|\.\d+)(rem|px)"
+    for m in re.finditer(r"(?<![-\w])font-size:\s*" + simple + r"\b", text):
+        size = _px(m.group(1), m.group(2))
+        if 0 < size < 12:
+            found.append(f"tiny {m.group(0)}")
+        if size >= 28:
+            found.append(f"display size without --display-scale {m.group(0)}")
+    for m in re.finditer(r"(?<![-\w])font-size:\s*(clamp|min|max)\(", text):
+        sizes = [_px(v, u) for v, u in re.findall(simple, text[m.end():m.end() + 80].split(";")[0])]
+        if sizes and max(sizes) >= 28:
+            found.append(f"display size without --display-scale {text[m.start():m.end() + 40]}")
+    for m in re.finditer(r"\bfont:\s*(?:\d{3}\s+)?" + simple, text):
+        if 0 < _px(m.group(1), m.group(2)) < 12:
+            found.append(f"tiny {m.group(0)}")
+    for m in re.finditer(r"\btext-\[" + simple + r"\]", text):
+        if _px(m.group(1), m.group(2)) < 12:
+            found.append(f"tiny {m.group(0)}")
+    for m in re.finditer(r"letter-spacing:\s*-|\btracking-\[-", text):
+        found.append(f"negative tracking without --tight {text[m.start():m.start() + 40]}")
+    for m in re.finditer(r"line-height:\s*(\d*\.?\d+)(?=\s*[;}\"!\n])|\bleading-\[(\d*\.?\d+)\]", text):
+        value = float(m.group(1) or m.group(2))
+        if value < 1.7 and value != 1:
+            found.append(f"unitless leading without --lead {m.group(0)}")
+    return found
+
+
+class ScriptProfileTest(unittest.TestCase):
+    """Type adapts per writing system through tokens site-chrome.css owns."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
+        cls.profiles = {name: _profile_block(cls.css, name) for name in PROFILE_SELECTORS}
+
+    def test_the_default_stack_names_no_cjk_family(self) -> None:
+        # Naming a Korean face first drew 96% of zh-tw Han text in Apple SD
+        # Gothic Neo. Without one, the OS picks a face by the element's lang.
+        default = self.profiles["default"]
+        for token in ("font-sans", "font-mono", "font-code"):
+            for family in KOREAN_FAMILIES + CHINESE_FAMILIES:
+                with self.subTest(token=token, family=family):
+                    self.assertNotIn(family, default[token])
+
+    def test_cjk_profiles_name_their_own_faces_only(self) -> None:
+        for profile, own, other in (("ko", KOREAN_FAMILIES, CHINESE_FAMILIES), ("zh", CHINESE_FAMILIES, KOREAN_FAMILIES)):
+            sans = self.profiles[profile]["font-sans"]
+            with self.subTest(profile=profile):
+                self.assertTrue(any(family in sans for family in own))
+                self.assertFalse(any(family in sans for family in other))
+                self.assertLess(sans.index("Geist"), min(sans.index(f) for f in own if f in sans))
+
+    def test_cjk_labels_keep_mono_digits_and_code_stays_geist_mono(self) -> None:
+        for profile in ("ko", "zh"):
+            with self.subTest(profile=profile):
+                self.assertEqual(self.profiles[profile]["font-mono"], '"Geist Digits", var(--font-sans)')
+                self.assertNotIn("font-code", self.profiles[profile])
+        face = self.css.split('font-family: "Geist Digits";', 1)[1].split("}", 1)[0]
+        self.assertIn('url("/fonts/GeistMono-Variable.woff2")', face)
+        ranges = re.search(r"unicode-range:\s*([^;]+);", face).group(1)
+        covered = set()
+        for part in ranges.split(","):
+            lo, _, hi = part.strip()[2:].partition("-")
+            covered.update(range(int(lo, 16), int(hi or lo, 16) + 1))
+        self.assertTrue(set(map(ord, "0123456789")) <= covered)
+        # Letters and the space fall through to the sans face: a mono space
+        # between Hangul words reads as a gap.
+        self.assertFalse(covered & set(map(ord, " abcxyzABCXYZ")))
+
+    def test_numeric_tokens_are_the_identity_on_the_default_profile(self) -> None:
+        default = self.profiles["default"]
+        self.assertEqual(
+            {name: default[name] for name in ("tight", "lead", "lead-floor", "display-scale")},
+            {"tight": "1", "lead": "0", "lead-floor": "0", "display-scale": "1"},
+        )
+
+    def test_cjk_profiles_loosen_tracking_and_leading(self) -> None:
+        for profile in ("ko", "zh"):
+            tokens = self.profiles[profile]
+            with self.subTest(profile=profile):
+                self.assertLessEqual(float(tokens["tight"]), 0.3)
+                self.assertGreater(float(tokens["lead"]), 0)
+                self.assertGreaterEqual(float(tokens["lead-floor"]), 1.25)
+                self.assertLess(float(tokens["display-scale"]), 1)
+
+    def test_only_site_chrome_defines_the_profile_tokens(self) -> None:
+        pattern = re.compile(r"--(?:%s)\s*:" % "|".join(re.escape(t) for t in PROFILE_TOKENS + ("font-sans", "font-mono", "font-display", "font-serif")))
+        for rel in TYPE_SOURCES:
+            if rel == "web/site-chrome.css":
+                continue
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            if rel == "ui/site.css":
+                # Tailwind's @theme names the families so utilities exist;
+                # site-chrome.css overrides the values outside any layer.
+                text = re.sub(r"@theme \{.*?\n\}", "", text, flags=re.S)
+            with self.subTest(source=rel):
+                match = pattern.search(text)
+                self.assertIsNone(match, match and text[match.start() - 60 : match.end() + 40])
+
+    def test_korean_wraps_between_words_and_cjk_breaks_strictly(self) -> None:
+        self.assertIn("word-break: keep-all", self.css.split("html:lang(ko) body {", 1)[1].split("}", 1)[0])
+        strict = self.css.split("html:lang(ko) body,\nhtml:lang(zh) body {", 1)[1].split("}", 1)[0]
+        self.assertIn("line-break: strict", strict)
+
+
+class TypeScaleTest(unittest.TestCase):
+    """No text under 12px, and type that adapts per script goes through tokens."""
+
+    def test_checker_catches_each_rule(self) -> None:
+        for bad in (
+            ".a { font-size:.68rem; }",
+            ".a { font-size: 11px; }",
+            ".a { font: 600 .7rem/1 var(--font-mono); }",
+            '<p class="text-[0.7rem]">',
+            ".a { font-size:3rem; }",
+            ".a { font-size:clamp(2rem,6vw,4rem); }",
+            ".a { letter-spacing:-.02em; }",
+            '<h2 class="tracking-[-0.02em]">',
+            ".a { line-height:1.3; }",
+            ".a { line-height:.94; }",
+        ):
+            with self.subTest(css=bad):
+                self.assertTrue(_type_violations(bad))
+        for good in (
+            ".a { font-size:.75rem; line-height:1; letter-spacing:.08em; }",
+            ".a { font-size:calc(3rem * var(--display-scale, 1)); line-height:max(.94, var(--lead-floor, 0)); }",
+            ".a { letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.3 + var(--lead, 0)); }",
+            ".a { font-size:0.85em; line-height:1.8; }",
+        ):
+            with self.subTest(css=good):
+                self.assertEqual(_type_violations(good), [])
+
+    def test_swept_sources_follow_the_type_rules(self) -> None:
+        for rel in TYPE_SOURCES:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            with self.subTest(source=rel):
+                self.assertEqual(_type_violations(text), [])
+
+
 class WebFontLoadingTest(unittest.TestCase):
     """Geist swapping in late must not reflow the page (storyline CLS 0.11)."""
 
@@ -469,15 +665,21 @@ class WebFontLoadingTest(unittest.TestCase):
         return match.group(1)
 
     def test_font_tokens_put_a_metric_matched_fallback_after_geist(self) -> None:
-        for name in ("font-display", "font-serif", "font-sans"):
+        for profile in ("default", "ko", "zh"):
+            with self.subTest(profile=profile):
+                sans = _profile_block(self.css, profile)["font-sans"]
+                self.assertTrue(sans.startswith('"Geist", "Geist Fallback",'))
+        default = _profile_block(self.css, "default")
+        for name in ("font-display", "font-serif"):
+            self.assertEqual(default[name], "var(--font-sans)")
+        for name in ("font-mono", "font-code"):
             with self.subTest(token=name):
-                self.assertTrue(self._token(name).startswith('"Geist", "Geist Fallback",'))
-        mono = self._token("font-mono")
-        self.assertTrue(mono.startswith('"Geist Mono", "Geist Mono Fallback",'))
-        # A custom property that names itself is invalid at computed value
-        # time, which silently dropped Geist Mono from every data label.
-        self.assertNotIn("var(--font-mono)", mono)
-        self.assertIn("monospace", mono)
+                mono = default[name]
+                self.assertTrue(mono.startswith('"Geist Mono", "Geist Mono Fallback",'))
+                # A custom property that names itself is invalid at computed
+                # value time, which silently dropped Geist Mono from every label.
+                self.assertNotIn(f"var(--{name})", mono)
+                self.assertIn("monospace", mono)
 
     def test_fallback_faces_are_local_and_size_adjusted(self) -> None:
         for family in ("Geist Fallback", "Geist Mono Fallback"):
@@ -514,8 +716,9 @@ class BroadsheetThemeTest(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, self.light)
                 self.assertIn(token, self.dark)
-        for token in ("font-display", "font-serif", "font-sans"):
-            self.assertIn(token, self.light)
+        default = _profile_block(self.css, "default")
+        for token in ("font-display", "font-serif", "font-sans", "font-mono", "font-code"):
+            self.assertIn(token, default)
 
     def test_text_tokens_hold_contrast_in_both_themes(self) -> None:
         for name, theme in (("light", self.light), ("dark", self.dark)):
@@ -523,6 +726,51 @@ class BroadsheetThemeTest(unittest.TestCase):
                 for bg in ("bg", "card", "brief-wash"):
                     with self.subTest(theme=name, fg=fg, bg=bg):
                         self.assertGreaterEqual(_contrast(theme[fg], theme[bg]), 4.5)
+
+    def test_text_on_an_accent_fill_holds_contrast_in_both_themes(self) -> None:
+        for name, theme in (("light", self.light), ("dark", self.dark)):
+            with self.subTest(theme=name):
+                self.assertGreaterEqual(_contrast(theme["on-accent"], theme["accent"]), 4.5)
+
+    def test_accent_fills_set_their_text_with_on_accent(self) -> None:
+        # White on the dark accent (#ff6369) measures 2.9:1; a literal colour
+        # next to an accent fill is right in at most one theme.
+        rule = re.compile(r"\{([^{}]*)\}")
+        fill = re.compile(r"(?<![\w-])background(?:-color)?\s*:\s*var\(--accent\b")
+        text_color = re.compile(r"(?<![\w-])color\s*:\s*([^;}\n]+)")
+        sources = sorted(set(THEMED_SOURCES + TYPE_SOURCES))
+        checked = 0
+        for rel in sources:
+            for body in rule.findall((ROOT / rel).read_text(encoding="utf-8")):
+                if not fill.search(body):
+                    continue
+                for value in text_color.findall(body):
+                    checked += 1
+                    with self.subTest(source=rel, rule=" ".join(body.split())[:80]):
+                        self.assertEqual(value.strip(), "var(--on-accent)")
+        self.assertGreaterEqual(checked, 8, "the sweep found too few accent fills; the pattern drifted")
+        site_css = (ROOT / "ui" / "site.css").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"--primary-foreground:\s*([^;]+);", site_css), ["var(--on-accent)"])
+
+    def test_storyline_tone_text_holds_contrast_in_both_themes(self) -> None:
+        css = render.STORYLINE_ARC_CSS
+
+        def tones(selector: str) -> dict[str, str]:
+            body = css.split(selector + "{", 1)[1].split("}", 1)[0]
+            return dict(re.findall(r"--(t-[a-z]+):\s*(#[0-9a-f]{6})", body))
+
+        themes = {
+            "light": (tones(':root, html[data-theme="light"]'), self.light),
+            "dark": (tones('html[data-theme="dark"]'), self.dark),
+        }
+        for name, (tones, palette) in themes.items():
+            for tone in ("launch", "rising", "turn", "now", "resolved"):
+                for bg in ("bg", "card", "brief-wash"):
+                    with self.subTest(theme=name, tone=tone, bg=bg):
+                        self.assertGreaterEqual(_contrast(tones[f"t-{tone}"], palette[bg]), 4.5)
+        shell = (ROOT / "web" / "storyline.html").read_text(encoding="utf-8")
+        for line in re.findall(r"--t-launch:[^\n]+\n[^\n]+", css):
+            self.assertIn(line, shell, "web/storyline.html keeps the same tone hues")
 
     def test_separators_are_visible_and_quieter_than_text_in_both_themes(self) -> None:
         for name, theme in (("light", self.light), ("dark", self.dark)):
@@ -614,7 +862,7 @@ class UiGlitchRegressionTest(unittest.TestCase):
     def test_updates_theme_toggle_uses_the_shared_icons(self) -> None:
         html = (ROOT / "web" / "updates.html").read_text(encoding="utf-8")
         self.assertNotIn("◐", html)
-        self.assertIn("'☀️' : '🌙'", html)
+        self.assertIn('class="ico ico-moon"', html)
 
     def test_feed_tabs_row_keeps_the_active_pill_off_its_rules(self) -> None:
         self.assertIn(".controls-bar { border-top:1px solid var(--border); padding-block:4px; }", self.front)

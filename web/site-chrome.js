@@ -401,8 +401,8 @@
     const summary = document.createElement("summary");
     summary.setAttribute("aria-label", `Language: ${nativeName(current)}`);
     const globe = document.createElement("span");
+    globe.className = "ico ico-globe";
     globe.setAttribute("aria-hidden", "true");
-    globe.textContent = "🌐";
     const codeLabel = document.createElement("span");
     codeLabel.className = "site-language-code";
     codeLabel.textContent = current.split("-")[0].toUpperCase();
@@ -831,6 +831,50 @@
   }
 
   root.classList.add("site-chrome-enhanced");
+})();
+
+// Chinese has no spaces, so a headline wraps between any two characters and
+// can split a word ("回/顧"). Mark word boundaries with <wbr> and keep words
+// whole (site-chrome.css, .cjk-words).
+(() => {
+  const lang = (document.documentElement.lang || "").toLowerCase();
+  if (!lang.startsWith("zh") || !("Segmenter" in Intl)) return;
+  const segmenter = new Intl.Segmenter(lang, { granularity: "word" });
+  const OPENING = /[「『（(《〈【〔“‘]$/;
+  const done = new WeakMap();
+  const keepWords = (heading) => {
+    if (done.get(heading) === heading.textContent) return;
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (const text of texts) {
+      const parts = Array.from(segmenter.segment(text.data));
+      if (parts.length < 2) continue;
+      const fragment = document.createDocumentFragment();
+      parts.forEach((part, index) => {
+        // Punctuation stays on the line of the word before it.
+        if (index && part.isWordLike && !OPENING.test(parts[index - 1].segment)) {
+          fragment.append(document.createElement("wbr"));
+        }
+        fragment.append(part.segment);
+      });
+      text.replaceWith(fragment);
+    }
+    heading.classList.add("cjk-words");
+    done.set(heading, heading.textContent);
+  };
+  const HEADINGS = "h1, h2, h3";
+  document.querySelectorAll(HEADINGS).forEach(keepWords);
+  // The feed renders its cards after load.
+  new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        const owner = (node.nodeType === 1 ? node : record.target).closest?.(HEADINGS);
+        if (owner) keepWords(owner);
+        if (node.nodeType === 1) node.querySelectorAll(HEADINGS).forEach(keepWords);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
 })();
 
 // Offline fallback worker (web/sw.js). `?sw=off` is the reader-side kill switch:

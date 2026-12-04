@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the home and subscribe pages for every reader language from templates.
+"""Build the home, subscribe, offline and Playbook pages for every reader language.
 
 ``ui/templates/<page>.html`` (see ``PAGES``) is the only hand-edited source of
 each page. This writes ``web/<page>.html`` and, for every other language in
-``config/locales.json``, ``web/<path_prefix>/<page>.html``. All of them are
+``config/locales.json`` (the Playbook: every language with translated editions),
+``web/<path_prefix>/<page>.html``. All of them are
 committed (``web/`` is served as static files), so a template edit is only done
 when the regenerated pages are committed with it; ``tests/test_home_template.py``
 fails otherwise.
@@ -33,7 +34,10 @@ installed from a Korean page opens ``/ko/``. The shared fields live in
 which ``scripts/build_site.py`` copies to the public root.
 
 Scripts read their text through ``t(key, vars)`` over ``window.UI.strings``;
-only the keys a page's scripts name are embedded.
+only the keys a page's scripts name are embedded. Pages that
+``render_static_pages.py`` builds have no embedded dictionary; for every
+language but the default this writes ``web/ui-text-<code>.js`` (see
+:func:`ui_text_script`), which those pages load before the shared scripts.
 
 ``render_static_pages.py`` calls :func:`write_pages` on every run, which is what
 keeps the pages fresh in ``run_full.sh`` and ``scripts/build_site.py``. It can
@@ -46,12 +50,14 @@ also run alone after a template or dictionary edit::
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html as htmllib
 import json
 import re
 import sys
 from collections.abc import Mapping
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import locales  # noqa: E402
@@ -71,15 +77,37 @@ MANIFEST_BASE_PATH = ROOT / "config" / "webmanifest.json"
 FEED_SEED_START = "<!-- feed-seed:start -->"
 FEED_SEED_END = "<!-- feed-seed:end -->"
 
-# page name -> (template file, output file under each language's directory,
-# public path). The home page alone carries the feed snapshot.
+class Page(NamedTuple):
+    template: str
+    output: str  # file under each language's directory
+    path: str  # public path
+    # A ``data/i18n/<code>/`` subdirectory the page needs in a non-default
+    # language; without it the page exists only in the default language.
+    needs_data: str | None = None
+
+
+# The home page alone carries the feed snapshot.
 PAGES = {
-    "index": ("index.html", "index.html", "/"),
-    "subscribe": ("subscribe.html", "subscribe.html", "/subscribe"),
+    "index": Page("index.html", "index.html", "/"),
+    "subscribe": Page("subscribe.html", "subscribe.html", "/subscribe"),
     # What the service worker (web/sw.js) shows when a page navigation has no
     # network. Self-contained, noindex, and never in the sitemap.
-    "offline": ("offline.html", "offline.html", "/offline"),
+    "offline": Page("offline.html", "offline.html", "/offline"),
+    # A client shell over /api/playbook. In a language with no translated
+    # editions it would show English cards under that language's chrome.
+    "playbook": Page("playbook.html", "playbook.html", "/playbook", needs_data="playbook"),
 }
+I18N_DIR = ROOT / "data" / "i18n"
+
+
+def page_locales(page: str) -> list[str]:
+    """The languages a generated page is written in, default first."""
+    needs = PAGES[page].needs_data
+    return [
+        code
+        for code in locales.LOCALES
+        if needs is None or code == locales.DEFAULT or (I18N_DIR / code / needs).is_dir()
+    ]
 
 
 def banner(page: str = "index") -> str:
@@ -98,12 +126,12 @@ _LITERAL = re.compile(r"""(['"`])([A-Za-z][\w.]*)\1""")
 _SLUG = re.compile(r"^[a-z0-9-]+$")
 
 # English path -> file that must exist under the language's directory for the
-# localized page to be linked. Every path here has a worker route.
+# localized page to be linked. Every path here has a worker route. The pages
+# in ``PAGES`` are linked wherever ``page_locales`` writes them.
 LOCALIZED_PAGES = {
     "/daily": "daily/index.html",
     "/weekly": "weekly/index.html",
     "/community": "community/index.html",
-    "/playbook": "playbook.html",
 }
 
 
@@ -164,10 +192,46 @@ SOURCE_NAMES_PATH = WEB_DIR / "source-names.json"
 
 
 def _data_files() -> dict[Path, str]:
-    """Generated non-page files: each language's manifest and the source names."""
+    """Generated non-page files: each language's manifest, the source names, and
+    the UI text script of every language but the default."""
     files = {manifest_path(code): _manifest_text(code) for code in locales.LOCALES}
     files[SOURCE_NAMES_PATH] = json.dumps(source_labels.source_names(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    for code in locales.others(locales.DEFAULT):
+        files[ui_text_path(code)] = ui_text_script(code)
     return files
+
+
+# The shared scripts read their text through tr(), which uses a global t() where
+# the page defines one. Pages built outside the templates (render_static_pages.py)
+# have no embedded dictionary; in a language other than the default they load
+# web/ui-text-<code>.js, which defines t() over the keys these scripts name.
+SHARED_SCRIPTS = ("/site-chrome.js", "/nav-updates.js", "/subscribe-inline.js", "/watchlist.js")
+
+
+def ui_text_path(code: str) -> Path:
+    return WEB_DIR / f"ui-text-{code}.js"
+
+
+def ui_text_script(code: str) -> str:
+    """The dictionary script for ``code``: the same ``window.UI`` and
+    ``t(key, vars)`` the templates embed, over the keys the shared scripts name."""
+    loaded = "".join(f'<script src="{src}"></script>' for src in SHARED_SCRIPTS)
+    data = _ui_data(code, locales.ui(code), loaded).replace("\n    ", "\n")
+    return (
+        f"// Generated by pipeline/render_home.py from config/ui/{code}.json. Edit the dictionary, not this file.\n"
+        f"window.UI = {data};\n"
+        "\n"
+        "function t(key, vars) {\n"
+        "  const text = Object.prototype.hasOwnProperty.call(window.UI.strings, key) ? window.UI.strings[key] : key;\n"
+        "  return vars ? text.replace(/\\{(\\w+)\\}/g, (match, name) => (name in vars ? String(vars[name]) : match)) : text;\n"
+        "}\n"
+    )
+
+
+def ui_text_src(code: str) -> str:
+    """The versioned URL of a language's dictionary script (its content hash)."""
+    digest = hashlib.sha256(ui_text_script(code).encode("utf-8")).hexdigest()[:10]
+    return f"/ui-text-{code}.js?v={digest}"
 
 
 def page_url(code: str, page: str = "index") -> str:
@@ -185,7 +249,7 @@ def localized_links(code: str) -> dict[str, str]:
         return {}
     prefix = locales.get(code).path_prefix
     root = WEB_DIR / prefix.lstrip("/")
-    links = {"/": f"{prefix}/", "/subscribe": f"{prefix}/subscribe"}
+    links = {page_path(locales.DEFAULT, page): page_path(code, page) for page in PAGES if page != "offline" and code in page_locales(page)}
     for path, rel in LOCALIZED_PAGES.items():
         if (root / rel).is_file():
             links[path] = f"{prefix}{path}"
@@ -214,7 +278,7 @@ def localize(code: str, path: str) -> str:
 
 def _alternate_links(code: str, page: str = "index") -> str:
     rows = [
-        f'  <link rel="alternate" hreflang="{c}" href="{page_url(c, page)}" />' for c in locales.LOCALES
+        f'  <link rel="alternate" hreflang="{c}" href="{page_url(c, page)}" />' for c in page_locales(page)
     ]
     rows.append(f'  <link rel="alternate" hreflang="x-default" href="{page_url(locales.DEFAULT, page)}" />')
     return "\n".join(rows)
@@ -224,13 +288,15 @@ def _language_switch(code: str, page: str = "index") -> str:
     """Links to this page in every other language (shown by site-chrome.js
     only to visitors whose browser prefers that language)."""
     rows = []
-    for other in locales.others(code):
+    for other in page_locales(page):
+        if other == code:
+            continue
         label = htmllib.escape(locales.get(other).label)
         rows.append(
             f'<a class="site-language-action" href="{page_path(other, page)}"'
             f' data-language-link data-language-locale="{other}" hidden'
             f' aria-label="Read this page in {label}" title="Read in {label}">'
-            f'<span aria-hidden="true">🌐</span><span>{other.upper()}</span></a>'
+            f'<span class="ico ico-globe" aria-hidden="true"></span><span>{other.upper()}</span></a>'
         )
     return "\n        ".join(rows)
 
@@ -365,7 +431,7 @@ def write_pages(seeds: Mapping[str, str] | None = None) -> list[Path]:
             changed.append(path)
     for page in PAGES:
         template = template_path(page).read_text(encoding="utf-8")
-        for code in locales.LOCALES:
+        for code in page_locales(page):
             path = output_path(code, page)
             seed = (seeds or {}).get(code) if page == "index" else None
             html = render(code, template, seed=seed, page=page)
@@ -389,7 +455,7 @@ def stale_pages() -> list[Path]:
     ]
     for page in PAGES:
         template = template_path(page).read_text(encoding="utf-8")
-        for code in locales.LOCALES:
+        for code in page_locales(page):
             path = output_path(code, page)
             if not path.is_file() or path.read_text(encoding="utf-8") != render(code, template, page=page):
                 stale.append(path)

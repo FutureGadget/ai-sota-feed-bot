@@ -141,7 +141,7 @@ class ManifestTest(unittest.TestCase):
         from pipeline import locales
 
         for page in render_home.PAGES:
-            for code in locales.LOCALES:
+            for code in render_home.page_locales(page):
                 with self.subTest(page=page, code=code):
                     html = render_home.output_path(code, page).read_text(encoding="utf-8")
                     self.assertEqual(re.findall(r'<link rel="manifest" href="([^"]+)"', html), [render_home.manifest_href(code)])
@@ -157,9 +157,28 @@ class ManifestTest(unittest.TestCase):
         self.assertIn('rel="manifest" href="/site.webmanifest"', head("en"))
         self.assertIn('rel="manifest" href="/site-ru.webmanifest"', head("ru"))
 
-    def test_the_hand_edited_korean_shell_links_the_korean_manifest(self) -> None:
-        html = (render_home.WEB_DIR / "ko" / "playbook.html").read_text(encoding="utf-8")
-        self.assertIn('rel="manifest" href="/site-ko.webmanifest"', html)
+    def test_the_playbook_exists_only_in_languages_with_translated_editions(self) -> None:
+        from pipeline import locales
+
+        for code in locales.LOCALES:
+            with self.subTest(code=code):
+                translated = (render_home.I18N_DIR / code / "playbook").is_dir()
+                expected = code == locales.DEFAULT or translated
+                self.assertEqual(code in render_home.page_locales("playbook"), expected)
+                self.assertEqual(render_home.output_path(code, "playbook").is_file(), expected)
+                linked = render_home.localize(code, "/playbook") != "/playbook"
+                self.assertEqual(linked, expected and code != locales.DEFAULT)
+                if expected:
+                    html = render_home.output_path(code, "playbook").read_text(encoding="utf-8")
+                    switches = re.findall(r'data-language-locale="([^"]+)"', html)
+                    self.assertEqual(sorted(switches), sorted(c for c in render_home.page_locales("playbook") if c != code))
+
+    def test_a_localized_playbook_reads_its_languages_editions(self) -> None:
+        html = render_home.output_path("ko", "playbook").read_text(encoding="utf-8")
+        self.assertIn('<html lang="ko">', html)
+        self.assertIn('"locale": "ko"', html)
+        self.assertIn("locale=${encodeURIComponent(window.UI.locale)}", html)
+        self.assertIn("/data/i18n/${window.UI.locale}/playbook", html)
 
     def test_a_localized_copy_of_an_english_page_links_its_languages_manifest(self) -> None:
         import tempfile

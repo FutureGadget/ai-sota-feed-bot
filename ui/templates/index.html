@@ -26,10 +26,10 @@
   <link rel="alternate" type="application/rss+xml" title="{{t:meta.rssTitle}}" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-card" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-glitch" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -74,7 +74,7 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261204-push-card"></script>
+  <script defer src="/site-chrome.js?v=20261205-glitch"></script>
   <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
@@ -87,7 +87,7 @@
        identity layer); it fully defines the light/dark vars. */
     body {
       margin: 0;
-      line-height: 1.5;
+      line-height: calc(1.5 + var(--lead, 0));
       overflow-x: clip;
       background: var(--bg);
       color: var(--fg);
@@ -127,11 +127,11 @@
     .topbar h1 {
       margin: 0;
       font-size: 1.5rem;
-      line-height: 1.2;
+      line-height: calc(1.2 + var(--lead, 0));
       overflow-wrap: anywhere;
     }
     .h1-sub {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 400;
       color: var(--muted);
     }
@@ -143,7 +143,7 @@
     }
     .topbar-actions button,
     .topbar-actions select {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.3rem 0.5rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -152,7 +152,7 @@
     }
     #meta {
       margin: 0.35rem 0 0;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .controls-bar {
@@ -180,7 +180,7 @@
       display: inline-block;
       flex-shrink: 0;
       width: auto;
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.3rem 0.5rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -192,7 +192,7 @@
       margin-top: 2rem;
       padding-top: 0.9rem;
       border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
       text-align: center;
     }
@@ -218,8 +218,8 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 10px;
       background: color-mix(in srgb, var(--accent) 9%, var(--card));
-      font-size: 0.9rem;
-      line-height: 1.45;
+      font-size: .9375rem;
+      line-height: calc(1.45 + var(--lead, 0));
     }
     .resume-pill {
       position: fixed;
@@ -237,8 +237,8 @@
       border-radius: 999px;
       background: color-mix(in srgb, var(--accent) 9%, var(--card));
       color: var(--fg);
-      font-size: 0.9rem;
-      line-height: 1.3;
+      font-size: .9375rem;
+      line-height: calc(1.3 + var(--lead, 0));
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
     .resume-pill button {
@@ -247,7 +247,7 @@
       border-radius: 999px;
       border: 1px solid var(--accent);
       background: var(--accent);
-      color: var(--bg);
+      color: var(--on-accent);
       font: inherit;
       cursor: pointer;
     }
@@ -281,7 +281,7 @@
       color: var(--fg);
     }
     .sections button {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.35rem 0.7rem;
       border: 1px solid var(--border, #e5e5e5);
       border-radius: 999px;
@@ -293,16 +293,16 @@
       border-color: var(--accent, #2563eb);
     }
     .sections button.active {
-      background: var(--accent, #2563eb);
-      border-color: var(--accent, #2563eb);
-      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
       font-weight: 600;
     }
     /* Per-tab story counts (body.label_counts). Muted so labels stay primary;
        stays readable on the active pill via the inherit override below. */
     .sections button .tab-count {
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: .8125rem;
     }
     .sections button.active .tab-count {
       color: inherit;
@@ -353,7 +353,7 @@
       padding-bottom: 0.55rem;
     }
     article.release-row h3 {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       margin-bottom: 0.15rem;
     }
     article.release-row .why {
@@ -368,7 +368,7 @@
     article.release-row .card-meta,
     article.release-row .card-meta .src,
     article.release-row .card-meta .badge {
-      font-size: 0.78rem;
+      font-size: .8125rem;
     }
     .card-main {
       display: flex;
@@ -382,7 +382,7 @@
     article h3 {
       margin: 0 0 0.3rem;
       font-size: 1.08rem;
-      line-height: 1.35;
+      line-height: calc(1.35 + var(--lead, 0));
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -414,7 +414,7 @@
     }
     /* gap must be >= 2x the ::after halo inset on .save-btn/.share-btn/.hide-btn
        below, or the invisible hit areas overlap and the later sibling steals
-       taps aimed at the earlier one (a tap on ☆ firing ✕ hides the story). */
+       taps aimed at the earlier one (a tap on save firing hide hides the story). */
     .card-actions {
       display: flex;
       align-items: center;
@@ -422,12 +422,12 @@
       flex-shrink: 0;
     }
     .card-top .src {
-      font-size: 0.84rem;
+      font-size: .875rem;
       font-weight: 600;
       overflow-wrap: anywhere;
     }
     .card-top .badge {
-      font-size: 0.75rem;
+      font-size: .8125rem;
       padding: 0.08rem 0.45rem;
     }
     .badge {
@@ -436,7 +436,7 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 999px;
       padding: 0.18rem 0.55rem;
-      font-size: 0.86rem;
+      font-size: .875rem;
       font-weight: 500;
       color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card));
@@ -516,7 +516,7 @@
     }
     .save-btn:hover,
     .save-btn[aria-pressed="true"] {
-      color: #f59e0b;
+      color: var(--accent);
     }
     .share-btn {
       font-size: 1rem;
@@ -591,7 +591,7 @@
       overflow: hidden;
       background: color-mix(in srgb, var(--accent) 15%, var(--bg));
       color: var(--accent);
-      font-size: 0.92rem;
+      font-size: .9375rem;
       font-weight: 600;
       pointer-events: none;
     }
@@ -604,7 +604,7 @@
     /* Past the hide threshold: solid accent + "release to hide" copy. */
     .swipe-hint.armed {
       background: var(--accent);
-      color: var(--card, #fff);
+      color: var(--on-accent);
     }
     #list > article.card-removing {
       transition: transform 0.22s ease, opacity 0.22s ease;
@@ -628,7 +628,7 @@
       padding: 0.5rem 0.7rem;
       border: 1px dashed var(--border);
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
       background: color-mix(in srgb, var(--muted) 6%, var(--card));
     }
@@ -637,7 +637,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--fg);
-      font-size: 0.82rem;
+      font-size: .875rem;
       padding: 0.12rem 0.6rem;
       cursor: pointer;
     }
@@ -665,7 +665,7 @@
       background: var(--fg);
       color: var(--bg);
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-      font-size: 0.88rem;
+      font-size: .9375rem;
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
@@ -682,7 +682,7 @@
       font-weight: 700;
       text-decoration: underline;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: .9375rem;
       padding: 0.1rem 0.2rem;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -699,7 +699,7 @@
       margin-top: 0.6rem;
     }
     .fb-label {
-      font-size: 0.82rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .fb-label:empty {
@@ -716,7 +716,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: .875rem;
       padding: 0.18rem 0.6rem;
       cursor: pointer;
       opacity: 0.65;
@@ -748,7 +748,7 @@
     .why {
       margin: 0.35rem 0 0;
       font-size: 1rem;
-      line-height: 1.55;
+      line-height: calc(1.55 + var(--lead, 0));
       overflow-wrap: anywhere;
       word-break: break-word;
       /* Publisher summaries can run 5-6 lines on mobile; clamp so the first
@@ -760,8 +760,8 @@
     }
     .matters {
       margin: 0.45rem 0 0;
-      font-size: 0.95rem;
-      line-height: 1.5;
+      font-size: 1rem;
+      line-height: calc(1.5 + var(--lead, 0));
       color: var(--muted);
       border-left: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
       padding-left: 0.55rem;
@@ -770,15 +770,15 @@
     }
     .ranked-why {
       margin: 0.45rem 0 0;
-      font-size: 0.78rem;
-      line-height: 1.45;
+      font-size: .8125rem;
+      line-height: calc(1.45 + var(--lead, 0));
       color: var(--muted);
       font-family: var(--font-mono);
       overflow-wrap: anywhere;
     }
     .also {
       margin: 0.35rem 0 0;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .also a {
@@ -788,7 +788,7 @@
     .when {
       align-self: center;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: .875rem;
       white-space: nowrap;
     }
     .saved-tools {
@@ -798,7 +798,7 @@
       flex-wrap: wrap;
     }
     .saved-tools button {
-      font-size: 0.86rem;
+      font-size: .875rem;
       padding: 0.3rem 0.6rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -822,7 +822,7 @@
       gap: 0.45rem;
     }
     .catchup-sub {
-      font-size: 0.88rem;
+      font-size: .9375rem;
       color: var(--muted);
     }
     .catchup-toggle {
@@ -830,7 +830,7 @@
       background: transparent;
       color: var(--accent);
       font: inherit;
-      font-size: 0.82rem;
+      font-size: .875rem;
       border-radius: 999px;
       padding: 0.08rem 0.55rem;
       cursor: pointer;
@@ -843,7 +843,7 @@
       background: transparent;
       color: var(--accent);
       font: inherit;
-      font-size: 0.82rem;
+      font-size: .875rem;
       border-radius: 999px;
       padding: 0.08rem 0.55rem;
       cursor: pointer;
@@ -876,7 +876,7 @@
     }
     .catchup li {
       margin-top: 0.3rem;
-      font-size: 0.95rem;
+      font-size: 1rem;
       overflow-wrap: anywhere;
     }
     .catchup li a {
@@ -890,13 +890,13 @@
       color: var(--muted);
     }
     .catchup li .badge {
-      font-size: 0.75rem;
+      font-size: .8125rem;
       padding: 0.05rem 0.4rem;
       vertical-align: 0.08em;
     }
     .catchup-more {
       margin: 0.55rem 0 0;
-      font-size: 0.88rem;
+      font-size: .9375rem;
     }
     .catchup-more a {
       text-decoration: none;
@@ -920,7 +920,7 @@
     .editor-desk-kicker {
       color: var(--accent);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: .8125rem;
       font-weight: 700;
       letter-spacing: 0;
       text-transform: none;
@@ -931,8 +931,8 @@
     .editor-desk-copy {
       margin: 0.4rem 0 0;
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.48;
+      font-size: .9375rem;
+      line-height: calc(1.48 + var(--lead, 0));
     }
     .editor-desk-actions {
       display: flex;
@@ -951,7 +951,7 @@
       border-radius: 999px;
       background: transparent;
       color: inherit;
-      font-size: 0.86rem;
+      font-size: .875rem;
       text-decoration: none;
       cursor: pointer;
     }
@@ -981,7 +981,7 @@
       padding: 0.65rem 0.9rem;
     }
     .onboard-head {
-      font-size: 0.92rem;
+      font-size: .9375rem;
     }
     .onboard-head span {
       color: var(--muted);
@@ -995,7 +995,7 @@
     }
     .onboard-chips button,
     .onboard-chips a[role="button"] {
-      font-size: 0.88rem;
+      font-size: .9375rem;
       padding: 0.28rem 0.65rem;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -1015,7 +1015,7 @@
     .onboard-chips button[aria-pressed="true"] {
       background: var(--accent);
       border-color: var(--accent);
-      color: var(--bg);
+      color: var(--on-accent);
       font-weight: 600;
     }
     .onboard-chips button[data-onboard-save]:not([disabled]) {
@@ -1049,7 +1049,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--fg);
-      font-size: 0.82rem;
+      font-size: .875rem;
       cursor: pointer;
     }
     .state button:hover {
@@ -1084,7 +1084,7 @@
       border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       border-radius: 999px;
       color: var(--accent);
-      font-size: 0.88rem;
+      font-size: .9375rem;
       font-weight: 600;
       text-decoration: none;
     }
@@ -1107,10 +1107,10 @@
       border-radius: 10px;
       background: var(--card);
     }
-    .seed-item h3 { margin: 0.15rem 0 0.35rem; font-size: 1rem; line-height: 1.35; }
-    .seed-item p { margin: 0; font-size: 0.9rem; }
-    .seed-item .seed-meta { margin: 0 0 0.1rem; font-size: 0.78rem; color: var(--muted); }
-    .seed-more { font-size: 0.9rem; }
+    .seed-item h3 { margin: 0.15rem 0 0.35rem; font-size: 1rem; line-height: calc(1.35 + var(--lead, 0)); }
+    .seed-item p { margin: 0; font-size: .9375rem; }
+    .seed-item .seed-meta { margin: 0 0 0.1rem; font-size: .8125rem; color: var(--muted); }
+    .seed-more { font-size: .9375rem; }
     input, button, a[role="button"] {
       font-size: 16px;
     }
@@ -1135,15 +1135,15 @@
     body { font-family:var(--font-sans); }
     main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
     .topbar h1 { font-family:var(--font-display);
-      font-size:1.7rem; letter-spacing:-.025em; }
+      font-size:1.7rem; letter-spacing:calc(-.025em * var(--tight, 1)); }
     .topbar-actions button, .topbar-actions select {
       border-radius:3px; background:transparent; min-height:40px; }
     .feed-hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(15rem,.65fr);
       gap:1.5rem 2.5rem; align-items:end; margin:2rem 0 1.45rem; }
     .feed-title { margin:0; font-family:var(--font-display);
-      font-size:clamp(2.8rem,7vw,4.7rem); font-weight:700; letter-spacing:-.048em; line-height:.92; }
+      font-size:calc(clamp(2.8rem,7vw,4.7rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.048em * var(--tight, 1)); line-height:max(.92, var(--lead-floor, 0)); }
     #meta { margin:.75rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:1.55; }
+      font-size:.8125rem; line-height:calc(1.55 + var(--lead, 0)); }
     /* On a screen too narrow for one row, the range picker and search wrap
        together under the views instead of overlapping them. */
     .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -1153,7 +1153,7 @@
     .sections { flex: 1 0 auto; gap: 0; margin-top: 0; padding: 0; border: 0; }
     .sections button { min-height:44px; padding:.55rem .8rem; border:0;
       border-bottom:2px solid transparent; border-radius: var(--radius-control); color:var(--muted);
-      font-size:.82rem; }
+      font-size:.875rem; }
     .sections button:hover { color:var(--accent); border-color:transparent; }
     .sections button.active { background:transparent; border-bottom-color:var(--accent);
       color:var(--fg); font-weight:700; }
@@ -1161,7 +1161,7 @@
     /* The tabs' vertical box (padding and transparent underline), so the
        selects' labels share the tabs' baseline. */
     .controls-bar select { display: inline-block; flex-shrink: 0; width: auto; border: 0; border-bottom: 2px solid transparent;
-      border-radius: var(--radius-control); background: transparent; font-size: 0.82rem;
+      border-radius: var(--radius-control); background: transparent; font-size: .875rem;
       color: var(--muted); min-height: 44px; padding: .55rem 0.8rem; margin: 0; cursor: pointer; }
     /* A native select is as wide as its longest option ("30 дней" left
        "24 ч" a wide gap). Size it to the option it shows from the first paint;
@@ -1171,14 +1171,14 @@
        directly below this bar. */
     .controls-bar #searchToggle { flex-shrink: 0; min-height: 44px; min-width: 44px;
       padding: 0 0.55rem; border: 0; border-left: 1px solid var(--border); border-radius: var(--radius-control);
-      background: transparent; color: var(--muted); font-size: 0.9rem; line-height: 1; cursor: pointer; }
+      background: transparent; color: var(--muted); font-size: .9375rem; line-height: 1; cursor: pointer; }
     .controls-bar #searchToggle:hover { color: var(--accent); }
     .controls-bar #searchToggle[aria-expanded="true"] { background: var(--feed-wash); }
     .searchbar { margin-top:.8rem; border-radius:3px; background:transparent; }
     .selected-labels { padding:.55rem 0; margin:0; border-bottom:1px solid var(--border); }
     .selected-labels .badge { border:0; border-radius: var(--radius-control); padding:.2rem .45rem;
       background:var(--feed-wash); font-family:var(--font-mono);
-      font-size:.75rem; }
+      font-size:.8125rem; }
     .trust-banner { margin:.75rem 0 0; padding:.65rem 0; border:0;
       border-bottom:1px solid var(--border); border-radius: var(--radius-control); background:transparent; }
     .trust-banner[hidden] { display:none !important; }
@@ -1196,7 +1196,7 @@
     #list > article:first-of-type { border-top:1px solid var(--border); }
     #list > article.big-story { border-left:0; }
     #list > article.big-story::after { content:"multi-source"; position:absolute; right:0; top:1.12rem;
-      font-family:var(--font-mono); font-size: 0.78rem;
+      font-family:var(--font-mono); font-size: .8125rem;
       letter-spacing: 0; text-transform: none; color:var(--alert); }
     .rank-no { position:absolute; left:0; top:1rem; width:2.25rem;
       font-family:var(--font-display); font-size:1.65rem;
@@ -1204,11 +1204,11 @@
     .card-top { margin:0 0 .4rem; padding-right:5.5rem; gap:.5rem; }
     .card-meta { gap:.45rem .7rem; }
     .card-top .src, .when { font-family:var(--font-mono);
-      font-size:.75rem; font-weight:500; color:var(--muted); }
+      font-size:.8125rem; font-weight:500; color:var(--muted); }
     .card-top .src { color:var(--fg); font-weight:700; letter-spacing:.04em; }
     .card-top .badge, .badge { border:0; border-radius: var(--radius-control); padding:.05rem 0;
       background:transparent; font-family:var(--font-mono);
-      font-size:.75rem; }
+      font-size:.8125rem; }
     /* Storyline badge is the one tappable control inside .card-meta: give it
        a real 44px-tall hit box (WCAG 2.5.8 AAA / iOS HIG), not a halo, so the
        whole pill - including its meta-row line height - is the target. */
@@ -1216,18 +1216,18 @@
       display:inline-flex; align-items:center; min-height:44px; }
     .card-main { gap:1rem; }
     article h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.28rem; line-height:1.22; }
+      font-size:1.28rem; line-height:calc(1.22 + var(--lead, 0)); }
     article h3 a { font-weight:650; }
-    .why { max-width:45rem; margin:.3rem 0 0; font-size:.93rem; line-height:1.56; }
+    .why { max-width:45rem; margin:.3rem 0 0; font-size:.9375rem; line-height:calc(1.56 + var(--lead, 0)); }
     .matters { max-width:45rem; margin:.7rem 0 0; padding:.65rem .8rem;
       border: 1px solid var(--border); background:var(--feed-wash);
-      color:var(--feed-ink); font-size:.84rem; line-height:1.5; border-radius: 12px; }
-    .ranked-why { max-width:45rem; margin:.3rem 0 0; font-size:.78rem; }
-    .also { font-family:var(--font-mono); font-size:.75rem; }
+      color:var(--feed-ink); font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); border-radius: 12px; }
+    .ranked-why { max-width:45rem; margin:.3rem 0 0; font-size:.8125rem; }
+    .also { font-family:var(--font-mono); font-size:.8125rem; }
     .fb-row { margin-top:.7rem; padding-top:.6rem; border-top:1px solid color-mix(in srgb,var(--border) 65%,transparent); }
-    .fb-label { font-size:.75rem; }
+    .fb-label { font-size:.8125rem; }
     .fb-btn { border:0; border-bottom:1px solid var(--border); border-radius: var(--radius-control);
-      padding:.15rem .35rem; font-size:.75rem; }
+      padding:.15rem .35rem; font-size:.8125rem; }
     .catchup, .onboard { border:0; border: 1px solid var(--border); border-radius: 12px;
       background:var(--feed-wash); color:var(--feed-ink); }
     .catchup { margin-bottom:.8rem; padding:.75rem .9rem; }
@@ -1248,7 +1248,7 @@
       main { padding-left:1rem; padding-right:1rem; }
       .topbar { align-items:center; }
       .topbar-actions { flex-wrap:nowrap; justify-content:flex-end; }
-      .controls-bar #rangeSelect { font-size: 0.78rem; padding-left: 0.55rem; padding-right: 1.5rem;
+      .controls-bar #rangeSelect { font-size: .8125rem; padding-left: 0.55rem; padding-right: 1.5rem;
         background-position: right 0.35rem center;
         border-left: 1px solid var(--border); border-radius: 0; }
       /* On mobile the brand promise IS the masthead: the "Live feed" h1 goes
@@ -1258,7 +1258,7 @@
       .site-page-heading h1 { position:absolute; width:1px; height:1px; margin:-1px;
         overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
       .feed-hero { grid-template-columns:1fr; gap:0.15rem; margin:0.45rem 0 0.35rem; }
-      .feed-title { font-size:1.9rem; line-height:1.05; letter-spacing:-.035em; }
+      .feed-title { font-size:calc(1.9rem * var(--display-scale, 1)); line-height:max(1.05, var(--lead-floor, 0)); letter-spacing:calc(-.035em * var(--tight, 1)); }
       #meta { margin-top:0.4rem; }
       .sections { border-bottom: 0; padding-bottom: 0.25rem; }
       .sections button { padding-left: 0.5rem; padding-right: 0.5rem; gap: 0.3rem; }
@@ -1273,7 +1273,7 @@
         padding: 0.2rem 0.5rem;
         display: inline-flex;
         align-items: center;
-        font-size: 0.75rem;
+        font-size: .8125rem;
       }
       .fb-row {
         gap: 0.35rem;
@@ -1317,7 +1317,7 @@
       color: var(--fg);
       padding: .6rem 1rem;
       border: 1px solid var(--accent);
-      font-size: .85rem;
+      font-size: .875rem;
     }
     /* :focus as well as :focus-visible - a skip link is reached by ways
        that do not always set the focus-visible heuristic (screen-reader
@@ -1361,7 +1361,7 @@
       min-height: 40px;
       padding: 0 0.9rem;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: .875rem;
     }
     .about-close:hover {
       border-color: var(--accent);
@@ -1369,8 +1369,8 @@
     }
     .about-panel p {
       margin: 0.55rem 0;
-      font-size: 0.9rem;
-      line-height: 1.6;
+      font-size: .9375rem;
+      line-height: calc(1.6 + var(--lead, 0));
     }
     .shortcuts-list {
       display: grid;
@@ -1384,14 +1384,14 @@
       gap: 1rem;
       padding: 0.4rem 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: .9375rem;
     }
     .shortcut-row:last-child {
       border-bottom: 0;
     }
     .shortcut-row kbd {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: .8125rem;
       padding: 0.15rem 0.45rem;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -1404,23 +1404,39 @@
       align-items: center;
       gap: 0.25rem;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: .8125rem;
       color: var(--muted);
     }
     /* Korean breaks between words (eojeol), never inside one. Card rules above
        set word-break: break-word, which would split Hangul syllables; this
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
+    /* Touch: compact controls grow to 40px hit boxes. Equal padding and
+       negative margin keep the layout where it was; the halos above give
+       way to the real box so neighbours never overlap. */
+    @media (pointer: coarse) {
+      .save-btn { padding: 11px calc(0.2rem + 8px); margin: -11px -8px; }
+      .save-btn::after { inset: 0; }
+      .catchup-dismiss,
+      .trust-banner-dismiss { min-width: 40px; min-height: 40px; margin-block: -10px; margin-right: -10px; }
+      .catchup-dismiss::after,
+      .trust-banner-dismiss::after { inset: 0; }
+      .sitefooter button { min-width: 40px; padding-block: 10px; margin-block: -10px; }
+      .pool-toggle,
+      .catchup-toggle { position: relative; min-height: 32px; margin-block: -4px; }
+      .pool-toggle::after,
+      .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
+    }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261204-separator" />
-  <link rel="stylesheet" href="/watchlist.css?v=20261204-home-simplify" />
+  <link rel="stylesheet" href="/front-page.css?v=20261205-glitch" />
+  <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
   <a class="skip-link" href="#list">{{t:chrome.skipToStories}}</a>
   <main>
     <header class="site-chrome" data-site-section="/" role="banner">
       <div class="site-bar">
-        <a class="site-brand" href="{{href:/}}" aria-label="{{t:chrome.homeLabel}}"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="{{href:/}}" aria-label="{{t:chrome.homeLabel}}"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="{{href:/subscribe}}" aria-label="{{t:chrome.subscribeLabel}}" data-subscribe-channel="email" data-subscribe-placement="header">{{t:chrome.subscribe}}</a>
           <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="{{t:chrome.deskOpen}}">{{t:chrome.desk}}</button>
@@ -1446,7 +1462,7 @@
       </nav>
       <div class="site-actions-fallback" aria-label="{{t:chrome.pageActions}}">
         {{var:language_switch}}
-        <button id="themeToggle" type="button" aria-label="{{t:chrome.themeToggle}}" title="{{t:chrome.themeToggle}}">🌙</button>
+        <button id="themeToggle" type="button" aria-label="{{t:chrome.themeToggle}}" title="{{t:chrome.themeToggle}}"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
       <section class="feed-hero">
@@ -1464,7 +1480,7 @@
             <option value="30">{{t:range.30}}</option>
             <option value="all">{{t:range.all}}</option>
           </select>
-          <button id="searchToggle" type="button" aria-label="{{t:search.label}}" title="{{t:search.label}}" aria-expanded="false">🔍</button>
+          <button id="searchToggle" type="button" aria-label="{{t:search.label}}" title="{{t:search.label}}" aria-expanded="false"><span class="ico ico-search" aria-hidden="true"></span></button>
         </div>
       </div>
 
@@ -1508,7 +1524,6 @@
       localStorage.setItem('theme', theme);
       const btn = document.getElementById('themeToggle');
       if (btn) {
-        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
         btn.setAttribute('title', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
         btn.setAttribute('aria-label', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
       }
@@ -1643,7 +1658,7 @@
       return local.toISOString().slice(0, 10);
     }
 
-    // Search stays collapsed behind the 🔍 toggle until needed, so the first
+    // Search stays collapsed behind the search toggle until needed, so the first
     // screen shows stories instead of an empty input.
     function setSearchVisible(visible, { focus = false } = {}) {
       const box = document.getElementById('searchBox');
@@ -1794,10 +1809,10 @@
     }
 
     // Reader-hidden items (spec: docs/product-specs/feed-hide.md). Purely a
-    // personal "I'm done with this one" control — swipe a card away, tap ✕, or
-    // tap 👎 Not relevant. Stored LOCALLY ONLY and NEVER synced to the ranking:
+    // personal "I'm done with this one" control — swipe a card away, tap Hide, or
+    // tap Not relevant. Stored LOCALLY ONLY and NEVER synced to the ranking:
     // hiding lets a reader clear out read stories so the feed shows what's new,
-    // and that is deliberately NOT a relevance vote. The 👎 Not relevant button
+    // and that is deliberately NOT a relevance vote. The Not relevant button
     // still fires its own `item_feedback` signal (that part tunes ranking), but
     // the hide it triggers is independent — see the decoupling note in the
     // `irrelevant` branch of the feedback click handler. `item_hide` analytics
@@ -1907,7 +1922,7 @@
     // hides the card; small or vertical movement falls through as a normal
     // tap/scroll. Ignores swipes that start on a link/button so controls keep
     // working, and skips already-hidden (dimmed) cards in the manage view.
-    // As the card slides it uncovers a stationary "🙈 Hide" hint behind it
+    // As the card slides it uncovers a stationary "Hide" hint behind it
     // (iOS/Gmail reveal pattern) so the gesture reads as a real action, not
     // empty space.
     function initSwipeToHide() {
@@ -1924,7 +1939,7 @@
           hint = document.createElement('div');
           hint.className = 'swipe-hint';
           hint.setAttribute('aria-hidden', 'true');
-          hint.innerHTML = '<span class="swipe-hint-label"></span><span class="swipe-hint-label"></span>';
+          hint.innerHTML = '<span class="swipe-hint-label"><span class="ico ico-eye-off" aria-hidden="true"></span><span></span></span><span class="swipe-hint-label"><span class="ico ico-eye-off" aria-hidden="true"></span><span></span></span>';
         }
         if (hint.parentNode !== list) list.appendChild(hint);
         return hint;
@@ -1945,7 +1960,7 @@
         if (!hint) return;
         hint.classList.toggle('armed', on);
         const txt = on ? t('swipe.release') : t('swipe.hide');
-        hint.querySelectorAll('.swipe-hint-label').forEach((s) => { s.textContent = txt; });
+        hint.querySelectorAll('.swipe-hint-label > span:last-child').forEach((s) => { s.textContent = txt; });
       }
       function hideHint() {
         if (hint) hint.style.display = 'none';
@@ -2156,9 +2171,9 @@
     const FEEDBACK_KEY = 'ai_feed_feedback_v1';
     const FEEDBACK_THANKS = t('feedback.thanks');
     const FEEDBACK_SIGNALS = [
-      { signal: 'useful', label: t('feedback.useful') },
-      { signal: 'irrelevant', label: t('feedback.irrelevant') },
-      { signal: 'hype', label: t('feedback.hype') },
+      { signal: 'useful', label: '<span class="ico ico-thumbs-up" aria-hidden="true"></span> ' + esc(t('feedback.useful')) },
+      { signal: 'irrelevant', label: '<span class="ico ico-thumbs-down" aria-hidden="true"></span> ' + esc(t('feedback.irrelevant')) },
+      { signal: 'hype', label: esc(t('feedback.hype')) },
     ];
 
     function loadFeedbackState() {
@@ -2239,20 +2254,18 @@
       }
       try {
         await navigator.clipboard.writeText(`${text}\n${url}`);
-        const orig = btn.textContent;
-        btn.textContent = '✓';
+        btn.querySelector('.ico')?.classList.replace('ico-share', 'ico-check');
         btn.title = t('share.copied');
         setTimeout(() => {
-          btn.textContent = orig;
+          btn.querySelector('.ico')?.classList.replace('ico-check', 'ico-share');
           btn.title = t('card.shareTitle');
         }, 1200);
       } catch {
-        const orig = btn.textContent;
-        btn.textContent = '✕';
+        btn.querySelector('.ico')?.classList.replace('ico-share', 'ico-x');
         btn.title = t('share.copyFailedTitle');
         setFeedStatus(t('share.copyFailed'));
         setTimeout(() => {
-          btn.textContent = orig;
+          btn.querySelector('.ico')?.classList.replace('ico-x', 'ico-share');
           btn.title = t('card.shareTitle');
         }, 2000);
       }
@@ -2265,7 +2278,7 @@
     let landingUtmSource = '';
     let sharedItemRetried = false;
     // Email one-tap feedback deep link (?fb=<signal> alongside ?item=<url>): the
-    // daily brief carries 👍/👎 links that land here and record the same
+    // daily brief carries useful / not relevant links that land here and record the same
     // item_feedback signal the on-page buttons fire. Applied once the shared
     // item resolves (see maybeHighlightSharedItem).
     let pendingFeedbackSignal = '';
@@ -2348,12 +2361,12 @@
       });
       const label = row?.querySelector('.fb-label');
       if (label) label.textContent = FEEDBACK_THANKS;
-      // Feedback lives in the card's "⋯" panel; open it so the vote is visible.
+      // Feedback lives in the card's more panel; open it so the vote is visible.
       const more = card?.querySelector('details.card-more');
       if (more) more.open = true;
     }
 
-    // Each card keeps share, hide, feedback and its ranking reason in a "⋯"
+    // Each card keeps share, hide, feedback and its ranking reason in a more
     // panel. One panel is open at a time; a click elsewhere or Escape closes it.
     function initCardMorePanels() {
       document.addEventListener('toggle', (e) => {
@@ -2627,7 +2640,7 @@
 
     function pinApplyButtonHtml() {
       const labels = pinnedLabelsState.map((l) => `#${l}`).join(' ');
-      return `<button type="button" class="badge" data-pin-apply="1" title="${esc(t('pin.applyTitle'))}">${esc(t('pin.myTopics', { labels }))}</button>`;
+      return `<button type="button" class="badge" data-pin-apply="1" title="${esc(t('pin.applyTitle'))}"><span class="ico ico-pin" aria-hidden="true"></span> ${esc(t('pin.myTopics', { labels }))}</button>`;
     }
 
     function renderSelectedLabelsChips() {
@@ -2642,11 +2655,11 @@
           : '';
         return;
       }
-      const chips = labels.map((l) => `<button type="button" class="badge" data-chip-remove="${esc(l)}">#${esc(labelDisplayName(l))} ×</button>`);
+      const chips = labels.map((l) => `<button type="button" class="badge" data-chip-remove="${esc(l)}">#${esc(labelDisplayName(l))} <span class="ico ico-x" aria-hidden="true"></span></button>`);
 
       if (labels.length) {
         const isPinned = sameLabels(labels, pinnedLabelsState);
-        chips.push(`<button type="button" class="badge" data-pin-toggle="1" aria-pressed="${isPinned ? 'true' : 'false'}" title="${esc(isPinned ? t('pin.unpinTitle') : t('pin.pinTitle'))}">${esc(isPinned ? t('pin.pinned') : t('pin.pin'))}</button>`);
+        chips.push(`<button type="button" class="badge" data-pin-toggle="1" aria-pressed="${isPinned ? 'true' : 'false'}" title="${esc(isPinned ? t('pin.unpinTitle') : t('pin.pinTitle'))}"><span class="ico ico-pin" aria-hidden="true"></span> ${esc(isPinned ? t('pin.pinned') : t('pin.pin'))}</button>`);
       } else if (pinnedLabelsState.length) {
         chips.push(pinApplyButtonHtml());
       }
@@ -2727,7 +2740,7 @@
 
     function subscribeChannels() {
       const channels = [
-        { channel: 'email', href: localHref('/subscribe'), label: t('digest.label'), desc: t('digest.desc') },
+        { channel: 'email', href: localHref('/subscribe'), label: '<span class="ico ico-mail" aria-hidden="true"></span> ' + esc(t('digest.label')), desc: t('digest.desc') },
       ];
       return channels;
     }
@@ -2779,7 +2792,7 @@
       dismissBtn.type = 'button';
       dismissBtn.className = 'trust-banner-dismiss';
       dismissBtn.setAttribute('aria-label', t('tuning.dismiss'));
-      dismissBtn.textContent = '×';
+      dismissBtn.innerHTML = '<span class="ico ico-x" aria-hidden="true"></span>';
       dismissBtn.addEventListener('click', () => {
         localStorage.setItem('ai_feed_tuning_banner_dismissed', '1');
         banner.hidden = true;
@@ -2938,7 +2951,7 @@
           <div class="editor-desk-head">
             <span class="editor-desk-kicker">${esc(t('chrome.desk'))}</span>
             <span class="editor-desk-title">${esc(headline)}</span>
-            <button type="button" class="catchup-dismiss" data-storyline-notice-dismiss="1" aria-label="${esc(t('desk.markSeenLabel'))}" title="${esc(t('desk.markSeen'))}">×</button>
+            <button type="button" class="catchup-dismiss" data-storyline-notice-dismiss="1" aria-label="${esc(t('desk.markSeenLabel'))}" title="${esc(t('desk.markSeen'))}"><span class="ico ico-x" aria-hidden="true"></span></button>
           </div>
           <p class="editor-desk-copy">${esc(first.latest_title || first.label || first.slug)}${first.last_updated ? ` · ${esc(t('desk.updatedAgo', { when: fmtRelTime(first.last_updated) }))}` : ''}</p>
           <div class="editor-desk-actions">
@@ -3109,7 +3122,7 @@
           <div class="editor-desk-head">
             <span class="editor-desk-kicker">${esc(t('chrome.desk'))}</span>
             <span class="editor-desk-title">${esc(title)}</span>
-            <button type="button" class="catchup-dismiss" data-editor-desk-dismiss="${esc(id)}"${skillLabId ? ` data-skill-lab-promo="${esc(skillLabId)}"` : ''} aria-label="${esc(t('desk.dismissLabel'))}" title="${esc(t('common.dismiss'))}">×</button>
+            <button type="button" class="catchup-dismiss" data-editor-desk-dismiss="${esc(id)}"${skillLabId ? ` data-skill-lab-promo="${esc(skillLabId)}"` : ''} aria-label="${esc(t('desk.dismissLabel'))}" title="${esc(t('common.dismiss'))}"><span class="ico ico-x" aria-hidden="true"></span></button>
           </div>
           ${copy ? `<p class="editor-desk-copy">${esc(copy)}</p>` : ''}
           <div class="editor-desk-actions">
@@ -3539,7 +3552,7 @@
       const isNew = rank !== null && !isFresh && isNewSinceLastVisit(it);
       const storyline = storylineForItem(it);
       const storylineBadge = storyline
-        ? `<a class="badge badge-storyline" href="${esc(localHref('/storyline/' + storyline.slug))}" data-storyline-badge="${esc(storyline.slug)}" title="${esc(t('card.storylineTitle', { day: storylineDayNum(storyline, it), label: storyline.label || '', items: storyline.item_count, sources: storyline.source_count }))}">${esc(t('card.storylineBadge', { day: storylineDayNum(storyline, it) }))}</a>`
+        ? `<a class="badge badge-storyline" href="${esc(localHref('/storyline/' + storyline.slug))}" data-storyline-badge="${esc(storyline.slug)}" title="${esc(t('card.storylineTitle', { day: storylineDayNum(storyline, it), label: storyline.label || '', items: storyline.item_count, sources: storyline.source_count }))}"><span class="ico ico-trending-up" aria-hidden="true"></span> ${esc(t('card.storylineBadge', { day: storylineDayNum(storyline, it) }))}</a>`
         : '';
       const saved = isItemSaved(key);
       const hidden = isItemHidden(key);
@@ -3578,19 +3591,19 @@
               ${storylineBadge}
             </div>
             <div class="card-actions">
-              <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}">${saved ? '★' : '☆'}</button>
+              <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}"><span class="ico ico-star" aria-hidden="true"></span></button>
               <details class="card-more">
-                <summary aria-label="${esc(t('card.moreLabel'))}" title="${esc(t('card.moreTitle'))}">⋯</summary>
+                <summary aria-label="${esc(t('card.moreLabel'))}" title="${esc(t('card.moreTitle'))}"><span class="ico ico-ellipsis" aria-hidden="true"></span></summary>
                 <div class="card-more-panel">
                   <div class="card-more-actions">
-                    <button type="button" class="share-btn" data-share-id="${itemId}" aria-label="${esc(t('card.shareLabel'))}" title="${esc(t('card.shareTitle'))}">${esc(t('card.shareButton'))}</button>
-                    ${hideable ? `<button type="button" class="hide-btn" data-hide-id="${itemId}" aria-pressed="${hidden ? 'true' : 'false'}" aria-label="${esc(hidden ? t('card.restoreLabel') : t('card.hideLabel'))}" title="${esc(hidden ? t('card.restoreTitle') : t('card.hideTitle'))}">${esc(hidden ? t('card.restoreButton') : t('card.hideButton'))}</button>` : ''}
+                    <button type="button" class="share-btn" data-share-id="${itemId}" aria-label="${esc(t('card.shareLabel'))}" title="${esc(t('card.shareTitle'))}"><span class="ico ico-share" aria-hidden="true"></span> ${esc(t('card.shareButton'))}</button>
+                    ${hideable ? `<button type="button" class="hide-btn" data-hide-id="${itemId}" aria-pressed="${hidden ? 'true' : 'false'}" aria-label="${esc(hidden ? t('card.restoreLabel') : t('card.hideLabel'))}" title="${esc(hidden ? t('card.restoreTitle') : t('card.hideTitle'))}">${hidden ? '<span class="ico ico-eye" aria-hidden="true"></span>' : '<span class="ico ico-eye-off" aria-hidden="true"></span>'} ${esc(hidden ? t('card.restoreButton') : t('card.hideButton'))}</button>` : ''}
                   </div>
                   ${why && why !== summaryRaw ? `<p class="${whyRaw ? 'matters' : 'matters ranked-why'}"${whyRaw ? enAttr : ''}>${esc(why)}</p>` : ''}
                   ${isFresh || sourceCount >= 2 || isReaderBoosted ? `<p class="card-signals">
-                    ${isFresh ? `<span class="badge badge-fresh">${esc(t('card.fresh'))}</span>` : ''}
-                    ${sourceCount >= 2 ? `<span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sourceCount }))}">${esc(t('card.trendBadge', { n: sourceCount }))}</span>` : ''}
-                    ${isReaderBoosted ? `<span class="badge badge-boost" title="${esc(t('card.boostTitle', { source: cardSourceLabel(it) }))}">${esc(t('card.boostBadge'))}</span>` : ''}
+                    ${isFresh ? `<span class="badge badge-fresh"><span class="ico ico-zap" aria-hidden="true"></span> ${esc(t('card.fresh'))}</span>` : ''}
+                    ${sourceCount >= 2 ? `<span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sourceCount }))}"><span class="ico ico-flame" aria-hidden="true"></span> ${esc(t('card.trendBadge', { n: sourceCount }))}</span>` : ''}
+                    ${isReaderBoosted ? `<span class="badge badge-boost" title="${esc(t('card.boostTitle', { source: cardSourceLabel(it) }))}"><span class="ico ico-thumbs-up" aria-hidden="true"></span> ${esc(t('card.boostBadge'))}</span>` : ''}
                   </p>` : ''}
                   ${alsoHtml ? `<p class="also">${esc(t('card.alsoCovered'))} ${alsoHtml}</p>` : ''}
                   <div class="watch-card-chips" data-watch-title="${title}" data-watch-source="${esc(it.source || '')}" hidden></div>
@@ -3773,7 +3786,7 @@
         restoreCardSelection();
         return;
       }
-      const tools = `<div class="saved-tools"><button type="button" data-copy-saved="1" title="${esc(t('saved.copyTitle'))}">${esc(t('saved.copyButton'))}</button><button type="button" data-export-saved="1" title="${esc(t('saved.exportTitle'))}">${esc(t('saved.exportButton'))}</button></div>`;
+      const tools = `<div class="saved-tools"><button type="button" data-copy-saved="1" title="${esc(t('saved.copyTitle'))}"><span class="ico ico-clipboard" aria-hidden="true"></span> ${esc(t('saved.copyButton'))}</button><button type="button" data-export-saved="1" title="${esc(t('saved.exportTitle'))}">${esc(t('saved.exportButton'))}</button></div>`;
       list.innerHTML = tools + saved.map((it) => cardHtml(it, { hideable: false })).join('');
       restoreListFocus(list, focusSnapshot, activeViewControl());
       restoreCardSelection();
@@ -3985,7 +3998,7 @@
           ? summaryFallback
           : (whyRaw || rankedBecauseText(it) || summaryFallback);
         const short = lineRaw.length > 110 ? `${lineRaw.slice(0, 110).trimEnd()}…` : lineRaw;
-        const flames = sources >= 2 ? ` <span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sources }))}">${esc(t('card.trendBadge', { n: sources }))}</span>` : '';
+        const flames = sources >= 2 ? ` <span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sources }))}"><span class="ico ico-flame" aria-hidden="true"></span> ${esc(t('card.trendBadge', { n: sources }))}</span>` : '';
         return `<li><a href="${safeUrl(it.url)}" target="_blank" rel="noopener" data-track="item-link" data-item-id="${esc(itemKey(it))}" data-source="${esc(it.source || '')}" data-title="${esc(it.title || '')}">${esc(trimTitleSuffix(it.title || t('card.untitled'), it.source, it.url))}</a>${flames}${short ? ` <span class="catchup-summary">— ${esc(short)}</span>` : ''}</li>`;
       }).join('');
 
@@ -4008,7 +4021,7 @@
             <strong>${esc(t('catchup.title'))}</strong>
             <span class="catchup-sub">${esc(subText)}</span>
             <button type="button" class="catchup-toggle" data-catchup-toggle="1" aria-expanded="${open ? 'true' : 'false'}" aria-controls="catchup-new-list" aria-label="${esc(open ? t('catchup.hideLabel') : t('catchup.showLabel'))}">${esc(open ? t('common.hide') : t('common.show'))}</button>
-            <button type="button" class="catchup-dismiss" data-catchup-dismiss="1" aria-label="${esc(t('catchup.dismissLabel'))}" title="${esc(t('common.dismiss'))}">×</button>
+            <button type="button" class="catchup-dismiss" data-catchup-dismiss="1" aria-label="${esc(t('catchup.dismissLabel'))}" title="${esc(t('common.dismiss'))}"><span class="ico ico-x" aria-hidden="true"></span></button>
           </div>
           <ul id="catchup-new-list"${open ? '' : ' hidden'}>${bullets}</ul>
           <p class="catchup-more"><a href="${esc(localHref('/daily'))}">${esc(t('catchup.more'))}</a></p>
@@ -4134,12 +4147,12 @@
     }
 
     // Reader's hidden-items manager. Shows how many stories are hidden in the
-    // current window and a toggle to reveal/restore them (dimmed, with the ↩︎
+    // current window and a toggle to reveal/restore them (dimmed, with the Restore
     // restore control on each card).
     function hiddenBarHtml(n) {
       return `
         <div class="feed-hidden-bar">
-          <span>${esc(t(n === 1 ? 'hidden.barOne' : 'hidden.barMany', { n }))}</span>
+          <span><span class="ico ico-eye-off" aria-hidden="true"></span> ${esc(t(n === 1 ? 'hidden.barOne' : 'hidden.barMany', { n }))}</span>
           <button type="button" data-toggle-hidden="1" aria-pressed="${showHiddenState ? 'true' : 'false'}">${esc(showHiddenState ? t('hidden.hideAgain') : t('hidden.show'))}</button>
           ${showHiddenState ? `<button type="button" data-clear-hidden="1">${esc(t('hidden.restoreAll'))}</button>` : ''}
         </div>`;
@@ -4846,7 +4859,7 @@
             rank: Number(fbBtn.dataset.rank || 0) || null,
             runId: fbBtn.dataset.runId || null,
           });
-          // 👎 Not relevant also clears the story from the feed — but only as a
+          // Not relevant also clears the story from the feed — but only as a
           // LOCAL hide. The relevance vote above is the part that tunes ranking;
           // the hide is the reader's view bookkeeping and is never synced as a
           // signal. (Retracting the vote does not auto-unhide; use Undo/Restore.)
@@ -4893,7 +4906,6 @@
             }
           } else {
             const nowSaved = toggleSaved(key);
-            saveBtn.textContent = nowSaved ? '★' : '☆';
             saveBtn.setAttribute('aria-pressed', nowSaved ? 'true' : 'false');
             const label = nowSaved ? t('card.unsave') : t('card.save');
             saveBtn.setAttribute('aria-label', label);
@@ -5120,7 +5132,7 @@
   </script>
   <!-- Published-item discovery and opened-version tracking; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
