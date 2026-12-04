@@ -398,8 +398,8 @@
     const summary = document.createElement("summary");
     summary.setAttribute("aria-label", `Language: ${nativeName(current)}`);
     const globe = document.createElement("span");
+    globe.className = "ico ico-globe";
     globe.setAttribute("aria-hidden", "true");
-    globe.textContent = "🌐";
     const codeLabel = document.createElement("span");
     codeLabel.className = "site-language-code";
     codeLabel.textContent = current.split("-")[0].toUpperCase();

@@ -230,7 +230,7 @@ def _language_switch(code: str, page: str = "index") -> str:
             f'<a class="site-language-action" href="{page_path(other, page)}"'
             f' data-language-link data-language-locale="{other}" hidden'
             f' aria-label="Read this page in {label}" title="Read in {label}">'
-            f'<span aria-hidden="true">🌐</span><span>{other.upper()}</span></a>'
+            f'<span class="ico ico-globe" aria-hidden="true"></span><span>{other.upper()}</span></a>'
         )
     return "\n        ".join(rows)
 

@@ -1420,7 +1420,7 @@
   <main>
     <header class="site-chrome" data-site-section="/" role="banner">
       <div class="site-bar">
-        <a class="site-brand" href="{{href:/}}" aria-label="{{t:chrome.homeLabel}}"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="{{href:/}}" aria-label="{{t:chrome.homeLabel}}"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="{{href:/subscribe}}" aria-label="{{t:chrome.subscribeLabel}}" data-subscribe-channel="email" data-subscribe-placement="header">{{t:chrome.subscribe}}</a>
           <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="{{t:chrome.deskOpen}}">{{t:chrome.desk}}</button>
@@ -1446,7 +1446,7 @@
       </nav>
       <div class="site-actions-fallback" aria-label="{{t:chrome.pageActions}}">
         {{var:language_switch}}
-        <button id="themeToggle" type="button" aria-label="{{t:chrome.themeToggle}}" title="{{t:chrome.themeToggle}}">🌙</button>
+        <button id="themeToggle" type="button" aria-label="{{t:chrome.themeToggle}}" title="{{t:chrome.themeToggle}}"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
       <section class="feed-hero">
@@ -1508,7 +1508,6 @@
       localStorage.setItem('theme', theme);
       const btn = document.getElementById('themeToggle');
       if (btn) {
-        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
         btn.setAttribute('title', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
         btn.setAttribute('aria-label', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
       }

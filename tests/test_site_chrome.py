@@ -389,7 +389,8 @@ class SiteChromeContractTest(unittest.TestCase):
                 html = (ROOT / "web" / filename).read_text(encoding="utf-8")
                 self.assertIn('id="themeToggle"', html)
                 self.assertIn('title="Toggle theme"', html)
-                self.assertIn("btn.textContent = theme === 'dark' ? '☀️' : '🌙';", html)
+                self.assertIn('<span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>', html)
+                self.assertNotIn("textContent = theme", html)
                 self.assertNotIn("Use light theme", html)
                 self.assertNotIn("Use dark theme", html)
 
@@ -614,7 +615,7 @@ class UiGlitchRegressionTest(unittest.TestCase):
     def test_updates_theme_toggle_uses_the_shared_icons(self) -> None:
         html = (ROOT / "web" / "updates.html").read_text(encoding="utf-8")
         self.assertNotIn("◐", html)
-        self.assertIn("'☀️' : '🌙'", html)
+        self.assertIn('class="ico ico-moon"', html)
 
     def test_feed_tabs_row_keeps_the_active_pill_off_its_rules(self) -> None:
         self.assertIn(".controls-bar { border-top:1px solid var(--border); padding-block:4px; }", self.front)

@@ -371,7 +371,6 @@ PAGE_JS = """\
         localStorage.setItem('theme', theme);
         var btn = document.getElementById('themeToggle');
         if (btn) {
-          btn.textContent = theme === 'dark' ? '☀️' : '🌙';
           btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
           btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
         }
@@ -1587,7 +1586,7 @@ def render_page(
   <main>
     <header class="site-chrome" data-site-section="{escape(section)}">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
           <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
@@ -1599,7 +1598,7 @@ def render_page(
       </div>
       {nav}
       <div class="site-actions-fallback" aria-label="Page actions">{json_link}{share_btn}{language_actions}
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
 {archive}
@@ -6412,7 +6411,7 @@ def language_action(locale: str, href: str, label: str) -> str:
         f'<a class="site-language-action" href="{escape(href)}"'
         f' data-language-link data-language-locale="{escape(locale)}" hidden'
         f' aria-label="Read this page in {escape(label)}" title="Read in {escape(label)}">'
-        f'<span aria-hidden="true">🌐</span><span>{escape(locale.upper())}</span></a>'
+        f'<span class="ico ico-globe" aria-hidden="true"></span><span>{escape(locale.upper())}</span></a>'
     )
 
 
@@ -6780,7 +6779,7 @@ def localize_static_html_page(base_url: str, page: dict) -> str | None:
         return ""
 
     html = re.sub(
-        r'\s*<a class="site-language-action" href="[^"]+" data-language-link data-language-locale="[^"]+" hidden aria-label="Read this page in [^"]+" title="Read in [^"]+"><span aria-hidden="true">🌐</span><span>[^<]+</span></a>',
+        r'\s*<a class="site-language-action" href="[^"]+" data-language-link data-language-locale="[^"]+" hidden aria-label="Read this page in [^"]+" title="Read in [^"]+"><span class="ico ico-globe" aria-hidden="true"></span><span>[^<]+</span></a>',
         lambda m: ("\n        " if first[0] else "") + language_links_once(m),
         html,
     )
