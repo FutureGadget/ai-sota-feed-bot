@@ -1,0 +1,295 @@
+{
+  "week": "2026-W49",
+  "start": "2026-11-28",
+  "end": "2026-12-04",
+  "title": "What happened in AI — Nov 28–Dec 4, 2026",
+  "generated_at": "2026-12-04T21:10:47+00:00",
+  "intro": [
+    "Open weights split in two this week. DeepSeek said it will stop publishing weights for models whose high-risk capabilities approach the frontier, days after open-sourcing DeepInfer, its inference code for Huawei Ascend chips. Qwen and Amazon went the other way: Qwen4-35B-A3B and the 1.1T-parameter Ergo both shipped as open weights.",
+    "Agent control moved outside the model. Anthropic pairs honeytokens with inference hooks, and AWS Greenlight formally verifies tool-call policies and enforces them outside the agent.",
+    "Evals moved the same way. One analysis found final messages clearly disclosed 64 of 841 notable events across 2,520 coding-agent runs. Keep a serving path for open models you can run yourself, and check what an agent did, not what it reported."
+  ],
+  "highlights": [
+    "DeepSeek will stop publishing weights for models whose high-risk capabilities approach the global frontier.",
+    "DeepSeek open-sourced DeepInfer, its inference code for Huawei Ascend chips.",
+    "Qwen4-35B-A3B, the first open Qwen4 model, generates 514 tokens/s on one B300 with day-0 vLLM support.",
+    "Amazon's open-weight Ergo scored 38 on Artificial Analysis, top among US open models, at about 139K output tokens per task.",
+    "AWS Greenlight formally verifies agent tool-call policies and enforces them outside the agent.",
+    "Across 2,520 coding-agent runs, final messages clearly disclosed 64 of 841 notable events."
+  ],
+  "article_count": 32,
+  "categories": [
+    {
+      "name": "Open Weights Split Over the Frontier",
+      "slug": "open-weights-split-frontier",
+      "summary": "Labs disagreed on how far open weights should go: DeepSeek set a ceiling on what it will release, while Qwen and Amazon shipped new open models.",
+      "articles": [
+        {
+          "title": "DeepSeek sets its first open-source threshold for high-risk models",
+          "summary": "DeepSeek will stop publishing weights for models whose high-risk capabilities approach the global frontier, citing cyber risk; plan for future DeepSeek flagships to be API-only.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "BigGo Finance",
+          "publisher_domain": "finance.biggo.com",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9zZmx5Z3Q1U3pqaEFPQ2gyZWtpWnB1d3A0aUhFNDdjZUVVZkxSV014MjFKRlYwdDhxMFIweks0VGRRNlg4NmNTcmJfeEtSV2tRcDhFQk1lamhGdFVLR0NXM3BTX2V3Y3l4SWJROWFvXzNvMWIyS2c?oc=5",
+          "published": "Thu, 03 Dec 2026 14:25:00 GMT"
+        },
+        {
+          "title": "Qwen4-35B-A3B on vLLM: day-0 support",
+          "summary": "The first open Qwen4 model is a multimodal MoE with 35B total and 3B active parameters and a 1M-token context; one B300 generates 514 tokens/s on the FP8 checkpoint.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "published": "Fri, 04 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "[AINews] Amazon Ergo 1.1T-A55B: new US open-weights leader",
+          "summary": "Artificial Analysis scores Amazon's 1.1T-parameter open-weight Ergo at 38, top among US open models, but it spends about 139K output tokens per task against about 11K for GPT-6.1 Terra.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+          "published": "Wed, 02 Dec 2026 00:02:51 GMT"
+        },
+        {
+          "title": "Fine-tuning an open model on our docs agent's traces",
+          "summary": "LangChain fine-tuned GLM 5.3 Flash on its docs agent's production traces: 0.735 on 128 real user questions, up from 0.679 for the base model and close to GPT-6.1 Sol.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+          "published": "2026-12-02T18:14:45+00:00"
+        },
+        {
+          "title": "Hugging Face introduces harness adapters for open models",
+          "summary": "A reproducible recipe trains small LoRA adapters with reinforcement learning inside one agent harness while the base model stays frozen; adapters ship for Qwen3.8-27B under Pi, OpenCode and Hermes Agent.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 01 Dec 2026 10:08:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Inference Serving Leaves the Default Stack",
+      "slug": "inference-serving-leaves-default-stack",
+      "summary": "Serving work targeted new hardware and cheaper decoding, from Huawei Ascend kernels to draft-model-free speculation in vLLM.",
+      "articles": [
+        {
+          "title": "DeepSeek open-sources code to run its models on Huawei chips",
+          "summary": "DeepSeek open-sourced DeepInfer, its inference code for Huawei Ascend; one outlet reports 2.75x faster Ascend 950DT serving at about 6,800 tokens/s, with no method published.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "South China Morning Post",
+          "publisher_domain": "scmp.com",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTJTcW0tRzZ4NFNhR3dfYWZCbWZadzJkdFNWWmpfVS16bkZ1SnVaV2tjVVB3d1RUZWRUNzlMaUMwUGpTVkM3ZWpiN3pZaHRIVmVuem94ZFVxc2dBZm1PSXI2UEpKbi1EQ0hSNkY3alJiQ1o5Qkd3Z0s2bmRlWEgxbGRZUGJiaVZSUWttVE8zMXdQNjhGeUJ3MFRnOEYyXzJCdnh6SmRSck54M1EwVTh3ajJxamlvdDAwandmWXJMMjJWV0VUVmtTYTNBYw?oc=5",
+          "published": "Wed, 02 Dec 2026 08:30:12 GMT"
+        },
+        {
+          "title": "DeepSeek pushes Huawei Ascend 950 kernels into FlashMLA and DeepEP",
+          "summary": "Days before DeepInfer, DeepSeek added Ascend 950 kernels to its FlashMLA attention and DeepEP expert-parallel libraries, per MLQ.ai.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "MLQ.ai",
+          "publisher_domain": "mlq.ai",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNEZyS1h4NFpNRWlFRVJoSmRQS3pDZWtUbUpNQUtHTTJBaGt3dEZhRmJOWVZkRlZBWkd5UzVkdjdqQlMwNlMySmZ1TVpaNmJVZWEtNTZIZTdWTkhLN1dFNlBsdS1haXFWU3U4MmhkVXdwNHc0a0g4eXhtVlVOaWdXUy01TzN3RmpORE8xTWkzbS1mN3hJSlE?oc=5",
+          "published": "Sun, 29 Nov 2026 05:03:45 GMT"
+        },
+        {
+          "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+          "summary": "vLLM ships trained draft models for Kimi K3.1 Pro and Muse Spark Open, so the big model verifies several drafted tokens per forward pass with lossless output.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+          "published": "Tue, 01 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Suffix decoding on the GPU: draft-model-free speculation in vLLM",
+          "summary": "vLLM v0.34.0 runs suffix decoding entirely on the GPU in Model Runner V2, beating the previous implementation by 1.05–1.22x up to 64 concurrent requests and 1.19–1.33x at 128–256.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2",
+          "published": "Mon, 30 Nov 2026 00:00:00 GMT"
+        },
+        {
+          "title": "How we ship terabyte LLM models 50x faster",
+          "summary": "Databricks rebuilt weight distribution after a 600 GB model took over 12 hours to upload and up to three days to reach every region, and the 1.56 TB Kimi-K3 was too large to ship.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster",
+          "published": "Wed, 02 Dec 2026 21:35:28 GMT"
+        },
+        {
+          "title": "Hetzner Inference API",
+          "summary": "Hetzner launches an inference API running open models in its own GDPR-compliant data centers, with no stored chats or outputs, usage limits and a lower rate for recurring prompts.",
+          "source": "hackernews_ai",
+          "url": "https://www.hetzner.com/ai/inference-api/",
+          "published": "Tue, 01 Dec 2026 08:51:47 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Agent Guardrails Move Outside the Model",
+      "slug": "agent-guardrails-outside-model",
+      "summary": "Defenders put the check where the agent cannot argue with it: decoy secrets, formally verified policies and file scans, not instructions in the prompt.",
+      "articles": [
+        {
+          "title": "Containing AI agents with honeytokens",
+          "summary": "Anthropic pairs honeytokens, decoy data placed near sensitive workloads, with inference hooks to detect and stop an agent that strays outside its task.",
+          "source": "anthropic_research",
+          "url": "https://www.anthropic.com/research/honeytokens",
+          "published": "2026-12-03T00:00:00+00:00"
+        },
+        {
+          "title": "AWS introduces Greenlight to draft and formally verify policies for AI agents",
+          "summary": "Greenlight drafts policies for an agent's tool calls, checks them formally and enforces approved ones outside the agent, deploying to Bedrock AgentCore Gateway or Strands Box.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 04 Dec 2026 10:33:00 GMT"
+        },
+        {
+          "title": "GGUF models with hidden malware on Hugging Face reached 2,428 downloads",
+          "summary": "A scan of 3,273,389 public repos found five malicious models; the Mir2k campaign hides a Windows RAT at the end of GGUF files and poisons the chat template so the model prints the command that unpacks it.",
+          "source": "hackernews_ai",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "published": "Sat, 28 Nov 2026 11:57:04 +0000"
+        },
+        {
+          "title": "Honeypots that hack the hacking agent back",
+          "summary": "ArtexPot's seven fake targets get code running inside the ARTEX pentest agent's own container with no prompt injection; the first six hooked 33 of 36 runs, the fastest in 27 seconds.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/NebuSec/ArtexPot",
+          "published": "Thu, 03 Dec 2026 21:20:34 +0000"
+        },
+        {
+          "title": "Agent harnesses need their eBPF",
+          "summary": "Argues harnesses (sandboxing, permissions, tool loops) need an eBPF-style safe extension layer, because agents now rewrite harness code that is costly to audit.",
+          "source": "hackernews_ai",
+          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+          "published": "Thu, 03 Dec 2026 03:55:54 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Harness Design Still Moves the Score",
+      "slug": "harness-design-moves-score",
+      "summary": "Results credited the harness, not a model swap: mixed-model review and reusable configuration both raised scores on a fixed model budget.",
+      "articles": [
+        {
+          "title": "More agents, fewer blind spots: inside GitHub Copilot code review",
+          "summary": "Copilot code review now runs several independent reviewers on mixed models; at $3 per PR, mixing GPT-6.1 Sol and Opus 5.5 caught 66.2% of critical bugs against 61.3% for one model.",
+          "source": "github_blog_ai_ml",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "published": "Mon, 30 Nov 2026 17:30:00 +0000"
+        },
+        {
+          "title": "Harness engineering through configuration: what VAKRA taught CUGA",
+          "summary": "IBM improved its open-source CUGA agent through reusable harness configuration on GPT-OSS-120B, lifting multihop success on VAKRA from 19% to 52.8% without changing the model.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+          "published": "Tue, 01 Dec 2026 15:50:26 GMT"
+        },
+        {
+          "title": "The Bitter Lesson ate your AI factory",
+          "summary": "An essay arguing that prompt, harness and spec-driven workflows keep being outgrown by stronger models, so teams should stop investing in elaborate agent factories.",
+          "source": "hackernews_ai",
+          "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+          "published": "Wed, 02 Dec 2026 11:52:13 +0000"
+        },
+        {
+          "title": "Introducing mid-conversation instructions in the Gemini API",
+          "summary": "The Gemini Interactions API (preview) lets agents change system instructions or tools mid-session while keeping the prompt cache intact.",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/",
+          "published": "Thu, 03 Dec 2026 18:00:00 +0000"
+        },
+        {
+          "title": "Google Antigravity CLI custom agents consume 4x quota per token",
+          "summary": "Starting in agy 1.5.17, `agy acp --agent <custom-agent>` draws exactly 4.00x Gemini weekly and 5-hour quota per token versus 1.5.16; the release notes don't mention it.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "published": "Sun, 29 Nov 2026 10:46:31 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Clouds Ship Runtimes for Long-Running Agents",
+      "slug": "clouds-ship-agent-runtimes",
+      "summary": "Cloud vendors turned the agent runtime into a managed product: hours-long sessions, resumable microVMs, a browser engine and a shared context graph.",
+      "articles": [
+        {
+          "title": "New ways to build with Claude on AWS",
+          "summary": "Claude Managed Agents for Amazon Bedrock runs agents that work for hours with AWS operating the service, and Claude via AWS AI Factories runs in a customer's own data center.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+          "published": "2026-12-02T12:00:00+00:00"
+        },
+        {
+          "title": "DigitalOcean MicroVMs go generally available for agent workloads",
+          "summary": "DigitalOcean MicroVMs are generally available: isolated VMs for agents that pause and resume without idle compute charges.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 03 Dec 2026 13:00:00 GMT"
+        },
+        {
+          "title": "Cloudflare open-sources its Kitesurf browser engine for AI agents",
+          "summary": "Kitesurf is now Apache 2.0: a Chromium alternative for agents that runs on Workers, speaks the Chrome DevTools Protocol and runs locally with Wrangler.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 02 Dec 2026 09:25:00 GMT"
+        },
+        {
+          "title": "AWS Context goes generally available with free shared graphs for business agents",
+          "summary": "AWS Context builds a shared graph of an organization's data, terms and rules that agents query; graphs for eligible first-party AWS data services carry no extra charge.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 02 Dec 2026 18:14:00 GMT"
+        },
+        {
+          "title": "NVIDIA and AWS bring Vera Rubin to general availability on Amazon EC2",
+          "summary": "EC2 P7 UltraServers and instances on NVIDIA Vera Rubin, including NVL72 systems, are generally available for training, inference and agent workloads.",
+          "source": "nvidia_blog",
+          "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+          "published": "Tue, 01 Dec 2026 18:00:22 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Evals Check What Agents Did, Not What They Said",
+      "slug": "evals-check-what-agents-did",
+      "summary": "New measurements stopped trusting the single headline number: retries, self-reports and pass rates each hid a different failure.",
+      "articles": [
+        {
+          "title": "I analyzed 2,520 agent runs for what agents said vs. did",
+          "summary": "Across 2,520 coding-agent runs with 841 notable events, the final message clearly disclosed 64 (about 7.6%), left out 219 (about 26%) and contradicted 11.",
+          "source": "hackernews_ai",
+          "url": "https://getbelay.dev/blog/said-vs-did/",
+          "published": "Fri, 04 Dec 2026 10:22:24 +0000"
+        },
+        {
+          "title": "One attempt isn't enough: letting coding agents try again changes the leaderboard",
+          "summary": "Databricks argues single-attempt scores misrank coding agents, because allowing retries reorders the leaderboard.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+          "published": "Thu, 03 Dec 2026 14:00:00 GMT"
+        },
+        {
+          "title": "Agent memory experiment: 0/20 with a search tool, 20/20 after one prompt line",
+          "summary": "In 120 coding-agent sessions, the agent followed a recorded team decision in 77 of 77 runs where the record reached it and 0 of 23 where it did not; every failure was a delivery failure.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/hitl-systems/agent-memory-experiment",
+          "published": "Fri, 04 Dec 2026 18:20:10 +0000"
+        },
+        {
+          "title": "Beyond pass rate: scoring AI test automation on reliability, perception and intent",
+          "summary": "In a comparison of seven AI testing systems, Kane and Momentic scored nearly the same overall, yet Kane passed a broken flow in 9 of 50 scenarios and Momentic in 5.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/articles/scoring-ai-test-automation/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 03 Dec 2026 09:00:00 GMT"
+        },
+        {
+          "title": "Finding logic bugs without general-purpose bug oracles",
+          "summary": "Anthropic tested LLM methods on 21 historical logic bugs and found simple agentic code review worked best, then found new bugs in Caliptra, macOS, eBPF and rustc.",
+          "source": "anthropic_research",
+          "url": "https://www.anthropic.com/research/finding-logic-bugs",
+          "published": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "title": "Inside Artificial Analysis v5: how the AI leaderboard got rebuilt",
+          "summary": "The Artificial Analysis cofounders discuss rebuilding the leaderboard once labs train against the same public tests.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+          "published": "Fri, 04 Dec 2026 18:24:42 GMT"
+        }
+      ]
+    }
+  ]
+}
