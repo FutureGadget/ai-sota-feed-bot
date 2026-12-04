@@ -837,10 +837,20 @@ def strict_ports(
 # --------------------------------------------------------------------------- #
 
 
-def discovery_queries(cfg: dict[str, Any], family_names: Iterable[str] = ()) -> list[tuple[str, str]]:
+def discovery_queries(
+    cfg: dict[str, Any], family_names: Iterable[str] = (), now: datetime | None = None
+) -> list[tuple[str, str]]:
     """``(channel, query)`` pairs. Every channel is best-effort recall."""
     discovery = cfg.get("discovery") or {}
     queries: list[tuple[str, str]] = []
+
+    launch = discovery.get("launch") or {}
+    if now is not None and launch.get("bands"):
+        # The detector's own age window: a repo older than that cannot be a launch.
+        max_age = int((cfg.get("launches") or {}).get("max_age_days", 14))
+        since = (now.date() - timedelta(days=max_age)).isoformat()
+        for band in launch["bands"]:
+            queries.append(("launch", f"created:>{since} {band}"))
 
     momentum = discovery.get("momentum") or {}
     since = momentum.get("created_after")
@@ -858,27 +868,80 @@ def discovery_queries(cfg: dict[str, Any], family_names: Iterable[str] = ()) -> 
     return queries
 
 
+def stars_per_day(stars: int, created_at: str | None, now: datetime) -> float:
+    """Average stars a day since creation; a repo starts at zero stars.
+
+    Age is floored at one day so a repo created an hour ago is not scored as
+    if it gained its stars in an hour.
+    """
+    created = parse_dt(created_at)
+    if not created:
+        return 0.0
+    age_days = max((now - created).total_seconds() / 86400.0, 1.0)
+    return float(stars or 0) / age_days
+
+
+def launch_candidates(
+    items: Iterable[dict[str, Any]], cfg: dict[str, Any], now: datetime
+) -> list[dict[str, Any]]:
+    """The launch channel's candidates: young repos with a launch's stars.
+
+    The search cannot ask for SKILL.md, so most results are not skill repos and
+    each candidate costs a tree request. Every repo past the detector's star
+    floor is a candidate, because the measured miss was a 35-a-day repo with
+    hundreds of faster non-skill repos ahead of it. ``max_candidates`` is a
+    runaway guard that keeps the fastest.
+    """
+    launch = (cfg.get("discovery") or {}).get("launch") or {}
+    min_stars = int((cfg.get("launches") or {}).get("min_stars", 150))
+    unique: dict[str, dict[str, Any]] = {}
+    for item in items:
+        name = item.get("full_name")
+        if not name or item.get("fork") or item.get("archived"):
+            continue
+        if int(item.get("stargazers_count") or 0) < min_stars:
+            continue
+        unique[name] = item
+    ranked = sorted(
+        unique.values(),
+        key=lambda item: (-stars_per_day(item.get("stargazers_count") or 0, item.get("created_at"), now),
+                          item["full_name"]),
+    )
+    return ranked[: int(launch.get("max_candidates", 1500))]
+
+
 def candidate_pool(
-    client: GitHubClient, cfg: dict[str, Any], family_names: Iterable[str] = ()
-) -> dict[str, set[str]]:
+    client: GitHubClient, cfg: dict[str, Any], family_names: Iterable[str] = (),
+    now: datetime | None = None,
+) -> dict[str, dict[str, Any]]:
     discovery = cfg.get("discovery") or {}
     pages = {
         "momentum": int((discovery.get("momentum") or {}).get("max_pages_per_band", 10)),
         "topic": int(discovery.get("max_pages_per_topic", 3)),
         "family": int((discovery.get("family") or {}).get("max_pages", 3)),
+        "launch": int((discovery.get("launch") or {}).get("max_pages_per_band", 10)),
     }
     pool: dict[str, dict[str, Any]] = {}
 
-    def add(name: str, channel: str, stars: int = 0) -> None:
+    def add(name: str, channel: str, stars: int = 0) -> dict[str, Any]:
         entry = pool.setdefault(name, {"channels": set(), "stars": 0})
         entry["channels"].add(channel)
         entry["stars"] = max(entry["stars"], int(stars or 0))
+        return entry
 
-    for channel, query in discovery_queries(cfg, family_names):
-        for item in client.search_repos(query, max_pages=pages.get(channel, 3)):
+    launch_items: list[dict[str, Any]] = []
+    for channel, query in discovery_queries(cfg, family_names, now=now):
+        items = client.search_repos(query, max_pages=pages.get(channel, 3))
+        if channel == "launch":
+            launch_items.extend(items)
+            continue
+        for item in items:
             name = item.get("full_name")
             if name:
                 add(name, channel, item.get("stargazers_count") or 0)
+    if now is not None:
+        for item in launch_candidates(launch_items, cfg, now):
+            add(item["full_name"], "launch", item.get("stargazers_count") or 0)["item"] = item
     for seed in discovery.get("seed_repos") or []:
         add(seed, "seed")
     return pool
@@ -986,12 +1049,21 @@ def collect(cfg: dict[str, Any], client: GitHubClient, limit: int | None = None,
     same_schema = previous.get("schema_version") == SCHEMA_VERSION
     history = read_json(HISTORY_DIR / f"{today}.json", {}) or {}
 
-    pool = candidate_pool(client, cfg, family_names=previous.get("family_names") or [])
+    pool = candidate_pool(client, cfg, family_names=previous.get("family_names") or [], now=now)
     max_repos = int((cfg.get("discovery") or {}).get("max_repos_per_run", 1200))
+    # Launch-only candidates are budgeted by discovery.launch.max_candidates,
+    # not by the census cap: at the census's star-sorted cut a young repo
+    # would always lose its slot, and taking slots would evict census repos.
+    launch_only = sorted(name for name in pool if pool[name]["channels"] == {"launch"})
     # Multi-channel repos first: those are the ones two independent sweeps agree on.
     ordered = sorted(
-        pool, key=lambda name: (-len(pool[name]["channels"]), -pool[name]["stars"], name)
-    )[: limit or max_repos]
+        (name for name in pool if pool[name]["channels"] != {"launch"}),
+        key=lambda name: (-len(pool[name]["channels"]), -pool[name]["stars"], name),
+    )[: limit or max_repos] + launch_only[: limit or len(launch_only)]
+    # Launch candidates already checked and found to carry no SKILL.md, keyed
+    # to their pushed_at: an unchanged repo is not fetched again.
+    checked = read_json(DATA_DIR / "launch_checked.json", {}) or {}
+    checked_now: dict[str, str] = {}
 
     filters = cfg.get("filters") or {}
     max_skills = int((cfg.get("discovery") or {}).get("max_skills_per_repo", 400))
@@ -1000,7 +1072,17 @@ def collect(cfg: dict[str, Any], client: GitHubClient, limit: int | None = None,
 
     for index, full_name in enumerate(ordered, 1):
         cached = previous_repos.get(full_name) or {}
-        meta = client.repo(full_name)
+        entry = pool.get(full_name) or {}
+        is_launch_only = entry.get("channels") == {"launch"}
+        if is_launch_only and not cached:
+            pushed_at = str(entry["item"].get("pushed_at") or "")
+            if pushed_at and checked.get(full_name) == pushed_at:
+                checked_now[full_name] = pushed_at
+                skipped["launch_unchanged"] += 1
+                continue
+        # The search result carries every field normalize_repo reads, so a
+        # launch candidate costs one tree request, not two.
+        meta = entry["item"] if is_launch_only else client.repo(full_name)
         if meta is None:
             skipped["unavailable"] += 1
             if cached:
@@ -1022,7 +1104,10 @@ def collect(cfg: dict[str, Any], client: GitHubClient, limit: int | None = None,
         record["discovered_via"] = sorted(
             set(cached.get("discovered_via") or []) | set((pool.get(full_name) or {}).get("channels") or [])
         )
-        tree = client.tree(full_name, record.get("default_branch"), conditional=same_schema)
+        # launch_checked.json is the launch channel's change check; an ETag per
+        # candidate would only grow the unpruned ETag file by a thousand a run.
+        tree = client.tree(full_name, record.get("default_branch"),
+                           conditional=same_schema and not is_launch_only)
         if tree is not None:
             skills, inventory = inventory_from_tree(
                 tree, full_name, max_skills,
@@ -1039,10 +1124,20 @@ def collect(cfg: dict[str, Any], client: GitHubClient, limit: int | None = None,
             record["layouts"] = cached.get("layouts") or []
             record["truncated"] = cached.get("truncated", False)
             record["inventory_at"] = cached.get("inventory_at", today)
+        if is_launch_only and not record.get("unique_skills"):
+            # Most launch candidates are ordinary new repos; they stay out of
+            # the census. A failed tree request is not a check.
+            if tree is not None and record.get("pushed_at"):
+                checked_now[full_name] = record["pushed_at"]
+            skipped["launch_no_skills"] += 1
+            continue
         repos[full_name] = record
 
         if index % 50 == 0:
             print(f"skills_collect_progress repos={index} total={len(ordered)}")
+
+    # Only this run's candidates are kept, so the file never outgrows the window.
+    write_json(DATA_DIR / "launch_checked.json", dict(sorted(checked_now.items())))
 
     families = rebuild_artifacts(repos, cfg, now=now, history=history)
     skills = [dict(skill, repo=name, repo_id=repos[name].get("id"))
@@ -1569,6 +1664,159 @@ def rank_board(repo_artifacts: dict[str, Any], cfg: dict[str, Any], now: datetim
     return board
 
 
+# --------------------------------------------------------------------------- #
+# launches
+# --------------------------------------------------------------------------- #
+
+
+LAUNCHES_SCHEMA_VERSION = 1
+
+
+def load_history_window(now: datetime, days: int) -> dict[str, Any]:
+    """``{date: snapshot}`` for the trailing ``days``."""
+    cutoff = (now.date() - timedelta(days=days)).isoformat()
+    today = now.date().isoformat()
+    try:
+        paths = sorted(HISTORY_DIR.glob("*.json"))
+    except OSError:
+        return {}
+    return {path.stem: read_json(path, {}) or {} for path in paths if cutoff <= path.stem <= today}
+
+
+def recent_stars_per_day(history: dict[str, Any], full_name: str, stars: int, now: datetime) -> float | None:
+    """Stars a day since the oldest snapshot in ``history`` that has the repo.
+
+    A project that ships a SKILL.md weeks after it was created has a low
+    lifetime average even while it rises fast, so the census's own recent
+    snapshots count too.
+    """
+    for day in sorted(history):
+        snapshot = (history[day] or {}).get(full_name)
+        if not snapshot:
+            continue
+        elapsed = (now - datetime.fromisoformat(day).replace(tzinfo=timezone.utc)).total_seconds() / 86400.0
+        if elapsed < 1.0:
+            return None
+        return (float(stars or 0) - float(snapshot.get("stars", 0))) / elapsed
+    return None
+
+
+def repo_capability(repo: dict[str, Any], cfg: dict[str, Any]) -> tuple[str | None, str]:
+    """One capability for a repo: its skills' most common, else its description."""
+    capabilities_cfg = cfg.get("capabilities") or {}
+    counts = Counter(skill.get("capability") for skill in repo.get("skills") or [] if skill.get("capability"))
+    if counts:
+        slug = max(counts, key=lambda key: (counts[key], capability_weight(cfg, key), key))
+    else:
+        slug, _ = classify_capability(
+            repo.get("full_name", "").rsplit("/", 1)[-1],
+            repo.get("description", ""),
+            capabilities_cfg.get("taxonomy") or [],
+            capabilities_cfg.get("harness_tokens") or [],
+        )
+    return slug, lens_tier(capability_weight(cfg, slug), capabilities_cfg.get("lens") or {})
+
+
+def launch_record(
+    repo: dict[str, Any], cfg: dict[str, Any], now: datetime, history: dict[str, Any]
+) -> dict[str, Any] | None:
+    """The launch a repo is flagged as now, or None if it does not qualify.
+
+    Both floors must hold: stars alone would flag a two-week-old repo that crept
+    up, and velocity alone would flag a day-old repo with a handful of stars.
+    """
+    launch = cfg.get("launches") or {}
+    created = parse_dt(repo.get("created_at"))
+    if not created or not repo.get("unique_skills"):
+        return None
+    age_days = (now - created).total_seconds() / 86400.0
+    if age_days > float(launch.get("max_age_days", 14)):
+        return None
+    stars = int(repo.get("stars") or 0)
+    if stars < int(launch.get("min_stars", 150)):
+        return None
+    recent = recent_stars_per_day(history, repo["full_name"], stars, now)
+    velocity_per_day = max(stars_per_day(stars, repo.get("created_at"), now), recent or 0.0)
+    if velocity_per_day < float(launch.get("min_stars_per_day", 20)):
+        return None
+    capability, lens = repo_capability(repo, cfg)
+    if capability and lens == "off":
+        # The board's audience gate. An unclassified repo is left to the judge.
+        return None
+    names = sorted({str(skill.get("name") or "") for skill in repo.get("skills") or []} - {""})
+    return {
+        "full_name": repo["full_name"],
+        "id": repo.get("id"),
+        "url": f"https://github.com/{repo['full_name']}",
+        "description": repo.get("description") or "",
+        "created_at": repo.get("created_at"),
+        "first_seen": repo.get("first_seen"),
+        "detected_at": now.isoformat(),
+        "stars": stars,
+        "forks": int(repo.get("forks") or 0),
+        "age_days": round(age_days, 1),
+        "stars_per_day": round(velocity_per_day, 1),
+        "license": repo.get("license"),
+        "skill_count": len(names),
+        "skills": names[: int(launch.get("max_skill_names", 12))],
+        "capability": capability,
+        "lens": lens,
+    }
+
+
+def detect_launches(
+    repos: dict[str, dict[str, Any]],
+    cfg: dict[str, Any],
+    now: datetime,
+    previous: dict[str, Any] | None = None,
+    history: dict[str, Any] | None = None,
+) -> tuple[dict[str, Any], list[str]]:
+    """Return ``(launches payload, newly flagged names)``.
+
+    Append-only: a flagged repo is never re-flagged or rewritten, so the feed
+    item built from it stays one stable card. Retention outlives the age window,
+    so a pruned launch is too old to qualify again.
+    """
+    launch = cfg.get("launches") or {}
+    retention_days = max(int(launch.get("retention_days", 90)), int(launch.get("max_age_days", 14)) + 1)
+    cutoff = (now - timedelta(days=retention_days)).isoformat()
+    kept = {
+        name: record
+        for name, record in ((previous or {}).get("launches") or {}).items()
+        if str(record.get("detected_at") or "") >= cutoff
+    }
+    # A renamed repo keeps its id, so it is not a second launch.
+    flagged_ids = {record.get("id") for record in kept.values() if record.get("id") is not None}
+    added: list[str] = []
+    for name in sorted(repos):
+        repo = repos[name]
+        if name in kept or (repo.get("id") is not None and repo.get("id") in flagged_ids):
+            continue
+        record = launch_record(repo, cfg, now, history or {})
+        if record:
+            kept[name] = record
+            added.append(name)
+    payload = {
+        "schema_version": LAUNCHES_SCHEMA_VERSION,
+        "generated_at": now.isoformat(),
+        "launches": dict(sorted(kept.items(), key=lambda item: (item[1]["detected_at"], item[0]))),
+    }
+    return payload, added
+
+
+def update_launches(repos: dict[str, dict[str, Any]], cfg: dict[str, Any],
+                    now: datetime | None = None) -> dict[str, Any]:
+    now = now or utc_now()
+    path = DATA_DIR / "launches.json"
+    window = int((cfg.get("launches") or {}).get("velocity_window_days", 7))
+    payload, added = detect_launches(
+        repos, cfg, now, previous=read_json(path, {}) or {}, history=load_history_window(now, window)
+    )
+    write_json(path, payload)
+    print(f"skills_launches_ok total={len(payload['launches'])} new={len(added)} names={','.join(added)}")
+    return payload
+
+
 def family_lens_tier(members: list[dict[str, Any]], cfg: dict[str, Any]) -> str:
     """Lens of a bundle, by share of its skills.
 
@@ -1666,26 +1914,31 @@ def main(argv: list[str] | None = None) -> int:
             print(f"skills_rebuild_ok repos={len(repos)} families={len(families)}")
         else:
             families = (read_json(DATA_DIR / "families.json", {}) or {}).get("families") or {}
-        rank_board(
-            {"repos": repos, "families": families},
-            cfg,
-            llm_assigner=None if args.skip_llm else openrouter_assigner(cfg),
-        )
+        board_and_launches(repos, families, cfg, skip_llm=args.skip_llm)
         return 0
 
     client = GitHubClient(token, cfg)
     collect(cfg, client, limit=args.limit)
     client.save_etags()
     if args.command == "run":
-        rank_board(
-            {
-                "repos": (read_json(DATA_DIR / "repos.json", {}) or {}).get("repos") or {},
-                "families": (read_json(DATA_DIR / "families.json", {}) or {}).get("families") or {},
-            },
+        board_and_launches(
+            (read_json(DATA_DIR / "repos.json", {}) or {}).get("repos") or {},
+            (read_json(DATA_DIR / "families.json", {}) or {}).get("families") or {},
             cfg,
-            llm_assigner=None if args.skip_llm else openrouter_assigner(cfg),
+            skip_llm=args.skip_llm,
         )
     return 0
+
+
+def board_and_launches(repos: dict[str, dict[str, Any]], families: dict[str, Any],
+                       cfg: dict[str, Any], skip_llm: bool = False) -> None:
+    # rank_board labels each skill's capability in place; launches read it.
+    rank_board(
+        {"repos": repos, "families": families},
+        cfg,
+        llm_assigner=None if skip_llm else openrouter_assigner(cfg),
+    )
+    update_launches(repos, cfg)
 
 
 if __name__ == "__main__":

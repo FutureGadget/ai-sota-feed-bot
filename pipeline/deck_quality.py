@@ -39,7 +39,7 @@ EXEMPT_CATEGORIES = {"release_note"}
 # first-party post in the research_watch slot is typed `research` and a title
 # containing "release" is typed `release`. The news decks decide by the
 # source's editorial role instead (config/editorial.yaml source_roles).
-NEWS_DECK_ROLES = frozenset({"first_party", "practitioner", "community", "search"})
+NEWS_DECK_ROLES = frozenset({"first_party", "practitioner", "community", "search", "launch"})
 NEWS_DECK_EXCLUDED_ROLES = frozenset({"research", "release", "aggregator"})
 NEWS_DECK_EXCLUDED_TYPES = frozenset({"video", "paper"})
 
@@ -116,8 +116,8 @@ def deck_admits(article: dict[str, Any], types: set[str] | None) -> bool:
 
     ``None`` takes everything. A non-news type in ``types`` (the weekly's
     research, release, paper) matches on the item's own type. The ``news``
-    type matches on role: first-party, practitioner, community and search
-    sources are in whatever slot type they landed in; research, release and
+    type matches on role: first-party, practitioner, community, search and
+    launch sources are in whatever slot type they landed in; research, release and
     aggregator roles and video/paper types are out. A source with no role is
     in only when it is typed ``news``.
     """

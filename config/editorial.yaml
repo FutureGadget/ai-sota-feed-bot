@@ -57,6 +57,14 @@ source_roles:
     - paperswithcode_latest
   community:
     - hackernews_ai
+  # New agent-skill repositories Skill Radar flagged (config/skills.yaml
+  # `launches`). Their own role, like opinions have their own caps: as
+  # community they shared Hacker News's daily quota, which HN alone fills
+  # (16 of 16 on 2026-12-03), and the weekly bundle excludes community pool
+  # rows. A first-party post on the same repository still wins the story
+  # cluster.
+  launch:
+    - skill_radar_launches
   search:
     - search_agent_engineering_news
     - search_llm_ops_news
@@ -95,6 +103,7 @@ caps:
   # two in all (role_totals), and the rest under the fold and in the
   # Opinions tab.
   opinion: 1
+  launch: 2
   default: 3
 
 # Cross-source totals for the API's accumulated pool. Per-source caps alone
@@ -112,6 +121,8 @@ role_totals:
   release: 6
   research: 6
   opinion: 2
+  # The skill_launches ranking lane's max_items.
+  launch: 2
 
 # Spread repeated sources through the served Brief. Within the cap-compliant
 # cards, the k-th card already placed from one source ranks at
@@ -430,6 +441,7 @@ seen:
     search: 3
     release: 8
     research: 8
+    launch: 6
     default: 6
   # Corporate newsroom posts are first-party but not engineering. Give them a
   # short run so one policy/partnership item cannot hold a seat for days.

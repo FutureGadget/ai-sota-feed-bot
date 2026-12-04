@@ -89,6 +89,30 @@ opinion on the next build that sees its pool row. Run snapshots written
 before the change keep `type: news`, so a calendar range that reaches back
 before it shows those posts under News.
 
+### Skill launches
+
+A new agent-skill repository that Skill Radar flags as a launch (young, with
+`SKILL.md` files, gaining stars fast; `launches` in `config/skills.yaml`) is a
+feed item from the `skill_radar_launches` source, bylined "Skill Radar
+launches". The collector reads `data/skills/launches.json` and never calls
+GitHub for it.
+
+- **Item.** One per launch, for 7 days after the radar flagged it. The URL is
+  the GitHub repository, the title is the repository name and the first
+  sentence of its description, and the summary carries the description, star
+  facts, skill names, capability and license. The item is dated when the radar
+  flagged it, not when the repository was created.
+- **Type and lane.** Always `news`, never `release`, so the Brief keeps it: the
+  `skill_launches` ranking lane types every item `news` whatever its title
+  says. The lane holds 2, judge-gated, with a `pool_reserve` that covers the
+  whole 7-day lookback.
+- **Judge and admission.** The judge reads the repository page; its README
+  clears the 300-character evidence floor. The source has its own `launch`
+  role (`config/editorial.yaml`): two above the fold (`caps.launch`,
+  `role_totals.launch`), six admissions a day (`quotas.roles.launch` in
+  `config/brief.yaml`), and the daily recap's news deck takes it. It is not
+  `community` because Hacker News alone fills the community quota.
+
 ## Card summaries
 
 The line under a card's headline is `summary_1line`. Collectors often hand the

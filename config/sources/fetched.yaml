@@ -265,6 +265,17 @@ sources:
     display_name: "MiniMax on Hugging Face"
     type: hf_org_models
     org: MiniMaxAI
+  # New agent-skill repositories that Skill Radar flags as launches: young,
+  # with SKILL.md files, and gaining stars fast (config/skills.yaml
+  # `launches`). Reads data/skills/launches.json, which skills-refresh.yml
+  # writes every 6h; the collector never calls GitHub for it. One item per
+  # launch, dated when the radar flagged it. The judge reads the repository
+  # page, whose README clears the evidence floor.
+  - name: skill_radar_launches
+    display_name: "Skill Radar launches"
+    type: skill_launches
+    lookback_days: 7
+    fetch_content: true
   - name: arxiv_cn_open_weight_reports
     display_name: "arXiv CN Open-Weight Reports"
     type: arxiv_api

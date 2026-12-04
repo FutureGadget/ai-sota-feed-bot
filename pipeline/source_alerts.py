@@ -27,8 +27,10 @@ REPEAT_ALERT_COOLDOWN_HOURS = 12
 # breaker: claude_blog collected 0 items for two months after the blog moved.
 ZERO_YIELD_HOURS = 72
 # X accounts often go a week or two without posting, and an x_watch source
-# only reads the last few days of posts, so quiet is normal there.
-ZERO_YIELD_HOURS_BY_TYPE = {"x_watch": 24 * 14}
+# only reads the last few days of posts, so quiet is normal there. A Skill
+# Radar launch stays an item for a week, so two empty weeks mean the radar or
+# its thresholds broke, not a quiet ecosystem.
+ZERO_YIELD_HOURS_BY_TYPE = {"x_watch": 24 * 14, "skill_launches": 24 * 14}
 # The x-watch routine runs in the owner's Chrome several times a day and
 # writes one file per UTC day with new posts. When it stops, every X account
 # goes quiet at once, so the routine gets its own, shorter check.

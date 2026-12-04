@@ -51,6 +51,7 @@ judge_gate:
   slot_overrides:
     video_watch: true
     practitioner_posts: true
+    skill_launches: true
 
 slots:
   frontier_official:
@@ -178,6 +179,22 @@ slots:
     freshness_hours: 72
     blend: {alpha: 0.85, beta: 0.15}
 
+  skill_launches:
+    # New agent-skill repositories Skill Radar flagged as launches
+    # (config/sources/fetched.yaml skill_radar_launches). Its own small lane:
+    # a release lane would type it a release note, which the Brief excludes,
+    # and practitioner_analysis would make it compete with 19 blogs for one
+    # headroom seat. pool_reserve covers the source's 7-day lookback so every
+    # launch in it is judged, not only the newest, and the judge gate keeps a
+    # dropped launch from holding a seat.
+    sources: [skill_radar_launches]
+    min_items: 0
+    max_items: 2
+    max_per_source: 2
+    pool_reserve: 8
+    freshness_hours: 168
+    blend: {alpha: 0.85, beta: 0.15}
+
   community_signal:
     # Hacker News is often the only source with same-day content on weekends
     # and holidays. max_per_source: 3 lets the edition carry the day's best HN
@@ -255,6 +272,7 @@ dynamic_slot_rerank:
     practitioner_analysis: 0.12
     video_watch: 0.00
     practitioner_posts: -0.05
+    skill_launches: -0.05
     community_signal: 0.00
     agent_tooling_releases: 0.05
     open_weight_releases: 0.08  # first-party open-weight model drops: slightly above tooling releases, well below frontier blogs
