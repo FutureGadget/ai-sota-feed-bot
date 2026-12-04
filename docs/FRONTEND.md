@@ -80,7 +80,7 @@ accent, Geist for text and headings, Geist Mono for ranks, scores, prices and
 dates, 1px lines, 8px controls, and a dark mode designed alongside light.
 
 - `web/site-chrome.css` owns the palette tokens (`--bg`, `--card`, `--border`,
-  `--line-strong`, `--separator` (inline "·" separators), `--accent`, `--muted`, `--fg`, `--signal`, `--warm`, the
+  `--line-strong`, `--separator` (inline "·" separators), `--accent`, `--on-accent` (text on an accent fill), `--muted`, `--fg`, `--signal`, `--warm`, the
   editorial washes such as `--brief-wash`) for light and dark, plus the type
   tokens `--font-display`, `--font-serif`, `--font-sans` (all Geist),
   `--font-mono` (Geist Mono, for data and labels) and `--font-code` (Geist
@@ -91,6 +91,14 @@ dates, 1px lines, 8px controls, and a dark mode designed alongside light.
   "Geist Mono Fallback" on Courier New, with `size-adjust` and ascent/descent
   overrides). Text keeps its width when the web font swaps in late, so lines
   don't rewrap. A new page needs the two preload tags (`WebFontLoadingTest`).
+- Text on an accent fill (a solid button, an active tab, the video play
+  button, the community "OP" tag) uses `--on-accent`: white in light, the
+  dark ink in dark, because white on the dark accent (`#ff6369`) measures
+  2.9:1. Never pair `background: var(--accent)` with a literal colour; the
+  test sweeps every page source for it. Tailwind's `--primary-foreground` is
+  `--on-accent` too.
+- Page-local text hues (the storyline `--t-*` tones) hold 4.5:1 on `--bg`,
+  `--card` and the wash in both themes (`BroadsheetThemeTest`).
 - Pages and `pipeline/render_static_pages.py` templates consume these tokens
   and never redefine them. Page-local tokens are fine for things that are not
   palette, such as storyline timeline hues (`--t-*`) or layout knobs.

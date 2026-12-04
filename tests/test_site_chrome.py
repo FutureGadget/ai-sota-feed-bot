@@ -227,7 +227,7 @@ class SiteChromeContractTest(unittest.TestCase):
     def test_updates_shell_does_not_load_editorial_styles_twice(self) -> None:
         html = (ROOT / "web" / "updates.html").read_text(encoding="utf-8")
         js = (ROOT / "web" / "nav-updates.js").read_text(encoding="utf-8")
-        self.assertIn('href="/editorial-updates.css?v=20261205-readable"', html)
+        self.assertIn('href="/editorial-updates.css?v=20261205-glitch"', html)
         self.assertIn("document.querySelector('link[href^=\"/editorial-updates.css\"]')", js)
 
     def test_dynamic_archive_surfaces_keep_visible_direction_controls(self) -> None:
@@ -436,7 +436,7 @@ THEMED_SOURCES = (
     "ui/site.css",
     "pipeline/render_static_pages.py",
 )
-SHARED_TOKENS = ("bg", "card", "border", "separator", "accent", "muted", "fg", "signal", "warm", "brief-wash", "brief-ink")
+SHARED_TOKENS = ("bg", "card", "border", "separator", "accent", "on-accent", "muted", "fg", "signal", "warm", "brief-wash", "brief-ink")
 
 
 def _theme_block(css: str, selector: str) -> dict[str, str]:
@@ -721,6 +721,51 @@ class BroadsheetThemeTest(unittest.TestCase):
                 for bg in ("bg", "card", "brief-wash"):
                     with self.subTest(theme=name, fg=fg, bg=bg):
                         self.assertGreaterEqual(_contrast(theme[fg], theme[bg]), 4.5)
+
+    def test_text_on_an_accent_fill_holds_contrast_in_both_themes(self) -> None:
+        for name, theme in (("light", self.light), ("dark", self.dark)):
+            with self.subTest(theme=name):
+                self.assertGreaterEqual(_contrast(theme["on-accent"], theme["accent"]), 4.5)
+
+    def test_accent_fills_set_their_text_with_on_accent(self) -> None:
+        # White on the dark accent (#ff6369) measures 2.9:1; a literal colour
+        # next to an accent fill is right in at most one theme.
+        rule = re.compile(r"\{([^{}]*)\}")
+        fill = re.compile(r"(?<![\w-])background(?:-color)?\s*:\s*var\(--accent\b")
+        text_color = re.compile(r"(?<![\w-])color\s*:\s*([^;}\n]+)")
+        sources = sorted(set(THEMED_SOURCES + TYPE_SOURCES))
+        checked = 0
+        for rel in sources:
+            for body in rule.findall((ROOT / rel).read_text(encoding="utf-8")):
+                if not fill.search(body):
+                    continue
+                for value in text_color.findall(body):
+                    checked += 1
+                    with self.subTest(source=rel, rule=" ".join(body.split())[:80]):
+                        self.assertEqual(value.strip(), "var(--on-accent)")
+        self.assertGreaterEqual(checked, 8, "the sweep found too few accent fills; the pattern drifted")
+        site_css = (ROOT / "ui" / "site.css").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"--primary-foreground:\s*([^;]+);", site_css), ["var(--on-accent)"])
+
+    def test_storyline_tone_text_holds_contrast_in_both_themes(self) -> None:
+        css = render.STORYLINE_ARC_CSS
+
+        def tones(selector: str) -> dict[str, str]:
+            body = css.split(selector + "{", 1)[1].split("}", 1)[0]
+            return dict(re.findall(r"--(t-[a-z]+):\s*(#[0-9a-f]{6})", body))
+
+        themes = {
+            "light": (tones(':root, html[data-theme="light"]'), self.light),
+            "dark": (tones('html[data-theme="dark"]'), self.dark),
+        }
+        for name, (tones, palette) in themes.items():
+            for tone in ("launch", "rising", "turn", "now", "resolved"):
+                for bg in ("bg", "card", "brief-wash"):
+                    with self.subTest(theme=name, tone=tone, bg=bg):
+                        self.assertGreaterEqual(_contrast(tones[f"t-{tone}"], palette[bg]), 4.5)
+        shell = (ROOT / "web" / "storyline.html").read_text(encoding="utf-8")
+        for line in re.findall(r"--t-launch:[^\n]+\n[^\n]+", css):
+            self.assertIn(line, shell, "web/storyline.html keeps the same tone hues")
 
     def test_separators_are_visible_and_quieter_than_text_in_both_themes(self) -> None:
         for name, theme in (("light", self.light), ("dark", self.dark)):

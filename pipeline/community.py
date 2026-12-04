@@ -574,7 +574,7 @@ THREAD_CSS = """\
     .thread-author { font-weight:600; color:var(--fg); }
     .thread-tag { margin-left:.15rem; font-weight:400; color:var(--muted); }
     .thread-flair { padding:0 .35rem; border:1px solid var(--border); border-radius:3px; font-size:.75rem; }
-    .thread-op { padding:0 .35rem; border-radius:3px; background:var(--accent); color:#fff; font-size:.75rem; font-weight:700; }
+    .thread-op { padding:0 .35rem; border-radius:3px; background:var(--accent); color:var(--on-accent); font-size:.75rem; font-weight:700; }
     .thread-score { font-family:var(--font-mono); font-size:.75rem; }
     .thread-post { padding:1rem 1.1rem .6rem; }
     .thread-post p, .thread-body p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); font-size:1rem; white-space:pre-line; }

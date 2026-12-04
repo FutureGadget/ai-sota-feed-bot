@@ -17,7 +17,7 @@ UI_SHELLS = (
     "models-compare.html", "subscribe.html",
 )
 UTILITY_SHELLS = ("subscribe.html",)  # pages whose markup uses utility classes
-UI_VERSION = "20261205-readable"
+UI_VERSION = "20261205-glitch"
 
 
 class UiLayerTest(unittest.TestCase):
