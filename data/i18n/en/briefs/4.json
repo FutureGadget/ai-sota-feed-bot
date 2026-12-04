@@ -44,6 +44,11 @@
   "brief_source": "afb805cc059dc088",
   "written_at": "2026-12-04T00:09:23.843727+00:00"
  },
+ "45c9394b2029548d": {
+  "brief": "The study asks whether a video language model can answer questions about object motion and interaction from object tokens alone. It builds two synthetic benchmarks with per-object masks, one on physical plausibility and one on causes, counterfactuals and counts, and trains Qwen3-VL-8B and InternVL3.5-8B with a single recipe while varying which tokens are visible. Object tokens alone fall short of full-token performance, but adding the tokens around each object closes the gap, because the vision encoder stores object information in neighboring tokens selected by position through direct attention. The authors then introduce HaloTok, which uses a small trained head to predict object locations, keeps those tokens with their halo, and drops other patches before the encoder. On both synthetic benchmarks and real Perception Test videos, HaloTok matches full-token performance for both models with no significant loss, using about half the tokens and training up to twice as fast.",
+  "brief_source": "e674b88cfcd5dad4",
+  "written_at": "2026-12-04T12:17:35.128040+00:00"
+ },
  "45df05ac1d4bb943": {
   "brief": "The method addresses a coupling problem in 4-bit weight quantization: changing a block scale shifts the rounding boundaries that determine the codes, and changing the codes shifts the best scale, so the two cannot be optimized separately and rounded afterward. CHALICE instead optimizes the full deployable configuration together, solving the global multiplier in closed form for each candidate and using an incremental verifier that scores moves at a cost tied to the move's support rather than the whole layer. Existing PTQ algorithms serve only as candidate generators, with CHALICE's criterion deciding which candidates are accepted. Across ten model and format blocks covering three Qwen and two Llama-3.1 models, perplexity stays within 0.09 of the strongest baseline in eight blocks, and the method leads the average in four blocks. On Qwen3.5-9B at NVFP4, an ablation reduces calibration layer loss from 3.82 to 3.13 and WikiText-2 perplexity from 9.28 to 8.81.",
   "brief_source": "82f15ab676f1eabf",
