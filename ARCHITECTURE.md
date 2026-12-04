@@ -48,7 +48,7 @@ Reader feedback loop (daily):
 
 ## Runtime
 - Scheduler: GitHub Actions —
-  - `feed-full-publish` (every two hours): runs `skills/ai-feed-digest-local/scripts/run_full.sh`
+  - `feed-full-publish` (every hour): runs `skills/ai-feed-digest-local/scripts/run_full.sh`
     end-to-end (collect -> single edition build -> stories/storylines/static
     pages -> prune -> commit/push)
   - `feed-ops-summary` (daily): operational health snapshot
