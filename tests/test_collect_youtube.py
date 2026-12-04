@@ -87,7 +87,7 @@ def _source(**overrides):
         "name": "test_channel",
         "type": "youtube_channel",
         "channel_id": "UC1234567890123456789012",
-        "publisher_name": "Test Channel",
+        "display_name": "Test Channel",
         "transcript_feed": "https://example.com/podcast.xml",
     }
     source.update(overrides)

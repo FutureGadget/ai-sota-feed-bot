@@ -112,6 +112,21 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertEqual(items[1]["published"], NOW.isoformat())
         self.assertEqual({i["type"] for i in items}, {"opinion"})
 
+    def test_byline_drops_the_symbols_pinned_to_an_x_name(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "mitsuhiko", "author": "Armin Ronacher ⇌", "url": "https://x.com/mitsuhiko/status/1",
+             "published": "2026-11-29T01:00:00Z", "text": "a post"},
+            {"handle": "mitsuhiko", "author": "\U0001f1f8\U0001f1ec swyx ✨️", "url": "https://x.com/mitsuhiko/status/2",
+             "published": "2026-11-29T02:00:00Z", "text": "another post"},
+            {"handle": "mitsuhiko", "author": "⇌", "url": "https://x.com/mitsuhiko/status/3",
+             "published": "2026-11-29T03:00:00Z", "text": "a third post"},
+        ])
+        items = collect.collect_from_x_watch({"handle": "mitsuhiko"}, NOW)
+        self.assertEqual(
+            [i["publisher_name"] for i in items],
+            ["Armin Ronacher (@mitsuhiko)", "swyx (@mitsuhiko)", "@mitsuhiko"],
+        )
+
     def test_split_links_and_mentions_are_rejoined_and_kept_out_of_the_title(self):
         _write_day(self.base, "2026-11-29", [
             {"handle": "HamelHusain", "author": "Hamel Husain", "url": "https://x.com/HamelHusain/status/7",

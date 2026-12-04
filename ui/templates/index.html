@@ -1408,7 +1408,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261204-home-simplify" />
+  <link rel="stylesheet" href="/front-page.css?v=20261204-card-selected" />
   <link rel="stylesheet" href="/watchlist.css?v=20261204-home-simplify" />
 </head>
 <body>
@@ -2840,56 +2840,9 @@
       return open;
     }
 
-    // Human display names for source slugs (config/sources.yaml). Raw ids
-    // like "infoq_ai_ml" in the byline read as scraper output, not curation.
-    const SOURCE_NAMES = {
-      arxiv_cs_ai: 'arXiv cs.AI',
-      arxiv_cs_lg: 'arXiv cs.LG',
-      arxiv_cs_cl: 'arXiv cs.CL',
-      arxiv_llm_reliability: 'arXiv LLM Reliability',
-      arxiv_agent_systems_research: 'arXiv Agent Systems',
-      arxiv_cn_open_weight_reports: 'arXiv CN Open-Weight Reports',
-      openreview_iclr_accepted: 'OpenReview ICLR',
-      paperswithcode_latest: 'Papers with Code',
-      openai_blog: 'OpenAI Blog',
-      anthropic_newsroom: 'Anthropic Newsroom',
-      anthropic_engineering: 'Anthropic Engineering',
-      anthropic_research: 'Anthropic Research',
-      huggingface_blog: 'Hugging Face Blog',
-      nvidia_blog: 'NVIDIA Blog',
-      google_ai_blog: 'Google AI Blog',
-      google_cloud_blog: 'Google Cloud Blog',
-      google_deepmind_blog: 'Google DeepMind Blog',
-      aws_ml_blog: 'AWS ML Blog',
-      github_blog_ai_ml: 'GitHub Blog',
-      hf_moonshotai_releases: 'Moonshot AI on Hugging Face',
-      hf_qwen_releases: 'Qwen on Hugging Face',
-      hf_zai_glm_releases: 'Z.ai GLM on Hugging Face',
-      hf_tencent_hunyuan_releases: 'Tencent Hunyuan on Hugging Face',
-      hf_minimax_releases: 'MiniMax on Hugging Face',
-      vllm_blog: 'vLLM Blog',
-      vllm_releases: 'vLLM Releases',
-      triton_releases: 'Triton Releases',
-      llamaindex_releases: 'LlamaIndex Releases',
-      langgraph_releases: 'LangGraph Releases',
-      openai_codex_releases: 'OpenAI Codex Releases',
-      claude_code_releases: 'Claude Code Releases',
-      claude_agent_sdk_python_releases: 'Claude Agent SDK Releases',
-      claude_blog: 'Claude Blog',
-      hackernews_ai: 'Hacker News AI',
-      infoq_ai_ml: 'InfoQ AI/ML',
-      simon_willison: 'Simon Willison',
-      addyosmani_blog: 'Addy Osmani',
-      philschmid: 'Philipp Schmid',
-      semianalysis: 'SemiAnalysis',
-      latent_space: 'Latent Space',
-      ai_native_dev: 'AI Native Dev',
-      lennys_podcast: "Lenny's Podcast",
-      langchain_blog: 'LangChain Blog',
-      search_agent_engineering_news: 'Agent Engineering News',
-      search_llm_ops_news: 'LLM Ops News',
-      search_cn_open_weight_labs: 'CN Open-Weight Lab coverage',
-    };
+    // Source slug -> display_name from config/sources/*.yaml, embedded by
+    // pipeline/render_home.py (the same names the static pages and email use).
+    const SOURCE_NAMES = {{var:source_names}};
     const SOURCE_ACRONYMS = new Set(['ai', 'ml', 'llm', 'aws', 'api', 'sdk', 'gpu']);
 
     // Storylines: cross-day threads built by pipeline/build_storylines.py and
@@ -3235,8 +3188,7 @@
       const s = String(slug || '').trim();
       if (!s) return t('source.unknown');
       if (SOURCE_NAMES[s]) return SOURCE_NAMES[s];
-      if (s.startsWith('x_')) return `@${s.slice(2)}`;
-      // Unknown slug: best-effort prettify so new sources degrade gracefully.
+      // A slug no longer in the registry (a removed source in old data).
       return s.split(/[_\s]+/)
         .filter(Boolean)
         .map((w) => SOURCE_ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1))
@@ -3339,16 +3291,11 @@
 
     // Card byline: Google News items should name the real outlet, not the
     // aggregator or the raw feed slug. New items carry captured publisher
-    // fields; older ones degrade to the friendly search-feed label.
+    // fields; older ones degrade to the search feed's display name.
     function cardSourceLabel(it) {
       if (isOpinionItem(it)) return opinionAuthor(it).name;
       const pub = String(it?.publisher_name || '').trim() || String(it?.publisher_domain || '').trim();
-      if (pub) return pub;
-      if (isNewsGoogleHost(itemUrlHost(it?.url))) {
-        const slug = String(it?.source || '');
-        return SOURCE_NAMES[slug] || sourceDisplayName(slug);
-      }
-      return sourceDisplayName(it?.source);
+      return pub || sourceDisplayName(it?.source);
     }
 
     // Older run snapshots still carry the generic heuristic placeholder;
@@ -3362,14 +3309,18 @@
       return why;
     }
 
+    // One literal per slot in config/ranking.yaml; a test keeps the keys equal.
     const SLOT_LABELS = {
       frontier_official: t('slot.frontier_official'),
+      frontier_corporate: t('slot.frontier_corporate'),
       agent_tooling_releases: t('slot.agent_tooling_releases'),
       infra_runtime_releases: t('slot.infra_runtime_releases'),
       open_weight_releases: t('slot.open_weight_releases'),
       vendor_general_updates: t('slot.vendor_general_updates'),
       cloud_platform_updates: t('slot.cloud_platform_updates'),
       practitioner_analysis: t('slot.practitioner_analysis'),
+      video_watch: t('slot.video_watch'),
+      practitioner_posts: t('slot.practitioner_posts'),
       community_signal: t('slot.community_signal'),
       research_watch: t('slot.research_watch'),
       overflow: t('slot.overflow'),
@@ -3404,7 +3355,7 @@
         .slice(0, 2)
         .join(' + ');
       if (topics) parts.push(t('ranked.topics', { topics }));
-      if (it.slot) parts.push(SLOT_LABELS[it.slot] || String(it.slot).replace(/_/g, ' '));
+      if (SLOT_LABELS[it.slot]) parts.push(SLOT_LABELS[it.slot]);
       if (it.time_decay_factor != null && String(it.time_decay_factor).trim() !== '') {
         const decay = Number(it.time_decay_factor);
         if (Number.isFinite(decay)) parts.push(t('ranked.fresh', { value: decay.toFixed(2) }));
