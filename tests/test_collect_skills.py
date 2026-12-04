@@ -583,10 +583,234 @@ def test_percentile_map_gives_ties_the_same_rank():
     assert result["a"] < result["d"]
 
 
+# --------------------------------------------------------------------------- #
+# launches: discovery channel and detection
+# --------------------------------------------------------------------------- #
+
+
+def _search_item(name, stars, age_days, fork=False, archived=False):
+    return {
+        "id": abs(hash(name)) % 10**8,
+        "full_name": name,
+        "owner": {"login": name.split("/")[0]},
+        "description": f"{name} does a thing",
+        "stargazers_count": stars,
+        "forks_count": 3,
+        "created_at": (NOW - timedelta(days=age_days)).isoformat(),
+        "pushed_at": NOW.isoformat(),
+        "archived": archived,
+        "fork": fork,
+        "license": {"spdx_id": "MIT"},
+        "topics": [],
+        "default_branch": "main",
+    }
+
+
+class FakeGitHub:
+    """Serves search results, repo metadata and trees; counts every call."""
+
+    def __init__(self, search=None, repos=None, trees=None):
+        self.search = search or {}
+        self.repos = repos or {}
+        self.trees = trees or {}
+        self.calls = []
+        self.requests_made = 0
+        self.not_modified = 0
+
+    def search_repos(self, query, max_pages=3, per_page=100):
+        self.calls.append(("search", query, max_pages))
+        return [item for prefix, items in self.search.items() if query.startswith(prefix) for item in items]
+
+    def repo(self, full_name):
+        self.calls.append(("repo", full_name))
+        return self.repos.get(full_name)
+
+    def tree(self, full_name, branch, conditional=True):
+        self.calls.append(("tree", full_name))
+        return self.trees.get(full_name, [])
+
+
+def _launch_cfg(**launches):
+    cfg = cs.load_config()
+    cfg["discovery"] = {
+        **cfg["discovery"], "momentum": {}, "topics": [], "seed_repos": [],
+        "launch": {**cfg["discovery"]["launch"], "max_candidates": 10},
+    }
+    cfg["launches"] = {**cfg["launches"], **launches}
+    return cfg
+
+
+def test_launch_queries_cover_the_detector_age_window_in_bands():
+    cfg = cs.load_config()
+    queries = [query for channel, query in cs.discovery_queries(cfg, now=NOW) if channel == "launch"]
+    since = (NOW.date() - timedelta(days=cfg["launches"]["max_age_days"])).isoformat()
+    assert queries == [f"created:>{since} {band}" for band in cfg["discovery"]["launch"]["bands"]]
+    assert not [c for c, _ in cs.discovery_queries(cfg) if c == "launch"], "no clock, no dated query"
+
+
+def test_launch_bands_start_at_the_detector_star_floor():
+    cfg = cs.load_config()
+    bands = cfg["discovery"]["launch"]["bands"]
+    assert bands[0].startswith(f"stars:{cfg['launches']['min_stars']}.."), "a repo the detector could flag is never unsearched"
+    assert bands[-1].startswith("stars:>="), "the top band must be open-ended"
+
+
+def test_launch_channel_checks_every_young_repo_past_the_star_floor():
+    cfg = _launch_cfg(min_stars=150)
+    items = [
+        _search_item("slow/old", stars=300, age_days=13),       # 23 a day
+        _search_item("fast/new", stars=200, age_days=1),        # 200 a day
+        _search_item("mid/new", stars=160, age_days=2),         # 80 a day
+        _search_item("tiny/new", stars=100, age_days=0.2),      # under the star floor
+        _search_item("fork/new", stars=900, age_days=1, fork=True),
+    ]
+    picked = [item["full_name"] for item in cs.launch_candidates(items, cfg, NOW)]
+    assert picked == ["fast/new", "mid/new", "slow/old"], "a slow riser is a candidate too"
+    cfg["discovery"]["launch"]["max_candidates"] = 2
+    picked = [item["full_name"] for item in cs.launch_candidates(items, cfg, NOW)]
+    assert picked == ["fast/new", "mid/new"], "the runaway guard keeps the fastest"
+
+    client = FakeGitHub(search={"created:>": items})
+    pool = cs.candidate_pool(client, cfg, now=NOW)
+    assert set(pool) == {"fast/new", "mid/new"}
+    assert all(entry["channels"] == {"launch"} and entry["item"] for entry in pool.values())
+    assert client.calls == [
+        ("search", query, cfg["discovery"]["launch"]["max_pages_per_band"])
+        for _, query in cs.discovery_queries(cfg, now=NOW)
+    ], "discovery is one search per band and no per-repo call"
+
+
+class LaunchCollectTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self._tmp.name)
+        (self.dir / "history").mkdir()
+        self._previous = (cs.DATA_DIR, cs.HISTORY_DIR)
+        cs.DATA_DIR, cs.HISTORY_DIR = self.dir, self.dir / "history"
+
+    def tearDown(self) -> None:
+        cs.DATA_DIR, cs.HISTORY_DIR = self._previous
+        self._tmp.cleanup()
+
+    def test_launch_candidates_cost_one_tree_call_and_only_skill_repos_are_kept(self) -> None:
+        items = [_search_item("skill/new", stars=400, age_days=2), _search_item("app/new", stars=500, age_days=2)]
+        client = FakeGitHub(
+            search={"created:>": items},
+            trees={"skill/new": [{"path": "skills/train-bot/SKILL.md", "sha": "1"}],
+                   "app/new": [{"path": "README.md", "sha": "2"}]},
+        )
+        out = cs.collect(_launch_cfg(), client, now=NOW)
+        assert set(out["repos"]) == {"skill/new"}, "a new repo without SKILL.md is not census data"
+        assert not [call for call in client.calls if call[0] == "repo"], "the search item is the metadata"
+        assert out["repos"]["skill/new"]["discovered_via"] == ["launch"]
+        assert out["repos"]["skill/new"]["skills"] == [{"name": "train-bot", "copies": 1}]
+
+    def test_launch_candidates_neither_lose_to_nor_evict_the_census(self) -> None:
+        cfg = _launch_cfg()
+        cfg["discovery"]["max_repos_per_run"] = 2
+        cfg["discovery"]["seed_repos"] = ["big/a", "big/b"]
+        items = [_search_item("skill/new", stars=400, age_days=2)]
+        client = FakeGitHub(
+            search={"created:>": items},
+            repos={name: _search_item(name, stars=50000, age_days=400) for name in ("big/a", "big/b")},
+            trees={name: [{"path": "skills/x/SKILL.md", "sha": "1"}] for name in ("skill/new", "big/a", "big/b")},
+        )
+        out = cs.collect(cfg, client, now=NOW)
+        assert set(out["repos"]) == {"big/a", "big/b", "skill/new"}
+
+    def test_an_unchanged_non_skill_candidate_is_not_fetched_again(self) -> None:
+        cfg = _launch_cfg()
+        app = _search_item("app/new", stars=500, age_days=2)
+        client = FakeGitHub(search={"created:>": [app]}, trees={"app/new": [{"path": "README.md", "sha": "2"}]})
+        cs.collect(cfg, client, now=NOW)
+        assert ("tree", "app/new") in client.calls
+
+        client.calls.clear()
+        cs.collect(cfg, client, now=NOW + timedelta(hours=6))
+        assert ("tree", "app/new") not in client.calls, "same pushed_at, same tree"
+
+        app["pushed_at"] = (NOW + timedelta(hours=8)).isoformat()
+        client.trees["app/new"] = [{"path": ".agents/skills/train-bot/SKILL.md", "sha": "3"}]
+        out = cs.collect(cfg, client, now=NOW + timedelta(hours=12))
+        assert ("tree", "app/new") in client.calls
+        assert set(out["repos"]) == {"app/new"}, "a project that ships a skill later is found on its next push"
+
+    def test_a_failed_tree_request_is_retried_next_run(self) -> None:
+        cfg = _launch_cfg()
+        app = _search_item("app/new", stars=500, age_days=2)
+        client = FakeGitHub(search={"created:>": [app]}, trees={"app/new": None})
+        cs.collect(cfg, client, now=NOW)
+        client.calls.clear()
+        cs.collect(cfg, client, now=NOW + timedelta(hours=6))
+        assert ("tree", "app/new") in client.calls
+
+
+def _young(name, stars, age_days, skills=("train-bot",), **extra):
+    return _repo(name, stars=stars, age_days=age_days, skills=skills, **extra)
+
+
+def test_launch_needs_a_young_skill_repo_past_both_floors():
+    cfg = _launch_cfg(max_age_days=14, min_stars=150, min_stars_per_day=20)
+    repos = {
+        "fast/young": _young("fast/young", stars=600, age_days=3),       # flagged
+        "few/stars": _young("few/stars", stars=100, age_days=1),        # 100 a day, under 150 stars
+        "slow/young": _young("slow/young", stars=200, age_days=13),     # 15 a day
+        "too/old": _young("too/old", stars=5000, age_days=20),          # past the age window
+        "no/skills": _young("no/skills", stars=900, age_days=2, skills=()),
+        "off/lens": _young("off/lens", stars=900, age_days=2, description="React UI design system for landing pages"),
+    }
+    payload, added = cs.detect_launches(repos, cfg, NOW)
+    assert added == ["fast/young"]
+    launch = payload["launches"]["fast/young"]
+    assert launch["url"] == "https://github.com/fast/young"
+    assert launch["stars"] == 600 and launch["stars_per_day"] == 200.0 and launch["age_days"] == 3.0
+    assert launch["skills"] == ["train-bot"] and launch["skill_count"] == 1
+    assert launch["detected_at"] == NOW.isoformat()
+    assert set(launch) >= {"description", "created_at", "first_seen", "capability", "lens", "license"}
+
+
+def test_recent_census_velocity_flags_a_project_that_shipped_its_skill_late():
+    cfg = _launch_cfg(max_age_days=14, min_stars=150, min_stars_per_day=20)
+    repos = {"late/skill": _young("late/skill", stars=330, age_days=12)}   # 27.5 lifetime, under 30
+    cfg["launches"]["min_stars_per_day"] = 30
+    assert cs.detect_launches(repos, cfg, NOW)[1] == []
+    two_days_ago = (NOW - timedelta(days=2)).date().isoformat()
+    history = {two_days_ago: {"late/skill": {"stars": 150}}}             # 180 in ~2.5 days
+    payload, added = cs.detect_launches(repos, cfg, NOW, history=history)
+    assert added == ["late/skill"]
+    assert payload["launches"]["late/skill"]["stars_per_day"] > 60
+
+
+def test_a_launch_is_flagged_once_and_never_rewritten():
+    cfg = _launch_cfg()
+    repos = {"fast/young": _young("fast/young", stars=600, age_days=3, id=42)}
+    first, _ = cs.detect_launches(repos, cfg, NOW)
+    later = NOW + timedelta(hours=6)
+    repos["fast/young"]["stars"] = 2000
+    second, added = cs.detect_launches(repos, cfg, later, previous=first)
+    assert added == []
+    assert second["launches"]["fast/young"] == first["launches"]["fast/young"]
+    renamed = {"fast/renamed": _young("fast/renamed", stars=2000, age_days=3, id=42)}
+    assert cs.detect_launches(renamed, cfg, later, previous=second)[1] == [], "a rename is not a launch"
+
+
+def test_launch_retention_prunes_old_entries_but_outlives_the_age_window():
+    cfg = _launch_cfg(retention_days=90)
+    old = {"launches": {"old/launch": {"full_name": "old/launch", "detected_at": (NOW - timedelta(days=91)).isoformat()},
+                        "kept/launch": {"full_name": "kept/launch", "detected_at": (NOW - timedelta(days=89)).isoformat()}}}
+    payload, _ = cs.detect_launches({}, cfg, NOW, previous=old)
+    assert set(payload["launches"]) == {"kept/launch"}
+    cfg = _launch_cfg(retention_days=1, max_age_days=14)
+    recent = {"launches": {"a/b": {"full_name": "a/b", "detected_at": (NOW - timedelta(days=10)).isoformat()}}}
+    payload, _ = cs.detect_launches({}, cfg, NOW, previous=recent)
+    assert "a/b" in payload["launches"], "pruning inside the age window would let it be flagged again"
+
+
 def load_tests(loader, tests, pattern):
     """Run the plain-function tests under `unittest discover` (the CI runner)."""
     suite = unittest.TestSuite()
     suite.addTest(loader.loadTestsFromTestCase(BoardTest))
+    suite.addTest(loader.loadTestsFromTestCase(LaunchCollectTest))
     for name, obj in sorted(globals().items()):
         if name.startswith("test_") and callable(obj) and not isinstance(obj, type):
             suite.addTest(unittest.FunctionTestCase(obj, description=name))
