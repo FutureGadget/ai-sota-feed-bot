@@ -88,8 +88,9 @@ let answer = 'granted';
 let browserSub = null;
 let postStatus = 200;
 
-const subscriptionFor = (endpoint) => ({
+const subscriptionFor = (endpoint, key = VAPID) => ({
   endpoint,
+  options: { applicationServerKey: Uint8Array.from(Buffer.from(key, 'base64url')).buffer },
   toJSON: () => ({ endpoint, keys: { p256dh: P256DH, auth: AUTH } }),
   unsubscribe: async () => {
     calls.push('unsubscribe');
@@ -215,6 +216,20 @@ test('a subscription the browser dropped is made again on the next sync', async 
   await push.turnOn('desk');
   browserSub = null;
   assert.equal(await push.sync(), 'current');
+  assert.equal(calls.filter((c) => c[0] === 'subscribe').length, 2);
+});
+
+test('a subscription made with a rotated-out key is replaced', async () => {
+  reset();
+  await push.turnOn('desk');
+  const oldKey = Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 1)]).toString('base64url');
+  browserSub = { ...subscriptionFor('https://fcm.googleapis.com/fcm/send/old', oldKey), unsubscribe: async () => calls.push('unsubscribe old') };
+  push.writeState({ ...push.readState(), synced: '' });
+  assert.equal(await push.sync(), 'synced');
+  assert.ok(calls.includes('unsubscribe old'));
+  assert.equal(calls.filter((c) => c[0] === 'subscribe').length, 2);
+  assert.equal(posts.at(-1).subscription.endpoint, 'https://fcm.googleapis.com/fcm/send/new');
+  assert.equal(await push.sync(), 'current', 'a subscription made with the current key is kept');
   assert.equal(calls.filter((c) => c[0] === 'subscribe').length, 2);
 });
 

@@ -110,13 +110,26 @@ const post = (body, { keepalive = false } = {}) =>
 const workerRegistration = async () =>
   (await navigator.serviceWorker.getRegistration("/")) || (await navigator.serviceWorker.register("/sw.js"));
 
+const madeWith = (subscription, key) => {
+  const used = subscription.options?.applicationServerKey;
+  if (!used) return true;
+  const a = new Uint8Array(used);
+  const b = applicationServerKey(key);
+  return a.length === b.length && a.every((byte, i) => byte === b[i]);
+};
+
+// The browser's subscription, made with the server's current key. A
+// subscription made with a rotated-out key can never receive, so it is
+// replaced.
 async function browserSubscription({ create }) {
   const registration = await workerRegistration();
   await navigator.serviceWorker.ready;
   const existing = await registration.pushManager.getSubscription();
-  if (existing || !create) return existing;
+  if (!create) return existing;
   const key = await vapidKey();
-  if (!key) return null;
+  if (!key) return existing;
+  if (existing && madeWith(existing, key)) return existing;
+  if (existing) await existing.unsubscribe();
   return registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: applicationServerKey(key) });
 }
 
