@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import unittest
 from pathlib import Path
 
@@ -19,7 +20,11 @@ class PlaybookSurfaceTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.html = (ROOT / "web" / "playbook.html").read_text(encoding="utf-8")
+        # The template is the one source of every language's page; the English
+        # page carries the text its script names in window.UI.
+        cls.html = (ROOT / "ui" / "templates" / "playbook.html").read_text(encoding="utf-8")
+        cls.english = (ROOT / "web" / "playbook.html").read_text(encoding="utf-8")
+        cls.text = json.loads((ROOT / "config" / "ui" / "en.json").read_text(encoding="utf-8"))
 
     def test_uses_shared_broadsheet_tokens(self) -> None:
         # Broadsheet theme: palette and display face come from site-chrome.css.
@@ -33,9 +38,13 @@ class PlaybookSurfaceTest(unittest.TestCase):
         # Records, not boxed cards; SIGNAL -> APPLY -> EXPECTED spine.
         self.assertIn('class="pb-record"', self.html)
         self.assertIn('class="pb-apply"', self.html)
-        self.assertIn(">Signal</span>", self.html)
-        self.assertIn(">Apply</span>", self.html)
-        self.assertIn(">→ Expected</span>", self.html)
+        self.assertIn("${esc(t('playbook.signal'))}</span>", self.html)
+        self.assertIn("${esc(t('playbook.apply'))}</span>", self.html)
+        self.assertIn(">→ ${esc(t('playbook.expected'))}</span>", self.html)
+        self.assertEqual(
+            [self.text[f"playbook.{key}"] for key in ("signal", "apply", "expected")],
+            ["Signal", "Apply", "Expected"],
+        )
 
     def test_apply_is_the_dominant_block(self) -> None:
         # The Apply block carries the accent rule + wash + the largest body type.
@@ -53,8 +62,8 @@ class PlaybookSurfaceTest(unittest.TestCase):
         self.assertNotIn('class="badge area"', self.html)
 
     def test_finishable_framing(self) -> None:
-        self.assertIn("worth making", self.html)
-        self.assertIn("That's the edition", self.html)
+        self.assertIn("worth making", self.english)
+        self.assertIn("That's the edition", self.english)
 
     def test_preserves_api_archive_and_source_behavior(self) -> None:
         self.assertIn("/api/playbook", self.html)
@@ -65,9 +74,10 @@ class PlaybookSurfaceTest(unittest.TestCase):
         self.assertIn('target="_blank" rel="noopener"', self.html)
 
     def test_localhost_data_fallbacks_for_visual_qa(self) -> None:
-        self.assertIn("'/data/playbook/latest.json'", self.html)
-        self.assertIn("'/data/playbook/index.json'", self.html)
-        self.assertIn("/data/playbook/${encodeURIComponent(date)}.json", self.html)
+        self.assertIn("'/data/playbook'", self.html)
+        self.assertIn("`${DATA_DIR}/latest.json`", self.html)
+        self.assertIn("`${DATA_DIR}/index.json`", self.html)
+        self.assertIn("`${DATA_DIR}/${encodeURIComponent(date)}.json`", self.html)
 
     def test_preserves_nav_update_indicator(self) -> None:
         # Freshness/read-tracking logic is the shared script, not an inline fork.
@@ -110,9 +120,9 @@ class PlaybookSurfaceTest(unittest.TestCase):
         self.assertIn(".pb-lab {", self.html)
         self.assertIn("border: 1px solid color-mix(in srgb, var(--apply-edge) 35%, var(--border))", self.html)
         self.assertIn(".pb-lab-conditions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));", self.html)
-        self.assertIn("No skill", self.html)
-        self.assertIn("Minimal instructions", self.html)
-        self.assertIn("Full skill", self.html)
+        self.assertIn("No skill", self.english)
+        self.assertIn("Minimal instructions", self.english)
+        self.assertIn("Full skill", self.english)
         self.assertIn("min-height:44px", self.html)
         self.assertIn(".pb-lab-conditions { grid-template-columns:1fr; }", self.html)
 
@@ -120,7 +130,7 @@ class PlaybookSurfaceTest(unittest.TestCase):
         self.assertIn("skill_lab_feature_view", self.html)
         self.assertIn("skillLabMeetsVisibility(entries, SKILL_LAB_FEATURE_THRESHOLD)", self.html)
         self.assertIn('data-subscribe-placement="skill_lab_teaser"', self.html)
-        self.assertIn("/subscribe?ref=skill_lab&lab_id=", self.html)
+        self.assertIn("${localHref('/subscribe')}?ref=skill_lab&lab_id=", self.html)
         self.assertIn("?ref=playbook_home", self.html)
         self.assertNotIn("captureSkillLab('skill_lab_open'", self.html)
 
@@ -130,7 +140,7 @@ class PlaybookSurfaceTest(unittest.TestCase):
         self.assertNotIn('/playbook/lab/', nav)
 
     def test_skill_lab_has_a_persistent_playbook_header_entry(self) -> None:
-        context = self.html.split('<div class="site-context"', 1)[1].split("</div>", 1)[0]
+        context = self.english.split('<div class="site-context"', 1)[1].split("</div>", 1)[0]
         self.assertIn('href="/playbook/lab/latest?ref=playbook_header"', context)
         self.assertIn('aria-label="Open the latest Agent Skill Lab record"', context)
         self.assertIn('>Skill Lab</a>', context)

@@ -3,9 +3,10 @@
 Use this when you add or change a label, message, or sentence on the home page,
 or when you add a language to it.
 
-The home page has one source, `ui/templates/index.html`, and the subscribe
-page has one, `ui/templates/subscribe.html` (`PAGES` in
-`pipeline/render_home.py`). The build writes `web/<page>.html` and
+The home page has one source, `ui/templates/index.html`, and so do the
+subscribe, offline and Playbook pages (`PAGES` in `pipeline/render_home.py`).
+The Playbook is written only in languages that have translated editions under
+`data/i18n/<code>/playbook/` (`page_locales`). The build writes `web/<page>.html` and
 `web/<locale>/<page>.html` from each. Every string a reader sees comes from `config/ui/<code>.json`, one file
 per language in `config/locales.json`. A Korean page is the English page with
 Korean text, so a feature added to the template reaches every language at once.
@@ -87,8 +88,9 @@ template. It returns the localized path only when that page exists, and the
 English path otherwise. A link to a localized page that does not exist is a 404
 with no fallback, because the Worker has no English fallback for `/ko/...`.
 
-The pages that have a localized version are listed in `LOCALIZED_PAGES` in
-`pipeline/render_home.py`, plus every `web/<locale>/storyline/<slug>.html`.
+The pages that have a localized version are the generated pages in `PAGES`
+for each language they are written in, the pages listed in `LOCALIZED_PAGES` in
+`pipeline/render_home.py`, and every `web/<locale>/storyline/<slug>.html`.
 Add a path there only when the file exists and the Worker routes it
 (`STATIC_REWRITES` in `worker/src/index.js`).
 

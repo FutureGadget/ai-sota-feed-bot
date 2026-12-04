@@ -42,7 +42,13 @@ links.
 - Generated pages are changed only through `pipeline/render_static_pages.py`.
   The home page in every language is changed only through
   `ui/templates/index.html` and `config/ui/<code>.json`
-  (`pipeline/render_home.py`; see `docs/how-to/add-ui-text.md`).
+  (`pipeline/render_home.py`; see `docs/how-to/add-ui-text.md`). The same
+  holds for the subscribe, offline and Playbook pages
+  (`ui/templates/{subscribe,offline,playbook}.html`). The Playbook is written
+  in a language only when `data/i18n/<code>/playbook/` holds its editions, so
+  `/ko/playbook` exists and `/ru/playbook` does not. Never fork a page per
+  language by hand: the hand-made Korean Playbook drifted until its script
+  threw on every load.
 
 Product contract:
 `docs/product-specs/mobile-site-chrome.md`.

@@ -60,8 +60,8 @@ class SiteChromeContractTest(unittest.TestCase):
         for asset in ("oat.min.css", "oat.min.js", "oat.LICENSE.txt"):
             self.assertFalse((ROOT / "web" / asset).exists(), f"retired asset still present: {asset}")
         render_src = (ROOT / "pipeline" / "render_static_pages.py").read_text(encoding="utf-8")
-        # Every hand-written shell, the Korean ones included: a fixed list
-        # missed ko/playbook.html. map.html and foundations.html are generated.
+        # Every page in web/ and web/ko/, discovered rather than listed.
+        # map.html and foundations.html are generated.
         # offline.html is self-contained on purpose: it must render with no network.
         generated = {"map.html", "foundations.html", "offline.html"}
         shells = [p for p in sorted((ROOT / "web").glob("*.html")) if p.name not in generated]
@@ -424,7 +424,7 @@ THEMED_SOURCES = (
     "web/daily.html",
     "web/weekly.html",
     "web/storyline.html",
-    "web/playbook.html",
+    "ui/templates/playbook.html",
     "web/playbook-lab.html",
     "web/voices.html",
     "web/subscribe.html",
@@ -483,16 +483,15 @@ TYPE_SOURCES = (
     "ui/templates/index.html",
     "ui/templates/offline.html",
     "ui/templates/subscribe.html",
+    "ui/templates/playbook.html",
     "web/daily.html",
     "web/weekly.html",
     "web/storyline.html",
-    "web/playbook.html",
     "web/playbook-lab.html",
     "web/voices.html",
     "web/updates.html",
     "web/models.html",
     "web/models-compare.html",
-    "web/ko/playbook.html",
     "pipeline/render_static_pages.py",
     "pipeline/render_home.py",
     "pipeline/community.py",
