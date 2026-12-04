@@ -50,6 +50,26 @@ links.
   language by hand: the hand-made Korean Playbook drifted until its script
   threw on every load.
 
+### Chrome text in every language
+
+- The shared scripts (`site-chrome.js`, `nav-updates.js`,
+  `subscribe-inline.js`, `watchlist.js` and their lazy imports) read text
+  through `tr()`, which uses the page's `window.UI` and global `t()`.
+- Template pages (home, subscribe, offline, Playbook) embed both.
+- Pages from `pipeline/render_static_pages.py` in a language other than
+  English load `/ui-text-<code>.js?v=<content hash>` before `site-chrome.js`.
+  `render_home.py` writes that file from `config/ui/<code>.json` with the same
+  `window.UI` shape (locale, strings, localized links) and `t()` semantics.
+  `window.UI.locale` also asks `/api/updates` for the page's language and tells
+  Web Push which language the reader reads.
+- The static header, navigation, page actions and footer come from
+  `chrome_fragments(lang, section)`. A localized copy of an English page
+  (`localize_static_html_page`) swaps each English fragment for the same
+  fragment in its language, so the two paths cannot drift.
+- Product names stay as each dictionary has them: the Korean dictionary keeps
+  "Editor's Desk" in English on purpose.
+- `tests/test_static_page_language.py` pins all of this.
+
 Product contract:
 `docs/product-specs/mobile-site-chrome.md`.
 

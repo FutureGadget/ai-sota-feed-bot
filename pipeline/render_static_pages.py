@@ -372,11 +372,6 @@ PAGE_JS = """\
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        var btn = document.getElementById('themeToggle');
-        if (btn) {
-          btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-          btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-        }
       }
       var btn = document.getElementById('themeToggle');
       if (btn) {
@@ -402,7 +397,7 @@ PAGE_JS = """\
           }
           var done = function () {
             var label = share.textContent;
-            share.textContent = '✓ Link copied';
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
             share.classList.add('copied');
             setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
           };
@@ -1521,7 +1516,7 @@ def render_head(
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/site-chrome.css?v={SITE_CHROME_ASSET_VERSION}" />
   {POSTHOG_CLIENT_TAG}
-  <script defer src="/site-chrome.js?v={SITE_CHROME_ASSET_VERSION}"></script>
+  {chrome_fragments(lang)["scripts"]}
   <script defer src="/subscribe-inline.js?v={SITE_CHROME_ASSET_VERSION}"></script>
   <script>
 {THEME_BOOT_JS}  </script>
@@ -1536,6 +1531,47 @@ FOOTER_COPY = {
     "ru": ("Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник.", "Email-рассылка"),
     "zh-tw": ("由 AI SOTA 動態整理而成，每一則都連到原始來源。", "電子報"),
 }
+
+
+def chrome_fragments(lang: str, section: str = "") -> dict[str, str]:
+    """The page chrome of a generated page in ``lang``: header bar, navigation,
+    page actions, footer, and the scripts that localize the shared chrome.
+
+    ``localize_static_html_page`` swaps each English fragment of a rendered
+    English page for the same fragment in the page's language, so both paths
+    share one source of chrome text (``config/ui/<code>.json``).
+    """
+    ui = locales.ui(lang)
+    attr = lambda value: escape(value, quote=True)  # noqa: E731
+    text = lambda value: escape(value, quote=False)  # noqa: E731
+    home = render_home.localize(lang, "/")
+    subscribe = render_home.localize(lang, "/subscribe")
+    footer_text, footer_link = FOOTER_COPY.get(lang, FOOTER_COPY["en"])
+    dictionary = (
+        "" if lang == locales.DEFAULT else f'<script defer src="{render_home.ui_text_src(lang)}"></script>\n  '
+    )
+    return {
+        "scripts": f'{dictionary}<script defer src="/site-chrome.js?v={SITE_CHROME_ASSET_VERSION}"></script>',
+        "bar": f"""<div class="site-bar">
+        <a class="site-brand" href="{home}" aria-label="{attr(ui["chrome.homeLabel"])}"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="{subscribe}" aria-label="{attr(ui["chrome.subscribeLabel"])}" data-subscribe-channel="email" data-subscribe-placement="header">{text(ui["chrome.subscribe"])}</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="{attr(ui["chrome.deskOpen"])}">{text(ui["chrome.desk"])}</button>
+        </div>
+      </div>""",
+        "nav": render_site_nav(section, lang),
+        "actions_open": f'<div class="site-actions-fallback" aria-label="{attr(ui["chrome.pageActions"])}">',
+        "theme": (
+            f'<button id="themeToggle" type="button" aria-label="{attr(ui["chrome.themeToggle"])}" title="{attr(ui["chrome.themeToggle"])}">'
+            '<span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>'
+        ),
+        "json_label": f'>{text(ui["chrome.viewJson"])}</a>',
+        "share_label": f' data-copied-label="{attr(ui["share.copied"])}">{text(ui["chrome.sharePage"])}</button>',
+        "footer": f"""<footer>
+      {footer_text} ·
+      <a href="{subscribe}" data-subscribe-channel="email" data-subscribe-placement="footer">{footer_link}</a>
+    </footer>""",
+    }
 
 
 def render_page(
@@ -1564,14 +1600,13 @@ def render_page(
     language_links: list[tuple[str, str, str]] | None = None,
 ) -> str:
     section = site_section_for_url(canonical)
-    nav = render_site_nav(section)
-    footer_text, footer_link = FOOTER_COPY.get(lang, FOOTER_COPY["en"])
+    chrome = chrome_fragments(lang, section)
     json_link = (
-        f'\n        <a href="{escape(json_href)}">View as JSON</a>' if json_href else ""
+        f'\n        <a href="{escape(json_href)}"{chrome["json_label"]}' if json_href else ""
     )
     share_btn = (
         f'\n        <button type="button" class="menu-share" data-share-url="{escape(canonical)}"'
-        f' data-share-title="{escape(title)}">Share this page</button>'
+        f' data-share-title="{escape(title)}"{chrome["share_label"]}'
     )
     language_actions = "".join("\n        " + language_action(*link) for link in language_links or [])
     heading = title_html or f'<h2 class="recap-title">{escape(recap_title)}</h2>'
@@ -1588,20 +1623,14 @@ def render_page(
 <body>
   <main>
     <header class="site-chrome" data-site-section="{escape(section)}">
-      <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
-        <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
-        </div>
-      </div>
+      {chrome["bar"]}
       <div class="site-page-heading">
         <h1>{h1}</h1>
         <p id="meta" class="muted">{escape(meta_line)}</p>
       </div>
-      {nav}
-      <div class="site-actions-fallback" aria-label="Page actions">{json_link}{share_btn}{language_actions}
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      {chrome["nav"]}
+      {chrome["actions_open"]}{json_link}{share_btn}{language_actions}
+        {chrome["theme"]}
       </div>
 
 {archive}
@@ -1614,10 +1643,7 @@ def render_page(
       {body_html}
     </section>
 
-    <footer>
-      {footer_text} ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">{footer_link}</a>
-    </footer>
+    {chrome["footer"]}
   </main>
   <script>
 {PAGE_JS}{extra_js}  </script>
@@ -1657,19 +1683,20 @@ def subscribe_cta_html(
     )
 
 
+# Destination -> its label's key in config/ui/<code>.json.
 SITE_DESTINATIONS = (
-    ("/", "Live feed"),
-    ("/daily", "Daily recap"),
-    ("/weekly", "Weekly recap"),
-    ("/community", "Community"),
-    ("/storylines", "Storylines"),
-    ("/playbook", "Playbook"),
-    ("/map", "Agent Know-How"),
-    ("/foundations", "Foundations"),
-    ("/models", "Model Radar"),
-    ("/skills", "Skill Radar"),
-    ("/voices", "Voices"),
-    ("/subscribe", "Email digest"),
+    ("/", "nav.feed"),
+    ("/daily", "nav.daily"),
+    ("/weekly", "nav.weekly"),
+    ("/community", "nav.community"),
+    ("/storylines", "nav.storylines"),
+    ("/playbook", "nav.playbook"),
+    ("/map", "nav.map"),
+    ("/foundations", "nav.foundations"),
+    ("/models", "nav.models"),
+    ("/skills", "nav.skills"),
+    ("/voices", "nav.voices"),
+    ("/subscribe", "nav.digest"),
 )
 
 
@@ -1734,14 +1761,15 @@ def language_links_for_path(
     return links
 
 
-def render_site_nav(current: str) -> str:
+def render_site_nav(current: str, lang: str = locales.DEFAULT) -> str:
     """Semantic no-JS navigation; shared JS moves it into Editor's Desk."""
+    ui = locales.ui(lang)
     links = ""
-    for href, label in SITE_DESTINATIONS:
+    for href, key in SITE_DESTINATIONS:
         current_attr = ' aria-current="page"' if href == current else ""
         links += (
-            f'\n        <a href="{href}" data-site-destination="{href}"'
-            f'{current_attr}>{label}</a>'
+            f'\n        <a href="{render_home.localize(lang, href)}" data-site-destination="{href}"'
+            f'{current_attr}>{escape(ui[key], quote=False)}</a>'
         )
     return f'<nav class="site-nav-fallback" aria-label="LLM Digest">{links}\n      </nav>'
 
@@ -6684,6 +6712,20 @@ def render_i18n_weekly_page(
     return clean_generated_i18n_html(html)
 
 
+def localize_chrome(html: str, locale: str, section: str) -> str:
+    """Swap the English chrome of a rendered English page for ``locale``'s."""
+    english = chrome_fragments(locales.DEFAULT, section)
+    localized = chrome_fragments(locale, section)
+    for name, fragment in english.items():
+        if fragment not in html:
+            if name not in ("json_label", "share_label"):
+                print(f"warning: i18n page has no English chrome fragment={name}", file=sys.stderr)
+            continue
+        html = html.replace(fragment, localized[name])
+    # Body links to the signup page preselect the page's email edition.
+    return html.replace('href="/subscribe"', f'href="{render_home.localize(locale, "/subscribe")}"')
+
+
 def localize_static_html_page(base_url: str, page: dict) -> str | None:
     """Turn a complete English static page into its locale-prefixed counterpart.
 
@@ -6708,6 +6750,7 @@ def localize_static_html_page(base_url: str, page: dict) -> str | None:
     og_rel = localized_og_rel(source_path, locale, title=title)
     og_image = f"{base_url}{og_rel}" if og_rel else ""
     html = re.sub(r'<html lang="[^"]+">', f'<html lang="{escape(locale)}">', html, count=1)
+    html = localize_chrome(html, locale, site_section_for_url(f"{base_url}{source_path}"))
     html = re.sub(
         r'<link rel="manifest" href="[^"]*" />',
         f'<link rel="manifest" href="{render_home.manifest_href(locale)}" />',

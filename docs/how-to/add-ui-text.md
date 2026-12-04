@@ -34,9 +34,19 @@ lookup table of literals instead.
 `LAZY_SCRIPTS` in `pipeline/render_home.py` puts their keys in the page
 dictionary.
 
-The external scripts also run on pages that have no dictionary. `tr()` shows the
-English text you pass when `t()` does not exist, so that text must equal the
-English value in `config/ui/en.json`. A test checks this.
+The external scripts also run on pages that `pipeline/render_static_pages.py`
+builds (recaps, stories, storylines, topics, community). Those pages have no
+embedded dictionary. In a language other than English they load
+`web/ui-text-<code>.js`, which `render_home.py` writes from the dictionary: the
+same `window.UI` and `t()` the templates embed, holding the keys the shared
+scripts (`SHARED_SCRIPTS`, plus their lazy imports) name. A new `tr()` key
+reaches those pages when you rebuild; commit the regenerated scripts with the
+dictionaries. The static page header reads its labels from the same dictionary
+(`chrome_fragments` in `render_static_pages.py`).
+
+English static pages load no dictionary, so `tr()` shows the English text you
+pass. That text must equal the English value in `config/ui/en.json`. A test
+checks this.
 
 Text that comes from data is not UI text. Feed cards and Editor's Desk items
 (titles and summaries from `/api/updates`) are translated per item by the
