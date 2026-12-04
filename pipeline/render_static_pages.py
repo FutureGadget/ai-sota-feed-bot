@@ -298,7 +298,7 @@ PAGE_CSS = """\
       background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
     .subscribe-cta p { margin: 0; }
     .subscribe-cta p strong { font-family: var(--font-display);
-      font-size: 1.3rem; line-height: calc(1.15 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
     footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
@@ -1858,7 +1858,7 @@ DAILY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     .toc a:hover { color:var(--accent); background:var(--brief-wash); }
     .cat { margin-bottom:2.5rem; }
     .cat h2 { padding-bottom:.7rem; margin:0; border-bottom:1px solid var(--border);
-      font-family:var(--font-display); font-size:1.55rem; line-height:calc(1.1 + var(--lead, 0)); }
+      font-family:var(--font-display); font-size:1.55rem; line-height:calc(1.2 + var(--lead, 0)); }
     .cat-summary { margin:.7rem 0 .2rem; color:var(--muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
     .articles { gap:0; }
     article { display:grid; grid-template-columns:minmax(12rem,.62fr) minmax(0,1.38fr);
@@ -3900,7 +3900,7 @@ WIKI_PAGE_CSS = """\
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
       border-bottom:2px solid var(--fg); }
     .map-area-head h2 { margin:0; font-family:var(--font-display);
-      font-size:1.5rem; line-height:calc(1.1 + var(--lead, 0)); }
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
     .map-area-head .map-area-meta { font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
     .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
@@ -3912,7 +3912,7 @@ WIKI_PAGE_CSS = """\
     .map-obstacle .map-tag { color:var(--warm); }
     .map-solutions .map-tag { color:var(--accent); }
     .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.2rem; line-height:calc(1.15 + var(--lead, 0)); }
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
     .map-obstacle h3 a { color:inherit; text-decoration:none; }
     .map-obstacle h3 a:hover { color:var(--accent); }
     .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
@@ -3925,7 +3925,7 @@ WIKI_PAGE_CSS = """\
 
     .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
     .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.1 + var(--lead, 0)); }
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
     .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
       grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
     .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
@@ -3985,7 +3985,7 @@ WIKI_PAGE_CSS = """\
     .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
     .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
     .topic-theme-head h3 { margin:0; font-family:var(--font-display);
-      font-size:1.3rem; line-height:calc(1.15 + var(--lead, 0)); }
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
     .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
     .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
@@ -4018,7 +4018,7 @@ WIKI_PAGE_CSS = """\
     .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
       background:var(--brief-wash); border-radius: 12px; }
     .map-recent h2 { margin:0; font-family:var(--font-display);
-      font-size:1.35rem; line-height:calc(1.1 + var(--lead, 0)); }
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
     .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
     .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
     .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
@@ -4710,12 +4710,12 @@ FOUNDATIONS_PAGE_CSS = """\
 
     .foundation-cluster { margin:2.2rem 0 0; border-top:2px solid var(--fg); }
     .foundation-cluster h2 { margin:.7rem 0 .35rem; font-family:var(--font-display);
-      font-size:1.5rem; line-height:calc(1.1 + var(--lead, 0)); }
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
     .foundation-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; }
     .foundation-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem;
       padding:1rem 0; border-bottom:1px solid var(--border); }
     .foundation-card h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.35rem; line-height:calc(1.1 + var(--lead, 0)); }
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
     .foundation-card h3 a { color:inherit; text-decoration:none; }
     .foundation-card h3 a:hover { color:var(--accent); }
     .foundation-card p { margin:0; color:var(--muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
@@ -4772,7 +4772,7 @@ FOUNDATIONS_PAGE_CSS = """\
     .foundations-recent { margin:1.6rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border);
       background:var(--brief-wash); border-radius: 12px; }
     .foundations-recent h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.3rem; line-height:calc(1.1 + var(--lead, 0)); }
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
     .fr-concept { display:block; font-family:var(--font-mono); font-size: .8125rem;
       letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
     button:focus-visible, a:focus-visible, select:focus-visible {

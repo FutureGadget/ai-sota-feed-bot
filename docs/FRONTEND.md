@@ -119,7 +119,7 @@ language name in the language menu also renders in its own script's face.
 
 | Profile | Languages | Sans stack after Geist | `--tight` | `--lead` | `--lead-floor` | `--display-scale` (phone) |
 |---|---|---|---|---|---|---|
-| default | en, ru | none named: the OS picks by `lang` | 1 | 0 | 0 | 1 (ru 0.94) |
+| default | en, ru | none named: the OS picks by `lang` | 1 | 0 | 0 | 1 (ru 0.94, phone 0.82) |
 | ko | ko | Pretendard, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic | 0.3 | 0.2 | 1.25 | 0.86 (0.69) |
 | zh | zh-tw | PingFang TC, Noto Sans TC, Microsoft JhengHei | 0 | 0.2 | 1.25 | 0.8 (0.69) |
 
@@ -142,7 +142,8 @@ language name in the language menu also renders in its own script's face.
   Korean and Chinese follow strict CJK line rules (`line-break: strict`).
   Chinese has no spaces, so `site-chrome.js` marks word boundaries in zh
   headings with `<wbr>` (`Intl.Segmenter`) and `.cjk-words` keeps the words
-  whole. Russian headings hyphenate (`hyphens: auto`).
+  whole. Russian headings wrap long words (`overflow-wrap: break-word`) and
+  never auto-hyphenate, which split product names ("Deep-Seek").
 - Headings use `text-wrap: balance`, paragraphs and list items
   `text-wrap: pretty`.
 - The size scale bottoms out at 12px (`.75rem`). Body text is 15-16px.

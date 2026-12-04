@@ -142,6 +142,10 @@ html[data-theme="light"] {
 /* A CJK headline on a phone stays under about 34px: Hangul and Han carry more
    ink per glyph than Latin at the same size. */
 @media (max-width: 640px) {
+  /* Russian words run long: a recap title at the Latin size takes five lines. */
+  [lang]:lang(ru) {
+    --display-scale: 0.82;
+  }
   [lang]:lang(ko) {
     --display-scale: 0.69;
   }
@@ -175,9 +179,9 @@ html:lang(zh) body {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-/* Long Russian words hyphenate or wrap instead of overflowing a phone. */
+/* A long Russian word wraps instead of overflowing a phone. No automatic
+   hyphenation: it splits product names ("Deep-Seek"). */
 html:lang(ru) :is(h1, h2, h3, h4) {
-  hyphens: auto;
   overflow-wrap: break-word;
 }
 
