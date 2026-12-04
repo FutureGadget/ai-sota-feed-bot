@@ -813,8 +813,8 @@ Written by `pipeline/watch.py build` in the feed run, after
 - `data/watch/index.json` - `{version, window_days, updated_at, entities}`.
   Each entity: `{slug, label, kind, terms, not, sources, count, last_updated,
   items}`; `items` holds the 12 newest matching stories as `{sid, title,
-  source, url, first_seen}` (UTC). Read by `publish/publish_follows.py`. Not in
-  the R2 allowlist; no API reads it.
+  source, url, first_seen}` (UTC). Read by `publish/publish_follows.py` and
+  `pipeline/push_notify.py`. Not in the R2 allowlist; no API reads it.
 - `web/watch-data.json` - the same entities with 5 items each as `{sid, title,
   first_seen}`. A static asset read by `web/watchlist.js`.
 - `data/email/state.json -> follows.watch_sent_through` - cursor for watchlist
@@ -822,3 +822,27 @@ Written by `pipeline/watch.py build` in the feed run, after
 
 Neither file carries a build timestamp; both change only when a matching story
 enters the store or `config/watch.yaml` changes.
+
+## Web Push (`push/` in R2, never in git)
+
+Private objects in the `llm-digest-data` bucket, beside the `data/` keys the
+deploy publishes. No API route can read them (the R2 data source reads only
+`data/<key>`), and `scripts/r2_sync.py` never writes or removes them. Contract:
+`docs/product-specs/push-notifications.md`.
+
+- `push/subs/<sha256(endpoint)>.json` - one per browser subscription, written by
+  `POST /api/push` (`api/push.js`), deleted by its `unsubscribe` action or by
+  the sender after a 404, a 410 or keys that cannot encrypt. `{v: 1, endpoint, keys: {p256dh, auth},
+  locale, time_zone, prefs: {paused, front, watch, storylines, recaps},
+  watch: [slug], follows: [slug], created_at, updated_at}`.
+- `push/state.json` - the sender's cursor, written only by
+  `pipeline/push_notify.py`: `{v: 1, updated_at, front_seen: {sid: ISO},
+  watch_through, storylines_through, daily, weekly, subs: {<subscription key>:
+  {day, sent, held: [note], told: {id: ISO}}}}`. `day` and `sent` are the
+  reader's local date and pushes sent on it; `held` are localized notes waiting
+  for quiet hours or the daily cap to end (`{id, kind, topic, rank, heading, text, url,
+  at}`); `told` holds what the reader already heard, for 3 days.
+
+In the browser, `localStorage.ai_feed_push_v1` is `{on, prefs, locale, synced}`
+(`synced` is the last record posted) and `ai_feed_push_card_dismissed_v1` is a
+timestamp. Neither moves with Move reading data.

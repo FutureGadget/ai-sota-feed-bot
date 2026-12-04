@@ -242,11 +242,74 @@
 
   // The iPhone Home Screen app starts with empty storage: offer to paste what
   // the reader copied in Safari until this app holds reading data of its own.
+  let pasteOffered = false;
   try {
-    if (inApp && !hasReadingData() && localStorage.getItem("ai_feed_transfer_card_dismissed_v1") === null) {
-      loadTransfer().then((transfer) => transfer.mountPasteCard(), () => {});
+    pasteOffered = inApp && !hasReadingData() && localStorage.getItem("ai_feed_transfer_card_dismissed_v1") === null;
+  } catch {}
+  if (pasteOffered) loadTransfer().then((transfer) => transfer.mountPasteCard(), () => {});
+
+  // -------------------------------------------------------------------- push
+  // web/push.js (lazy) owns notifications: the app card, the Desk section and
+  // the subscription record. Here: where push can work, when to load it, and
+  // counting a tapped push.
+  //
+  //   ready      this browser can subscribe (Chromium, Firefox, desktop
+  //              Safari, the iPhone Home Screen app on iOS 16.4 and later)
+  //   needs-app  an iPhone or iPad browser: iOS delivers push only to Home
+  //              Screen apps, whatever the page can see
+  //   none       everything else
+  const detectPushSupport = ({ secure = false, hasWorker = false, hasPush = false, hasNotification = false, install = "none" } = {}) => {
+    if (!secure) return "none";
+    if (install === "ios") return "needs-app";
+    return hasWorker && hasPush && hasNotification ? "ready" : "none";
+  };
+  // The installed app's card comes after the Paste card, never with it, and
+  // only while the reader has not answered the permission prompt.
+  const pushCardEligible = ({ support, install, permission, on = false, dismissed = false, pasteOffered: paste = false } = {}) =>
+    support === "ready" && install === "installed" && permission === "default" && !on && !dismissed && !paste;
+  const pushSupport = detectPushSupport({
+    secure: globalThis.isSecureContext === true,
+    hasWorker: "serviceWorker" in navigator,
+    hasPush: "PushManager" in globalThis,
+    hasNotification: "Notification" in globalThis,
+    install: installState,
+  });
+  const pushModuleUrl = `/push.js${document.currentScript?.src ? new URL(document.currentScript.src).search : ""}`;
+  const loadPush = () => import(pushModuleUrl);
+  globalThis.aiFeedPush = { support: () => pushSupport, detect: detectPushSupport, cardEligible: pushCardEligible };
+  try {
+    // The home page rewrites its query string before this runs, so read the
+    // URL the browser navigated to.
+    const entry = performance.getEntriesByType?.("navigation")?.[0];
+    if (new URL(entry ? entry.name : location.href).searchParams.get("from") === "push") {
+      installCapture("push_open", {});
+      const here = new URL(location.href);
+      if (here.searchParams.has("from")) {
+        here.searchParams.delete("from");
+        history.replaceState(history.state, "", `${here.pathname}${here.search}${here.hash}`);
+      }
     }
   } catch {}
+  if (pushSupport === "ready") {
+    try {
+      const on = storedJson("ai_feed_push_v1")?.on === true;
+      if (on) {
+        const sync = () => setTimeout(() => loadPush().then((push) => push.keepInStep(), () => {}), 1);
+        if (document.readyState === "complete") sync();
+        else globalThis.addEventListener("load", sync, { once: true });
+      } else if (
+        pushCardEligible({
+          support: pushSupport,
+          install: installState,
+          permission: globalThis.Notification.permission,
+          dismissed: localStorage.getItem("ai_feed_push_card_dismissed_v1") !== null,
+          pasteOffered,
+        })
+      ) {
+        loadPush().then((push) => push.mountPushCard(), () => {});
+      }
+    } catch {}
+  }
 
   // The installed app, first launch ever.
   try {
@@ -575,6 +638,13 @@
   transferSection.append(transferHeading, transferHint, transferActions, transferSlot);
   deskContent.append(transferSection);
 
+  // Notifications (web/push.js), drawn each time the Desk opens. It stays
+  // hidden where push cannot work and while the server has no push key.
+  const pushSection = document.createElement("section");
+  pushSection.className = "site-nav-group site-transfer-group site-push-group";
+  pushSection.hidden = true;
+  deskContent.append(pushSection);
+
   const transferStatus = (text, isError) => {
     const line = document.createElement("p");
     line.className = isError ? "site-transfer-status is-error" : "site-transfer-status";
@@ -641,15 +711,21 @@
     content: deskContent,
   });
 
+  const closeDesk = () =>
+    new Promise((resolve) => {
+      deskDialog.addEventListener("close", resolve, { once: true });
+      deskDialog.close();
+    });
   browseButton.addEventListener("click", () => {
     if (!installRow.hidden) globalThis.aiFeedInstall.shown("desk");
+    if (pushSupport !== "none") {
+      loadPush().then(
+        (push) => push.renderDeskSection(pushSection, { support: pushSupport, startInstall: () => globalThis.aiFeedInstall.start("push", closeDesk) }),
+        () => {}
+      );
+    }
   });
   installButton.addEventListener("click", () => {
-    const closeDesk = () =>
-      new Promise((resolve) => {
-        deskDialog.addEventListener("close", resolve, { once: true });
-        deskDialog.close();
-      });
     globalThis.aiFeedInstall.start("desk", closeDesk).catch(() => {
       let status = installRow.querySelector(".site-install-status");
       if (!status) {

@@ -68,6 +68,8 @@ export const NOT_TRANSFERRED = {
   ai_feed_visit_days_v1: "per-browser visit record; the Home Screen app starts its own",
   ai_feed_install_card_dismissed_v1: "per-browser dismissal of the install card",
   ai_feed_install_launched_v1: "per-install first-launch marker",
+  ai_feed_push_v1: "this device's own push subscription and its switches",
+  ai_feed_push_card_dismissed_v1: "per-app dismissal of the notifications card",
   bubbleBuddy: "per-session mascot dismissal (sessionStorage)",
 };
 
