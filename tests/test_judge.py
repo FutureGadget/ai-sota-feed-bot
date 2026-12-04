@@ -159,7 +159,7 @@ class OpinionRubricTest(unittest.TestCase):
         opinion = judge.build_systemone_payload(POST, self.cfg)["questions"]
         article = judge.build_systemone_payload(ARTICLE, self.cfg)["questions"]
 
-        self.assertEqual(set(opinion), {"filler", "keep"})
+        self.assertEqual(set(opinion), {"filler", "keep", "platform_relevant"})
         self.assertIn("learn something from this post", opinion["keep"]["instructions"])
         self.assertNotIn("learn something from this post", article["keep"]["instructions"])
         self.assertIn("category", article)

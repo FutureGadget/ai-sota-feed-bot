@@ -50,7 +50,7 @@ openrouter:
   max_items: 0
   time_budget_seconds: 300
   questions:
-    platform_relevant:
+    platform_relevant: &platform_relevant
       type: noul
       instructions: >-
         Is this item about building or operating AI systems (inference,
@@ -237,7 +237,10 @@ rubrics:
       # No category question: its labels describe articles, and its
       # `off_topic` answer is a second drop path in the Brief ledger
       # (`exclude_categories`) that no opinion label was measured against.
+      # `platform_relevant` is asked but gates nothing here: the Brief
+      # ledger's utility weighs it when it orders opinions among stories.
       questions:
+        platform_relevant: *platform_relevant
         filler:
           type: noul
           instructions: >-

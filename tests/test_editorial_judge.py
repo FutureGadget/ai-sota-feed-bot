@@ -440,7 +440,7 @@ class OpinionRubricTest(unittest.TestCase):
 
         for title in CHATTER:
             self.assertEqual(out[title]["judge_verdict"], "drop", title)
-            self.assertEqual(provider.asked[title], {"filler", "keep"})
+            self.assertEqual(provider.asked[title], {"filler", "keep", "platform_relevant"})
             self.assertEqual(out[title]["judge_rubric_version"], "opinion-quality-v1")
         for title in TAKES:
             self.assertEqual(out[title]["judge_verdict"], "keep", title)
