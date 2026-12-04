@@ -35,13 +35,13 @@ storyline-scout + storyline-editor      -> links + narratives, validate, rebuild
 ```
 
 Feed production entry point: `skills/ai-feed-digest-local/scripts/run_full.sh`
-(runs the two-hour feed chain above, excluding storyline generation; prunes old
+(runs the hourly feed chain above, excluding storyline generation; prunes old
 snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 
 ## Automation (what actually runs)
 | Workflow (`.github/workflows/`) | Schedule | Does |
 |---|---|---|
-| `feed-full-publish.yml` | cron-job.org external ticker (every 2h) | `run_full.sh` — the production pipeline |
+| `feed-full-publish.yml` | cron-job.org external ticker (every hour) | `run_full.sh` — the production pipeline |
 | `feed-ops-summary.yml` | daily 12:30 UTC | `skills/ops-daily-summary/` health snapshot, including the latest Brief ledger admission/rejection block |
 | `feedback-sync.yml` | daily 12:45 UTC | PostHog → `feedback.py sync-posthog`, `auto_tune.py sync-ctr` + `apply`, `north_star_metric.py sync` + `summary` (the one metric — see below) |
 | `email-digest.yml` | cron-job.org, one job per send time: the original daily 23:00 UTC + weekly Fri 23:00 UTC (→ 08:00 KST; Korean and English readers on that time, incl. everyone from before the choice), and the English US-morning daily 11:30 UTC + weekly Sat 12:00 UTC (`inputs.slot=us`), **paused** until a fourth Resend segment exists for `EMAIL_SEGMENT_ID_EN_US` (the free plan caps segments at 3) | `publish/publish_email.py` — finishable daily brief to the subscriber list, rendered from the **curated `/daily` recap** (`data/daily/latest.json`), NOT the raw feed (secrets-gated; the newsletter provider owns the list). Runs on its OWN schedule after the recap agent routines, NOT the two-hour feed pipeline. Weekly recap is exec-plan v2.2 Phase 4. Daily runs then send storyline follow alerts (`publish/publish_follows.py`, non-blocking step) |
@@ -66,7 +66,7 @@ depends on the owner's Mac or Docker Desktop. The full-publish workflow keeps a
 no-push `dry_run` input. The retired Apple-silicon runner definition and
 rollback procedure remain documented in `infra/actions-runner/README.md`.
 
-No GitHub Actions workflow builds storylines. The two-hour feed workflow only
+No GitHub Actions workflow builds storylines. The hourly feed workflow only
 syncs `data/stories/`; the external Claude Code routine owns
 `build_storylines.py`, scout/editor work, validation, and publishing every 5h.
 
@@ -875,7 +875,7 @@ When implementing a feature:
 
 ## Release Rhythm
 - `main` always runnable.
-- The two-hour `feed-full-publish` workflow must remain green.
+- The hourly `feed-full-publish` workflow must remain green.
 - New features should include a validation path (local run via
   `skills/ai-feed-digest-local/scripts/run_dev.sh` or a workflow run).
 
@@ -894,5 +894,5 @@ When implementing a feature:
   reads, `scripts/r2_sync.py` publishes the API data allowlist, then
   `wrangler deploy`.
 - Production domain: `https://www.llm-digest.com` (apex redirects to www). The
-  two-hour data commits also trigger deploys, which is how fresh feed data
+  hourly data commits also trigger deploys, which is how fresh feed data
   reaches the site (there is no database). Full setup: `MIGRATION-CLOUDFLARE.md`.

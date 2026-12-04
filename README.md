@@ -25,7 +25,7 @@ Git-backed AI platform engineering news intelligence.
   evidence-tiered explanations of the mechanisms behind reliable agents
 
 ## Pipeline
-A single edition build runs every two hours:
+A single edition build runs every hour:
 
 ```text
 collect
@@ -85,7 +85,7 @@ from Tuesday") — e.g. a model launch followed by hands-on posts and reactions.
 token pair, and a thread only ships when it has ≥3 items across ≥2 days from
 ≥2 sources (precision over recall — a junk thread costs reader trust).
 
-- Runs in the external Claude Code storyline routine every 5 hours; the two-hour
+- Runs in the external Claude Code storyline routine every 5 hours; the hourly
   `run_full.sh` only syncs the durable story store. The routine writes
   `data/storylines/index.json` + `data/storylines/<slug>.json`, scouts missed
   links, refreshes narratives, validates, and publishes.
@@ -297,7 +297,7 @@ python pipeline/source_alerts.py
 - `scripts/oauth_login.sh`: legacy OAuth helper for future re-enable
 
 ## GitHub Actions
-- `feed-full-publish` (every two hours): full pipeline via
+- `feed-full-publish` (every hour): full pipeline via
   `skills/ai-feed-digest-local/scripts/run_full.sh` - collect, single edition
   build (editorial + Jev gate + ranking), durable story sync/static pages,
   prune, data commit + push. It intentionally does **not** build storylines.
