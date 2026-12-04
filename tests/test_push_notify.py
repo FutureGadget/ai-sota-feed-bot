@@ -248,8 +248,8 @@ class GuardrailTest(unittest.TestCase):
     def test_the_copy_names_the_configured_quiet_hours(self) -> None:
         self.assertEqual((CFG.quiet_start_hour, CFG.quiet_end_hour), (push.load_config().quiet_start_hour, push.load_config().quiet_end_hour))
         for key in ("push.hint", "push.cardBody"):
-            self.assertIn(f"{CFG.quiet_start_hour - 12} pm", UI["en"][key])
-            self.assertIn(f"{CFG.quiet_end_hour} am", UI["en"][key])
+            self.assertIn(f"{CFG.quiet_start_hour - 12}\u00a0pm", UI["en"][key])
+            self.assertIn(f"{CFG.quiet_end_hour}\u00a0am", UI["en"][key])
 
 
 class DeliverTest(unittest.TestCase):

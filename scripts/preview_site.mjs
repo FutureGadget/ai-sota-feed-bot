@@ -34,6 +34,23 @@ import { GET as playbookGET } from '../api/playbook.js';
 import { GET as updatesGET } from '../api/updates.js';
 import { GET as clientConfigGET } from '../api/client-config.js';
 import { GET as subscribeGET, POST as subscribePOST } from '../api/subscribe.js';
+import { GET as pushGET, POST as pushPOST } from '../api/push.js';
+
+// /api/push writes to R2 in production; here an in-memory stand-in, logged so
+// a reviewer sees each record. Push is off until VAPID_PUBLIC_KEY is set in
+// the environment (any base64url string will do for reviewing the UI).
+const pushRecords = new Map();
+const pushBucket = {
+  get: async (key) => (pushRecords.has(key) ? { json: async () => JSON.parse(pushRecords.get(key)) } : null),
+  put: async (key, value) => {
+    pushRecords.set(key, String(value));
+    console.log(`push: put ${key} ${value}`);
+  },
+  delete: async (key) => {
+    pushRecords.delete(key);
+    console.log(`push: delete ${key}`);
+  },
+};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = path.join(ROOT, 'web');
@@ -101,6 +118,9 @@ async function serveApi(request, pathname, origin) {
     body: isBodyless ? undefined : request,
     duplex: isBodyless ? undefined : 'half',
   });
+  if (pathname === '/api/push') {
+    return request.method === 'POST' ? pushPOST(fetchRequest, { bucket: pushBucket }) : pushGET();
+  }
   const isSubscribe = pathname === '/api/subscribe';
   if (isSubscribe && request.method === 'POST') return subscribePOST(fetchRequest);
   if (isSubscribe) return subscribeGET(fetchRequest);
