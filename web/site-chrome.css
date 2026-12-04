@@ -124,7 +124,7 @@ html[data-theme="light"] {
   --font-mono: "Geist Digits", var(--font-sans);
   --tight: 0.3;
   --lead: 0.2;
-  --lead-floor: 1.3;
+  --lead-floor: 1.25;
   --display-scale: 0.86;
 }
 
@@ -133,7 +133,7 @@ html[data-theme="light"] {
   --font-mono: "Geist Digits", var(--font-sans);
   --tight: 0;
   --lead: 0.2;
-  --lead-floor: 1.3;
+  --lead-floor: 1.25;
   --display-scale: 0.8;
 }
 
@@ -166,6 +166,12 @@ html:lang(ko) :is(h1, h2, h3, h4, p, li, .recap-title) {
 html:lang(ko) body,
 html:lang(zh) body {
   line-break: strict;
+}
+/* Chinese headlines break only at the <wbr> word boundaries site-chrome.js
+   inserts. */
+.cjk-words {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 /* Long Russian words hyphenate or wrap instead of overflowing a phone. */
 html:lang(ru) :is(h1, h2, h3, h4) {
