@@ -1,4 +1,9 @@
 {
+ "0223f70ae0017382": {
+  "brief": "The paper presents LiteCa, a plug-and-play method that speeds up Diffusion Transformers by reusing intermediate features across timesteps without any training. Forecasting-based caching normally stores module-level features and their history, which adds heavy memory overhead. The authors observe that Adaptive Layer Normalization modulation parameters have a low-rank structure, so LiteCa builds a compact cache whose rank can be tuned to the available memory budget. A Test-Time Correction step is added to improve output quality without altering the underlying forecasting method. On recent DiT models, the authors report 90-99% lower feature-cache memory than module-level caching, along with faster inference and better generation quality.",
+  "brief_source": "7e75cffdf40df7fc",
+  "written_at": "2026-12-04T14:08:11.638252+00:00"
+ },
  "05d94080313450b7": {
   "brief": "The paper introduces DC-Bench, which tests whether an LLM agent's memory preserves earlier information that changes what the agent should do next, using 800 trajectory pairs that share a task and current observation but require different actions. Each pair is scored on recovery of that information (L1) and on action selection with a fixed policy (L2), and a pair counts only if both trajectories are answered correctly. The authors evaluate 12 existing methods spanning rule-based history retention, in-context memory and external memory, with best paired accuracies of 57.5% at L1 and 27.9% at L2. They also propose DC-Ledger, a training-free in-context method that selects ledger fields by reasoning about how different values would alter the correct action, reaching 64.6% at L1 and 37.5% at L2. For engineers building agents, this suggests that memory selection driven by its effect on the next action can outperform generic history retention.",
   "brief_source": "970b2d096e0116de",
