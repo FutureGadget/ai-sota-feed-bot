@@ -233,6 +233,30 @@ test('turning on asks first, subscribes with the server key, and saves the whole
   assert.deepEqual(events, [['push_enabled', { surface: 'card' }]]);
 });
 
+test('turning on announces itself so the app card can leave, and a failed save does not', async () => {
+  // The card listens for this to go away when notifications are turned on
+  // from Editor's Desk; before, it stayed until the app restarted.
+  const target = new EventTarget();
+  const heard = [];
+  globalThis.addEventListener = target.addEventListener.bind(target);
+  globalThis.removeEventListener = target.removeEventListener.bind(target);
+  globalThis.dispatchEvent = target.dispatchEvent.bind(target);
+  globalThis.addEventListener(push.PUSH_ON_EVENT, (event) => heard.push(event.detail.surface));
+  try {
+    reset();
+    assert.equal(await push.turnOn('desk'), 'on');
+    assert.deepEqual(heard, ['desk']);
+    reset();
+    postStatus = 500;
+    assert.equal(await push.turnOn('card'), 'failed');
+    assert.deepEqual(heard, ['desk'], 'nothing is announced when notifications did not turn on');
+  } finally {
+    delete globalThis.addEventListener;
+    delete globalThis.removeEventListener;
+    delete globalThis.dispatchEvent;
+  }
+});
+
 test('a refused prompt saves nothing', async () => {
   reset();
   answer = 'denied';

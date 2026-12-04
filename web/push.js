@@ -18,6 +18,10 @@ const tr = (key, fallback, vars) => {
 
 export const PUSH_KEY = "ai_feed_push_v1"; // { on, prefs, locale, synced }
 export const CARD_DISMISSED_KEY = "ai_feed_push_card_dismissed_v1";
+// Fired on window when notifications turn on, from the card or the Desk.
+export const PUSH_ON_EVENT = "ai-feed-push-on";
+// How long the card's "Notifications are on" line stays before the card goes.
+export const CARD_CONFIRM_MS = 2500;
 export const TRIGGERS = ["front", "watch", "storylines", "recaps"]; // api/push.js TRIGGERS
 const WATCH_KEY = "ai_feed_watchlist_v1";
 const FOLLOWS_KEY = "ai_feed_storyline_follows_v1";
@@ -194,6 +198,7 @@ export function turnOn(surface) {
           return "failed";
         }
         capture("push_enabled", { surface });
+        globalThis.dispatchEvent?.(new CustomEvent(PUSH_ON_EVENT, { detail: { surface } }));
         return "on";
       });
     })
@@ -290,6 +295,16 @@ export async function mountPushCard() {
   const slot = element("div", "site-transfer-slot");
   card.append(title, body, actions, slot);
 
+  const close = () => {
+    globalThis.removeEventListener(PUSH_ON_EVENT, onElsewhere);
+    card.remove();
+  };
+  // Turned on from the Desk while the card is up: nothing left to offer.
+  const onElsewhere = (event) => {
+    if (event.detail?.surface !== "card") close();
+  };
+  globalThis.addEventListener(PUSH_ON_EVENT, onElsewhere);
+
   on.addEventListener("click", () => {
     on.disabled = true;
     turnOn("card").then((outcome) => {
@@ -297,6 +312,7 @@ export async function mountPushCard() {
         actions.hidden = true;
         body.hidden = true;
         status(slot, tr("push.turnedOn", "Notifications are on. Change them anytime in Editor's Desk."), false);
+        setTimeout(close, CARD_CONFIRM_MS);
         return;
       }
       on.disabled = false;
@@ -307,7 +323,7 @@ export async function mountPushCard() {
     try {
       localStorage.setItem(CARD_DISMISSED_KEY, String(Date.now()));
     } catch {}
-    card.remove();
+    close();
   });
   bar.after(card);
   return card;
