@@ -292,13 +292,16 @@
         "slot.agent_tooling_releases": "에이전트 도구 릴리스",
         "slot.cloud_platform_updates": "클라우드 플랫폼 업데이트",
         "slot.community_signal": "커뮤니티 동향",
+        "slot.frontier_corporate": "기업 소식",
         "slot.frontier_official": "프런티어 연구소",
         "slot.infra_runtime_releases": "인프라·런타임 릴리스",
         "slot.open_weight_releases": "오픈 웨이트 릴리스",
         "slot.overflow": "롱테일",
         "slot.practitioner_analysis": "실무자 분석",
+        "slot.practitioner_posts": "실무자 오피니언",
         "slot.research_watch": "연구 동향",
         "slot.vendor_general_updates": "벤더 업데이트",
+        "slot.video_watch": "영상",
         "snack.hidden": "피드에서 숨겼습니다",
         "snack.removedFromSaved": "저장에서 기사를 뺐습니다",
         "snack.undo": "되돌리기",
@@ -3871,14 +3874,18 @@
       return why;
     }
 
+    // One literal per slot in config/ranking.yaml; a test keeps the keys equal.
     const SLOT_LABELS = {
       frontier_official: t('slot.frontier_official'),
+      frontier_corporate: t('slot.frontier_corporate'),
       agent_tooling_releases: t('slot.agent_tooling_releases'),
       infra_runtime_releases: t('slot.infra_runtime_releases'),
       open_weight_releases: t('slot.open_weight_releases'),
       vendor_general_updates: t('slot.vendor_general_updates'),
       cloud_platform_updates: t('slot.cloud_platform_updates'),
       practitioner_analysis: t('slot.practitioner_analysis'),
+      video_watch: t('slot.video_watch'),
+      practitioner_posts: t('slot.practitioner_posts'),
       community_signal: t('slot.community_signal'),
       research_watch: t('slot.research_watch'),
       overflow: t('slot.overflow'),
@@ -3913,7 +3920,7 @@
         .slice(0, 2)
         .join(' + ');
       if (topics) parts.push(t('ranked.topics', { topics }));
-      if (it.slot) parts.push(SLOT_LABELS[it.slot] || String(it.slot).replace(/_/g, ' '));
+      if (SLOT_LABELS[it.slot]) parts.push(SLOT_LABELS[it.slot]);
       if (it.time_decay_factor != null && String(it.time_decay_factor).trim() !== '') {
         const decay = Number(it.time_decay_factor);
         if (Number.isFinite(decay)) parts.push(t('ranked.fresh', { value: decay.toFixed(2) }));

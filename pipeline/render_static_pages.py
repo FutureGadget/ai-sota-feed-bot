@@ -826,21 +826,6 @@ def _clean_release_summary(summary: str, item_type: str) -> str:
     return text if len(text) >= 25 else ""
 
 
-_RANKED_SLOT_LABELS = {
-    "frontier_official": "frontier engineering",
-    "frontier_corporate": "company news",
-    "agent_tooling_releases": "agent tooling release",
-    "infra_runtime_releases": "infra/runtime release",
-    "open_weight_releases": "open-weight release",
-    "vendor_general_updates": "vendor update",
-    "cloud_platform_updates": "cloud platform update",
-    "practitioner_analysis": "practitioner analysis",
-    "community_signal": "community signal",
-    "research_watch": "research watch",
-    "overflow": "long tail",
-}
-
-
 def _js_tofixed2(value: float) -> str:
     """Number.prototype.toFixed(2) parity for non-negative doubles.
 
@@ -852,15 +837,6 @@ def _js_tofixed2(value: float) -> str:
     if scaled - math.floor(scaled) == 0.5:
         value = math.nextafter(value, math.inf)
     return f"{value:.2f}"
-
-
-def _slot_label(slot: str, code: str) -> str:
-    """A slot's reader-facing name; other languages use their dictionary's ``slot.*``."""
-    if code != locales.DEFAULT:
-        label = locales.ui(code).get(f"slot.{slot}")
-        if label:
-            return label
-    return _RANKED_SLOT_LABELS.get(slot, str(slot).replace("_", " "))
 
 
 def _ranked_because(item: dict, code: str = locales.DEFAULT) -> str:
@@ -882,9 +858,9 @@ def _ranked_because(item: dict, code: str = locales.DEFAULT) -> str:
     topics = [str(t).strip() for t in (item.get("matched_topics") or []) if str(t or "").strip()]
     if topics:
         parts.append(ui["ranked.topics"].format(topics=" + ".join(topics[:2])))
-    slot = item.get("slot")
-    if slot:
-        parts.append(_slot_label(slot, code))
+    slot_label = ui.get(f"slot.{item.get('slot')}")
+    if slot_label:
+        parts.append(slot_label)
     decay_raw = item.get("time_decay_factor")
     if decay_raw is not None and str(decay_raw).strip() != "":
         try:
