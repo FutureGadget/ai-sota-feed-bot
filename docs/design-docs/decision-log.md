@@ -16,6 +16,7 @@
 - **Rationale:** Claude Haiku 5.5 runs adaptive thinking by default, and thinking tokens count against `max_tokens`. In the first feed run after briefs shipped, 40 of 80 summary calls spent all 800 tokens and returned cut-off JSON, so two of the five front-page cards had no brief. Replaying the same request five times: thinking on, 5 of 5 hit the limit; thinking off, 5 of 5 ended at about 300 tokens with valid JSON. The 11 failed production cards all succeeded with the fix. A one-sentence summary and a short brief need no reasoning pass.
 - **Impact:** Fewer output tokens per summary and no truncated replies. The setting lives next to the model because the allowed values differ by model (Sonnet 5.5 rejects `disabled`).
 - **Rollback:** Remove `thinking` from the summary surface.
+- **Also:** The ledger pass now covers yesterday's ledger file as well as today's (`summaries.apply_to_ledger`), because the 24-hour feed reads both. Before, a card admitted late in a UTC day whose call failed kept no brief until it left the window: "Honeypots that hack the hacking agent back" sat at rank 2 without one after the failed run. This also closes the rollout gap noted in "Briefs on the front page five".
 
 ## 2026-12-04 (Bring back Move reading data, copied with the install tap)
 

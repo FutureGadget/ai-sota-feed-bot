@@ -526,8 +526,10 @@ def apply_to_ledger(
     *,
     brief_dir: Path | None = None,
 ) -> int:
-    """Summarize the day's admitted Brief cards (the cards the 24-hour feed serves).
+    """Summarize the admitted Brief cards the 24-hour feed serves: today's ledger and yesterday's.
 
+    Yesterday's file matters because the window spans two UTC days: a card
+    admitted late yesterday whose call failed or hit the cap is retried here.
     ``evidence_from`` maps item keys to this build's candidate rows, which hold
     the full excerpt; the ledger keeps only a short one. Returns cards changed.
     """
@@ -538,10 +540,13 @@ def apply_to_ledger(
     day = brief_ledger.utc_day(run_at)
     if day is None:
         return 0
-    return brief_ledger.edit_items(
-        day.isoformat(),
-        lambda items: summarizer.apply(items, evidence_from=evidence_from),
-        brief_dir=brief_dir,
+    return sum(
+        brief_ledger.edit_items(
+            d.isoformat(),
+            lambda items: summarizer.apply(items, evidence_from=evidence_from),
+            brief_dir=brief_dir,
+        )
+        for d in (day, day - timedelta(days=1))
     )
 
 

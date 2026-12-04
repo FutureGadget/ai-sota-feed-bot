@@ -678,6 +678,25 @@ class LedgerTest(SummarizerCase):
         saved = json.loads((brief_dir / "2026-11-20.json").read_text())["items"]["s1"]
         self.assertEqual(saved["brief"], default_brief("Post 1"))
 
+    def test_yesterdays_ledger_cards_still_in_the_24_hour_feed_are_summarized(self):
+        # The default feed reads today's and yesterday's ledger files. A card
+        # admitted late yesterday whose call failed must be retried today, or it
+        # stays on the front page with no brief until it leaves the window.
+        brief_dir = Path(self.tmp.name) / "brief"
+        brief_dir.mkdir()
+        for day, url in (("2026-11-18", "https://example.com/post-8"), ("2026-11-19", "https://example.com/post-9")):
+            (brief_dir / f"{day}.json").write_text(json.dumps({"date": day, "items": {
+                "s": {"url": url, "title": f"Post {url[-1]}", "story_key": "s",
+                      "content_excerpt": "Fetched article body about phones. " * 20}}}), encoding="utf-8")
+        client = SummaryClient()
+        changed = summaries.apply_to_ledger(self.summarizer(client), "2026-11-20T01:00:00+00:00", {}, brief_dir=brief_dir)
+        self.assertEqual(changed, 1)
+        self.assertEqual(client.titles(), ["Post 9"])
+        yesterday = json.loads((brief_dir / "2026-11-19.json").read_text())["items"]["s"]
+        self.assertEqual(yesterday["brief"], default_brief("Post 9"))
+        older = json.loads((brief_dir / "2026-11-18.json").read_text())["items"]["s"]
+        self.assertNotIn("brief", older)
+
     def test_an_unchanged_ledger_is_not_rewritten(self):
         brief_dir = self._ledger_file({})
         path = brief_dir / "2026-11-20.json"

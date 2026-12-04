@@ -84,8 +84,10 @@ plain English sentence written by Claude Haiku (`pipeline/summaries.py`,
 surface `summary` in `config/translation.json`).
 
 - **Scope.** Every card in the edition (`latest.json`, the run snapshot) and
-  every admitted card in the day's Brief ledger, which is what the 24-hour feed
-  serves. The edition pass runs before `latest.json` is written. The ledger pass
+  every admitted card in today's and yesterday's Brief ledgers, which is what
+  the 24-hour feed serves; today's cards go first under the call cap, and a card
+  from yesterday whose call failed is retried. The edition pass runs before
+  `latest.json` is written. The ledger pass
   runs after admission, because the ledger fills a card's text once and never
   overwrites it.
 - **Input.** The title and the best evidence the build already holds, in this
