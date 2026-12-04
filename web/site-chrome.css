@@ -17,20 +17,16 @@
   font-style: normal;
   font-display: swap;
 }
-/* Korean breaks between words (eojeol), not between syllables: without this
-   a headline, a label or a link can split a word across lines. */
-html[lang="ko"] body {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-html[lang="ko"] :is(h1, h2, h3, h4, p, li, .recap-title) {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-/* Hangul reads best with near-zero tracking and taller lines than Latin
-   display type; pages tune headings with negative tracking for Geist. */
-html[lang="ko"] :is(h1, h2, h3, h4) {
-  letter-spacing: -0.01em;
+/* Numbers inside data labels on Korean and Chinese pages: tabular Geist Mono
+   for digits and numeric punctuation only, so Hangul, Han, Latin words and
+   the spaces between them fall through to the profile's sans face. */
+@font-face {
+  font-family: "Geist Digits";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0024-0025, U+002B-003A;
 }
 /* Fallback faces sized to Geist's metrics (computed from the vendored TTFs
    against Arial/Liberation Sans and Courier New/Liberation Mono), so text
@@ -88,13 +84,100 @@ html[data-theme="light"] {
   /* Shadcn-style tokens (Oat dialogs and inputs, Basecoat via ui/site.css). */
   --background: #ffffff;
   --foreground: #18181b;
-  --font-display: "Geist", "Geist Fallback", "Inter", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Geist", "Geist Fallback", "Inter", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Geist", "Geist Fallback", "Inter", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", monospace;
   /* Precision chrome: hairlines one step darker than --border, 8px controls. */
   --line-strong: #c9c9cf;
   --radius-control: 8px;
+}
+
+/* Script profiles (docs/FRONTEND.md, "Script profiles"): one set of type
+   tokens per writing system, chosen by the nearest lang attribute, so a
+   language name in the menu renders in its own script's face. The default
+   profile (English, Russian) names no CJK family, so the OS picks a CJK face
+   by the element's own lang. Pages consume the numeric tokens through calc() and
+   max(), and each is the identity on the default profile, so Latin tracking
+   and leading never move.
+     --tight          multiplier on negative letter-spacing
+     --lead           added to unitless body line-heights
+     --lead-floor     minimum line-height for display type
+     --display-scale  multiplier on display font sizes */
+:root,
+[lang] {
+  --font-sans: "Geist", "Geist Fallback", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  /* Data and label type: ranks, scores, prices, dates, kickers. */
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Code stays real Geist Mono in every profile. */
+  --font-code: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --tight: 1;
+  --lead: 0;
+  --lead-floor: 0;
+  --display-scale: 1;
+}
+
+[lang]:lang(ru) {
+  --display-scale: 0.94;
+}
+
+[lang]:lang(ko) {
+  --font-sans: "Geist", "Geist Fallback", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "Geist Digits", var(--font-sans);
+  --tight: 0.3;
+  --lead: 0.2;
+  --lead-floor: 1.3;
+  --display-scale: 0.86;
+}
+
+[lang]:lang(zh) {
+  --font-sans: "Geist", "Geist Fallback", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: "Geist Digits", var(--font-sans);
+  --tight: 0;
+  --lead: 0.2;
+  --lead-floor: 1.3;
+  --display-scale: 0.8;
+}
+
+/* A CJK headline on a phone stays under about 34px: Hangul and Han carry more
+   ink per glyph than Latin at the same size. */
+@media (max-width: 640px) {
+  [lang]:lang(ko) {
+    --display-scale: 0.69;
+  }
+  [lang]:lang(zh) {
+    --display-scale: 0.69;
+  }
+}
+
+html {
+  line-height: calc(1.5 + var(--lead, 0));
+}
+
+/* Korean breaks between words (eojeol), not between syllables: without this
+   a headline, a label or a link can split a word across lines. Chinese has
+   no spaces, so it keeps normal breaking; both follow strict CJK line rules. */
+html:lang(ko) body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html:lang(ko) :is(h1, h2, h3, h4, p, li, .recap-title) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html:lang(ko) body,
+html:lang(zh) body {
+  line-break: strict;
+}
+/* Long Russian words hyphenate or wrap instead of overflowing a phone. */
+html:lang(ru) :is(h1, h2, h3, h4) {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
 }
 
 html[data-theme="dark"] {
@@ -142,11 +225,11 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: calc(-0.025em * var(--tight, 1));
 }
 
 code, kbd, samp, pre {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
 }
 
 .site-chrome {
@@ -199,7 +282,7 @@ code, kbd, samp, pre {
   font-family: var(--font-display);
   font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: calc(-0.02em * var(--tight, 1));
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -235,7 +318,7 @@ code, kbd, samp, pre {
   background: transparent;
   color: var(--fg);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: .75rem;
   letter-spacing: 0.02em;
   line-height: 1;
   text-decoration: none;
@@ -329,9 +412,9 @@ code, kbd, samp, pre {
   border-radius: calc(var(--radius-control) - 2px);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: .9375rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: calc(1.2 + var(--lead, 0));
   text-decoration: none;
   white-space: nowrap;
 }
@@ -407,7 +490,7 @@ code, kbd, samp, pre {
   border-radius: 4px;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent);
-  font-size: 0.58rem;
+  font-size: .75rem;
   font-weight: 700;
   line-height: 1;
 }
@@ -420,9 +503,9 @@ code, kbd, samp, pre {
   margin: 0;
   color: var(--fg);
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 5.8vw, 2.35rem);
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-size: calc(clamp(1.7rem, 5.8vw, 2.35rem) * var(--display-scale, 1));
+  letter-spacing: calc(-0.035em * var(--tight, 1));
+  line-height: max(1, var(--lead-floor, 0));
 }
 
 .site-page-heading > p,
@@ -468,8 +551,8 @@ code, kbd, samp, pre {
   background: transparent;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.25;
+  font-size: .75rem;
+  line-height: calc(1.25 + var(--lead, 0));
   text-decoration: none;
   white-space: normal;
 }
@@ -554,7 +637,7 @@ code, kbd, samp, pre {
   border: 1px solid var(--border);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: .8125rem;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -569,7 +652,7 @@ code, kbd, samp, pre {
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--fg);
-  font-size: 0.72rem;
+  font-size: .75rem;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -629,7 +712,7 @@ code, kbd, samp, pre {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.45rem;
-  letter-spacing: -0.025em;
+  letter-spacing: calc(-0.025em * var(--tight, 1));
 }
 
 .site-dialog-close {
@@ -664,7 +747,7 @@ code, kbd, samp, pre {
   margin: 0 0 0.35rem;
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: .8125rem;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -696,7 +779,7 @@ code, kbd, samp, pre {
   border-bottom: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: transparent;
-  font-size: 0.76rem;
+  font-size: .8125rem;
 }
 
 .site-dialog .site-actions-fallback > button {
@@ -712,8 +795,8 @@ code, kbd, samp, pre {
 .site-nav-desc {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
-  line-height: 1.3;
+  font-size: .8125rem;
+  line-height: calc(1.3 + var(--lead, 0));
 }
 
 .site-dialog .site-nav-fallback a[aria-current="page"] {
@@ -737,9 +820,9 @@ code, kbd, samp, pre {
 .site-brand {
   gap: 0.55rem;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: calc(-0.015em * var(--tight, 1));
 }
 
 /* The 📰 span becomes the Precision mark: a red tile with three ruled lines. */
@@ -771,9 +854,9 @@ code, kbd, samp, pre {
 .site-dialog-close {
   border-radius: var(--radius-control);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: .875rem;
   font-weight: 500;
-  letter-spacing: -0.005em;
+  letter-spacing: calc(-0.005em * var(--tight, 1));
   text-transform: none;
 }
 
@@ -807,8 +890,8 @@ code, kbd, samp, pre {
 .site-page-heading h1 {
   font-family: var(--font-display);
   font-weight: 650;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+  letter-spacing: calc(-0.045em * var(--tight, 1));
+  line-height: calc(1.02 + var(--lead, 0));
 }
 
 .site-nav-fallback,
@@ -826,7 +909,7 @@ code, kbd, samp, pre {
   border-right: 0;
   border-radius: 6px;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: .875rem;
   color: var(--muted);
 }
 
@@ -845,14 +928,14 @@ code, kbd, samp, pre {
 }
 
 .site-context .archive {
-  font-size: 0.75rem;
+  font-size: .8125rem;
   letter-spacing: 0;
 }
 
 .site-context .archive select {
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: .875rem;
 }
 
 .site-dialog {
@@ -863,12 +946,12 @@ code, kbd, samp, pre {
 .site-dialog-head h2 {
   font-weight: 650;
   font-size: 1.25rem;
-  letter-spacing: -0.03em;
+  letter-spacing: calc(-0.03em * var(--tight, 1));
 }
 
 .site-nav-group-label {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: .8125rem;
   font-weight: 550;
   letter-spacing: 0;
   text-transform: none;
@@ -880,7 +963,7 @@ code, kbd, samp, pre {
 .site-dialog .site-actions-fallback > button {
   border-radius: var(--radius-control);
   border-bottom: 0;
-  font-size: 0.9rem;
+  font-size: .9375rem;
 }
 
 .site-dialog .site-nav-fallback a:hover,
@@ -945,7 +1028,7 @@ code, kbd, samp, pre {
   .site-bar-actions > .site-language-menu > summary {
     padding-right: 0.6rem;
     padding-left: 0.6rem;
-    font-size: 0.8rem;
+    font-size: .8125rem;
   }
 
   .site-desk-full {
@@ -961,7 +1044,7 @@ code, kbd, samp, pre {
   }
 
   .site-page-heading h1 {
-    font-size: 1.8rem;
+    font-size: calc(1.8rem * var(--display-scale, 1));
   }
 
   .site-nav-fallback,
@@ -995,7 +1078,7 @@ code, kbd, samp, pre {
   .site-context .archive select {
     border-left: 0;
     padding-left: 0.65rem;
-    font-size: 0.68rem;
+    font-size: .75rem;
   }
 }
 
@@ -1104,7 +1187,7 @@ a[data-subscribe-inline][hidden] {
 .subscribe-inline-kicker {
   margin: 0 0 0.45rem;
   font-family: var(--inline-mono);
-  font-size: 0.78rem;
+  font-size: .8125rem;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -1176,9 +1259,9 @@ html[data-theme="dark"] .subscribe-inline-row button {
 .subscribe-inline-note {
   margin: 0.5rem 0 0;
   font-family: var(--inline-mono);
-  font-size: 0.68rem;
+  font-size: .75rem;
   letter-spacing: 0.03em;
-  line-height: 1.5;
+  line-height: calc(1.5 + var(--lead, 0));
   color: var(--muted);
 }
 
@@ -1194,7 +1277,7 @@ html[data-theme="dark"] .subscribe-inline-row button {
 
 .subscribe-inline-msg {
   margin: 0.55rem 0 0;
-  font-size: 0.9rem;
+  font-size: .9375rem;
   color: var(--muted);
 }
 
@@ -1248,7 +1331,7 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 .site-install-status {
   margin: 0.4rem 0 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: .875rem;
 }
 
 .site-install-row {
@@ -1279,7 +1362,7 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 }
 
 .site-install-row .site-nav-text {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .site-install-row .site-nav-desc {
@@ -1293,8 +1376,8 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   padding-inline-start: 1.25rem;
   list-style: decimal;
   color: var(--fg);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: calc(1.55 + var(--lead, 0));
 }
 
 .site-install-steps li {
@@ -1325,8 +1408,8 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 .site-transfer-hint {
   margin: 0 0 0.75rem;
   color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.45;
+  font-size: .875rem;
+  line-height: calc(1.45 + var(--lead, 0));
 }
 
 .site-transfer-actions {
@@ -1348,8 +1431,8 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 .site-transfer-quiet {
   min-height: 44px;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  line-height: 1.3;
+  font-size: .9375rem;
+  line-height: calc(1.3 + var(--lead, 0));
   white-space: normal;
   cursor: pointer;
 }
@@ -1389,7 +1472,7 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 
 .site-transfer-slot label {
   color: var(--fg);
-  font-size: 0.85rem;
+  font-size: .875rem;
   font-weight: 600;
 }
 
@@ -1414,8 +1497,8 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 .site-transfer-status {
   margin: 0;
   color: var(--fg);
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: .9375rem;
+  line-height: calc(1.45 + var(--lead, 0));
 }
 
 .site-transfer-status:empty {
@@ -1432,9 +1515,9 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   gap: 0.5rem;
   margin: 0;
   color: var(--fg);
-  font-size: 0.9rem;
+  font-size: .9375rem;
   font-weight: 550;
-  line-height: 1.45;
+  line-height: calc(1.45 + var(--lead, 0));
 }
 
 .site-transfer-check {
@@ -1464,15 +1547,15 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   font-family: var(--font-sans);
   font-size: 1.02rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: calc(1.3 + var(--lead, 0));
   letter-spacing: 0;
 }
 
 .site-transfer-card-body {
   margin: 0 0 0.8rem;
   color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: .9375rem;
+  line-height: calc(1.45 + var(--lead, 0));
 }
 
 /* ---- Notifications (web/push.js) ---------------------------------------
@@ -1519,15 +1602,15 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 
 .site-push-label {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: calc(1.3 + var(--lead, 0));
 }
 
 .site-push-desc {
   color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.4;
+  font-size: .875rem;
+  line-height: calc(1.4 + var(--lead, 0));
   text-wrap: pretty;
 }
 

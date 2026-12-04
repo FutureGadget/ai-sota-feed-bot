@@ -42,8 +42,8 @@ class PlaybookSurfaceTest(unittest.TestCase):
         self.assertIn("border: 1px solid color-mix(in srgb, var(--apply-edge) 35%, var(--border))", self.html)
         self.assertIn("background:var(--apply-wash)", self.html)
         self.assertIn(".pb-apply p { margin:0; font-size:1.06rem;", self.html)
-        # Apply text (1.06rem) is larger than the signal/expected text (.88/.9rem).
-        self.assertIn(".pb-signal p { margin:0; font-size:.88rem;", self.html)
+        # Apply text (1.06rem) is larger than the signal/expected text (.9375rem).
+        self.assertIn(".pb-signal p { margin:0; font-size:.9375rem;", self.html)
 
     def test_effort_is_a_meter_not_a_colored_pill(self) -> None:
         self.assertIn("pb-eff-seg", self.html)

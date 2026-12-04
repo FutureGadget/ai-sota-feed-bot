@@ -548,14 +548,11 @@ TEASER_CSS = """\
     .community-teaser a { display:grid; gap:.3rem; padding:.85rem 1rem; border:1px solid var(--border);
       border-left:4px solid var(--accent); border-radius:6px; background:var(--card); color:inherit; text-decoration:none; }
     .community-teaser a:hover, .community-teaser a:focus-visible { border-color:var(--accent); }
-    .ct-label { font-family:var(--font-mono); font-size:.72rem; font-weight:700; color:var(--accent); }
-    .ct-title { font-size:1.02rem; font-weight:700; line-height:1.3; }
-    .ct-quote { font-size:.86rem; line-height:1.45; color:var(--muted); }
+    .ct-label { font-family:var(--font-mono); font-size:.75rem; font-weight:700; color:var(--accent); }
+    .ct-title { font-size:1.02rem; font-weight:700; line-height:calc(1.3 + var(--lead, 0)); }
+    .ct-quote { font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); color:var(--muted); }
     .ct-quote-author { font-weight:600; color:var(--fg); }
-    .ct-meta { font-family:var(--font-mono); font-size:.72rem; color:var(--muted); }
-    html[lang="ko"] .community-teaser :is(.ct-label, .ct-meta) { font-family:var(--font-sans); letter-spacing:0; }
-    html[lang="ko"] .ct-title { line-height:1.42; }
-    html[lang="ko"] .ct-quote { line-height:1.65; }
+    .ct-meta { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
 """
 
 THREAD_CSS = """\
@@ -563,26 +560,26 @@ THREAD_CSS = """\
     main { max-width:820px; padding-left:1.35rem; padding-right:1.35rem; }
     .community-hero { margin:2.2rem 0 1.3rem; }
     .community-kicker a { color:var(--accent); text-decoration:none; }
-    .community-kicker { margin:0 0 .35rem; font-family:var(--font-mono); font-size:.78rem; font-weight:700; color:var(--accent); }
-    .community-hero h2 { margin:0; font-family:var(--font-display); font-size:clamp(2.2rem,5.6vw,3.4rem);
-      font-weight:700; letter-spacing:-.04em; line-height:.98; }
-    .community-dek { margin:.7rem 0 0; color:var(--muted); font-size:.95rem; line-height:1.55; max-width:44rem; }
+    .community-kicker { margin:0 0 .35rem; font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .community-hero h2 { margin:0; font-family:var(--font-display); font-size:calc(clamp(2.2rem,5.6vw,3.4rem) * var(--display-scale, 1));
+      font-weight:700; letter-spacing:calc(-.04em * var(--tight, 1)); line-height:max(.98, var(--lead-floor, 0)); }
+    .community-dek { margin:.7rem 0 0; color:var(--muted); font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); max-width:44rem; }
     .community-post { border:1px solid var(--border); border-radius:6px; background:var(--card); margin:0 0 1.6rem; }
     .thread-head { display:grid; gap:.35rem; padding:1rem 1.1rem; border-bottom:1px solid var(--border); }
     .thread-reddit .thread-head { border-left:4px solid var(--accent); }
     .thread-dcinside .thread-head { border-left:4px solid var(--signal); }
-    .thread-board { font-family:var(--font-mono); font-size:.72rem; color:var(--muted); }
-    .thread-title { margin:0; font-size:1.3rem; font-weight:700; line-height:1.3; letter-spacing:-.01em; }
-    .thread-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .6rem; font-size:.78rem; color:var(--muted); }
+    .thread-board { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .thread-title { margin:0; font-size:1.3rem; font-weight:700; line-height:calc(1.3 + var(--lead, 0)); letter-spacing:calc(-.01em * var(--tight, 1)); }
+    .thread-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .6rem; font-size:.8125rem; color:var(--muted); }
     .thread-author { font-weight:600; color:var(--fg); }
     .thread-tag { margin-left:.15rem; font-weight:400; color:var(--muted); }
-    .thread-flair { padding:0 .35rem; border:1px solid var(--border); border-radius:3px; font-size:.7rem; }
-    .thread-op { padding:0 .35rem; border-radius:3px; background:var(--accent); color:#fff; font-size:.68rem; font-weight:700; }
-    .thread-score { font-family:var(--font-mono); font-size:.72rem; }
+    .thread-flair { padding:0 .35rem; border:1px solid var(--border); border-radius:3px; font-size:.75rem; }
+    .thread-op { padding:0 .35rem; border-radius:3px; background:var(--accent); color:#fff; font-size:.75rem; font-weight:700; }
+    .thread-score { font-family:var(--font-mono); font-size:.75rem; }
     .thread-post { padding:1rem 1.1rem .6rem; }
-    .thread-post p, .thread-body p { margin:0 0 .6rem; line-height:1.6; font-size:.95rem; white-space:pre-line; }
+    .thread-post p, .thread-body p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); font-size:1rem; white-space:pre-line; }
     .thread-comments { padding:.3rem 1.1rem 1rem; border-top:1px solid var(--border); }
-    .thread-comments-head { margin:.6rem 0 .2rem; font-family:var(--font-mono); font-size:.78rem; font-weight:700; color:var(--muted); }
+    .thread-comments-head { margin:.6rem 0 .2rem; font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--muted); }
     .thread-comment { padding:.7rem 0 .1rem; border-top:1px solid var(--border); }
     .thread-comments-head + .thread-comment { border-top:0; }
     .thread-replies { margin-left:.9rem; padding-left:.85rem; border-left:2px solid var(--border); }
@@ -590,31 +587,27 @@ THREAD_CSS = """\
     .thread-comment.is-op > .thread-body { border-left:2px solid var(--accent); padding-left:.6rem; }
     .thread-body { margin-top:.3rem; }
     .community-post details.thread-refs { margin:.1rem 0 .55rem; padding:0; border:0; border-radius:0;
-      background:transparent; box-shadow:none; overflow:visible; font-size:.76rem; color:var(--muted); }
+      background:transparent; box-shadow:none; overflow:visible; font-size:.8125rem; color:var(--muted); }
     .community-post details.thread-refs > summary { display:inline-flex; padding:0; margin:0; border:0;
-      background:transparent; font-size:.76rem; font-weight:500; color:var(--muted); cursor:pointer; list-style:none; }
+      background:transparent; font-size:.8125rem; font-weight:500; color:var(--muted); cursor:pointer; list-style:none; }
     .community-post details.thread-refs > summary::-webkit-details-marker { display:none; }
     .community-post details.thread-refs > summary::before { content:"↳ "; }
     .community-post details.thread-refs > summary::after { content:none; display:none; }
     .community-post details.thread-refs > ul { margin:.3rem 0 0; padding-left:1.1rem; }
-    .thread-note { margin:0; padding:.8rem 1.1rem; border-top:1px solid var(--border); color:var(--muted); font-size:.76rem; line-height:1.5; }
-    .community-recap-link { margin:0; padding:.8rem 1.1rem 1rem; font-size:.9rem; font-weight:600; }
+    .thread-note { margin:0; padding:.8rem 1.1rem; border-top:1px solid var(--border); color:var(--muted); font-size:.8125rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .community-recap-link { margin:0; padding:.8rem 1.1rem 1rem; font-size:.9375rem; font-weight:600; }
     .community-list { list-style:none; margin:0 0 2rem; padding:0; border-top:1px solid var(--border); }
     .community-row a { display:grid; gap:.3rem; padding:1rem .2rem; border-bottom:1px solid var(--border);
       color:inherit; text-decoration:none; }
     .community-row a:hover .cr-title, .community-row a:focus-visible .cr-title { color:var(--accent); }
-    .cr-kind { font-family:var(--font-mono); font-size:.72rem; font-weight:700; color:var(--accent); }
+    .cr-kind { font-family:var(--font-mono); font-size:.75rem; font-weight:700; color:var(--accent); }
     .cr-weekly { color:var(--signal); }
-    .cr-title { font-size:1.1rem; font-weight:700; line-height:1.3; }
-    .cr-meta { font-family:var(--font-mono); font-size:.72rem; color:var(--muted); }
+    .cr-title { font-size:1.1rem; font-weight:700; line-height:calc(1.3 + var(--lead, 0)); }
+    .cr-meta { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
     .community-empty { color:var(--muted); }
     .thread-post p, .thread-body p { max-width:70ch; }
-    .thread-post p { font-size:1rem; line-height:1.65; }
-    .thread-meta .thread-author { font-size:.84rem; }
-    html[lang="ko"] :is(.thread-board, .community-kicker, .cr-kind, .cr-meta, .thread-comments-head,
-      .thread-score) { font-family:var(--font-sans); letter-spacing:0; }
-    html[lang="ko"] :is(.thread-title, .cr-title) { line-height:1.42; letter-spacing:-.01em; }
-    html[lang="ko"] :is(.thread-post p, .thread-body p) { line-height:1.78; }
+    .thread-post p { font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .thread-meta .thread-author { font-size:.875rem; }
     @media (max-width:560px) {
       main { padding-left:1rem; padding-right:1rem; }
       .thread-head, .thread-post, .thread-comments { padding-left:.85rem; padding-right:.85rem; }
