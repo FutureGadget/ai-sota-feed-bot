@@ -1,0 +1,42 @@
+{
+ "c299d13826d804e6": {
+  "brief": "The framework uses coding agents, rollout-driven refinement and quality-diversity search to evolve robot controllers from RGB or RGB-D observations and proprioception. Each offspring is scored against its parent on identical task configurations, so paired rollouts reveal improvements and regressions that guide selection. Skills, insights and complete planners distilled from the search are stored in a persistent library that later searches can reuse. Evolved planners reached a mean task-level Q-score of 0.689 on 14 BEHAVIOR-1K mobile manipulation tasks and ran manipulation tasks in unseen RoboCasa365 kitchens without further adaptation. On memory-intensive tabletop benchmarks they reported 98.36% success across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original.",
+  "brief_source": "dd4a2c9f67533fa1",
+  "written_at": "2026-12-04T05:09:27.333901+00:00"
+ },
+ "c36449c36be0ad17": {
+  "brief": "The release covers NERFAudit v1.1.0, a runner-first auditing toolkit paired with a 12-month empirical benchmark spanning 6 harnesses and 7 engines, including Claude Code, OpenAI Codex, Google Gemini/Antigravity, Grok Build, and local open-weights models. It outputs summary.json with per-thread-role stratification and cost telemetry, a normalized monthly usage CSV, a turns.jsonl.gz file, a Codex credits drawdown ledger, and 300-DPI PNG/SVG charts. A 6-layer deterministic guardrail engine runs in under 15 ms with zero extra LLM tokens on clean edits and uses only Python stdlib, and the authors say it works across optimizers and frameworks. The benchmark reports that at n=100 per arm, the five non-Claude/Codex arms sit strictly below both Claude Code and OpenAI Codex with no 95% CI overlap. The authors also note that raw static heuristics flag benign patterns at 163–348 hits per 1k edits, so their detectors are not used on raw output alone.",
+  "brief_source": "4ff8f6d0ac192a58",
+  "written_at": "2026-12-04T05:09:37.617211+00:00"
+ },
+ "c7892c7b614ffc4c": {
+  "brief": "The paper identifies two problems in combining step-level evidence binding with active evidence acquisition for vision-language models: evidence insufficiency, where binding can amplify hallucination, and step hallucination, where errors accumulate across steps. To address them, it proposes SAVE-CoT, which has three components: Iterative Evidence Evaluation to assess and refine evidence sufficiency, Rigorous Step Verification to check each pending step, and Stepwise Verified Binding to interleave verified steps with sufficient evidence. The authors report that the method significantly outperforms baselines across five VQA benchmarks, four backbones, and several metrics. The framework requires no training, so engineers can apply it to existing vision-language models without fine-tuning.",
+  "brief_source": "919427f3d43992b4",
+  "written_at": "2026-12-03T23:12:21.836938+00:00"
+ },
+ "c86dc9c84cf7f490": {
+  "brief": "The Molmo 3 release introduces 4B and 8B vision-language models that estimate distance to objects, surface orientation, and the position of a point across camera views, including whether it is concealed. The models can also locate objects from natural-language descriptions using points, segmentation masks, or 3D bounding boxes. In the authors' evaluations, Molmo 3 outperforms the closed models Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction, and leads open-weight models such as Qwen3.8-27B and Qwen3-VL on 2D pointing. As the backbone of a vision-language-action policy, the 4B model matches similarly sized Qwen models on standard robot manipulation benchmarks and performs better on spatially challenging tasks. The model weights, training data, and training code are being released, and the architecture builds on the attention-based pointing design introduced in MolmoPoint.",
+  "brief_source": "d1e4c16e019a1812",
+  "written_at": "2026-12-04T05:09:07.856328+00:00"
+ },
+ "c95a423707908c26": {
+  "brief": "The paper studies how the grouping of d answers into trees affects single-draw accuracy under hierarchical top-p sampling, so the choice of tree structure alters the draw distribution. For p > 1-1/d, peeling off the most probable remaining answer keeps every answer reachable under any tree and minimizes model-expected single-draw accuracy, with the threshold sharp for d ≥ 3. At p = 0.90, any menu size qualifies when at most nine answers can survive, which the authors count by the first rank reaching a fraction p of remaining mass. A tree that drops a survivor wins on one draw but loses once the budget is large enough to sample a gold answer independently from the model. On two four-choice benchmarks, the observed gold hit rate favored the control trees at one draw and first favored the chain at three draws.",
+  "brief_source": "f1721f088137a19c",
+  "written_at": "2026-12-04T03:09:34.358391+00:00"
+ },
+ "cbe7fe7c43bf2c42": {
+  "brief": "Tether AI Research has released VisionPsy2, a lightweight multimodal model family built for edge devices, with a flagship 850M-parameter model and a compressed 490M-parameter model. The models were produced through an enhanced post-training and failure-analysis pipeline combined with geometric depth and vocabulary pruning. On a suite of 26 benchmarks covering document understanding, visual perception, reasoning, and instruction following, the company reports that every larger model it compared against scores below VisionPsy2-850M. For engineers, the practical change is that vision-language inference may run locally on phones and similar hardware, avoiding the heat, battery drain, and multi-second latency that the authors associate with 2B to 4B models, while keeping images off the cloud.",
+  "brief_source": "41e231ea2c251a51",
+  "written_at": "2026-12-04T05:09:58.644390+00:00"
+ },
+ "cc1b16fd28a2ead8": {
+  "brief": "The authors extend claim-level provenance with failure cause, persistence, scope and resolution state, then test it on CausalTrustBench, where the subagent, task, wrong recommendation and rejection stay fixed and only the cause changes. Supervisors that rely only on outcome memory over-penalize resolved transient failures and under-react to persistent weakness across three model families and one heterogeneous team. Cause-aware graph state lowers delegation regret and false-claim survival, and a scoped update rule driven by the true cause cuts trust-calibration error from 0.068 to 0.024. The graph alone does not consistently beat a skill-conditioned baseline, and a rule driven by LLM-inferred causes recovers only part of the gain, mainly because supervisors rarely recognize missing context. Downstream task success barely changes, so the reported benefit is in oversight decisions rather than task accuracy.",
+  "brief_source": "10cc1d6616305eb1",
+  "written_at": "2026-12-04T02:08:07.095392+00:00"
+ },
+ "ce6bb4e310bbe2a2": {
+  "brief": "The researchers introduce TraceWitness, which scores how well a reconstructed chain of thought matches what a tool-using agent actually did in a given run, using either native CoT annotations or logged decisions when those are unavailable. Its evaluation covers tool-fact coverage, tool-evidence precision and critical errors, and a deterministic verifier checks verbatim quotations, event references and event order. Across seven reconstruction methods, six produced scorable outputs, while one could not be reproduced on current models due to time-sensitive applicability. On Web-Bench, Trace Inversion scored 71.75/100 in semantic similarity to native CoT yet recovered just 16.21% of annotated steps on average, showing that semantic resemblance does not reflect execution fidelity. The authors released the dataset on Hugging Face and the evaluator on GitHub.",
+  "brief_source": "c80c08f88cb60f12",
+  "written_at": "2026-12-04T03:09:01.433531+00:00"
+ }
+}
