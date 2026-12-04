@@ -9,6 +9,11 @@
   "brief_source": "826e6d0cc09e606a",
   "written_at": "2026-12-03T23:11:04.988429+00:00"
  },
+ "42ac225927f3a0bc": {
+  "brief": "The paper shows that TurnBench v1, a benchmark for end-of-turn and interruption detection, can be gamed: causal rules on voice activity reach recall of 0.984 for end-of-turn and 0.997 for interruption under the false-positive ceiling, while the TurnBench voice activity projection baseline adds little. The original scoring allows many predictions per event, caps false positives per span, ignores latency, and keeps windows open for up to 3 s, and a stricter event-based variant introduces its own shortcut by filtering positives and negatives differently. The authors propose scoring probabilities at fixed decision points, filtering both classes identically, and using threshold-free metrics. Under this protocol current voice activity is close to chance, while the VAP baseline reaches an AUC of 0.80 for end-of-turn and 0.76 for interruption. The TurnBench authors have adopted the protocol.",
+  "brief_source": "d1cd5be023f53a22",
+  "written_at": "2026-12-04T13:08:17.802015+00:00"
+ },
  "44237630968b75ff": {
   "brief": "Ark selects the attention kernel for each token individually, in every layer and KV group, using a learned router. Tokens routed to the exponential kernel are kept in a KV cache, while the remaining tokens are folded into a fixed-size recurrent state, and every query reads from both memories. Across models from 400M to 2B parameters, the authors report accuracy competitive with Transformers and with softmax/linear hybrids, while storing about 90% less memory than Transformers and 25 to 53% less than the hybrids. The smaller memory footprint speeds up long-context decoding: at 64K context, the 2B model is reported to be 1.8 times faster than a GLA hybrid and 3.8 times faster than FlashAttention-4. Code is published at github.com/goombalab/ark.",
   "brief_source": "d51bda35b41282dd",
