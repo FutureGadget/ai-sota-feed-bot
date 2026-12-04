@@ -22,20 +22,27 @@ them, and `tests/test_home_template.py` fails when a committed page is stale.
 | A link to a page that may have a localized version | `{{href:/path}}` |
 | Inline script | `t('key')` or `t('key', { name: value })` |
 | Inline script, a sentence that holds trusted markup | `tHtml('key', { link: html })` |
-| `web/site-chrome.js`, `nav-updates.js`, `subscribe-inline.js`, `watchlist.js`, `reader-transfer.js`, `install.js` | `tr('key', 'English text', vars)` |
+| `web/site-chrome.js`, `nav-updates.js`, `subscribe-inline.js`, `watchlist.js`, `reader-transfer.js`, `install.js`, `push.js` | `tr('key', 'English text', vars)` |
 
 The build embeds a `window.UI` dictionary in each page. It holds only the keys
 that page's scripts name in a quoted literal, so write the key out in full. Do
 not build one with `'slot.' + name`. Pick between keys with a ternary or a
 lookup table of literals instead.
 
-`reader-transfer.js` and `install.js` are loaded on demand by `site-chrome.js`;
+`reader-transfer.js`, `install.js` and `push.js` are loaded on demand by `site-chrome.js`;
 `LAZY_SCRIPTS` in `pipeline/render_home.py` puts their keys in the page
 dictionary.
 
 The external scripts also run on pages that have no dictionary. `tr()` shows the
 English text you pass when `t()` does not exist, so that text must equal the
 English value in `config/ui/en.json`. A test checks this.
+
+`tr()` shows the same English text when the page's dictionary lacks the key.
+A browser can show an older copy of a page with the current scripts, because
+the server answers every script URL with the current file, whatever `?v=` the
+page asks for. That older page was built before the key existed.
+`tests/test_stale_page_text.mjs` runs each script's `tr()` against a page with
+a key removed. A new script that reads `globalThis.t` must join its list.
 
 Text that comes from data is not UI text. Feed cards and Editor's Desk items
 (titles and summaries from `/api/updates`) are translated per item by the
