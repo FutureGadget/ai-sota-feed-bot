@@ -1890,7 +1890,7 @@ DAILY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     .articles { gap:0; }
     article { display:grid; grid-template-columns:minmax(12rem,.62fr) minmax(0,1.38fr);
       gap:.35rem 2rem; padding:1rem 0; border:0; border-bottom:1px solid var(--border);
-      border-radius: var(--radius-control); background:transparent; box-shadow:none; }
+      border-radius:0; background:transparent; box-shadow:none; }
     article h3 { grid-column:1; grid-row:1 / span 3; margin:0;
       font-family:var(--font-display); font-size:1.12rem; line-height:1.25; }
     article h3 a:hover { color:var(--accent); }
@@ -1926,7 +1926,7 @@ DAILY_RECAP_CSS = RECAP_VIDEO_CSS + """\
       .intro .tldr, .intro > p { grid-column:1; grid-row:auto; }
       .toc a { min-width:50%; border-bottom:1px solid var(--border); }
       article { grid-template-columns:1fr; gap:.55rem; }
-      article h3, .art-meta, .art-summary, .playbook-takeaway { grid-column:1; grid-row:auto; }
+      article h3, .art-meta, .art-summary, .art-brief, .playbook-takeaway { grid-column:1; grid-row:auto; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
 """ + RECAP_READABLE_CSS

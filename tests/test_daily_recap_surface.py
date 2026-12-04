@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
@@ -32,6 +33,20 @@ class DailyRecapSurfaceTest(unittest.TestCase):
         self.assertIn(".finish-line", css)
         self.assertIn(".playbook-takeaway", css)
         self.assertIn("@media (prefers-reduced-motion:reduce)", css)
+
+    def test_phones_stack_every_article_part_in_one_column(self) -> None:
+        def selectors(css: str, declaration: str) -> set[str]:
+            css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+            return {
+                sel.strip()
+                for group in re.findall(r"([^{}]+)\{[^}]*" + re.escape(declaration) + r"[;\s}]", css)
+                for sel in group.split(",")
+            }
+
+        desktop, phone = render.DAILY_RECAP_CSS.split("@media (max-width:560px)", 1)
+        second_column = selectors(desktop, "grid-column:2")
+        self.assertIn(".art-brief", second_column)
+        self.assertLessEqual(second_column, selectors(phone, "grid-column:1"))
 
     def test_shell_renders_capped_playbook_takeaways(self) -> None:
         self.assertIn("renderPlaybookTakeaway", self.html)
