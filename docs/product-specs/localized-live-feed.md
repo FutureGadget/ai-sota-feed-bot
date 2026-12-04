@@ -32,7 +32,7 @@ Behavior of a localized page.
   alternates.
 - It requests `/api/feed?locale=ko`, `/api/playbook?locale=ko`, and
   `/api/updates?locale=ko`. The feed is the English home's feed for the same
-  parameters (see "Per-card translations"). The Editor's Desk strip and panels
+  parameters (see "Per-card translations"). The Editor's Desk panels
   read `/api/updates` (see "Per-item translations: the Editor's Desk").
 - A card with no current translation keeps its English text. Its title and
   summary carry `lang="en"` and a muted "영문" tag, so readers and screen readers
@@ -131,7 +131,7 @@ localized_feed_budget usd_spent=<n> cap=<n> month=<YYYY-MM>
 
 ## Per-item translations: the Editor's Desk
 
-The "Latest from the Editor's Desk" strip and the updates panels list the
+The Editor's Desk updates panels list the
 editorial catalog (`lib/editorial-catalog.js`, served by `/api/updates`): recap,
 storyline, topic, foundation, and playbook items. Each shows a title and a
 one-line summary. On `/ko/` each item is Korean where a current translation
@@ -256,7 +256,7 @@ pipeline/translator.py             # Claude calls and the USD ledger
 api/feed.js                        # per-card overlay
 lib/update-translations.js         # per-item desk overlay (/api/updates)
 lib/locales.js                     # locales and the kill switch
-web/nav-updates.js                 # the desk strip and panels
+web/nav-updates.js                 # the desk panels
 data/i18n/<locale>/feed/cards.json # the card store
 data/i18n/<locale>/updates/titles.json # the desk store
 ui/templates/index.html            # the one home template

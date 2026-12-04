@@ -55,9 +55,8 @@ What changed after the first live pass:
   shelf, Practitioners (the practitioner lane only renders when at least two
   entries have real ports). The shelf shows the dominant capability plus a group
   count, lens badges, and an inline port count, and tables stack into labelled
-  rows under 760px. The feed carries a three-card `Skill Radar · rising this
-  week` strip in `web/skills-strip.{css,js}` reading `web/skills-top.json`; it
-  starts hidden and stays hidden if the artifact is missing.
+  rows under 760px. The home page has no Skill Radar strip; `/skills` is
+  reached from the Editor's Desk.
 - **Rising is nearly empty on purpose.** It requires a velocity baseline or new
   port repos, and there is exactly one history snapshot so far. It fills over the
   first week of 6-hourly runs.
@@ -72,8 +71,7 @@ What changed after the first live pass:
   `render_static_pages.py` (`render_skills_page`, `render_skill_pages`) from
   `data/skills/latest.json`. 50 family pages were generated for the families the
   board actually references; the rest stay in the artifact.
-- Served payloads are static: `web/skills-data.json` (66 KB) and
-  `web/skills-top.json` (the 3-card slice the feed strip will use). No API
+- The served payload is static: `web/skills-data.json` (66 KB). No API
   route, no R2 key, no function budget: under the Cloudflare Worker, `public/`
   assets are unmetered and served before the Worker runs.
 - Routes were added to **both** `vercel.json` (`rewrites`) and

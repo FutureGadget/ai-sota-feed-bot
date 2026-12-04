@@ -336,9 +336,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   self-hosted in `web/fonts/`); pages and render templates
   consume those tokens and must not redefine them (`BroadsheetThemeTest`).
   `front-page.css` sets the Brief's first five stories as a newspaper front
-  page for both `index.html` and `ko/index.html`. `nav-updates.js` (shared, deferred) renders
-  published-item discovery in the
-  feed, Desk, and section roots; `editorial-state.js` tracks opened versions.
+  page for both `index.html` and `ko/index.html`. The home page is one 980px
+  column: masthead, tab bar, then the list, with only the watchlist module
+  (readers who watch something) between them. `nav-updates.js` (shared,
+  deferred) renders published-item discovery in the Desk and section roots;
+  `editorial-state.js` tracks opened versions.
   `updates.html` is the complete Latest/Unread collection.
   **UI framework:** Tailwind CSS v4 + Basecoat, built from `ui/site.css` into
   the committed `web/ui.css` by `npm run build:css`
@@ -351,9 +353,6 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `subscribe-inline.js` (shared, deferred; loaded by `index.html` and the
   static page template) turns finish-point `a[data-subscribe-inline]` CTAs into
   an in-place email form when in-page signup is enabled.
-  `skills-strip.js` + `skills-strip.css` render the feed's `Skill Radar · rising
-  this week` band from `/skills-top.json`; it starts hidden and stays hidden when
-  the artifact is missing, so a radar outage costs no empty box.
   `reader-transfer.js` (lazy, imported by `site-chrome.js`) is the
   "Move reading data" feature: a registry of the localStorage keys that move
   between browsers and the iPhone Home Screen app, with a merge kind each
@@ -367,7 +366,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   Contract: `docs/product-specs/nav-update-indicators.md`.
   **Generated, do not hand-edit:** `web/daily/`, `web/weekly/`, `web/story/`,
   `web/storyline/`, `web/topic/`, `web/foundations/`, `web/skills/`,
-  `web/skills-data.json`, `web/skills-top.json`, `web/map.html`,
+  `web/skills-data.json`, `web/models-data.json`, `web/map.html`,
   `web/foundations.html`, `sitemap.xml` (from
   `render_static_pages.py`). The bare `/daily` and `/weekly` URLs serve the
   pre-rendered latest edition (`web/daily/index.html`, `web/weekly/index.html`),
@@ -617,7 +616,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   dictionary per language). It requests `/api/feed?locale=ko`, which returns the
   English home's feed with each card in Korean where
   `data/i18n/<locale>/feed/cards.json` has a current translation, English
-  otherwise. The Editor's Desk strip and panels read `/api/updates?locale=ko`,
+  otherwise. The Editor's Desk panels read `/api/updates?locale=ko`,
   which overlays `data/i18n/<locale>/updates/titles.json` the same way.
   `LOCALIZED_FEED_ENABLED=0` turns both overlays off. The static-page i18n
   renderer intentionally ignores `feed/**` and `updates/**`.
@@ -648,7 +647,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
 - `data/watch/index.json` + `web/watch-data.json` - watchlist entities
   (`config/watch.yaml`) with their recent matching stories; written by
   `pipeline/watch.py build` in the feed run. The first feeds watchlist email
-  alerts, the second the Watch chips and feed module (`web/watchlist.js`).
+  alerts, the second the Watch chips and the feed's watchlist module, which a
+  reader sees only once they watch something (`web/watchlist.js`).
   Spec: `docs/product-specs/watchlist.md`
 - `data/feedback/` — `events.jsonl`, `ctr_clicks.json`, `source_adjustments.json`
 - `data/metrics/` — `weekly_returning_readers.json`: durable weekly history for
