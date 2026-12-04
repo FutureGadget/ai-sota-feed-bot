@@ -557,6 +557,80 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
     return out
 
 
+SKILL_LAUNCHES_PATH = ROOT / "data" / "skills" / "launches.json"
+_SYMBOL_RE = re.compile(r"[☀-➿\U0001f000-\U0001faff️‍]")
+
+
+def _first_sentence(text: str, limit: int = 140) -> str:
+    text = " ".join(_SYMBOL_RE.sub(" ", text or "").split())
+    sentence = re.split(r"(?<=[.!?。])\s", text, maxsplit=1)[0].rstrip(".。 ")
+    if len(sentence) <= limit:
+        return sentence
+    return sentence[:limit].rsplit(" ", 1)[0].rstrip(",;:- ") + "..."
+
+
+def _skill_launch_name(full_name: str) -> str:
+    owner, _, repo = full_name.partition("/")
+    # An `<owner>.github.io` repo is a Pages site; the owner is the project name.
+    return owner if repo.lower() == f"{owner.lower()}.github.io" else repo
+
+
+def _skill_launch_item(launch: dict) -> dict:
+    full_name = str(launch["full_name"])
+    name = _skill_launch_name(full_name)
+    count = int(launch.get("skill_count") or len(launch.get("skills") or []))
+    noun = "skill" if count == 1 else "skills"
+    sentence = _first_sentence(str(launch.get("description") or ""))
+    title = f"{name}: {sentence}" if sentence else f"{name}: {count} new agent {noun} on GitHub"
+
+    skills = [str(s) for s in launch.get("skills") or []]
+    more = count - len(skills)
+    listed = ", ".join(skills) + (f", and {more} more" if more > 0 else "")
+    created = str(launch.get("created_at") or "")[:10]
+    facts = [
+        f"New agent skill repository on GitHub: {full_name}, created {created}.",
+        f"{int(launch.get('stars') or 0)} stars in {float(launch.get('age_days') or 0):.0f} days "
+        f"({float(launch.get('stars_per_day') or 0):.0f} a day).",
+        f"{count} {noun}: {listed}." if listed else "",
+        f"Capability: {launch['capability']}." if launch.get("capability") else "",
+        f"License: {launch['license']}." if launch.get("license") else "",
+    ]
+    description = " ".join(_SYMBOL_RE.sub(" ", str(launch.get("description") or "")).split())
+    summary = "\n\n".join(part for part in (description, " ".join(f for f in facts if f)) if part)
+    return {
+        "title": title,
+        "url": str(launch.get("url") or f"https://github.com/{full_name}"),
+        "summary": summary,
+        "published": launch.get("detected_at"),
+    }
+
+
+def collect_from_skill_launches(source: dict, now: datetime) -> list[dict]:
+    """Read the launches Skill Radar committed to data/skills/launches.json.
+
+    The collector never calls GitHub: pipeline/collect_skills.py detects
+    launches every 6h. A launch is news from the run that flagged it, so its
+    item is dated ``detected_at`` and stops being emitted after
+    ``lookback_days``.
+
+    Launches flagged in one run share ``detected_at``, so the deterministic
+    ranker scores them alike and keeps input order for the lane's judge
+    reserve; newest run first, then fastest riser first.
+    """
+    if not SKILL_LAUNCHES_PATH.exists():
+        return []
+    payload = json.loads(SKILL_LAUNCHES_PATH.read_text(encoding="utf-8"))
+    cutoff = (now - timedelta(days=int(source.get("lookback_days", 7) or 7))).isoformat()
+    launches = [
+        launch
+        for launch in (payload.get("launches") or {}).values()
+        if launch.get("full_name") and str(launch.get("detected_at") or "") >= cutoff
+    ]
+    launches.sort(key=lambda launch: (str(launch["detected_at"]), float(launch.get("stars_per_day") or 0)),
+                  reverse=True)
+    return [_skill_launch_item(launch) for launch in launches]
+
+
 def collect_from_youtube_channel(source: dict, now: datetime) -> list[dict]:
     """Collect a channel's long-form videos, optionally with podcast transcripts.
 
@@ -1569,6 +1643,7 @@ def run():
         src_url = (
             source.get("url")
             or (f"https://x.com/{source.get('handle', '')}" if src_type == "x_watch" else "")
+            or ("skillradar://launches" if src_type == "skill_launches" else "")
             or (", ".join(rss_source_urls(source)) if src_type == "rss" else "")
             or (
                 f"youtube://{source.get('channel_id') or source.get('playlist_id') or 'unknown'}"
@@ -1635,6 +1710,8 @@ def run():
                 entries = collect_from_youtube_channel(source, now)
             elif src_type == "x_watch":
                 entries = collect_from_x_watch(source, now)
+            elif src_type == "skill_launches":
+                entries = collect_from_skill_launches(source, now)
             else:
                 raise ValueError(f"unsupported_source_type:{src_type}")
 

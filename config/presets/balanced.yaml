@@ -89,6 +89,15 @@ slots:
     freshness_hours: 72
     blend: {alpha: 0.85, beta: 0.15}
 
+  skill_launches:
+    sources: [skill_radar_launches]
+    min_items: 0
+    max_items: 2
+    max_per_source: 2
+    pool_reserve: 8
+    freshness_hours: 168
+    blend: {alpha: 0.85, beta: 0.15}
+
   community_signal:
     sources: [hackernews_ai, search_agent_engineering_news, search_llm_ops_news, search_cn_open_weight_labs]
     min_items: 0
@@ -147,6 +156,7 @@ dynamic_slot_rerank:
     practitioner_analysis: 0.12
     video_watch: 0.00
     practitioner_posts: -0.05
+    skill_launches: -0.05
     community_signal: 0.00
     agent_tooling_releases: 0.05
     open_weight_releases: 0.08
@@ -168,6 +178,7 @@ judge_gate:
   slot_overrides:
     video_watch: true
     practitioner_posts: true
+    skill_launches: true
 
 source_bias:
   arxiv_cs_ai: -0.35

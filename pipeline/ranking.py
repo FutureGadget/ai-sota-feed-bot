@@ -457,6 +457,10 @@ def _infer_item_type(item: dict[str, Any], slot: str) -> str:
         return "release"
     if slot == "research_watch":
         return "paper" if (src.startswith("arxiv_") or "paperswithcode" in src or "arxiv.org" in url) else "research"
+    # A launch title is the repo's own description; the word "version" in it
+    # must not type a new repository a release note the Brief excludes.
+    if slot == "skill_launches":
+        return "news"
 
     if "release" in src or src.endswith("_releases"):
         return "release"
