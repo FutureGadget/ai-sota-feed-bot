@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-04 (Opinions need a 0.40 judge score to reach the feed)
+
+- **Decision:** `config/brief.yaml` `opinion.min_admit_score` goes from 0.10 to 0.40.
+- **Rationale:** The first live run of the opinion rubric on the 155 labeled X posts (judge-benchmark run 47305694084) ranked them well (AUC 0.967), but at 0.10 the ledger admitted 55 filler posts to keep all 28 takes (precision 0.34). At 0.40 it keeps 24 of 28 takes and lets in 7 filler posts (precision 0.77, recall 0.86), about 4 opinions a day. Table in docs/how-to/jev-quality-benchmark.md.
+- **Impact:** A thinner, cleaner Opinions tab. The labels are agent labels; four takes the labels keep now score under the cutoff.
+- **Rollback:** Set it back to 0.10.
+
 ## 2026-12-04 (Web push for the installed app)
 
 - **Decision:** Opt-in Web Push for readers who installed the site to the Home Screen, and for desktop and Android browsers that support it. Four switches, all on by default: Front page (a story newly enters the Brief's first five), Watchlist (a story about a watched topic), Followed storylines (a followed storyline moved), and Daily and weekly recaps. Each run folds a reader's events into at most one push (the first by kind and rank, then "And N more"), holds events during 22:00-07:00 in the reader's time zone for one morning push, caps pushes at 8 per local day, and offers Pause. The installed app gets one opt-in card after the Paste card, never with it; every supporting browser gets a Notifications group in Editor's Desk; iPhone Safari's Desk group points to the Home Screen app. Spec: `docs/product-specs/push-notifications.md`.
