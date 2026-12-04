@@ -594,7 +594,7 @@ class UiGlitchRegressionTest(unittest.TestCase):
         self.assertIn(".sl-latest > p:last-child", src)
 
     def test_feed_modules_and_storyline_badge_on_phones(self) -> None:
-        self.assertIn("#list > .model-radar-inline { margin:1rem 0; }", self.front)
+        self.assertIn("#list > .onboard { margin:1rem 0; }", self.front)
         self.assertIn("a.badge-storyline { flex-basis:100%;", self.front)
         # A badge that wraps to the start of a line drops its dot into the
         # meta line's clipped leading slot.
