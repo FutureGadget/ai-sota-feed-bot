@@ -114,7 +114,7 @@ English feed is built. Per run:
 1. Fetch the English home's default `/api/feed` request: Brief, rolling 24-hour
    arrival window, limit 200. `home_params` mirrors `buildFeedUrl()` in
    `ui/templates/index.html`, and a test fails when they drift. Then fetch the
-   same request for the Releases tab (`label=release`), because the Brief
+   same request for the Releases view (`label=release`), because the Brief
    leaves releases out. Brief cards come first, so they are translated first.
 2. Skip each card whose stored `source_hash` and `model` still match.
 3. Translate the rest, one call per card, at most `MAX_TRANSLATIONS` (60) per
@@ -295,4 +295,4 @@ Never:
   analytics events.
 - Commit translation API keys or provider secrets.
 - Translate other lenses or other languages' feeds without a request: the
-  store covers the home's default request and its Releases tab only.
+  store covers the home's default request and its Releases view only.

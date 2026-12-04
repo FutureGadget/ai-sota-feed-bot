@@ -139,7 +139,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   contacts X; it stamps them `type: "opinion"`, the one definition being
   `sources_config.is_opinion()` in Python and `isOpinionItem()` in
   `lib/editorial.js`. Opinions stay ranked in the Brief (capped to two above
-  the fold), get their own Opinions tab, leave the News and Platform tabs, and
+  the fold), get their own Opinions view, leave the News and Platform views, and
   every opinion card shows its `summary_1line`)
 - `pipeline/` — all processing:
   - `ranking.py` — unified ranking engine (stage A prefilter → slot assignment
@@ -337,7 +337,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   consume those tokens and must not redefine them (`BroadsheetThemeTest`).
   `front-page.css` sets the Brief's first five stories as a newspaper front
   page for both `index.html` and `ko/index.html`. The home page is one 980px
-  column: masthead, tab bar, then the list, with only the watchlist module
+  column: masthead, the view bar (Brief and All tabs, every other view in a
+  More select), then the list, with only the watchlist module
   (readers who watch something) between them. `nav-updates.js` (shared,
   deferred) renders published-item discovery in the Desk and section roots;
   `editorial-state.js` tracks opened versions.

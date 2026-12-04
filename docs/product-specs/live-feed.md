@@ -6,8 +6,8 @@ ranked, finite brief for platform and agent engineers—not an infinite stream.
 ## Reading hierarchy
 
 1. **Promise and coverage** — the current range, story count, and freshness.
-2. **Lens controls** — Brief is the default; Platform, Research, Releases,
-   News, All, and Saved remain explicit alternatives.
+2. **Lens controls** - Brief is the default. All is the second tab. Platform,
+   Research, Releases, News, Opinions and Saved sit behind one More select.
 3. **Ranked ledger** — each visible story has a rank, source/date evidence,
    headline, concise summary, optional genuine editorial context, and feedback
    controls.
@@ -56,7 +56,7 @@ release or a version is never typed `release`.
 - **Admission.** The ledger admits an opinion unless the judge dropped it
   (`opinion` in `config/brief.yaml`): verdict `drop`, a score under the drop
   line (0.10), or the off-topic category. Review-band posts are admitted, so
-  the Opinions tab holds every post the judge kept or held for review. There
+  the Opinions view holds every post the judge kept or held for review. There
   is no evidence floor, because a post is its own whole text, and an unjudged
   post fails open. Opinions have their own daily quota (40) and never count
   against the role or global quotas, so admitting one cannot cost a story its
@@ -65,7 +65,7 @@ release or a version is never typed `release`.
   practitioner blogs: one per account and two in all above the fold
   (`caps.opinion` and `role_totals.opinion` in `config/editorial.yaml`). The
   rest stay in the Brief under the "More from ..." fold and in the Opinions
-  tab.
+  view.
 - **Card text.** `publisher_name` is the author as "Name (@handle)". The
   one-line summary says what the author argued (see Card summaries). An
   opinion never has a `brief`.

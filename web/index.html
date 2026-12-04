@@ -138,9 +138,9 @@
         "end.range3": "the last 3 days",
         "end.range30": "the last 30 days",
         "end.range7": "the last 7 days",
-        "end.subNone": "Release notes are under the Releases tab whenever you want them.",
-        "end.subOverflow": "{note} Release notes are under the Releases tab.",
-        "end.subRange": "That's everything worth reading from {range} - release notes are under the Releases tab.",
+        "end.subNone": "Release notes are in Releases, under More, whenever you want them.",
+        "end.subOverflow": "{note} Release notes are in Releases, under More.",
+        "end.subRange": "That's everything worth reading from {range} - release notes are in Releases, under More.",
         "end.thisWindow": "this window",
         "end.truncatedTitle": "Top {shown} of {total} stories in this window",
         "feed.couldNotLoad": "Could not load the feed right now.",
@@ -311,14 +311,20 @@
         "status.showingAll": "Showing all stories",
         "swipe.hide": "🙈 Hide",
         "swipe.release": "🙈 Release to hide",
+        "tabs.all": "All",
+        "tabs.allTitle": "The full firehose, including release notes",
         "tabs.brief": "Brief",
+        "tabs.briefTitle": "The finishable daily read - everything except release notes",
+        "tabs.more": "More",
         "tabs.news": "News",
         "tabs.opinion": "Opinions",
+        "tabs.opinionTitle": "Posts from the practitioners we follow on X",
         "tabs.platform": "Platform",
         "tabs.release": "Releases",
         "tabs.research": "Research",
-        "tabs.saved": "⭐ Saved",
-        "tabs.savedCount": "⭐ Saved ({n})",
+        "tabs.researchTitle": "Papers and research write-ups",
+        "tabs.saved": "Saved",
+        "tabs.withCount": "{label} ({n})",
         "theme.toDark": "Switch to dark theme",
         "theme.toLight": "Switch to light theme",
         "time.daysAgo": "{n}d ago",
@@ -553,14 +559,8 @@
       min-width: 0;
       display: flex;
       flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
       gap: 0.4rem;
       padding-bottom: 0.5rem;
-    }
-    .sections::-webkit-scrollbar {
-      display: none;
     }
     .sections button {
       white-space: nowrap;
@@ -1534,18 +1534,25 @@
       font-size:clamp(2.8rem,7vw,4.7rem); font-weight:700; letter-spacing:-.048em; line-height:.92; }
     #meta { margin:.75rem 0 0; font-family:var(--font-mono);
       font-size:.75rem; line-height:1.55; }
-    .controls-bar { display: flex; align-items: center; justify-content: space-between;
+    /* On a screen too narrow for one row, the range picker and search wrap
+       together under the views instead of overlapping them. */
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 0;
       width: 100%; min-width: 0; }
-    .sections { flex: 1; min-width: 0; gap: 0; margin-top: 0; padding: 0; border: 0; }
+    .controls-end { display: flex; align-items: center; margin-left: auto; }
+    .sections { flex: 1 0 auto; gap: 0; margin-top: 0; padding: 0; border: 0; }
     .sections button { min-height:44px; padding:.55rem .8rem; border:0;
       border-bottom:2px solid transparent; border-radius: var(--radius-control); color:var(--muted);
       font-size:.82rem; }
     .sections button:hover { color:var(--accent); border-color:transparent; }
     .sections button.active { background:transparent; border-bottom-color:var(--accent);
       color:var(--fg); font-weight:700; }
-    .controls-bar select { display: inline-block; flex-shrink: 0; width: auto; border: 0; border-radius: var(--radius-control); background: transparent; font-size: 0.82rem;
-      color: var(--muted); min-height: 44px; padding: 0 0.8rem; margin: 0; cursor: pointer; }
+    .sections select.active { color:var(--fg); font-weight:700; }
+    /* The tabs' vertical box (padding and transparent underline), so the
+       selects' labels share the tabs' baseline. */
+    .controls-bar select { display: inline-block; flex-shrink: 0; width: auto; border: 0; border-bottom: 2px solid transparent;
+      border-radius: var(--radius-control); background: transparent; font-size: 0.82rem;
+      color: var(--muted); min-height: 44px; padding: .55rem 0.8rem; margin: 0; cursor: pointer; }
     /* Search lives with the filters it acts on; the input it reveals sits
        directly below this bar. */
     .controls-bar #searchToggle { flex-shrink: 0; min-height: 44px; min-width: 44px;
@@ -1627,12 +1634,8 @@
       main { padding-left:1rem; padding-right:1rem; }
       .topbar { align-items:center; }
       .topbar-actions { flex-wrap:nowrap; justify-content:flex-end; }
-      /* Timeframe sits inline at the right of the section tabs (one control row)
-         rather than on its own line below them. */
-      /* A hairline separates the timeframe from the scrolling tabs, so a tab
-         fading out under the edge reads as "scroll for more", not clipped. */
-      .controls-bar #rangeSelect { display: inline-block !important; flex-shrink: 0;
-        font-size: 0.78rem; padding: 0 1.7rem 0 0.65rem; margin-left: 0.25rem;
+      .controls-bar #rangeSelect { font-size: 0.78rem; padding-left: 0.55rem; padding-right: 1.5rem;
+        background-position: right 0.35rem center;
         border-left: 1px solid var(--border); border-radius: 0; }
       /* On mobile the brand promise IS the masthead: the "Live feed" h1 goes
          screen-reader-only and "The daily paper for AI engineers." becomes the single
@@ -1643,13 +1646,9 @@
       .feed-hero { grid-template-columns:1fr; gap:0.15rem; margin:0.45rem 0 0.35rem; }
       .feed-title { font-size:1.9rem; line-height:1.05; letter-spacing:-.035em; }
       #meta { margin-top:0.4rem; }
-      .sections {
-        overflow-x: auto;
-        border-bottom: 0;
-        padding-bottom: 0.25rem;
-        -webkit-mask-image: linear-gradient(to right, black 72%, transparent 100%);
-        mask-image: linear-gradient(to right, black 72%, transparent 100%);
-      }
+      .sections { border-bottom: 0; padding-bottom: 0.25rem; }
+      .sections button { padding-left: 0.5rem; padding-right: 0.5rem; gap: 0.3rem; }
+      .controls-bar #viewSelect { padding-left: 0.5rem; padding-inline-end: 1.5rem; background-position: right 0.3rem center; }
       #list > article { padding-left:1.75rem; }
       .rank-no { width:1.2rem; font-size:1.35rem; }
       .card-top { padding-right:0; }
@@ -1844,24 +1843,17 @@
       </section>
 
       <div class="controls-bar">
-        <nav class="sections" id="sections" aria-label="Sections">
-          <button type="button" data-section="brief" class="active" aria-pressed="true" title="The finishable daily read - everything except release notes">Brief</button>
-          <button type="button" data-section="platform" aria-pressed="false">Platform</button>
-          <button type="button" data-section="research" aria-pressed="false" title="Papers and research write-ups">Research</button>
-          <button type="button" data-section="release" aria-pressed="false">Releases</button>
-          <button type="button" data-section="news" aria-pressed="false">News</button>
-          <button type="button" data-section="opinion" aria-pressed="false" title="Posts from the practitioners we follow on X">Opinions</button>
-          <button type="button" data-section="" aria-pressed="false" title="The full firehose, including release notes">All</button>
-          <button type="button" id="savedTab" aria-pressed="false">⭐ Saved</button>
-        </nav>
-        <select id="rangeSelect" aria-label="Time range">
-          <option value="1" selected>Past 24h</option>
-          <option value="3">Last 3d</option>
-          <option value="7">Last 7d</option>
-          <option value="30">Last 30d</option>
-          <option value="all">All</option>
-        </select>
-        <button id="searchToggle" type="button" aria-label="Search the feed" title="Search the feed" aria-expanded="false">🔍</button>
+        <nav class="sections" id="sections" aria-label="Sections"></nav>
+        <div class="controls-end">
+          <select id="rangeSelect" aria-label="Time range">
+            <option value="1" selected>Past 24h</option>
+            <option value="3">Last 3d</option>
+            <option value="7">Last 7d</option>
+            <option value="30">Last 30d</option>
+            <option value="all">All</option>
+          </select>
+          <button id="searchToggle" type="button" aria-label="Search the feed" title="Search the feed" aria-expanded="false">🔍</button>
+        </div>
       </div>
 
       <input type="search" id="searchBox" class="searchbar" placeholder="Search the feed…" aria-label="Search the feed" hidden />
@@ -2096,7 +2088,9 @@
     function syncRangeSelect() {
       const sel = document.getElementById('rangeSelect');
       const v = ['1', '3', '7', '30', 'all'].includes(presetDaysState) ? presetDaysState : '1';
-      if (sel) sel.value = v;
+      if (!sel) return;
+      sel.value = v;
+      fitSelectToChoice(sel);
     }
 
     // 'feed' renders the API feed; 'saved' renders locally saved items.
@@ -2795,15 +2789,6 @@
       });
     }
 
-    function updateSavedTab() {
-      const btn = document.getElementById('savedTab');
-      if (!btn) return;
-      const n = Object.keys(savedItemsState).length;
-      btn.textContent = n > 0 ? t('tabs.savedCount', { n }) : t('tabs.saved');
-      btn.classList.toggle('active', viewState === 'saved');
-      btn.setAttribute('aria-pressed', viewState === 'saved' ? 'true' : 'false');
-    }
-
     function readFiltersFromUrl() {
       const p = new URLSearchParams(window.location.search);
 
@@ -2891,12 +2876,24 @@
       return a.length === b.length && [...a].sort().join(',') === [...b].sort().join(',');
     }
 
-    // Section tabs are a quick-select over the existing label filter. Each maps
-    // to a single label value: 'platform'/'research'/'release'/'news'/'opinion'
-    // are real llm_category/type labels; 'brief' is a synthetic lens the feed API
-    // expands to "everything except releases" (the finishable default). Papers
-    // are folded into Research (every paper carries llm_category=research).
-    const SECTION_VALUES = new Set(['brief', 'platform', 'release', 'research', 'news', 'opinion']);
+    // Every feed view, defined once. `section` is the label the view filters
+    // on: '' for All, null for Saved, which reads local storage instead.
+    // 'brief' is a synthetic lens the feed API expands to "everything except
+    // releases" (the finishable default). Papers fold into Research (every
+    // paper carries llm_category=research). `place` puts a view in the tab
+    // row or behind the More select.
+    const FEED_VIEWS = [
+      { key: 'brief', section: 'brief', place: 'tab', label: 'tabs.brief', title: 'tabs.briefTitle' },
+      { key: 'all', section: '', place: 'tab', label: 'tabs.all', title: 'tabs.allTitle' },
+      { key: 'platform', section: 'platform', place: 'more', label: 'tabs.platform' },
+      { key: 'research', section: 'research', place: 'more', label: 'tabs.research', title: 'tabs.researchTitle' },
+      { key: 'release', section: 'release', place: 'more', label: 'tabs.release' },
+      { key: 'news', section: 'news', place: 'more', label: 'tabs.news' },
+      { key: 'opinion', section: 'opinion', place: 'more', label: 'tabs.opinion', title: 'tabs.opinionTitle' },
+      { key: 'saved', section: null, place: 'more', label: 'tabs.saved' },
+    ];
+    const LABEL_VIEWS = FEED_VIEWS.filter((v) => v.section);
+    const SECTION_VALUES = new Set(LABEL_VIEWS.map((v) => v.section));
 
     // The homepage default when the reader hasn't pinned their own topics.
     const DEFAULT_SECTION_LABELS = ['brief'];
@@ -2909,12 +2906,9 @@
       opinion: t('badge.opinion'),
     };
 
-    // Tab names for the section labels, where a raw label value would
+    // View names for the section labels, where a raw label value would
     // otherwise reach the reader ("Nothing under opinion").
-    const SECTION_NAMES = {
-      brief: t('tabs.brief'), platform: t('tabs.platform'), research: t('tabs.research'),
-      release: t('tabs.release'), news: t('tabs.news'), opinion: t('tabs.opinion'),
-    };
+    const SECTION_NAMES = Object.fromEntries(LABEL_VIEWS.map((v) => [v.section, t(v.label)]));
 
     function labelDisplayName(label) {
       return SECTION_NAMES[label] || label;
@@ -2927,51 +2921,97 @@
       return null; // advanced/multi-label selection: no single section is active
     }
 
-    function syncSectionTabs() {
-      const current = viewState === 'saved' ? null : activeSection();
-      // Per-tab story counts from the feed API (body.label_counts): what each
-      // section holds in the current date window only - never search, saved
-      // state, or the reader's selected labels. All/Saved keep their own
-      // signals (All is obvious; Saved has its live counter).
-      const counts = feedCache.labelCounts || {};
-      document.querySelectorAll('#sections button[data-section]').forEach((b) => {
-        const matches = current !== null && (b.dataset.section || '') === current;
-        b.classList.toggle('active', matches);
-        b.setAttribute('aria-pressed', matches ? 'true' : 'false');
-        const section = b.dataset.section || '';
-        let span = b.querySelector('.tab-count');
-        if (!span) {
-          span = document.createElement('span');
-          span.className = 'tab-count';
-          b.appendChild(span);
-        }
-        const n = Number(counts[section]);
-        // Appending a sibling span (not rewriting button text) keeps the title
-        // tooltips on Brief/Research intact across re-renders.
-        const show = SECTION_VALUES.has(section) && Number.isFinite(n) && n > 0;
-        span.textContent = show ? ` ${n}` : '';
-      });
-      updateSavedTab();
-      revealActiveTab(current);
+    // The view on screen, or null for a multi-label selection no view matches.
+    function currentViewKey() {
+      if (viewState === 'saved') return 'saved';
+      const section = activeSection();
+      if (section === null) return null;
+      return FEED_VIEWS.find((v) => v.section === section)?.key ?? null;
     }
 
-    // On a phone the tab row scrolls sideways, so a lens opened from the URL
-    // (?label=opinion) can be active out of sight. Bring it into view once per
-    // lens change; later re-renders leave the reader's own scroll alone. The
-    // tab counts arrive after the first render and widen the tabs, so a lens
-    // counts as revealed only once a check finds its tab fully in view.
-    let revealedTab;
-    function revealActiveTab(section) {
-      if (section === revealedTab) return;
+    // What the view controls show for a given view. Counts come from the feed
+    // API (body.label_counts) for the current date window only, never search
+    // or the selected labels; Saved counts local saves; All shows none. The
+    // chosen More option drops its count: the closed select shows that text,
+    // it must fit a phone row, and the status line already gives the count.
+    function viewControlsModel(currentKey, labelCounts, savedCount) {
+      const countOf = (v) => {
+        const n = Number(v.section === null ? savedCount : labelCounts?.[v.section]);
+        return v.section !== '' && Number.isFinite(n) && n > 0 ? n : 0;
+      };
+      const current = FEED_VIEWS.find((v) => v.key === currentKey);
+      return {
+        tabs: FEED_VIEWS.filter((v) => v.place === 'tab')
+          .map((v) => ({ key: v.key, count: countOf(v), pressed: v.key === currentKey })),
+        options: FEED_VIEWS.filter((v) => v.place === 'more').map((v) => {
+          const n = v.key === currentKey ? 0 : countOf(v);
+          return { key: v.key, text: n ? t('tabs.withCount', { label: t(v.label), n }) : t(v.label) };
+        }),
+        moreValue: current?.place === 'more' ? current.key : '',
+      };
+    }
+
+    function renderViewControls() {
       const nav = document.getElementById('sections');
-      const active = viewState === 'saved' ? document.getElementById('savedTab') : nav?.querySelector('button.active');
-      const row = nav?.getBoundingClientRect();
-      const tab = active?.getBoundingClientRect();
-      if (!tab || (tab.left >= row.left && tab.right <= row.right)) {
-        revealedTab = section;
+      if (!nav) return;
+      const titleAttr = (v) => (v.title ? ` title="${esc(t(v.title))}"` : '');
+      const tabs = FEED_VIEWS.filter((v) => v.place === 'tab').map((v) =>
+        `<button type="button" data-view="${v.key}" aria-pressed="false"${titleAttr(v)}>${esc(t(v.label))}<span class="tab-count"></span></button>`);
+      const options = FEED_VIEWS.filter((v) => v.place === 'more').map((v) =>
+        `<option value="${v.key}"${titleAttr(v)}>${esc(t(v.label))}</option>`);
+      nav.innerHTML = `${tabs.join('')}<select id="viewSelect" aria-label="${esc(t('tabs.more'))}"><option value="" disabled>${esc(t('tabs.more'))}</option>${options.join('')}</select>`;
+    }
+
+    // A native select is as wide as its longest option. Size the bar's selects
+    // to the option they show, so the whole bar fits one phone row.
+    let selectMeasure;
+    function fitSelectToChoice(select) {
+      const style = getComputedStyle(select);
+      selectMeasure = selectMeasure || document.createElement('canvas').getContext('2d');
+      selectMeasure.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const text = select.options[select.selectedIndex]?.textContent || '';
+      const chrome = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+        .reduce((sum, prop) => sum + (parseFloat(style[prop]) || 0), 0);
+      select.style.width = `${Math.ceil(selectMeasure.measureText(text).width + chrome) + 1}px`;
+    }
+
+    function syncViewControls() {
+      const model = viewControlsModel(currentViewKey(), feedCache.labelCounts, Object.keys(savedItemsState).length);
+      for (const tab of model.tabs) {
+        const btn = document.querySelector(`#sections button[data-view="${tab.key}"]`);
+        if (!btn) continue;
+        btn.classList.toggle('active', tab.pressed);
+        btn.setAttribute('aria-pressed', tab.pressed ? 'true' : 'false');
+        btn.querySelector('.tab-count').textContent = tab.count ? ` ${tab.count}` : '';
+      }
+      const select = document.getElementById('viewSelect');
+      if (!select) return;
+      for (const option of model.options) {
+        const el = select.querySelector(`option[value="${option.key}"]`);
+        if (el && el.textContent !== option.text) el.textContent = option.text;
+      }
+      select.value = model.moreValue;
+      select.classList.toggle('active', model.moreValue !== '');
+      fitSelectToChoice(select);
+    }
+
+    // The control that names the current view: focus falls back to it when a
+    // view switch rewrites the list.
+    function activeViewControl() {
+      return document.querySelector('#sections button[aria-pressed="true"]') || document.getElementById('viewSelect');
+    }
+
+    function selectView(key) {
+      const view = FEED_VIEWS.find((v) => v.key === key);
+      if (!view) return;
+      if (view.section === null) {
+        viewState = 'saved';
+        refreshFeed();
         return;
       }
-      nav.scrollLeft += tab.left - row.left - (row.width - tab.width) / 2;
+      setSelectedLabels(view.section ? [view.section] : []);
+      setFeedStatus(view.section ? t('status.showing', { tab: t(view.label) }) : t('status.showingAll'));
+      refreshFeed({ exitSaved: true });
     }
 
     function normalizeLabel(v) {
@@ -2993,7 +3033,7 @@
           .filter(Boolean)
       );
       renderSelectedLabelsChips();
-      syncSectionTabs();
+      syncViewControls();
     }
 
     function pinApplyButtonHtml() {
@@ -4178,31 +4218,26 @@
         : t(all.length === 1 ? 'saved.countOne' : 'saved.countMany', { n: all.length });
       document.getElementById('meta').textContent = countText;
       setFeedStatus(countText);
-      syncSectionTabs();
+      syncViewControls();
       if (!saved.length) {
         list.innerHTML = q
           ? `<div class="state">${esc(t('saved.noMatch', { q }))}</div>`
           : `<div class="state">${esc(t('saved.empty'))}</div>`;
-        restoreListFocus(list, focusSnapshot, document.getElementById('savedTab'));
+        restoreListFocus(list, focusSnapshot, activeViewControl());
         restoreCardSelection();
         return;
       }
       const tools = `<div class="saved-tools"><button type="button" data-copy-saved="1" title="${esc(t('saved.copyTitle'))}">${esc(t('saved.copyButton'))}</button><button type="button" data-export-saved="1" title="${esc(t('saved.exportTitle'))}">${esc(t('saved.exportButton'))}</button></div>`;
       list.innerHTML = tools + saved.map((it) => cardHtml(it, { hideable: false })).join('');
-      restoreListFocus(list, focusSnapshot, document.getElementById('savedTab'));
+      restoreListFocus(list, focusSnapshot, activeViewControl());
       restoreCardSelection();
     }
 
     // First-visit onboarding: one-time topic picker that feeds the existing
     // pinned-labels ("my topics") default, which is otherwise hard to discover.
     const ONBOARDING_DONE_KEY = 'ai_feed_onboarding_done_v1';
-    const ONBOARD_TOPICS = [
-      { value: 'platform', label: t('tabs.platform') },
-      { value: 'research', label: t('tabs.research') },
-      { value: 'release', label: t('tabs.release') },
-      { value: 'news', label: t('tabs.news') },
-      { value: 'opinion', label: t('tabs.opinion') },
-    ];
+    const ONBOARD_TOPICS = LABEL_VIEWS.filter((v) => v.place === 'more')
+      .map((v) => ({ value: v.section, label: t(v.label) }));
     let onboardSelection = new Set();
 
     function isOnboardingDone() {
@@ -4710,7 +4745,7 @@
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
       setMetaLine(`${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`);
       setFeedStatus(countText);
-      syncSectionTabs();
+      syncViewControls();
 
       let html;
       if (!visible.length) {
@@ -4824,9 +4859,7 @@
         list.innerHTML = html;
         list.classList.remove('feed-updating');
         if (visible.length) lastGoodListHtml = html;
-        const activeTab = document.querySelector('#sections button[aria-pressed="true"]')
-          || document.getElementById('savedTab');
-        restoreListFocus(list, focusSnapshot, activeTab);
+        restoreListFocus(list, focusSnapshot, activeViewControl());
         restoreCardSelection();
         observeSkillLabFeedPromo();
       } else {
@@ -5100,7 +5133,7 @@
           const action = searchActionBtn.dataset.searchAction;
           if (action === 'all') {
             setSelectedLabels([]);
-            syncSectionTabs();
+            syncViewControls();
             refreshFeed();
           } else if (action === '30d') {
             setDateRangeDays(30);
@@ -5309,7 +5342,7 @@
                 savedItemsState[key] = previousSnapshot;
                 persistSavedItems();
                 renderSavedView();
-                updateSavedTab();
+                syncViewControls();
               });
             }
           } else {
@@ -5319,7 +5352,7 @@
             const label = nowSaved ? t('card.unsave') : t('card.save');
             saveBtn.setAttribute('aria-label', label);
             saveBtn.title = label;
-            updateSavedTab();
+            syncViewControls();
           }
           return;
         }
@@ -5432,20 +5465,18 @@
         refreshFeed({ exitSaved: true });
       });
 
-      document.getElementById('savedTab')?.addEventListener('click', () => {
-        viewState = viewState === 'saved' ? 'feed' : 'saved';
-        refreshFeed();
+      const views = document.getElementById('sections');
+      views?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-view]');
+        if (btn) selectView(btn.dataset.view);
       });
-
-      document.getElementById('sections')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-section]');
-        if (!btn) return;
-        const section = btn.dataset.section || '';
-        // "All" clears the filter; any other tab selects exactly that section.
-        setSelectedLabels(section ? [section] : []);
-        const tabLabel = (btn.childNodes[0]?.textContent || btn.textContent || '').trim();
-        setFeedStatus(section ? t('status.showing', { tab: tabLabel }) : t('status.showingAll'));
-        refreshFeed({ exitSaved: true });
+      views?.addEventListener('change', (e) => {
+        if (e.target.id === 'viewSelect') selectView(e.target.value);
+      });
+      // The selects are measured in the page font, which can load after them.
+      document.fonts?.ready.then(() => {
+        syncViewControls();
+        syncRangeSelect();
       });
 
       document.getElementById('selectedLabels')?.addEventListener('click', (e) => {
@@ -5507,6 +5538,7 @@
       initShortcutsDialog();
     }
     initKeyboardNavigation();
+    renderViewControls();
     readFiltersFromUrl();
     initFilters();
     initClickTracking();

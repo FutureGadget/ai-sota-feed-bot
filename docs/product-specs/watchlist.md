@@ -31,7 +31,7 @@ is not news about the thing.
 - `not` phrases are removed before matching, so "Claude Code 2.1" is not news
   about Claude models.
 - Pre-release builds of release-type stories (alpha, beta, rc, dev, nightly)
-  are left out. They stay in the Releases tab.
+  are left out. They stay in the Releases view.
 
 Slugs are stored in browsers and in the email provider. Never rename or reuse
 one. Deleting an entity retires it: browsers and the email job ignore unknown
