@@ -107,6 +107,11 @@ class LiveFeedSurfaceTest(unittest.TestCase):
             self.html,
         )
 
+    def test_filter_chips_name_the_section_in_the_page_language(self) -> None:
+        # The raw label ("#opinion") showed in English on /ko/.
+        self.assertIn('#${esc(labelDisplayName(l))} ×', self.html)
+        self.assertNotIn('#${esc(l)} ×', self.html)
+
     def test_visible_section_counts_are_exposed_to_assistive_technology(self) -> None:
         self.assertNotIn("span.setAttribute('aria-hidden', 'true');", self.html)
 
