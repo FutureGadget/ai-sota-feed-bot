@@ -937,6 +937,18 @@
   "url": "http://arxiv.org/abs/2612.04357v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "251672214c9c9d02": {
+  "content_excerpt": "During a recent AI-assisted security audit at Geocodio, we found a high-severity vulnerability in our two-factor authentication caused by exactly this kind of loose type comparison. If the code arrived as the JSON boolean true instead of a string, the SMS second factor could be bypassed entirely. The vulnerability has been fixed, and we have no evidence that it was ever exploited. Once you see it, it's almost embarrassingly obvious. It would make a good interview question about type safety, and shown these few lines in an interview, we would have spotted the problem in seconds. Put the same lines inside a large, mature application, surrounded by thousands of lines of perfectly reasonable code, middleware, and abstractions, and it becomes a different challenge. We validate the input type and drop the loose comparison, which closes the hole. We also use hash_equals() rather than a regular string comparison, so the check takes the same time whether the first digit is right or not. For a short SMS code, rate limiting does most of that work, but constant-time comparison is a good habit and costs nothing. This discovery came shortly after the introduction of Laravel Go and Laravel Rust . Consider a typed request in Rust: A JSON boolean isn't a string, so deserialization rejects it before it ever reaches the verification logic. With properly typed request structures in Go or Rust, this class of vulnerability is eliminated by design. Neither language makes an application secure on it",
+  "first_seen": "2026-12-04T15:07:51.355358+00:00",
+  "id": "0c0ac5b17ce5d6c6",
+  "published": "2026-12-04T15:01:23+00:00",
+  "sid": "251672214c9c9d02",
+  "source": "hackernews_ai",
+  "summary_1line": "Geocodio reports that an AI-assisted security audit found a high-severity flaw in its two-factor authentication, where a JSON boolean could bypass the SMS second factor, now fixed.",
+  "title": "A year ago, we fixed AI's bugs. Now AI finds ours",
+  "type": "news",
+  "url": "https://www.geocod.io/code-and-coordinates/2026-12-04-a-year-ago-we-fixed-ais-bugs-now-ai-finds-ours"
+ },
  "251b348fea138d61": {
   "content_excerpt": "Release 0.175.0-alpha.8",
   "first_seen": "2026-12-02T14:06:01.884278+00:00",
@@ -1223,6 +1235,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04113v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
+ },
+ "2d6df4e4edfaaf60": {
+  "first_seen": "2026-12-04T15:07:51.355358+00:00",
+  "id": "e51b19b73a81cbef",
+  "published": "2026-12-03T18:59:09+00:00",
+  "sid": "2d6df4e4edfaaf60",
+  "source": "arxiv_cs_lg",
+  "summary": "Existing approaches for failure prediction in vision-language-action models (VLAs) rely on information derived from policy inputs, outputs, and latent representations. However, the predictive value of relationships among internal signals, such as attention weights, value vectors, and hidden states, and their evolution during execution remains underexplored. We hypothesize that these patterns can support early and accurate prediction of a VLA's eventual failure. To capture these patterns, we introduce WAIT features, a set of hypothesis-driven introspective features organized around four categories: World Sensitivity, Attention-Attribution Agreement, Internal Coordination, and Temporal Consistency. We then learn temporal patterns over these features using episode-level outcome labels. Across three policy families and two LIBERO-based task settings, our models predict failures earlier and more accurately than existing methods and generalize to unseen tasks.",
+  "summary_1line": "Researchers propose WAIT features, introspective signals from attention, value vectors and hidden states, to predict eventual failure in vision-language-action models earlier than prior methods.",
+  "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06308v1"
  },
  "2deaaaed6bfc48e9": {
   "content_excerpt": "Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pass. Speculating for mean throughput hides a cost: every request in a batch waits through the same decode step, so one request's draft tokens can lengthen the step for all, while only requests whose draft tokens are accepted are repaid. We call this shared cost the speculation externality: the step's latency beyond one autoregressive (AR) step, which generates one token per request. Acceptance varies across requests and over time, and requests with too few accepted draft tokens regress, running slower than under AR decoding. In one step with 112 requests, SGLang's default SD (SGL-SD) raises throughput 13% over AR decoding while 26% of requests regress. We introduce Cadence, a per-step controller that caps each request's delay, the time it loses compared with AR steps. Every step generates at least one token per request, so the most a step can add to any request's delay is its latency beyond one AR step, known before drafting. The caps therefore reduce to one allowed step latency, set by the request closest to its cap. Within this limit, an all-or-none floor makes every speculative step verify each request's first draft token whenever there is headroom for one per request. Cadence then fills the rest of each possible step within this limit with the draft tokens expected to add the most utility, using one offline acceptance curve, the same for every re",
@@ -3996,13 +4020,19 @@
  "8d49955877b52d3e": {
   "first_seen": "2026-12-04T14:08:12.299164+00:00",
   "id": "5ac90ffaec226316",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
   "published": "2026-12-03T21:03:12+00:00",
   "sid": "8d49955877b52d3e",
   "source": "x_ofirpress",
+  "summary": "Anthropic has shown in a few of their recent system cards that multi-agent swarms don't surpass single-agent systems on ProgramBench, they just get the same accuracy but do it faster. Here we reproduce that finding, on SWE-sweep and with a very simple multi-agent harness. Quoting Jeremy Ma (@jma__06): How much better is a multi-agent system compared to a single agent, and how can we fairly compare them? We introduce mini-swarm, an incredibly simple multi-agent baseline. On SWE-sweep, it can match the performance of sequentially running a single agent, while using less tokens. (https://x.com/jma__06/status/2128587198245253176)",
   "summary_1line": "Ofir Press reports that Anthropic system cards show multi-agent swarms match single-agent accuracy on ProgramBench but run faster, and says he reproduced this on SWE-sweep, quoting Jeremy Ma's mini-swarm baseline.",
   "title": "Anthropic has shown in a few of their recent system cards that multi-agent swarms don't surpass single-agent systems on…",
   "type": "opinion",
-  "url": "https://x.com/OfirPress/status/2128595934590435602"
+  "url": "https://x.com/OfirPress/status/2128595934590435602",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "8d8f9536ccbc2d7c": {
   "first_seen": "2026-12-04T07:16:22.997740+00:00",
@@ -4097,6 +4127,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.17",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "9100404ecee32389": {
+  "first_seen": "2026-12-04T15:07:51.355358+00:00",
+  "id": "5cb71ef591546c54",
+  "published": "2026-12-03T18:59:23+00:00",
+  "sid": "9100404ecee32389",
+  "source": "arxiv_cs_ai",
+  "summary": "Autoregressive video diffusion has emerged as a promising approach for training expressive world models which can simulate complex interactions in dynamic environments. However, existing video diffusion models are typically highly expensive to train, which can often limit open-source research to fine-tuning of existing models or inference-time approaches with limited flexibility. In this work, we introduce WDDQ, a computationally efficient training recipe for a world model for Minecraft. In particular, we develop an autoencoder with a highly compressed latent space, a high-fidelity causal diffusion decoder, and a world model architecture combining an efficient masked predictor with a diffusion model that generates latent frames conditional on predictor outputs. Using this recipe, we train a world model that outperforms existing open-source models while training from scratch using less than 50 GPU hours. Unlike prior work, we accomplish this without distilling pretrained visual encoders, overfitting on specific scenes, or leveraging privileged information about 3D positions or geometry",
+  "summary_1line": "Researchers present WDDQ, a Minecraft world model trained from scratch in under 50 GPU hours that reportedly outperforms existing open-source models.",
+  "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06312v1"
  },
  "918b7731398dd339": {
   "content_excerpt": "I run a small software factory on my Mac. One agent session there acts as coordinator: it takes what I want and helps me shape my intent. Then it splits it into threads (kind of like in Claude Code’s new projects feature), and writes an assignment for each thread. Every thread gets its own lead: a separate agent session that owns the result from first read to rollout. The coordinator runs on Claude Opus 5.5. The leads run on Opus 5.5 or Fable 5.2, and sometimes a GPT-6.2 model gets asked for a second opinion. So most prompts in this factory are not written by me. They are written by a frontier model, for a frontier model. Agents organising agents: that is a social system of its own. After a few days of watching the threads, I had a gut feeling that the coordinator might be doing it wrong: it over-prompted the leads. It literally, in the worst case, micromanaged them! When we make a human directly responsible for something, we do that for a reason. They may find a better solution than the one their manager had in mind. A manager can still pass along first ideas and suspicions, as long as it is clear that nobody has to follow them. The coordinator read Anthropic’s prompting guides for Opus 5.5 and Fable 5.2 and held its own recent assignments against them. It came back with three findings: So it went like it always ends, in (human) organizations: the leads had become hesitant. Three of them stopped and asked the coordinator to decide technical questions that were well inside th",
@@ -4373,6 +4415,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02229v1",
   "why_it_matters": "Matches feed focus: harness, evaluation."
+ },
+ "99cdd4eb137f25ef": {
+  "content_excerpt": "GitHub - andylizf/open-daytona: Self-hosted sandboxes for agent RL on Slurm clusters: rootless gVisor, no Docker, no root, driven by the unmodified Daytona Python SDK. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Pa",
+  "first_seen": "2026-12-04T15:10:18.589004+00:00",
+  "id": "c8a88caa2cec155a",
+  "published": "2026-12-04T14:36:10.952408+00:00",
+  "sid": "99cdd4eb137f25ef",
+  "source": "skill_radar_launches",
+  "summary_1line": "open-daytona is an Apache-2.0 GitHub project offering self-hosted sandboxes for agent RL on Slurm clusters, using rootless gVisor and no Docker or root, driven by the unmodified Daytona Python SDK.",
+  "title": "open-daytona: Self-hosted sandboxes for agent RL on Slurm clusters: rootless gVisor, no Docker, no root, driven by the unmodified Daytona Python SDK",
+  "type": "news",
+  "url": "https://github.com/andylizf/open-daytona"
  },
  "9a09ca3d0152c4dd": {
   "first_seen": "2026-12-03T10:07:57.715808+00:00",
@@ -4929,13 +4983,20 @@
   "content_excerpt": "Software-agent evaluation depends on execution environments that preserve task state, release resources after interruption, and expose interpretable costs. We compare 15 execution components and eight measurement cases using an operation-level contract record that connects observed events and resource boundaries to engineering decisions. A controlled OpenSandbox Docker study independently reproduces and extends previously reported cancellation retention. In 18 main trials, all 12 normal-destroy and known-ID controls issued SDK deletion and showed container absence at the first post-return check. All six creates cancelled after backend acceptance but before ID delivery retained containers beyond 30 seconds. Finite-lifetime targets were reclaimed by expiry; manual-lifetime targets were removed administratively after observation. A separate default-lifetime check measured expiry reclamation around 600 seconds. The comparison also shows how faster acquisition can accompany greater reserved capacity, and why rollout speedup differs from full-cycle speedup. A six-field checklist connects these findings to evaluation validity, task success, lifecycle events, and resource accounting for software-agent harnesses.",
   "first_seen": "2026-12-04T02:07:52.614573+00:00",
   "id": "42282a5f4bf2ae1b",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "evaluation"
+  ],
   "published": "2026-12-03T01:34:56+00:00",
   "sid": "abab8e642e88fffc",
   "source": "arxiv_agent_systems_research",
+  "summary": "Software-agent evaluation depends on execution environments that preserve task state, release resources after interruption, and expose interpretable costs. We compare 15 execution components and eight measurement cases using an operation-level contract record that connects observed events and resource boundaries to engineering decisions. A controlled OpenSandbox Docker study independently reproduces and extends previously reported cancellation retention. In 18 main trials, all 12 normal-destroy and known-ID controls issued SDK deletion and showed container absence at the first post-return check. All six creates cancelled after backend acceptance but before ID delivery retained containers beyond 30 seconds. Finite-lifetime targets were reclaimed by expiry; manual-lifetime targets were removed administratively after observation. A separate default-lifetime check measured expiry reclamation around 600 seconds. The comparison also shows how faster acquisition can accompany greater reserved capacity, and why rollout speedup differs from full-cycle speedup. A six-field checklist connects these findings to evaluation validity, task success, lifecycle events, and resource accounting for software-agent harnesses.",
   "summary_1line": "A controlled OpenSandbox Docker study finds containers from creates cancelled after backend acceptance but before ID delivery persisted beyond 30 seconds, while normal destroy controls removed them.",
   "title": "Cancellation Is Not Reclamation: Cleanup Ownership and Resource Accounting in Software-Agent Evaluation",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.04803v1"
+  "url": "http://arxiv.org/abs/2612.04803v1",
+  "why_it_matters": "Matches feed focus: agent, harness, evaluation."
  },
  "ac12a4fafef8c5cd": {
   "content_excerpt": "We built an automated code review and approval agent that now approves over 78% of PRs merged in Fin’s core product repos, with no additional human approval. Since the rollout in April 2026, our monthly PR volume has doubled, while the rate of “bad” changes (PRs that caused a problem in production) fell 3.5x (1.7x fewer in absolute terms) and the revert rate more than halved (the number of reverts stayed flat) – all while reinforcing our culture of shipping fast in small, safe increments. These are observational before/after numbers, not a controlled experiment. This post covers how it works, how we iterate on it, why an agent that approves PRs needs a higher bar than one that only reviews them (precision matters along with recall), and the socio-technical side effects of putting an ogre in our CI/CD. In early 2025, we started a deliberate push to modernize our software development lifecycle with AI automation (we published our progress so far here ). As our PR throughput went up, code review quickly became the bottleneck. AI-generated PRs were larger and noisier. As a result, our most tenured engineers had to spend even more time on code reviews just to protect the quality of the codebase. We strongly believe code written by AI agents has to be validated by an independent AI as well, so we built an LLM-based code review and approval agent designed to review code the way our senior engineers would. To push ourselves, we set an ambitious target: get at least 50% of our PRs app",
@@ -5885,6 +5946,18 @@
   "url": "http://arxiv.org/abs/2612.05507v1",
   "why_it_matters": "Matches feed focus: agentic, harness."
  },
+ "caf50784508dc5b7": {
+  "content_excerpt": "GitHub - sybil-solutions/skill-distill: Distill a good Claude Code / Codex session into a skill an open-weight model can follow to reproduce the task · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog G",
+  "first_seen": "2026-12-04T15:10:18.589004+00:00",
+  "id": "78b0c588d109d6e3",
+  "published": "2026-12-04T14:36:10.952408+00:00",
+  "sid": "caf50784508dc5b7",
+  "source": "skill_radar_launches",
+  "summary_1line": "skill-distill is a public GitHub repository, with MIT license and about 1.2k stars, that distills a successful Claude Code or Codex session into a skill an open-weight model can follow.",
+  "title": "skill-distill: Distill a good Claude Code / Codex session into a skill an open-weight model can follow to reproduce the task",
+  "type": "news",
+  "url": "https://github.com/sybil-solutions/skill-distill"
+ },
  "cbe7fe7c43bf2c42": {
   "content_excerpt": "Today, Tether AI Research is proud to announce VisionPsy2, the next generation of our lightweight, on-device multimodal model family. Until now, running vision-language models on edge devices meant choosing between poor quality or poor performance. Small models struggle with basic tasks and even 2B–4B parameter models overheat mobile chips, drain battery life, and introduce unacceptable multi-second response delays. VisionPsy2 solves these problems. VisionPsy2 introduces two state-of-the-art models engineered specifically for edge execution: our flagship VisionPsy2-850M and our newly compressed, ultra-compact VisionPsy2-490M . Built upon an extensively enhanced post-training and failure-analysis pipeline, coupled with principled geometric depth and vocabulary pruning, these models set a new standard for intelligence per parameter. We will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email data-apps@tether.io identifying and describing both the copyrighted work and alleged infringing content to file a notice of infringement. Building on VisionPsy2, Tether Data, S.A. de C.V. (“Tether AI Research”, “we”, “our”) is working toward a basic principle: visual intelligence should live where the images are, right on the user’s own device. Camera feeds, screenshots, documents and IDs represent some of our most sensitive data. VisionPsy2 ",
   "first_seen": "2026-12-03T05:09:33.246717+00:00",
@@ -6225,13 +6298,18 @@
  "dad963d4f0f4c225": {
   "first_seen": "2026-12-04T14:08:12.299164+00:00",
   "id": "637884911165e12f",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-03T21:00:00+00:00",
   "sid": "dad963d4f0f4c225",
   "source": "x_dexhorthy",
+  "summary": "coding got a lot easier. deciding what to build and how to spend your time is still hard. priorities have always been important - and the urge to parallelize with agents is in direct conflict with doing fewer things, *the right things* really well",
   "summary_1line": "Dex (@dexhorthy) argues that coding has become easier while choosing what to build and how to spend time remains hard, and that the urge to parallelize with agents conflicts with doing fewer, right things well.",
   "title": "coding got a lot easier. deciding what to build and how to spend your time is still hard.",
   "type": "opinion",
-  "url": "https://x.com/dexhorthy/status/2128595126796914808"
+  "url": "https://x.com/dexhorthy/status/2128595126796914808",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "dafdc352f92e1cce": {
   "content_excerpt": "Vision-language-action (VLA) models follow language commands across many scenes, yet struggle with vague or knowledge-intensive instructions, multi-step tasks and recovery. A vision-language orchestrator that hands a VLA one subgoal at a time can follow such instructions, but the VLA is trained without it, and naively fine-tuning the VLA often lowers overall system success. We present PAT, a local physical agent that trains its VLA inside this hierarchy. Specifically, executor self-bootstrapping teaches the VLA to carry out the orchestrator's subgoals, and orchestrator distillation trains a local vision-language model to serve as the orchestrator so that the agent needs no cloud API. Across eight benchmarks in three simulators, PAT significantly outperforms the VLA alone by up to 21.5 pp. With the same distilled orchestrator, self-bootstrapping significantly lifts the agent over its frozen VLA by 8.0-13.1 pp on newly generated tasks, and by 7.8 pp without simulator success signals. A hierarchical agent can thus improve its VLA from its own successes without new expert demonstrations. Webiste: https://lukelin-web.github.io/pat-website/",
@@ -6394,6 +6472,23 @@
   "type": "research",
   "url": "https://www.anthropic.com/research/finding-logic-bugs"
  },
+ "df0bdd0dfd53896d": {
+  "content_excerpt": "GitHub - sfumato-ai/tela: Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 6 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5 (v0.4.1) · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub",
+  "first_seen": "2026-12-04T15:07:51.355358+00:00",
+  "id": "1c7df848cbaf5e8b",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-04T14:36:10.952408+00:00",
+  "sid": "df0bdd0dfd53896d",
+  "source": "skill_radar_launches",
+  "summary": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 6 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5 (v0.4.1) New agent skill repository on GitHub: sfumato-ai/tela, created 2026-11-29. 249 stars in 5 days (52 a day). 1 skill: tela. License: NOASSERTION.",
+  "summary_1line": "The sfumato-ai/tela repository on GitHub is a bare-metal C++20/CUDA inference engine for MiniMax-H3, released at version 0.4.1 with 261 stars and 3 open issues.",
+  "title": "tela: Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 6 GB VRAM streaming, native 4–16 MP stills, FL2VA &...",
+  "type": "news",
+  "url": "https://github.com/sfumato-ai/tela",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "e04eeddcc8f5d952": {
   "first_seen": "2026-12-04T14:06:53.962481+00:00",
   "id": "664964d0145f2fa9",
@@ -6468,6 +6563,23 @@
   "title": "Hetzner Inference API",
   "type": "news",
   "url": "https://www.hetzner.com/ai/inference-api"
+ },
+ "e47cdef8cdf9b251": {
+  "content_excerpt": "GitHub - wrong-nebula/forma: A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub ",
+  "first_seen": "2026-12-04T15:07:51.355358+00:00",
+  "id": "10f4c38bb15d2135",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-04T14:36:10.952408+00:00",
+  "sid": "e47cdef8cdf9b251",
+  "source": "skill_radar_launches",
+  "summary": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server New agent skill repository on GitHub: wrong-nebula/forma, created 2026-12-02. 6865 stars in 2 days (3706 a day). 1 skill: forma. Capability: tooling-mcp. License: GPL-3.0.",
+  "summary_1line": "forma is a public GitHub repository described as a 1.2 MB pure-Rust rewrite of headless Blender for AI agents, offering a 3D B-rep modeling engine, CLI, and MCP server.",
+  "title": "forma: A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+  "type": "news",
+  "url": "https://github.com/wrong-nebula/forma",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "e52a59245a612403": {
   "first_seen": "2026-12-04T06:07:13.170947+00:00",
@@ -7059,16 +7171,16 @@
  },
  "f9cdeb4b462f8044": {
   "first_seen": "2026-12-04T08:06:07.096034+00:00",
-  "id": "cafe5d537c4822cc",
+  "id": "bc069765d7d6604f",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-04T07:21:46+00:00",
+  "published": "2026-12-04T08:35:40+00:00",
   "sid": "f9cdeb4b462f8044",
   "source": "openai_codex_releases",
   "summary": "Release 0.176.0-alpha.4",
   "summary_1line": "Release 0.176.0-alpha.4",
-  "title": "codex rust-v0.176.0-alpha.4",
+  "title": "codex 0.176.0-alpha.4",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
   "why_it_matters": "Matches feed focus: codex."
@@ -7097,6 +7209,18 @@
   "title": "grok",
   "type": "news",
   "url": "https://x.com/poteto/status/2127826975704088770"
+ },
+ "fdc27272b78d9880": {
+  "content_excerpt": "GitHub - CodeGeek04/agent-desktop-fleet: Run many lightweight sandboxed Linux desktops for AI agents on your own computer: microVMs, MCP tools and a live console · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners",
+  "first_seen": "2026-12-04T15:10:18.589004+00:00",
+  "id": "d27b53b30d9b158b",
+  "published": "2026-12-04T14:36:10.952408+00:00",
+  "sid": "fdc27272b78d9880",
+  "source": "skill_radar_launches",
+  "summary_1line": "A GitHub repository, agent-desktop-fleet by CodeGeek04, provides tooling to run many lightweight sandboxed Linux desktops for AI agents on a local computer, using microVMs, MCP tools and a live console.",
+  "title": "agent-desktop-fleet: Run many lightweight sandboxed Linux desktops for AI agents on your own computer: microVMs, MCP tools and a live console",
+  "type": "news",
+  "url": "https://github.com/CodeGeek04/agent-desktop-fleet"
  },
  "fdd6683160f0df02": {
   "content_excerpt": "Akshauhini is a live visual monitoring tool for multi-agent applications. It renders your agents as characters in an animated office, where each movement reflects a real telemetry event: agents walk to tool stations, carry tasks, wait on dependencies, hand off work and react to errors. Behind the animation, Insights answers the questions you actually debug with: why an agent is stuck, which agent is responsible for most of the latency, whether two agents keep calling each other, why a workflow failed, which agent consumed the most tokens, and whether the latest version performs worse than the previous one. Each answer comes with the events it is based on, backed by built-in LLM tracing and LLM evaluation. It also provides a read-only view of the coding agents already installed on your machine (Claude Code, Codex CLI and Gemini CLI), built from the transcripts they save locally, with optional questions answered by a local offline LLM. The backend is built with FastAPI and SQLite and uses the Akshauhini Event Protocol (AOEP). The frontend is built with React and PixiJS. Every akshauhini command can also be run as python -m akshauhini , for example python -m akshauhini run python my_app.py . Use this form on Windows if Smart App Control or an organization's App Control policy reports that akshauhini.exe \"has been blocked\": that small launcher is generated by pip at install time and is unsigned, while python.exe is signed. Akshauhini itself always starts its server and your apps ",
