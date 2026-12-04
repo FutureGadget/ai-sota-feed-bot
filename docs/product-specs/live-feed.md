@@ -134,6 +134,11 @@ surface `summary` in `config/translation.json`).
   card translation is keyed by a hash of `summary_1line`, so a new summary
   retranslates the card. The hash leaves `brief` out, so an English brief never
   retranslates a card.
+- **Archive.** Each store save also records every brief in
+  `data/i18n/en/briefs/` (`pipeline/brief_archive.py`), which is never pruned.
+  The English recap pages and the English daily email read briefs from there
+  (`docs/product-specs/multilingual-pretranslated-pages.md`, "Recap article
+  briefs").
 - **No thinking.** The summary surface sends `thinking: {"type": "disabled"}`
   (`config/translation.json` `surfaces.summary.thinking`). Haiku 5.5 thinks by
   default and its thinking counts against the 800-token output limit, which cut
