@@ -6,9 +6,9 @@ import vm from 'node:vm';
 import * as reader from '../web/editorial-state.js';
 import { uiRuntime } from './ui_runtime.mjs';
 
-// web/nav-updates.js draws the Editor's Desk (the feed strip and the updates
-// panels) on every page. On a localized home page it asks /api/updates for that
-// page's language, and it marks an item that kept its English text. These tests
+// web/nav-updates.js draws the Editor's Desk updates panels on every page. On a
+// localized home page it asks /api/updates for that page's language, and it
+// marks an item that kept its English text. These tests
 // run the real script in a sandbox against each generated page's own dictionary.
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -25,6 +25,7 @@ class Element {
   querySelector() { return null; }
   querySelectorAll() { return []; }
   addEventListener() {}
+  before(sibling) { this.inserted = sibling; }
   get classList() { return { add: () => {} }; }
   find(predicate, out = []) {
     if (predicate(this)) out.push(this);
@@ -41,10 +42,10 @@ const item = (slug, extra = {}) => ({
 
 // Run the script as one page would: `dictionary` is that page's runtime source
 // (or none), `catalog` what /api/updates returns. Resolves with the URLs the
-// script fetched and the rows it drew into the feed strip.
+// script fetched and the rows it drew into the desk's Latest updates panel.
 async function runPage({ dictionary = '', catalog }) {
   const fetched = [];
-  const anchor = new Element('div');
+  const nav = new Element('nav');
   const context = vm.createContext({
     URL, URLSearchParams, setTimeout, __reader: reader,
     fetch: (url) => { fetched.push(url); return Promise.resolve({ ok: true, json: async () => catalog }); },
@@ -56,9 +57,9 @@ async function runPage({ dictionary = '', catalog }) {
     document: {
       readyState: 'complete', head: new Element('head'), documentElement: { dataset: {} },
       createElement: (tag) => new Element(tag),
-      querySelector: (selector) => (selector.startsWith('link[') ? new Element('link') : null),
+      querySelector: (selector) => (selector.startsWith('link[') ? new Element('link') : selector === '.site-nav-fallback' ? nav : null),
       querySelectorAll: () => [],
-      getElementById: (id) => (id === 'freshUpdates' ? anchor : null),
+      getElementById: () => null,
       addEventListener() {},
     },
   });
@@ -66,7 +67,7 @@ async function runPage({ dictionary = '', catalog }) {
   vm.runInContext(SCRIPT, context);
   await context.llmDigestUpdates.promise;
   await new Promise((resolve) => setTimeout(resolve, 0));
-  const rows = anchor.find((el) => el.tag === 'li');
+  const rows = nav.inserted ? nav.inserted.find((el) => el.tag === 'li') : [];
   return { fetched, rows };
 }
 

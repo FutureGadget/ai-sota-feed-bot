@@ -130,7 +130,7 @@ class WatchSurfaceTest(unittest.TestCase):
     def test_feed_page_wires_the_module_and_card_slot(self) -> None:
         html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<section id="watchHome" class="watch-home"', html)
-        self.assertLess(html.index('id="watchHome"'), html.index('id="freshUpdates"'))
+        self.assertLess(html.index('id="watchHome"'), html.index('<section id="list"'))
         self.assertIn('class="watch-card-chips" data-watch-title="${title}"', html)
         self.assertIn("/watchlist.js?v=", html)
         self.assertIn("/watchlist.css?v=", html)

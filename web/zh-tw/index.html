@@ -380,15 +380,10 @@
         "updates.countUnread": "{n} 則未開啟",
         "updates.emptyLatest": "還沒有已發布的更新。",
         "updates.emptyUnread": "這裡都讀完了。到「最新」可以重新閱讀文章。",
-        "updates.expandMany": "{n} 則更新 · 顯示",
-        "updates.expandOne": "{n} 則更新 · 顯示",
         "updates.filterLatest": "最新",
         "updates.filterShow": "顯示",
         "updates.filterUnread": "未讀",
-        "updates.hide": "隱藏",
-        "updates.hideLabel": "本次瀏覽隱藏編輯更新",
         "updates.latest": "最新更新",
-        "updates.latestFromDesk": "編輯台最新內容",
         "updates.latestIn": "{section}最新內容",
         "updates.lessThanHour": "不到 1 小時前",
         "updates.opened": "已開啟",
@@ -1578,15 +1573,8 @@
       border-bottom:1px solid var(--border); border-radius: var(--radius-control); background:transparent; }
     .trust-banner[hidden] { display:none !important; }
     .feed-layout { display:flex; flex-direction:column; }
-    /* Editorial updates share the feed's reading column. Keeping this wrapper
-       inside the layout prevents a fresh-updates strip from becoming a third
-       flex item alongside the feed and Model Release Radar on wide screens. */
     .feed-column { display:grid; gap:.75rem; min-width:0; }
-    /* Keep the editorial rows inside the reading-column grid at narrow widths. */
-    .fresh-updates { min-width:0; }
-    .fresh-updates:empty { display:none; }
     #list { gap:0; margin-top:1.05rem; }
-    .feed-column:has(.fresh-updates:not(:empty)) #list { margin-top:0; }
     #list > article { position:relative; padding:1.05rem 0 1.1rem 3.35rem;
       border:0; border-bottom:1px solid var(--border); border-radius: var(--radius-control);
       background:transparent; box-shadow:none; }
@@ -1896,7 +1884,6 @@
     <div class="feed-layout">
     <div class="feed-column">
     <section id="watchHome" class="watch-home" aria-label="你的關注清單" hidden></section>
-    <div id="freshUpdates" class="fresh-updates" aria-live="polite"></div>
     <p id="feedStatus" class="visually-hidden" role="status"></p>
     <section id="list" tabindex="-1" aria-label="排序後的新聞">
       <!-- feed-seed:start -->
@@ -3607,10 +3594,8 @@
         genericInsertUsed = true;
       }
 
-      // Avoid repeating a daily recap already present in the editorial rows.
       const upd = window.llmDigestUpdates;
-      const dailyOnStrip = Boolean(upd && upd.stripSections && upd.stripSections.indexOf('daily') >= 0);
-      if (!genericInsertUsed && upd && upd.unread('daily') && upd.fresh('daily') && !dailyOnStrip && !isEditorDeskDismissed('daily')) {
+      if (!genericInsertUsed && upd && upd.unread('daily') && upd.fresh('daily') && !isEditorDeskDismissed('daily')) {
         inserts.push({
           after: 12,
           html: editorDeskCardHtml({
@@ -4458,7 +4443,6 @@
           </div>
           <ul id="catchup-new-list"${open ? '' : ' hidden'}>${bullets}</ul>
           <p class="catchup-more"><a href="${esc(localHref('/daily'))}">${esc(t('catchup.more'))}</a></p>
-          <div data-editorial-catchup></div>
         </section>`;
     }
 
@@ -4861,7 +4845,6 @@
         list.classList.remove('feed-updating');
         restoreCardSelection();
       }
-      window.llmDigestUpdates?.renderFeed?.();
     }
 
     // True once either decoration source has actual data — guards the

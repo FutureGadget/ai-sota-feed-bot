@@ -136,15 +136,6 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn("snapshot.cardIndex", self.html)
         self.assertIn("snapshot.controlSelector", self.html)
 
-    def test_feed_promos_compose_independently_of_response_order(self) -> None:
-        updates = (ROOT / "web" / "nav-updates.js").read_text(encoding="utf-8")
-        self.assertIn("[data-editorial-catchup]", updates)
-        self.assertIn("var target = combined || anchor", updates)
-        self.assertIn("<div data-editorial-catchup></div>", self.html)
-        self.assertIn("window.llmDigestUpdates?.renderFeed?.()", self.html)
-        self.assertNotIn("promoOwner", updates)
-        self.assertNotIn("promoOwner", self.html)
-
     def test_list_status_is_announced_from_every_render_path(self) -> None:
         # #list is not a live region any more, so each path that rewrites it
         # has to report through #feedStatus or the change is never announced.
@@ -329,25 +320,6 @@ class LiveFeedSurfaceTest(unittest.TestCase):
             ".editor-desk[data-skill-lab-promo] .catchup-dismiss",
             self.html,
         )
-
-    def test_fresh_editorial_updates_stay_in_the_feed_reading_column(self) -> None:
-        """The freshness strip must not become a third item in the wide rail."""
-        updates = (ROOT / "web" / "nav-updates.js").read_text(encoding="utf-8")
-        self.assertIn('id="freshUpdates" class="fresh-updates"', self.html)
-        self.assertIn('class="feed-column"', self.html)
-        self.assertIn("target.appendChild(el);", updates)
-        self.assertNotIn("parent.insertBefore(strip, anchor);", updates)
-
-    def test_fresh_updates_wrapper_cannot_widen_the_feed_grid_track(self) -> None:
-        """The strip is an unwrappable flex row inside a grid item.
-
-        Without an explicit min-width:0 the wrapper keeps a grid item's default
-        min-width:auto, so its min-content width (the whole unwrapped row)
-        floors the auto track and drags #list and every article past the
-        viewport, where main's overflow-x:clip hides them instead of scrolling.
-        """
-        self.assertIn(".feed-column { display:grid;", self.html)
-        self.assertIn(".fresh-updates { min-width:0; }", self.html)
 
     def test_editorial_rows_clamp_to_their_container(self) -> None:
         css = (ROOT / "web" / "editorial-updates.css").read_text(encoding="utf-8")
