@@ -35,8 +35,8 @@ and failure handling: `docs/how-to/daily-video-routine.md`.
 ## Coverage
 The video is the audio edition of the recap, not a separate edit. Recap
 `highlights` are written in priority order and set the depth of each story:
-the first is the lead (about 30 percent of the runtime), the next 3 get a deep
-scene each (before, change, spoken so-what), and the rest get one spoken line
+the first is the lead (about 35 percent of the runtime, at least 45 s), the next
+3 get a deep scene each, and the rest get one spoken line
 each in a single quick scene. A highlight with no mechanism or number to
 explain is swapped to the quick scene with a reason and the next one moves up.
 At most 1 highlight and 1 category may be cut, each with a reason. The cold
@@ -46,6 +46,7 @@ gives the intro's takeaway. The storyboard records tiers in `coverage.json`, and
 `.agents/skills/video-common/scripts/check_coverage.py` must pass before voicing.
 
 ## Content rules
-Same as the daily video: only facts in the recap summaries; no invented numbers,
-causes or quotes; no number is drawn unless the recap gives one; generic
-diagrams are labeled illustrative.
+Same as the daily video, including its explanation style (`daily-video.md`):
+news facts only from the recap summaries; no invented numbers, causes or
+quotes; no number is drawn unless the recap gives one; generic diagrams are
+labeled illustrative.
