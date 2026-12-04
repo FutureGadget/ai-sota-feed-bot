@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-04 (Card summaries run with thinking off)
+
+- **Decision:** `config/translation.json` gives each surface an optional `thinking` request parameter, passed by `translator.request_json` only when set. The summary surface sets `{"type": "disabled"}`; the translation surfaces set none.
+- **Rationale:** Claude Haiku 5.5 runs adaptive thinking by default, and thinking tokens count against `max_tokens`. In the first feed run after briefs shipped, 40 of 80 summary calls spent all 800 tokens and returned cut-off JSON, so two of the five front-page cards had no brief. Replaying the same request five times: thinking on, 5 of 5 hit the limit; thinking off, 5 of 5 ended at about 300 tokens with valid JSON. The 11 failed production cards all succeeded with the fix. A one-sentence summary and a short brief need no reasoning pass.
+- **Impact:** Fewer output tokens per summary and no truncated replies. The setting lives next to the model because the allowed values differ by model (Sonnet 5.5 rejects `disabled`).
+- **Rollback:** Remove `thinking` from the summary surface.
+
 ## 2026-12-04 (Bring back Move reading data, copied with the install tap)
 
 - **Decision:** Restore `web/reader-transfer.js` (code format, `TRANSFER_KEYS`/`NOT_TRANSFERRED` registry, merge kinds, fresh-browser rule), its tests, spec and `transfer.*` text, but drop the dialog. In Safari the "Add to Home Screen" tap (Desk row or home card) copies the reader's saved stories, Watchlist and follows when there are any, and the install sheet's first line confirms it. The Home Screen app shows a Paste card at the top of the home feed while it holds none of that data and the reader has not tapped Not now; Paste imports, says what arrived and reloads. The Editor's Desk keeps a Move reading data group whose primary button is Copy in a browser and Paste in the app. The install sheet's steps now follow Safari's major version (`Version/NN`): 27 opens Share from the menu left of the address bar, 26 adds View More, older Safari keeps Share then Add. Each button is drawn as an inline icon.

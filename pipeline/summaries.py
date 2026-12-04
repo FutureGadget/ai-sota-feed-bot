@@ -444,6 +444,7 @@ class Summarizer:
                 client=self._client,
                 ledger=self.ledger,
                 max_tokens=MAX_OUTPUT_TOKENS,
+                thinking=translator.thinking_for(SURFACE),
             )
         except translator.TranslationError as exc:
             self.stats["errors"] += 1

@@ -132,6 +132,11 @@ surface `summary` in `config/translation.json`).
   card translation is keyed by a hash of `summary_1line`, so a new summary
   retranslates the card. The hash leaves `brief` out, so an English brief never
   retranslates a card.
+- **No thinking.** The summary surface sends `thinking: {"type": "disabled"}`
+  (`config/translation.json` `surfaces.summary.thinking`). Haiku 5.5 thinks by
+  default and its thinking counts against the 800-token output limit, which cut
+  off half the replies on 2026-12-03. The setting sits next to the model
+  because Sonnet 5.5 rejects it.
 - **Limits.** At most `summaries.max_calls_per_run` (80) calls per build. Spend
   goes to the shared USD ledger (`docs/how-to/translation-budget-and-quota.md`).
   At the monthly cap, with no credentials (`summary_skipped
