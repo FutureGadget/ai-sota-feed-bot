@@ -53,6 +53,25 @@ For each account in the plan:
      const re = new RegExp(`^https://x\\.com/${handle}/status/\\d+$`, 'i');
      const xw = window.__xw = window.__xw || {seen: {}, kept: [], more: [], threads: [], stop: false};
      const tryRead = f => { try { return f(); } catch (e) { return null; } };
+     const lastWord = s => s.trim().split(/\s+/).pop();
+     const isDomain = s => /^([\w-]+\.)+[a-z]{2,}$/i.test(lastWord(s));
+     const outermost = els => els.filter(e => !els.some(o => o !== e && o.contains(e)));
+     const linesOf = els => els.flatMap(e => e.innerText.split('\n')).map(s => s.trim())
+       .filter(s => s && !/^[\d:.\s]+$/.test(s));
+     const readCard = cards => {
+       const roots = outermost(cards);
+       const lines = linesOf(roots);
+       const below = linesOf(roots.map(c => c.nextElementSibling).filter(Boolean));
+       let domain = lastWord([...lines, ...below].find(isDomain) || '');
+       let title = lines.find(s => !isDomain(s)) || '';
+       roots.flatMap(c => [c, ...c.querySelectorAll('a, [role="link"]')])
+         .map(e => (e.getAttribute('aria-label') || '').trim()).filter(Boolean).forEach(label => {
+           const first = label.split(/\s+/)[0];
+           if (!domain && isDomain(first)) domain = first;
+           if (!title) title = (isDomain(first) ? label.slice(first.length) : label).trim();
+         });
+       return title || domain ? {title: title.slice(0, 300), domain} : null;
+     };
      [...document.querySelectorAll('article[data-testid="tweet"]')].forEach((a, i) => {
        const own = [...a.querySelectorAll('time')][0];
        const link = own && own.closest('a');
@@ -72,6 +91,7 @@ For each account in the plan:
          author: (a.querySelector('[data-testid="User-Name"] span') || {}).innerText || '',
          kind: isArticle ? 'article' : 'post'};
        const quote = [...a.querySelectorAll('div[role="link"]')].find(d => d.querySelector('time'));
+       const inQuote = el => !!quote && quote.contains(el);
        if (texts[1] && quote) {
          const qLink = [...quote.querySelectorAll('a')].find(x => /\/status\/\d+/.test(x.href));
          const qUrl = qLink ? clean(qLink.href) : null;
@@ -81,20 +101,21 @@ For each account in the plan:
          const qAuthor = tryRead(() => quote.querySelector('[data-testid="User-Name"] span').innerText.trim());
          if (qAuthor) post.quoted.author = qAuthor;
        }
-       const preview = tryRead(() => {
-         const card = [...a.querySelectorAll('[data-testid="card.wrapper"]')].find(c => !quote || !quote.contains(c));
-         const lines = card.innerText.split('\n').map(s => s.trim()).filter(Boolean);
-         const isDomain = s => /^([\w-]+\.)+[a-z]{2,}$/i.test(s.split(' ').pop());
-         const domain = (lines.find(isDomain) || '').split(' ').pop();
-         const title = lines.find(s => !isDomain(s)) || '';
-         return title || domain ? {title: title.slice(0, 300), domain} : null;
-       });
+       const cards = [...a.querySelectorAll('[data-testid^="card."]')];
+       const preview = tryRead(() => readCard(cards.filter(c => !inQuote(c))));
        if (preview) post.link = preview;
        if (a.querySelector('[data-testid="tweet-text-show-more-link"]')) xw.more.push(url);
-       const threaded = tryRead(() => [...a.querySelectorAll('a[href]')].some(x => x.href.split('?')[0] === url
-         && !x.querySelector('time') && x.dataset.testid !== 'tweet-text-show-more-link'
-         && (!quote || !quote.contains(x))));
-       if (threaded) xw.threads.push(url);
+       tryRead(() => {
+         const next = [];
+         const cell = a.closest('[data-testid="cellInnerDiv"]');
+         for (let c = cell && cell.nextElementSibling; c && !c.querySelector('article') && next.length < 2;
+           c = c.nextElementSibling) next.push(c);
+         const links = [...a.querySelectorAll('a[href]')].filter(x => !inQuote(x))
+           .concat(next.flatMap(c => [...c.querySelectorAll('a[href]')]))
+           .filter(x => re.test(x.href.split('?')[0]) && !x.querySelector('time')
+             && x.dataset.testid !== 'tweet-text-show-more-link');
+         if (links.some(x => x.href.split('?')[0] === url)) xw.threads.push(url);
+       });
        xw.kept.push(post);
      });
      return JSON.stringify({kept: xw.kept.map((p, i) => [i, p.kind, p.published]), more: xw.more,
