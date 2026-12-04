@@ -21,7 +21,8 @@ The template marks it with tokens that this module substitutes:
 
 ``source_names`` is the source slug -> ``display_name`` map from
 ``config/sources/*.yaml`` (``source_labels.source_names``), so the feed's script
-names a source exactly as the static pages and the email do.
+names a source exactly as the static pages and the email do. The same map is
+written to ``web/source-names.json`` for the hand-edited recap shells.
 ``mechanical_why`` is ``config/mechanical_why.json``, the ranking diagnostics the
 feed's script hides from a card's why line (``mechanical_why.py``).
 
@@ -155,6 +156,18 @@ def manifest(code: str) -> dict:
 
 def _manifest_text(code: str) -> str:
     return json.dumps(manifest(code), ensure_ascii=False, indent=2) + "\n"
+
+
+# The source name map for hand-edited pages that cannot take a template token
+# (the web/daily.html and web/weekly.html fallback shells fetch it).
+SOURCE_NAMES_PATH = WEB_DIR / "source-names.json"
+
+
+def _data_files() -> dict[Path, str]:
+    """Generated non-page files: each language's manifest and the source names."""
+    files = {manifest_path(code): _manifest_text(code) for code in locales.LOCALES}
+    files[SOURCE_NAMES_PATH] = json.dumps(source_labels.source_names(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    return files
 
 
 def page_url(code: str, page: str = "index") -> str:
@@ -346,9 +359,7 @@ def render(code: str, template: str, *, seed: str | None = None, page: str = "in
 def write_pages(seeds: Mapping[str, str] | None = None) -> list[Path]:
     """Write every page in every language; returns the paths that changed."""
     changed: list[Path] = []
-    for code in locales.LOCALES:
-        path = manifest_path(code)
-        text = _manifest_text(code)
+    for path, text in _data_files().items():
         if not path.is_file() or path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8")
             changed.append(path)
@@ -367,14 +378,14 @@ def write_pages(seeds: Mapping[str, str] | None = None) -> list[Path]:
 
 
 def stale_pages() -> list[Path]:
-    """Generated pages and manifests that differ from what their template produces now.
+    """Generated pages and data files that differ from what their source produces now.
 
     The feed snapshot is data, not template, so it is compared as committed.
     """
     stale = [
-        manifest_path(code)
-        for code in locales.LOCALES
-        if not manifest_path(code).is_file() or manifest_path(code).read_text(encoding="utf-8") != _manifest_text(code)
+        path
+        for path, text in _data_files().items()
+        if not path.is_file() or path.read_text(encoding="utf-8") != text
     ]
     for page in PAGES:
         template = template_path(page).read_text(encoding="utf-8")

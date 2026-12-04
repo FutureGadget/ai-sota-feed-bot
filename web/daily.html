@@ -363,6 +363,9 @@
 
     const PLAYBOOK_CAP = 3;
     let playbookByUrl = new Map();
+    // Source slug -> display name from config/sources/*.yaml, written by
+    // pipeline/render_home.py.
+    let sourceNames = {};
 
     function renderPlaybookTakeaway(card) {
       if (!card) return '';
@@ -415,7 +418,7 @@
 
               <div class="article-copy">
                 <div class="art-meta">
-                  ${a.source ? `<span class="badge">${esc(a.source)}</span>` : ''}
+                  ${a.source ? `<span class="badge">${esc(sourceNames[a.source] || a.source)}</span>` : ''}
                   ${date ? `<span class="badge">${esc(date)}</span>` : ''}
                 </div>
                 ${a.summary ? `<p class="art-summary">${esc(a.summary)}</p>` : ''}
@@ -489,6 +492,15 @@
       }
     }
 
+    async function loadSourceNames() {
+      try {
+        const res = await fetch('/source-names.json');
+        return res.ok ? await res.json() : {};
+      } catch {
+        return {};
+      }
+    }
+
     async function loadPlaybookIndex() {
       try {
         let res = await fetch('/api/playbook?sources=1');
@@ -506,6 +518,7 @@
     }
 
     async function run() {
+      const namesLoaded = loadSourceNames();
       const date = dateFromLocation();
       const url = date ? `/api/daily?date=${encodeURIComponent(date)}` : '/api/daily';
       try {
@@ -523,11 +536,12 @@
           return;
         }
         if (!res.ok) throw new Error('daily_http_' + res.status);
-        const [recap, sourceCards] = await Promise.all([res.json(), loadPlaybookIndex()]);
+        const [recap, sourceCards, names] = await Promise.all([res.json(), loadPlaybookIndex(), namesLoaded]);
         playbookByUrl = sourceCards;
+        sourceNames = names;
         renderRecap(recap);
-        await loadArchive(recap.date);      } catch (err) {
-
+        await loadArchive(recap.date);
+      } catch (err) {
         console.error(err);
         document.getElementById('meta').textContent = 'Recap unavailable';
         document.getElementById('recap').innerHTML =
