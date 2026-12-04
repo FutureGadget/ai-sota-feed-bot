@@ -49,7 +49,7 @@ snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 | `model-prices-refresh.yml` | GitHub schedule every 15 minutes | `pipeline/model_pricing.py` - OpenRouter catalog and provider offers into `data/models/pricing.json`; static rendering joins benchmark and pricing snapshots for `/models` and `/models/compare` |
 | `ci.yml` | pushes to `main` and pull requests | Python and JavaScript regression suites on a clean hosted runner |
 | `judge-benchmark.yml` | manual `workflow_dispatch` only | `pipeline/quality_benchmark.py run --provider openrouter` on a labeled set (default the X-post opinion set) with the `OPENROUTER_API_KEY` secret; report in the run summary and an artifact; commits nothing |
-| `skills-refresh.yml` | GitHub `schedule:` every 6h (01/07/13/19 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
+| `skills-refresh.yml` | GitHub `schedule:` every 6h (01/07/13/19 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`) and launch detection (`data/skills/launches.json`, read by the feed's `skill_radar_launches` source). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
 | `push-notify.yml` | `workflow_run` after "Deploy to Cloudflare" succeeds; `workflow_dispatch` (dry run by default) | `pipeline/push_notify.py` - Web Push for the installed app: front-page, Watchlist, followed-storyline and recap events, folded to one push per reader per run, quiet hours and a daily cap. Reads subscriptions and keeps its cursor in R2 `push/` (no git commits). No-ops without `VAPID_PRIVATE_KEY` |
 
 Both `feed-full-publish.yml` and `email-digest.yml` have **no GitHub `schedule:`
@@ -142,7 +142,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `sources_config.is_opinion()` in Python and `isOpinionItem()` in
   `lib/editorial.js`. Opinions stay ranked in the Brief (capped to two above
   the fold), get their own Opinions view, leave the News and Platform views, and
-  every opinion card shows its `summary_1line`)
+  every opinion card shows its `summary_1line`. The `skill_launches` type
+  reads Skill Radar's committed `data/skills/launches.json` and never contacts
+  GitHub: one `news` item per launch, ranked in its own judge-gated
+  `skill_launches` lane)
 - `pipeline/` — all processing:
   - `ranking.py` — unified ranking engine (stage A prefilter → slot assignment
     → stage C scoring → global merge → top-band constraints)
@@ -309,13 +312,17 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     config in `config/models.yaml`
   - `collect_skills.py` - Skill Radar census + ranking (docs/ideas/agent-skill-radar.md).
     Discovery is a union of repo-search channels (momentum band sweep, topics,
-    name-family expansion, seeds), never one query: topic tags anti-correlate with
-    traction. Enumerates `SKILL.md` per repo via the git trees API with exact
+    name-family expansion, seeds, and a `launch` sweep that tree-checks every
+    repo created in the last 14 days with 150+ stars, on its own budget), never
+    one query: topic tags anti-correlate with traction. Enumerates `SKILL.md` per repo via the git trees API with exact
     basename matching, dedupes per-harness vendored copies to `(repo, skill)`,
     clusters name families by skill-name containment plus explicit pointers, and
     ranks two lanes with separate models (`rising` velocity/spread, `shelf`
-    adoption/fork-ratio/durability). `rebuild` replays stored artifacts offline
-    for tuning. Config in `config/skills.yaml`
+    adoption/fork-ratio/durability). After the board, `update_launches` flags
+    young skill repos past the `launches` star and stars-a-day floors, once
+    each, into `data/skills/launches.json` (tune with
+    `scripts/skill_launch_replay.py`, live GitHub, writes nothing). `rebuild`
+    replays stored artifacts offline for tuning. Config in `config/skills.yaml`
 - `publish/` — `publish_email.py` (daily email brief via Buttondown/Resend broadcast,
   in an English edition and a Korean edition sent to `EMAIL_SEGMENT_ID_KO`;
   daily renders the curated `/daily` recap `data/daily/latest.json`, weekly the
@@ -681,7 +688,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   skill inventory), `families.json` (name families and ports), `history/<date>.json`
   (star snapshots for velocity), `latest.json` (the served Rising/Shelf/
   Practitioner board + capability groups), `state.json` (shelf hysteresis memory),
-  `capability_cache.json`. Written by `pipeline/collect_skills.py run` via
+  `capability_cache.json`, `launches.json` (append-only new-skill launches,
+  90-day retention; the collector's `skill_launches` type reads it),
+  `launch_checked.json` (launch candidates with no SKILL.md, by `pushed_at`, so
+  an unchanged one is not re-fetched). Written by
+  `pipeline/collect_skills.py run` via
   `skills-refresh.yml` (6h). Phase 1: no page or API reads `latest.json` yet.
   Schema: `docs/generated/db-schema.md`
 - `data/watch/index.json` + `web/watch-data.json` - watchlist entities

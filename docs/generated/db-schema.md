@@ -721,7 +721,7 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
   `skill_files` counts raw `SKILL.md` paths; `unique_skills` counts distinct
   skills after collapsing per-harness vendored copies (one skill was vendored 15
   times, once per harness dir); `discovered_via` records which sweeps found the
-  repo (`seed|momentum|topic|family`); `layouts`/`locales` describe how the repo
+  repo (`seed|momentum|topic|family|launch`); `layouts`/`locales` describe how the repo
   ships them; `first_seen`/`last_seen` drive retention. Each skill is
   `{name, copies}` only: bodies are never fetched, and per-copy paths/shas were
   most of the artifact size with no reader. Capability is assigned in memory at
@@ -744,9 +744,26 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
   at}}}`), so an entry leaves only after its score decays past the margin.
 - `data/skills/capability_cache.json` - `{"<content_hash>": {capability, source,
   at}}`, so the optional LLM assignment pass only pays for changed skills.
+- `data/skills/launches.json` - `{schema_version, generated_at, launches:
+  {"<owner>/<repo>": {full_name, id, url, description, created_at, first_seen,
+  detected_at, stars, forks, age_days, stars_per_day, license, skill_count,
+  skills, capability, lens}}}`. One record per new skill repo the radar flagged
+  as a launch (`config/skills.yaml` `launches`), with the numbers as of
+  `detected_at`. Append-only: a flagged repo, or a repo with a flagged repo's
+  `id`, is never flagged again or rewritten. `skills` holds names only (at most
+  `max_skill_names`), and `capability`/`lens` come from the board's capability
+  pass. Retention: records older than `launches.retention_days` (90, always
+  longer than the 14-day age window) are pruned. Read by the collector's
+  `skill_launches` source (`skill_radar_launches`), never by an API.
+- `data/skills/launch_checked.json` - `{"<owner>/<repo>": "<pushed_at>"}` for
+  this run's launch candidates whose tree had no `SKILL.md`. The next run skips
+  the tree request for a candidate whose `pushed_at` is unchanged. Rewritten
+  each run with only the current candidates, so it never outgrows the 14-day
+  window.
 
-`data/skills/repos.json`, `families.json`, `history/`, `state.json`, and the
-capability cache are not published to R2. The build reads
+`data/skills/repos.json`, `families.json`, `history/`, `state.json`,
+`launches.json`, `launch_checked.json`, and the capability cache are not
+published to R2. The build reads
 `latest.json`; the one served file is `web/skills-data.json` (66 KB).
 
 ## Feedback loop
