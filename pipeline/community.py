@@ -596,6 +596,7 @@ THREAD_CSS = """\
     .community-post details.thread-refs > summary::-webkit-details-marker { display:none; }
     .community-post details.thread-refs > summary::before { content:"↳ "; }
     .community-post details.thread-refs > summary::after { content:none; display:none; }
+    @media (pointer: coarse) { .community-post details.thread-refs > summary { border-block:11px solid transparent; margin-block:-11px; } }
     .community-post details.thread-refs > ul { margin:.3rem 0 0; padding-left:1.1rem; }
     .thread-note { margin:0; padding:.8rem 1.1rem; border-top:1px solid var(--border); color:var(--muted); font-size:.76rem; line-height:1.5; }
     .community-recap-link { margin:0; padding:.8rem 1.1rem 1rem; font-size:.9rem; font-weight:600; }

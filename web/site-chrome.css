@@ -742,8 +742,11 @@ code, kbd, samp, pre {
   letter-spacing: -0.015em;
 }
 
-/* The Precision mark: a red tile with three ruled lines. */
-.site-brand > .site-brand-mark {
+/* The Precision mark: a red tile with three ruled lines. Translated pages
+   whose source changed are not re-rendered until re-translated and still
+   carry the older emoji span, so that span is drawn as the mark too. */
+.site-brand > .site-brand-mark,
+.site-brand > span[aria-hidden="true"]:first-child {
   display: inline-block;
   flex: none;
   width: 20px;
@@ -754,6 +757,9 @@ code, kbd, samp, pre {
     linear-gradient(var(--bg), var(--bg)) 5px 9.2px / 10px 1.6px no-repeat,
     linear-gradient(var(--bg), var(--bg)) 5px 12.4px / 6px 1.6px no-repeat,
     var(--accent);
+  color: transparent;
+  font-size: 0;
+  overflow: hidden;
 }
 
 .site-bar-actions > button,

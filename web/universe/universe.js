@@ -178,7 +178,7 @@ function planetLabel(THREE, planet, state) {
   const subColor = unread > 0 ? 'rgba(255,235,190,.95)' : 'rgba(140,155,175,.85)';
   return labelSprite(THREE, [
     { text: planet.label.toUpperCase(), font: `700 15px ${MONO}`, size: 16, color: 'rgba(232,240,252,.96)', pad: 3 },
-    { text: state.fresh > 0 ? `${sub} · ✦ updated` : sub, font: `400 11px ${MONO}`, size: 12, color: subColor },
+    { text: state.fresh > 0 ? `${sub} · updated` : sub, font: `400 11px ${MONO}`, size: 12, color: subColor },
   ]);
 }
 
@@ -447,7 +447,7 @@ async function boot(section) {
     const readout = section.querySelector('[data-ku-readout]');
     if (readout) {
       const bits = [`${planets.length} areas`, `${totTopics} pages`, `${totUnread} unread`];
-      if (totFresh) bits.push(`✦ ${totFresh} new or updated`);
+      if (totFresh) bits.push(`${totFresh} new or updated`);
       readout.textContent = bits.join(' · ');
     }
     updateCard();
@@ -781,7 +781,7 @@ async function boot(section) {
     panel.innerHTML =
       `<header><span class="ku-chip" style="--ku-c:${PLANET_COLORS[planets.indexOf(planet) % PLANET_COLORS.length]}"></span>` +
       `<div><h3>${esc(planet.label)}</h3><p>${st.total - st.unread} of ${st.total} read</p></div>` +
-      `<button type="button" class="ku-close" aria-label="Close">×</button></header>` +
+      `<button type="button" class="ku-close" aria-label="Close"><span class="ico ico-x" aria-hidden="true"></span></button></header>` +
       `<ul class="ku-rows">${rows}</ul>` +
       `<footer>Reading a page dims its satellite out here.</footer>`;
     panel.hidden = false;
@@ -830,7 +830,7 @@ async function boot(section) {
     else closePanel();
   }
 
-  /* HUD: the view stepper. ‹ › walk overview → planet → planet …; the caption
+  /* HUD: the view stepper. Previous and next walk overview → planet → planet …; the caption
      card between them names the current view, and for a planet carries its
      summary (the readable path on small screens, where in-scene labels are
      tiny). Tapping the card opens the planet's contents (or, on the overview,
@@ -838,9 +838,9 @@ async function boot(section) {
   const hud = document.createElement('div');
   hud.className = 'ku-hud';
   hud.innerHTML =
-    '<button type="button" class="ku-step" data-ku-step="-1" aria-label="Previous view">‹</button>' +
+    '<button type="button" class="ku-step" data-ku-step="-1" aria-label="Previous view"><span class="ico ico-chevron-left" aria-hidden="true"></span></button>' +
     '<button type="button" class="ku-card" data-ku-card aria-live="polite"></button>' +
-    '<button type="button" class="ku-step" data-ku-step="1" aria-label="Next view">›</button>';
+    '<button type="button" class="ku-step" data-ku-step="1" aria-label="Next view"><span class="ico ico-chevron-right" aria-hidden="true"></span></button>';
   stage.appendChild(hud);
   const card = hud.querySelector('[data-ku-card]');
 
@@ -848,18 +848,18 @@ async function boot(section) {
     const planet = viewIndex > 0 ? planets[viewIndex - 1] : null;
     if (!planet) {
       const meta = [`${planets.length} areas`, `${totals.pages} pages`, `${totals.unread} unread`];
-      if (totals.fresh) meta.push(`✦ ${totals.fresh} new or updated`);
+      if (totals.fresh) meta.push(`${totals.fresh} new or updated`);
       card.innerHTML =
         '<span class="ku-card-name">The whole universe</span>' +
         `<span class="ku-card-meta">${meta.join(' · ')}</span>` +
-        '<span class="ku-card-sum">Every planet is a production problem area. Step through them with ‹ ›.</span>';
+        '<span class="ku-card-sum">Every planet is a production problem area. Step through them with <span class="ico ico-chevron-left" aria-hidden="true"></span><span class="ico ico-chevron-right" aria-hidden="true"></span>.</span>';
       card.setAttribute('aria-label', 'Overview of the whole universe. Activate to reset the view.');
       return;
     }
     const st = planet.state || { unread: 0, fresh: 0, total: planet.topics.length };
     const color = PLANET_COLORS[planets.indexOf(planet) % PLANET_COLORS.length];
     const meta = [`${viewIndex}/${planets.length}`, `${st.total - st.unread} of ${st.total} read`];
-    if (st.fresh) meta.push(`✦ ${st.fresh} new or updated`);
+    if (st.fresh) meta.push(`${st.fresh} new or updated`);
     card.innerHTML =
       `<span class="ku-card-name"><span class="ku-chip" style="--ku-c:${color}"></span>${esc(planet.label)}</span>` +
       `<span class="ku-card-meta">${meta.join(' · ')}</span>` +

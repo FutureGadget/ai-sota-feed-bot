@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-card" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-icons" />
   <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
@@ -33,7 +33,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261204-push-card"></script>
+  <script defer src="/site-chrome.js?v=20261205-icons"></script>
   <style>
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
     body { margin:0; line-height:1.5; overflow-x:clip; background:var(--bg); color:var(--fg);
@@ -139,9 +139,9 @@
       border:0; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
     .playbook-takeaway p { margin:0 0 .45rem; font-size:.78rem; line-height:1.48; }
     .playbook-takeaway p:last-child { margin-bottom:0; }
-    .playbook-label, .playbook-takeaway p span { font-family:var(--font-mono);
+    .playbook-label, .playbook-takeaway p span:not(.ico) { font-family:var(--font-mono);
       font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--muted); }
-    .playbook-takeaway p span { display:block; margin-bottom:.12rem; }
+    .playbook-takeaway p span:not(.ico) { display:block; margin-bottom:.12rem; }
     .playbook-apply { padding:.5rem .6rem; background:var(--card); font-size:.88rem !important; }
     .playbook-links { display:flex; justify-content:space-between; gap:.75rem; align-items:center; }
     .playbook-links span { display:inline !important; margin:0 !important; }
@@ -235,11 +235,11 @@
 
 
       <div class="site-context" aria-label="Choose daily recap">
-        <a id="archivePrev" href="/daily" aria-label="Previous day">‹</a>
+        <a id="archivePrev" href="/daily" aria-label="Previous day"><span class="ico ico-chevron-left" aria-hidden="true"></span></a>
         <label class="archive muted"><span>Day</span>
           <select id="archive" aria-label="Choose day"></select>
         </label>
-        <a id="archiveNext" href="/daily" aria-label="Next day">›</a>      </div>
+        <a id="archiveNext" href="/daily" aria-label="Next day"><span class="ico ico-chevron-right" aria-hidden="true"></span></a>      </div>
     </header>
 
     <section id="recap" aria-live="polite">
@@ -377,7 +377,7 @@
         ? card.topic_url
         : `/playbook?date=${encodeURIComponent(card.edition_date || '')}`;
       return `<aside class="playbook-takeaway" aria-label="Playbook takeaway">
-        <p class="playbook-label">Playbook takeaway</p>
+        <p class="playbook-label"><span class="ico ico-lightbulb" aria-hidden="true"></span> Playbook takeaway</p>
         <p><span>Problem</span>${esc(card.problem || '')}</p>
         <p class="playbook-apply"><span>Apply</span>${esc(card.apply || '')}</p>
         <p><span>Expected</span>${esc(card.result || '')}</p>

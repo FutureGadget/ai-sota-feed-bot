@@ -159,7 +159,7 @@ class TopicBodyTest(unittest.TestCase):
         hero = render.wiki_topic_hero(OBSTACLE)
         self.assertIn('class="wiki-headline"', hero)
         self.assertIn("<h2", hero)  # topbar already owns the page <h1>
-        self.assertIn("🧱 Obstacle", hero)
+        self.assertIn('<span class="on">Obstacle</span>', hero)
         self.assertIn("memory", hero)
         self.assertIn("active", hero)
         self.assertIn("2 sources", hero)

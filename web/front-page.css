@@ -5,7 +5,7 @@
 
    Feed front page and story list: a quiet, sectioned reading of the ranked
    Brief. Each story is a headline plus one source line; share, hide, feedback
-   and the ranking reason sit behind the card's "⋯" panel. The Brief's first
+   and the ranking reason sit behind the card's more panel. The Brief's first
    four or five stories open as a front page (a lead with its standfirst; four
    headlines beside it on a full day, three on a quiet day), the rest follow
    under a section heading.
@@ -54,13 +54,13 @@
 .fp-head-meta { font-family:var(--font-mono); font-style:normal; font-size:.75rem; color:var(--muted); }
 .fp-head-more { clear:both; margin-top:2.2rem; margin-bottom:0; }
 
-/* Story list: headline, then one source line with ☆ and ⋯. */
+/* Story list: headline, then one source line with save and more. */
 #list > article { display:flex; flex-direction:column; padding:1rem 0 1rem 2.6rem;
   border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; box-shadow:none; }
 #list > article:first-of-type { border-top:0; }
 #list > article.big-story::after { display:none; }
 #list > article .card-main { order:1; gap:0; }
-/* ☆ and ⋯ center on the first meta line, however many lines it wraps to.
+/* Save and more center on the first meta line, however many lines it wraps to.
    The zero-width character gives the actions a baseline at their middle, and
    the card-top baseline alignment puts it on the source line's baseline. */
 #list > article .card-top { order:2; align-items:baseline; margin:.45rem 0 0; padding-right:0; }
@@ -98,7 +98,7 @@
 html[data-theme="dark"] #list a.badge-storyline { border:0; background:transparent; color:var(--accent); }
 html[data-theme="dark"] #list .badge-new { border:0; background:transparent; }
 
-/* The "⋯" panel: everything a reader may want once, out of the way. */
+/* The more panel: everything a reader may want once, out of the way. */
 /* Reset the UI library's boxed <details> (border, clipping, fade-in margin). */
 details.card-more { position:relative; margin:0; padding:0; border:0; border-radius: var(--radius-control);
   background:transparent; overflow:visible; }
@@ -110,6 +110,7 @@ details.card-more > summary { display:inline-flex; align-items:center; justify-c
 details.card-more > summary::-webkit-details-marker { display:none; }
 details.card-more > summary::after { content:none; }
 details.card-more > summary:hover, details.card-more[open] > summary { color:var(--fg); background:transparent; }
+@media (pointer: coarse) { details.card-more > summary { min-width:40px; min-height:40px; margin:-4px; } }
 .card-more-panel { position:absolute; z-index:30; right:0; top:calc(100% + .35rem);
   display:grid; gap:.6rem; width:min(21rem, calc(100vw - 2rem)); padding:.8rem .9rem;
   border:1px solid var(--border); border-radius:12px; background:var(--bg);

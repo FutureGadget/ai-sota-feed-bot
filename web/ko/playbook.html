@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-card" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-icons" />
   <script src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
@@ -31,7 +31,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261204-push-card"></script>
+  <script defer src="/site-chrome.js?v=20261205-icons"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <style>
     /* Agent Builder's Playbook — "AI operations instrument" family member.
@@ -173,7 +173,7 @@
   <main>
     <header class="site-chrome" data-site-section="/playbook">
       <div class="site-bar">
-        <a class="site-brand" href="/ko/" aria-label="LLM Digest 한국어 홈"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/ko/" aria-label="LLM Digest 한국어 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
           <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor's Desk 열기">Editor's Desk</button>
@@ -194,15 +194,15 @@
         <a href="/subscribe" data-site-destination="/subscribe">이메일 구독</a>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
-        <a class="site-language-action" href="/playbook" aria-label="Read this page in English" title="Read in English"><span aria-hidden="true">🌐</span><span>EN</span></a>
-        <button id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환">🌙</button>
+        <a class="site-language-action" href="/playbook" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a>
+        <button id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
       <div class="site-context" aria-label="플레이북 회차 선택">
-        <a id="archivePrev" href="/ko/playbook" aria-label="이전 회차">‹</a>
+        <a id="archivePrev" href="/ko/playbook" aria-label="이전 회차"><span class="ico ico-chevron-left" aria-hidden="true"></span></a>
         <label class="archive"><span>회차</span>
           <select id="archive" aria-label="회차 선택"></select>
         </label>
-        <a id="archiveNext" href="/ko/playbook" aria-label="다음 회차">›</a>
+        <a id="archiveNext" href="/ko/playbook" aria-label="다음 회차"><span class="ico ico-chevron-right" aria-hidden="true"></span></a>
       </div>
     </header>
 
@@ -221,7 +221,6 @@
       localStorage.setItem('theme', theme);
       const btn = document.getElementById('themeToggle');
       if (btn) {
-        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
         btn.setAttribute('title', theme === 'dark' ? '라이트 테마로 전환' : '다크 테마로 전환');
         btn.setAttribute('aria-label', theme === 'dark' ? '라이트 테마로 전환' : '다크 테마로 전환');
       }
