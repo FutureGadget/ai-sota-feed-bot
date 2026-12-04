@@ -413,7 +413,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `sources/fetched.yaml` (sources the collector fetches in the GitHub Action)
     and `sources/browsed.yaml` (sources a browsing routine gathers into
     `data/browsed/`; today the `x_watch` X accounts). Every reader loads both
-    through `pipeline/sources_config.py` `load_sources()`.
+    through `pipeline/sources_config.py` `load_sources()`. Each source's
+    required `display_name` is its only reader-facing name: static pages and
+    email read it through `pipeline/source_labels.py`, the feed reads the copy
+    `render_home.py` embeds in each home page, and the YouTube collector uses it
+    as the channel name (`tests/test_source_display_names.py`).
   - `profile.yaml` (relevance keywords),
     `llm.yaml` (**enabled: false**), `user_preferences.yaml`, `config/prompts/`
   - `wiki_schema.md` — contract for the agent-engineering wiki (obstacle areas,

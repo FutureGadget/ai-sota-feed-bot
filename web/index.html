@@ -3252,55 +3252,78 @@
       return open;
     }
 
-    // Human display names for source slugs (config/sources.yaml). Raw ids
-    // like "infoq_ai_ml" in the byline read as scraper output, not curation.
+    // Source slug -> display_name from config/sources/*.yaml, embedded by
+    // pipeline/render_home.py (the same names the static pages and email use).
     const SOURCE_NAMES = {
-      arxiv_cs_ai: 'arXiv cs.AI',
-      arxiv_cs_lg: 'arXiv cs.LG',
-      arxiv_cs_cl: 'arXiv cs.CL',
-      arxiv_llm_reliability: 'arXiv LLM Reliability',
-      arxiv_agent_systems_research: 'arXiv Agent Systems',
-      arxiv_cn_open_weight_reports: 'arXiv CN Open-Weight Reports',
-      openreview_iclr_accepted: 'OpenReview ICLR',
-      paperswithcode_latest: 'Papers with Code',
-      openai_blog: 'OpenAI Blog',
-      anthropic_newsroom: 'Anthropic Newsroom',
-      anthropic_engineering: 'Anthropic Engineering',
-      anthropic_research: 'Anthropic Research',
-      huggingface_blog: 'Hugging Face Blog',
-      nvidia_blog: 'NVIDIA Blog',
-      google_ai_blog: 'Google AI Blog',
-      google_cloud_blog: 'Google Cloud Blog',
-      google_deepmind_blog: 'Google DeepMind Blog',
-      aws_ml_blog: 'AWS ML Blog',
-      github_blog_ai_ml: 'GitHub Blog',
-      hf_moonshotai_releases: 'Moonshot AI on Hugging Face',
-      hf_qwen_releases: 'Qwen on Hugging Face',
-      hf_zai_glm_releases: 'Z.ai GLM on Hugging Face',
-      hf_tencent_hunyuan_releases: 'Tencent Hunyuan on Hugging Face',
-      hf_minimax_releases: 'MiniMax on Hugging Face',
-      vllm_blog: 'vLLM Blog',
-      vllm_releases: 'vLLM Releases',
-      triton_releases: 'Triton Releases',
-      llamaindex_releases: 'LlamaIndex Releases',
-      langgraph_releases: 'LangGraph Releases',
-      openai_codex_releases: 'OpenAI Codex Releases',
-      claude_code_releases: 'Claude Code Releases',
-      claude_agent_sdk_python_releases: 'Claude Agent SDK Releases',
-      claude_blog: 'Claude Blog',
-      hackernews_ai: 'Hacker News AI',
-      infoq_ai_ml: 'InfoQ AI/ML',
-      simon_willison: 'Simon Willison',
-      addyosmani_blog: 'Addy Osmani',
-      philschmid: 'Philipp Schmid',
-      semianalysis: 'SemiAnalysis',
-      latent_space: 'Latent Space',
-      ai_native_dev: 'AI Native Dev',
-      lennys_podcast: "Lenny's Podcast",
-      langchain_blog: 'LangChain Blog',
-      search_agent_engineering_news: 'Agent Engineering News',
-      search_llm_ops_news: 'LLM Ops News',
-      search_cn_open_weight_labs: 'CN Open-Weight Lab coverage',
+      "addyosmani_blog": "Addy Osmani",
+      "ai_native_dev": "AI Native Dev",
+      "anthropic_engineering": "Anthropic Engineering",
+      "anthropic_newsroom": "Anthropic Newsroom",
+      "anthropic_research": "Anthropic Research",
+      "archer_hume": "Archer Hume",
+      "armin_ronacher": "Armin Ronacher",
+      "arxiv_agent_systems_research": "arXiv Agent Systems",
+      "arxiv_cn_open_weight_reports": "arXiv CN Open-Weight Reports",
+      "arxiv_cs_ai": "arXiv cs.AI",
+      "arxiv_cs_cl": "arXiv cs.CL",
+      "arxiv_cs_lg": "arXiv cs.LG",
+      "arxiv_llm_reliability": "arXiv LLM Reliability",
+      "aws_ml_blog": "AWS ML Blog",
+      "claude_agent_sdk_python_releases": "Claude Agent SDK Releases",
+      "claude_blog": "Claude Blog",
+      "claude_code_releases": "Claude Code Releases",
+      "claude_dev_blog": "Claude Developer Blog",
+      "cloudflare_blog": "Cloudflare Blog",
+      "databricks_blog": "Databricks Blog",
+      "eugene_yan": "Eugene Yan",
+      "felix_rieseberg": "Felix Rieseberg",
+      "github_blog_ai_ml": "GitHub Blog",
+      "google_ai_blog": "Google AI Blog",
+      "google_cloud_blog": "Google Cloud Blog",
+      "google_deepmind_blog": "Google DeepMind Blog",
+      "hackernews_ai": "Hacker News AI",
+      "hamel_husain": "Hamel Husain",
+      "hf_minimax_releases": "MiniMax on Hugging Face",
+      "hf_moonshotai_releases": "Moonshot AI on Hugging Face",
+      "hf_qwen_releases": "Qwen on Hugging Face",
+      "hf_tencent_hunyuan_releases": "Tencent Hunyuan on Hugging Face",
+      "hf_zai_glm_releases": "Z.ai GLM on Hugging Face",
+      "huggingface_blog": "Hugging Face Blog",
+      "infoq_ai_ml": "InfoQ AI/ML",
+      "interconnects": "Interconnects",
+      "kun_chen": "Kun Chen",
+      "langchain_blog": "LangChain Blog",
+      "langgraph_releases": "LangGraph Releases",
+      "latent_space": "Latent Space",
+      "lennys_podcast": "Lenny's Podcast",
+      "lilian_weng": "Lilian Weng",
+      "llamaindex_releases": "LlamaIndex Releases",
+      "modal_blog": "Modal Blog",
+      "nvidia_blog": "NVIDIA Blog",
+      "openai_blog": "OpenAI Blog",
+      "openai_codex_releases": "OpenAI Codex Releases",
+      "openreview_iclr_accepted": "OpenReview ICLR",
+      "paperswithcode_latest": "Papers with Code",
+      "philschmid": "Philipp Schmid",
+      "search_agent_engineering_news": "Agent Engineering News",
+      "search_cn_open_weight_labs": "CN Open-Weight Lab coverage",
+      "search_llm_ops_news": "LLM Ops News",
+      "sebastian_raschka": "Sebastian Raschka",
+      "semianalysis": "SemiAnalysis",
+      "simon_willison": "Simon Willison",
+      "triton_releases": "Triton Releases",
+      "vllm_blog": "vLLM Blog",
+      "vllm_releases": "vLLM Releases",
+      "x_addyosmani": "Addy Osmani",
+      "x_badlogicgames": "Mario Zechner",
+      "x_bcherny": "Boris Cherny",
+      "x_hamelhusain": "Hamel Husain",
+      "x_hwchase17": "Harrison Chase",
+      "x_karpathy": "Andrej Karpathy",
+      "x_mitsuhiko": "Armin Ronacher",
+      "x_poteto": "lauren",
+      "x_swyx": "swyx",
+      "x_thorstenball": "Thorsten Ball"
     };
     const SOURCE_ACRONYMS = new Set(['ai', 'ml', 'llm', 'aws', 'api', 'sdk', 'gpu']);
 
@@ -3647,8 +3670,7 @@
       const s = String(slug || '').trim();
       if (!s) return t('source.unknown');
       if (SOURCE_NAMES[s]) return SOURCE_NAMES[s];
-      if (s.startsWith('x_')) return `@${s.slice(2)}`;
-      // Unknown slug: best-effort prettify so new sources degrade gracefully.
+      // A slug no longer in the registry (a removed source in old data).
       return s.split(/[_\s]+/)
         .filter(Boolean)
         .map((w) => SOURCE_ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1))
@@ -3751,16 +3773,11 @@
 
     // Card byline: Google News items should name the real outlet, not the
     // aggregator or the raw feed slug. New items carry captured publisher
-    // fields; older ones degrade to the friendly search-feed label.
+    // fields; older ones degrade to the search feed's display name.
     function cardSourceLabel(it) {
       if (isOpinionItem(it)) return opinionAuthor(it).name;
       const pub = String(it?.publisher_name || '').trim() || String(it?.publisher_domain || '').trim();
-      if (pub) return pub;
-      if (isNewsGoogleHost(itemUrlHost(it?.url))) {
-        const slug = String(it?.source || '');
-        return SOURCE_NAMES[slug] || sourceDisplayName(slug);
-      }
-      return sourceDisplayName(it?.source);
+      return pub || sourceDisplayName(it?.source);
     }
 
     // Older run snapshots still carry the generic heuristic placeholder;

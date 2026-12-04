@@ -174,14 +174,6 @@ def source_label(rec: dict, url: str) -> str:
     return SOURCE_LABELS.get(src) or source_domain(url)
 
 
-# Friendly names for the Google News aggregation feeds whose raw slugs
-# ("search_cn_open_weight_labs") read as scraper output on badges.
-SEARCH_FEED_LABELS = {
-    "search_agent_engineering_news": "Agent Engineering News",
-    "search_llm_ops_news": "LLM Ops News",
-    "search_cn_open_weight_labs": "CN Open-Weight Lab coverage",
-}
-
 _NEWS_GOOGLE_HOST_RE = re.compile(r"^news\.google(?:\.[a-z]{2,}){1,3}$")
 
 _GNEWS_SITE_TAIL_RE = re.compile(
@@ -202,7 +194,7 @@ def gnews_source_badge_label(item: dict) -> str:
     if pub:
         return pub
     slug = str(item.get("source") or "")
-    return SEARCH_FEED_LABELS.get(slug) or source_labels.source_name(slug)
+    return source_labels.source_name(slug)
 
 
 def seed_source_label(item: dict, url: str) -> str:
@@ -214,7 +206,7 @@ def seed_source_label(item: dict, url: str) -> str:
         return pub
     dom = source_domain(url)
     if _NEWS_GOOGLE_HOST_RE.match(dom):
-        return SEARCH_FEED_LABELS.get(str(item.get("source") or ""), dom)
+        return source_labels.source_names().get(str(item.get("source") or ""), dom)
     return dom
 
 
@@ -922,14 +914,11 @@ def _trim_title_suffix(title: str, source: str, url: str) -> str:
     """
     original = title.strip()
     # Same candidate set as the JS side: the raw slug, its display name, and
-    # the URL host. The slug-with-spaces form stands in for JS's
-    # sourceDisplayName() prettify pass - matching is case-insensitive, so only
-    # word separation (not capitalisation) has to line up.
+    # the URL host.
     names = [
         source,
-        source.replace("_", " "),
+        source_labels.source_name(source),
         SOURCE_LABELS.get(source, ""),
-        SEARCH_FEED_LABELS.get(source, ""),
         source_domain(url),
     ]
     trimmed = original

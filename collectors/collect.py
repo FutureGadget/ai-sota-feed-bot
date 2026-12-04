@@ -578,7 +578,7 @@ def collect_from_youtube_channel(source: dict, now: datetime) -> list[dict]:
     if feed_title.lower() == "videos":
         feed_title = ""
     channel_name = str(
-        source.get("publisher_name")
+        source.get("display_name")
         or getattr(parsed.feed, "author", "")
         or feed_title
         or channel_id
