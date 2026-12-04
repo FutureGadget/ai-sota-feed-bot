@@ -6,14 +6,14 @@ status: active
 obstacles: [agent-latency]
 related_storylines: []
 evidence: []
-updated: 2026-12-03
+updated: 2026-12-04
 themes:
   - key: serving-default
     title: Speculation as a production serving default
     summary: Speculation now ships with the model; open drafters arrive alongside trillion-parameter releases and in vLLM day-0 support, so self-hosters rarely train their own.
   - key: draft-methods
     title: Picking and tuning the draft method per model and accelerator
-    summary: The draft method is a per-workload choice; recent work raises acceptance for structured output, calibrated drafts, and repetitive text without adding a model.
+    summary: The draft method is a per-workload choice tuned at the serving budget; recent work raises acceptance for structured output, calibrated drafts, and repetitive text, and overlaps drafting with verification.
   - key: agent-context
     title: Speculation for long agent contexts
     summary: Drafter acceptance drops with distance to the needed text; research answers include shared caches and letting drafter and verifier see different context.
@@ -41,7 +41,9 @@ predict.** Recent methods raise acceptance without a bigger drafter:
 grammar-forced tokens act as a free second draft for JSON and tool calls,
 temperature-scaling the drafter adds up to ~10%, and GPU suffix decoding
 exploits repeated code and tool output while staying ahead of plain decoding
-at 256 concurrent requests.
+at 256 concurrent requests. The best setting depends on the draft budget:
+sharpness tuned for a 256-node tree costs 3-7% more target calls on a
+sampled chain, so benchmark a drafter at the budget you serve.
 
 **Mean throughput hides tail regressions.** In a batch, one request's drafts
 lengthen the step for all; SGLang's default slowed about a quarter of requests

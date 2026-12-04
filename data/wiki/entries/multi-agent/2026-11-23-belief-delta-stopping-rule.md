@@ -1,7 +1,7 @@
 ---
 title: "An advocate-skeptic-arbitrator debate with a belief-change stopping rule used 2.4x fewer LLM calls"
 date: 2026-11-23
-theme: when-it-pays
+theme: topology-and-roles
 evidence: [b953eb7d1f6cfc42]
 also: [agent-cost]
 ---

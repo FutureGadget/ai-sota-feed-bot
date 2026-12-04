@@ -1,7 +1,7 @@
 ---
 title: "A certified confidence test skipped a verifier agent on 39.9% of questions while keeping 12.55 of 12.80 points"
 date: 2026-11-19
-theme: when-it-pays
+theme: topology-and-roles
 evidence: [42ddde99a4b6a022]
 also: [agent-latency]
 ---
