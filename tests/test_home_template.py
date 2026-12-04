@@ -54,6 +54,25 @@ class GeneratedPagesTest(unittest.TestCase):
         self.assertEqual(template.count(render_home.FEED_SEED_END), 1)
 
 
+class FirstScreenTest(unittest.TestCase):
+    """Masthead, tabs, then the Front page: nothing else sits above the stories."""
+
+    REMOVED = (
+        'id="skillsStrip"', "/skills-strip.", "/skills-top.json",
+        'id="modelRadarRail"', "model-radar-inline", "/models-top.json",
+        'id="freshUpdates"', "data-editorial-catchup",
+    )
+
+    def test_no_removed_block_returns_to_any_home_page(self) -> None:
+        from pipeline import locales
+
+        for code in locales.LOCALES:
+            html = render_home.output_path(code).read_text(encoding="utf-8")
+            for marker in self.REMOVED:
+                with self.subTest(code=code, marker=marker):
+                    self.assertNotIn(marker, html)
+
+
 class TokenTest(unittest.TestCase):
     def build(self, template: str, strings: dict[str, str]) -> str:
         with mock.patch.object(render_home.locales, "ui", return_value=strings):

@@ -49,7 +49,6 @@ export const TRANSFER_KEYS = {
   ai_feed_email_subscribed_v1: { kind: "flag" },
   ai_feed_subscribe_nudge_done_v1: { kind: "flag" },
   ai_feed_onboarding_done_v1: { kind: "flag" },
-  ai_feed_watch_intro_dismissed_v1: { kind: "flag" },
   ai_feed_last_visit_at: { kind: "latest" }, // ms
   ai_feed_anon_user_id: { kind: "identity" },
   theme: { kind: "keep", allow: ["light", "dark"], startup: true }, // the page writes its default on load

@@ -45,3 +45,67 @@ test('unseen items are those after the seen mark, capped at a week', () => {
   assert.deepEqual(unseenItems(entity, '2026-10-01T00:00:00Z', now).map((i) => i.sid), ['a', 'b']);
   assert.deepEqual(unseenItems(entity, '', now).map((i) => i.sid), ['a', 'b']);
 });
+
+// The home module, run against a stub page: `stored` is the reader's
+// ai_feed_watchlist_v1 value. Resolves with the #watchHome element.
+async function renderHomeModule(stored) {
+  const { runInNewContext } = await import('node:vm');
+  const source = readFileSync(new URL('../web/watchlist.js', import.meta.url), 'utf8');
+  const slot = { hidden: true, querySelector: () => null, replaceChildren() {} };
+  const root = {
+    hidden: true,
+    innerHTML: '',
+    querySelector: (selector) => (selector === '.watch-email-slot' && root.innerHTML ? slot : null),
+    replaceChildren() { root.innerHTML = ''; },
+  };
+  const hour = 3600 * 1000;
+  const catalog = { entities: [
+    { slug: 'claude-code', label: 'Claude Code', kind: 'tool', count: 2, terms: ['claude code'], items: [
+      { sid: 'a'.repeat(16), title: 'Claude Code ships hooks', first_seen: new Date(Date.now() - hour).toISOString() },
+    ] },
+    { slug: 'vllm', label: 'vLLM', kind: 'tool', count: 1, terms: ['vllm'], items: [] },
+  ] };
+  const storage = { ai_feed_watchlist_v1: stored === undefined ? null : JSON.stringify(stored) };
+  const context = {
+    localStorage: { getItem: (key) => storage[key] ?? null, setItem: (key, value) => { storage[key] = value; } },
+    fetch: async (url) => (url === '/watch-data.json' ? { ok: true, json: async () => catalog } : { ok: false }),
+    document: {
+      readyState: 'complete',
+      getElementById: (id) => (id === 'watchHome' ? root : null),
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      addEventListener() {},
+    },
+  };
+  context.window = context;
+  context.globalThis = context;
+  runInNewContext(source, context);
+  for (let i = 0; i < 5; i += 1) await new Promise((resolve) => setTimeout(resolve, 0));
+  return root;
+}
+
+test('a reader who watches nothing sees no watch module on the home page', async () => {
+  for (const stored of [undefined, {}]) {
+    const root = await renderHomeModule(stored);
+    assert.equal(root.hidden, true);
+    assert.equal(root.innerHTML, '');
+  }
+});
+
+test('a reader with unseen stories sees them with Mark seen and Edit', async () => {
+  const root = await renderHomeModule({ 'claude-code': { added_at: '2026-01-01T00:00:00Z', seen: '2026-01-01T00:00:00Z' } });
+  assert.equal(root.hidden, false);
+  assert.match(root.innerHTML, /Your watchlist/);
+  assert.match(root.innerHTML, /1 new/);
+  assert.match(root.innerHTML, /Claude Code ships hooks/);
+  assert.match(root.innerHTML, /data-watch-seen>Mark seen</);
+  assert.match(root.innerHTML, /data-watch-edit aria-expanded="false">Edit</);
+});
+
+test('a reader with nothing new sees one quiet line', async () => {
+  const root = await renderHomeModule({ vllm: { added_at: '2026-01-01T00:00:00Z', seen: new Date().toISOString() } });
+  assert.equal(root.hidden, false);
+  assert.match(root.innerHTML, /Nothing new in 1 watched/);
+  assert.doesNotMatch(root.innerHTML, /Mark seen/);
+  assert.doesNotMatch(root.innerHTML, /watch-row/);
+});
