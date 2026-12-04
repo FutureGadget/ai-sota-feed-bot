@@ -118,9 +118,10 @@ Turning off posts `unsubscribe`, then unsubscribes the browser.
 ## Server
 
 - `POST /api/push` (`api/push.js`) parses every field at the boundary: a body
-  under 8 KB, an https endpoint on FCM, Apple, Mozilla or WNS, a 65-byte
-  `p256dh` and 16-byte `auth`, known slugs (50 each at most), a real time zone,
-  a known locale. It refuses cross-origin writes and more than 20 writes per
+  under 8 KB (counted while it streams, so a chunked body is cut off too), an
+  https endpoint on FCM, Apple, Mozilla or WNS, a `p256dh` that imports as a
+  P-256 public key, a 16-byte `auth`, known slugs (50 each at most), a real time
+  zone, a known locale. It refuses cross-origin writes and more than 20 writes per
   minute per IP (`PUSH_LIMITER`). It writes `push/subs/<sha256(endpoint)>.json`
   in the `DATA` bucket and keeps `created_at` across updates.
 - The R2 data source reads only `data/<key>` (`worker/src/r2-source.js`), and
@@ -130,8 +131,12 @@ Turning off posts `unsubscribe`, then unsubscribes the browser.
   run (`.github/workflows/push-notify.yml`), so a tapped push opens a live page.
   It reads the deployed checkout and R2, writes `push/state.json` before it
   sends (a crash loses pushes rather than repeating them), sends with
-  `pywebpush` (TTL 6 hours), and deletes subscriptions that answer 404 or 410.
-  The first run only records the cursor. Log line:
+  `pywebpush` (TTL 6 hours), and deletes subscriptions that answer 404 or 410
+  or whose keys cannot encrypt a message, so one bad record never stops the
+  run. A transient failure reading `push/state.json` fails the run instead of
+  starting over, which would drop every reader's held events and counts. Held
+  events are checked against the reader's switches, Watchlist and follows again
+  when they go out. The first run only records the cursor. Log line:
   `push_sent=N push_failed=N push_pruned=N push_held=N`.
 - The service worker (`web/sw.js`) shows every push (browsers revoke a
   subscription that pushes silently), keeps the link on this origin, and on a

@@ -237,6 +237,17 @@ class GuardrailTest(unittest.TestCase):
         self.assertEqual(pushes, {})
         self.assertEqual(state["subs"]["s"]["held"], [])
 
+    def test_a_held_event_follows_the_switches_at_send_time(self) -> None:
+        night = datetime(2026, 12, 4, 14, 0, tzinfo=timezone.utc)  # 23:00 in Seoul
+        inp = inputs(storylines=[{"slug": "qwen-4", "label": "Qwen 4", "latest_title": "Qwen 4 ships",
+                                  "last_updated": "2026-12-04T13:00:00+00:00", "latest_url": ""}],
+                     latest_storyline="2026-12-04T13:00:00+00:00")
+        state, _, _ = run(STARTED, {"s": sub(time_zone="Asia/Seoul", following=["qwen-4"])}, inp, night)
+        self.assertEqual(len(state["subs"]["s"]["held"]), 1)
+        morning = night + timedelta(hours=9)
+        _, pushes, _ = run(state, {"s": sub(time_zone="Asia/Seoul")}, inputs(latest_storyline=inp.latest_storyline), morning)
+        self.assertEqual(pushes, {})  # unfollowed overnight
+
     def test_a_reader_never_hears_the_same_story_twice(self) -> None:
         watched = TargetingTest.WATCH
         state, pushes, _ = run(STARTED, {"s": sub(watching=["claude-code"])}, watched)
@@ -267,6 +278,18 @@ class DeliverTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=True), contextlib.redirect_stdout(out):
             self.assertEqual(push.main([]), 0)
         self.assertIn("push_skipped reason=missing_env names=VAPID_PRIVATE_KEY,CLOUDFLARE_ACCOUNT_ID", out.getvalue())
+
+    def test_only_a_missing_state_reads_as_empty(self) -> None:
+        store = push.R2Store("acct", "bucket", "id", "secret")
+
+        def aws(stderr: str, code: int):
+            return mock.Mock(returncode=code, stderr=stderr, stdout="")
+
+        with mock.patch.object(push.subprocess, "run", return_value=aws("An error occurred (404) when calling the HeadObject operation: Not Found", 254)):
+            self.assertEqual(store.read_state(), {})
+        with mock.patch.object(push.subprocess, "run", return_value=aws("Could not connect to the endpoint URL", 255)):
+            with self.assertRaises(RuntimeError):
+                store.read_state()
 
     def test_a_stored_record_that_is_not_a_subscription_is_skipped(self) -> None:
         self.assertIsNone(push.parse_subscription({"endpoint": "http://x", "keys": {"p256dh": "p", "auth": "a"}}))
@@ -332,6 +355,16 @@ class WebPushWireTest(unittest.TestCase):
     def test_a_gone_endpoint_reports_its_status(self) -> None:
         self.status[0] = 410
         self.assertEqual(push.webpush_sender(self.vapid_key, CFG)(self.sub, {"title": "t"}), 410)
+
+    def test_keys_off_the_curve_are_pruned_and_the_run_goes_on(self) -> None:
+        bad = {**self.sub, "keys": {"p256dh": b64url(b"\x04" + b"\x01" * 64), "auth": b64url(self.auth)}}
+        send = push.webpush_sender(self.vapid_key, CFG)
+        deliveries = [push.Delivery("bad", bad, {"title": "t"}), push.Delivery("good", self.sub, {"title": "t"})]
+        deleted = []
+        counts = push.deliver(deliveries, send, deleted.append)
+        self.assertEqual(counts, {"sent": 1, "failed": 1, "pruned": 1})
+        self.assertEqual(deleted, ["bad"])
+        self.assertEqual(len(self.received), 1)
 
 
 if __name__ == "__main__":

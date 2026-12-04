@@ -142,15 +142,44 @@ function sameOrigin(request) {
   }
 }
 
+// Reads at most MAX_BODY_BYTES, also for a chunked body with no length.
 async function readBody(request) {
   const declared = Number(request.headers.get('Content-Length') || 0);
-  if (declared > MAX_BODY_BYTES) return { tooLarge: true };
-  const text = await request.text();
-  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return { tooLarge: true };
+  if (declared > MAX_BODY_BYTES || !request.body) return { tooLarge: declared > MAX_BODY_BYTES, body: null };
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel().catch(() => {});
+      return { tooLarge: true };
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
   try {
-    return { body: JSON.parse(text) };
+    return { body: JSON.parse(new TextDecoder().decode(bytes)) };
   } catch {
     return { body: null };
+  }
+}
+
+// A 65-byte key can still be off the curve, and the sender could never
+// encrypt for it.
+async function onCurve(p256dh) {
+  try {
+    await crypto.subtle.importKey('raw', b64urlBytes(p256dh), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -175,6 +204,7 @@ export async function POST(request, { bucket, limiter, now = () => new Date() } 
     return json({ ok: true });
   }
 
+  if (!(await onCurve(command.record.keys.p256dh))) return json({ error: 'invalid_subscription' }, 400);
   const key = await subscriptionKey(command.record.endpoint);
   const at = now().toISOString();
   let createdAt = at;

@@ -224,13 +224,14 @@ def detect(state: dict, inputs: Inputs, now: datetime, cfg: Config) -> tuple[lis
 # --------------------------------------------------------------------------- #
 # Delivery: one reader's events -> at most one push
 # --------------------------------------------------------------------------- #
-def wants(sub: dict, event: Event) -> bool:
-    if sub["prefs"].get(KIND_TRIGGER[event.kind]) is False:
+def wants(sub: dict, kind: str, topic: str = "") -> bool:
+    """Whether the reader's switches, Watchlist and follows ask for this now."""
+    if sub["prefs"].get(KIND_TRIGGER[kind]) is False:
         return False
-    if event.kind == "watch":
-        return event.topic in sub["watch"]
-    if event.kind == "storyline":
-        return event.topic in sub["follows"]
+    if kind == "watch":
+        return topic in sub["watch"]
+    if kind == "storyline":
+        return topic in sub["follows"]
     return True
 
 
@@ -240,6 +241,7 @@ def note(site: Site, event: Event, locale: str, now: datetime) -> dict:
     return {
         "id": event.id,
         "kind": event.kind,
+        "topic": event.topic,
         "rank": event.rank,
         "heading": site.say(locale, KIND_HEADING[event.kind], topic=event.label, name=name),
         "text": site.text(locale, event.text_key, event.title),
@@ -284,11 +286,12 @@ def plan(sub: dict, sub_state: dict, notes: list[dict], now: datetime, cfg: Conf
     }
     held_floor = now - timedelta(hours=cfg.held_max_hours)
     # One note per id; a story that is both watched and on the front page is
-    # told as the watched one.
+    # told as the watched one. A held note is checked against the switches
+    # again, since the reader may have turned its trigger off overnight.
     pending: dict[str, dict] = {}
     for n in [*(sub_state.get("held") or []), *notes]:
         fresh = (_parse_time(n.get("at")) or held_floor) > held_floor
-        if not fresh or n["id"] in told:
+        if not fresh or n["id"] in told or not wants(sub, n["kind"], n.get("topic", "")):
             continue
         kept = pending.get(n["id"])
         if kept is None or KIND_ORDER.index(n["kind"]) < KIND_ORDER.index(kept["kind"]):
@@ -317,7 +320,7 @@ def step(state: dict, subs: dict[str, dict], inputs: Inputs, site: Site, now: da
     next_subs: dict[str, dict] = {}
     deliveries: list[Delivery] = []
     for key, sub in sorted(subs.items()):
-        notes = [note(site, e, sub["locale"], now) for e in events if wants(sub, e)]
+        notes = [note(site, e, sub["locale"], now) for e in events if wants(sub, e.kind, e.topic)]
         payload, sub_state = plan(sub, previous.get(key) or {}, notes, now, cfg, site)
         next_subs[key] = sub_state
         if payload:
@@ -427,9 +430,9 @@ class R2Store:
             "AWS_EC2_METADATA_DISABLED": "true",
         }
 
-    def _aws(self, *args: str, check: bool = True) -> subprocess.CompletedProcess:
+    def _aws(self, *args: str, check: bool = True, api: str = "s3") -> subprocess.CompletedProcess:
         return subprocess.run(
-            ["aws", "s3", "--endpoint-url", self.endpoint, "--region", "auto", *args],
+            ["aws", api, "--endpoint-url", self.endpoint, "--region", "auto", *args],
             env=self.env, capture_output=True, text=True, check=check,
         )
 
@@ -444,10 +447,20 @@ class R2Store:
             return out
 
     def read_state(self) -> dict:
-        if self._aws("ls", f"s3://{self.bucket}/{STATE_KEY}", check=False).returncode != 0:
-            return {}
+        """The cursor, or {} only when it truly does not exist yet.
+
+        Any other failure raises: an empty state would bootstrap and overwrite
+        every reader's held events, told set and daily count.
+        """
+        head = self._aws("head-object", "--bucket", self.bucket, "--key", STATE_KEY, check=False, api="s3api")
+        if head.returncode != 0:
+            if "404" in head.stderr or "Not Found" in head.stderr or "NoSuchKey" in head.stderr:
+                return {}
+            raise RuntimeError(f"push state read failed: {head.stderr.strip()[:300]}")
         state = json.loads(self._aws("cp", f"s3://{self.bucket}/{STATE_KEY}", "-").stdout)
-        return state if isinstance(state, dict) else {}
+        if not isinstance(state, dict):
+            raise RuntimeError("push state is not a JSON object")
+        return state
 
     def write_state(self, state: dict) -> None:
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
@@ -462,7 +475,8 @@ class R2Store:
 
 
 def webpush_sender(private_key: str, cfg: Config) -> Callable[[dict, dict], int]:
-    """send(sub, payload) -> the push service's HTTP status (0 when unreachable)."""
+    """send(sub, payload) -> the push service's HTTP status, 0 when unreachable,
+    or UNUSABLE when the stored keys cannot encrypt a message."""
     import requests
     from pywebpush import WebPushException, webpush
 
@@ -483,11 +497,17 @@ def webpush_sender(private_key: str, cfg: Config) -> Callable[[dict, dict], int]
             return exc.response.status_code if exc.response is not None else 0
         except requests.RequestException:
             return 0
+        except Exception:
+            # A p256dh that is not a point on P-256 fails inside the
+            # encryption; one such record must not end the run for the rest.
+            return UNUSABLE
 
     return send
 
 
-GONE = (404, 410)
+UNUSABLE = -1
+# The push service says the subscription is gone, or it can never be sent to.
+GONE = (404, 410, UNUSABLE)
 
 
 def deliver(deliveries: list[Delivery], send: Callable[[dict, dict], int], delete: Callable[[str], None]) -> dict:

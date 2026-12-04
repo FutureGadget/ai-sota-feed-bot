@@ -73,7 +73,9 @@ token already has.
 Each run prints `push_run subs=N events=N bootstrap=0|1 deliveries=N` and then
 `push_sent=N push_failed=N push_pruned=N push_held=N`. `push_pruned` counts
 subscriptions deleted after the push service answered 404 or 410 (the reader
-turned notifications off in Settings or removed the app). `push_held` counts
+turned notifications off in Settings or removed the app), or because their keys
+could not encrypt a message. A run that cannot read `push/state.json` for any
+reason other than "not found" fails loudly rather than starting over. `push_held` counts
 events waiting for quiet hours or the daily cap to end.
 
 Without `VAPID_PRIVATE_KEY` or the R2 secrets the job prints

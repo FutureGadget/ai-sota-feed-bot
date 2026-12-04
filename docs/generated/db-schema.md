@@ -815,7 +815,7 @@ deploy publishes. No API route can read them (the R2 data source reads only
 
 - `push/subs/<sha256(endpoint)>.json` - one per browser subscription, written by
   `POST /api/push` (`api/push.js`), deleted by its `unsubscribe` action or by
-  the sender after a 404 or 410. `{v: 1, endpoint, keys: {p256dh, auth},
+  the sender after a 404, a 410 or keys that cannot encrypt. `{v: 1, endpoint, keys: {p256dh, auth},
   locale, time_zone, prefs: {paused, front, watch, storylines, recaps},
   watch: [slug], follows: [slug], created_at, updated_at}`.
 - `push/state.json` - the sender's cursor, written only by
@@ -823,7 +823,7 @@ deploy publishes. No API route can read them (the R2 data source reads only
   watch_through, storylines_through, daily, weekly, subs: {<subscription key>:
   {day, sent, held: [note], told: {id: ISO}}}}`. `day` and `sent` are the
   reader's local date and pushes sent on it; `held` are localized notes waiting
-  for quiet hours or the daily cap to end (`{id, kind, rank, heading, text, url,
+  for quiet hours or the daily cap to end (`{id, kind, topic, rank, heading, text, url,
   at}`); `told` holds what the reader already heard, for 3 days.
 
 In the browser, `localStorage.ai_feed_push_v1` is `{on, prefs, locale, synced}`

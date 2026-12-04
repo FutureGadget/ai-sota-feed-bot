@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { createECDH, createHash } from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
 
@@ -7,7 +7,8 @@ import { GET as clientConfigGET } from '../api/client-config.js';
 import { MAX_BODY_BYTES, POST, parseCommand, parseTimeZone } from '../api/push.js';
 
 const ENDPOINT = 'https://fcm.googleapis.com/fcm/send/abc123:APA91b-token';
-const P256DH = Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 7)]).toString('base64url');
+const P256DH = createECDH('prime256v1').generateKeys().toString('base64url');
+const OFF_CURVE = Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 7)]).toString('base64url');
 const AUTH = Buffer.alloc(16, 9).toString('base64url');
 const KEY = `push/subs/${createHash('sha256').update(ENDPOINT).digest('hex')}.json`;
 
@@ -123,6 +124,34 @@ test('every rejected write leaves the bucket untouched', async () => {
       assert.equal(res.status, status, JSON.stringify(body).slice(0, 120));
       assert.equal(bucket.objects.size, 0);
     }
+  });
+});
+
+test('a key of the right length but off the P-256 curve is refused', async () => {
+  await withKey('BPublicKey', async () => {
+    const bucket = fakeBucket();
+    const body = subscribe({ subscription: { endpoint: ENDPOINT, keys: { p256dh: OFF_CURVE, auth: AUTH } } });
+    const res = await POST(post(body), { bucket });
+    assert.equal(res.status, 400);
+    assert.equal(bucket.objects.size, 0);
+  });
+});
+
+test('a chunked body with no length is cut off at the limit', async () => {
+  await withKey('BPublicKey', async () => {
+    const bucket = fakeBucket();
+    let pulled = 0;
+    const stream = new ReadableStream({
+      pull(controller) {
+        pulled += 1;
+        controller.enqueue(new TextEncoder().encode(' '.repeat(4096)));
+        if (pulled > 1000) controller.close();
+      },
+    });
+    const request = new Request('https://www.llm-digest.com/api/push', { method: 'POST', body: stream, duplex: 'half' });
+    const res = await POST(request, { bucket });
+    assert.equal(res.status, 413);
+    assert.ok(pulled < 10, `read ${pulled} chunks before stopping`);
   });
 });
 
