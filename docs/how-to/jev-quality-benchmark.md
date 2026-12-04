@@ -283,6 +283,19 @@ The admission line matters most: the Brief ledger admits an opinion unless
 its verdict is `drop` or its score is under 0.10, so `--threshold 0.1`
 measures what the Opinions view would hold.
 
+### First live run (2026-12-04)
+
+Run 47305694084 judged all 155 labeled posts with `opinion-quality-v1`: AUC 0.967, Brier 0.066. The score separates takes from filler well; the cutoff decides how much filler gets in:
+
+| Cutoff | Precision | Recall | Admitted in 7 days | Filler | Takes missed |
+|---|---|---|---|---|---|
+| 0.10 | 0.34 | 1.00 | 83 | 55 | 0 |
+| 0.20 | 0.49 | 1.00 | 57 | 29 | 0 |
+| 0.40 | 0.77 | 0.86 | 31 | 7 | 4 |
+| 0.50 | 0.87 | 0.71 | 23 | 3 | 8 |
+
+`config/brief.yaml` `opinion.min_admit_score` is 0.40 from this run. The labels are agent labels; relabel `data/quality/benchmark/opinion_items.json`, rerun the workflow, and re-read this table before moving the cutoff.
+
 ## Production gate
 
 The same provider and config power the edition builder:
