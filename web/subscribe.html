@@ -612,6 +612,7 @@
         const config = await response.json();
         const externalUrl = safeExternalUrl(config?.digest?.email_signup_url);
         if (externalUrl) {
+          surface.style.minHeight = '0';
           surface.innerHTML = `<a class="external-signup btn no-underline" data-size="touch" data-variant="ink" href="${externalUrl}" target="_blank" rel="noopener">${escapeHtml(t('subscribe.externalCta'))}</a>
             <p class="privacy mt-3.5 text-[0.875rem] text-ink-muted">${escapeHtml(t('subscribe.externalNote'))}</p>`;
           surface.querySelector('.external-signup')?.addEventListener('click', captureExternalHandoff);
@@ -654,6 +655,8 @@
           return;
         }
       } catch {}
+      // The reserved height is for the form; a one-line message must not leave a hole.
+      surface.style.minHeight = '0';
       surface.innerHTML = `<p class="message" data-state="err" role="status">${escapeHtml(t('subscribe.signupUnavailable'))}</p>`;
     }
 
