@@ -5,7 +5,7 @@ question: "What should an agent eval actually measure?"
 summary: "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%."
 status: active
 cluster: evaluation
-updated: 2026-11-04
+updated: 2026-12-04
 audience: "strong-software-engineer"
 related_topics: [agent-evaluation, agent-benchmarks]
 related_playbook_cards: []
@@ -65,6 +65,13 @@ evidence:
     sid: "bd36dcd4473fffd5"
     added: 2026-11-04
     note: "Tool output that omits search limits, result caps, or identifier namespaces misleads agents even when the tool computed correctly. Stating the omitted details cut unsupported claims for three of four failure types. In one test, verifiers moved from accepting 90 of 90 incorrect answers to rejecting 90 of 90. Verifiers caught the errors once given the missing facts. Abstract-level read only."
+  - id: databricks-2026-try-again-eval
+    kind: benchmark-result
+    title: "One attempt isn't enough: Letting coding agents try again changes the leaderboard"
+    url: "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard"
+    sid: "42aba4b2bcb643f7"
+    added: 2026-12-04
+    note: "'Try Again' evaluation: after a failure the agent learns only how many checks passed and retries in the same workspace, up to five attempts. On 97 curated SWE-bench-Live tasks, GPT-6 configurations solved about 55-67% more tasks by attempt five, and GPT-6 Sol went from nearly 10 points behind Sonnet 5 to 5 ahead. On the internal 100-task Databricks Bench V2, six agents solved 8-23% more. Vendor-reported, small task sets."
 ---
 
 ## Builder consequence
@@ -112,6 +119,7 @@ Treat an eval as software with the usual failure surface: bugs, ambiguous specs,
 - **Report pass@k and pass^k.** One aggregate hides which you have.
 - **Match grader type to cadence.** Code-based on every commit; model-based for nuance; humans to calibrate the automated graders.
 - **Grade the trajectory as well as the output.**
+- **Score recovery.** On failure, reply only "N checks passed, try again" and report cumulative solve rate; Databricks saw the ranking flip by attempt five.
 - **Rescore before you blame the agent.** Rescore unchanged trajectories under the old format; if the gap closes, the scorer moved.
 - **Report the graded fraction and pin evaluator versions.** Publish a diff when you regrade.
 - **Run each configuration several times and report the spread.**
@@ -127,6 +135,7 @@ Treat an eval as software with the usual failure surface: bugs, ambiguous specs,
 - **Trusting tool output as ground truth:** a defective or unlabeled tool makes the grader reward actions that never happened.
 - **Silent instrument errors:** ungraded episodes counted as failures reorder a leaderboard with no error.
 - **Brittle scorers:** a cosmetic change becomes a fake regression.
+- **One-shot only:** the first-attempt leader may lose once agents retry.
 - **Single-run comparisons:** variance read as a real difference.
 - **Misattribution:** crediting the model when tooling also changed.
 - **Optimizing a saturated eval.**
