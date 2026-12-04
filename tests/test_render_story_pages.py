@@ -31,6 +31,25 @@ class StoryPageRenderingTest(unittest.TestCase):
         self.assertIn('class="story-topics"', body)
         self.assertIn('class="story-source-gate"', body)
 
+    def test_story_page_status_line_names_the_source(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        rec = {
+            "sid": "0001057cafdd5edc",
+            "title": "Introducing ChatGPT Futures",
+            "url": "https://openai.com/index/introducing-chatgpt-futures",
+            "source": "openai_blog",
+            "type": "news",
+            "summary_1line": "Meet the class.",
+            "published": "2026-05-06T10:00:00+00:00",
+        }
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(render, "WEB_DIR", Path(tmp)):
+            render.render_story_pages("https://www.llm-digest.com", {rec["sid"]: rec}, {})
+            html = (Path(tmp) / "story" / f"{rec['sid']}.html").read_text(encoding="utf-8")
+        self.assertIn('<p id="meta" class="muted">OpenAI Blog · May 6, 2026 · news</p>', html)
+
     def test_story_member_uses_source_brief_context_hierarchy(self) -> None:
         rec = {
             "sid": "aaaaaaaaaaaaaaaa",

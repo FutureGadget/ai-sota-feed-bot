@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-nav" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261204-separator" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -489,7 +489,7 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261204-push-nav"></script>
+  <script defer src="/site-chrome.js?v=20261204-separator"></script>
   <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
@@ -1578,6 +1578,10 @@
     .controls-bar select { display: inline-block; flex-shrink: 0; width: auto; border: 0; border-bottom: 2px solid transparent;
       border-radius: var(--radius-control); background: transparent; font-size: 0.82rem;
       color: var(--muted); min-height: 44px; padding: .55rem 0.8rem; margin: 0; cursor: pointer; }
+    /* A native select is as wide as its longest option ("30 дней" left
+       "24 ч" a wide gap). Size it to the option it shows from the first paint;
+       fitSelectToChoice does the same where field-sizing is unsupported. */
+    .controls-bar select { field-sizing: content; }
     /* Search lives with the filters it acts on; the input it reveals sits
        directly below this bar. */
     .controls-bar #searchToggle { flex-shrink: 0; min-height: 44px; min-width: 44px;
@@ -1823,7 +1827,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261204-card-selected" />
+  <link rel="stylesheet" href="/front-page.css?v=20261204-separator" />
   <link rel="stylesheet" href="/watchlist.css?v=20261204-home-simplify" />
 </head>
 <body>
@@ -2983,9 +2987,12 @@
     }
 
     // A native select is as wide as its longest option. Size the bar's selects
-    // to the option they show, so the whole bar fits one phone row.
+    // to the option they show, so the whole bar fits one phone row. CSS
+    // field-sizing does it before any script runs where the browser has it.
     let selectMeasure;
+    const SELECTS_SIZE_TO_CONTENT = typeof CSS !== 'undefined' && CSS.supports?.('field-sizing', 'content');
     function fitSelectToChoice(select) {
+      if (SELECTS_SIZE_TO_CONTENT) return;
       const style = getComputedStyle(select);
       selectMeasure = selectMeasure || document.createElement('canvas').getContext('2d');
       selectMeasure.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -3806,15 +3813,17 @@
       return pub || sourceDisplayName(it?.source);
     }
 
-    // Older run snapshots still carry the generic heuristic placeholder;
-    // newer pipeline output is either LLM-written or an honest
-    // matched-topics line, both worth showing.
-    const LEGACY_PLACEHOLDER_WHY = 'Potential relevance to AI platform engineering; verify practical impact.';
+    // Ranking diagnostics a card's why_it_matters can hold (config/mechanical_why.json);
+    // such a card shows rankedBecauseText instead.
+    const MECHANICAL_WHY = {"topic_prefix": "Matches feed focus:", "placeholders": ["Potential relevance to AI platform engineering; verify practical impact."]};
+
+    function isMechanicalWhy(why) {
+      return MECHANICAL_WHY.placeholders.includes(why) || why.startsWith(MECHANICAL_WHY.topic_prefix);
+    }
 
     function whyItMattersText(it) {
       const why = cleanText(it.why_it_matters);
-      if (why === LEGACY_PLACEHOLDER_WHY || /^Matches feed focus:/i.test(why)) return '';
-      return why;
+      return isMechanicalWhy(why) ? '' : why;
     }
 
     // One literal per slot in config/ranking.yaml; a test keeps the keys equal.
@@ -3856,7 +3865,7 @@
     function rankedBecauseText(it) {
       if (!it || typeof it !== 'object') return '';
       const why = cleanText(it.why_it_matters);
-      if (why && why !== LEGACY_PLACEHOLDER_WHY && !/^Matches feed focus:/i.test(why)) return '';
+      if (why && !isMechanicalWhy(why)) return '';
       const parts = [];
       const topics = (Array.isArray(it.matched_topics) ? it.matched_topics : [])
         .filter((t) => String(t || '').trim())
@@ -4129,7 +4138,7 @@
     // The masthead status joins its parts with " · ". Each separator is a
     // space with its dot painted as the background, so where the line wraps
     // the browser drops that space, dot and all, instead of ending a line
-    // with a stray "·".
+    // with a stray "·". The line wraps only there: each part stays whole.
     function setMetaLine(text) {
       const meta = document.getElementById('meta');
       meta.replaceChildren();
@@ -4140,7 +4149,10 @@
           sep.textContent = ' ';
           meta.append(sep);
         }
-        meta.append(part);
+        const item = document.createElement('span');
+        item.className = 'meta-part';
+        item.textContent = part;
+        meta.append(item);
       });
     }
 

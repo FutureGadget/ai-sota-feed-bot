@@ -163,7 +163,10 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn("Array.isArray(data)", self.html)
 
     def test_mechanical_ranking_copy_is_not_editorial_context(self) -> None:
-        self.assertIn("/^Matches feed focus:/i.test(why)", self.html)
+        embedded = re.search(r"const MECHANICAL_WHY = (\{.*?\});\n", self.html)
+        self.assertIsNotNone(embedded)
+        config = json.loads((ROOT / "config" / "mechanical_why.json").read_text(encoding="utf-8"))
+        self.assertEqual(json.loads(embedded.group(1)), config)
         self.assertIn(".trust-banner[hidden]", self.html)
 
     def test_front_page_roles_follow_rank(self) -> None:

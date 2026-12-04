@@ -199,11 +199,14 @@ blurred-background compact bar (`site-bar-fixed`, applied by
 `web/site-chrome.js` via an IntersectionObserver sentinel with spacer padding
 so content does not jump). Navigation - including the Editor's Desk dialog
 that holds every destination - stays reachable from any scroll depth.
+The fixed bar's backdrop spans the viewport, but its content keeps the page
+column the in-flow bar sat in (measured on every engage and resize), so the
+brand and actions do not move sideways when it engages on any page type.
 On small widths the floating bar collapses to its single-row form (the brand
 may truncate); it respects the safe-area inset. Disengaging restores the
 in-flow bar exactly.
 
-At `360px` and below, a browser-language-matched language shortcut may leave
+At `480px` and below, a browser-language-matched language shortcut may leave
 too little room for the brand and the three primary actions. Only that language
 shortcut hides while the bar is fixed. It remains available in the original
 in-flow header, while Subscribe and Editor's Desk stay persistent.

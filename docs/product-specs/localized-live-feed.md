@@ -84,7 +84,10 @@ the translation key (the card's URL without a trailing slash):
 
 A card is translated whole or not at all. Its title, summary, why-it-matters
 line, and also-covered titles come from one call, so a card never mixes
-languages. This file is the only localized feed artifact. `scripts/r2_sync.py`
+languages. A mechanical why (the ranking's `Matches feed focus:` line or the
+legacy placeholder, defined once in `config/mechanical_why.json`) is never sent
+for translation and is stored in English: the card shows the localized
+"ranked because" line instead. This file is the only localized feed artifact. `scripts/r2_sync.py`
 publishes it and the Worker preloads it for `/api/feed?locale=<l>`.
 
 ## Overlay contract
@@ -92,7 +95,9 @@ publishes it and the Worker preloads it for `/api/feed?locale=<l>`.
 `/api/feed?locale=ko` returns the normal English response for the same params.
 Each item whose stored `source_hash` equals the hash of the item as served (after
 coverage decoration) gets `title`, `summary_1line`, `why_it_matters`, and
-`also_covered[].title` from the store. Every item carries
+`also_covered[].title` from the store, except that a mechanical English
+`why_it_matters` stays English even when an older entry holds a translation of
+it, so the client still replaces it with its ranked line. Every item carries
 `i18n: {"locale": "ko", "translated": true|false}`. A stale or missing entry
 leaves the English text with `translated: false`. The two hash implementations
 (`_source_hash` in Python, `sourceHash` in `api/feed.js`) are pinned together by

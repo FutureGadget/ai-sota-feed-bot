@@ -29,7 +29,8 @@ function pageContext(pagePath) {
   const ctx = vm.createContext({});
   vm.runInContext(uiRuntime(source), ctx);
   vm.runInContext(extractBlock(source, 'function cleanText('), ctx);
-  vm.runInContext(source.match(/const LEGACY_PLACEHOLDER_WHY = '[^']*';/)[0], ctx);
+  vm.runInContext(source.match(/const MECHANICAL_WHY = .*;\n/)[0], ctx);
+  vm.runInContext(extractBlock(source, 'function isMechanicalWhy('), ctx);
   vm.runInContext(extractBlock(source, 'const SLOT_LABELS'), ctx);
   vm.runInContext(extractBlock(source, 'function rankedBecauseText('), ctx);
   return ctx;

@@ -10,6 +10,7 @@ import {
 } from '../lib/editorial.js';
 import { readDataJson } from '../lib/data-source.js';
 import { isLocalized, localizedFeedEnabled } from '../lib/locales.js';
+import { isMechanicalWhy } from '../lib/mechanical-why.js';
 
 function readJsonSafe(p, fallback) {
   try {
@@ -148,7 +149,9 @@ function overlayCard(item, entry, locale) {
     ...english,
     title: entry.title || item.title,
     summary_1line: entry.summary_1line || item.summary_1line,
-    why_it_matters: entry.why_it_matters || item.why_it_matters,
+    // A mechanical why stays English, even where an older entry translated it,
+    // so the client replaces it with its localized ranked line.
+    why_it_matters: isMechanicalWhy(item.why_it_matters) ? item.why_it_matters : entry.why_it_matters || item.why_it_matters,
     ...(entry.brief ? { brief: entry.brief } : {}),
     i18n: { locale, translated: true },
   };

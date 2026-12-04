@@ -431,7 +431,7 @@ THEMED_SOURCES = (
     "ui/site.css",
     "pipeline/render_static_pages.py",
 )
-SHARED_TOKENS = ("bg", "card", "border", "accent", "muted", "fg", "signal", "warm", "brief-wash", "brief-ink")
+SHARED_TOKENS = ("bg", "card", "border", "separator", "accent", "muted", "fg", "signal", "warm", "brief-wash", "brief-ink")
 
 
 def _theme_block(css: str, selector: str) -> dict[str, str]:
@@ -523,6 +523,26 @@ class BroadsheetThemeTest(unittest.TestCase):
                 for bg in ("bg", "card", "brief-wash"):
                     with self.subTest(theme=name, fg=fg, bg=bg):
                         self.assertGreaterEqual(_contrast(theme[fg], theme[bg]), 4.5)
+
+    def test_separators_are_visible_and_quieter_than_text_in_both_themes(self) -> None:
+        for name, theme in (("light", self.light), ("dark", self.dark)):
+            for bg in ("bg", "card"):
+                with self.subTest(theme=name, bg=bg):
+                    separator = _contrast(theme["separator"], theme[bg])
+                    self.assertGreaterEqual(separator, 2.5)
+                    self.assertLess(separator, _contrast(theme["muted"], theme[bg]))
+
+    def test_inline_separators_use_the_separator_token(self) -> None:
+        # --border is a hairline colour; a "·" painted with it vanishes in dark mode.
+        rule = re.compile(r"(?:\.sep|::before)\s*\{[^}]*\}")
+        generated = ("web/map.html", "web/foundations.html")
+        for rel in THEMED_SOURCES + generated:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            for match in rule.finditer(text):
+                body = match.group(0)
+                if ".sep" in body or 'content:"·"' in body:
+                    with self.subTest(source=rel, rule=body[:60]):
+                        self.assertNotIn("var(--border)", body)
 
     def test_pages_do_not_redefine_shared_tokens(self) -> None:
         # A page-local --bg/--accent would silently fork the palette again.

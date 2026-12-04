@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-nav" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261204-separator" />
   <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
@@ -36,7 +36,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261204-push-nav"></script>
+  <script defer src="/site-chrome.js?v=20261204-separator"></script>
   <style>
     /* Model Release Radar - "AI operations instrument" family member, same
        shape as /playbook and /foundations: hairline rules, monospace utility
@@ -104,6 +104,9 @@
 
     /* Ranked list */
     .mr-list-section { margin:1.6rem 0 0; }
+    /* The controls bar ends in a rule; the list starts right under it. */
+    .mr-controls + .mr-list-section { margin-top:0; }
+    .mr-controls + .mr-list-section > .mr-list { border-top:0; }
     .mr-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--border); }
     .mr-row { border-bottom:1px solid var(--border); }
     .mr-row-link { display:flex; align-items:center; gap:1rem; padding:.85rem .3rem;

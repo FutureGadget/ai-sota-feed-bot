@@ -3738,3 +3738,25 @@ content artifacts stay valid either way.
 - **Impact:** Only `.agents/skills/x-watch/SKILL.md` changes; the file format
   and `x_watch.py` are unchanged (merge already replaces a post by URL).
 - **Rollback:** Revert the SKILL.md change; posts go back to timeline text.
+
+
+## 2026-12-04 - Mechanical why lines are never translated
+
+- **Decision:** `config/mechanical_why.json` defines the ranking diagnostics a
+  card's `why_it_matters` can hold (the `Matches feed focus:` line and the
+  legacy placeholder). The ranking, the story store, the static pages, the
+  feed translator, the feed API and the feed's script all read it. The feed
+  translator never sends such a line, and the `/api/feed?locale=<l>` overlay
+  keeps it in English even when an older card entry translated it.
+- **Context:** The client hides a mechanical why and shows its localized
+  "ranked because" line, but it recognizes the English prefix only. The
+  translator had translated those lines too, so 23 of the 76 home cards on
+  `/ko/`, `/ru/` and `/zh-tw/` showed a translated keyword echo instead of the
+  ranked line.
+- **Rationale:** The diagnostic is not reader copy in any language. Keeping it
+  English at the overlay fixes the stored entries without a retranslation, and
+  one definition stops the five copies of the pattern from drifting.
+- **Impact:** The source hash is unchanged, so no card retranslates (a dry run
+  found 0 cards to translate in every language). New cards send one field fewer.
+- **Rollback:** Revert the commit; the overlay serves the stored translations
+  again.

@@ -26,7 +26,7 @@ pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission 
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
-pipeline/render_home.py                -> web/{index,subscribe}.html + web/<locale>/{index,subscribe}.html (home and subscribe pages, every language, from ui/templates/) + web/site[-<code>].webmanifest (one web app manifest per language)
+pipeline/render_home.py                -> web/{index,subscribe}.html + web/<locale>/{index,subscribe}.html (home and subscribe pages, every language, from ui/templates/) + web/site[-<code>].webmanifest (one web app manifest per language) + web/source-names.json (source display names for the recap shells)
 pipeline/build_foundations.py          -> data/foundations/index.json (deterministic concept compiler)
 
 Claude Code storyline routine (every 5h, outside GitHub Actions):
@@ -440,10 +440,17 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     through `pipeline/sources_config.py` `load_sources()`. Each source's
     required `display_name` is its only reader-facing name: static pages and
     email read it through `pipeline/source_labels.py`, the feed reads the copy
-    `render_home.py` embeds in each home page, and the YouTube collector uses it
+    `render_home.py` embeds in each home page, the `web/daily.html` and
+    `web/weekly.html` fallback shells fetch the generated
+    `web/source-names.json` copy, and the YouTube collector uses it
     as the channel name (`tests/test_source_display_names.py`).
   - `profile.yaml` (relevance keywords),
     `llm.yaml` (**enabled: false**), `user_preferences.yaml`, `config/prompts/`
+  - `mechanical_why.json` - the ranking diagnostics a card's `why_it_matters`
+    can hold (the `Matches feed focus:` line, the legacy placeholder). Readers
+    see the localized "ranked because" line instead and the feed translator
+    never translates them; read by `pipeline/mechanical_why.py`,
+    `lib/mechanical-why.js`, and the home pages (`render_home.py`)
   - `wiki_schema.md` — contract for the agent-engineering wiki (obstacle areas,
     page format, ingest/lint/query ops, `build_wiki.py` invariants)
   - `foundations_schema.md` — contract for Agent Builder Foundations concept

@@ -32,12 +32,12 @@ function grabConst(html, name) {
 const PURE = [
   'esc', 'safeUrl', 'itemKey', 'cleanText', 'looksLikeKeywordList', 'itemUrlHost', 'isNewsGoogleHost',
   'trimGnewsSiteTail', 'suffixPatterns', 'trimTitleSuffix', 'sourceDisplayName', 'isOpinionItem', 'opinionAuthor',
-  'cardSourceLabel', 'whyItMattersText', 'rankedBecauseText', 'normalizeEcho', 'stripVersionTokens',
+  'cardSourceLabel', 'isMechanicalWhy', 'whyItMattersText', 'rankedBecauseText', 'normalizeEcho', 'stripVersionTokens',
   'echoesTitle', 'cleanReleaseSummary', 'isGenericReleaseNotes', 'stripExcerptDebris', 'leadExcerpt',
   'languageMarks', 'titleWithChevronHtml', 'cardHtml',
 ];
 const CONSTS = [
-  'SOURCE_NAMES', 'SOURCE_ACRONYMS', 'GNEWS_SITE_TAIL_RE', 'LEGACY_PLACEHOLDER_WHY', 'SLOT_LABELS',
+  'SOURCE_NAMES', 'SOURCE_ACRONYMS', 'GNEWS_SITE_TAIL_RE', 'MECHANICAL_WHY', 'SLOT_LABELS',
   'FRONT_PAGE_CATEGORY_LABELS', 'TYPE_BADGE_LABELS', 'FEEDBACK_THANKS',
 ];
 

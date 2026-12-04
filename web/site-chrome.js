@@ -772,6 +772,18 @@
     // pixels and covered the still-visible page heading.
     bar.after(spacer, sentinel);
     let resizeFrame = 0;
+    // The fixed bar spans the viewport for its backdrop; its content keeps the
+    // in-flow bar's page column, which differs per page, so nothing moves
+    // sideways when it engages. Measured while the bar is in flow.
+    const keepFlowColumn = () => {
+      const rect = bar.getBoundingClientRect();
+      const style = getComputedStyle(bar);
+      bar.style.setProperty("--site-bar-inset-left", `${rect.left + parseFloat(style.paddingLeft)}px`);
+      bar.style.setProperty(
+        "--site-bar-inset-right",
+        `${document.documentElement.clientWidth - rect.right + parseFloat(style.paddingRight)}px`
+      );
+    };
     // Page-level sticky bars (the weekly category nav) sit below the fixed bar.
     const publishOffset = () => {
       const fixed = bar.classList.contains("site-bar-fixed");
@@ -787,6 +799,7 @@
         bar.classList.remove("site-bar-fixed");
         spacer.style.height = "";
         const flowHeight = bar.offsetHeight;
+        keepFlowColumn();
         spacer.style.height = `${flowHeight}px`;
         bar.classList.add("site-bar-fixed");
         publishOffset();
@@ -802,6 +815,7 @@
         if (bar.classList.contains("site-bar-fixed") === engage) return;
         if (engage) {
           spacer.style.height = `${bar.offsetHeight}px`;
+          keepFlowColumn();
           bar.classList.add("site-bar-fixed");
         } else {
           bar.classList.remove("site-bar-fixed");

@@ -28,6 +28,8 @@
    monospace status lines that use it. */
 .meta-sep { word-spacing:1.2em;
   background:radial-gradient(circle, currentColor 0 .85px, transparent 1.25px) no-repeat center / 100% 100%; }
+/* A status part ("2시간 전 업데이트") breaks only where it is wider than the line. */
+.meta-part { display:inline-block; max-width:100%; }
 .controls-bar { border-top:1px solid var(--border); padding-block:4px; }
 /* The active tab is a boxed pill and the search toggle sits behind a hairline
    divider; the row's vertical padding keeps the pill off the row's rules on
@@ -77,7 +79,7 @@
   margin-left:calc(-1 * var(--meta-sep)); clip-path:inset(-1rem -1rem -1rem var(--meta-sep)); }
 #list > article .card-meta > * { position:relative; padding-left:var(--meta-sep); }
 #list > article .card-meta > .badge::before { content:"·"; position:absolute; top:0; bottom:0; left:0;
-  display:flex; align-items:center; justify-content:center; width:var(--meta-sep); color:var(--border); }
+  display:flex; align-items:center; justify-content:center; width:var(--meta-sep); color:var(--separator); }
 #list > article .card-byline { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .55rem;
   min-width:0; }
 #list > article .card-top .src { font-family:var(--font-sans); font-size:.8rem; font-weight:500;
