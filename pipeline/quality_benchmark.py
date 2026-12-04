@@ -71,6 +71,7 @@ try:
         JevProvider,
         load_judge_config,
         OpenRouterSystemOneProvider,
+        rubric_config,
     )
 except Exception:
     from pipeline.judge import (
@@ -88,6 +89,7 @@ except Exception:
         JevProvider,
         load_judge_config,
         OpenRouterSystemOneProvider,
+        rubric_config,
     )
 
 
@@ -426,6 +428,7 @@ def write_reports(
         "threshold": threshold,
         "at_0_5": {**at_050, "auc": auc},
         "tuned": {**tuned, "auc": auc},
+        "rubrics": dict(sorted(Counter(str(row.get("rubric") or "") for row in rows).items())),
         "score_distribution": dict(sorted(distribution.items())),
         "baselines": baselines,
         "signals": signals,
@@ -443,6 +446,7 @@ def write_reports(
         f"- provider: `{provider}`",
         f"- model: `{model}`",
         f"- benchmark: `{benchmark_version}`",
+        f"- rubrics: {', '.join(f'`{name}` ({count})' for name, count in summary['rubrics'].items())}",
         *([f"- note: {provider_note}"] if provider_note else []),
         f"- generated: {summary['generated_at']}",
         f"- items: {len(rows)}",
@@ -602,6 +606,7 @@ def run(args: argparse.Namespace) -> int:
             "expected_label": item.get("expected_label"),
             "notes": item.get("notes"),
             "excerpt": item.get("excerpt"),
+            "rubric": str(rubric_config(item, cfg).get("version") or ""),
         }
         try:
             result = provider.score(item, cfg)

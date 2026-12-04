@@ -50,7 +50,7 @@ openrouter:
   max_items: 0
   time_budget_seconds: 300
   questions:
-    platform_relevant:
+    platform_relevant: &platform_relevant
       type: noul
       instructions: >-
         Is this item about building or operating AI systems (inference,
@@ -214,3 +214,83 @@ ranking:
   # next band stays as `review` and is penalized by the ranking. A smaller
   # feed is preferable to padding it with high-confidence drops.
   max_drop_share: 0.6
+
+# Per-type rubrics. An item whose `type` names an entry here is judged by that
+# rubric instead of the article rubric above (`judge.rubric_config`): its
+# top-level keys replace the article's, and its `openrouter` keys replace the
+# article's one by one, so the endpoint, model, workers, budgets, evidence
+# rules and the verdict thresholds in `ranking` stay shared. Every other type
+# gets the article rubric unchanged.
+#
+# The rubric is part of the judgment-store key (`version` and the prompt
+# fingerprint), so changing a rubric here re-judges that type once and leaves
+# every other type's stored judgments in place.
+rubrics:
+  # A post from a watched practitioner X account (`type: opinion`). The article
+  # rubric asked whether a post was an article worth a Brief slot and dropped
+  # about three in four, while thanks, jokes and promos with a quoted article
+  # attached still got through. This rubric asks about the take itself.
+  # Benchmark: data/quality/benchmark/opinion_items.json (agent labels).
+  opinion:
+    version: opinion-quality-v1
+    openrouter:
+      # No category question: its labels describe articles, and its
+      # `off_topic` answer is a second drop path in the Brief ledger
+      # (`exclude_categories`) that no opinion label was measured against.
+      # `platform_relevant` is asked but gates nothing here: the Brief
+      # ledger's utility weighs it when it orders opinions among stories.
+      questions:
+        platform_relevant: *platform_relevant
+        filler:
+          type: noul
+          instructions: >-
+            Is this post social chatter rather than a take: thanks,
+            congratulations, a greeting, a one-word or emoji reaction, a joke
+            or meme, a hiring call, event or livestream logistics, a giveaway,
+            or promotion of the author's own product, course or talk with no
+            stated claim? Answer no when the post also states a technical
+            claim, result or lesson, even if it thanks someone or links the
+            author's own work.
+      hybrid:
+        primary: keep
+        drop_if_above:
+          filler: 0.7
+        # Below `ranking.drop_below`, so a gated post is a `drop`. At the
+        # article rubric's 0.1 a gated post landed exactly on the drop line,
+        # read as `review`, and passed the Brief ledger's opinion floor.
+        gate_score: 0.05
+    instructions:
+      task: >-
+        Would an engineer who builds and operates AI systems learn something
+        from this post, or change a decision after reading it?
+      context: >-
+        One post from a practitioner's X account, for the Opinions view of a
+        finishable daily brief for AI platform and agent engineers. The input
+        is the whole post: the author's text, then the post it quotes
+        ("Quoting ..."), the link card it shares ("Shared link: ..."), and the
+        rest of the author's thread ("The thread continues: ..."). A post is
+        short by nature; judge what it says, not its length, and not the
+        author's reputation.
+      evaluation_rules:
+        - "Keep a claim, argument, prediction or disagreement about building or operating AI systems: agents and harnesses, tool use, evals and benchmarks, inference and serving, developer tooling, cost, latency, or reliability."
+        - "Keep a first-hand result: a measurement, a failure, a workaround, a configuration, or a prompt or code an engineer can reuse."
+        - "Keep a pointer to a paper, post, model or release when the author says what is notable about it or what they make of it."
+        - "Judge what the author adds. A quoted post, link card or thread is context for the author's own point. A bare share or a reaction (thanks, congratulations, \"this\", \"great post\", \"that's big\") is not a take, however substantive the quoted text is. A short stance on it is: agreeing for a stated reason, disagreeing, or predicting where it leads."
+        - "Restating the quoted post in other words is not a take."
+        - "Drop social chatter: thanks, congratulations, greetings, reactions, jokes, memes, and personal news."
+        - "Drop hiring calls, event, livestream and meetup logistics, talk announcements with no content, giveaways, and polls."
+        - "Drop promotion with no claim: a launch, course, product or talk plug that states no capability, number, mechanism or lesson."
+        - "Drop hype about a framework, model or product with no mechanism, measurement or experience behind it."
+        - "Drop takes on AI business, funding, policy or culture unless they change how an engineer builds or runs a system."
+        - "Drop a reply that only makes sense inside a conversation the input does not show."
+    criteria:
+      true:
+        definition: >-
+          The post states a take, finding or lesson about building or
+          operating AI systems that a platform or agent engineer could learn
+          from or act on.
+      false:
+        definition: >-
+          The post is chatter, congratulations, a joke, a hiring call, event
+          logistics, promotion or hype with no claim, a bare share, or a take
+          outside the engineering of AI systems.

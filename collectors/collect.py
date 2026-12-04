@@ -494,7 +494,7 @@ def _x_post_evidence(text: str, post: dict) -> str:
     if quoted.get("text"):
         handle = str(quoted.get("handle") or "").lstrip("@")
         author = " ".join(str(quoted.get("author") or "").split())
-        who = f"{author} (@{handle})" if author and handle else (author or f"@{handle}")
+        who = f"{author} (@{handle})" if author and handle else (author or (f"@{handle}" if handle else "a post"))
         line = f"Quoting {who}: {normalize_x_text(str(quoted['text']))}"
         if quoted.get("url"):
             line += f" ({quoted['url']})"
