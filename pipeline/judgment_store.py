@@ -25,6 +25,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+try:
+    from judge import rubric_config
+except Exception:
+    from pipeline.judge import rubric_config
+
 ROOT = Path(__file__).resolve().parents[1]
 STORE_FILE = ROOT / "data" / "processed" / "judgments.json"
 STORE_VERSION = 1
@@ -109,6 +114,7 @@ def evidence_bucket(item: dict[str, Any], cfg: dict[str, Any]) -> str:
 
 
 def judgment_key(item: dict[str, Any], cfg: dict[str, Any]) -> str:
+    cfg = rubric_config(item, cfg)
     or_cfg = cfg.get("openrouter", {}) or {}
     model = str(or_cfg.get("model") or cfg.get("model") or "jev-1.14")
     rubric = str(cfg.get("version") or "feed-quality-v1")

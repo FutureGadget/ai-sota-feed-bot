@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pipeline import editorial_judge
+from pipeline import editorial_judge, judge
 from pipeline import judgment_store as js
 
 
@@ -353,6 +353,127 @@ class CompleteEvidenceTest(unittest.TestCase):
             _out, diag, _ = self._run([self._post()], cfg, tmp, FakeProvider(scores={"post": 0.9}))
         self.assertEqual(diag["store_hits"], 1)
         self.assertEqual(diag.get("judged", 0), 0)
+
+
+CHATTER = {
+    "thanks @thsottiaux": "thanks @thsottiaux\n\nQuoting Tibo (@thsottiaux): We doubled Codex rate limits for every plan.",
+    "uff": "uff",
+    "this was a ton of fun!": "this was a ton of fun!\n\nShared link: Live from the AI Engineer Summit (youtube.com)",
+    "We're hiring a founding engineer": "We're hiring a founding engineer in SF. DM me.",
+}
+TAKES = {
+    "AI benchmarks should report error bars.": "AI benchmarks should report error bars. Very few do, so a 2-point gain is noise.",
+    "here's a prompt you can try": "here's a prompt you can try\n\nThe thread continues:\nAsk the agent to write the failing test first, then the fix.",
+}
+
+
+class RubricAwareJev(judge.OpenRouterSystemOneProvider):
+    """Answers like Jev would if each rubric worked as written, keyed on the rubric it is sent."""
+
+    def __init__(self, cfg, cache_dir):
+        super().__init__(cfg)
+        self.api_key = "test"
+        self.cache_dir = Path(cache_dir)
+        self.asked: dict[str, set[str]] = {}
+
+    def _post(self, payload):
+        title = payload["state"].splitlines()[0].removeprefix("Title: ")
+        questions = set(payload["questions"])
+        self.asked[title] = questions
+        if "filler" in questions:
+            chatter = title in CHATTER
+            answers = {"keep": 0.4 if chatter else 0.7, "filler": 0.92 if chatter else 0.04}
+        else:
+            answers = {"keep": 0.8, "platform_relevant": 0.9, "release_lane": 0.05, "corporate_marketing": 0.05}
+        return {"answers": {q: {"type": "noul", "noul": p} for q, p in answers.items()}}, 1
+
+
+def _posts():
+    return [
+        {
+            "id": title,
+            "title": title,
+            "source": "x_hamelhusain",
+            "source_role": "practitioner",
+            "url": f"https://x.com/HamelHusain/status/{index}",
+            "type": "opinion",
+            "summary": text,
+            "evidence_complete": True,
+            "freshness": 1.0,
+        }
+        for index, (title, text) in enumerate({**CHATTER, **TAKES}.items())
+    ]
+
+
+def _articles():
+    return [
+        {
+            "id": f"article-{i}",
+            "title": f"Serving optimization {i}",
+            "source": "vllm_blog",
+            "source_role": "first_party",
+            "url": f"https://example.com/{i}",
+            "content_excerpt": "Measured latency and cost. " * 20,
+            "freshness": 1.0,
+        }
+        for i in range(4)
+    ]
+
+
+class OpinionRubricTest(unittest.TestCase):
+    def _run(self, items, tmp, store_path):
+        cfg = judge.load_judge_config(judge.DEFAULT_CONFIG)
+        cfg["judgment_store"] = {"path": str(store_path), "ttl_days": 14, "max_entries": 6000}
+        provider = RubricAwareJev(cfg, tmp)
+        with (
+            patch.object(editorial_judge, "provider_from_config", return_value=provider),
+            patch.object(editorial_judge, "build_paragraph_map", return_value={}),
+            patch.object(editorial_judge, "CLASSIFIED_DIR", Path(tmp)),
+            patch.object(editorial_judge, "COMPACT_CLASSIFIED", Path(tmp) / "classified.json"),
+        ):
+            out, diag = editorial_judge.apply_judge(items, cfg)
+        return {item["title"]: item for item in out}, diag, provider, cfg
+
+    def test_chatter_drops_and_takes_keep_under_the_opinion_rubric(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _diag, provider, _cfg = self._run(_posts() + _articles(), tmp, Path(tmp) / "judgments.json")
+
+        for title in CHATTER:
+            self.assertEqual(out[title]["judge_verdict"], "drop", title)
+            self.assertEqual(provider.asked[title], {"filler", "keep"})
+            self.assertEqual(out[title]["judge_rubric_version"], "opinion-quality-v1")
+        for title in TAKES:
+            self.assertEqual(out[title]["judge_verdict"], "keep", title)
+        for i in range(4):
+            title = f"Serving optimization {i}"
+            self.assertEqual(out[title]["judge_verdict"], "keep")
+            self.assertEqual(out[title]["judge_rubric_version"], "feed-quality-v3")
+            self.assertIn("category", provider.asked[title])
+            self.assertNotIn("filler", provider.asked[title])
+
+    def test_an_article_rubric_verdict_for_a_post_is_judged_again_once(self) -> None:
+        post = _posts()[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            store_path = Path(tmp) / "judgments.json"
+            article_rubric = {k: v for k, v in judge.load_judge_config(judge.DEFAULT_CONFIG).items() if k != "rubrics"}
+            store = js.load_store(store_path)
+            js.put_entry(
+                store,
+                js.judgment_key(post, article_rubric),
+                {**post, "judge_score": 0.82, "judge_verdict": "keep", "judge_rubric_version": "feed-quality-v3"},
+                article_rubric,
+            )
+            js.save_store(store, store_path)
+
+            first, _, first_provider, _ = self._run([post, *_articles()], tmp, store_path)
+            second, _, second_provider, _ = self._run([post, *_articles()], tmp, store_path)
+
+        self.assertIn(post["title"], first_provider.asked)
+        self.assertFalse(first[post["title"]]["judge_store_cached"])
+        self.assertEqual(first[post["title"]]["judge_verdict"], "drop")
+        self.assertNotIn(post["title"], second_provider.asked)
+        self.assertTrue(second[post["title"]]["judge_store_cached"])
+        self.assertEqual(second[post["title"]]["judge_verdict"], "drop")
 
 
 if __name__ == "__main__":
