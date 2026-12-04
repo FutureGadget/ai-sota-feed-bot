@@ -4,10 +4,25 @@
   "brief_source": "dd4a2c9f67533fa1",
   "written_at": "2026-12-04T05:09:27.333901+00:00"
  },
+ "c2aa55286cb0c67b": {
+  "brief": "The paper addresses a bottleneck in speculative decoding, where the next token block cannot be drafted until the current block has been verified. HeadStart adds a lightweight probe that reads intermediate verifier representations to predict the first rejection position and its correction token. A frozen drafter then prepares continuations for these likely outcomes in one packed pass, and the one matching the final verdict is reused. Every reused proposal still goes through standard target verification, so the output matches sequential greedy decoding in the evaluated settings. Across seven benchmark suites on a single H200, the authors report AR-normalized speedup gains over sequential drafting of up to 54 points with DFlash and 44 points with DSpark.",
+  "brief_source": "a99495f5ae09dc6e",
+  "written_at": "2026-12-04T07:17:44.151305+00:00"
+ },
  "c36449c36be0ad17": {
   "brief": "The release covers NERFAudit v1.1.0, a runner-first auditing toolkit paired with a 12-month empirical benchmark spanning 6 harnesses and 7 engines, including Claude Code, OpenAI Codex, Google Gemini/Antigravity, Grok Build, and local open-weights models. It outputs summary.json with per-thread-role stratification and cost telemetry, a normalized monthly usage CSV, a turns.jsonl.gz file, a Codex credits drawdown ledger, and 300-DPI PNG/SVG charts. A 6-layer deterministic guardrail engine runs in under 15 ms with zero extra LLM tokens on clean edits and uses only Python stdlib, and the authors say it works across optimizers and frameworks. The benchmark reports that at n=100 per arm, the five non-Claude/Codex arms sit strictly below both Claude Code and OpenAI Codex with no 95% CI overlap. The authors also note that raw static heuristics flag benign patterns at 163–348 hits per 1k edits, so their detectors are not used on raw output alone.",
   "brief_source": "4ff8f6d0ac192a58",
   "written_at": "2026-12-04T05:09:37.617211+00:00"
+ },
+ "c4222e52a546e4b1": {
+  "brief": "Carmont, who works on applied AI at Anthropic, says each new model release is a chance to remove harness content, since newer models already include behaviors such as verification. He points to duplicated or contradictory instructions as wasted tokens and cites the Claude Code team cutting its system prompt by over 80%. The talk presents an un-harnessing loop for the software development lifecycle and stresses that the person running evals matters more as models change. The session was recorded at AI DevCon New York 2026.",
+  "brief_source": "b028e7200e010f2b",
+  "written_at": "2026-12-04T09:08:50.566748+00:00"
+ },
+ "c494770c88fac766": {
+  "brief": "The authors propose letting an agent use test-time computation to search over the inference procedure itself, instead of applying a fixed pipeline of feed-forward or optimization-based methods. They instantiate this with an off-the-shelf coding agent that receives images or video, a natural language task description, and existing methods as tools, then writes and executes a tailored program for each sample without task-specific training. Across 12 tasks covering camera and object pose estimation, point tracking, and view synthesis, this minimal setup beats the strongest existing method in 15 of 16 benchmark settings, with accuracy gains of up to 5.8x. The generated programs also show which combinations of information and geometric reasoning work, which the authors suggest can guide the design of future geometric perception methods.",
+  "brief_source": "feb4c26a83558405",
+  "written_at": "2026-12-04T06:08:26.569134+00:00"
  },
  "c7892c7b614ffc4c": {
   "brief": "The paper identifies two problems in combining step-level evidence binding with active evidence acquisition for vision-language models: evidence insufficiency, where binding can amplify hallucination, and step hallucination, where errors accumulate across steps. To address them, it proposes SAVE-CoT, which has three components: Iterative Evidence Evaluation to assess and refine evidence sufficiency, Rigorous Step Verification to check each pending step, and Stepwise Verified Binding to interleave verified steps with sufficient evidence. The authors report that the method significantly outperforms baselines across five VQA benchmarks, four backbones, and several metrics. The framework requires no training, so engineers can apply it to existing vision-language models without fine-tuning.",
@@ -23,6 +38,11 @@
   "brief": "The paper studies how the grouping of d answers into trees affects single-draw accuracy under hierarchical top-p sampling, so the choice of tree structure alters the draw distribution. For p > 1-1/d, peeling off the most probable remaining answer keeps every answer reachable under any tree and minimizes model-expected single-draw accuracy, with the threshold sharp for d ≥ 3. At p = 0.90, any menu size qualifies when at most nine answers can survive, which the authors count by the first rank reaching a fraction p of remaining mass. A tree that drops a survivor wins on one draw but loses once the budget is large enough to sample a gold answer independently from the model. On two four-choice benchmarks, the observed gold hit rate favored the control trees at one draw and first favored the chain at three draws.",
   "brief_source": "f1721f088137a19c",
   "written_at": "2026-12-04T03:09:34.358391+00:00"
+ },
+ "cadf35635cf54521": {
+  "brief": "The authors describe VAI-1.3, a sovereign Vietnamese language model that starts from the pretrained Nemotron 3 Super 120B-A12B Base model rather than an already aligned version. They rebuild the full training pipeline, which uses continual pretraining on more than 80B Vietnamese token exposures, two supervised fine-tuning stages, reinforcement learning with verifiable rewards, and on-policy distillation with GRPO-based alignment. Against the Nemotron 3 Super instruction-tuned model, VMLU rises from 76.56 to 85.47 and Vi-Safety from 81.54 to 97.99, while AIME (93.33) and Tau2-Airline (78.00) remain strong. On the Vietnamese Legal Harness Benchmark, the final checkpoint scores 88.78 document recall, above DeepSeek-V4-Flash at 87.19, and the multi-token prediction head was recalibrated to speed up speculative decoding.",
+  "brief_source": "dfa331935072c4af",
+  "written_at": "2026-12-04T08:07:45.029959+00:00"
  },
  "cbe7fe7c43bf2c42": {
   "brief": "Tether AI Research has released VisionPsy2, a lightweight multimodal model family built for edge devices, with a flagship 850M-parameter model and a compressed 490M-parameter model. The models were produced through an enhanced post-training and failure-analysis pipeline combined with geometric depth and vocabulary pruning. On a suite of 26 benchmarks covering document understanding, visual perception, reasoning, and instruction following, the company reports that every larger model it compared against scores below VisionPsy2-850M. For engineers, the practical change is that vision-language inference may run locally on phones and similar hardware, avoiding the heat, battery drain, and multi-second latency that the authors associate with 2B to 4B models, while keeping images off the cloud.",

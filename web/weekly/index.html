@@ -32,10 +32,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-transfer" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-nav" />
   <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
-  <script defer src="/site-chrome.js?v=20261204-transfer"></script>
-  <script defer src="/subscribe-inline.js?v=20261204-transfer"></script>
+  <script defer src="/site-chrome.js?v=20261204-push-nav"></script>
+  <script defer src="/subscribe-inline.js?v=20261204-push-nav"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -279,8 +279,8 @@
     /* Sticky Category/View Mode Navigation Bar */
     .toc {
       position: sticky;
-      top: 0;
-      z-index: 100;
+      top: var(--site-bar-offset, 0px);
+      z-index: 80;
       background: var(--bg-glass, rgba(245, 247, 250, 0.9));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
