@@ -24,6 +24,11 @@
   "brief_source": "e592a05926fb2ae5",
   "written_at": "2026-12-04T08:07:38.235373+00:00"
  },
+ "2aa4538da5a14a52": {
+  "brief": "The paper presents SparseCheck, a method for checking long language-model reasoning traces that assumes only a few steps are faulty. It queries a black-box interval verifier, splits only the intervals judged to contain an error, and regenerates just those localized windows while keeping trusted checkpoints. Each interval decision uses a sequential probability-ratio test, which bounds the chance of missing or falsely detecting an error under verifier noise, and the authors prove exact localization with probability at least 1-δ under a symmetric noisy-verifier model. In simulations on traces up to 256 steps at 10% verifier error, it needs 4.2 to 12.0 times fewer verifier calls than stepwise verification while localizing exactly at least 99.8% of the time. On four reasoning benchmarks it reaches a 46.3% mean score, 1.1 points above OmegaPRM, using 39% fewer verifier-input tokens and retaining 81% of the original trace.",
+  "brief_source": "e05fe5e2eb88c37a",
+  "written_at": "2026-12-04T13:08:15.215695+00:00"
+ },
  "2deaaaed6bfc48e9": {
   "brief": "The paper identifies a shared cost in speculative decoding: because all requests in a batch wait for the same decode step, draft tokens from some requests can slow the step for everyone, while only requests whose drafts are accepted benefit. Requests with few accepted draft tokens end up slower than under plain autoregressive decoding. Cadence limits each request's delay relative to one autoregressive step, so the allowed step latency is set by the request nearest its cap. Within that limit, it verifies each request's first draft token when there is room and fills the remaining budget with the draft tokens expected to add the most utility, using one offline acceptance curve shared across requests. On Qwen3-32B at high load (33.8 requests/s on average), Cadence reaches 1.30x the throughput of autoregressive decoding and 1.26x that of SGLang's default speculative decoding, with the regression rate falling from 31.4% to 0.53%.",
   "brief_source": "1ca3436506f03c1f",
