@@ -49,11 +49,11 @@ snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 | `model-prices-refresh.yml` | GitHub schedule every 15 minutes | `pipeline/model_pricing.py` - OpenRouter catalog and provider offers into `data/models/pricing.json`; static rendering joins benchmark and pricing snapshots for `/models` and `/models/compare` |
 | `ci.yml` | pushes to `main` and pull requests | Python and JavaScript regression suites on a clean hosted runner |
 | `judge-benchmark.yml` | manual `workflow_dispatch` only | `pipeline/quality_benchmark.py run --provider openrouter` on a labeled set (default the X-post opinion set) with the `OPENROUTER_API_KEY` secret; report in the run summary and an artifact; commits nothing |
-| `skills-refresh.yml` | GitHub `schedule:` every 6h (01/07/13/19 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`) and launch detection (`data/skills/launches.json`, read by the feed's `skill_radar_launches` source). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
+| `skills-refresh.yml` | cron-job.org external ticker every 6h (01:50/07:50/13:50/19:50 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`) and launch detection (`data/skills/launches.json`, read by the feed's `skill_radar_launches` source). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
 | `push-notify.yml` | `workflow_run` after "Deploy to Cloudflare" succeeds; `workflow_dispatch` (dry run by default) | `pipeline/push_notify.py` - Web Push for the installed app: front-page, Watchlist, followed-storyline and recap events, folded to one push per reader per run, quiet hours and a daily cap. Reads subscriptions and keeps its cursor in R2 `push/` (no git commits). No-ops without `VAPID_PRIVATE_KEY` |
 
-Both `feed-full-publish.yml` and `email-digest.yml` have **no GitHub `schedule:`
-trigger** — they are dispatched exclusively by cron-job.org external tickers
+`feed-full-publish.yml`, `email-digest.yml` and `skills-refresh.yml` have **no GitHub `schedule:`
+trigger**: they are dispatched exclusively by cron-job.org external tickers
 hitting their `workflow_dispatch` endpoints (see
 `docs/how-to/hourly-trigger-cron-job-org.md`). `models-refresh.yml` is a
 low-stakes data refresh with no publishing side effects, so it uses a plain

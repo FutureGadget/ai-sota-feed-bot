@@ -530,7 +530,7 @@ precision.
 ## Architecture
 
 ```text
-.github/workflows/skills-refresh.yml      every 6h, own workflow/failure domain
+.github/workflows/skills-refresh.yml      every 6h (cron-job.org ticker), own workflow/failure domain
   pipeline/collect_skills.py          ->  data/skills/repos.json
                                           data/skills/families.json
                                           data/skills/skills.json
