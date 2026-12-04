@@ -35,9 +35,9 @@
   "written_at": "2026-12-02T16:10:55.406433+00:00"
  },
  "bb361f4cae70bfb6": {
-  "brief": "LLM 代理在資料庫更新、shell 指令或線上購物等任務未達使用者要求時，仍可能回報成功。研究提出免訓練方法 TURF（Trajectory Uncertainty via Risk Fusion），用來為彙整後任務結果的失敗風險排序。TURF 結合同一任務重複執行工具使用 rollout 所得的兩種訊號：可觀察執行結果的離散程度，以及最終回應或執行摘要之間的語意分歧。方法提供 TURF-Fixed 與 TURF-Adaptive 兩種取樣策略，後者以貝氏停止規則，在後續執行持續與第一次一致時提前停止。研究在四個工具使用環境、三種 LLM 骨幹模型與三個隨機種子下，以 6,854 筆對應的任務設定紀錄評估；在 6 種 rollout 預算平均下，TURF-Fixed 的 AUROC 比最佳基準 SGD 高 5.14 個百分點，AUPR 高 2.94 個百分點。在上限 16 條軌跡的重播中，TURF-Adaptive 比 TURF-Fixed 少檢視 24.00% 的 rollout，AUROC 與 AUPR 的點估計分別低 0.56 與 0.28 個百分點。",
+  "brief": "LLM 代理在資料庫更新、shell 指令或線上購物未達使用者要求時，仍可能回報成功。研究提出無需訓練的 TURF（Trajectory Uncertainty via Risk Fusion），針對同一任務重複執行工具使用 rollout，結合可觀察執行結果的離散程度與最終回應或執行摘要的語意分歧，用來排序彙整後任務結果的失敗風險。TURF 提供兩種取樣策略：TURF-Fixed 對固定次數的執行評分，TURF-Adaptive 則以貝氏停止規則，在後續執行持續與第一次一致時提前停止。在涵蓋四種工具使用環境、三種 LLM 骨幹模型與三組 seed 的 6,854 筆配對任務設定紀錄上，TURF-Fixed 在 AUROC 與 AUPR 上平均分別比表現最佳的基準方法 SGD 高 5.14 與 2.94 個百分點。在上限為 16 條軌跡的重播中，TURF-Adaptive 檢視的 rollout 比 TURF-Fixed 少 24.00%，AUROC 與 AUPR 的點估計則分別低 0.56 與 0.28 個百分點。",
   "brief_source": "37d8a3a57bf05734",
-  "written_at": "2026-12-04T03:12:56.654297+00:00"
+  "written_at": "2026-12-04T18:33:01.258978+00:00"
  },
  "bb630679d0e8e123": {
   "brief": "大型視覺語言模型（LVLM）可能自信地生成符合上下文、但圖像中並不存在的物件。現有的物件幻覺偵測方法只在物件生成的當下計算訊號，無法反映模型在先前文字生成時的猶豫。論文提出免訓練方法 HART（History-Aware Risk Tracking），以每個生成 token 的負對數似然度量預測不確定性，並結合當前預測與先前步驟累積的不確定性，為每個生成物件評分。該方法直接使用 token 機率，不需額外訓練、輔助生成或模型內部表示。在 MSCOCO、Pascal VOC 與 Objects365 上對多個 LVLM 的實驗顯示，納入解碼歷史優於僅看當前步驟的評分，且相較現有免訓練方法表現亮眼。",
