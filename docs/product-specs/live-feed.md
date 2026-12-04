@@ -21,7 +21,10 @@ are source-balanced. Contract: `feed-front-page.md`.
 
 Ranking diagnostics such as `Matches feed focus:` are internal explanations,
 not reader-facing editorial “why it matters” copy. Genuine significance text
-may appear as supporting context.
+may appear as supporting context. `config/mechanical_why.json` defines which
+texts are diagnostics; the ranking, the static pages, the feed API, and the
+feed's script all read it (`pipeline/mechanical_why.py`,
+`lib/mechanical-why.js`).
 
 ### Lens semantics
 

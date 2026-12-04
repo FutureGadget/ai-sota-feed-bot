@@ -3806,15 +3806,17 @@
       return pub || sourceDisplayName(it?.source);
     }
 
-    // Older run snapshots still carry the generic heuristic placeholder;
-    // newer pipeline output is either LLM-written or an honest
-    // matched-topics line, both worth showing.
-    const LEGACY_PLACEHOLDER_WHY = 'Potential relevance to AI platform engineering; verify practical impact.';
+    // Ranking diagnostics a card's why_it_matters can hold (config/mechanical_why.json);
+    // such a card shows rankedBecauseText instead.
+    const MECHANICAL_WHY = {"topic_prefix": "Matches feed focus:", "placeholders": ["Potential relevance to AI platform engineering; verify practical impact."]};
+
+    function isMechanicalWhy(why) {
+      return MECHANICAL_WHY.placeholders.includes(why) || why.startsWith(MECHANICAL_WHY.topic_prefix);
+    }
 
     function whyItMattersText(it) {
       const why = cleanText(it.why_it_matters);
-      if (why === LEGACY_PLACEHOLDER_WHY || /^Matches feed focus:/i.test(why)) return '';
-      return why;
+      return isMechanicalWhy(why) ? '' : why;
     }
 
     // One literal per slot in config/ranking.yaml; a test keeps the keys equal.
@@ -3856,7 +3858,7 @@
     function rankedBecauseText(it) {
       if (!it || typeof it !== 'object') return '';
       const why = cleanText(it.why_it_matters);
-      if (why && why !== LEGACY_PLACEHOLDER_WHY && !/^Matches feed focus:/i.test(why)) return '';
+      if (why && !isMechanicalWhy(why)) return '';
       const parts = [];
       const topics = (Array.isArray(it.matched_topics) ? it.matched_topics : [])
         .filter((t) => String(t || '').trim())

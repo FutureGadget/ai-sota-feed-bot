@@ -84,6 +84,7 @@ import og_cards  # noqa: E402
 import brief_archive  # noqa: E402
 import community  # noqa: E402
 import locales  # noqa: E402
+import mechanical_why  # noqa: E402
 import render_home  # noqa: E402
 import source_labels  # noqa: E402
 from build_storylines import WEAK as STORYLINE_WEAK, title_tokens  # noqa: E402
@@ -123,10 +124,6 @@ SLUG_HTML_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}\.html$")
 
 RELATED_STORIES_MAX = 4
 STORY_BRIEF_MAX_CHARS = 320
-MECHANICAL_WHY_PREFIXES = ("Matches feed focus:",)
-_LEGACY_PLACEHOLDER_WHY = (
-    "Potential relevance to AI platform engineering; verify practical impact."
-)
 
 # Topical-authority gate: the feed lets through occasional off-topic posts from
 # otherwise-relevant sources (e.g. a frontier lab's consumer/PR announcement).
@@ -850,9 +847,8 @@ def _ranked_because(item: dict, code: str = locales.DEFAULT) -> str:
     if not isinstance(item, dict):
         return ""
     why = squeeze(item.get("why_it_matters"))
-    if why and why != _LEGACY_PLACEHOLDER_WHY:
-        if not why.startswith(MECHANICAL_WHY_PREFIXES):
-            return ""
+    if why and not mechanical_why.is_mechanical(why):
+        return ""
     ui = locales.ui(code)
     parts: list[str] = []
     topics = [str(t).strip() for t in (item.get("matched_topics") or []) if str(t or "").strip()]
@@ -940,11 +936,7 @@ def _seed_heading(
 def story_why(rec: dict) -> str:
     """Reader-facing rationale only; ranking diagnostics belong in topic chips."""
     why = squeeze(rec.get("why_it_matters"))
-    if why == _LEGACY_PLACEHOLDER_WHY:
-        return ""
-    if any(why.startswith(prefix) for prefix in MECHANICAL_WHY_PREFIXES):
-        return ""
-    return why
+    return "" if mechanical_why.is_mechanical(why) else why
 
 
 def story_brief(rec: dict) -> str:

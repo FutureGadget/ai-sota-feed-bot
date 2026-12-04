@@ -20,11 +20,12 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import brief_archive, card_store, locales, translator
+    from . import brief_archive, card_store, locales, mechanical_why, translator
 except ImportError:
     import brief_archive
     import card_store
     import locales
+    import mechanical_why
     import translator
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,8 +131,14 @@ def fetch_english_feed(params: dict[str, str]) -> dict[str, Any]:
 
 
 def item_job(it: dict[str, Any]) -> translator.Job:
-    """The translation job for one feed card: its visible text, with the article excerpt as context."""
+    """The translation job for one feed card: its visible text, with the article excerpt as context.
+
+    A mechanical why is left out: the card shows the localized ranked line
+    instead, which the client only builds when ``why_it_matters`` stays English.
+    """
     fields = {f: it[f] for f in FIELDS if (it.get(f) or "").strip()}
+    if mechanical_why.is_mechanical(fields.get("why_it_matters")):
+        del fields["why_it_matters"]
     for i, entry in enumerate(it.get("also_covered") or []):
         if isinstance(entry, dict) and (entry.get("title") or "").strip():
             fields[f"also_covered_title_{i}"] = entry["title"]

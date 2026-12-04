@@ -444,6 +444,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     as the channel name (`tests/test_source_display_names.py`).
   - `profile.yaml` (relevance keywords),
     `llm.yaml` (**enabled: false**), `user_preferences.yaml`, `config/prompts/`
+  - `mechanical_why.json` - the ranking diagnostics a card's `why_it_matters`
+    can hold (the `Matches feed focus:` line, the legacy placeholder). Readers
+    see the localized "ranked because" line instead and the feed translator
+    never translates them; read by `pipeline/mechanical_why.py`,
+    `lib/mechanical-why.js`, and the home pages (`render_home.py`)
   - `wiki_schema.md` — contract for the agent-engineering wiki (obstacle areas,
     page format, ingest/lint/query ops, `build_wiki.py` invariants)
   - `foundations_schema.md` — contract for Agent Builder Foundations concept

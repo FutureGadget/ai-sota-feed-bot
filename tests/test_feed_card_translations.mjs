@@ -32,7 +32,7 @@ const TITLE = 'DeepSeek slashes api pricing for its reasoning model tier today';
 
 // Two clustered cards (they collapse into A, which gains also_covered from
 // coverage decoration) and one unrelated card C, in the run pool.
-function fixture(t, { briefs = {} } = {}) {
+function fixture(t, { briefs = {}, whys = {} } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-card-i18n-'));
   const oldCwd = process.cwd();
   t.after(() => {
@@ -42,7 +42,7 @@ function fixture(t, { briefs = {} } = {}) {
   const runAt = new Date().toISOString();
   const item = (id, url, extra) => ({
     id, url, source: 'google_news', type: 'news', published: runAt,
-    summary_1line: `Summary ${id}`, why_it_matters: `Why ${id}`,
+    summary_1line: `Summary ${id}`, why_it_matters: whys[id] || `Why ${id}`,
     ...(briefs[id] ? { brief: briefs[id] } : {}), ...extra,
   });
   writeJson(path.join(tmp, 'data', 'processed', 'runs_index.json'), [{ path: '2026/08/run.json' }]);
@@ -95,6 +95,20 @@ test('a card whose stored hash matches is overlaid, including also_covered title
   assert.equal(koA.also_covered[0].source, a.also_covered[0].source, 'other also_covered fields survive');
   assert.equal(koA.url, a.url);
   assert.equal(koA.source, a.source);
+});
+
+test('a mechanical English why stays English over a stored translation of it', async (t) => {
+  const { writeCards } = fixture(t, { whys: { a: 'Matches feed focus: agent, eval.' } });
+  const english = await invoke({ limit: '20' });
+  const a = byId(english.body, 'a');
+  const c = byId(english.body, 'c');
+  writeCards({ [A]: entryFor(a, { why_it_matters: '피드 주제인 에이전트와 평가(eval)에 해당한다.' }), [C]: entryFor(c) });
+
+  const ko = await invoke({ locale: 'ko', limit: '20' });
+  const koA = byId(ko.body, 'a');
+  assert.equal(koA.why_it_matters, 'Matches feed focus: agent, eval.');
+  assert.equal(koA.title, 'KO a', 'the rest of the card is still translated');
+  assert.equal(byId(ko.body, 'c').why_it_matters, 'KO why c', 'an editorial why is still translated');
 });
 
 test('a stored brief rides on the overlaid card; a card without one gets none', async (t) => {

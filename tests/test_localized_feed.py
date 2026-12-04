@@ -141,6 +141,17 @@ class ItemJobTest(unittest.TestCase):
         self.assertEqual(job.context, "Fallback summary")
         self.assertNotIn("why_it_matters", job.fields)
 
+    def test_mechanical_why_is_never_sent_for_translation(self) -> None:
+        for why in ("Matches feed focus: agent, eval.", "Potential relevance to AI platform engineering; verify practical impact."):
+            with self.subTest(why=why):
+                self.assertNotIn("why_it_matters", localized.item_job(_mk_item(3, why_it_matters=why)).fields)
+
+    def test_a_mechanical_why_is_stored_in_english(self) -> None:
+        item = _mk_item(3, why_it_matters="Matches feed focus: agent.")
+        result = translator.Result(item["url"], {"title": "한국어 제목"}, 0.0)
+        entry = localized._card_entry(item, result, "m", datetime.now(timezone.utc))
+        self.assertEqual(entry["why_it_matters"], "Matches feed focus: agent.")
+
     def test_entry_keeps_hash_model_and_also_covered_urls(self) -> None:
         item = _mk_item(1, also_covered=[{"url": "https://other.example/story", "title": "Other coverage"}])
         result = translator.Result(

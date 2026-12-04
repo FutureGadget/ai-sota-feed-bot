@@ -16,11 +16,14 @@ The template marks it with tokens that this module substitutes:
 ``{{href:/path}}`` the path in this language, where that page exists
 ``{{var:name}}``   a per-language value (``lang``, ``canonical``,
                    ``alternate_links``, ``language_switch``, ``ui_data``,
-                   ``locale_query``, ``manifest_href``, ``source_names``)
+                   ``locale_query``, ``manifest_href``, ``source_names``,
+                   ``mechanical_why``)
 
 ``source_names`` is the source slug -> ``display_name`` map from
 ``config/sources/*.yaml`` (``source_labels.source_names``), so the feed's script
 names a source exactly as the static pages and the email do.
+``mechanical_why`` is ``config/mechanical_why.json``, the ranking diagnostics the
+feed's script hides from a card's why line (``mechanical_why.py``).
 
 It also owns the web app manifest of each language (:func:`manifest`), so an app
 installed from a Korean page opens ``/ko/``. The shared fields live in
@@ -51,6 +54,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import locales  # noqa: E402
+import mechanical_why  # noqa: E402
 import source_labels  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -276,6 +280,7 @@ def substitute(template: str, code: str, page: str = "index") -> str:
         "locale_query": "" if code == locales.DEFAULT else f"?locale={code}",
         "manifest_href": manifest_href(code),
         "source_names": _source_names_data(),
+        "mechanical_why": json.dumps(mechanical_why.CONFIG, ensure_ascii=False).replace("</", "<\\/"),
     }
 
     def replace(match: re.Match[str]) -> str:
