@@ -696,6 +696,11 @@
     // pixels and covered the still-visible page heading.
     bar.after(spacer, sentinel);
     let resizeFrame = 0;
+    // Page-level sticky bars (the weekly category nav) sit below the fixed bar.
+    const publishOffset = () => {
+      const fixed = bar.classList.contains("site-bar-fixed");
+      document.documentElement.style.setProperty("--site-bar-offset", fixed ? `${bar.offsetHeight}px` : "0px");
+    };
     const refreshFixedSpacer = () => {
       if (!bar.classList.contains("site-bar-fixed")) return;
       cancelAnimationFrame(resizeFrame);
@@ -708,6 +713,7 @@
         const flowHeight = bar.offsetHeight;
         spacer.style.height = `${flowHeight}px`;
         bar.classList.add("site-bar-fixed");
+        publishOffset();
       });
     };
     window.addEventListener("resize", refreshFixedSpacer, { passive: true });
@@ -725,6 +731,7 @@
           bar.classList.remove("site-bar-fixed");
           spacer.style.height = "";
         }
+        publishOffset();
       },
       { rootMargin: "0px" }
     ).observe(sentinel);

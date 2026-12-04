@@ -96,7 +96,9 @@ available to each function.
   dropped. Committed so CI reuses summaries. The summary replaces `summary_1line`
   and a non-empty brief sets `brief` in `latest.json`, the run snapshots and
   `data/brief/<date>.json`; the replaced teaser stays in
-  `source_summary_1line`. A card with no brief has no `brief` key.
+  `source_summary_1line`. A card with no brief has no `brief` key. Each save
+  also records every brief in `data/i18n/en/briefs/` (below), so a brief
+  outlives its entry.
 - `data/processed/classified.json` — compact, committed judge artifact for
   editor-deck routines: model/rubric version, category and verdict counts, and
   up to 120 top-scored judged items (`story_key`, `url`, `title`, `source`,
@@ -385,6 +387,18 @@ accumulated ranked pool (calendar ranges):
   `pipeline/render_static_pages.py` ignores `data/i18n/<locale>/feed/**`.
   `scripts/r2_sync.py` publishes `cards.json` and the Worker preloads it for
   `api/feed.js`.
+- `data/i18n/<locale>/briefs/<x>.json` - durable archive of story briefs in
+  every language, English included (`en`), read by the daily and weekly recap
+  pages and the daily email (`pipeline/brief_archive.py`). Shape: `{<sid>:
+  {brief, brief_source, written_at}}`, keyed by `story_store.story_sid` of the
+  story URL and sharded by the sid's first hex digit `<x>` (`0`..`f`).
+  `brief_source` hashes the text the brief was written from (the English
+  `evidence_hash`, or a translated card's `brief_source`). Upsert only: entries
+  are never pruned, and a shard is rewritten only when one of its briefs
+  changes. English entries are written by `pipeline/summaries.py` on every
+  store save, localized ones by `pipeline/build_localized_feed.py`. Committed
+  by the feed run; not in the R2 allowlist (`pipeline/render_static_pages.py`
+  treats `briefs/**` as a non-page surface).
 - `data/i18n/<locale>/updates/titles.json` — per-item translations of the
   Editor's Desk catalog. Shape: `{locale, updated_at, items: {<catalog item id>:
   {source_hash, translated_at, title, summary, origin{title, summary}}},

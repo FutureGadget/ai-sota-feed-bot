@@ -323,8 +323,10 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   marker, a "Forward it" mailto link, and the footer. The weekly puts the
   community card right after its highlights.
 - **Length:** each theme shows its first `daily.full_items_per_theme`
-  (`config/email.yaml`, default 2) items with their summary; the rest are
-  one-line headlines under "Also in this theme".
+  (`config/email.yaml`, default 2) items with their brief, in the edition's
+  language, from `data/i18n/<locale>/briefs/` (English included), or with the
+  recap summary when the story has no brief; the rest are one-line headlines
+  under "Also in this theme".
 - **Feedback:** the 👍 / 👎 links sit on each item's source line (words on
   full items, icons on headline rows), so every item still feeds the
   auto-tune loop without a row of its own. They are dropped from the

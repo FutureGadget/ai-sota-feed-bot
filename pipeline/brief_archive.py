@@ -1,9 +1,11 @@
-"""Durable store of translated story briefs: ``data/i18n/<locale>/briefs/<x>.json``.
+"""Durable store of story briefs in every language: ``data/i18n/<locale>/briefs/<x>.json``.
 
-The feed's per-card store (``card_store``) is a short-lived overlay cache: it
-drops cards unseen for two weeks. Recap pages are re-rendered from data on
-every run, so the briefs they show must outlive that cache. Every brief the
-feed builder writes is also recorded here, keyed by the story's ``sid``
+The stores that write briefs are short-lived caches: the English summary
+store (``summaries``) drops entries unseen for 30 days, and each language's
+per-card store (``card_store``) drops cards unseen for two weeks. Recap pages
+and emails are re-rendered from data on every run, so the briefs they show
+must outlive those caches. Every brief either store holds is also recorded
+here (English under ``en``), keyed by the story's ``sid``
 (``story_store.story_sid``, the same id as ``/story/<sid>``). Entries are
 spread over 16 shards by the sid's first hex digit, so a run rewrites only
 the shards it touched.
@@ -23,7 +25,7 @@ except ImportError:
 
 class BriefEntry(TypedDict):
     brief: str
-    brief_source: str  # build_localized_feed.brief_source of the page text
+    brief_source: str  # hash of the text the brief was written from
     written_at: str
 
 
