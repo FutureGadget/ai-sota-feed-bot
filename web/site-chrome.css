@@ -1016,18 +1016,29 @@ code, kbd, samp, pre {
 }
 
 @media (max-width: 640px) {
-  /* The brand never shrinks. When brand and actions do not fit on one line
-     the actions wrap to a row of their own, and space-between starts a lone
-     item at the left edge, so "LLM Digest" is never cut short. */
+  /* One row in every language. The actions never shrink; the brand takes
+     what is left. Its name wraps onto a second line, which the fixed height
+     clips, when it does not fit whole, so the name is shown complete or not
+     at all and the mark (with the link's aria-label) stays. */
   .site-bar {
+    flex-wrap: nowrap;
     margin-left: 0;
     margin-right: 0;
     gap: 0.5rem;
   }
 
   .site-brand {
-    flex: none;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    min-width: 44px;
+    height: 44px;
+    overflow: hidden;
     font-size: 1rem;
+  }
+
+  .site-brand > * {
+    margin-block: 12px;
   }
 
   .site-bar-actions {
@@ -1097,20 +1108,25 @@ code, kbd, samp, pre {
 
 @media (max-width: 480px) {
   .site-bar-actions {
-    gap: 0.3rem;
+    gap: 0.25rem;
   }
 
   .site-bar-actions > button,
   .site-bar-actions > a,
   .site-bar-actions > .site-language-menu > summary {
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
+    padding-right: 0.45rem;
+    padding-left: 0.45rem;
+  }
+
+  .site-bar-actions > .site-theme-toggle {
+    width: 40px;
+    min-width: 40px;
   }
 
   /* The language menu shrinks to its globe; the summary's aria-label still
      names the current language. */
   .site-bar-actions > .site-language-menu > summary {
-    width: 44px;
+    width: 40px;
     padding-right: 0;
     padding-left: 0;
     font-size: 1rem;
@@ -1125,6 +1141,14 @@ code, kbd, samp, pre {
      the top of the page. */
   .site-bar.site-bar-fixed .site-bar-language-action {
     display: none;
+  }
+}
+
+/* Below 360px the longest labels do not fit beside even the bare mark: the
+   actions take a row of their own rather than overflow. */
+@media (max-width: 359px) {
+  .site-bar {
+    flex-wrap: wrap;
   }
 }
 

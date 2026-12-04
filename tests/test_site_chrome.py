@@ -120,15 +120,20 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn("const refreshFixedSpacer", js)
         self.assertIn('window.addEventListener("resize", refreshFixedSpacer', js)
 
-        # On phones the brand never shrinks: actions that do not fit wrap to a
-        # row of their own instead of cutting "LLM Digest" to "L...".
+        # On phones the bar is one row in every language ("Подписаться" once
+        # pushed the actions to a second row). The brand gives up its name,
+        # whole, when it does not fit: the name wraps to a clipped second line
+        # instead of being cut to "L...".
         phone = next(
             block.split("\n}\n", 1)[0]
             for block in css.split("@media (max-width: 640px) {")[1:]
             if "  .site-brand {" in block.split("\n}\n", 1)[0]
         )
+        bar = phone.split("  .site-bar {", 1)[1].split("}", 1)[0]
+        self.assertIn("flex-wrap: nowrap;", bar)
         brand = phone.split("  .site-brand {", 1)[1].split("}", 1)[0]
-        self.assertIn("flex: none;", brand)
+        for rule in ("flex: 0 1 auto;", "flex-wrap: wrap;", "min-width: 44px;", "height: 44px;", "overflow: hidden;"):
+            self.assertIn(rule, brand)
         self.assertNotIn("text-overflow: ellipsis", phone)
         # The language menu shrinks to its globe, and the scrolled bar leaves it
         # in the header so it stays one row.
