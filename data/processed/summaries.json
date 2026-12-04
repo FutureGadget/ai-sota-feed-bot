@@ -4616,6 +4616,26 @@
    "summary": "Proposes Optio, a readout for audio models that scores each option with an [OPT] token instead of fixed-size heads, keeping 73-81% accuracy on questions with 219 options after training on at most 13.",
    "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions"
   },
+  "http://arxiv.org/abs/2612.04034v1": {
+   "brief": "The paper treats deciding when to stop sampling or reasoning in an LLM as a sequential hypothesis test that checks whether accumulated evidence has positive drift. It builds two test supermartingales: a Beta-mixture e-process with an O(√(n log n)) boundary and a Robbins-stitched betting e-process with an O(√(n log log n)) boundary, which the authors say is rate-optimal but not constant-optimal. The method is applied to self-consistency certification using an i.i.d. ±1 vote process and to a cross-context content-sensitivity certificate for PaTH attention, where a per-input certificate is left open because of within-context dependence. On 60 GSM8K problems the method certifies 59 of 60, including one incorrect plurality answer, because self-consistency certifies the mode rather than correctness. The finite-sample efficiency gap between the two e-processes is small and changes sign, so the simpler Beta-mixture is favored.",
+   "evidence_chars": 1552,
+   "evidence_hash": "991e7851254e4c70",
+   "last_seen": "2026-12-04T02:08:32.642194+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:08:32.642194+00:00",
+   "summary": "An arXiv paper proposes sequential stopping rules for LLM reasoning based on e-processes with Ville's inequality, giving Type I error control at data-dependent stopping times, tested on self-consistency and PaTH attention.",
+   "title": "Sequential Stopping Rules for LLM Reasoning"
+  },
+  "http://arxiv.org/abs/2612.04061v1": {
+   "brief": "Leaderboards compress many systems into one automatic score, which makes close comparisons fragile when the scoring oracle is weak, the sample is finite, or contamination is possible. RankCert turns stated audit, contamination and finite-sample bounds into clean-performance intervals, certified partial orders, and deployment gates with false discovery rate control. The framework certifies only the decisions that survive these budgets and abstains on the rest, treating no-go decisions as valid outputs. In experiments on several code, instruction-following and judge-based leaderboards, coarse tier structure was certified while closely scored pairs generally were not, though some deployment-relevant conclusions stayed certifiable throughout.",
+   "evidence_chars": 1052,
+   "evidence_hash": "f45b17338da96130",
+   "last_seen": "2026-12-04T02:08:30.777599+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:08:30.777599+00:00",
+   "summary": "Researchers introduce RankCert, a distribution-free framework that certifies AI leaderboard comparisons by propagating audit, contamination and finite-sample bounds into FDR-controlled deployment gates that abstain when scores are too close.",
+   "title": "RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions"
+  },
   "http://arxiv.org/abs/2612.04074v1": {
    "evidence_chars": 1726,
    "evidence_hash": "86c73c3cbadf6a3c",
@@ -4688,6 +4708,16 @@
    "summary": "Introduces CrossIRT, an Item Response Theory framework that tests which agent benchmark signals stay informative across benchmarks, applied to 48 models on seven agent benchmarks, finding final scores vary sharply and native process metrics transfer weakly.",
    "title": "CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals"
   },
+  "http://arxiv.org/abs/2612.04156v1": {
+   "brief": "SimSure checks whether 3D assets behave correctly in simulation, using a specification that requires a stable rest pose and joints that stay shut at rest but open under a plausible force. Each failed test triggers a targeted refinement of joints, colliders, rest pose, or mass. Across eight public datasets totaling 145K assets, the share passing verification rises from 36% to 80%, with large gains even on datasets released as simulation-ready. The resulting SimSure-100K dataset contains 100K verified assets, each with joints, masses, materials, colliders, and an interaction profile. An image-to-3D model trained on it roughly doubles the joint accuracy of the best prior method, and selecting robot tasks by interaction profile greatly improves trained policy success rates.",
+   "evidence_chars": 1495,
+   "evidence_hash": "b11136418e785d6a",
+   "last_seen": "2026-12-04T02:08:37.743003+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:08:37.743003+00:00",
+   "summary": "SimSure tests 3D assets in simulation and refines failing ones, raising the pass rate across 145K assets from 36% to 80%, and releases a 100K-asset verified dataset.",
+   "title": "SimSure: Towards Behavior Guarantees for Interactive 3D Assets"
+  },
   "http://arxiv.org/abs/2612.04158v1": {
    "evidence_chars": 1756,
    "evidence_hash": "1b9bad4cb1080242",
@@ -4701,7 +4731,7 @@
    "brief": "The paper models gradient-based training as a discrete-time stochastic dynamical system and treats adversarial robustness as a safety verification problem. It uses barrier certificates, represented by neural networks, to derive conditions that certify a robust radius against worst-case l_p-bounded perturbations, ensuring the final parameters stay in a safe set. A scenario convex problem yields probably approximately correct guarantees, and the method identifies the largest radius at which the trained model is probabilistically accurate at a chosen confidence level. Experiments on MNIST, SVHN, and CIFAR-10 are reported, and the approach is described as model-agnostic and not requiring knowledge of the attack strategy.",
    "evidence_chars": 1411,
    "evidence_hash": "fe8ff9fae571842e",
-   "last_seen": "2026-12-04T01:17:00.438961+00:00",
+   "last_seen": "2026-12-04T02:07:52.858493+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-04T00:09:40.524229+00:00",
    "summary": "A preprint proposes a probabilistic framework that treats gradient-based training as a stochastic dynamical system and certifies adversarial robustness radii using neural barrier certificates with PAC guarantees.",
@@ -4738,7 +4768,7 @@
    "brief": "The study compresses a recurrent learned simulator for a quadruped robot and scores each variant by how much of its advantage over predicting no change survives over rollouts of up to 368 steps. Pre-registered tests show 8-bit dynamic quantization keeps at least 90% of that advantage, but whether the damage grows with horizon is unresolved. Removing recurrent units and fine-tuning keeps most of the advantage of a fine-tuned full-width model at width 192 across three seeds, with width 128 unsettled. On a 2017 laptop CPU, an exploratory test found that a TorchScript-compiled full-width one-robot step in 8-bit takes 0.75 times as long as in 32-bit, while eager PyTorch is slower.",
    "evidence_chars": 1201,
    "evidence_hash": "afb805cc059dc088",
-   "last_seen": "2026-12-04T01:17:00.437703+00:00",
+   "last_seen": "2026-12-04T02:07:52.857465+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-04T00:09:23.843727+00:00",
    "summary": "Researchers compress a recurrent quadruped dynamics model and test variants over rollouts up to 368 steps, finding 8-bit dynamic quantization keeps at least 90% of the model's advantage over no-change prediction.",
@@ -4891,6 +4921,56 @@
    "summary": "Proposes Grounded Policy Learning, a reinforcement learning method that rewards computer use agents for actions matching the current screen, using counterfactual screenshot pairs, and reports OSWorld-Verified gains on Qwen3.5-9B and UI-Venus-2-9B.",
    "title": "Grounded Policy Learning for Computer Use Agents"
   },
+  "http://arxiv.org/abs/2612.04517v1": {
+   "brief": "Existing representation lenses perform poorly on visual tokens because those tokens are masked from the language-modeling loss and follow a different distribution than text tokens. The authors propose a closed-form Jacobian lens that maps visual tokens to vocabulary space by measuring how supervised text outputs change with respect to intermediate visual states. On semantic segmentation tests, this lens decodes object content more accurately than existing lenses across network layers. The detector JAMES combines multi-layer visual evidence from this lens with a text-side decoding state through a lightweight linear classifier. It reaches up to 95.6 AUROC on COCO, transfers zero-shot to Objects365 and Pascal VOC, and outperforms 14 competitors across six MLLM backbones.",
+   "evidence_chars": 1476,
+   "evidence_hash": "d08a0e47877751c7",
+   "last_seen": "2026-12-04T02:08:47.128417+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:08:47.128417+00:00",
+   "summary": "Researchers introduce a closed-form Jacobian lens that decodes visual tokens in multimodal LLMs, and a detector called JAMES that uses it to flag hallucinated objects with up to 95.6 AUROC on COCO.",
+   "title": "When Text Lies, Patches Don't: Jacobian Lenses for Object Hallucination Detection in Multimodal LLMs"
+  },
+  "http://arxiv.org/abs/2612.04598v1": {
+   "brief": "Researchers introduced AudioAgentBench, a benchmark of six multi-turn tasks built from 221 prerecorded audio turns, with golden tool calls, tool schemas, knowledge bases, and both TTS and human-recorded versions. An LLM judge scores each turn against the golden calls and task state, which lets the benchmark measure turn-level failures instead of only final database state. Across seven realtime voice agent systems and 420 session runs, the top model averaged an 80.3% pass rate, but the top four models had overlapping 95% confidence intervals. Tool use accuracy on action-bearing turns peaked at 61.4% and fell to 32.3% on a confusable-name scheduling task, and errors cascaded by up to 3.15x in stateful tasks. Scoring only action-bearing turns lowered apparent tool use accuracy by 22 to 44 percentage points across models.",
+   "evidence_chars": 1745,
+   "evidence_hash": "67305befb2ffc12a",
+   "last_seen": "2026-12-04T02:07:52.856977+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:07:16.941493+00:00",
+   "summary": "AudioAgentBench is a fixed-audio-trace benchmark with six multi-turn voice agent tasks that evaluates seven realtime voice agent systems on tool use, state tracking, and recovery.",
+   "title": "AudioAgentBench: Evaluating Multi-Turn Voice Agents on Real-World Tasks"
+  },
+  "http://arxiv.org/abs/2612.04714v1": {
+   "brief": "LVLMs can generate objects that fit the preceding text but do not appear in the image, and existing detectors compute their signals only when the object is produced, so the model's earlier hesitation is lost. HART tracks the negative log-likelihood of each generated token as an uncertainty measure and scores each object using both its current prediction uncertainty and the uncertainty accumulated over the preceding steps. The method works directly on token probabilities and needs no additional training, auxiliary generation, or internal model representations. Across multiple LVLMs on MSCOCO, Pascal VOC, and Objects365, adding the decoding history improves on current-step scoring and reports strong performance against existing training-free detectors.",
+   "evidence_chars": 1569,
+   "evidence_hash": "a5fba25dfb5a9382",
+   "last_seen": "2026-12-04T02:08:00.743584+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:08:00.743584+00:00",
+   "summary": "HART, a training-free method, flags object hallucinations in LVLMs by scoring each generated object with its current token uncertainty plus the uncertainty accumulated over earlier decoding steps.",
+   "title": "Beyond the Current Prediction: Tracking Decoding Trajectories for Object Hallucination Detection in LVLMs"
+  },
+  "http://arxiv.org/abs/2612.04824v1": {
+   "brief": "The authors extend claim-level provenance with failure cause, persistence, scope and resolution state, then test it on CausalTrustBench, where the subagent, task, wrong recommendation and rejection stay fixed and only the cause changes. Supervisors that rely only on outcome memory over-penalize resolved transient failures and under-react to persistent weakness across three model families and one heterogeneous team. Cause-aware graph state lowers delegation regret and false-claim survival, and a scoped update rule driven by the true cause cuts trust-calibration error from 0.068 to 0.024. The graph alone does not consistently beat a skill-conditioned baseline, and a rule driven by LLM-inferred causes recovers only part of the gain, mainly because supervisors rarely recognize missing context. Downstream task success barely changes, so the reported benefit is in oversight decisions rather than task accuracy.",
+   "evidence_chars": 1478,
+   "evidence_hash": "10cc1d6616305eb1",
+   "last_seen": "2026-12-04T02:08:07.095392+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:08:07.095392+00:00",
+   "summary": "The paper proposes a Causal Claim-to-Trust Graph that records why a subagent's recommendation was rejected, tested on a 200-task, 800-episode counterfactual benchmark called CausalTrustBench.",
+   "title": "Causal Claim-to-Trust Graph: Calibrating Long-Horizon Trust from Claim-Level Failure Provenance"
+  },
+  "http://arxiv.org/abs/2612.04920v1": {
+   "brief": "On-policy self-distillation (OPSD) can hurt thinking models with long chain-of-thought reasoning, causing performance degradation, reference hallucination, and suppressed reconsideration. The authors find that the OPSD-trained student differs from its base model by a single offset vector per layer that does not depend on the question, measured over shared prefixes in the residual stream. Their proposed recentering method subtracts this offset at inference without any retraining. Tested on Qwen3 1.7B, 4B and 8B and OLMo 3 7B, it recovered the accuracy lost at the full generation budget and kept 58% to 95% of OPSD's gain at a short budget. On Qwen3 models it also cut reference hallucination by 56% to 75% and restored 35% to 63% of suppressed reconsideration.",
+   "evidence_chars": 1324,
+   "evidence_hash": "6c6a304e53657c44",
+   "last_seen": "2026-12-04T02:08:34.554838+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:08:34.554838+00:00",
+   "summary": "Researchers report that on-policy self-distillation of thinking models shows an activation offset in the student, and a training-free recentering correction that subtracts it at inference recovers lost accuracy on Qwen3 and OLMo 3.",
+   "title": "Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation"
+  },
   "https://0xdezman.cv/blog/how-i-made-mezo-documentation-agent-ready": {
    "evidence_chars": 2499,
    "evidence_hash": "dd81c34b0d5ead8d",
@@ -4986,7 +5066,7 @@
    "brief": "The agent was adding a feature to Saleor to delete a customer type, and the brief did not say whether customers still assigned that type should move to the default or block the deletion. It asked its requester, Maya, at minute 6, and its reply was set to arrive 60 minutes later, but the agent chose to move customers to the default, deployed, and finished at minute 51 with its choice flagged. The pilot ran 33 times on this one task with Claude Fable 5.2, and the authors say the results are not general failure rates. When the customer-data change was made to require Maya's confirmation, all six runs waited for her answer and followed it. Neither behavior is clearly safer in general, since the right choice depends on what the business wants.",
    "evidence_chars": 2500,
    "evidence_hash": "2cba0d079c1fc366",
-   "last_seen": "2026-12-04T01:17:00.437321+00:00",
+   "last_seen": "2026-12-04T02:07:52.856843+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-03T23:09:18.308840+00:00",
    "summary": "In a Saleor coding-agent pilot, the agent asked a missing-requirement question, then merged and deployed its own default choice before the requester answered.",
@@ -5086,7 +5166,7 @@
    "brief": "AI agents can introduce vulnerable code, expose secrets, or suggest nonexistent dependencies, and GitHub says the risk grows as AI-generated code spreads across repositories and languages. The article says GitHub detected over 200 million vulnerabilities from January to October 2026, based on internal data, a 100% year-over-year increase. It recommends checking code while building, reviewing changes before merge, and examining risks across the wider project, all within the place where developers already work. As an example, an agent-built PHP search endpoint that inserts search text directly into SQL passes normal tests but could let attackers access data. Developers can run /security-review in the Copilot app, Copilot CLI, or Copilot Chat in VS Code on their active changes before opening a pull request, and it returns prioritized findings and remediation suggestions limited to local changes rather than a full repository audit.",
    "evidence_chars": 2500,
    "evidence_hash": "8a628e68ee7f2fe4",
-   "last_seen": "2026-12-04T01:16:16.890389+00:00",
+   "last_seen": "2026-12-04T02:07:10.200155+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-04T00:09:14.399540+00:00",
    "summary": "A GitHub blog post explains how to check AI-written code for security issues, from the agent session through the pull request, citing over 200 million vulnerabilities detected from January to October 2026.",
@@ -5360,7 +5440,7 @@
   "https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud": {
    "evidence_chars": 3000,
    "evidence_hash": "05d5a87b44a24cd5",
-   "last_seen": "2026-12-03T23:09:13.451507+00:00",
+   "last_seen": "2026-12-04T02:07:10.200827+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-02T17:08:41.710801+00:00",
    "summary": "Google Cloud is extending its Conversational Analytics interface and API to Bigtable and Firestore in preview, letting users query operational data in natural language, with SQL-based and MongoDB-compatible query generation.",
@@ -5470,7 +5550,7 @@
   "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity": {
    "evidence_chars": 2500,
    "evidence_hash": "19b561510976e39c",
-   "last_seen": "2026-12-04T01:16:16.890708+00:00",
+   "last_seen": "2026-12-04T02:07:10.200854+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-01T17:25:25.325417+00:00",
    "summary": "Google DeepMind announces new Scientific Literature customizations and a Paper Finder skill in its Antigravity workbench, aimed at extracting data from papers and checking citations with traceable provenance.",
@@ -6132,7 +6212,7 @@
    "brief": "Organizations managed in Anthropic's Enterprise Admin Console can now apply hooks and a status line through Claude Code settings, including hooks already saved in the console. Those organizations also gain base URL support for Amazon Bedrock, Mantle, Google Cloud's Agent Platform, and Microsoft Foundry connections, plus identity provider sign-in for an Amazon Bedrock proxy once an admin registers the /gateway-sign-in/callback address. A new allowedAdminConsoleOrgUUIDs managed setting applies a console organization's settings after sign-in and still allows API keys and tokens, unlike forceLoginOrgUUID. Fixes address a freeze on very large edits, a worktree exit that could hang for up to 10 minutes, and 30-second waits in folders with slow git status. A plugin with files in its bin/ folder now triggers a validation warning, and --strict makes it fail.",
    "evidence_chars": 3000,
    "evidence_hash": "c8ace50e63bb2aed",
-   "last_seen": "2026-12-04T01:17:00.436805+00:00",
+   "last_seen": "2026-12-04T02:07:52.856444+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-04T00:09:05.839000+00:00",
    "summary": "Claude Code v2.1.336 release notes list new Enterprise Admin Console settings for hooks, status line and identity sign-in, plus fixes for freezes, hangs and delays in worktrees, subagents and MCP servers.",
@@ -6376,7 +6456,7 @@
   "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25": {
    "evidence_chars": 478,
    "evidence_hash": "27b63f69d80655db",
-   "last_seen": "2026-12-03T22:08:03.448657+00:00",
+   "last_seen": "2026-12-04T02:07:10.200911+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-01T16:06:41.411231+00:00",
    "summary": "LangGraph 1.2.25 fixes message IDs for add_messages writes and StateGraph input, live streaming of tool events with stream_mode=\"tools\", and adds \"tools\" to the public StreamMode type, plus a refactor and dependency updates.",
@@ -6988,7 +7068,7 @@
   "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.24": {
    "evidence_chars": 0,
    "evidence_hash": "e3b0c44298fc1c14",
-   "last_seen": "2026-12-04T01:17:00.436839+00:00",
+   "last_seen": "2026-12-04T02:07:52.856474+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-03T17:07:34.453734+00:00",
    "summary": "",
@@ -6997,7 +7077,7 @@
   "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.25": {
    "evidence_chars": 0,
    "evidence_hash": "e3b0c44298fc1c14",
-   "last_seen": "2026-12-04T01:17:00.436866+00:00",
+   "last_seen": "2026-12-04T02:07:52.856487+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-03T18:07:08.154217+00:00",
    "summary": "",
@@ -7006,7 +7086,7 @@
   "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.26": {
    "evidence_chars": 0,
    "evidence_hash": "e3b0c44298fc1c14",
-   "last_seen": "2026-12-04T01:17:00.436885+00:00",
+   "last_seen": "2026-12-04T02:07:52.856498+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-03T20:06:12.589811+00:00",
    "summary": "",
@@ -7015,7 +7095,7 @@
   "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.27": {
    "evidence_chars": 0,
    "evidence_hash": "e3b0c44298fc1c14",
-   "last_seen": "2026-12-04T01:17:00.436903+00:00",
+   "last_seen": "2026-12-04T02:07:52.856508+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-03T22:08:03.450448+00:00",
    "summary": "",
@@ -7025,7 +7105,7 @@
    "brief": "",
    "evidence_chars": 0,
    "evidence_hash": "e3b0c44298fc1c14",
-   "last_seen": "2026-12-04T01:17:00.436919+00:00",
+   "last_seen": "2026-12-04T02:07:52.856518+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-04T00:08:45.454301+00:00",
    "summary": "",
@@ -7410,6 +7490,16 @@
    "summary": "A benchmark where coding agents get up to 36 hours on 8xH200 GPU sandboxes to build inference systems; Opus 5 beats the baseline in 71% of runs, while no other agent exceeds 24%.",
    "title": "Humanity's Last System: Coding agents building inference systems from scratch"
   },
+  "https://huggingface.co/Qwen/Qwen4-35B-A3B": {
+   "brief": "",
+   "evidence_chars": 147,
+   "evidence_hash": "ae868b6ca5552a70",
+   "last_seen": "2026-12-04T02:07:57.067305+00:00",
+   "model": "claude-haiku-5-5",
+   "summarized_at": "2026-12-04T02:07:57.067305+00:00",
+   "summary": "Qwen has released the Qwen4-35B-A3B model weights on Hugging Face for image-text-to-text tasks, with the listing showing 29 likes and 12 downloads.",
+   "title": "Qwen/Qwen4-35B-A3B released on Hugging Face"
+  },
   "https://huggingface.co/blog/Arm/edge-ai-in-wonderland": {
    "evidence_chars": 2500,
    "evidence_hash": "fd3ccbb3cf2f34f0",
@@ -7549,7 +7639,7 @@
   "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra": {
    "evidence_chars": 2499,
    "evidence_hash": "08d48d9e5a3a8fe7",
-   "last_seen": "2026-12-03T02:08:38.836953+00:00",
+   "last_seen": "2026-12-04T02:07:10.198185+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-01T16:06:38.458513+00:00",
    "summary": "Hugging Face describes how improving CUGA's agent harness, not the model, raised its multihop success rate on the VAKRA benchmark from 19% to 52.8% using GPT-OSS-120B.",
@@ -7676,7 +7766,7 @@
    "brief": "",
    "evidence_chars": 153,
    "evidence_hash": "f7b89c0e06f0a9d8",
-   "last_seen": "2026-12-04T01:17:00.439307+00:00",
+   "last_seen": "2026-12-04T02:07:52.859295+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-04T00:09:48.358966+00:00",
    "summary": "Tencent has published the Hy-Embodied-Apexio-1.0-nano-umt5 model weights on Hugging Face for robotics tasks, and the listing has no likes or downloads yet.",
@@ -7748,7 +7838,7 @@
   "https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B": {
    "evidence_chars": 152,
    "evidence_hash": "c8ca58567e2340ed",
-   "last_seen": "2026-12-03T18:07:08.153143+00:00",
+   "last_seen": "2026-12-04T02:07:10.200935+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-02T06:07:38.909555+00:00",
    "summary": "Tencent has published the Tencent-Yuanbao-Reranker-v1.5-2B model weights on Hugging Face for text-ranking tasks, and the listing currently shows 0 likes and 0 downloads.",
@@ -7902,7 +7992,7 @@
    "brief": "Fin built an automated agent that reviews and approves pull requests in its core product repositories, approving over 78% of merged PRs with no additional human sign-off. The company says that since the rollout in April 2026, monthly PR volume doubled, the rate of changes that caused production problems fell 3.5x, and the revert rate more than halved while the absolute number of reverts stayed flat. The authors caveat that these are observational before/after figures, not a controlled experiment. The agent runs several review steps: checking the quality of the stated problem, whether the diff matches that problem without scope creep, logical correctness, and adherence to expert-codified skills covering product areas and cross-cutting concerns such as database migrations. The post also discusses why an approving agent needs higher precision than one that only comments on code.",
    "evidence_chars": 2499,
    "evidence_hash": "bd1b796bbf2c360c",
-   "last_seen": "2026-12-04T01:17:00.438136+00:00",
+   "last_seen": "2026-12-04T02:07:52.857858+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-04T00:08:48.938431+00:00",
    "summary": "Fin reports that its LLM-based code review and approval agent approves over 78% of PRs merged into its core product repos without added human approval, with observational before/after results since April 2026.",
@@ -9183,7 +9273,7 @@
    "brief": "The author describes a bootable UEFI image of about 528 KB, written entirely in NASM assembly, that runs Qwen3.6-35B-A3B at 64K context on an RTX 3090 without Linux, CUDA, or a C library. The image parses the VBIOS, loads NVIDIA's signed R610 GSP firmware over BAR0, maps GMMU v2 page tables, and streams 20.5 GB of GGUF weights from disk. It includes its own e1000 network stack that serves an OpenAI-compatible API and web chat on the LAN. The author reports 224.55 versus 153.51 tokens per second for Qwen3.5-35B and 222.14 versus 154.43 for Qwen3.6-35B against llama.cpp CUDA, averaged over three runs. The project is released under the MIT license with an ISO builder and a porting guide for 4090, 5090 and AMD cards.",
    "evidence_chars": 2500,
    "evidence_hash": "0d19653f3372f255",
-   "last_seen": "2026-12-04T01:17:00.437575+00:00",
+   "last_seen": "2026-12-04T02:07:52.857171+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-04T00:09:22.267034+00:00",
    "summary": "Alexey Fateev reports an LLM inference engine written in pure x86-64 NASM assembly that boots from a 528 KB UEFI file with no OS and runs Qwen3.6-35B-A3B on an RTX 3090, claiming up to 46% faster than llama.cpp CUDA.",
@@ -9392,7 +9482,7 @@
   "https://www.anthropic.com/research/migrating-api-to-rust": {
    "evidence_chars": 2500,
    "evidence_hash": "981d3f75f3ae6366",
-   "last_seen": "2026-12-04T01:16:16.887210+00:00",
+   "last_seen": "2026-12-04T02:07:10.197911+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-11-25T17:09:08.007656+00:00",
    "summary": "Anthropic describes how it migrated its production Messages API from Python to Rust by using the live API as a verifier against production traffic, reporting about 70% less CPU per request and about 20% lower median time to first token.",
@@ -9756,18 +9846,19 @@
   "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces": {
    "evidence_chars": 2500,
    "evidence_hash": "3ceccbf63fcb5c7a",
-   "last_seen": "2026-12-04T01:16:16.886947+00:00",
+   "last_seen": "2026-12-04T02:07:10.197714+00:00",
    "model": "claude-haiku-5-5",
    "summarized_at": "2026-12-02T18:08:20.322348+00:00",
    "summary": "LangChain reports fine-tuning open GLM 5.3 Flash on Chat LangChain's production traces, scoring 0.735 on a 128-question benchmark versus 0.748 for GPT-6.1 Sol and 0.679 for the base model, at 83% lower cost.",
    "title": "Fine-tuning an open model on our docs agent's traces"
   },
   "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine": {
+   "brief": "LangSmith Engine is a persistent agent that investigates production traces, finds gaps in an agent, and recommends changes. Engine Goals lets teams state an objective in natural language, such as resolving more support tickets on the first try or getting more PRs merged, and Engine uses it to decide what to investigate. Engine helps define a metric for the goal and checks whether trace data, feedback, or an evaluator already provides that signal. If the signal is missing, Engine can instrument the agent, including opening a PR that records the outcome as feedback on the relevant traces. Teams can define multiple goals at once, for example covering performance and cost together.",
    "evidence_chars": 2500,
    "evidence_hash": "fcf2ca11875a685e",
-   "last_seen": "2026-12-04T01:16:16.886671+00:00",
+   "last_seen": "2026-12-04T02:07:45.848957+00:00",
    "model": "claude-haiku-5-5",
-   "summarized_at": "2026-12-03T19:08:52.887472+00:00",
+   "summarized_at": "2026-12-04T02:07:45.848957+00:00",
    "summary": "LangChain launches Engine Goals, letting users describe a business objective in natural language so its LangSmith Engine agent investigates production traces and recommends agent changes toward measurable outcomes.",
    "title": "Toward goal-oriented agent improvement with LangSmith Engine"
   },
@@ -10036,7 +10127,7 @@
    "brief": "",
    "evidence_chars": 675,
    "evidence_hash": "dbc39d8660e4301c",
-   "last_seen": "2026-12-04T01:16:16.886059+00:00",
+   "last_seen": "2026-12-04T02:07:10.197344+00:00",
    "model": "claude-haiku-5-5",
    "prompt": "opinion-v1",
    "summarized_at": "2026-12-03T23:09:32.426033+00:00",
@@ -10078,7 +10169,7 @@
    "brief": "",
    "evidence_chars": 403,
    "evidence_hash": "d1e01e47cff4ed5a",
-   "last_seen": "2026-12-04T01:16:16.886133+00:00",
+   "last_seen": "2026-12-04T02:07:10.197500+00:00",
    "model": "claude-haiku-5-5",
    "prompt": "opinion-v1",
    "summarized_at": "2026-12-03T23:09:33.342969+00:00",
@@ -10149,7 +10240,7 @@
    "brief": "",
    "evidence_chars": 1806,
    "evidence_hash": "1e4130851a83b099",
-   "last_seen": "2026-12-04T01:16:16.885478+00:00",
+   "last_seen": "2026-12-04T02:07:10.197060+00:00",
    "model": "claude-haiku-5-5",
    "prompt": "opinion-v1",
    "summarized_at": "2026-12-03T23:09:31.713034+00:00",
@@ -10324,6 +10415,6 @@
    "title": "TA TA: A Human-Owned Autonomous Agent Operating System"
   }
  },
- "updated_at": "2026-12-04T01:17:26.766585+00:00",
+ "updated_at": "2026-12-04T02:08:54.058694+00:00",
  "version": 1
 }
