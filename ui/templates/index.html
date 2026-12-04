@@ -1163,6 +1163,10 @@
     .controls-bar select { display: inline-block; flex-shrink: 0; width: auto; border: 0; border-bottom: 2px solid transparent;
       border-radius: var(--radius-control); background: transparent; font-size: 0.82rem;
       color: var(--muted); min-height: 44px; padding: .55rem 0.8rem; margin: 0; cursor: pointer; }
+    /* A native select is as wide as its longest option ("30 дней" left
+       "24 ч" a wide gap). Size it to the option it shows from the first paint;
+       fitSelectToChoice does the same where field-sizing is unsupported. */
+    .controls-bar select { field-sizing: content; }
     /* Search lives with the filters it acts on; the input it reveals sits
        directly below this bar. */
     .controls-bar #searchToggle { flex-shrink: 0; min-height: 44px; min-width: 44px;
@@ -2545,9 +2549,12 @@
     }
 
     // A native select is as wide as its longest option. Size the bar's selects
-    // to the option they show, so the whole bar fits one phone row.
+    // to the option they show, so the whole bar fits one phone row. CSS
+    // field-sizing does it before any script runs where the browser has it.
     let selectMeasure;
+    const SELECTS_SIZE_TO_CONTENT = typeof CSS !== 'undefined' && CSS.supports?.('field-sizing', 'content');
     function fitSelectToChoice(select) {
+      if (SELECTS_SIZE_TO_CONTENT) return;
       const style = getComputedStyle(select);
       selectMeasure = selectMeasure || document.createElement('canvas').getContext('2d');
       selectMeasure.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
