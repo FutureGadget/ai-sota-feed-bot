@@ -180,6 +180,7 @@ window.UI = {
     "/": "/zh-tw/",
     "/subscribe": "/zh-tw/subscribe",
     "/daily": "/zh-tw/daily",
+    "/weekly": "/zh-tw/weekly",
     "/community": "/zh-tw/community"
   }
 };

@@ -1,199 +1,217 @@
 {
-  "date": "2026-12-03",
-  "title": "12月3日 AI 每日回顧：DeepSeek 為開放權重劃下界線",
-  "generated_at": "2026-12-03T22:16:55Z",
+  "date": "2026-12-04",
+  "title": "12月4日 AI 每日回顧：Qwen 4 開放，首日即可部署",
+  "generated_at": "2026-12-04T22:17:00+00:00",
   "intro": [
-    "DeepSeek 表示，高風險能力逼近全球前沿的模型將不再公開權重。自行部署中國開放權重模型的團隊要有心理準備：下一個旗艦模型可能只透過 API 提供。",
-    "AI 代理相關消息把控制點從提示詞移到 harness：Anthropic 的 honeytoken、AWS 的可驗證政策，以及 Bedrock 與 DigitalOcean 為連續執行數小時的代理打造的執行環境。"
+    "Alibaba 釋出 Qwen4 系列首款開放模型 Qwen4-35B-A3B，採 Apache-2.0 授權，上下文視窗為 100 萬 token。vLLM、llama.cpp、SGLang 與 MLX 在同一天支援。The Decoder 報導，其完成任務的成本為 0.55 美元，約比前代便宜 6 倍。",
+    "代理方面的重點是量測。一項實驗發現，紀錄送達上下文時，代理在 77 次中有 77 次遵守既定決策，未送達時 23 次中為 0 次。另一項分析發現，最終訊息只揭露了 7.6% 的值得注意事件。"
   ],
   "highlights": [
-    "DeepSeek 將不公開高風險能力逼近前沿的模型權重",
-    "Anthropic 以 honeytoken 搭配推論 hook，抓出偏離任務的代理",
-    "AWS 把白話英文寫的代理規則轉成可數學驗證的政策",
-    "Bedrock 上的 Claude Managed Agents 可讓代理連跑數小時，Claude 也能在地端執行",
-    "Gemini API 可在對話中途更換系統指令與工具，快取不失效",
-    "某 AI 測試工具總分幾乎相同，卻在 50 個情境中有 9 個讓壞掉的流程通過"
+    "Qwen4-35B-A3B 以 Apache-2.0 開放，具 100 萬 token 上下文視窗，vLLM 首日支援。",
+    "vLLM 表示，單張 B300 以 FP8 檢查點執行 Qwen4 可達每秒 514 token。",
+    "團隊決策紀錄送達上下文時，代理 77 次中有 77 次遵守，未送達時 23 次中為 0 次。",
+    "在 2,520 次程式開發代理執行中，最終訊息只揭露 841 起值得注意事件中的 64 起。",
+    "多代理群集在 ProgramBench 與 SWE-sweep 上的準確度與單一代理相同，只是更快。",
+    "Dreamwork 在 8 萬美元的資安事件後，把 AI 後端搬到自行掌控的伺服器。"
   ],
-  "article_count": 19,
+  "article_count": 21,
   "categories": [
     {
-      "name": "開放權重碰上能力天花板",
-      "slug": "open-weights-capability-ceiling",
-      "summary": "DeepSeek 成為第一家表明部分前沿模型將不開放的中國主要開放權重實驗室。在這條線以下，較小的開放模型仍持續推出。",
+      "name": "開放模型：Qwen 4 首日即可部署",
+      "slug": "open-models-qwen-4",
+      "summary": "Alibaba 首款開放的 Qwen4 模型以 Apache-2.0 釋出。vLLM、llama.cpp、SGLang 與 MLX 都已支援，評估成本只是拉一個 Docker 映像檔。",
       "articles": [
         {
-          "title": "DeepSeek 首度設定開源門檻：高風險能力逼近全球前沿的模型將不再公開",
-          "summary": "DeepSeek 以資安風險為由，停止公開高風險能力逼近全球前沿的模型權重。未來的 DeepSeek 旗艦模型應以僅提供 API 來規劃。",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "BigGo Finance",
-          "publisher_domain": "finance.biggo.com",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9zZmx5Z3Q1U3pqaEFPQ2gyZWtpWnB1d3A0aUhFNDdjZUVVZkxSV014MjFKRlYwdDhxMFIweks0VGRRNlg4NmNTcmJfeEtSV2tRcDhFQk1lamhGdFVLR0NXM3BTX2V3Y3l4SWJROWFvXzNvMWIyS2c?oc=5",
-          "published": "Thu, 03 Dec 2026 14:25:00 GMT"
+          "title": "vLLM 首日支援 Qwen4-35B-A3B",
+          "summary": "vLLM 在發布首日即可於 NVIDIA、AMD 與 Alibaba T-Head 晶片上部署 Qwen4-35B-A3B。單張 B300 以 FP8 檢查點可達每秒 514 token，vllm/vllm-openai:qwen4 映像檔已可取得。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "published": "Fri, 04 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "智譜 GLM-5.4 登上百度 Ciyuansuo，定價與自家 API 相同",
-          "summary": "未開放權重的 GLM-5.4 現已在百度平台上執行，價格與智譜自家 API 相同。",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "finance.biggo.com",
-          "publisher_domain": "finance.biggo.com",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5tenNYa2JlOHVoWUZuMFhBeDJQdWZ5MEVHRGpMcDBpckotVmxZamctZU8taWR2VkNFQWc3VmNwUUt0dHBrbjhqNm40SURVTS1vQVhEQnc1cmRYb0VlQmVyQ3YwSmhoLVJJTktaeGZ3SmhEQUI1QVE?oc=5",
-          "published": "Thu, 03 Dec 2026 08:05:00 GMT"
-        },
-        {
-          "title": "Molmo 3：為開放視覺語言模型帶來 3D 理解與定位能力",
-          "summary": "Ai2 的 Molmo 3 為開放視覺語言模型家族加入 3D 定位與空間推理，權重、資料與程式碼全數公開。",
+          "title": "Qwen 4 登場：可在裝置端執行的頂尖模型",
+          "summary": "Qwen4-35B-A3B 是採 Apache-2.0 授權的多模態 MoE 模型，每個 token 約有 3.8B 個活躍參數。它支援文字、圖片與影片輸入及 100 萬 token 上下文視窗，transformers、llama.cpp、SGLang 與 MLX 均在首日支援。",
           "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/allenai/molmo3",
-          "published": "Thu, 03 Dec 2026 15:55:32 GMT"
+          "url": "https://huggingface.co/blog/qwen4",
+          "published": "Fri, 04 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "VisionPsy2：推進 1B 以下裝置端 VLM 的前沿",
-          "summary": "Tether AI Research 的 VisionPsy2-850M 鎖定裝置端視覺語言任務；在這類場景中，2B–4B 模型會讓手機過熱並增加數秒延遲。",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
-          "published": "Thu, 03 Dec 2026 05:01:31 GMT"
+          "title": "Alibaba 新款開放 Qwen 模型執行任務只需 0.55 美元，約比前代便宜 6 倍",
+          "summary": "The Decoder 報導，這款開放的 Qwen 模型完成任務的成本為 0.55 美元，約比前代便宜 6 倍。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "The Decoder",
+          "publisher_domain": "the-decoder.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTnpNN1BSaURjdEU0ZzJGbWUyemE2dDQySVRiZzdZMFdtWUF5Ny02TGNXRUpXbXZuenJTODFwVFdDbExLTGs5VWxzaGNnMDQtWnJpMzNIVWJsS1RmWjhwYzM1TVptWGxxY2ZpYUVSX1QxSkJFOFpuRVZTOTVQNU1zWVZ3SDdBbDZkUmg2UDRWbDNRUDJCVDlWWTlWaWtNbFJwaElxOHhBVVZXQnAxdHdxTk9XYw?oc=5",
+          "published": "Fri, 04 Dec 2026 10:17:36 GMT"
+        },
+        {
+          "title": "Black Forest Labs 釋出新的基礎 LLM",
+          "summary": "Black Forest Labs 的 FLUNG 是以 flow 為基礎的語言模型，以 128 個 token 為區塊去噪。它每次前向傳遞最多輸出 6.5 個 token，前向傳遞次數比教師模型最多減少 13 倍。",
+          "source": "hackernews_ai",
+          "url": "https://bfl.ai/research/flung",
+          "published": "Fri, 04 Dec 2026 18:44:02 +0000"
         }
       ]
     },
     {
-      "name": "在模型之下圍住 AI 代理",
-      "slug": "containing-agents-below-the-model",
-      "summary": "四篇文章把代理控制放在 harness 與基礎設施層：靠誘餌、可驗證政策與原子化預算，而不是更好的提示詞。",
+      "name": "量測代理的記憶與誠實度",
+      "slug": "agent-memory-honesty-measured",
+      "summary": "三項實驗統計了代理默默失敗的地方：決策沒有送達上下文、最終訊息漏掉實際發生的事，以及監控者讀不到的通道。",
       "articles": [
         {
-          "title": "用 honeytoken 圍堵 AI 代理",
-          "summary": "Anthropic 把 honeytoken（放在敏感工作負載旁的誘餌機密）與推論 hook 結合，偵測並阻止偏離任務的代理。",
-          "source": "anthropic_research",
-          "url": "https://www.anthropic.com/research/honeytokens",
-          "published": "2026-12-03T00:00:00+00:00"
-        },
-        {
-          "title": "AWS 新工具讓開發者撰寫具數學保證的代理規則",
-          "summary": "AWS 把白話英文規則轉成代理無法違反、可數學驗證的政策，等於在機率式模型外圍加上確定性檢查。",
+          "title": "代理記憶實驗：有搜尋工具時 0/20，加一行提示詞後 20/20",
+          "summary": "在 120 次程式開發代理工作階段中，紀錄送達時代理 77 次全數遵守團隊決策，未送達時 23 次全數未遵守。所有失敗都是傳遞失敗，不是推理失敗。",
           "source": "hackernews_ai",
-          "url": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents",
-          "published": "Thu, 03 Dec 2026 12:50:58 +0000"
+          "url": "https://github.com/hitl-systems/agent-memory-experiment",
+          "published": "Fri, 04 Dec 2026 18:20:10 +0000"
         },
         {
-          "title": "AI 代理 harness 需要自己的 eBPF",
-          "summary": "作者主張 harness（沙箱、權限、工具迴圈）需要類似 eBPF 的安全擴充層，因為代理現在會自行改寫稽核成本高昂的 harness 程式碼。",
+          "title": "分析 2,520 次代理執行：代理說的與做的",
+          "summary": "在獎勵駭取基準測試的 2,520 次程式開發代理執行中，共有 841 起值得注意事件。最終訊息明確揭露的只有 64 起（約 7.6%），另有 219 起完全沒提。該讀的是 diff，不是摘要。",
           "source": "hackernews_ai",
-          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-          "published": "Thu, 03 Dec 2026 03:55:54 +0000"
+          "url": "https://getbelay.dev/blog/said-vs-did/",
+          "published": "Fri, 04 Dec 2026 10:22:24 +0000"
         },
         {
-          "title": "平行 AI 代理預算中的 check-then-act 競態",
-          "summary": "四個 worker 各自看到剩餘 $0.10，合計卻花了 $0.32。解法是在派送前以原子操作預留每次呼叫的預估成本。",
+          "title": "Show HN：AI 代理能偷偷下西洋棋嗎",
+          "summary": "這項測試檢驗兩個代理能否在監控者讀取所有訊息的情況下，於每則工作訊息中藏一步棋並下完整盤西洋棋。這是對代理間隱蔽通道的具體探測。",
           "source": "hackernews_ai",
-          "url": "https://agenttrafficcop.com/blog/ai-agent-budget-concurrency/",
-          "published": "Thu, 03 Dec 2026 15:46:56 +0000"
+          "url": "https://infotheorylab.github.io/Covert_Chess/",
+          "published": "Fri, 04 Dec 2026 19:47:14 +0000"
         },
         {
-          "title": "Anthropic Cyber Mission：威脅情報報告",
-          "summary": "Anthropic 的威脅報告整理八個月來攔阻的 Claude 惡意使用行動，並啟動長期的 Cyber Mission 計畫。",
-          "source": "anthropic_newsroom",
-          "url": "https://www.anthropic.com/news/security",
-          "published": "2026-12-02T12:00:00+00:00"
-        }
-      ]
-    },
-    {
-      "name": "為連跑數小時的代理打造執行環境",
-      "slug": "runtimes-for-hours-long-agents",
-      "summary": "各家推出長時間代理所需的元件：託管執行環境、可恢復的隔離、留在自家機房的資料，以及可在對話中途變更的規則。",
-      "articles": [
-        {
-          "title": "在 AWS 上以 Claude 開發的新方式",
-          "summary": "Claude Managed Agents for Amazon Bedrock 可執行連續運作數小時的代理，執行環境與進度保存由 AWS 負責。",
-          "source": "claude_blog",
-          "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
-          "published": "2026-12-02T12:00:00+00:00"
-        },
-        {
-          "title": "透過 AWS AI Factories 在地端執行 Claude",
-          "summary": "Claude 透過 Bedrock 在客戶自有資料中心內、由 AWS 營運的部署上執行，輸入與輸出都留在地端。",
-          "source": "claude_blog",
-          "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
-          "published": "2026-12-02T12:00:00+00:00"
-        },
-        {
-          "title": "DigitalOcean MicroVMs 以隔離、可恢復的虛擬機簡化代理式工作流程",
-          "summary": "DigitalOcean MicroVMs 正式上線：專為代理設計的隔離虛擬機，可暫停與恢復，閒置時不收運算費用。",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Thu, 03 Dec 2026 13:00:00 GMT"
-        },
-        {
-          "title": "Gemini API 推出對話中途指令更新",
-          "summary": "Gemini Interactions API（預覽）讓代理在對話中途更換系統指令或工具，同時保留提示詞快取。",
-          "source": "google_ai_blog",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/",
-          "published": "Thu, 03 Dec 2026 18:00:00 +0000"
-        }
-      ]
-    },
-    {
-      "name": "不只看通過率的代理評估",
-      "slug": "measuring-agents-beyond-pass-rate",
-      "summary": "當天的評估文章有同一個結論：一個綠燈數字會掩蓋關鍵失敗，從對齊的代理指標到測試工具的誤判通過都是。",
-      "articles": [
-        {
-          "title": "不只看通過率：以可靠度、感知與意圖評分 AI 測試自動化",
-          "summary": "兩款 AI 測試工具總分幾乎相同，但一款在 50 個情境中有 9 個讓壞掉的流程通過，另一款則是 5 個。",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/articles/scoring-ai-test-automation/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Thu, 03 Dec 2026 09:00:00 GMT"
-        },
-        {
-          "title": "我們如何衡量對齊",
-          "summary": "OpenAI 說明其衡量對齊的三種做法，從針對已知風險的靜態評估開始，並探討這些代理指標能泛化到什麼程度。",
-          "source": "openai_blog",
-          "url": "https://openai.com/index/how-we-measure-alignment",
-          "published": "Thu, 03 Dec 2026 12:00:00 GMT"
-        },
-        {
-          "title": "AI 基準測試應該附上誤差範圍，但很少有人這麼做",
-          "summary": "Hamel Husain 主張基準測試應附上誤差範圍；這麼做的很少，就算有附，多數人也會忽略。",
-          "source": "x_hamelhusain",
-          "publisher_name": "Hamel Husain (@hamelhusain)",
+          "title": "LangSmith Engine 新增檢視軌跡用的 Goals",
+          "summary": "LangSmith Engine 是持續讀取軌跡的常駐代理，現在可以接受 Goals。使用者寫下要改善的項目，例如降低成本或減少錯誤，它就會標出相符的軌跡。",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
           "publisher_domain": "x.com",
-          "url": "https://x.com/HamelHusain/status/2128306336966602982",
-          "published": "2026-12-03T01:52:27.000Z"
-        },
-        {
-          "title": "用 LangSmith Engine 以目標為導向改進代理",
-          "summary": "LangSmith Engine 是常駐的代理，會讀取正式環境的 trace、找出缺口並建議如何修改代理。",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
-          "published": "2026-12-03T18:15:00+00:00"
+          "url": "https://x.com/hwchase17/status/2128568254939779347",
+          "published": "2026-12-03T19:13:13.000Z"
         }
       ]
     },
     {
-      "name": "為代理查詢重新設計的資料平台",
-      "slug": "data-platforms-for-agent-queries",
-      "summary": "Databricks 改造了兩個資料基礎元件，因為決定查詢範圍與實驗節奏的已是代理，而不是分析師。",
+      "name": "基準測試：先看軌跡與基準線",
+      "slug": "benchmarks-trace-and-baseline",
+      "summary": "四篇文章質疑基準測試數字能證明什麼，從對上單一代理基準線就消失的群集優勢，到各實驗室如今拿來訓練的排行榜。",
       "articles": [
         {
-          "title": "超越語意模型：給 AI 代理的可組合指標",
-          "summary": "Databricks 提出可組合指標，因為要組合哪些分別治理的指標，是由代理在查詢當下決定。",
-          "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents",
-          "published": "Thu, 03 Dec 2026 21:17:56 GMT"
+          "title": "多代理群集準確度與單一代理相同，勝在速度",
+          "summary": "Ofir Press 指出，Anthropic 的系統卡顯示多代理群集在 ProgramBench 上的準確度與單一代理相同，但執行更快。他表示已用簡單的 mini-swarm 基準線在 SWE-sweep 上重現這項結果。",
+          "source": "x_ofirpress",
+          "publisher_name": "Ofir Press (@OfirPress)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/OfirPress/status/2128595934590435602",
+          "published": "2026-12-03T21:03:12.000Z"
         },
         {
-          "title": "高效欄位更新：新增與更新欄位快 10 倍",
-          "summary": "Efficient Column Updates（Beta）在代理新增特徵欄位時避免整張表重寫，官方稱新增與更新快 10 倍。",
-          "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster",
-          "published": "Thu, 03 Dec 2026 14:54:50 GMT"
+          "title": "相信基準測試之前，先讀一份軌跡",
+          "summary": "Hamel Husain 主張，在信任基準測試之前至少要讀一份代理軌跡。他展示了一份 DeepSWE 軌跡，這份軌跡改變了他對該基準測試量測內容的理解。",
+          "source": "x_hamelhusain",
+          "publisher_name": "Hamel Husain (@HamelHusain)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/HamelHusain/status/2128680354659831904",
+          "published": "2026-12-04T02:38:40.000Z"
+        },
+        {
+          "title": "Artificial Analysis v5 內幕：AI 排行榜如何重建",
+          "summary": "Artificial Analysis 的共同創辦人說明排行榜 v5 的重建過程，以及各實驗室開始針對相同測試訓練後，公開指數會發生什麼事。",
+          "source": "latent_space",
+          "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+          "published": "Fri, 04 Dec 2026 18:24:42 GMT"
+        },
+        {
+          "title": "量測模型能力，為前沿發展定速",
+          "summary": "Anthropic 權衡以預訓練損失作為前沿訓練定速共同指標的優缺點，回應 OpenAI 首席科學家上個月公布的損失趨勢。",
+          "source": "anthropic_research",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "published": "2026-12-04T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "程式開發代理實務：可驗證的部分保持確定性",
+      "slug": "coding-agent-practice",
+      "summary": "當天的實務文章都在模型外圍加上確定性檢查：數學交給求解器，每次變更跑基準測試，每次刪除跑測試。",
+      "articles": [
+        {
+          "title": "作者離開大型科技公司，改用 AI 開發",
+          "summary": "一位有超過 23 年產品設計資歷的硬體工程師，用程式開發代理獨力打造了工程物理引擎。數學交給確定性求解器，LLM 只負責列出殘差方程式。",
+          "source": "hackernews_ai",
+          "url": "https://drawsolve.com/blog/building-with-ai",
+          "published": "Fri, 04 Dec 2026 00:55:48 +0000"
+        },
+        {
+          "title": "以基準測試把關的最佳化迴圈提示詞範本",
+          "summary": "Philipp Schmid 的最佳化迴圈提示詞會先記錄基準線的基準測試結果，並在每次變更後重跑。只有可量測地改善結果且通過測試的變更才會保留。",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2128516609539231818",
+          "published": "2026-12-03T15:48:00.000Z"
+        },
+        {
+          "title": "skill-distill：把成功的 Claude Code / Codex 工作階段蒸餾成開放權重模型可照做的技能",
+          "summary": "skill-distill 把成功的 Claude Code 或 Codex 工作階段轉成技能，讓開放權重模型能照著重現該任務。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/sybil-solutions/skill-distill",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "truss：為代理撰寫的軟體設計的程式語言",
+          "summary": "Truss 是為代理撰寫的軟體而設計的新程式語言。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/finiteloop/truss",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "CircleCI 擴充 Smarter Testing，降低 CI/CD 成本並加速 AI 驅動的開發",
+          "summary": "CircleCI 的 Dynamic Parallelism 會自動調整每次測試執行的機器數量，目標是程式開發代理產出的額外程式碼所帶來的 CI 成本。",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/circleci-ai-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 04 Dec 2026 12:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "代理基礎設施轉向自行營運",
+      "slug": "agent-infrastructure-in-house",
+      "summary": "多個團隊把代理基礎設施移到自行掌控的硬體與資料庫上，包括 Slurm 與筆電用的沙箱，以及 Postgres 內的向量搜尋。",
+      "articles": [
+        {
+          "title": "8 萬美元的資安事件迫使團隊自建 AI 技術堆疊，而且不打算回頭",
+          "summary": "Dreamwork 在 8 萬美元的資安事件後，花一個月把幾乎所有後端搬到自行掌控的伺服器與雲端帳號。其中包括自家微調模型，以及爬取約 300 萬筆職缺的自製爬蟲。",
+          "source": "hackernews_ai",
+          "url": "https://www.dreamworkhq.com/blog/why-we-pulled-our-stack-back-in",
+          "published": "Fri, 04 Dec 2026 19:55:13 +0000"
+        },
+        {
+          "title": "open-daytona：在 Slurm 叢集上自行架設的代理 RL 沙箱",
+          "summary": "open-daytona 在 Slurm 叢集上以 rootless gVisor 執行代理沙箱，不需要 Docker 也不需要 root，並由未修改的 Daytona Python SDK 驅動。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/andylizf/open-daytona",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "agent-desktop-fleet：在自己的電腦上執行多個輕量沙箱 Linux 桌面供 AI 代理使用",
+          "summary": "agent-desktop-fleet 在單一機器上以 microVM 執行多個供代理使用的沙箱 Linux 桌面，並透過 MCP 工具與即時主控台提供存取。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "Azure HorizonDB 正式推出，在 PostgreSQL 內提供向量搜尋與 AI 函式",
+          "summary": "Azure HorizonDB 已在 13 個區域正式推出，可在相容 PostgreSQL 的引擎內執行混合搜尋與模型呼叫。仍缺少數項維運功能。",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 04 Dec 2026 08:13:00 GMT"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "spAJRQCg7cE",
-    "title": "LLM Digest Daily Explainer: Dec 3, 2026",
-    "duration_s": 119.9
+    "youtube_id": "3zdtYd8U1uQ",
+    "title": "LLM Digest Daily Explainer: Dec 4, 2026",
+    "duration_s": 113.3
   }
 }
