@@ -56,8 +56,9 @@ dates, 1px lines, 8px controls, and a dark mode designed alongside light.
 - `web/site-chrome.css` owns the palette tokens (`--bg`, `--card`, `--border`,
   `--line-strong`, `--separator` (inline "·" separators), `--accent`, `--muted`, `--fg`, `--signal`, `--warm`, the
   editorial washes such as `--brief-wash`) for light and dark, plus the type
-  tokens `--font-display`, `--font-serif`, `--font-sans` (all Geist) and
-  `--font-mono` (Geist Mono). The fonts are self-hosted in `web/fonts/` (SIL
+  tokens `--font-display`, `--font-serif`, `--font-sans` (all Geist),
+  `--font-mono` (Geist Mono, for data and labels) and `--font-code` (Geist
+  Mono, for code), set per script profile (below). The fonts are self-hosted in `web/fonts/` (SIL
   OFL) and staged by `scripts/build_site.py`. Every page already loads it.
 - Every page preloads both woff2 files before `site-chrome.css`, and each
   stack names a metric-matched local face next ("Geist Fallback" on Arial,
@@ -76,19 +77,45 @@ dates, 1px lines, 8px controls, and a dark mode designed alongside light.
   kickers, left-border callouts, square controls. Use sentence-case labels,
   Geist Mono only for data, and Basecoat components.
 
-### Korean pages (2026-11-19)
+### Script profiles (2026-12-05)
 
-- Geist has no Hangul. Every type token names Korean fallbacks (Pretendard,
-  Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic) before `system-ui`, and
-  `--font-mono` names them before `monospace`, so Hangul inside a mono label
-  renders in a sans face, not a wide CJK monospace.
-- `html[lang="ko"] body` sets `word-break: keep-all`: Korean wraps between
-  words, never inside one.
-- Korean headings use near-zero tracking (`-0.01em`); the recap hero title
-  drops to `clamp(2rem, 4.6vw, 3.3rem)` with 1.2 line height, and Korean body
-  copy runs 1.7–1.8 line height (`RECAP_READABLE_CSS`, `community.THREAD_CSS`).
-- Labels that are mono on English pages (kickers, dates, contents chips,
-  counts) switch to sans on Korean pages.
+Type adapts to the writing system through one set of tokens per profile in
+`web/site-chrome.css`. The nearest `lang` attribute picks the profile, so a
+language name in the language menu also renders in its own script's face.
+
+| Profile | Languages | Sans stack after Geist | `--tight` | `--lead` | `--lead-floor` | `--display-scale` (phone) |
+|---|---|---|---|---|---|---|
+| default | en, ru | none named: the OS picks by `lang` | 1 | 0 | 0 | 1 (ru 0.94) |
+| ko | ko | Pretendard, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic | 0.3 | 0.2 | 1.25 | 0.86 (0.69) |
+| zh | zh-tw | PingFang TC, Noto Sans TC, Microsoft JhengHei | 0 | 0.2 | 1.25 | 0.8 (0.69) |
+
+- Pages consume the numeric tokens, never a language selector. Negative
+  tracking is `calc(-0.02em * var(--tight, 1))`, body leading is
+  `calc(1.5 + var(--lead, 0))`, display leading (display rules and any value
+  under 1) is `max(0.94, var(--lead-floor, 0))`, and display sizes (28px and
+  up, or a clamp whose maximum is) are `calc(<size> * var(--display-scale, 1))`.
+  Each token is the identity on the default profile, so English tracking and
+  leading never move. Phone is 640px and under.
+- The default stack names no CJK family. Naming Korean faces first drew 96%
+  of zh-tw Han text in Apple SD Gothic Neo.
+- `--font-mono` is the data and label token. On ko and zh it is
+  `"Geist Digits", var(--font-sans)`: "Geist Digits" is Geist Mono limited by
+  `unicode-range` to digits and numeric punctuation, so numbers stay tabular
+  while Hangul, Han, Latin words and spaces render in the sans face.
+  `--font-code` is real Geist Mono in every profile, for `code`, `pre`, `kbd`
+  and `samp`.
+- Korean wraps between words (`html:lang(ko) body { word-break: keep-all }`).
+  Korean and Chinese follow strict CJK line rules (`line-break: strict`).
+  Chinese has no spaces, so `site-chrome.js` marks word boundaries in zh
+  headings with `<wbr>` (`Intl.Segmenter`) and `.cjk-words` keeps the words
+  whole. Russian headings hyphenate (`hyphens: auto`).
+- Headings use `text-wrap: balance`, paragraphs and list items
+  `text-wrap: pretty`.
+- The size scale bottoms out at 12px (`.75rem`). Body text is 15-16px.
+- `tests/test_site_chrome.py` (`ScriptProfileTest`, `TypeScaleTest`) enforces
+  the stacks, the identity defaults, token ownership, and, over every page
+  source, no text under 12px and no negative tracking, unitless leading or
+  display size that bypasses its token.
 - Localized recap pages take every chrome string from
   `render_static_pages.RECAP_COPY[locale]`; a new label needs both `en` and
   `ko` (`tests/test_readability.py`).

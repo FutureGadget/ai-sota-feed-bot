@@ -139,11 +139,11 @@
   :where(html:not([data-ui-base="none"])) h5,
   :where(html:not([data-ui-base="none"])) h6 {
     font-weight: 600;
-    line-height: 1.25;
+    line-height: calc(1.25 + var(--lead, 0));
     overflow-wrap: break-word;
   }
-  :where(html:not([data-ui-base="none"])) h1 { font-size: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem); margin: 2.5rem 0 1.5rem; }
-  :where(html:not([data-ui-base="none"])) h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem); margin: 2rem 0 1.25rem; }
+  :where(html:not([data-ui-base="none"])) h1 { font-size: calc(clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem) * var(--display-scale, 1)); margin: 2.5rem 0 1.5rem; }
+  :where(html:not([data-ui-base="none"])) h2 { font-size: calc(clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem) * var(--display-scale, 1)); margin: 2rem 0 1.25rem; }
   :where(html:not([data-ui-base="none"])) h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); margin: 1.5rem 0 1rem; }
   :where(html:not([data-ui-base="none"])) h4 { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); margin: 1.25rem 0 0.75rem; }
   :where(html:not([data-ui-base="none"])) h5 { font-size: 1.125rem; margin: 1rem 0 0.5rem; }
@@ -158,7 +158,7 @@
   :where(html:not([data-ui-base="none"])) li { margin-bottom: 0.25rem; }
   :where(html:not([data-ui-base="none"])) strong,
   :where(html:not([data-ui-base="none"])) b { font-weight: 600; }
-  :where(html:not([data-ui-base="none"])) small { font-size: 0.875rem; }
+  :where(html:not([data-ui-base="none"])) small { font-size: .9375rem; }
   :where(html:not([data-ui-base="none"])) img,
   :where(html:not([data-ui-base="none"])) svg,
   :where(html:not([data-ui-base="none"])) video,
@@ -171,7 +171,7 @@
   :where(html:not([data-ui-base="none"])) code,
   :where(html:not([data-ui-base="none"])) kbd,
   :where(html:not([data-ui-base="none"])) samp {
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 0.875em;
   }
   :where(html:not([data-ui-base="none"])) kbd {
@@ -186,7 +186,7 @@
     overflow-x: auto;
     border-radius: 8px;
     background: var(--card);
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
   }
   :where(html:not([data-ui-base="none"])) blockquote {
     margin: 1rem 0;
@@ -200,7 +200,7 @@
   :where(html:not([data-ui-base="none"])) :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   :where(html:not([data-ui-base="none"])) :disabled,
   :where(html:not([data-ui-base="none"])) [aria-disabled="true"] { cursor: not-allowed; opacity: 0.55; }
-  :where(html:not([data-ui-base="none"])) dialog { line-height: 1.5; }
+  :where(html:not([data-ui-base="none"])) dialog { line-height: calc(1.5 + var(--lead, 0)); }
   :where(html:not([data-ui-base="none"])) dialog::backdrop { background: color-mix(in srgb, #05070b 55%, transparent); }
 
   /* Buttons: a bare <button> is a quiet bordered control; pages restyle it. */
@@ -218,9 +218,9 @@
     background: var(--card);
     color: var(--fg);
     font: inherit;
-    font-size: 0.875rem;
+    font-size: .9375rem;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: calc(1.5 + var(--lead, 0));
     white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.12s, border-color 0.12s, color 0.12s;
@@ -230,7 +230,7 @@
   }
 
   /* Form fields. */
-  :where(html:not([data-ui-base="none"])) label { display: block; font-size: 0.875rem; font-weight: 500; }
+  :where(html:not([data-ui-base="none"])) label { display: block; font-size: .9375rem; font-weight: 500; }
   :where(html:not([data-ui-base="none"])) label:has(input:where([type="checkbox"], [type="radio"])) {
     display: inline-flex;
     align-items: center;
@@ -246,8 +246,8 @@
     background: var(--bg);
     color: var(--fg);
     font: inherit;
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: .9375rem;
+    line-height: calc(1.5 + var(--lead, 0));
   }
   :where(html:not([data-ui-base="none"])) :where(input, textarea, select)::placeholder { color: var(--muted); }
   :where(html:not([data-ui-base="none"])) :where(input:not([type="checkbox"], [type="radio"]), textarea, select):focus {
@@ -266,7 +266,7 @@
   :where(html:not([data-ui-base="none"])) input:where([type="checkbox"], [type="radio"]) { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0; }
 
   /* Tables. */
-  :where(html:not([data-ui-base="none"])) table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  :where(html:not([data-ui-base="none"])) table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
   :where(html:not([data-ui-base="none"])) thead { border-bottom: 1px solid var(--border); }
   :where(html:not([data-ui-base="none"])) tfoot { border-top: 1px solid var(--border); }
   :where(html:not([data-ui-base="none"])) th,
@@ -315,7 +315,7 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--bg);
-    font-size: 0.875rem;
+    font-size: .9375rem;
   }
   :where(html:not([data-ui-base="none"])) [aria-busy="true"] { cursor: progress; }
   :where(html:not([data-ui-base="none"])) [aria-busy="true"]::before {
@@ -344,10 +344,10 @@
    in utility classes on the markup. */
 @layer components {
   .kicker {
-    @apply font-mono text-[0.67rem] leading-normal font-bold tracking-[0.13em] text-brand uppercase;
+    @apply font-mono text-[0.75rem] leading-normal font-bold tracking-[0.13em] text-brand uppercase;
   }
   .message {
-    @apply mt-3 text-sm text-ink-muted;
+    @apply mt-3 text-sm leading-[calc(20/14_+_var(--lead,0))] text-ink-muted;
   }
   .message[data-state="ok"] {
     @apply font-semibold text-brand;
@@ -366,7 +366,7 @@
   }
   /* Two-option segmented control built from real radio inputs. */
   .segmented {
-    @apply inline-grid grid-cols-2 gap-0.5 rounded-[9px] bg-card p-[3px] text-[0.85rem] ring-1 ring-border ring-inset;
+    @apply inline-grid grid-cols-2 gap-0.5 rounded-[9px] bg-card p-[3px] text-[0.875rem] ring-1 ring-border ring-inset;
   }
   .segmented label {
     @apply relative cursor-pointer;

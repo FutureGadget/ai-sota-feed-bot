@@ -26,10 +26,10 @@
   <link rel="alternate" type="application/rss+xml" title="{{t:meta.rssTitle}}" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-readable" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261205-icons" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-readable" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -74,7 +74,7 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261205-icons"></script>
+  <script defer src="/site-chrome.js?v=20261205-readable"></script>
   <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
@@ -87,7 +87,7 @@
        identity layer); it fully defines the light/dark vars. */
     body {
       margin: 0;
-      line-height: 1.5;
+      line-height: calc(1.5 + var(--lead, 0));
       overflow-x: clip;
       background: var(--bg);
       color: var(--fg);
@@ -127,11 +127,11 @@
     .topbar h1 {
       margin: 0;
       font-size: 1.5rem;
-      line-height: 1.2;
+      line-height: calc(1.2 + var(--lead, 0));
       overflow-wrap: anywhere;
     }
     .h1-sub {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 400;
       color: var(--muted);
     }
@@ -143,7 +143,7 @@
     }
     .topbar-actions button,
     .topbar-actions select {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.3rem 0.5rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -152,7 +152,7 @@
     }
     #meta {
       margin: 0.35rem 0 0;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .controls-bar {
@@ -180,7 +180,7 @@
       display: inline-block;
       flex-shrink: 0;
       width: auto;
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.3rem 0.5rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -192,7 +192,7 @@
       margin-top: 2rem;
       padding-top: 0.9rem;
       border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
       text-align: center;
     }
@@ -218,8 +218,8 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 10px;
       background: color-mix(in srgb, var(--accent) 9%, var(--card));
-      font-size: 0.9rem;
-      line-height: 1.45;
+      font-size: .9375rem;
+      line-height: calc(1.45 + var(--lead, 0));
     }
     .resume-pill {
       position: fixed;
@@ -237,8 +237,8 @@
       border-radius: 999px;
       background: color-mix(in srgb, var(--accent) 9%, var(--card));
       color: var(--fg);
-      font-size: 0.9rem;
-      line-height: 1.3;
+      font-size: .9375rem;
+      line-height: calc(1.3 + var(--lead, 0));
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
     .resume-pill button {
@@ -281,7 +281,7 @@
       color: var(--fg);
     }
     .sections button {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.35rem 0.7rem;
       border: 1px solid var(--border, #e5e5e5);
       border-radius: 999px;
@@ -302,7 +302,7 @@
        stays readable on the active pill via the inherit override below. */
     .sections button .tab-count {
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: .8125rem;
     }
     .sections button.active .tab-count {
       color: inherit;
@@ -353,7 +353,7 @@
       padding-bottom: 0.55rem;
     }
     article.release-row h3 {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       margin-bottom: 0.15rem;
     }
     article.release-row .why {
@@ -368,7 +368,7 @@
     article.release-row .card-meta,
     article.release-row .card-meta .src,
     article.release-row .card-meta .badge {
-      font-size: 0.78rem;
+      font-size: .8125rem;
     }
     .card-main {
       display: flex;
@@ -382,7 +382,7 @@
     article h3 {
       margin: 0 0 0.3rem;
       font-size: 1.08rem;
-      line-height: 1.35;
+      line-height: calc(1.35 + var(--lead, 0));
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -422,12 +422,12 @@
       flex-shrink: 0;
     }
     .card-top .src {
-      font-size: 0.84rem;
+      font-size: .875rem;
       font-weight: 600;
       overflow-wrap: anywhere;
     }
     .card-top .badge {
-      font-size: 0.75rem;
+      font-size: .8125rem;
       padding: 0.08rem 0.45rem;
     }
     .badge {
@@ -436,7 +436,7 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 999px;
       padding: 0.18rem 0.55rem;
-      font-size: 0.86rem;
+      font-size: .875rem;
       font-weight: 500;
       color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card));
@@ -591,7 +591,7 @@
       overflow: hidden;
       background: color-mix(in srgb, var(--accent) 15%, var(--bg));
       color: var(--accent);
-      font-size: 0.92rem;
+      font-size: .9375rem;
       font-weight: 600;
       pointer-events: none;
     }
@@ -628,7 +628,7 @@
       padding: 0.5rem 0.7rem;
       border: 1px dashed var(--border);
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
       background: color-mix(in srgb, var(--muted) 6%, var(--card));
     }
@@ -637,7 +637,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--fg);
-      font-size: 0.82rem;
+      font-size: .875rem;
       padding: 0.12rem 0.6rem;
       cursor: pointer;
     }
@@ -665,7 +665,7 @@
       background: var(--fg);
       color: var(--bg);
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-      font-size: 0.88rem;
+      font-size: .9375rem;
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
@@ -682,7 +682,7 @@
       font-weight: 700;
       text-decoration: underline;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: .9375rem;
       padding: 0.1rem 0.2rem;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -699,7 +699,7 @@
       margin-top: 0.6rem;
     }
     .fb-label {
-      font-size: 0.82rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .fb-label:empty {
@@ -716,7 +716,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: .875rem;
       padding: 0.18rem 0.6rem;
       cursor: pointer;
       opacity: 0.65;
@@ -748,7 +748,7 @@
     .why {
       margin: 0.35rem 0 0;
       font-size: 1rem;
-      line-height: 1.55;
+      line-height: calc(1.55 + var(--lead, 0));
       overflow-wrap: anywhere;
       word-break: break-word;
       /* Publisher summaries can run 5-6 lines on mobile; clamp so the first
@@ -760,8 +760,8 @@
     }
     .matters {
       margin: 0.45rem 0 0;
-      font-size: 0.95rem;
-      line-height: 1.5;
+      font-size: 1rem;
+      line-height: calc(1.5 + var(--lead, 0));
       color: var(--muted);
       border-left: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
       padding-left: 0.55rem;
@@ -770,15 +770,15 @@
     }
     .ranked-why {
       margin: 0.45rem 0 0;
-      font-size: 0.78rem;
-      line-height: 1.45;
+      font-size: .8125rem;
+      line-height: calc(1.45 + var(--lead, 0));
       color: var(--muted);
       font-family: var(--font-mono);
       overflow-wrap: anywhere;
     }
     .also {
       margin: 0.35rem 0 0;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .also a {
@@ -788,7 +788,7 @@
     .when {
       align-self: center;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: .875rem;
       white-space: nowrap;
     }
     .saved-tools {
@@ -798,7 +798,7 @@
       flex-wrap: wrap;
     }
     .saved-tools button {
-      font-size: 0.86rem;
+      font-size: .875rem;
       padding: 0.3rem 0.6rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -822,7 +822,7 @@
       gap: 0.45rem;
     }
     .catchup-sub {
-      font-size: 0.88rem;
+      font-size: .9375rem;
       color: var(--muted);
     }
     .catchup-toggle {
@@ -830,7 +830,7 @@
       background: transparent;
       color: var(--accent);
       font: inherit;
-      font-size: 0.82rem;
+      font-size: .875rem;
       border-radius: 999px;
       padding: 0.08rem 0.55rem;
       cursor: pointer;
@@ -843,7 +843,7 @@
       background: transparent;
       color: var(--accent);
       font: inherit;
-      font-size: 0.82rem;
+      font-size: .875rem;
       border-radius: 999px;
       padding: 0.08rem 0.55rem;
       cursor: pointer;
@@ -876,7 +876,7 @@
     }
     .catchup li {
       margin-top: 0.3rem;
-      font-size: 0.95rem;
+      font-size: 1rem;
       overflow-wrap: anywhere;
     }
     .catchup li a {
@@ -890,13 +890,13 @@
       color: var(--muted);
     }
     .catchup li .badge {
-      font-size: 0.75rem;
+      font-size: .8125rem;
       padding: 0.05rem 0.4rem;
       vertical-align: 0.08em;
     }
     .catchup-more {
       margin: 0.55rem 0 0;
-      font-size: 0.88rem;
+      font-size: .9375rem;
     }
     .catchup-more a {
       text-decoration: none;
@@ -920,7 +920,7 @@
     .editor-desk-kicker {
       color: var(--accent);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: .8125rem;
       font-weight: 700;
       letter-spacing: 0;
       text-transform: none;
@@ -931,8 +931,8 @@
     .editor-desk-copy {
       margin: 0.4rem 0 0;
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.48;
+      font-size: .9375rem;
+      line-height: calc(1.48 + var(--lead, 0));
     }
     .editor-desk-actions {
       display: flex;
@@ -951,7 +951,7 @@
       border-radius: 999px;
       background: transparent;
       color: inherit;
-      font-size: 0.86rem;
+      font-size: .875rem;
       text-decoration: none;
       cursor: pointer;
     }
@@ -981,7 +981,7 @@
       padding: 0.65rem 0.9rem;
     }
     .onboard-head {
-      font-size: 0.92rem;
+      font-size: .9375rem;
     }
     .onboard-head span {
       color: var(--muted);
@@ -995,7 +995,7 @@
     }
     .onboard-chips button,
     .onboard-chips a[role="button"] {
-      font-size: 0.88rem;
+      font-size: .9375rem;
       padding: 0.28rem 0.65rem;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -1049,7 +1049,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--fg);
-      font-size: 0.82rem;
+      font-size: .875rem;
       cursor: pointer;
     }
     .state button:hover {
@@ -1084,7 +1084,7 @@
       border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       border-radius: 999px;
       color: var(--accent);
-      font-size: 0.88rem;
+      font-size: .9375rem;
       font-weight: 600;
       text-decoration: none;
     }
@@ -1107,10 +1107,10 @@
       border-radius: 10px;
       background: var(--card);
     }
-    .seed-item h3 { margin: 0.15rem 0 0.35rem; font-size: 1rem; line-height: 1.35; }
-    .seed-item p { margin: 0; font-size: 0.9rem; }
-    .seed-item .seed-meta { margin: 0 0 0.1rem; font-size: 0.78rem; color: var(--muted); }
-    .seed-more { font-size: 0.9rem; }
+    .seed-item h3 { margin: 0.15rem 0 0.35rem; font-size: 1rem; line-height: calc(1.35 + var(--lead, 0)); }
+    .seed-item p { margin: 0; font-size: .9375rem; }
+    .seed-item .seed-meta { margin: 0 0 0.1rem; font-size: .8125rem; color: var(--muted); }
+    .seed-more { font-size: .9375rem; }
     input, button, a[role="button"] {
       font-size: 16px;
     }
@@ -1135,15 +1135,15 @@
     body { font-family:var(--font-sans); }
     main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
     .topbar h1 { font-family:var(--font-display);
-      font-size:1.7rem; letter-spacing:-.025em; }
+      font-size:1.7rem; letter-spacing:calc(-.025em * var(--tight, 1)); }
     .topbar-actions button, .topbar-actions select {
       border-radius:3px; background:transparent; min-height:40px; }
     .feed-hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(15rem,.65fr);
       gap:1.5rem 2.5rem; align-items:end; margin:2rem 0 1.45rem; }
     .feed-title { margin:0; font-family:var(--font-display);
-      font-size:clamp(2.8rem,7vw,4.7rem); font-weight:700; letter-spacing:-.048em; line-height:.92; }
+      font-size:calc(clamp(2.8rem,7vw,4.7rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.048em * var(--tight, 1)); line-height:max(.92, var(--lead-floor, 0)); }
     #meta { margin:.75rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:1.55; }
+      font-size:.8125rem; line-height:calc(1.55 + var(--lead, 0)); }
     /* On a screen too narrow for one row, the range picker and search wrap
        together under the views instead of overlapping them. */
     .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -1153,7 +1153,7 @@
     .sections { flex: 1 0 auto; gap: 0; margin-top: 0; padding: 0; border: 0; }
     .sections button { min-height:44px; padding:.55rem .8rem; border:0;
       border-bottom:2px solid transparent; border-radius: var(--radius-control); color:var(--muted);
-      font-size:.82rem; }
+      font-size:.875rem; }
     .sections button:hover { color:var(--accent); border-color:transparent; }
     .sections button.active { background:transparent; border-bottom-color:var(--accent);
       color:var(--fg); font-weight:700; }
@@ -1161,7 +1161,7 @@
     /* The tabs' vertical box (padding and transparent underline), so the
        selects' labels share the tabs' baseline. */
     .controls-bar select { display: inline-block; flex-shrink: 0; width: auto; border: 0; border-bottom: 2px solid transparent;
-      border-radius: var(--radius-control); background: transparent; font-size: 0.82rem;
+      border-radius: var(--radius-control); background: transparent; font-size: .875rem;
       color: var(--muted); min-height: 44px; padding: .55rem 0.8rem; margin: 0; cursor: pointer; }
     /* A native select is as wide as its longest option ("30 дней" left
        "24 ч" a wide gap). Size it to the option it shows from the first paint;
@@ -1171,14 +1171,14 @@
        directly below this bar. */
     .controls-bar #searchToggle { flex-shrink: 0; min-height: 44px; min-width: 44px;
       padding: 0 0.55rem; border: 0; border-left: 1px solid var(--border); border-radius: var(--radius-control);
-      background: transparent; color: var(--muted); font-size: 0.9rem; line-height: 1; cursor: pointer; }
+      background: transparent; color: var(--muted); font-size: .9375rem; line-height: 1; cursor: pointer; }
     .controls-bar #searchToggle:hover { color: var(--accent); }
     .controls-bar #searchToggle[aria-expanded="true"] { background: var(--feed-wash); }
     .searchbar { margin-top:.8rem; border-radius:3px; background:transparent; }
     .selected-labels { padding:.55rem 0; margin:0; border-bottom:1px solid var(--border); }
     .selected-labels .badge { border:0; border-radius: var(--radius-control); padding:.2rem .45rem;
       background:var(--feed-wash); font-family:var(--font-mono);
-      font-size:.75rem; }
+      font-size:.8125rem; }
     .trust-banner { margin:.75rem 0 0; padding:.65rem 0; border:0;
       border-bottom:1px solid var(--border); border-radius: var(--radius-control); background:transparent; }
     .trust-banner[hidden] { display:none !important; }
@@ -1196,7 +1196,7 @@
     #list > article:first-of-type { border-top:1px solid var(--border); }
     #list > article.big-story { border-left:0; }
     #list > article.big-story::after { content:"multi-source"; position:absolute; right:0; top:1.12rem;
-      font-family:var(--font-mono); font-size: 0.78rem;
+      font-family:var(--font-mono); font-size: .8125rem;
       letter-spacing: 0; text-transform: none; color:var(--alert); }
     .rank-no { position:absolute; left:0; top:1rem; width:2.25rem;
       font-family:var(--font-display); font-size:1.65rem;
@@ -1204,11 +1204,11 @@
     .card-top { margin:0 0 .4rem; padding-right:5.5rem; gap:.5rem; }
     .card-meta { gap:.45rem .7rem; }
     .card-top .src, .when { font-family:var(--font-mono);
-      font-size:.75rem; font-weight:500; color:var(--muted); }
+      font-size:.8125rem; font-weight:500; color:var(--muted); }
     .card-top .src { color:var(--fg); font-weight:700; letter-spacing:.04em; }
     .card-top .badge, .badge { border:0; border-radius: var(--radius-control); padding:.05rem 0;
       background:transparent; font-family:var(--font-mono);
-      font-size:.75rem; }
+      font-size:.8125rem; }
     /* Storyline badge is the one tappable control inside .card-meta: give it
        a real 44px-tall hit box (WCAG 2.5.8 AAA / iOS HIG), not a halo, so the
        whole pill - including its meta-row line height - is the target. */
@@ -1216,18 +1216,18 @@
       display:inline-flex; align-items:center; min-height:44px; }
     .card-main { gap:1rem; }
     article h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.28rem; line-height:1.22; }
+      font-size:1.28rem; line-height:calc(1.22 + var(--lead, 0)); }
     article h3 a { font-weight:650; }
-    .why { max-width:45rem; margin:.3rem 0 0; font-size:.93rem; line-height:1.56; }
+    .why { max-width:45rem; margin:.3rem 0 0; font-size:.9375rem; line-height:calc(1.56 + var(--lead, 0)); }
     .matters { max-width:45rem; margin:.7rem 0 0; padding:.65rem .8rem;
       border: 1px solid var(--border); background:var(--feed-wash);
-      color:var(--feed-ink); font-size:.84rem; line-height:1.5; border-radius: 12px; }
-    .ranked-why { max-width:45rem; margin:.3rem 0 0; font-size:.78rem; }
-    .also { font-family:var(--font-mono); font-size:.75rem; }
+      color:var(--feed-ink); font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); border-radius: 12px; }
+    .ranked-why { max-width:45rem; margin:.3rem 0 0; font-size:.8125rem; }
+    .also { font-family:var(--font-mono); font-size:.8125rem; }
     .fb-row { margin-top:.7rem; padding-top:.6rem; border-top:1px solid color-mix(in srgb,var(--border) 65%,transparent); }
-    .fb-label { font-size:.75rem; }
+    .fb-label { font-size:.8125rem; }
     .fb-btn { border:0; border-bottom:1px solid var(--border); border-radius: var(--radius-control);
-      padding:.15rem .35rem; font-size:.75rem; }
+      padding:.15rem .35rem; font-size:.8125rem; }
     .catchup, .onboard { border:0; border: 1px solid var(--border); border-radius: 12px;
       background:var(--feed-wash); color:var(--feed-ink); }
     .catchup { margin-bottom:.8rem; padding:.75rem .9rem; }
@@ -1248,7 +1248,7 @@
       main { padding-left:1rem; padding-right:1rem; }
       .topbar { align-items:center; }
       .topbar-actions { flex-wrap:nowrap; justify-content:flex-end; }
-      .controls-bar #rangeSelect { font-size: 0.78rem; padding-left: 0.55rem; padding-right: 1.5rem;
+      .controls-bar #rangeSelect { font-size: .8125rem; padding-left: 0.55rem; padding-right: 1.5rem;
         background-position: right 0.35rem center;
         border-left: 1px solid var(--border); border-radius: 0; }
       /* On mobile the brand promise IS the masthead: the "Live feed" h1 goes
@@ -1258,7 +1258,7 @@
       .site-page-heading h1 { position:absolute; width:1px; height:1px; margin:-1px;
         overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
       .feed-hero { grid-template-columns:1fr; gap:0.15rem; margin:0.45rem 0 0.35rem; }
-      .feed-title { font-size:1.9rem; line-height:1.05; letter-spacing:-.035em; }
+      .feed-title { font-size:calc(1.9rem * var(--display-scale, 1)); line-height:max(1.05, var(--lead-floor, 0)); letter-spacing:calc(-.035em * var(--tight, 1)); }
       #meta { margin-top:0.4rem; }
       .sections { border-bottom: 0; padding-bottom: 0.25rem; }
       .sections button { padding-left: 0.5rem; padding-right: 0.5rem; gap: 0.3rem; }
@@ -1273,7 +1273,7 @@
         padding: 0.2rem 0.5rem;
         display: inline-flex;
         align-items: center;
-        font-size: 0.75rem;
+        font-size: .8125rem;
       }
       .fb-row {
         gap: 0.35rem;
@@ -1317,7 +1317,7 @@
       color: var(--fg);
       padding: .6rem 1rem;
       border: 1px solid var(--accent);
-      font-size: .85rem;
+      font-size: .875rem;
     }
     /* :focus as well as :focus-visible - a skip link is reached by ways
        that do not always set the focus-visible heuristic (screen-reader
@@ -1361,7 +1361,7 @@
       min-height: 40px;
       padding: 0 0.9rem;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: .875rem;
     }
     .about-close:hover {
       border-color: var(--accent);
@@ -1369,8 +1369,8 @@
     }
     .about-panel p {
       margin: 0.55rem 0;
-      font-size: 0.9rem;
-      line-height: 1.6;
+      font-size: .9375rem;
+      line-height: calc(1.6 + var(--lead, 0));
     }
     .shortcuts-list {
       display: grid;
@@ -1384,14 +1384,14 @@
       gap: 1rem;
       padding: 0.4rem 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: .9375rem;
     }
     .shortcut-row:last-child {
       border-bottom: 0;
     }
     .shortcut-row kbd {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: .8125rem;
       padding: 0.15rem 0.45rem;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -1404,7 +1404,7 @@
       align-items: center;
       gap: 0.25rem;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: .8125rem;
       color: var(--muted);
     }
     /* Korean breaks between words (eojeol), never inside one. Card rules above
@@ -1428,8 +1428,8 @@
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261205-icons" />
-  <link rel="stylesheet" href="/watchlist.css?v=20261204-home-simplify" />
+  <link rel="stylesheet" href="/front-page.css?v=20261205-readable" />
+  <link rel="stylesheet" href="/watchlist.css?v=20261205-readable" />
 </head>
 <body>
   <a class="skip-link" href="#list">{{t:chrome.skipToStories}}</a>
@@ -5132,7 +5132,7 @@
   </script>
   <!-- Published-item discovery and opened-version tracking; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-readable" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">

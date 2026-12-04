@@ -22,10 +22,10 @@
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-readable" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261205-icons" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-readable" />
   <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
@@ -33,7 +33,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261205-icons"></script>
+  <script defer src="/site-chrome.js?v=20261205-readable"></script>
   <style>
     /* Agent Builder's Playbook — "AI operations instrument" family member.
        Reader job: decide what to change in your agent. Signature: each entry is
@@ -42,7 +42,7 @@
        cards, no pills: hairline rules + monospace utility labels. Tokens/type
        are shared with the daily/weekly/story surfaces. */
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
-    body { margin:0; line-height:1.5; overflow-x:clip; background:var(--bg); color:var(--fg);
+    body { margin:0; line-height:calc(1.5 + var(--lead, 0)); overflow-x:clip; background:var(--bg); color:var(--fg);
       font-family:var(--font-sans); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
@@ -54,37 +54,37 @@
     main { width:100%; max-width:980px; margin:1rem auto; padding:0 1.35rem 3rem; overflow-x:clip; }
     header { margin-bottom: 1rem; }
     .topbar { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; }
-    .topbar h1 { margin:0; font-size:1.5rem; line-height:1.2; overflow-wrap:anywhere; }
+    .topbar h1 { margin:0; font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); overflow-wrap:anywhere; }
     .muted { color: var(--muted); }
-    #meta { margin:.35rem 0 0; font-size:.8rem; color:var(--muted);
+    #meta { margin:.35rem 0 0; font-size:.8125rem; color:var(--muted);
       font-family:var(--font-mono); letter-spacing:.04em; }
 
     /* Quiet instrument nav — no Oat gray fills, hairline only. */
     menu { display:flex; flex-wrap:wrap; gap:.45rem .6rem; padding:0; margin:.85rem 0 0; align-items:center; }
     menu a[role="button"], .archive select {
-      font-family:var(--font-mono); font-size:.74rem; letter-spacing:.03em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
       padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
       border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
       text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
     menu a[role="button"]:hover, .archive select:hover {
       border-color:var(--accent); color:var(--accent); background:transparent; }
     .archive { margin-left:auto; display:flex; align-items:center; gap:.45rem;
-      font-family:var(--font-mono); font-size: 0.78rem; letter-spacing: 0;
+      font-family:var(--font-mono); font-size: .8125rem; letter-spacing: 0;
       text-transform: none; color:var(--muted); }
     .archive select { text-transform:none; letter-spacing:.02em; }
 
     /* Hero — finishable thesis: "N changes worth making". */
     .pb-hero { margin:2.3rem 0 1.7rem; }
     .pb-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .pb-headline { margin:0; font-family:var(--font-display);
-      font-size:clamp(2.5rem,6.4vw,4.2rem); font-weight:700; letter-spacing:-.045em; line-height:.94; }
-    .pb-thesis { max-width:43rem; margin:1rem 0 0; font-size:1rem; line-height:1.62; }
-    .pb-intro { max-width:43rem; margin:.7rem 0 0; font-size:.95rem; line-height:1.62; color:var(--muted); }
+      font-size:calc(clamp(2.5rem,6.4vw,4.2rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.94, var(--lead-floor, 0)); }
+    .pb-thesis { max-width:43rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .pb-intro { max-width:43rem; margin:.7rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); color:var(--muted); }
     .pb-intro p { margin:0 0 .6rem; }
     .pb-intro p:last-child { margin-bottom:0; }
     .pb-covers { margin:1.3rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.7rem; letter-spacing:.04em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
       color:var(--muted); line-height:1.8; }
     .pb-covers b { color:var(--accent); font-weight:700; letter-spacing: 0;
       text-transform: none; margin-right:.7rem; }
@@ -97,29 +97,29 @@
       border-bottom:1px solid var(--border); border: 1px solid color-mix(in srgb, var(--apply-edge) 35%, var(--border));
       background:var(--apply-wash); border-radius: 12px; }
     .pb-lab-kicker { margin:0 0 .45rem; color:var(--accent);
-      font-family:var(--font-mono); font-size: 0.78rem;
+      font-family:var(--font-mono); font-size: .8125rem;
       font-weight:700; letter-spacing: 0; text-transform: none; }
     .pb-lab h2 { margin:0; font-family:var(--font-display);
-      font-size:clamp(1.65rem,3.8vw,2.25rem); line-height:1; letter-spacing:-.025em; }
+      font-size:calc(clamp(1.65rem,3.8vw,2.25rem) * var(--display-scale, 1)); line-height:max(1, var(--lead-floor, 0)); letter-spacing:calc(-.025em * var(--tight, 1)); }
     .pb-lab-question { max-width:46rem; margin:.65rem 0 0; font-size:1rem;
-      line-height:1.5; font-weight:600; }
+      line-height:calc(1.5 + var(--lead, 0)); font-weight:600; }
     .pb-lab-status { display:block; margin:.8rem 0 .2rem; color:var(--lab-signal);
-      font-family:var(--font-mono); font-size: 0.78rem;
+      font-family:var(--font-mono); font-size: .8125rem;
       font-weight:700; letter-spacing: 0; text-transform: none; }
-    .pb-lab-lead { max-width:46rem; margin:0; color:var(--lab-muted); font-size:.9rem; line-height:1.55; }
+    .pb-lab-lead { max-width:46rem; margin:0; color:var(--lab-muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
     .pb-lab-conditions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
       gap:0; margin:1rem 0 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
     .pb-lab-condition { min-width:0; padding:.75rem .8rem; border-right:1px solid var(--border); }
     .pb-lab-condition:last-child { border-right:0; }
     .pb-lab-condition b { display:block; color:var(--fg);
-      font-family:var(--font-mono); font-size: 0.78rem;
+      font-family:var(--font-mono); font-size: .8125rem;
       letter-spacing: 0; text-transform: none; }
     .pb-lab-condition strong { display:block; margin:.2rem 0; color:var(--lab-signal);
       font-family:var(--font-display); font-size:1.15rem; }
-    .pb-lab-condition span { display:block; color:var(--lab-muted); font-size:.76rem; line-height:1.45; }
+    .pb-lab-condition span { display:block; color:var(--lab-muted); font-size:.8125rem; line-height:calc(1.45 + var(--lead, 0)); }
     .pb-lab-actions { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin:1rem 0 0; }
     .pb-lab-actions a { min-height:44px; display:inline-flex; align-items:center;
-      font-family:var(--font-mono); font-size:.7rem;
+      font-family:var(--font-mono); font-size:.75rem;
       font-weight:700; letter-spacing:.04em; text-decoration:none; }
     .pb-lab-actions a:first-child { padding:0 .85rem; color:#fff; background:var(--accent); }
     .pb-lab-actions a:last-child { color:var(--accent); }
@@ -130,9 +130,9 @@
       gap:1rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
     .pb-rail { display:flex; flex-direction:column; gap:.7rem;
       font-family:var(--font-mono); }
-    .pb-area { font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none;
-      color:var(--accent); line-height:1.3; }
-    .pb-effort { display:flex; align-items:center; gap:.5rem; font-size: 0.78rem; letter-spacing: 0;
+    .pb-area { font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none;
+      color:var(--accent); line-height:calc(1.3 + var(--lead, 0)); }
+    .pb-effort { display:flex; align-items:center; gap:.5rem; font-size: .8125rem; letter-spacing: 0;
       text-transform: none; color:var(--muted); }
     .pb-eff-bar { display:inline-flex; gap:3px; }
     .pb-eff-seg { width:14px; height:5px; border:1px solid var(--border); border-radius:1px; background:transparent; }
@@ -140,39 +140,39 @@
 
     .pb-body { min-width:0; }
     .pb-title { margin:0 0 1rem; font-family:var(--font-display);
-      font-size:clamp(1.22rem,2.5vw,1.5rem); font-weight:700; letter-spacing:-.02em; line-height:1.08; }
-    .pb-label { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
+      font-size:clamp(1.22rem,2.5vw,1.5rem); font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.08 + var(--lead, 0)); }
+    .pb-label { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
       letter-spacing: 0; text-transform: none; }
     .pb-signal { margin:0 0 1rem; }
     .pb-signal .pb-label { display:block; color:var(--muted); margin:0 0 .3rem; }
-    .pb-signal p { margin:0; font-size:.88rem; line-height:1.58; color:var(--muted); }
+    .pb-signal p { margin:0; font-size:.9375rem; line-height:calc(1.58 + var(--lead, 0)); color:var(--muted); }
 
     /* APPLY — the dominant instruction (the page's single bold move). */
     .pb-apply { margin:0 0 1rem; padding:.85rem 1.05rem .9rem;
       border: 1px solid color-mix(in srgb, var(--apply-edge) 35%, var(--border)); background:var(--apply-wash); border-radius: 12px; }
     .pb-apply .pb-label { display:block; color:var(--accent); margin:0 0 .35rem; }
-    .pb-apply p { margin:0; font-size:1.06rem; line-height:1.5; font-weight:500; color:var(--fg); }
+    .pb-apply p { margin:0; font-size:1.06rem; line-height:calc(1.5 + var(--lead, 0)); font-weight:500; color:var(--fg); }
 
     .pb-expected { margin:0; }
     .pb-expected .pb-label { color:var(--signal); }
-    .pb-expected p { margin:.3rem 0 0; font-size:.9rem; line-height:1.56; }
+    .pb-expected p { margin:.3rem 0 0; font-size:.9375rem; line-height:calc(1.56 + var(--lead, 0)); }
 
     .pb-source { margin:1.05rem 0 0; padding-top:.75rem; border-top:1px solid var(--border);
       display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem;
-      font-family:var(--font-mono); font-size:.68rem; letter-spacing:.03em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
       color:var(--muted); }
     .pb-source a { color:var(--accent); text-decoration:none; white-space:nowrap; }
     .pb-source a:hover { text-decoration:underline; }
 
     .pb-end { display:flex; align-items:center; gap:.8rem; margin:2.4rem 0 .4rem;
-      font-family:var(--font-mono); font-size: 0.78rem; color:var(--signal);
+      font-family:var(--font-mono); font-size: .8125rem; color:var(--signal);
       letter-spacing: 0; text-transform: none; }
     .pb-end::before, .pb-end::after { content:""; height:1px; flex:1; background:var(--border); }
 
     .state { padding:2.2rem 1rem; text-align:center; color:var(--muted);
       border:1px solid var(--border); margin:1.7rem 0 0; }
     footer { margin-top:2.2rem; padding-top:.9rem; border-top:1px solid var(--border);
-      color:var(--muted); font-size:.82rem; }
+      color:var(--muted); font-size:.875rem; }
 
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
@@ -180,7 +180,7 @@
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .pb-hero { margin-top:1.7rem; }
-      .pb-headline { font-size:2.7rem; }
+      .pb-headline { font-size:calc(2.7rem * var(--display-scale, 1)); }
       .pb-record { grid-template-columns:1fr; gap:.75rem; padding:1.4rem 0; }
       .pb-rail { flex-direction:row; align-items:center; flex-wrap:wrap; gap:.8rem 1.2rem; }
       .pb-lab { padding:1rem; }
@@ -564,6 +564,6 @@
   <!-- "New updates" nav indicators + the feed's "Fresh from the Editor's Desk"
        strip — shared logic in /nav-updates.js; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-readable" defer></script>
 </body>
 </html>

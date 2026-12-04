@@ -14,7 +14,7 @@
 // 2026-12-03 decision log entry). Reader-side kill switch: open any page with
 // ?sw=off (web/site-chrome.js).
 
-const VERSION = 'f017978c86';
+const VERSION = '480f4f5eff';
 const CACHE = `ld-offline-${VERSION}`;
 const OFFLINE_PAGES = ['/offline', '/ko/offline', '/ru/offline', '/zh-tw/offline'];
 
