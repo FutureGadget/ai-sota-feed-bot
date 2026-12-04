@@ -53,7 +53,7 @@ import brief_archive  # noqa: E402
 import community  # noqa: E402
 import locales  # noqa: E402
 import recap_i18n  # noqa: E402
-from source_labels import SOURCE_ACRONYMS, SOURCE_NAMES, source_name  # noqa: E402,F401
+from source_labels import source_name  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import email_editions  # noqa: E402
 import resend_topics  # noqa: E402
@@ -384,12 +384,6 @@ def clean(s: str, n: int = 120) -> str:
     if sp >= int(n * 0.6):
         cut = cut[:sp].rstrip()
     return cut.rstrip(" ,.;:–—-") + "…"
-
-
-# Reader-facing publisher names, mirroring web/index.html's SOURCE_NAMES so the
-# email and the site label sources identically. Unknown slugs degrade to an
-# acronym-aware prettify (same fallback as the site's sourceDisplayName).
-# Source display names live in pipeline/source_labels.py (shared with the pages).
 
 
 # --------------------------------------------------------------------------- #

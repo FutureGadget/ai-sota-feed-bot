@@ -146,6 +146,11 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
    against the rule. Mark it with the rule alone, in the gutter beside it. */
 #list > article.fp-lead.card-selected { background:transparent;
   box-shadow:-.6rem 0 0 var(--bg), calc(-.6rem - 3px) 0 0 var(--accent); }
+/* The rank number and the text run to the card's edges, so an inset rule
+   would cover the rank. Widen the wash into the gutters and put the rule
+   outside it. */
+#list > article.card-selected:not(.fp-lead) {
+  box-shadow:-.6rem 0 0 var(--feed-wash), .6rem 0 0 var(--feed-wash), calc(-.6rem - 3px) 0 0 var(--accent); }
 
 /* Front-page brief: the headline opens it in place. The chevron sits after
    the last word, which it never wraps away from, and turns up when the brief
@@ -170,6 +175,7 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   #list > article.fp-second { margin-left:58%; padding-left:calc(1.6rem + 2.6rem);
     border-left:1px solid var(--border); }
   #list > article.fp-second .rank-no { left:1.6rem; }
+  #list > article.fp-second.card-selected { box-shadow:inset 3px 0 0 var(--accent); }
   #list > article.fp-lead + article.fp-second { padding-top:0; }
   #list > article.fp-lead + article.fp-second .rank-no { top:.05rem; }
   #list > article.fp-second:has(+ .fp-head), #list > article.fp-second:last-child { border-bottom:0; }

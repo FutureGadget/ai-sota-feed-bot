@@ -17,6 +17,12 @@ set and it is not a substitute for the owner's judgment.
   committed because a two-hour feed build only keeps a fresh edition and the
   transcript digests are not article paragraphs. The builder merges it into
   `items.json`; edit this file (not `items.json`) when changing a video row.
+- `opinion_items.json` - the X-post (opinion) benchmark: 155 posts browsed
+  2026-11-28 to 2026-12-04 with the judged text, a provisional agent
+  `keep`/`drop` label, slice and reason, and the production verdict at build
+  time. Rebuild with `python3 scripts/build_opinion_benchmark.py`; run it
+  with `--items data/quality/benchmark/opinion_items.json`. See
+  `docs/how-to/jev-quality-benchmark.md` ("Opinion (X post) benchmark").
 - `content_cache.json` - fetched article text used to build the excerpts.
   This keeps the benchmark reproducible offline and out of the article
   network at run time.

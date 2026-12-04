@@ -35,19 +35,20 @@ storyline-scout + storyline-editor      -> links + narratives, validate, rebuild
 ```
 
 Feed production entry point: `skills/ai-feed-digest-local/scripts/run_full.sh`
-(runs the two-hour feed chain above, excluding storyline generation; prunes old
+(runs the hourly feed chain above, excluding storyline generation; prunes old
 snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 
 ## Automation (what actually runs)
 | Workflow (`.github/workflows/`) | Schedule | Does |
 |---|---|---|
-| `feed-full-publish.yml` | cron-job.org external ticker (every 2h) | `run_full.sh` — the production pipeline |
+| `feed-full-publish.yml` | cron-job.org external ticker (every hour) | `run_full.sh` — the production pipeline |
 | `feed-ops-summary.yml` | daily 12:30 UTC | `skills/ops-daily-summary/` health snapshot, including the latest Brief ledger admission/rejection block |
 | `feedback-sync.yml` | daily 12:45 UTC | PostHog → `feedback.py sync-posthog`, `auto_tune.py sync-ctr` + `apply`, `north_star_metric.py sync` + `summary` (the one metric — see below) |
 | `email-digest.yml` | cron-job.org, one job per send time: the original daily 23:00 UTC + weekly Fri 23:00 UTC (→ 08:00 KST; Korean and English readers on that time, incl. everyone from before the choice), and the English US-morning daily 11:30 UTC + weekly Sat 12:00 UTC (`inputs.slot=us`), **paused** until a fourth Resend segment exists for `EMAIL_SEGMENT_ID_EN_US` (the free plan caps segments at 3) | `publish/publish_email.py` — finishable daily brief to the subscriber list, rendered from the **curated `/daily` recap** (`data/daily/latest.json`), NOT the raw feed (secrets-gated; the newsletter provider owns the list). Runs on its OWN schedule after the recap agent routines, NOT the two-hour feed pipeline. Weekly recap is exec-plan v2.2 Phase 4. Daily runs then send storyline follow alerts (`publish/publish_follows.py`, non-blocking step) |
 | `models-refresh.yml` | GitHub `schedule:` every 6h (02/08/14/20 UTC) | `pipeline/collect_models.py collect` - joins LMArena (keyless) + Artificial Analysis (secrets-gated, no-ops without `AA_API_KEY`; paginated v2 Free endpoint) into `data/models/latest.json` for the Model Release Radar (`/models`). Exits 1 on a permanent AA error (401/403/404/410) or when the artifact is >48h old |
 | `model-prices-refresh.yml` | GitHub schedule every 15 minutes | `pipeline/model_pricing.py` - OpenRouter catalog and provider offers into `data/models/pricing.json`; static rendering joins benchmark and pricing snapshots for `/models` and `/models/compare` |
 | `ci.yml` | pushes to `main` and pull requests | Python and JavaScript regression suites on a clean hosted runner |
+| `judge-benchmark.yml` | manual `workflow_dispatch` only | `pipeline/quality_benchmark.py run --provider openrouter` on a labeled set (default the X-post opinion set) with the `OPENROUTER_API_KEY` secret; report in the run summary and an artifact; commits nothing |
 | `skills-refresh.yml` | GitHub `schedule:` every 6h (01/07/13/19 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
 
 Both `feed-full-publish.yml` and `email-digest.yml` have **no GitHub `schedule:`
@@ -66,7 +67,7 @@ depends on the owner's Mac or Docker Desktop. The full-publish workflow keeps a
 no-push `dry_run` input. The retired Apple-silicon runner definition and
 rollback procedure remain documented in `infra/actions-runner/README.md`.
 
-No GitHub Actions workflow builds storylines. The two-hour feed workflow only
+No GitHub Actions workflow builds storylines. The hourly feed workflow only
 syncs `data/stories/`; the external Claude Code routine owns
 `build_storylines.py`, scout/editor work, validation, and publishing every 5h.
 
@@ -154,9 +155,14 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     every release item.
   - `quality_benchmark.py` — offline Jev/decision-model benchmark: stratified
     labeled sample, fixture/heuristic/Jev providers, precision/recall/F1,
-    Brier/ECE, slice metrics, and an adjudication packet for owner review
+    Brier/ECE, slice metrics, and an adjudication packet for owner review.
+    The X-post set is `data/quality/benchmark/opinion_items.json`
+    (`scripts/build_opinion_benchmark.py`); `judge-benchmark.yml` runs either
+    set against live Jev on demand
   - `judge.py` — shared Jev/OpenRouter System One client, structured rubric,
-    hybrid scoring, cache, and verdict/adjustment policy
+    hybrid scoring, cache, and verdict/adjustment policy. `rubric_config`
+    picks the rubric by item type: `rubrics.<type>` in `config/judge.yaml`
+    overlays the article rubric (today only `opinion`, for X posts)
   - `editorial_judge.py` — production gate: fetches paragraph excerpts, judges
     the Stage A candidate pool (items below `content_fetch.min_evidence_chars`
     stay `unjudged` and fail open), writes `data/processed/classified.json`
@@ -416,7 +422,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `sources/fetched.yaml` (sources the collector fetches in the GitHub Action)
     and `sources/browsed.yaml` (sources a browsing routine gathers into
     `data/browsed/`; today the `x_watch` X accounts). Every reader loads both
-    through `pipeline/sources_config.py` `load_sources()`.
+    through `pipeline/sources_config.py` `load_sources()`. Each source's
+    required `display_name` is its only reader-facing name: static pages and
+    email read it through `pipeline/source_labels.py`, the feed reads the copy
+    `render_home.py` embeds in each home page, and the YouTube collector uses it
+    as the channel name (`tests/test_source_display_names.py`).
   - `profile.yaml` (relevance keywords),
     `llm.yaml` (**enabled: false**), `user_preferences.yaml`, `config/prompts/`
   - `wiki_schema.md` — contract for the agent-engineering wiki (obstacle areas,
@@ -440,8 +450,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     must-cover), and generous daily/per-source quotas
   - `judge.yaml` - enabled-by-default, fail-open quality judge: OpenRouter System One
     (`/api/v1/systemone`, Jev `noul` probability) or direct TypeSafe Decisions,
-    feed-quality-v3 rubric, evidence floor (300 chars, releases exempt),
-    thresholds, cache, and context budget
+    feed-quality-v3 rubric, `rubrics.opinion` (opinion-quality-v1, the X-post
+    question with a filler gate), evidence floor (300 chars, releases
+    exempt), thresholds, cache, and context budget
   - `skills.yaml` - Skill Radar discovery channels (momentum star bands, topics,
     family sweep stopwords), the capability taxonomy with per-capability audience
     weights (the lens gate), lane weights/caps, fork-ratio cap, and hysteresis
@@ -878,7 +889,7 @@ When implementing a feature:
 
 ## Release Rhythm
 - `main` always runnable.
-- The two-hour `feed-full-publish` workflow must remain green.
+- The hourly `feed-full-publish` workflow must remain green.
 - New features should include a validation path (local run via
   `skills/ai-feed-digest-local/scripts/run_dev.sh` or a workflow run).
 
@@ -897,5 +908,5 @@ When implementing a feature:
   reads, `scripts/r2_sync.py` publishes the API data allowlist, then
   `wrangler deploy`.
 - Production domain: `https://www.llm-digest.com` (apex redirects to www). The
-  two-hour data commits also trigger deploys, which is how fresh feed data
+  hourly data commits also trigger deploys, which is how fresh feed data
   reaches the site (there is no database). Full setup: `MIGRATION-CLOUDFLARE.md`.

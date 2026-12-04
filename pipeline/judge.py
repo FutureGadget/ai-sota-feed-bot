@@ -35,6 +35,23 @@ def load_judge_config(path: Path | None = None) -> dict[str, Any]:
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
+def rubric_config(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+    """The judge config for the rubric that judges this item.
+
+    `rubrics.<item type>` overlays the article rubric: its top-level keys
+    replace the article's, and its `openrouter` keys replace the article's
+    one by one. An item type with no overlay gets `cfg` itself, unchanged.
+    The result has no `rubrics` key, so resolving it again is a no-op.
+    """
+    overlay = (cfg.get("rubrics") or {}).get(str(item.get("type") or "").strip().lower())
+    if not isinstance(overlay, dict):
+        return cfg
+    resolved = {key: value for key, value in cfg.items() if key != "rubrics"}
+    resolved.update({key: value for key, value in overlay.items() if key != "openrouter"})
+    resolved["openrouter"] = {**(cfg.get("openrouter") or {}), **(overlay.get("openrouter") or {})}
+    return resolved
+
+
 def _clip(text: Any, limit: int) -> str:
     value = str(text or "").strip()
     return value[: max(1, int(limit))].rstrip()
@@ -132,6 +149,7 @@ def _systemone_questions(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_systemone_payload(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+    cfg = rubric_config(item, cfg)
     or_cfg = cfg.get("openrouter", {}) or {}
     state_chars = int(or_cfg.get("state_chars") or cfg.get("context_chars", 6000) or 6000)
     return {
@@ -143,6 +161,7 @@ def build_systemone_payload(item: dict[str, Any], cfg: dict[str, Any]) -> dict[s
 
 def build_payload(item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
     """Structured payload for the direct TypeSafe Decisions API."""
+    cfg = rubric_config(item, cfg)
     context_chars = int(cfg.get("context_chars", 2500) or 2500)
     payload = {
         "version": str(cfg.get("version", "feed-quality-v1")),
@@ -382,6 +401,7 @@ class OpenRouterSystemOneProvider:
     def score(self, item: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
         if not self.configured():
             raise RuntimeError("openrouter_not_configured: set OPENROUTER_API_KEY")
+        cfg = rubric_config(item, cfg)
         payload = self.payload(item, cfg)
         cache_path = self._cache_path(payload)
         if cache_path.exists():

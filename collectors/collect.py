@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -457,6 +458,25 @@ def normalize_x_text(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
 
 
+def _is_name_decoration(ch: str) -> bool:
+    return unicodedata.category(ch)[0] in "SZ" or unicodedata.category(ch) == "Cf" or ch in "︎️"
+
+
+def _x_author(raw: object) -> str:
+    """The author's X name without the symbols and emoji people pin to it.
+
+    "Armin Ronacher ⇌" and "swyx 🇸🇬" are profile decoration; a byline shows
+    the name.
+    """
+    name = " ".join(str(raw or "").split())
+    start, end = 0, len(name)
+    while start < end and _is_name_decoration(name[start]):
+        start += 1
+    while end > start and _is_name_decoration(name[end - 1]):
+        end -= 1
+    return name[start:end]
+
+
 def _x_post_title(text: str, fallback: str = "") -> str:
     # A post can open with a bare "." to keep a leading @mention from reading as a reply.
     lines = (" ".join(_X_URL.sub(" ", ln).split()).lstrip(".,;:·•-– ") for ln in text.splitlines())
@@ -474,7 +494,7 @@ def _x_post_evidence(text: str, post: dict) -> str:
     if quoted.get("text"):
         handle = str(quoted.get("handle") or "").lstrip("@")
         author = " ".join(str(quoted.get("author") or "").split())
-        who = f"{author} (@{handle})" if author and handle else (author or f"@{handle}")
+        who = f"{author} (@{handle})" if author and handle else (author or (f"@{handle}" if handle else "a post"))
         line = f"Quoting {who}: {normalize_x_text(str(quoted['text']))}"
         if quoted.get("url"):
             line += f" ({quoted['url']})"
@@ -519,7 +539,7 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
             if not url or not text or url in seen:
                 continue
             seen.add(url)
-            author = " ".join(str(post.get("author") or "").split())
+            author = _x_author(post.get("author"))
             shown_handle = str(post.get("handle")).lstrip("@")
             link_title = str((post.get("link") or {}).get("title") or "")
             out.append(
@@ -578,7 +598,7 @@ def collect_from_youtube_channel(source: dict, now: datetime) -> list[dict]:
     if feed_title.lower() == "videos":
         feed_title = ""
     channel_name = str(
-        source.get("publisher_name")
+        source.get("display_name")
         or getattr(parsed.feed, "author", "")
         or feed_title
         or channel_id

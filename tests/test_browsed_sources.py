@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "collectors"))
 
 import collect  # noqa: E402
-from pipeline import editorial  # noqa: E402
+from pipeline import editorial, judge  # noqa: E402
 from pipeline.sources_config import load_sources  # noqa: E402
 
 NOW = datetime(2026, 11, 29, 6, 0, 0, tzinfo=timezone.utc)
@@ -112,6 +112,21 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertEqual(items[1]["published"], NOW.isoformat())
         self.assertEqual({i["type"] for i in items}, {"opinion"})
 
+    def test_byline_drops_the_symbols_pinned_to_an_x_name(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "mitsuhiko", "author": "Armin Ronacher ⇌", "url": "https://x.com/mitsuhiko/status/1",
+             "published": "2026-11-29T01:00:00Z", "text": "a post"},
+            {"handle": "mitsuhiko", "author": "\U0001f1f8\U0001f1ec swyx ✨️", "url": "https://x.com/mitsuhiko/status/2",
+             "published": "2026-11-29T02:00:00Z", "text": "another post"},
+            {"handle": "mitsuhiko", "author": "⇌", "url": "https://x.com/mitsuhiko/status/3",
+             "published": "2026-11-29T03:00:00Z", "text": "a third post"},
+        ])
+        items = collect.collect_from_x_watch({"handle": "mitsuhiko"}, NOW)
+        self.assertEqual(
+            [i["publisher_name"] for i in items],
+            ["Armin Ronacher (@mitsuhiko)", "swyx (@mitsuhiko)", "@mitsuhiko"],
+        )
+
     def test_split_links_and_mentions_are_rejoined_and_kept_out_of_the_title(self):
         _write_day(self.base, "2026-11-29", [
             {"handle": "HamelHusain", "author": "Hamel Husain", "url": "https://x.com/HamelHusain/status/7",
@@ -148,6 +163,33 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertIn("Quoting Simon Willison (@simonw): Agents should attach proof.", summary)
         self.assertIn("Shared link: Proof of correctness for agent PRs (simonwillison.net)", summary)
         self.assertIn("The thread continues:\nSecond post of the thread.\nThird post.", summary)
+
+    def test_a_quote_without_its_author_is_not_attributed_to_a_bare_at_sign(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "swyx", "url": "https://x.com/swyx/status/5", "published": "2026-11-29T01:00:00Z",
+             "text": "Big surprise to me.", "quoted": {"handle": "", "text": "What data goes into post-training?"}},
+        ])
+        summary = collect.collect_from_x_watch({"handle": "swyx"}, NOW)[0]["summary"]
+
+        self.assertIn("Quoting a post: What data goes into post-training?", summary)
+        self.assertNotIn("Quoting @:", summary)
+
+    def test_the_judge_reads_the_quote_link_card_and_thread_under_the_opinion_rubric(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "thorstenball", "author": "Thorsten Ball", "url": "https://x.com/thorstenball/status/4",
+             "published": "2026-11-29T01:00:00Z", "text": "Yes. This.",
+             "quoted": {"handle": "simonw", "text": "Agents should attach proof."},
+             "link": {"title": "Proof of correctness for agent PRs", "domain": "simonwillison.net"},
+             "thread": ["Second post of the thread."]},
+        ])
+        item = collect.collect_from_x_watch({"handle": "thorstenball"}, NOW)[0]
+
+        payload = judge.build_systemone_payload(item, judge.load_judge_config())
+
+        self.assertIn("Quoting @simonw: Agents should attach proof.", payload["state"])
+        self.assertIn("Shared link: Proof of correctness for agent PRs (simonwillison.net)", payload["state"])
+        self.assertIn("The thread continues:\nSecond post of the thread.", payload["state"])
+        self.assertIn("filler", payload["questions"])
 
     def test_an_article_keeps_its_own_title(self):
         _write_day(self.base, "2026-11-29", [

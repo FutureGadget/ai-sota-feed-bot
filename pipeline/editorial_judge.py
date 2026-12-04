@@ -26,6 +26,7 @@ try:
         judge_verdict,
         load_judge_config,
         provider_from_config,
+        rubric_config,
     )
     from judgment_store import (
         attach_entry,
@@ -43,6 +44,7 @@ except Exception:
         judge_verdict,
         load_judge_config,
         provider_from_config,
+        rubric_config,
     )
     from pipeline.judgment_store import (
         attach_entry,
@@ -115,6 +117,7 @@ def _entry_is_thin(entry: dict[str, Any], cfg: dict[str, Any], item: dict[str, A
 
 
 def _attach(item: dict[str, Any], result: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+    cfg = rubric_config(item, cfg)
     item = dict(item)
     score = result.get("score")
     try:

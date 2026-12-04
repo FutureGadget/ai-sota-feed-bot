@@ -120,6 +120,9 @@ available to each function.
   `items.json` (58 stratified items with title, source, excerpt, expected
   label, rationale), `labels.md` (review table), `video_items.json` (the
   frozen 8-item video slice, built from real YouTube/podcast feeds),
+  `opinion_items.json` (labeled X posts for the opinion rubric, built by
+  `scripts/build_opinion_benchmark.py`; `items` are labeled, `unlabeled`
+  wait for a label, each row carries its `current_judge` verdict),
   `content_cache.json` (fetched excerpts), `fixture_scores.json` (synthetic
   harness validation only), and generated `runs/`. Not read by any API or the
   static build.

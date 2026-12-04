@@ -3,7 +3,7 @@
 This runbook sets up external, free, reliable cron triggers for GitHub Actions
 workflows using [cron-job.org](https://cron-job.org). Currently used for:
 
-- **Feed publish** (`feed-full-publish.yml`) — every two hours
+- **Feed publish** (`feed-full-publish.yml`) — every hour
 - **Email digest** (`email-digest.yml`) — daily at 23:00 UTC (08:00 KST) + weekly Friday at 23:00 UTC (Saturday 08:00 KST)
 
 ## Why this exists
@@ -12,7 +12,7 @@ on shared infrastructure, deprioritized under load, and whole hours are silently
 dropped (see `docs/design-docs/decision-log.md`, 2026-06-14). The in-repo cron
 was moved off `:00` to `37 * * * *` to dodge the worst congestion, but GitHub
 still does not guarantee a dependable cadence. This external ticker calls the
-workflow's `workflow_dispatch` endpoint on a real two-hour tick, independent of GitHub's
+workflow's `workflow_dispatch` endpoint on a real hourly tick, independent of GitHub's
 schedule queue.
 
 - **Vercel Cron was rejected:** free on Hobby but capped at **once per day**
@@ -53,8 +53,8 @@ PAT scoped to *only this repo* with the minimum permission.
    ```
    https://api.github.com/repos/FutureGadget/ai-sota-feed-bot/actions/workflows/feed-full-publish.yml/dispatches
    ```
-5. **Schedule:** *Every two hours* at minute `0`
-   (cron-job.org's pattern editor: minutes = `0`, hours = `*/2`).
+5. **Schedule:** *Every hour* at minute `0`
+   (cron-job.org's pattern editor: minutes = `0`, hours = `*`).
 6. Expand **Advanced settings**:
    - **Request method:** `POST`
    - **Headers** (add each as a key/value):
@@ -89,7 +89,7 @@ PAT scoped to *only this repo* with the minimum permission.
 3. In GitHub → Actions → **AI Feed Full Publish**, confirm a new run appears
    with event **`workflow_dispatch`** (not `schedule`).
 4. After several hours, the run list should show one `workflow_dispatch` run
-   about every two hours.
+   about every hour.
 
 ---
 
@@ -148,7 +148,7 @@ For every job:
    https://api.github.com/repos/FutureGadget/ai-sota-feed-bot/actions/workflows/email-digest.yml/dispatches
    ```
 2. **Request method:** `POST`
-3. **Headers:** same four as the every-two-hour feed job (reuse the same PAT).
+3. **Headers:** same four as the hourly feed job (reuse the same PAT).
    The quickest way to make jobs 3 and 4 is **Clone** on jobs 1 and 2, then
    change the schedule and the body.
 4. **Request body:** from the table above.
@@ -156,7 +156,7 @@ For every job:
 
 ### Verify
 
-Same procedure as the every-two-hour feed job:
+Same procedure as the hourly feed job:
 1. **Run now** on each job → expect HTTP **204**.
 2. In GitHub → Actions → **AI Feed Email Digest**, confirm new
    `workflow_dispatch` runs appear.
@@ -173,6 +173,6 @@ Same procedure as the every-two-hour feed job:
 ---
 
 ## Related
-- `.github/workflows/feed-full-publish.yml` — the every-two-hour feed workflow.
+- `.github/workflows/feed-full-publish.yml` — the hourly feed workflow.
 - `.github/workflows/email-digest.yml` — the email digest workflow.
 - `docs/design-docs/decision-log.md` — 2026-06-14 entries (cron `:37` move; this trigger).

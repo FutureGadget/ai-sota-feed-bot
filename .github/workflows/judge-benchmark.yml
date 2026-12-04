@@ -1,0 +1,62 @@
+name: Judge Benchmark
+
+# On demand only. Scores a labeled benchmark with the live quality judge (Jev
+# on OpenRouter) and the rubrics in config/judge.yaml, then publishes the
+# report as the run summary and an artifact. It commits nothing and publishes
+# nothing. Runbook: docs/how-to/jev-quality-benchmark.md.
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: Labeled items file
+        default: data/quality/benchmark/opinion_items.json
+      threshold:
+        description: Fixed keep threshold (empty tunes one; 0.1 is the opinion admission line)
+        default: ""
+      limit:
+        description: Score only the first N items (empty scores all)
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: judge-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run the benchmark
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ITEMS: ${{ inputs.items }}
+          THRESHOLD: ${{ inputs.threshold }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set -euo pipefail
+          args=(run --provider openrouter --items "$ITEMS" --out benchmark-run)
+          if [ -n "$THRESHOLD" ]; then args+=(--threshold "$THRESHOLD"); fi
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          python pipeline/quality_benchmark.py "${args[@]}"
+          cat benchmark-run/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-benchmark
+          path: benchmark-run/
+          if-no-files-found: ignore
