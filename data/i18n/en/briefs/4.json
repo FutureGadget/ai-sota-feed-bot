@@ -19,6 +19,11 @@
   "brief_source": "d1cd5be023f53a22",
   "written_at": "2026-12-04T13:08:17.802015+00:00"
  },
+ "4346a676d698d15a": {
+  "brief": "Developers can now send a system_input step before a user_input at any turn to add system instruction or tool changes, and it carries the same authority as the top-level system instruction. Earlier turns stay cached because the new step appends at the current turn boundary, and the top-level system_instruction and tools list should be kept unchanged across turns. Each system_input stays active for the rest of the session, and when newer instructions conflict with earlier ones the model favors the most recent. For tools, the article recommends using added_tools and removed_tools to change which function tools are available, since changing the top-level tools list breaks the cache; MCP server tools are not yet supported this way. Multi-turn traces become easier to audit because each system_input appears in order in client.interactions.get output.",
+  "brief_source": "7977e579e18f249c",
+  "written_at": "2026-12-04T22:07:29.968340+00:00"
+ },
  "44237630968b75ff": {
   "brief": "Ark selects the attention kernel for each token individually, in every layer and KV group, using a learned router. Tokens routed to the exponential kernel are kept in a KV cache, while the remaining tokens are folded into a fixed-size recurrent state, and every query reads from both memories. Across models from 400M to 2B parameters, the authors report accuracy competitive with Transformers and with softmax/linear hybrids, while storing about 90% less memory than Transformers and 25 to 53% less than the hybrids. The smaller memory footprint speeds up long-context decoding: at 64K context, the 2B model is reported to be 1.8 times faster than a GLA hybrid and 3.8 times faster than FlashAttention-4. Code is published at github.com/goombalab/ark.",
   "brief_source": "d51bda35b41282dd",
