@@ -1,4 +1,4 @@
-// Offline fallback for page navigations. Nothing else.
+// Offline fallback for page navigations, and Web Push display. Nothing else.
 //
 // The site deploys every two hours, so this worker never answers from a cache
 // while the network works: a navigation always goes to the network (or the
@@ -59,6 +59,50 @@ self.addEventListener('fetch', (event) => {
           (await caches.match('/offline', { cacheName: CACHE }));
         return page || Response.error();
       }
+    })(),
+  );
+});
+
+// Web Push from pipeline/push_notify.py: { title, body, url }. Every push shows
+// a notification (browsers revoke a subscription that pushes silently), and a
+// tap opens its page in the app. Nothing here touches a cache.
+function pushTarget(value) {
+  try {
+    const url = new URL(String(value || '/'), self.location.origin);
+    if (url.origin === self.location.origin) return url.href;
+  } catch {}
+  return new URL('/', self.location.origin).href;
+}
+
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {}
+  const title = typeof data.title === 'string' && data.title ? data.title : 'LLM Digest';
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: typeof data.body === 'string' ? data.body : '',
+      icon: '/icon-192.png',
+      data: { url: pushTarget(data.url) },
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = pushTarget(event.notification.data?.url);
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      const open = windows.find((client) => new URL(client.url).origin === self.location.origin);
+      if (open) {
+        try {
+          await open.focus();
+          if (open.url === target || (await open.navigate(target))) return;
+        } catch {}
+      }
+      await self.clients.openWindow(target);
     })(),
   );
 });
