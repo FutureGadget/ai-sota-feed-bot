@@ -23,7 +23,7 @@ TEMPLATES = {
     f"ui/templates/{spec[0]}": render_home.template_path(page).read_text(encoding="utf-8")
     for page, spec in render_home.PAGES.items()
 }
-EXTERNAL_SCRIPTS = ("site-chrome", "nav-updates", "subscribe-inline", "watchlist", "skills-strip", "reader-transfer", "install")
+EXTERNAL_SCRIPTS = ("site-chrome", "nav-updates", "subscribe-inline", "watchlist", "reader-transfer", "install")
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
 # Template text that is not translated on purpose: a product name and a file

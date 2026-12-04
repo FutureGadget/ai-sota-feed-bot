@@ -7788,13 +7788,12 @@ def render_skill_pages(base_url: str, artifact: dict) -> list[tuple[str, str | N
     return pages
 
 
-def write_skills_static_json(artifact: dict) -> tuple[int, int]:
+def write_skills_static_json(artifact: dict) -> int:
     """Emit the board as STATIC JSON, not an API.
 
     The board is a committed artifact that only changes on the 6h refresh, so
     there is nothing to compute per request. Static also keeps the Worker route
-    table and R2 key list untouched, and the feed strip can read a small slice
-    without touching /api/feed.
+    table and R2 key list untouched.
     """
     lanes = artifact.get("lanes") or {}
 
@@ -7815,41 +7814,7 @@ def write_skills_static_json(artifact: dict) -> tuple[int, int]:
     }
     full_path = WEB_DIR / "skills-data.json"
     full_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-
-    top_fields = (
-        "id",
-        "lead",
-        "practitioner",
-        "stars",
-        "unique_skills",
-        "fork_ratio",
-        "velocity_7d",
-        "ports",
-        "reason",
-    )
-    rising = [entry for entry in lanes.get("rising") or [] if entry.get("reason")]
-    shelf = [entry for entry in lanes.get("shelf") or []]
-
-    def top_entry(entry: dict) -> dict:
-        payload = {key: entry.get(key) for key in top_fields}
-        capability = entry.get("dominant_capability")
-        payload["capability_label"] = _skill_capability_label(capability) if capability else ""
-        return payload
-
-    # A shelf reason restates the skill and star counts that the strip's own
-    # count line already shows, so the shelf fallback carries none.
-    top = [top_entry(entry) for entry in rising[:3]] or [
-        {**top_entry(entry), "reason": ""} for entry in shelf[:3]
-    ]
-    top_path = WEB_DIR / "skills-top.json"
-    top_path.write_text(
-        json.dumps(
-            {"generated_at": artifact.get("generated_at"), "rising": top},
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
-    return full_path.stat().st_size, top_path.stat().st_size
+    return full_path.stat().st_size
 
 
 def main() -> None:
@@ -7907,7 +7872,8 @@ def main() -> None:
     skills_artifact = load_skills_artifact()
     has_skills = render_skills_page(base_url, skills_artifact)
     skill_pages = render_skill_pages(base_url, skills_artifact) if has_skills else []
-    skills_json_bytes = write_skills_static_json(skills_artifact) if has_skills else (0, 0)
+    if has_skills:
+        write_skills_static_json(skills_artifact)
     i18n_pages = render_i18n_pages(base_url, i18n_page_map, story_sids, playbook_index)
     write_sitemap(
         base_url,
