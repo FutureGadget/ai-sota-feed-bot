@@ -73,6 +73,9 @@ so an English-only story page never switches a Korean reader to English.
   **Turn on** and **Not now**. It shows only while the permission is
   unanswered, notifications are off, Not now was never tapped, and the Paste
   card is not offered. The Paste card comes first; the two never show together.
+  After **Turn on** it says "Notifications are on" for 2.5 seconds, then leaves.
+  Turning notifications on from Editor's Desk removes it at once: `turnOn`
+  fires `ai-feed-push-on` on window, and the card listens for it.
 - **Editor's Desk.** A Notifications group after Move reading data: one
   sentence on what arrives, the master switch "Notifications on this device",
   and when on, the four trigger switches plus Pause notifications. The Watchlist
