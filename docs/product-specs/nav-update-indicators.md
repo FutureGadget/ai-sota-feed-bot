@@ -1,23 +1,15 @@
 # Editorial updates: discovery and reader state
 
-The feed and Editor's Desk show actual published headlines, dates, short
-source-derived previews, and direct links. Section names alone do not tell a
+The Editor's Desk, `/updates`, and section roots show actual published
+headlines, dates, short source-derived previews, and direct links. Section names alone do not tell a
 reader what changed. This catalog covers future publications automatically.
 
 ## Reader surfaces
 
-- The live feed shows at most three fresh, unopened editorial items, newest
-  first. These are vertically stacked rows on mobile, never a scrolling chip
-  strip. Hide dismisses editorial previews for this browser session without
-  marking content opened.
-- At phone width (`max-width: 640px`) the feed placement starts compact: the
-  heading plus one "N updates · Show" button, rows hidden. Show expands the
-  rows for the browser session (`ai_feed_whats_new_expanded_v1` in
-  sessionStorage). The Desk and section placements are unchanged.
-- When Catch me up exists, these rows render inside that card. Otherwise they
-  occupy `#freshUpdates`. Feed rendering calls `llmDigestUpdates.renderFeed()`;
-  the result is independent of which API responds first. Existing catch-up
-  stories, dismissal, filters, and finish-line behavior remain.
+- The home page draws no editorial updates of its own between the tab bar and
+  the stories. The Desk dialog is where a feed reader finds them. In-feed
+  Editor's Desk inserts are a separate feature (live-feed spec, "Editor's Desk
+  inserts").
 - The Desk has three latest items above its existing navigation and a
   **View all updates** link. Its canonical section order is unchanged.
 - `/updates` lists the complete published catalog with Latest / Unread and

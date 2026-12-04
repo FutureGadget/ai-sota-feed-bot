@@ -162,7 +162,8 @@ watchlist module. Any element with `data-watch-title` (plus optional
 `data-watch-source` and `data-watch-context="story"`) is filled with one chip
 per matching entity from `/watch-data.json`; an element that matches nothing
 stays hidden. The feed renders that slot inside each card's `details.card-more`
-panel and owns `#watchHome`; `story_watch_html()` in
+panel and owns `#watchHome`, which stays hidden until the reader watches
+something; `story_watch_html()` in
 `pipeline/render_static_pages.py` emits the slot, stylesheet and script on
 story pages that match. The script reuses the `.subscribe-inline` form styles
 for its email offer. Contract: `docs/product-specs/watchlist.md`.

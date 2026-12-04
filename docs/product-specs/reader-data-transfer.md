@@ -61,9 +61,8 @@ More: [copy refused](../assets/reader-transfer-2026-12-04/install-sheet-copy-fai
 - **Paste card:** `navigator.standalone === true` (only an iPhone or iPad Home
   Screen web app sets it), no saved story, Watchlist entry or followed storyline
   here, and `ai_feed_transfer_card_dismissed_v1` unset. It is not limited to the
-  first launch, so an app installed before this feature also gets it. It is the
-  first child of `.feed-column` on the home page and sits under the site bar on
-  any other page. Gone after an import; **Not now** hides it for good.
+  first launch, so an app installed before this feature also gets it. It sits
+  right under the site header on every page. Gone after an import; **Not now** hides it for good.
 - **Desk group:** always.
 
 ## The clipboard has to be written inside the tap

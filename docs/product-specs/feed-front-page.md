@@ -19,16 +19,16 @@ echoes the title or is empty, the lead uses the first sentence of the Jev
 
 | Element | Treatment |
 |---|---|
-| Masthead | Left-aligned Geist "The daily paper for AI engineers." with the status line (story count, last update) set small on the right (below it on phones). No kicker or promise line. A 1px rule above the lens controls; the active lens is a filled pill |
+| Page width | One 980px column at every width. The masthead, the lens row and the story list share its left and right edges, as on `/daily`. Nothing sits beside the list |
+| Masthead | Left-aligned Geist "The daily paper for AI engineers." with the status line (story count, last update) set small below it. No kicker or promise line. A 1px rule above the lens controls; the active lens is a filled pill |
 | Lens row | Brief, Platform, Research, Releases, News, Opinions, All, then Saved, each with its count. On phones the row scrolls sideways and brings the active lens into view when the lens changes |
 | Filter chips | Hidden on the default Brief; shown only for a non-default lens or pinned topics |
-| Editor's Desk strip | Red sentence-case heading and three headlines in columns (one column on phones), no box, no summaries |
+| Between the lens row and the front page | Nothing for a first-time reader. A reader who watches at least one entity sees the watchlist module ([watchlist](watchlist.md)); a returning reader with new stories sees Catch me up at the top of the list |
 | Section heading | "Front page" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
 | Rank 1 | **Lead**: kicker (`01 Agent engineering`: red mono rank, sentence-case category from the judge), large tight Geist headline, muted standfirst with no drop cap, left 58% column |
 | Ranks 2-5 | **Headlines**: numbered, beside the lead, headline and source line only (three headlines when the Brief has exactly four stories) |
 | Rank 6+ | The same headline cards under "The rest of the brief" (with the curated remainder count) |
 | Pool fold | After the last cap-compliant story: "More from the past 24 hours" plus a Show/Hide control for the over-cap pool |
-| Model Radar rail | 1px bordered, 12px-radius module with a sentence-case heading |
 | Reader-tuning note | A footnote under the finish line, not a banner above the list |
 
 ### Story cards
@@ -135,8 +135,7 @@ which is clearer than a front page with too little to fill it.
 
 Saved, Platform/Research/Releases/News/Opinions/All, and search views never use
 the front page; they use the same headline cards. Feed companions that would land inside
-it (first-visit prompt, subscribe nudge, mobile Model Radar, Editor's Desk
-notes) move three stories past the "rest of the brief" heading, so nothing
+it (first-visit prompt, subscribe nudge, Editor's Desk notes) move three stories past the "rest of the brief" heading, so nothing
 interrupts the front page or the heading. The finish line is unchanged.
 
 ## Interaction contract

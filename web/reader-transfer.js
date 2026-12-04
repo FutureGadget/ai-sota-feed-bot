@@ -49,7 +49,6 @@ export const TRANSFER_KEYS = {
   ai_feed_email_subscribed_v1: { kind: "flag" },
   ai_feed_subscribe_nudge_done_v1: { kind: "flag" },
   ai_feed_onboarding_done_v1: { kind: "flag" },
-  ai_feed_watch_intro_dismissed_v1: { kind: "flag" },
   ai_feed_last_visit_at: { kind: "latest" }, // ms
   ai_feed_anon_user_id: { kind: "identity" },
   theme: { kind: "keep", allow: ["light", "dark"], startup: true }, // the page writes its default on load
@@ -63,8 +62,6 @@ export const NOT_TRANSFERRED = {
   ai_feed_catchup_dismissed: "per-visit dismissal",
   ai_feed_pool_open: "UI open state",
   ai_feed_tuning_banner_dismissed: "per-browser banner",
-  ai_feed_whats_new_dismissed_v1: "per-browser banner",
-  ai_feed_whats_new_expanded_v1: "UI open state",
   ai_feed_editor_desk_dismissed_v1: "per-visit dismissal (sessionStorage, key prefix)",
   ai_feed_skill_lab_promo_seen_v1: "per-item promo flag (key prefix)",
   ai_feed_transfer_card_dismissed_v1: "this feature's own Paste card, per Home Screen app",
@@ -580,8 +577,8 @@ const dismissCard = () => {
   } catch {}
 };
 
-// Mounts the Paste card at the top of the home feed (or under the site bar on
-// any other page) when offersPasteCard says so. Returns the card or null.
+// Mounts the Paste card under the site header when offersPasteCard says so.
+// Returns the card or null.
 export function mountPasteCard() {
   let dismissed = true;
   try {
@@ -589,9 +586,8 @@ export function mountPasteCard() {
   } catch {}
   if (!offersPasteCard({ standalone: navigator.standalone === true, store: readStore(), dismissed })) return null;
   if (document.querySelector(".site-transfer-card")) return null;
-  const column = document.querySelector(".feed-column");
   const bar = document.querySelector(".site-chrome");
-  if (!column && !bar) return null;
+  if (!bar) return null;
 
   const card = element("section", "site-transfer-card");
   const title = element("h2", "", tr("transfer.cardTitle", "Bring your saved stories and Watchlist from Safari"));
@@ -621,8 +617,7 @@ export function mountPasteCard() {
     card.remove();
   });
 
-  if (column) column.prepend(card);
-  else bar.after(card);
+  bar.after(card);
   capture("reader_transfer_card_shown", {});
   return card;
 }

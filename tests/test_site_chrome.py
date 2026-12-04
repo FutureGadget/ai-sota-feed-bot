@@ -215,11 +215,9 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertNotIn("setItem(SEEN[cur]", js)
         self.assertIn("'/foundations': 'foundations'", js)
 
-    def test_feed_discovery_supports_first_visits_and_session_dismiss(self) -> None:
+    def test_desk_discovery_supports_first_visits(self) -> None:
         js = (ROOT / "web" / "nav-updates.js").read_text(encoding="utf-8")
         self.assertIn("reader.initializeState(memory, items())", js)
-        self.assertIn("ai_feed_whats_new_dismissed_v1", js)
-        self.assertIn("Latest from the Editor’s Desk", js)
         self.assertIn("viewAll", js)
 
     def test_updates_shell_does_not_load_editorial_styles_twice(self) -> None:
@@ -227,16 +225,6 @@ class SiteChromeContractTest(unittest.TestCase):
         js = (ROOT / "web" / "nav-updates.js").read_text(encoding="utf-8")
         self.assertIn('href="/editorial-updates.css?v=20261107-glitch-sweep"', html)
         self.assertIn("document.querySelector('link[href^=\"/editorial-updates.css\"]')", js)
-
-    def test_feed_editorial_panel_starts_compact_on_phones(self) -> None:
-        # At phone width the Editor's Desk rows pushed every story below the
-        # first screen; the feed placement collapses to one expandable line.
-        js = (ROOT / "web" / "nav-updates.js").read_text(encoding="utf-8")
-        css = (ROOT / "web" / "editorial-updates.css").read_text(encoding="utf-8")
-        self.assertIn("matchMedia('(max-width: 640px)')", js)
-        self.assertIn("'ai_feed_whats_new_expanded_v1'", js)
-        self.assertIn("editorial_updates_expand", js)
-        self.assertIn(".editorial-compact .editorial-list", css)
 
     def test_dynamic_archive_surfaces_keep_visible_direction_controls(self) -> None:
         for filename in ("daily.html", "weekly.html", "playbook.html"):
@@ -594,7 +582,7 @@ class UiGlitchRegressionTest(unittest.TestCase):
         self.assertIn(".sl-latest > p:last-child", src)
 
     def test_feed_modules_and_storyline_badge_on_phones(self) -> None:
-        self.assertIn("#list > .model-radar-inline { margin:1rem 0; }", self.front)
+        self.assertIn("#list > .onboard { margin:1rem 0; }", self.front)
         self.assertIn("a.badge-storyline { flex-basis:100%;", self.front)
         # A badge that wraps to the start of a line drops its dot into the
         # meta line's clipped leading slot.

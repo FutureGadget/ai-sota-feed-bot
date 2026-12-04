@@ -664,7 +664,7 @@ collect`; config in `config/models.yaml`.
   clause still matches - otherwise the whole parenthetical stays in
   `base_slug` and each effort level becomes its own "model" on `/models`.
   Every row keeps its own full identity and is still
-  emitted; `web/models.html` and the feed sidebar use these as grouping keys
+  emitted; `web/models.html` uses these as grouping keys
   to collapse variant-spam rows to one per real model for presentation only.
   `organization` is normalized through `config/models.yaml`'s
   `organization_aliases` so the same real-world lab never splits into two
@@ -684,6 +684,10 @@ collect`; config in `config/models.yaml`.
   independent sources publish them.
 - `data/models/history/<YYYY-MM-DD>.json` - one dated snapshot of the same
   shape per collector run, for score-delta tracking.
+
+The pages read one static file, `web/models-data.json` (`{generated_at,
+sources, models}` with pricing applied), written by
+`render_static_pages.write_models_static_json`. No smaller slice is published.
 
 ## Skill Radar (`data/skills/`)
 Census and ranking behind the planned `/skills` page
@@ -726,8 +730,7 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
 
 `data/skills/repos.json`, `families.json`, `history/`, `state.json`, and the
 capability cache are not published to R2. The build reads
-`latest.json`; the served files are `web/skills-data.json` (66 KB) and
-`web/skills-top.json`.
+`latest.json`; the one served file is `web/skills-data.json` (66 KB).
 
 ## Feedback loop
 - `data/feedback/events.jsonl` — reader feedback events (PostHog sync + manual)

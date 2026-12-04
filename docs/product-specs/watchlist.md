@@ -69,14 +69,16 @@ section offers email alerts, because that tap is the moment of intent.
 **Feed cards.** The same chips sit in the card's "⋯" panel under Share and
 Hide. The card face is unchanged (`feed-front-page.md`).
 
-**Feed module (`#watchHome`, above the Editor's Desk updates).**
+**Feed module (`#watchHome`, between the lens row and the stories).**
 
 | State | Shows |
 |---|---|
-| No watchlist | "Watch what you run", the busiest tools and models as chips (4 on a phone), "All N", and a dismiss button |
-| Dismissed, no watchlist | Nothing. Chips remain on cards and story pages |
+| No watchlist | Nothing. The first Watch tap on a story page or in a card's "⋯" panel starts the watchlist |
 | Watching, something new | "N new", up to 6 rows (2 per entity, newest first), Mark seen, Edit |
 | Watching, nothing new | One line: "Nothing new in N watched", Edit |
+
+Edit opens every entity as chips under the module. If the reader unwatches the
+last one there, the editor stays open until Done, then the module hides.
 
 A story is new for an entity when it entered after the reader last marked that
 entity seen, and within the last 7 days. The cap keeps a reader returning after
@@ -90,7 +92,6 @@ English pages only. The Korean feed does not load the watchlist yet.
 |---|---|
 | `ai_feed_watchlist_v1` | `{slug: {added_at, seen}}`, at most 25 |
 | `ai_feed_watch_email_v1` | `{slugs, at}`: which topics this browser sent for email. The address is not stored |
-| `ai_feed_watch_intro_dismissed_v1` | `"1"` once the prompt is dismissed |
 
 ## Email alerts
 
@@ -121,7 +122,7 @@ follows, after the daily digest:
 
 PostHog events: `watch_home_view {state, watched, new_count}`,
 `watch_toggle {slug, action, surface, total}`, `watch_item_click {slug}`,
-`watch_mark_seen`, `watch_intro_dismiss`, `watch_email_view {surface}`,
+`watch_mark_seen`, `watch_email_view {surface}`,
 `watch_email_success {surface, count}`.
 
 Judge it by the north-star metric: weekly returning readers among browsers

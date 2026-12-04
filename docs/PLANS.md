@@ -11,6 +11,9 @@
 - Replace mobile scrolling header rails with one shared site chrome across all
   reader-facing pages in a single release:
   `docs/exec-plans/active/2026-06-23-mobile-site-chrome.md`
+- Simplify the UI around one promise: the Brief is the product, Weekly and
+  Storylines are its memory, everything else moves to a Library:
+  `docs/exec-plans/active/2026-12-04-ui-simplification.md`
 
 ## Active product expansion
 

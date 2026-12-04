@@ -22,7 +22,7 @@ them, and `tests/test_home_template.py` fails when a committed page is stale.
 | A link to a page that may have a localized version | `{{href:/path}}` |
 | Inline script | `t('key')` or `t('key', { name: value })` |
 | Inline script, a sentence that holds trusted markup | `tHtml('key', { link: html })` |
-| `web/site-chrome.js`, `nav-updates.js`, `subscribe-inline.js`, `watchlist.js`, `skills-strip.js`, `reader-transfer.js`, `install.js` | `tr('key', 'English text', vars)` |
+| `web/site-chrome.js`, `nav-updates.js`, `subscribe-inline.js`, `watchlist.js`, `reader-transfer.js`, `install.js` | `tr('key', 'English text', vars)` |
 
 The build embeds a `window.UI` dictionary in each page. It holds only the keys
 that page's scripts name in a quoted literal, so write the key out in full. Do
@@ -40,7 +40,7 @@ English value in `config/ui/en.json`. A test checks this.
 Text that comes from data is not UI text. Feed cards and Editor's Desk items
 (titles and summaries from `/api/updates`) are translated per item by the
 pipeline, not through the dictionary. See `docs/product-specs/localized-live-feed.md`.
-The desk's own labels ("Latest from the Editor's Desk", "Show", "Opened") are UI
+The desk's own labels ("Latest updates", "View all updates →", "Opened") are UI
 text and follow the rules here, through `tr()` in `web/nav-updates.js`.
 
 ## Add a string

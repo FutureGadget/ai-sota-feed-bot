@@ -81,8 +81,8 @@ published recap/Playbook indexes and their edition records, served storylines
 (including editorial overlays), compiled wiki/Foundations pages, and validated
 Skill Lab records. `/api/updates` returns this catalog alongside its legacy
 section signals. Its explicit R2 key allowlist is part of the producer
-contract. The browser renders it in the feed, Editor's Desk, section roots and
-`/updates`, and stores opened item versions locally.
+contract. The browser renders it in the Editor's Desk, in-feed desk inserts, section
+roots and `/updates`, and stores opened item versions locally.
 
 No producer writes a second shared manifest. Independently scheduled skill
 publications reach discovery through their existing commits and deployment;

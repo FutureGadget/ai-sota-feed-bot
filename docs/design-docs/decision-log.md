@@ -1,5 +1,15 @@
 # Decision Log
 
+## 2026-12-04 (One promise, the Brief as the product, a Library for the rest)
+
+- **Decision:** The site states one promise (the current headline plus "caught up in about 10 minutes, then you are done") on the web and in the email. The Brief (home feed and daily email) is the product. Weekly recap and Storylines are its memory. Playbook, Agent Know-How, Foundations, Model Radar, Skill Radar, Voices and Community become a Library: they keep their URLs, data and routines, but leave the home page and the header. The work ships in phases, removal first: `docs/exec-plans/active/2026-12-04-ui-simplification.md`.
+- **Context / Problem:** Six blocks sat above the first story on `/` (headline, eight tabs, Skill Radar strip, Watch module, Editor's Desk strip, Model Radar rail). The first headline started at y=754 of a 900px desktop viewport. The menu listed 12 destinations, and the web headline, the email title and the email footer each described the product differently.
+- **Rationale:** In the 30 days ending 2026-12-04, 18 people visited on two or more days. Their pageviews went to the home feed (473) and `/daily` (91). `/playbook` got 2, `/voices` 1, `/topic` and `/foundations` 0. Watch chips were toggled by 2 people, the Model Radar rail was opened 14 times, and the Editor's Desk menu once. 13 of the 18 reached the caught-up end of the Brief. Weekly returning readers stayed at 5 or 6 for eight weeks. The promoted modules did not earn their place above the stories.
+- **Demote, not delete:** The sample is small, so no Library surface or routine is deleted yet. Phase 5 reads the north star, the caught-up rate, subscribe conversions and per-surface pageviews, then decides what to retire and whether the home page should lead with the curated daily edition instead of the live feed.
+- **Watch module:** A reader with no watchlist no longer sees the "Watch what you run" promo on the home page. A reader who already watches something keeps the module, because that reader built it. Chips on story pages and in the card menu remain the way in.
+- **Impact:** Phase 1a removes the four home modules and stops writing `web/skills-top.json` and `web/models-top.json`. Later phases change the header on every page and both email templates.
+- **Rollback:** Each phase is one squash commit. Revert it to restore the previous surface.
+
 ## 2026-12-04 (Card summaries run with thinking off)
 
 - **Decision:** `config/translation.json` gives each surface an optional `thinking` request parameter, passed by `translator.request_json` only when set. The summary surface sets `{"type": "disabled"}`; the translation surfaces set none.
