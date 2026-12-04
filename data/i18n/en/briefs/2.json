@@ -43,5 +43,10 @@
   "brief": "The authors present ReAgent, a loop that uses a rule-based classifier to locate failures, an open-weight teacher to produce corrections checked by the benchmark, QLoRA to retrain the student, and a pre-registered gate that decides whether the updated adapter is deployed. On held-out tasks, hallucinated conversations fell from 95% to 10% and task success rose to 51.5%, but the gate rejected an adapter that hallucinated less without solving more tasks. The remaining failures were decision errors that the detectors and reinforcement learning did not fix, and extending training on the same verified data raised task success to 60.0%, close to GPT-4.1 at 61.5% and under a third of its cost per conversation. Unconsented state changes dropped from 0.152 to 0.010 per conversation, and general capability was reported as preserved.",
   "brief_source": "ce218b5b894d04e1",
   "written_at": "2026-12-04T05:09:41.313774+00:00"
+ },
+ "2fb1ea62e4cbb39e": {
+  "brief": "The vLLM project announces same-day serving support for Amazon Ergo, a 64-layer sparse mixture-of-experts decoder with 1,105.6B total parameters, roughly 55B active per token, and a 262,144-token vocabulary. Layer 0 is a dense ReLU² MLP, while layers 1 to 63 use 256 routed experts with top-8 routing plus one shared expert. The architecture uses 512-token sliding-window attention in three of every four layers and full 1M-context NoPE attention in every fourth layer, so only 16 layers store long-range KV cache. The routed experts ship pre-quantized in MXFP4 (626 GB) and MXFP8 (1.17 TB), with a BF16 checkpoint (2.22 TB) that can be quantized to MXFP8 at load. A single 8× H200 node can serve the MXFP4 checkpoint using Marlin W4A16 with a fused Triton MXFP8 activation kernel, and the Rust frontend is enabled by default.",
+  "brief_source": "5c15663ee6d27fc5",
+  "written_at": "2026-12-04T10:07:59.131315+00:00"
  }
 }
