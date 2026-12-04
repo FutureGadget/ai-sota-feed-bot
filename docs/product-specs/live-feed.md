@@ -76,8 +76,9 @@ release or a version is never typed `release`.
   (`caps.opinion` and `role_totals.opinion` in `config/editorial.yaml`). The
   rest stay in the Brief under the "More from ..." fold and in the Opinions
   view.
-- **Card text.** `publisher_name` is the author as "Name (@handle)". The
-  one-line summary says what the author argued (see Card summaries). An
+- **Card text.** `publisher_name` is the author as "Name (@handle)", with
+  the symbols and emoji people pin to an X name dropped ("Armin Ronacher ⇌"
+  reads "Armin Ronacher"). The one-line summary says what the author argued (see Card summaries). An
   opinion never has a `brief`.
 
 A card admitted as `news` before the collector set the type becomes an
