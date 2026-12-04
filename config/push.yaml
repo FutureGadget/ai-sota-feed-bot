@@ -1,0 +1,28 @@
+# Web Push for the installed app (docs/product-specs/push-notifications.md).
+# Read by pipeline/push_notify.py; the reader-facing switches live in each
+# subscription (api/push.js), not here.
+
+# At most this many pushes per reader per local calendar day. Events past the
+# cap are held and folded into the next push the reader can get.
+daily_cap: 8
+
+# Quiet hours in the reader's own time zone, [start, end) in whole hours.
+# Events in this window are held and folded into one morning push.
+quiet_start_hour: 22
+quiet_end_hour: 7
+
+# A held event older than this is dropped instead of sent.
+held_max_hours: 24
+
+# How long a push service keeps an undelivered push (seconds).
+ttl_seconds: 21600
+
+# The front page is the first stories of the default Brief, in home order.
+front_page_size: 5
+
+# A story that already reached the front page does not push again when it
+# leaves and comes back within this many days.
+front_seen_days: 3
+
+# VAPID "sub" claim: how a push service reaches the sender. A URL, no email.
+vapid_subject: https://www.llm-digest.com

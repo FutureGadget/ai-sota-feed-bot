@@ -120,7 +120,7 @@ def home_params(now: datetime, label: str = HOME_LABEL) -> dict[str, str]:
     }
 
 
-def _fetch_english_feed(params: dict[str, str]) -> dict[str, Any]:
+def fetch_english_feed(params: dict[str, str]) -> dict[str, Any]:
     """The English /api/feed response for ``params``, from the repo's own handler."""
     env = {**os.environ, "FEED_PARAMS": json.dumps(params)}
     res = subprocess.run(
@@ -196,7 +196,7 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
     wanted = _unique([
         it
         for label in (HOME_LABEL, RELEASE_LABEL)
-        for it in _fetch_english_feed(home_params(now, label)).get("items", [])
+        for it in fetch_english_feed(home_params(now, label)).get("items", [])
     ])
     if not wanted:
         print("No items in feed!")

@@ -104,7 +104,7 @@ class FeedParamsTest(unittest.TestCase):
     def test_fetch_hands_the_params_to_the_feed_handler_and_parses_its_json(self) -> None:
         completed = subprocess.CompletedProcess([], 0, stdout='{"items": []}', stderr="")
         with patch.object(localized.subprocess, "run", return_value=completed) as run:
-            feed = localized._fetch_english_feed({"label": "brief", "limit": "5"})
+            feed = localized.fetch_english_feed({"label": "brief", "limit": "5"})
 
         self.assertEqual(feed, {"items": []})
         env = run.call_args.kwargs["env"]
@@ -220,7 +220,7 @@ class BuildLocalizedFeedTest(unittest.TestCase):
             return {"items": items if params["label"] == "brief" else releases or [], "runs": []}
 
         with patch.object(sys, "argv", ["build_localized_feed.py", "--locale", "ko"]), \
-             patch.object(localized, "_fetch_english_feed", side_effect=fetch):
+             patch.object(localized, "fetch_english_feed", side_effect=fetch):
             localized.main(client=client or self.client)
 
     def _store(self) -> dict:
@@ -454,7 +454,7 @@ class BuildLocalizedFeedTest(unittest.TestCase):
 
     def test_dry_run_calls_nothing_and_writes_nothing(self) -> None:
         with patch.object(sys, "argv", ["build_localized_feed.py", "--dry-run"]), \
-             patch.object(localized, "_fetch_english_feed", return_value={"items": [_mk_item(0)]}):
+             patch.object(localized, "fetch_english_feed", return_value={"items": [_mk_item(0)]}):
             localized.main(client=self.client)
         self.assertEqual(self.client.calls, [])
         self.assertFalse(self.store_path.exists())
