@@ -1004,11 +1004,12 @@ def render_daily(
     video_html = video_link_html(cfg, recap, site_path(locale, f"/daily/{recap_date}"), _t(locale, "video_daily"))
 
     # Themed categories: each article links to its /story/<sid> permalink. The
-    # first `full_items_per_theme` carry their source and recap summary; the
-    # rest are one-line headlines, so the brief stays short enough to finish.
+    # first `full_items_per_theme` carry their source and the story's archived
+    # brief in the edition's language (the recap summary when it has none); the
+    # rest are one-line headlines, so the email stays short enough to finish.
     # The one-tap 👍 / 👎 feedback rides on every item's source line.
     full_per_theme = int((cfg.get("daily") or {}).get("full_items_per_theme", 2))
-    briefs = {} if locale == locales.DEFAULT else brief_archive.load(ROOT, locale)
+    briefs = brief_archive.load(ROOT, locale)
     cat_html: list[str] = []
     for idx, c in enumerate(cats, 1):
         name = html.escape(clean(c.get("name", ""), 80))
@@ -1022,7 +1023,6 @@ def render_daily(
             full = pos < full_per_theme
             link = html.escape(story_url(cfg, url) + ("&utm_content=story" if full else "&utm_content=headline"))
             if full:
-                # A localized edition gives its lead stories their translated brief.
                 brief = briefs.get(story_sid(url)) if url else None
                 asum = html.escape(clean(brief, 700) if brief else clean(a.get("summary", ""), 180))
                 arts.append(

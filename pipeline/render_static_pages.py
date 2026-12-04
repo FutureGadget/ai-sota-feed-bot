@@ -1257,9 +1257,7 @@ _BRIEFS: dict[str, dict[str, str]] = {}
 
 
 def story_briefs(locale: str) -> dict[str, str]:
-    """Archived translated briefs for a language, ``{sid: brief}``; none for English."""
-    if locale == locales.DEFAULT:
-        return {}
+    """Archived briefs for a language, ``{sid: brief}``."""
     if locale not in _BRIEFS:
         _BRIEFS[locale] = brief_archive.load(ROOT, locale)
     return _BRIEFS[locale]

@@ -17,7 +17,8 @@ written from. An item is summarized again only when its evidence grew by
 build and a fetched excerpt in another, and a re-summary on every swing would
 pay for the same card forever. An entry written before briefs existed is asked
 once more for its brief, after the build's new items. Entries unseen for
-``prune_days`` are dropped.
+``prune_days`` are dropped. Recap pages show a story's brief long after that,
+so ``save`` also records every brief in the English ``brief_archive``.
 
 An opinion (a post from a watched practitioner account) gets its own prompt:
 one third-person sentence naming the author and saying what they argued, and
@@ -43,11 +44,13 @@ from pathlib import Path
 from typing import Any, Callable, NotRequired, TypedDict
 
 try:
-    from . import enrich, translator
+    from . import brief_archive, enrich, locales, translator
     from .judged_pool import item_key
     from .sources_config import is_opinion
 except ImportError:
+    import brief_archive
     import enrich
+    import locales
     import translator
     from judged_pool import item_key
     from sources_config import is_opinion
@@ -273,7 +276,8 @@ class Summarizer:
     """Applies cached or fresh summaries to feed items, one build at a time.
 
     One instance per build: it owns the call counter, so ``max_calls`` bounds a
-    whole build however many ``apply`` calls it serves.
+    whole build however many ``apply`` calls it serves. ``archive_root`` is the
+    repository whose English brief archive ``save`` updates; None skips it.
     """
 
     def __init__(
@@ -286,9 +290,11 @@ class Summarizer:
         max_calls: int | None = None,
         spend_allowed: bool = True,
         fetch_evidence: Callable[[list[dict[str, Any]]], dict[str, str]] | None = None,
+        archive_root: Path | None = None,
     ):
         policy = _policy()
         self.store_path = Path(store_path)
+        self.archive_root = archive_root
         self.entries = load_store(self.store_path)
         self.ledger = ledger
         self._client = client
@@ -302,7 +308,7 @@ class Summarizer:
         self.cost_usd = 0.0
         self.stats = {
             "items": 0, "applied": 0, "cached": 0, "summarized": 0, "rejected": 0, "opinion_restated": 0,
-            "briefed": 0, "brief_rejected": 0, "brief_backfill": 0,
+            "briefed": 0, "brief_rejected": 0, "brief_backfill": 0, "briefs_archived": 0,
             "errors": 0, "fetched": 0, "skipped_cap": 0, "skipped_error": 0,
             "skipped_no_evidence": 0, "skipped_not_configured": 0, "skipped_not_allowed": 0,
         }
@@ -320,7 +326,10 @@ class Summarizer:
     # -- store ---------------------------------------------------------------
 
     def save(self) -> int:
-        """Drop entries unseen for ``prune_days`` and write the store. Returns how many were pruned."""
+        """Drop entries unseen for ``prune_days``, write the store and archive its briefs.
+
+        Returns how many entries were pruned.
+        """
         cutoff = (self._now() - timedelta(days=self.prune_days)).isoformat()
         stale = [k for k, e in self.entries.items() if str(e.get("last_seen") or "") < cutoff]
         for key in stale:
@@ -329,6 +338,8 @@ class Summarizer:
             self.store_path,
             {"version": STORE_VERSION, "updated_at": self._now().isoformat(), "entries": self.entries},
         )
+        if self.archive_root is not None:
+            self.stats["briefs_archived"] += archive_briefs(self.archive_root, self.entries)
         return len(stale)
 
     # -- apply ---------------------------------------------------------------
@@ -519,6 +530,15 @@ class Summarizer:
         )
 
 
+def archive_briefs(root: Path, entries: dict[str, Entry]) -> int:
+    """Record every entry's brief in the English brief archive. Returns how many changed."""
+    return brief_archive.record(root, locales.DEFAULT, {
+        key: {"brief": e["brief"], "brief_source": e["evidence_hash"], "written_at": e["summarized_at"]}
+        for key, e in entries.items()
+        if e.get("brief")
+    })
+
+
 def apply_to_ledger(
     summarizer: Summarizer,
     run_at: str,
@@ -598,6 +618,7 @@ def for_build(*, spend_allowed: bool | None = None, client=None) -> Summarizer:
         ledger=translator.Ledger(translator.DEFAULT_LEDGER_PATH),
         spend_allowed=spend_allowed,
         fetch_evidence=fetch_missing_evidence,
+        archive_root=ROOT,
     )
 
 
