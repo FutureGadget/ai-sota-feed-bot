@@ -54,7 +54,7 @@ accent, Geist for text and headings, Geist Mono for ranks, scores, prices and
 dates, 1px lines, 8px controls, and a dark mode designed alongside light.
 
 - `web/site-chrome.css` owns the palette tokens (`--bg`, `--card`, `--border`,
-  `--line-strong`, `--accent`, `--muted`, `--fg`, `--signal`, `--warm`, the
+  `--line-strong`, `--separator` (inline "·" separators), `--accent`, `--muted`, `--fg`, `--signal`, `--warm`, the
   editorial washes such as `--brief-wash`) for light and dark, plus the type
   tokens `--font-display`, `--font-serif`, `--font-sans` (all Geist) and
   `--font-mono` (Geist Mono). The fonts are self-hosted in `web/fonts/` (SIL
@@ -69,7 +69,9 @@ dates, 1px lines, 8px controls, and a dark mode designed alongside light.
   palette, such as storyline timeline hues (`--t-*`) or layout knobs.
 - `tests/test_site_chrome.py` (`BroadsheetThemeTest`, named for the previous
   theme) enforces both rules and checks that text tokens hold 4.5:1 contrast
-  on `--bg`, `--card` and the wash.
+  on `--bg`, `--card` and the wash. `--separator` holds at least 2.5:1 on
+  `--bg` and `--card` while staying quieter than `--muted`; a "·" painted with
+  `--border` disappears in dark mode, and the test rejects one.
 - Avoid the old broadsheet devices when you touch a page: monospace all-caps
   kickers, left-border callouts, square controls. Use sentence-case labels,
   Geist Mono only for data, and Basecoat components.
