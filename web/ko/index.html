@@ -1903,7 +1903,7 @@
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261204-card-selected" />
+  <link rel="stylesheet" href="/front-page.css?v=20261204-meta-part" />
   <link rel="stylesheet" href="/watchlist.css?v=20261204-home-simplify" />
 </head>
 <body>
@@ -4211,7 +4211,7 @@
     // The masthead status joins its parts with " · ". Each separator is a
     // space with its dot painted as the background, so where the line wraps
     // the browser drops that space, dot and all, instead of ending a line
-    // with a stray "·".
+    // with a stray "·". The line wraps only there: each part stays whole.
     function setMetaLine(text) {
       const meta = document.getElementById('meta');
       meta.replaceChildren();
@@ -4222,7 +4222,10 @@
           sep.textContent = ' ';
           meta.append(sep);
         }
-        meta.append(part);
+        const item = document.createElement('span');
+        item.className = 'meta-part';
+        item.textContent = part;
+        meta.append(item);
       });
     }
 
