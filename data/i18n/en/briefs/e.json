@@ -24,6 +24,11 @@
   "brief_source": "05d5a87b44a24cd5",
   "written_at": "2026-12-04T06:08:33.497385+00:00"
  },
+ "e82017f5cd83984f": {
+  "brief": "The authors introduce Mask-Driven Speech Multi-Token Prediction (MSMTP), which replaces contiguous spans of speech tokens with masks at their original positions so the decoder learns to predict the next real token despite missing acoustic history. At inference, the native output head predicts up to K+1 tokens from the final real position and K appended masks, and those predictions are committed directly without a separate draft model or verification stage. On VocalNet-8B, four epochs took 116 GPU-hours for MSMTP, compared with 161 for the TiDAR speech adaptation and 467 for the YLKF adaptation. With K=2, generating up to three speech tokens per forward pass accelerated waveform synthesis by 1.34-1.77x over matched autoregressive baselines on an NVIDIA H800 on SEED-TTS English and Chinese. Word and character error rates rose by 0.25 and 0.10 points on CosyVoice 2 and by 1.23 and 1.38 points on CosyVoice 3, with mean naturalness scores from five listeners between 4.40 and 4.95 out of five.",
+  "brief_source": "12ad03dd1223528e",
+  "written_at": "2026-12-04T20:08:22.598657+00:00"
+ },
  "ea8f410f4558b8dc": {
   "brief": "The creator, Oliver Zehentleitner, presents Maity as an open source software factory where users connect their own agents and subscriptions with one command, coordinated through hierarchies, trust barriers and a central inbox that surfaces only decisions, blockers or outages. Owner boundaries and an agent firewall separate the user's own fleet from trusted supporters and outside contributors, with scoped cards and configurable review gates, which his setup runs at two approvals before work counts as done. Project knowledge is kept in KTW, plain Markdown stored inside the git repo instead of a separate database. He reports roughly 600,000 lines of code, about 244,000 of them tests, and nearly 2,300 merged PRs with zero reverts. The project is in public beta, the post advises running local agents under a separate OS account, sandbox or VM, and on a separate network segment, and the system is stated to handle 2,000 concurrent connections, with DB scaling implying a 5 to 15 minute interruption. He asks for feedback, security red-teaming, and help bringing the runner to macOS and Windows.",
   "brief_source": "09cd727b14157f20",
@@ -58,5 +63,10 @@
   "brief": "The authors argue that language models keep a persistent tendency to give plausible but unsupported answers, even with error-free training data and explicit abstention examples, which they call overcommitment. Their method, UnCommit, identifies a low-dimensional representation subspace where this tendency can be separated from legitimate answering and general instruction-following. It then trains a small LoRA adapter to steer overcommitted representations toward abstention while keeping desired behaviours intact. Across dense and Mixture-of-Experts models and several benchmarks, the approach lowers the false commitment rate by 9.6 percentage points relative to the strongest baseline. It also reduces hallucinated responses on unseen factual benchmarks while largely preserving correct answering.",
   "brief_source": "48f1de24774ad977",
   "written_at": "2026-12-04T05:09:54.212655+00:00"
+ },
+ "ef423b9641c478fe": {
+  "brief": "Sinter, a Rust and hand-fused Metal 4 inference engine for Apple Silicon, reads config.json at load time and fuses all transformer layers into a single persistent GPU kernel. It supports Qwen4 with Hyper-Connections, zero-copy mmap PLE n-gram tables, and native MTP speculative decoding, along with Qwen3.5, Qwen3.6, Qwen3-Next, and several dense GQA models such as Qwen3, Llama 3, Mistral, and Qwen2. On an Apple M3 Ultra with the Qwen4 MTP head, the author reports 96.8 tokens per second decode against 31.2 for mlx-lm 0.32.3.dev26 on a 114-token JSON prompt, using 20.2 GB of GPU RAM versus 31.3 GB. The engine serves an OpenAI-compatible HTTP API and can load supported 4-bit MLX checkpoints directly by Hugging Face repo ID. These figures come from the author's own benchmark on one machine and prompt, so engineers should verify them on their own workloads.",
+  "brief_source": "500c80e20e55bbb8",
+  "written_at": "2026-12-04T20:08:10.786567+00:00"
  }
 }

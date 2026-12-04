@@ -64,6 +64,11 @@
   "brief_source": "48f1de24774ad977",
   "written_at": "2026-12-03T02:10:14.739533+00:00"
  },
+ "ef423b9641c478fe": {
+  "brief": "Sinter 是以純 Rust 搭配手動融合 Metal 4 核心所開發的 Apple Silicon 持久化 LLM 推論引擎，支援 Qwen4、Qwen3.5／3.6／Qwen3-Next MoE、標準 MoE 與 Qwen3、Llama 3、Mistral 等 Dense GQA Transformer，並提供無損推測解碼與一行指令從 Hugging Face 下載模型。載入時會讀取 config.json，將模型專屬常數注入調校過的著色器，把所有 Transformer 層融合為單一持久化 GPU 核心，並提供相容 OpenAI 的 HTTP API。在 Apple M3 Ultra（60 核心 GPU、96 GB 統一記憶體）上，針對同一份 4-bit 檢查點與 114 token 的結構化 JSON 提示詞，sinter 以 4.40 秒完成 367 個 token（解碼 96.8 tok/s，使用 20.2 GB GPU 記憶體），mlx-lm 則需 12.28 秒（31.2 tok/s，31.3 GB）。文中稱解碼速度快 3.1 倍、整體耗時快 2.8 倍、GPU 記憶體少 35%。",
+  "brief_source": "500c80e20e55bbb8",
+  "written_at": "2026-12-04T20:08:43.628075+00:00"
+ },
  "ef546c630dcfa6ac": {
   "brief": "AI 模型本身不具記憶，應用程式每次都會重送整段對話，因此受限於上下文視窗。Mnemonic Proxy 位於程式開發代理與本地模型伺服器之間，不將舊對話摘要，而是把原始文字存入封存庫，只留給模型一行可取回內容的指令。在使用 Qwen3.5-9B 與 opencode 的九輪測試中，128K 視窗約在第 6 輪就已填滿；搭配代理的 32K 視窗在相同 GPU 記憶體下撐到第 9 輪，且第 1 輪的數值完整保留。模型在三次工作階段中有一次未經提示就以 recall 取回這些數值。文中也指出，同一模型的伺服器在 32K 視窗下使用 6,580 MiB，128K 則為 9,748 MiB。",
   "brief_source": "cbb64db142021479",
