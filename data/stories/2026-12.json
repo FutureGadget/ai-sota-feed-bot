@@ -1302,6 +1302,22 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVEk4RFp5LXplbWN3anA4MzR3WDFVbDlnY1hxSjZ6YVBRTHZCb1RiWUhMZUFlWU84cFVPbmxMTzUydDJ0SkZuSGExM2dMTnRFdFdzMUwzS2xKNXgzRmxTc0psU3BILTFsQ3o5ZmZTODcwcnVPbGxHRVlFR08wQjRJbg?oc=5"
  },
+ "339456fa0cf2f1a5": {
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "23596cf71fe46b76",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-03T18:39:41+00:00",
+  "sid": "339456fa0cf2f1a5",
+  "source": "arxiv_llm_reliability",
+  "summary": "Uncertainty quantification (UQ) methods detect hallucinations by assigning each LLM response a confidence score based on its token probabilities, self-consistency among sampled responses, or the model's self-assessment. Regulation increasingly requires watermarking of LLM-generated text, which changes how the model selects tokens and thereby alters the signals that UQ methods rely on. We evaluate UQ on watermarked LLMs and find that its performance can drop considerably when confidence scores are computed from watermarked token probabilities or from repeated generations that share the same watermark key, two settings that users of commercial APIs may face. Under SynthID and GumbelSoft, mean AUROC over models and datasets decreases by 0.05--0.09 for token-probability-based scorers and by 0.10--0.15 for self-consistency scorers. To recover the performance of self-consistency scorers, the conventional approach when token probabilities are unavailable, we propose \\emph{echoed-salt generation}, a black-box method that prompts the model to begin each sampled response with a distinct random string and discards the string before scoring. Across four watermarking schemes, five open-weight LLMs and four short-form datasets, echoed-salt generation restores the AUROC of self-consistency scorers to within 0.01 of standard sampling without a watermark and recovers most of the lost AUROC on two commercial LLMs.",
+  "summary_1line": "Watermarking LLM output can degrade uncertainty quantification hallucination detectors, and a black-box echoed-salt generation method is proposed to restore self-consistency scorer performance.",
+  "title": "Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06243v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "340d17fad4c3b508": {
   "first_seen": "2026-12-02T16:07:32.365181+00:00",
   "id": "b1e5d24bfeb21ce2",
@@ -1408,6 +1424,23 @@
   "type": "news",
   "url": "https://github.com/plexe-ai/pocketeng",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
+ },
+ "38a1e074a92d1d0e": {
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "9936fbd3a1e6ebfb",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-03T08:30:26+00:00",
+  "sid": "38a1e074a92d1d0e",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Agents based on large language models (LLMs) that utilize tools must make a critical decision before taking any action: whether to act immediately, verify information first, seek clarification from the user, or abstain. This decision becomes more complex when previously verified evidence is no longer valid, requiring the agent to determine its validity through timestamps or event logs. We investigate this issue using two controlled test sets across five simulated tool-use domains. We compare five approaches: direct prompting, cautious prompting, self-review, always-verify, and a \"checklist-and-rule\" method. Five open-weight models were evaluated on both sets: Qwen2.5 (in 3B, 7B, 14B, and 32B-AWQ variants) and Mistral-Nemo 12B. The effectiveness of the checklist approach varies across models. Compared to direct prompting, the checklist leads to a significant increase in unsafe actions for the 3B and 7B models, whereas it results in a decrease for the Nemo model. For the 14B and 32B models, the shift is in the desired direction; however, on the compound benchmark, these differences are statistically inconclusive. The 32B model achieves the highest paired accuracy on the compound benchmark: no unsafe actions were observed across 144 non-ACT episodes, though this does not imply the complete absence of risk. Paired accuracy is 95.1%, with an average of 1.22 model invocations per episode. Removing the \"evidence freshness\" component from the checklist results in an 18.1 percentage-p",
+  "summary_1line": "Researchers compare five decision strategies for tool-using LLM agents on whether to act, verify, ask, or abstain, across five simulated domains and five open-weight models.",
+  "title": "Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.05236v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "3ab41854096440bb": {
   "content_excerpt": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf—prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember—and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter—and let it decide everything else . Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17–62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. 11 / 11 highest score 11 / 11 lowest cost +5.1 points vs. first-party, on average −49% cost vs. first-party, on average One benchmark, each family’s first-party harness against Freehand, and only the model changes. On all three lower-tier mode",
@@ -1591,6 +1624,22 @@
   "title": "Introducing mid-conversation instructions in the Gemini API",
   "type": "news",
   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates"
+ },
+ "436dddee87bb256f": {
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "ab8dde15cdb9fca1",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-04T08:06:52+00:00",
+  "sid": "436dddee87bb256f",
+  "source": "hackernews_ai",
+  "summary_1line": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+  "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.02442",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "439a2932a5c814dc": {
   "first_seen": "2026-12-03T18:06:09.888324+00:00",
@@ -2226,6 +2275,22 @@
   "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "540b94edbdd225ca": {
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "e821d1fc76cc2c1c",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-03T18:59:22+00:00",
+  "sid": "540b94edbdd225ca",
+  "source": "arxiv_cs_lg",
+  "summary": "One-step text-to-image generators are typically distilled or fine-tuned from pretrained multi-step diffusion models, as training them from scratch remains challenging. Sphere encoders are an emerging alternative to diffusion that natively support fast, single-step generation. We extend the sphere approach to text-to-image generation while leveraging the latent space of a standard frozen visual encoder. To achieve strong single-pass performance, we introduce a new self-compression loss that trains the one-step prediction to match the model's current few-step generation from the same starting point, resulting in single-pass images that match the quality of a more expensive multi-step pipeline. Trained from scratch, our model achieves 0.82 on GenEval in a single forward pass without guidance. Operating on dense visual latents, the model also performs zero-shot edits on images by deleting, moving, rescaling a subject's tokens, remapping tokens to follow a painted layout, or shifting their latents along attribute directions--each in one forward pass without inversion. Interpolating captions or latents on the sphere produces coherent intermediate images. With brief fine-tuning, the same model handles one-step inpainting, outpainting, spatial control, and instruction-based editing in a single forward pass.",
+  "summary_1line": "Researchers extend sphere encoders to text-to-image generation using a frozen visual encoder's latent space, reporting a GenEval score of 0.82 in one forward pass without guidance.",
+  "title": "Sphere Encoders for One-Step Text-to-Image Generation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06311v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "5439e917c15f782b": {
   "content_excerpt": "DeepSeek releases Huawei chip inference data as Chinese computing power moves towards commercial scale 联合早报",
   "first_seen": "2026-12-03T03:06:27.976139+00:00",
@@ -2584,6 +2649,20 @@
   "type": "news",
   "url": "https://pine.pmnd.re",
   "why_it_matters": "Matches feed focus: agent, harness."
+ },
+ "62fbbf65084c1a26": {
+  "content_excerpt": "InfoQ Homepage News Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ Microsoft recently made Azure HorizonDB generally available , providing teams a managed PostgreSQL-compatible database that separates compute from storage and runs vector search, hybrid retrieval, and model calls inside the engine. When the company announced an early preview at Ignite 2025, the service targeted up to 3,072 vCores and 128 TB of shared storage, positioning Azure against Amazon Aurora and Google AlloyDB in scale-out PostgreSQL. The generally available release runs in 13 regions across the Americas, Europe, and Asia Pacific, supports databases up to 128 TB, and integrates with Microsoft Entra ID, private endpoints, and customer-managed keys. Microsoft claims up to 8x faster OLTP performance than self-managed PostgreSQL on a HammerDB TPROC-C benchmark, sub-millisecond commit latency, and failover in under five seconds. The Microsoft Learn overview describes a database-as-a-log design in which compute writes only the write-ahead log to storage, and storage nodes rebuild data pages from that log, removing checkpoint I/O from the write path. Each cluster has one writer and up to 15 readers that share a single copy of the data, with 8 GB of memory and 32 GB of local NVMe cache per vCore. A read-write endpoint always follows the current writer after failover, while a read-only endpoint balances across readers that may lag slightly behind recent commits.",
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "19bda501500bbd45",
+  "image_url": "https://res.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/en/headerimage/generatedHeaderImage-1795956570083.jpg",
+  "published": "2026-12-04T08:13:00+00:00",
+  "sid": "62fbbf65084c1a26",
+  "source": "infoq_ai_ml",
+  "summary": "Microsoft has made Azure HorizonDB, its PostgreSQL-compatible database with disaggregated compute and storage, generally available in 13 regions, a year after its Ignite 2025 preview. The release adds in-database AI functions and hybrid search, while a serverless Fabric HorizonDB enters preview and several operational features remain missing. By Steef-Jan Wiggers",
+  "summary_1line": "Microsoft has made Azure HorizonDB generally available, a managed PostgreSQL-compatible database with vector search and AI functions in SQL, supporting databases up to 128 TB across 13 regions.",
+  "title": "Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
  },
  "6387bb1006322fb3": {
   "content_excerpt": "InfoQ Homepage News AWS Context Goes Generally Available With Free Shared Graphs for Business Agents AWS has made AWS Context generally available, a service that builds a shared context graph of how an organization’s data, terms, and rules relate so agents can query that map instead of relying only on hand-written prompts and skills. According to AWS, creating and storing those graphs for eligible first-party database and analytics services carries no additional charge. The service connects to data and documents where they already live. It maps business terms, calculations, and policies into a graph that agents can search and retrieve through MCP tools, including agents built with Amazon Bedrock AgentCore, AWS Quick, AWS Strands, Claude Code, and Kiro. Results inherit the caller’s AWS Identity and Access Management permissions, and AWS says each answer can be traced back to its sources. Context causes most agent failures, not the model. A map of what fields mean and where they came from moves accuracy more than a longer context window, and visible sources are what make an answer reviewable in production. AWS Context is meant to improve as agents and experts use it. Teams can add data dictionaries, query examples, and retrieval instructions. Curation policies with human review decide which changes enter the shared graph, and evaluation tests check context quality. Amazon says an internal version has run for more than a year across more than 9 million nodes and powers millions ",
@@ -3362,6 +3441,18 @@
   "title": "Show HN: AgentKit – Sandboxing AI agents with Linux namespaces",
   "type": "news",
   "url": "https://github.com/Zivora-Logic-Ventures/agentkit-cli"
+ },
+ "7f7568fcf155f654": {
+  "content_excerpt": "We read the official pages of 8 platforms four times a day and line up shutdown dates, new models and switching costs. Add your models and we tell you 30 and 7 days ahead. Add this address to your calendar app: AI model shutdowns appear automatically and update when the official dates change. Google Calendar: Other calendars ＋ → From URL · Outlook and Apple Calendar: paste it as a subscription Source: Amazon Bedrock official shutdown schedule · checked Dec 4 · published only when two reads 6 hours apart agree Tap a week to open the monthly plan for that month; this week opens the weekly issue. Add the address to Google, Outlook or Apple Calendar once and shutdown dates arrive on their own. Google Calendar: Other calendars ＋ → From URL · Outlook and Apple Calendar: paste it as a subscription",
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "ae36fcbafd86d5d2",
+  "published": "2026-12-04T07:09:54+00:00",
+  "sid": "7f7568fcf155f654",
+  "source": "hackernews_ai",
+  "summary_1line": "A Show HN project tracks official deprecation and shutdown dates for AI models across eight platforms, checking the official pages four times daily and offering calendar subscriptions.",
+  "title": "Show HN: AI Model Calendar – Official deprecation dates across 5 providers",
+  "type": "news",
+  "url": "https://aimodelcalendar.com"
  },
  "832c34f38b1a7f34": {
   "content_excerpt": "Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore, answer-only grading misses such failures in the execution process. Therefore, we address this with WebRelay, a plan-first, phrase-last synthesis framework that locks cross-site routes, deliverables, and trajectory-checkable requirements over a 517-site typed information-flow graph before a language model chooses entities and phrases goals, yielding 3,549 tasks. From this pool, we curate LH-LiveWeb, 100 human-audited live-web tasks across 100 distinct hosts with page-grounded, drift-tolerant answer keys, evaluated across artifact, process, and answer layers from recorded trajectories and screenshots. To unify execution, training, and evaluation, we develop BrowseHarness, an integrated browser infrastructure that pairs consistent live interaction with grounding gates filtering covert execution shortcuts from teacher trajectories. On LH-LiveWeb, seven frontier models achieve 45.0% to 70.0% strict success, averaging 56.7%, whereas answer-only grading overstates performance by 18 to 33 percentage points. Comparing four agent harnesses across the same five frontier models reveals a performance spread of nearly 20 points, with BrowseHarness ranking highest in mean delivery and performing on",
@@ -5958,6 +6049,22 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.15",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "e94aa6b2f316d7d9": {
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "b3a35deb4e0117f2",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-04T08:52:08+00:00",
+  "sid": "e94aa6b2f316d7d9",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.176.0-alpha.5",
+  "summary_1line": "Release 0.176.0-alpha.5",
+  "title": "codex rust-v0.176.0-alpha.5",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.5",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "e96a8d0e4e3b8cf7": {
   "first_seen": "2026-12-03T23:10:05.755068+00:00",
   "id": "04a4019c293aaeab",
@@ -6148,6 +6255,22 @@
   "url": "http://arxiv.org/abs/2612.06134v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
+ "f09b7b0d0b73383e": {
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "24899dfa1c690709",
+  "matched_topics": [
+   "harness"
+  ],
+  "published": "2026-12-03T18:59:55+00:00",
+  "sid": "f09b7b0d0b73383e",
+  "source": "arxiv_cs_cl",
+  "summary": "Language models remain limited at improving across a stream of tasks by learning from experience. We study experiential knowledge accumulation: converting earlier task trajectories into reusable knowledge in free-form text that improves performance on later tasks. Although memory harnesses and workflows are effective, they are insufficient alone: models often fail to abstract rules or procedures that are salient for reuse, and instead record task-specific details that do not generalize to future tasks. We therefore propose to learn the memory update policy from outcomes on later tasks, using a minimal harness that leaves the model free to decide what to retain. Our method, NoteTaker, trains a notebook model that rewrites a persistent notebook after each task, in two stages: SFT on teacher-generated notebook updates, followed by RL on short task streams, where each update receives credit only from the rewards of subsequent tasks it can influence. On 40-task streams from AppWorld, ALFWorld, and MiniGrid, with Qwen3.5-9B solving the tasks, our trained 9B notebook model raises average held-out success from 33.6 to 53.8, outperforming prior memory harnesses paired with the untrained model, as well as several much larger notebook models. These gains also transfer to held-out tools and environments, to trajectories from other task models, to streams longer than those seen in training, and to other benchmarks in most cases. Our analysis shows that our causal accumulated reward learns",
+  "summary_1line": "Researchers propose NoteTaker, which trains a notebook model with SFT and then RL to rewrite a persistent notebook of reusable text knowledge after each task, rewarded by later task outcomes.",
+  "title": "Learning to Learn Experiential Knowledge",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06319v1",
+  "why_it_matters": "Matches feed focus: harness."
+ },
  "f151eca6b892f4e8": {
   "content_excerpt": "Large Language Models (LLMs) have recently been shown to be excellent generators of tabular synthetic data for small training datasets through in-context learning. Privacy audits of tabular synthetic data, however, largely rely on Membership Inference Attacks (MIAs) that search for overly dense regions of the feature space. LLMs instead generate a table as text: they memorize the categorical values and digit patterns of their context and often reproduce them with small numeric perturbations, a signal that feature-space attacks can miss. We propose the String Likelihood Ratio Attack (String-LRA), a no-box MIA that targets string memorization and perturbation in LLM-generated tabular data. String-LRA uses character and digit Witten-Bell Character Tries fit on a reference sample to estimate a likelihood ratio that weighs whether the values of a synthetic row were reproduced from a target record, exactly or within a neighborhood of its numeric strings, or drawn from the population by chance. In a benchmark of nine generators and 34 datasets, String-LRA outperforms existing string-space attacks and the strongest corresponding baseline among ten feature-space attacks for AUC on every generator. In ablations, we find that String-LRA is insensitive to hyperparameters, needs only a small reference sample to achieve most of its advantage and runs in about a second of CPU time, is model agnostic, and, at the shadow budget we test, matches shadow-model attacks that assume generator acces",
   "first_seen": "2026-12-03T00:07:16.404628+00:00",
@@ -6177,6 +6300,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.17",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "f2acd64e1dd1e337": {
+  "first_seen": "2026-12-04T09:07:20.075998+00:00",
+  "id": "cc87e5237facb13f",
+  "published": "2026-12-04T08:58:38+00:00",
+  "sid": "f2acd64e1dd1e337",
+  "source": "hackernews_ai",
+  "summary": "Hi HN! I’m Sait, one of the founders of Inference Jungle. I’ve been working with single board computers for 14 years and with NPUs for the past two. New boards and accelerators come out all the time, and buying and testing them to figure out which combination works best for an on-device AI model has become expensive and time consuming. I built Inference Jungle so anyone can test their model on real hardware before buying it. We started with Raspberry Pi 5 boards paired with Hailo, DEEPX, or MemryX accelerators. Today we added two Intel N150 mini PCs, each with 12 GB of RAM. One has a DEEPX M1 and the other has an Axelera Metis. You can now try the same DEEPX M1 on both Arm and x86, or compare two different accelerators on the same Intel platform. You can pick a device and SSH into it from your laptop. Vendor’s SDK is already installed. With a membership, rentals start at $0.10 per hour. We have LLM and Vision AI demo videos: LLM: https://www.youtube.com/watch?v=5m5OeMYeBvM\\&t Vision AI: https://www.youtube.com/watch?v=WApU1iVDvWg The first 10 people to use COUPON-HN get one free month of membership and 10 free hours of hardware rental. I’d love to hear your thoughts about my new startup. Thanks.",
+  "summary_1line": "Inference Jungle rents hourly access to Raspberry Pi 5 and Intel N150 systems fitted with Hailo, DEEPX, MemryX or Axelera AI accelerators, with rentals from $0.10 per hour for members.",
+  "title": "Show HN: Rent Raspberry Pi 5 and Intel N150 systems with AI accelerators hourly",
+  "type": "news",
+  "url": "https://inferencejungle.com"
  },
  "f2dabf227b4dd906": {
   "content_excerpt": "The zero-dependency runtime seatbelt, loop killer, and human-approval gate for AI Agents. AgentGuard protects production AI agents from the quiet failures that dollar caps alone miss—stopping consecutive tool loops, duplicate retries on timeouts, unverified side effects, and unapproved irreversible actions. Aggregate Dollar-Velocity Caps ( max_spend_per_minute ): Stops rapid spend bleed (e.g., ten $2 calls in 60 seconds) even when every single action is under max_spend . Strict Tool Allowlisting ( allowed_tools ): Eliminates keyword whack-a-mole by blocking any tool not explicitly allowlisted. Dry-Run / Shadow Preview Mode ( dry_run=True ): Simulates full agent workflows through every policy check and outputs a projected spend receipt ( get_dry_run_summary() ) before committing real side effects. Consecutive Tool-Loop Detection ( max_consecutive_repeats ): Halts runs when an agent calls the same tool repeatedly—even if arguments change slightly or calls are spaced out. Human-in-the-Loop Approval Gate ( require_approval_for ): Pauses execution on irreversible actions ( send , pay , delete ) until a human approves via callback or webhook. Duplicate-Action Prevention (Idempotency): Automatically hashes (action, args, kwargs) to block double-charges and duplicate emails after API timeouts. Verify-After-Act ( verify_fn ): Runs a lightweight post-execution check to catch silent failures when an agent reports success without the real-world effect occurring. Two-Phase Variable Cost A",
