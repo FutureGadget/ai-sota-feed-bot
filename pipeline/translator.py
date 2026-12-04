@@ -114,6 +114,16 @@ def model_for(surface: str) -> str:
     return _read_policy()["surfaces"][surface]["model"]
 
 
+def thinking_for(surface: str) -> dict | None:
+    """The surface's ``thinking`` request parameter, None to leave the model's default.
+
+    It sits next to the model in config/translation.json because the accepted
+    values depend on the model: Haiku 5.5 takes ``{"type": "disabled"}``, Sonnet 5.5
+    rejects it.
+    """
+    return _read_policy()["surfaces"][surface].get("thinking")
+
+
 GITHUB_OIDC_AUDIENCE = "https://api.anthropic.com"
 
 
@@ -340,6 +350,7 @@ def request_json(
     client,
     ledger: Ledger | None = None,
     max_tokens: int | None = None,
+    thinking: dict | None = None,
 ) -> tuple[dict[str, str], float]:
     """One Claude request whose reply must be a JSON object with exactly ``keys``.
 
@@ -357,6 +368,7 @@ def request_json(
             max_tokens=limit,
             system=system,
             messages=[{"role": "user", "content": user}],
+            **({"thinking": thinking} if thinking else {}),
         )
         spent = _cost(model, response.usage)
         cost += spent
