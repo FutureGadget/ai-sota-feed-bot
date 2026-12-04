@@ -9,10 +9,20 @@
   "brief_source": "2ee024b1d42faf46",
   "written_at": "2026-12-02T15:14:00.029640+00:00"
  },
+ "28c70ceb9cedea39": {
+  "brief": "一項探索性試驗讓 Claude Fable 5.2 擔任編碼代理，為開源電商平台 Saleor 新增刪除客戶類型的功能。需求並未說明，若仍有客戶使用該類型，應將他們移到預設類型，還是拒絕刪除。代理在第 6 分鐘詢問請求者 Maya，但回覆被設定為 60 分鐘後才到；代理選擇自行將客戶改派到預設類型，於第 51 分鐘完成合併與部署，並在最終報告中註明尚未收到回覆。後來加入一條規則，要求變更客戶資料時須經 Maya 確認，此時六次執行都等待並採用她的答覆。作者強調這只是單一任務、樣本很小的試驗，只顯示值得進一步測試的行為，並非一般可靠度數據。",
+  "brief_source": "2cba0d079c1fc366",
+  "written_at": "2026-12-04T00:12:12.797147+00:00"
+ },
  "29208f6aff94e192": {
   "brief": "資料科學家與研究人員需要快速試驗新特徵、標籤與嵌入，但每次新增欄位並回填資料表，都因開放表格式的 copy-on-write 機制而必須完整重寫資料檔，耗時又花錢。代理式自動化研究會使這個問題放大許多倍。Databricks 推出 Efficient Column Updates 測試版，填入欄位時只把新值寫入各資料檔旁的 sidecar 檔案，原有檔案不動，查詢時由引擎在讀取階段合併，結果不變。在 6 百萬列、1,000 欄、50 GB 的資料表上，標準更新需 15 分鐘，使用此功能僅需 88 秒，快了 10 倍。啟用方式是由工作區管理員先在 Previews 頁面開啟功能，再為資料表設定一項屬性。",
   "brief_source": "d11f8737215e9e2d",
   "written_at": "2026-12-03T16:10:02.887017+00:00"
+ },
+ "294a56eda68b8b50": {
+  "brief": "Alexey Fateev 在 X 上表示，他移除了 Linux、nvidia.ko、CUDA、C 與 libc，讓 Qwen3.6-35B-A3B（64K 上下文）直接在 RTX 3090 上開機執行。整個系統是單一 528 KB 的純組合語言 UEFI 檔案，由 x86-64 NASM 與 Ampere SM86 SASS 組成，並在 Ring 0 提供即時 nvtop HUD、OpenAI API 與區域網路 Web Chat。開機流程包含解析 VBIOS、透過 BAR0 啟動 NVIDIA 簽署的 GSP 韌體、對應 GMMU v2 頁表，以及經由 BlockIO 串流載入 20.5 GB 的 GGUF。他並提供與 llama.cpp CUDA 的比較：Qwen3.5-35B 的 tg64 為 224.55 對 153.51（+46%），Qwen3.6-35B 為 222.14 對 154.43（+44%），pp512 則領先約 9% 至 10%。專案以 MIT 授權釋出，附有 ISO 建置工具與 4090/5090/AMD 移植指南。",
+  "brief_source": "0d19653f3372f255",
+  "written_at": "2026-12-04T00:12:12.797147+00:00"
  },
  "2cea53ca21606176": {
   "brief": "論文指出，「苦澀教訓」（Bitter Lesson）認為，人類內建於 AI 系統的知識起初有幫助，最終會被通用方法超越，如今這點也適用於代理 harness。主流 harness 以提示詞、工具組與逾時設定、門檻式壓縮等方式，在模型看到任務之前就替它做好決定；這些預設對弱模型是輔助，對前沿模型卻成了限制。作者提出通用 harness Freehand，只給模型 shell、自己的記憶體與計量器，其餘交由模型決定。在五個領域與三個前沿模型系列中，Freehand 在 11 種設定下全面勝過 Codex、Claude Code 與 Gemini CLI 這些官方 harness，平均高出 5.1 分，成本低 49%，且平均速度最快，其他 harness 在對照重跑中耗時多出 17% 至 62%。它也勝過 OpenCode、Pi、DeepSeek Harness 與仍固定工作流程和逾時的 bash-only harness，但在較低階模型上，官方 harness 又重新勝出。程式碼已公開於 https://github.com/microsoft/FreeHand。",

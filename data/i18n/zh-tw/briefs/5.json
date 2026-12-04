@@ -19,6 +19,11 @@
   "brief_source": "3ceccbf63fcb5c7a",
   "written_at": "2026-12-02T18:08:47.127964+00:00"
  },
+ "56d181441129aabe": {
+  "brief": "Claude Code v2.1.336 為由 Anthropic Enterprise Admin Console 管理的組織新增多項功能，包括套用 hooks 與狀態列設定、支援 Amazon Bedrock、Mantle、Google Cloud Agent Platform 與 Microsoft Foundry 連線的 base URL，以及 Bedrock proxy 的身分提供者登入。/status 新增 AWS 設定檔等資訊列，/help 的指令清單加入搜尋，Claude Code Desktop 終端機（macOS 與 Linux）也支援可點擊的檔名與帶標籤的連結。此外新增 allowedAdminConsoleOrgUUIDs 受管設定，以及 CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS、BASH_DEFAULT_BACKGROUND_TIMEOUT_MS 等環境變數。修正項目涵蓋編輯數千行時的凍結、結束 worktree 工作階段時最長 10 分鐘的卡住，以及子代理與 /clear 在 git status 很慢的資料夾中等待 30 秒、HTTP MCP 伺服器的工具最多延遲 25 秒才出現等問題。",
+  "brief_source": "3146f06cff9381e6",
+  "written_at": "2026-12-04T00:12:12.797147+00:00"
+ },
  "5a801d238691b1bb": {
   "brief": "隨著資料隱私與治理要求提高，機構傾向自行部署語言模型，而非將敏感查詢與專有知識圖譜（KG）送往外部雲端服務；但本地部署的 8B 至 27B SLM 受限於有限的上下文記憶體。現有 KG 檢索方法存在遍歷速度慢、需複雜微調或多代理部署，以及提示詞 token 消耗大而推高推論延遲等問題。論文提出免訓練的單步驟框架 CAF-GMKR，結合唯一謂詞混合先驗、一跳 CVT 兄弟節點前瞻、遺忘收縮的圖記憶、多父節點原子路徑區塊，以及在精確 BPE 上限下的雙貪婪子模背包選擇。在 WebQSP 與零樣本 MetaQA 上，以三個本地 5-bit SLM 及 1k 至 12k 的五種 BPE 上限測試，27B 模型的 Set F1 為 0.6817 至 0.7458，優於九種單步基準方法與迭代式 Think-on-Graph 代理；27B 在 2,048 token 時的表現即超越 8,000 token 的基準方法，12k 檢索速度則提升 26.7 倍（357.5 毫秒）。",
   "brief_source": "919c96373aa3c100",
@@ -33,6 +38,11 @@
   "brief": "這是一個面向 AI 代理的開源安全執行環境，用於控制代理可存取的資源、可執行的動作，以及出錯時的復原方式。受保護的憑證與 MCP 隔離，需要在支援的非 root Linux 環境中執行，並具備 bubblewrap 與非特權使用者命名空間。原生 worker 隔離另有額外的主機需求，而 Windows 與 macOS 並沒有同等的隔離邊界。開發者必須明確設定權限，並將受保護的操作經由強制執行邊界處理。",
   "brief_source": "5a666e2d0e36b259",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
+ },
+ "5db8e32bd8020191": {
+  "brief": "這是一套以純 C 加 Cell SPU intrinsics 從零撰寫的裸機風格 LLM 推論引擎，目標硬體為 2006 年的 Sony PlayStation 3（Cell Broadband Engine，1 個 PPE 加 6 個 SPE，可用 XDR DRAM 為 215 MiB）。測試模型為 HuggingFaceTB/SmolLM2-135M-Instruct，採 4 位元 block-32 量化，並使用 MAX_SEQ=512 的 Q8 KV 快取。作為對照，在 PS3 上原生編譯的上游 llama.cpp 最佳成績為 n_threads=2 時的 1.10 tok/s，預設 n_threads=4 則僅有 0.23 tok/s。作者在實機桌面以 --bench 7 測量，乾淨執行時 B=1 約為 154.5–155.2 tok/s，prefill 約為 288–289.5 tok/s。",
+  "brief_source": "55a258e8966ac32d",
+  "written_at": "2026-12-04T00:12:12.797147+00:00"
  },
  "5db9d8e3291412af": {
   "brief": "論文指出，實際部署的擴散模型經量化、剪枝或蒸餾後只是近似的去噪器，卻仍沿用為全精度（FP）模型調校的取樣排程。作者證明在步數的領先階項上，沿用 FP 排程會使證據下界中與排程相關的部分乘上 $1+\\mathrm{CV}^2(\\sqrt{\\tilde r})$，且此規律同樣適用於遮罩式擴散語言模型。但這對下界的影響僅為二階；在 LLaDA-8B、PixArt-$α$ 與 SDXL 的預先註冊實驗中，專屬排程、ELBO 最佳排程等方法相較固定的人工設計排程皆無增益。在六個文生圖骨幹模型、等同 B200 建模成本下，採用 8 位元啟用值的較多步數，在全部 12 種骨幹與權重位寬組合中都優於較少的 FP16 步數，而 4 位元 MXFP4 啟用值在 PixArt-$α$ 與 SDXL 上則表現較差。此 8 位元優勢隨預算增加而縮小，因此作者僅主張適用於少步數情境；此外，現有的標準 PyTorch 核心尚未在實際執行時間上實現建模的成本優勢。",

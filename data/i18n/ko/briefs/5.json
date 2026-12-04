@@ -19,6 +19,11 @@
   "brief_source": "3ceccbf63fcb5c7a",
   "written_at": "2026-12-02T18:08:28.666635+00:00"
  },
+ "56d181441129aabe": {
+  "brief": "Claude Code v2.1.336 릴리스 노트다. Anthropic Enterprise Admin Console로 관리되는 조직에는 hooks와 상태 표시줄 적용, Amazon Bedrock·Mantle·Google Cloud Agent Platform·Microsoft Foundry 연결의 base URL 지원, Bedrock 프록시용 ID 제공자 로그인, /status 항목 추가 등이 더해졌다. 그 밖에 Remote Control에서 인프로세스 에이전트 팀원의 권한 프롬프트에 응답하는 기능, /help 명령 목록 검색, claude plugin validate 경고, CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS와 BASH_DEFAULT_BACKGROUND_TIMEOUT_MS 환경 변수, allowedAdminConsoleOrgUUIDs 관리 설정이 추가됐다. 수정 사항으로는 수천 줄을 바꾸는 편집 시 멈춤 현상, git이 느릴 때 worktree 세션 종료와 서브에이전트·/clear 시작이 지연되던 문제, HTTP MCP 서버의 도구 표시가 최대 25초 늦어지던 문제 등이 있다.",
+  "brief_source": "3146f06cff9381e6",
+  "written_at": "2026-12-04T00:09:48.886243+00:00"
+ },
  "5a801d238691b1bb": {
   "brief": "데이터 프라이버시와 거버넌스 요구가 커지면서 기관들이 민감한 질의와 지식 그래프를 외부 클라우드로 보내지 않고 8B-27B급 SLM을 자체 호스팅하는 경우가 늘고 있다. 기존 지식 그래프 검색 방식은 탐색 속도가 느리고, 파인튜닝이나 멀티 에이전트 배포가 복잡하며, 프롬프트 토큰 소모가 커서 레이턴시가 늘어난다는 한계가 있다. 이를 해결하기 위해 저자들은 학습이 필요 없는 단일 단계 프레임워크 CAF-GMKR을 제안한다. 이 방식은 고유 술어 하이브리드 프라이어, CVT 형제 노드 룩어헤드, 망각 수축 그래프 메모리, 다중 부모 원자 경로 블록, BPE 상한 아래의 트윈 그리디 서브모듈러 냅색 선택을 결합한다. WebQSP와 제로샷 MetaQA 평가에서 27B 모델 기준 Set F1 0.6817-0.7458을 기록해 단일 단계 베이스라인 9종을 앞섰고, 1k 토큰에서는 반복형 Think-on-Graph 에이전트보다 23.5-31.3포인트 높았다. 27B 모델은 2,048 토큰만으로 8,000 토큰 베이스라인을 넘어섰으며, 12k 검색은 26.7배 빠른 357.5ms를 기록했다.",
   "brief_source": "919c96373aa3c100",
@@ -33,6 +38,11 @@
   "brief": "AI 에이전트를 위한 오픈소스 보안 런타임으로, 에이전트가 접근할 수 있는 대상과 수행할 수 있는 동작, 문제가 생겼을 때의 복구 방식을 제어한다. 보호된 자격 증명과 MCP 격리를 쓰려면 bubblewrap과 비특권 사용자 네임스페이스가 있는 지원 대상 non-root Linux 환경이 필요하다. 네이티브 워커 격리에는 호스트 요구 사항이 추가로 따르며, Windows와 macOS에서는 동등한 격리 경계를 제공하지 않는다. 개발자는 권한을 명시적으로 설정하고 보호 대상 작업을 집행 경계를 거치도록 연결해야 한다.",
   "brief_source": "5a666e2d0e36b259",
   "written_at": "2026-11-30T22:09:49.396950+00:00"
+ },
+ "5db8e32bd8020191": {
+  "brief": "2006년형 Sony PlayStation 3(Cell Broadband Engine: PPE 1개 + SPE 6개, 사용 가능 XDR DRAM 215 MiB)에서 돌아가는 LLM 추론 엔진을 순수 C와 Cell SPU 인트린식으로 처음부터 작성한 프로젝트다. 모델은 HuggingFaceTB/SmolLM2-135M-Instruct(30개 레이어, dim=576, GQA 9/3, 4비트 block-32 양자화, MAX_SEQ=512 Q8 KV 캐시)이며 .cbin v1 포맷과 100% 하위 호환된다. 비교를 위해 PS3에서 업스트림 llama.cpp를 -O3 -mcpu=cell -mtune=cell로 직접 컴파일해 실행한 결과, 기본 n_threads=4에서 0.23 tok/s, 최고 성능인 n_threads=2에서 1.10 tok/s를 기록했다. 저자는 라이브 데스크톱 환경에서 --bench 7로 측정했으며, 깨끗한 실행에서는 B=1 기준 154.5~155.2 tok/s, 프리필 288~289.5 tok/s, --spec 192.8 tok/s, --batch-bench 218~224.3 tok/s가 나온다고 밝혔다. 사용하려면 HuggingFaceTB/SmolLM2-135M-Instruct에서 model.safetensors와 tokenizer.json을 내려받아야 한다.",
+  "brief_source": "55a258e8966ac32d",
+  "written_at": "2026-12-04T00:09:48.886243+00:00"
  },
  "5db9d8e3291412af": {
   "brief": "배포되는 디퓨전 모델은 양자화나 가지치기, 증류를 거쳐 근사 디노이저가 되지만, 여전히 풀 프리시전(FP) 모델에 맞춰 조정된 스케줄로 샘플링한다. 논문은 디퓨전 샘플러의 정확한 strided ELBO가 스텝별로 분리됨을 보이고, FP 스케줄을 그대로 쓰면 스케줄 의존 항이 1+CV²(√r̃)배가 된다는 점을 증명한다. 다만 이 영향은 2차 수준이어서, LLaDA-8B, PixArt-α, SDXL 실험에서 별도 스케줄, ELBO 최적 스케줄, 동적 계획법 등은 고정된 수작업 스케줄 대비 이득이 없었다. 같은 B200 비용 기준으로 6개 text-to-image 백본에서 8비트 활성화로 스텝을 늘린 쪽이 FP16 스텝을 줄인 쪽보다 12개 경우 모두에서 우세했지만, 4비트 MXFP4 활성화는 PixArt-α와 SDXL에서 밀렸다. 이 8비트 이점은 예산이 커지면 줄어들어 few-step 영역에 한정되며, 순전파 오차 표 기반 예측기는 이런 결과를 예측하지 못하고 기본 PyTorch 커널은 아직 모델링된 비용 이점을 실제 시간으로 구현하지 못한다.",
