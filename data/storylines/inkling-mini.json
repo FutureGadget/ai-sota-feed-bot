@@ -1,12 +1,13 @@
 {
  "slug": "inkling-mini",
  "label": "Inkling Mini",
- "item_count": 4,
- "day_count": 2,
+ "item_count": 5,
+ "day_count": 3,
  "source_count": 3,
  "first_seen": "2026-11-20T00:00:00+00:00",
- "last_updated": "2026-11-25T19:42:36+00:00",
- "generated_at": "2026-12-03T00:13:24.462393+00:00",
+ "last_updated": "2026-11-30T14:10:37+00:00",
+ "via_scout": true,
+ "generated_at": "2026-12-04T00:13:02.200696+00:00",
  "sources": [
   "hackernews_ai",
   "huggingface_blog",
@@ -63,19 +64,34 @@
      "editor_note": "First non-CUDA runtime: a Rust engine for Apple silicon with an OpenAI-compatible API for coding agents."
     }
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "items": [
+    {
+     "title": "Show HN: Inkling-rs, a Rust and Metal inference engine for Inkling-2-Mini",
+     "url": "https://github.com/MrPrinceRawat/inkling-rs",
+     "source": "hackernews_ai",
+     "type": "news",
+     "summary_1line": "Inkling-rs is a standalone Rust and Metal inference engine for the Inkling-2-Mini model on Apple Silicon, which maps GGUF files directly into unified GPU memory and has no external ML runtime dependencies.",
+     "sid": "97d7a9d18621d078",
+     "published": "2026-11-30T14:10:37+00:00",
+     "editor_note": "Second Apple silicon runtime: Rust and Metal, GGUF mapped into unified memory, no external ML runtime."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "Thinking Machines Lab released Inkling 2 Mini on Nov 20: a looped multimodal MoE with about 26B total parameters, roughly 3B active per token, and a 1M-token context. vLLM shipped day-0 serving on Blackwell, Hopper and DGX Spark the same day, with a Docker image.",
+  "tldr": "Thinking Machines Lab released Inkling 2 Mini on Nov 20: a looped multimodal MoE with about 26B total parameters, roughly 3B active per token, and a 1M-token context, with day-0 vLLM serving on Blackwell, Hopper and DGX Spark. On Nov 25 an agent-driven tuning run lifted single-user decode on one RTX PRO 6000 from 136 to 190.6 tok/s, and Rustling brought the model to Apple silicon.",
   "stale": false,
-  "whats_new": "Five days after launch, an agent-driven tuning run pushed single-user decode on one RTX PRO 6000 from 136 to 190.6 tok/s, and a Rust engine now serves the model on Apple silicon behind an OpenAI-compatible API.",
-  "why_it_matters": "A 26B MoE with about 3B active parameters and 1M context now has serving paths on datacenter GPUs, one workstation card and Macs, so local coding-agent backends no longer need a hosted API.",
-  "take_for_builders": "If you run a local coding-agent backend, benchmark Inkling 2 Mini with the vLLM Docker image on your own hardware before adopting the community tuning numbers.",
+  "whats_new": "A second Apple silicon engine, Inkling-rs, shipped on Nov 30: standalone Rust and Metal, mapping GGUF files straight into unified GPU memory with no external ML runtime.",
+  "why_it_matters": "A 26B MoE with about 3B active parameters and 1M context now has serving paths on datacenter GPUs, one workstation card and two independent Mac runtimes, so local coding-agent backends no longer need a hosted API.",
+  "take_for_builders": "If you run a local coding-agent backend, benchmark Inkling 2 Mini with the vLLM Docker image or one of the Mac engines on your own hardware before adopting the community tuning numbers.",
   "status": {
    "state": "Shipping · ecosystem growing",
    "tone": "rising",
-   "changed": "2026-11-25",
-   "detail": "Open-weight release with vLLM support at launch; community tuning and non-CUDA runtimes followed within a week."
+   "changed": "2026-11-30",
+   "detail": "Open-weight release with vLLM support at launch; community tuning and two non-CUDA Apple silicon runtimes followed within ten days."
   },
   "beats": [
    {
@@ -89,22 +105,36 @@
     ]
    },
    {
+    "kicker": "TUNING",
+    "tone": "rising",
+    "headline": "Agent-driven tuning hits 190.6 tok/s on one RTX PRO 6000",
+    "summary": "46 valid runs raised single-user decode 40% and 8-user throughput 26% on a single workstation GPU.",
+    "sids": [
+     "df3be113c8aed13f"
+    ]
+   },
+   {
     "kicker": "NOW",
     "tone": "now",
-    "headline": "Tuned single-GPU decode and an Apple silicon engine",
-    "summary": "Community work moves the model onto one workstation GPU at 190.6 tok/s and onto Macs for local coding agents.",
+    "headline": "Two Rust engines put the model on Apple silicon",
+    "summary": "Rustling serves an OpenAI-compatible API for coding agents; Inkling-rs runs on Metal with no external ML runtime.",
     "sids": [
-     "df3be113c8aed13f",
-     "5e2106f0eb891f07"
+     "5e2106f0eb891f07",
+     "97d7a9d18621d078"
     ]
    }
   ],
   "open_questions": [
    "Do the RTX PRO 6000 tuning gains land upstream in vLLM or another mainline server?",
-   "What decode speed does Rustling reach on common Apple silicon chips?",
+   "What decode speed do Rustling and Inkling-rs reach on common Apple silicon chips?",
    "How does Inkling 2 Mini score on coding-agent benchmarks against other small MoE models?",
    "How much of the 1M-token context fits in memory on a single-GPU or Mac deployment?"
   ],
-  "generated_at": "2026-12-03T00:30:00+00:00"
+  "provenance": {
+   "97d7a9d18621d078": {
+    "surfaced_by": "scout"
+   }
+  },
+  "generated_at": "2026-12-04T01:00:00+00:00"
  }
 }
