@@ -54,7 +54,9 @@ class PushWiringTest(unittest.TestCase):
         self.assertIn("pushPOST(request, { bucket: env.DATA, limiter: env.PUSH_LIMITER })", worker)
         wrangler = (ROOT / "worker" / "wrangler.jsonc").read_text(encoding="utf-8")
         self.assertIn('"name": "PUSH_LIMITER"', wrangler)
-        self.assertIn('"VAPID_PUBLIC_KEY": ""', wrangler)
+        # Empty keeps push off; otherwise it must be an uncompressed P-256 point,
+        # base64url (65 bytes, 87 characters, starting with 0x04 -> "B").
+        self.assertRegex(wrangler, r'"VAPID_PUBLIC_KEY": "(|B[A-Za-z0-9_-]{86})"')
 
 
 if __name__ == "__main__":
