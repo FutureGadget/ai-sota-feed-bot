@@ -22,6 +22,7 @@ import { GET as playbookGET } from '../../api/playbook.js';
 import { GET as updatesGET } from '../../api/updates.js';
 import { GET as clientConfigGET } from '../../api/client-config.js';
 import { GET as subscribeGET, POST as subscribePOST } from '../../api/subscribe.js';
+import { GET as pushGET, POST as pushPOST } from '../../api/push.js';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const WEEK_RE = /^\d{4}-W\d{2}$/;
@@ -231,6 +232,11 @@ async function handleApi(request, env, ctx) {
     response = request.method === 'POST'
       ? await subscribePOST(request)
       : await subscribeGET(request);
+  } else if (pathname === '/api/push') {
+    // Writes the reader's subscription to R2 under push/, never data/.
+    response = request.method === 'POST'
+      ? await pushPOST(request, { bucket: env.DATA, limiter: env.PUSH_LIMITER })
+      : pushGET();
   } else {
     const handler = await preloadForApi(pathname, url.searchParams);
     if (!handler) return null;

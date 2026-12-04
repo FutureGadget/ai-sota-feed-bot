@@ -27,6 +27,10 @@ export async function GET(request) {
   const emailSendSlots = deliverable(DEFAULT_LOCALE, 'us') ? ['kst', 'us'] : ['kst'];
   const emailLocales = LOCALES.filter((c) => c === DEFAULT_LOCALE || deliverable(c));
 
+  // Web Push (api/push.js): the application server key's public half. Null
+  // keeps every notifications surface hidden.
+  const vapidPublicKey = String(process.env.VAPID_PUBLIC_KEY || '').trim();
+
   return Response.json({
     posthog: {
       enabled,
@@ -40,6 +44,9 @@ export async function GET(request) {
       email_subscribe_enabled: emailSubscribeEnabled,
       email_send_slots: emailSendSlots,
       email_locales: emailLocales,
+    },
+    push: {
+      vapid_public_key: vapidPublicKey || null,
     },
   });
 }
