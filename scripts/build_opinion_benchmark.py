@@ -30,17 +30,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "collectors"))
 sys.path.insert(0, str(ROOT / "pipeline"))
+import brief_ledger  # noqa: E402
 import collect  # noqa: E402
+from judge import load_judge_config  # noqa: E402
 from quality_benchmark import compute_metrics  # noqa: E402
 from sources_config import BROWSED_DATA_DIR, load_sources  # noqa: E402
 
 OUT_FILE = ROOT / "data" / "quality" / "benchmark" / "opinion_items.json"
 POOL_DIR = ROOT / "data" / "quality" / "pool"
 LABELS = {"keep", "drop"}
-# The Brief ledger admits an opinion at or above the judge's drop line
-# (config/brief.yaml `opinion.min_admit_score`); `keep_at` is the judge's keep
-# line. Agreement is reported at both.
-OPERATING_POINTS = {"admitted (score >= 0.10)": 0.10, "judge keep (score >= 0.35)": 0.35}
 LABEL_POLICY = {
     "question": (
         "Would an engineer who builds and operates AI systems (platform and agent engineers) "
@@ -128,7 +126,19 @@ def build() -> dict:
     }
 
 
+def _ledger_row(row: dict) -> dict:
+    judged = row["current_judge"]
+    return {
+        "type": row["type"],
+        "judge_verdict": judged.get("verdict"),
+        "judge_score": judged.get("score"),
+        "judge_category": judged.get("category"),
+    }
+
+
 def agreement(payload: dict) -> list[str]:
+    """Current production verdicts against the labels, at the Brief ledger's
+    own admission gate and at the judge's keep line."""
     labeled = payload["items"]
     judged = [row for row in labeled if (row.get("current_judge") or {}).get("score") is not None]
     keeps = sum(1 for row in labeled if row["expected"] == "keep")
@@ -136,12 +146,18 @@ def agreement(payload: dict) -> list[str]:
         f"OPINION_BENCHMARK labeled={len(labeled)} keep={keeps} drop={len(labeled) - keeps} "
         f"unlabeled={len(payload['unlabeled'])} judged={len(judged)}",
     ]
-    rubrics = sorted({str(row["current_judge"].get("rubric")) for row in judged})
-    rows = [{"score": row["current_judge"]["score"], "expected": int(row["expected"] == "keep")} for row in judged]
-    for name, threshold in OPERATING_POINTS.items():
-        metrics = compute_metrics(rows, threshold) if rows else {}
+    brief_cfg = brief_ledger.load_config()
+    keep_at = float((load_judge_config().get("ranking") or {}).get("keep_at", 0.35))
+    points = {
+        "admitted by the Brief ledger": lambda row: brief_ledger.gate_reason(_ledger_row(row), brief_cfg) is None,
+        f"judge keep (score >= {keep_at})": lambda row: float(row["current_judge"]["score"]) >= keep_at,
+    }
+    rubrics = ",".join(sorted({str(row["current_judge"].get("rubric")) for row in judged})) or "-"
+    for name, passes in points.items():
+        rows = [{"score": float(passes(row)), "expected": int(row["expected"] == "keep")} for row in judged]
+        metrics = compute_metrics(rows, 0.5) if rows else {}
         lines.append(
-            f"current_judge rubric={','.join(rubrics) or '-'} {name}: "
+            f"current_judge rubric={rubrics} {name}: "
             f"precision={metrics.get('precision')} recall={metrics.get('recall')} "
             f"tp={metrics.get('tp')} fp={metrics.get('fp')} fn={metrics.get('fn')} tn={metrics.get('tn')}"
         )
