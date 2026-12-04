@@ -577,8 +577,8 @@ const dismissCard = () => {
   } catch {}
 };
 
-// Mounts the Paste card at the top of the home feed (or under the site bar on
-// any other page) when offersPasteCard says so. Returns the card or null.
+// Mounts the Paste card under the site header when offersPasteCard says so.
+// Returns the card or null.
 export function mountPasteCard() {
   let dismissed = true;
   try {
@@ -586,9 +586,8 @@ export function mountPasteCard() {
   } catch {}
   if (!offersPasteCard({ standalone: navigator.standalone === true, store: readStore(), dismissed })) return null;
   if (document.querySelector(".site-transfer-card")) return null;
-  const column = document.querySelector(".feed-column");
   const bar = document.querySelector(".site-chrome");
-  if (!column && !bar) return null;
+  if (!bar) return null;
 
   const card = element("section", "site-transfer-card");
   const title = element("h2", "", tr("transfer.cardTitle", "Bring your saved stories and Watchlist from Safari"));
@@ -618,8 +617,7 @@ export function mountPasteCard() {
     card.remove();
   });
 
-  if (column) column.prepend(card);
-  else bar.after(card);
+  bar.after(card);
   capture("reader_transfer_card_shown", {});
   return card;
 }

@@ -72,6 +72,21 @@ class FirstScreenTest(unittest.TestCase):
                 with self.subTest(code=code, marker=marker):
                     self.assertNotIn(marker, html)
 
+    def test_only_the_hidden_watch_module_sits_between_header_and_list(self) -> None:
+        from pipeline import locales
+
+        for code in locales.LOCALES:
+            with self.subTest(code=code):
+                html = render_home.output_path(code).read_text(encoding="utf-8")
+                body = html.split("<body>", 1)[1]
+                between = body.split("</header>", 1)[1].split('<section id="list"', 1)[0]
+                tags = [(tag, re.search(r'id="(\w+)"', attrs)) for tag, attrs in re.findall(r"<(\w+)([^>]*)>", between)]
+                self.assertEqual(
+                    [(tag, found.group(1) if found else None) for tag, found in tags],
+                    [("section", "watchHome"), ("p", "feedStatus")],
+                )
+                self.assertRegex(between, r'<section id="watchHome"[^>]*\shidden>')
+
 
 class TokenTest(unittest.TestCase):
     def build(self, template: str, strings: dict[str, str]) -> str:
