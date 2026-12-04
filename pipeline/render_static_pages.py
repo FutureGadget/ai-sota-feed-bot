@@ -2329,8 +2329,8 @@ WEEKLY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     /* Sticky Category/View Mode Navigation Bar */
     .toc {
       position: sticky;
-      top: 0;
-      z-index: 100;
+      top: var(--site-bar-offset, 0px);
+      z-index: 80;
       background: var(--bg-glass, rgba(245, 247, 250, 0.9));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
