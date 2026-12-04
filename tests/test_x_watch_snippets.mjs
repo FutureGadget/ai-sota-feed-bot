@@ -216,9 +216,36 @@ try {
 
   assert.deepEqual(summary.threads, [status(11), status(12)], 'threads: a link in the post and a link in the next cell');
 
+  const diag = Object.fromEntries(xw.diag.map((d) => [`${d.type}:${d.url.split('/').pop()}`, d]));
+  assert.deepEqual(Object.keys(diag).sort(), ['link:10', 'link:13', 'link:14', 'link:7', 'thread:17'],
+    'diagnostics cover only the posts whose link or thread signal went unread');
+  assert.equal(summary.diag, 5);
+  assert.deepEqual(diag['link:7'].why, ['card', 'no-title']);
+  assert.deepEqual(diag['link:7'].cards, [{ path: 'div[card.wrapper]', inQuote: false, lines: 1, labels: 1 }]);
+  assert.deepEqual(diag['link:10'].why, ['quote-card']);
+  assert.equal(diag['link:10'].cards[0].inQuote, true);
+  assert.match(diag['link:10'].cards[0].path, /^div@link>div\[card\.wrapper\]$/);
+  assert.deepEqual(diag['link:13'].why, ['text-url']);
+  assert.deepEqual(diag['link:13'].cards, []);
+  assert.ok(diag['link:13'].testids.includes('tweetText'));
+  assert.deepEqual(diag['link:14'].why, ['card']);
+  assert.equal(diag['link:14'].cards[0].path, 'div[card.someNewLayout]');
+  assert.equal(diag['link:14'].cards[0].inQuote, false);
+  assert.deepEqual(diag['thread:17'].links, [{ path: 'next-cell>div>a@link' }]);
+  const serialized = JSON.stringify(xw.diag);
+  for (const text of ['Read', 'Unknown card shape', 'A reply in a thread', 'Show this thread']) {
+    assert.ok(!serialized.includes(text), `diagnostics carry no page text (${text})`);
+  }
+
   await navigate(status(11));
   const thread = JSON.parse(await evaluate(threadSnippet));
   assert.deepEqual(thread.thread, ['Second.', 'Third.'], 'the thread stops at the first post by someone else');
+  assert.equal(thread.seen, undefined);
+
+  await navigate(status(12));
+  const empty = JSON.parse(await evaluate(threadSnippet));
+  assert.deepEqual(empty, { id: '12', thread: [], seen: { articles: 2, at: 0, next: ['someoneelse'] } },
+    'an empty thread reports what the page showed');
 
   console.log('test_x_watch_snippets: ok');
 } finally {

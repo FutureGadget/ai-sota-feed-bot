@@ -29,4 +29,5 @@ Publish directly to `main` using the shared rebase-and-retry contract in
 `COMMON.md`.
 
 Report accounts visited, accounts skipped and why, posts added per account,
+every item the skill notes for the report (diagnostics verbatim, as JSON),
 the `check` result, commit SHA or no-op reason, and push status.
