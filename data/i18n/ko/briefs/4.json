@@ -29,6 +29,11 @@
   "brief_source": "619e8fdc25ec87cf",
   "written_at": "2026-12-02T22:09:47.087100+00:00"
  },
+ "44e1e9cfa0ba448d": {
+  "brief": "글은 모델, 에이전트 프레임워크, 프로토콜이 몇 주마다 바뀌는 상황에서, 돈을 옮기는 코드까지 함께 바뀌어서는 안 된다고 주장한다. 에이전트는 요청 하나에 응답 하나로 끝나지 않고, 모델 호출과 도구 및 사람 대기가 이어지는 다단계 흐름을 만든다. 그동안 SaaS의 SDK는 비즈니스 로직 깊숙이 들어왔고 팀은 이를 직접 만들지 않는 대가로 받아들였지만, AI가 로직을 쓰는 지금은 마찰이 되었다고 본다. 글은 매주 바뀌는 비즈니스 로직과 바뀌어선 안 되는 플랫폼 코드를 분리하자고 제안한다. 로직은 Java의 Function<A, B>처럼 언어 자체의 타입으로만 작성해 SDK 의존을 없애고, 배관 코드는 컴파일러가 로직에서 도출한다는 구상이다. 예시로 든 MyEngine은 글을 위해 만든 가상의 엔진이며 실제 제품의 API가 아니다.",
+  "brief_source": "17c7091856e71820",
+  "written_at": "2026-12-04T07:17:58.177166+00:00"
+ },
  "44f18d3ce1eea2ec": {
   "brief": "비디오 생성 모델은 보이지 않는 영역을 학습된 사전분포로 환각하는 경향이 있고, 긴 자기회귀 생성에서는 이 오류가 누적되어 실제 환경에서 벗어난다. Vistral은 3인칭 영상을 3D 포인트 클라우드로 한 번 변환해 캐시하고, 목표 카메라 궤적에 맞춰 청크 단위로 1인칭 시점으로 렌더링한다. 렌더링된 결과는 고정된 자기회귀 비디오 확산 모델(Helios 백본)의 히스토리 경로에 주입되며, 매 청크를 관측된 3D 장면에서 직접 다시 렌더링하므로 생성 이력에 의존하지 않는다. Ego-Exo4D에서 이미지 충실도 지표(PSNR, SSIM, LPIPS, CLIP-I) 최고치를 기록했고, 30초 롤아웃에서 자기회귀 EgoX 대비 FID를 32.4%(102.3에서 69.2로) 줄였다. 3인칭 기하 정보를 캐시하면 H100 GPU 한 장에서 30초 클립을 1.7분에 생성한다.",
   "brief_source": "803121da6fc1dcdd",
@@ -78,6 +83,11 @@
   "brief": "저자는 NVIDIA Nemotron 3 Diarization을 Apple Silicon에서 돌아가도록 Core AI로 포팅해 오픈소스로 공개했다. 이 모델은 몇 주 전 출시한 Hello Transcribe 5에서 모든 전사 모델의 화자 감지(diarization)에 쓰이며, 포팅은 대부분 Apple의 Core AI 에이전트 스킬을 쓴 Claude가 수행했다고 밝혔다. 브랜치에는 Hugging Face 모델을 변환하는 export.py, 세션 전체를 모드별로 검증하는 verify.py, 변환된 float16 번들, 화자별 구간을 출력하고 RTTM 또는 JSON으로 저장하는 도구, SwiftUI 데모 앱이 포함된다. 현재 Hello Transcribe 5에는 버그 때문에 4개 모드를 분리한 export가 쓰이고 있어, 통합 모델로 바꾸면 다운로드 크기가 1/4로 줄어든다. NVIDIA 가중치는 OpenMDW License 1.1이라 변환 번들에도 같은 라이선스가 적용되며, 이 라이선스가 받아들일 수 없어 Apple Core AI 모델 저장소에는 기여하지 못했다. 저자의 Core AI 브랜치는 BSD-3-Clause를 따른다.",
   "brief_source": "c3682a2310ead977",
   "written_at": "2026-12-02T14:08:47.057330+00:00"
+ },
+ "48511b3005ddcc6a": {
+  "brief": "Zmb-audit는 의존성 없이 표준 라이브러리만 사용하는 정적 AST 감사 도구다. AI 코딩 에이전트가 유닛 테스트를 통과하면서도 만들어내는 실패 유형을 정확히 잡아내는 것이 목표다. main 브랜치에서 릴리스를 발행하면 .github/workflows/publish-pypi.yml이 실행되어 python -m build, twine check, OIDC 기반 pypa/gh-action-pypi-publish를 수행한다. 한 번만 ADevBelgie/zmb-audit(environment: pypi)를 가리키는 PyPI Trusted Publisher를 설정해 두면 된다.",
+  "brief_source": "145411dc0c204293",
+  "written_at": "2026-12-04T07:17:58.177166+00:00"
  },
  "486c3b4a4df1226c": {
   "brief": "AWS re:Invent에서 Claude를 AWS에서 활용하는 두 가지 방식인 Claude Managed Agents for Amazon Bedrock과 Claude via AWS AI Factories가 발표됐다. Claude Managed Agents for Amazon Bedrock은 현재 공개 프리뷰이며, 몇 시간씩 작동하는 에이전트를 구축하고 실행할 수 있다. 에이전트 실행 환경과 진행 상황 저장을 AWS가 운영하며, IAM과 CloudTrail 같은 기존 AWS 거버넌스 통제를 그대로 쓸 수 있다. Claude via AWS AI Factories는 AWS가 배포하고 운영하는 인프라를 통해 Claude Opus, Claude Sonnet, Claude Haiku 모델을 고객의 자체 데이터센터로 가져온다. 추론이 고객 데이터센터 안에서만 이뤄져 프롬프트와 출력이 기본적으로 온프레미스에 남기 때문에, 규제나 주권 규정 때문에 데이터를 외부로 내보낼 수 없는 조직에 맞는 방식이다.",

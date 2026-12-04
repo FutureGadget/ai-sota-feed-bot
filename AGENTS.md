@@ -254,7 +254,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     by Claude Haiku (surface `summary`) from the evidence the build holds; run by
     `build_digest.py` on the edition and the Brief ledger cards; cache
     `data/processed/summaries.json`; calls through `translator.request_json`, so
-    the same ledger and cap (see `docs/product-specs/live-feed.md`, "Card summaries")
+    the same ledger and cap (see `docs/product-specs/live-feed.md`, "Card summaries").
+    Each save also records every brief in `brief_archive.py`
+    (`data/i18n/<locale>/briefs/`, English under `en`, never pruned), which
+    the recap pages in every language and the daily email read
   - `translator.py` - the only module that calls the Anthropic API:
     `request_json` is the one call site; one
     Messages call per `Job`, or one per part of at most `MAX_PART_CHARS` source

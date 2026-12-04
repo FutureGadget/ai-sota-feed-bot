@@ -29,6 +29,11 @@
   "brief_source": "619e8fdc25ec87cf",
   "written_at": "2026-12-02T22:11:04.614088+00:00"
  },
+ "44e1e9cfa0ba448d": {
+  "brief": "文章指出，AI 代理讓商業應用從單次呼叫與回應，變成在會失敗的機器上執行的多步驟流程，而模型、代理框架與協定每隔幾週就會變動。過去團隊為了不自行打造服務，接受把 SDK 一路帶進業務邏輯，但在 AI 負責撰寫邏輯後，這使應每週變動的部分與絕不能變動的部分綁在一起。作者以虛構的 MyEngine 為例，將程式拆成兩層：留在檔案中、可由人閱讀的業務邏輯，以及移出檔案、由編譯器從第一層推導的底層管線。文章認為，如今寫程式的成本已轉為檢查 AI 所寫內容的成本，因此第一層應僅使用語言本身的型別，例如 Java 的 Function<A, B>、Python 的 Callable 或 TypeScript 的函式型別，不使用 SDK，才能不綁定任何模型、代理框架或引擎。",
+  "brief_source": "17c7091856e71820",
+  "written_at": "2026-12-04T07:19:29.347072+00:00"
+ },
  "44f18d3ce1eea2ec": {
   "brief": "影片生成模型常憑學到的先驗知識虛構未觀察到的區域，在長時間自迴歸生成中，這些幻覺不斷累積，使畫面逐漸偏離真實環境。Vistral 是一套串流式的外部視角轉第一人稱影片生成器：它將第三人稱影片一次性提升為快取的 3D 點雲，再依目標相機軌跡逐段渲染成第一人稱視角，並注入凍結的自迴歸影片擴散模型的歷史路徑。由於每一段都直接從觀測到的 3D 場景重新渲染，而非依賴先前生成的畫面，因此能降低長時間漂移。在 Ego-Exo4D 上，Vistral 在已見與未見片段的影像保真度指標（PSNR、SSIM、LPIPS、CLIP-I）皆為最佳；30 秒生成中，FID 相較自迴歸 EgoX 降低 32.4%（由 102.3 降至 69.2），相較使用相同 Helios 骨幹但不含外部視角輸入的版本則降低 21%。在快取外部視角幾何後，單張 H100 GPU 生成 30 秒片段僅需 1.7 分鐘。",
   "brief_source": "803121da6fc1dcdd",
@@ -78,6 +83,11 @@
   "brief": "作者將 NVIDIA 的 Nemotron 3 Diarization（說話者偵測模型）移植到 Core AI，使其能在 Apple Silicon 上執行，並用於自家應用 Hello Transcribe 5，為所有轉錄引擎的即時與錄製音訊提供說話者標註，此為付費 PRO 功能。移植工作大多由 Claude 搭配 Apple 的 Core AI agent skills 完成。分支中包含 export.py（轉換 Hugging Face 模型）、verify.py（逐模式驗證）、已轉換的 float16 bundle、輸出 RTTM 或 JSON 的診斷工具、CoreAIDiarization，以及 SwiftUI 示範應用程式。作者原本想將成果貢獻給 Apple 的 Core AI models 儲存庫，但因 NVIDIA 權重採用的 OpenMDW 授權不被接受而作罷。轉換後的 bundle 沿用 OpenMDW License 1.1，作者的程式碼分支則採用 BSD-3-Clause，且此專案與 NVIDIA、Apple 無隸屬關係。",
   "brief_source": "c3682a2310ead977",
   "written_at": "2026-12-02T14:09:37.178651+00:00"
+ },
+ "48511b3005ddcc6a": {
+  "brief": "Zmb-audit 是一款零依賴、只使用標準函式庫的靜態 AST 稽核工具，目標是抓出 AI 程式碼代理在通過單元測試的情況下仍會引入的失效模式。專案的發布流程為：從 main 分支發布 release 時，會觸發 .github/workflows/publish-pypi.yml，依序執行 python -m build、twine check，並透過 OIDC 使用 pypa/gh-action-pypi-publish 發布。維護者只需一次性設定 PyPI Trusted Publisher，指向 ADevBelgie/zmb-audit（environment 為 pypi）。",
+  "brief_source": "145411dc0c204293",
+  "written_at": "2026-12-04T07:19:29.347072+00:00"
  },
  "486c3b4a4df1226c": {
   "brief": "在 re:Invent 大會上，Anthropic 與 AWS 發表兩項在 AWS 上使用 Claude 的新方案：Claude Managed Agents for Amazon Bedrock 與 Claude via AWS AI Factories。前者目前為公開預覽，由 AWS 營運執行環境與進度保存服務，讓代理能連續工作數小時，並可沿用 IAM、CloudTrail 等既有 AWS 治理控制，適合跨多個系統的長時間複雜任務，例如舊系統遷移、稽核前的控制測試。後者把 Claude 模型帶進客戶自己的資料中心，由 AWS 部署與營運基礎設施，推論完全在本地執行，提示詞與輸出預設留在內部，以因應法規與資料主權要求。客戶可使用 Claude Opus、Claude Sonnet 與 Claude Haiku，Claude Fable 的提供則依地區而異。",

@@ -1,0 +1,77 @@
+{
+ "50a7e58e42437096": {
+  "brief": "The release lets users start or reopen cloud chats with codex --cloud and codex resume --cloud, and it remembers the chosen environment per project. It adds an Agent Command Center that lists local and cloud tasks together, with a docked task list when the features.tui_workspace flag is enabled on wide terminals. Terminal sign-in now offers guided setup for Google Cloud Vertex AI and custom gateways, and compatible HTTPS gateways can fill the model picker from their /models endpoint. Fixes cover recovery of missed replies after a cloud disconnect, read-only restrictions persisting across resumes, codex exec honoring configured approvals, and multiline paste keeping line breaks. Remote plugin installs now verify the digest and signature of signed archives before extracting files.",
+  "brief_source": "0f07640deb192c06",
+  "written_at": "2026-12-04T03:09:06.441467+00:00"
+ },
+ "50e564b98771be8d": {
+  "brief": "The project, ytlms, is presented as a working answer to community requests for a first-party YouTube scrobble source for Last.fm. It uses a thin client that reports playback events such as play, playing, timeupdate and ended, while a small Python service decides when a track counts as scrobbled. The write-up describes the build as an iterative loop between a human, who supplies the real accounts, browser profile and playback, and an AI agent, who implements code and runs tests. Early design moved from polling the player to live now-playing updates and threshold-based scrobbling. Title parsing is handled by rule-based parsing with confidence scoring, official-tag stripping, and a hybrid fallback using a small local model, Qwen3-0.6B at Q4_K_M, with grammar-constrained JSON output.",
+  "brief_source": "3b14d5fa34332f1f",
+  "written_at": "2026-12-04T05:08:49.529845+00:00"
+ },
+ "51695ae249816b5b": {
+  "brief": "Online RL tuning of text-to-image flow models makes images for one prompt converge on a single composition; on SD3.5-Medium with DiffusionNFT, held-out CLIP diversity drops to 38% of the base model's. By switching the adapter off at different noise levels, the authors find the collapse occurs in the first few high-noise steps, where the reward added is largely redundant because later steps recover it from the base model. Late activation lets the base model compose the image and hands over to the adapter below a noise level τ, requiring no retraining and no extra network evaluations. It keeps 96% of NFT's reward gain with 25% higher CLIP diversity and 23% less drift, and matches annealed guidance at half its sampling time. The authors also report that a stronger training tilt combined with this method improves reward and diversity together over default NFT across ten training seeds per arm.",
+  "brief_source": "327f53fdd6e5ad29",
+  "written_at": "2026-12-03T23:11:42.828149+00:00"
+ },
+ "51eadea1f7ae663c": {
+  "brief": "The Pencils Down workflow has a developer prompt agents to write code rather than typing it, with work passing through six phases: vision, behaviours, architecture, plan, build, and acceptance. The agent stops at each phase boundary and at the end of every build increment, and a CI check on GitHub enforces the gates so the order does not depend on the agent following the rules. It works with Claude Code, Codex, opencode and Kiro. The accompanying Claude Code plugin marketplace ships a pencils-down plugin whose /init-repo skill installs eight portable persona skills into .claude/skills/, .agents/skills/ and .kiro/skills/, along with agent instructions, a decision history, pull-request guards and branch protection. Existing files are kept rather than overwritten, and a --dry-run option previews changes.",
+  "brief_source": "1763b3825f05bc94",
+  "written_at": "2026-12-03T23:12:06.472577+00:00"
+ },
+ "531c6e38ec6d8ac9": {
+  "brief": "The authors present PantryBenchGen, a pipeline that builds memory evaluation questions at scale from consumer order histories, run on the public Delivery Hero Recommendation Dataset. An LLM drafts each question under up to five semantic axes, and LLM judges check it against the order history, with unsupported questions turned into abstention tests for hallucination. A Stanza-based parser verifies that each question matches its fixed axes. On a Stockholm cohort, unconstrained drafting yielded a Vendi count of 7.6 distinct questions per 40 free draws, versus 12.2 to 14.8 for constrained questions. The variety and coverage results hold across Claude Opus 5, GPT-5.6 and Gemini 3.5 Flash and across all three DHRD cities, and the pipeline is released for teams to use on their own data.",
+  "brief_source": "e25f05656593edf4",
+  "written_at": "2026-12-04T03:09:15.259238+00:00"
+ },
+ "53540c31dd948603": {
+  "brief": "LangChain trained a fine-tuned version of GLM 5.3 Flash on tasks built from Chat LangChain's production traces and deployed it as the agent's main model. On a 128-question held-out benchmark scored from +1 for correct, 0 for incomplete and -0.5 for confidently wrong answers, the fine-tune averaged 0.735, up from 0.679 for the base model and close to GPT-6.1 Sol's 0.748. In production it was compared against base GLM 5.3 Flash and Gemini 3.5 Flash Lite, the model it replaced, and produced the most docs-grounded answers, with 36% of threads needing a follow-up versus 41% for Gemini. It costs $12 per 1,000 questions against Gemini's $20, but answers about twice as slowly.",
+  "brief_source": "3ceccbf63fcb5c7a",
+  "written_at": "2026-12-04T03:09:20.786379+00:00"
+ },
+ "56d181441129aabe": {
+  "brief": "Organizations managed in Anthropic's Enterprise Admin Console can now apply hooks and a status line through Claude Code settings, including hooks already saved in the console. Those organizations also gain base URL support for Amazon Bedrock, Mantle, Google Cloud's Agent Platform, and Microsoft Foundry connections, plus identity provider sign-in for an Amazon Bedrock proxy once an admin registers the /gateway-sign-in/callback address. A new allowedAdminConsoleOrgUUIDs managed setting applies a console organization's settings after sign-in and still allows API keys and tokens, unlike forceLoginOrgUUID. Fixes address a freeze on very large edits, a worktree exit that could hang for up to 10 minutes, and 30-second waits in folders with slow git status. A plugin with files in its bin/ folder now triggers a validation warning, and --strict makes it fail.",
+  "brief_source": "c8ace50e63bb2aed",
+  "written_at": "2026-12-04T00:09:05.839000+00:00"
+ },
+ "577a02364889e718": {
+  "brief": "The survey reviews how autonomous robots running vision-language and vision-language-action models can avoid repeating inference at every control step. It sorts methods into three groups: scheduling, which decides when expensive inference is invoked; reuse, which keeps earlier results across the perception-to-action pipeline; and execution, which governs how remaining computation is organized, overlapped with action, and spread across devices. The authors note that cutting computation or action waiting can leave the controller acting on stale information, with effects that depend on task dynamics. They also observe that reported efficiency gains vary with model architecture, hardware, and evaluation metrics, which makes direct comparison across studies difficult. The paper closes by proposing future work on freshness-aware scheduling, coordinated reuse, adaptive execution under variable delays, and system-level measurement of closed-loop responsiveness.",
+  "brief_source": "0f381893b3547991",
+  "written_at": "2026-12-04T03:09:39.962363+00:00"
+ },
+ "5844d018787b77a1": {
+  "brief": "The paper introduces SHARK, which addresses the problem that planners trained separately from the executor can produce plans the target model struggles to carry out. SHARK keeps teacher-proposed routes that succeed when run by the target executor and fits them with a small sequential head on the shared frozen backbone, so no separate planner language model is needed. At inference the head produces a non-binding roadmap, while the native language model still generates arguments and revises actions from tool observations. Recursive sufficient-statistic updates let the planner absorb new tools without storing earlier tasks. Across three executor families and two tool-use benchmarks, SHARK leads in five of six settings, beating the strongest baseline by up to 6.64 percentage points. On a continual BFCL stream it improves AULC by 7.74 points without replay, and crossed planner-executor tests show that a plan helps only when the executor can realize it.",
+  "brief_source": "06dcf81132c82a7d",
+  "written_at": "2026-12-04T03:09:03.121383+00:00"
+ },
+ "5a801d238691b1bb": {
+  "brief": "The paper addresses institutions that must self-host smaller language models for privacy reasons while working under tight context limits. It introduces CAF-GMKR, which retrieves multi-hop knowledge graph paths in one step without training, using hybrid predicate priors, one-hop compound value type lookahead, a forgetting-contracted graph memory, and submodular knapsack selection under exact byte-pair encoding token ceilings. On WebQSP and zero-shot MetaQA with three local 5-bit models, the 27B Qwen3 configuration reaches 0.6817 to 0.7458 Set F1 across 1k to 12k token ceilings, outperforming nine single-step baselines and iterative Think-on-Graph agents. The reported results include a 27B run at 2,048 tokens (0.7158 F1) that exceeds 8,000-token baselines, and 12k retrieval running 26.7 times faster (357.5 ms). For engineers, this suggests that careful retrieval can reduce prompt size and latency without multi-agent or fine-tuning pipelines.",
+  "brief_source": "919c96373aa3c100",
+  "written_at": "2026-12-04T05:09:19.116071+00:00"
+ },
+ "5af3f1d86d073758": {
+  "brief": "The paper finds that drafters used in speculative decoding keep their token acceptance when the needed text lies within their effective range, but lose much of it when that text sits farther back, a pattern it calls the proximity law. This is observed in EAGLE-3, DFlash and DSpark drafters across several target models, and input length lowers acceptance too, though to a lesser degree. The authors propose FreeLong, which uses the target model's own attention to select the needed sentences, then has the drafter read only those sentences plus the most recent tokens in a 2K token working set. Across ten released drafters at 32K and 128K tokens, FreeLong raises acceptance to 1.8-2.6 times the original on RULER and 1.2-2.6 times on AgentLongBench. In SGLang it decodes 1.6-6.6 times faster than the target alone and 1.2-2.3 times faster than the original drafters.",
+  "brief_source": "933633ab003beb7b",
+  "written_at": "2026-12-04T05:09:25.521801+00:00"
+ },
+ "5bab0f3cad93470e": {
+  "brief": "The authors present NetHack+, a modified NetHack engine that adds save and restore of game state, configurable mechanics, and custom observation and action interfaces usable from LLM harnesses such as Prime Agent and Claude Code. It offers 17 difficulty settings and reaches 2.1x the throughput of the NetHack Learning Environment at 64 games per thread, with Gym and Prime Intellect Verifiers integrations. The paper also introduces the BAL_min metric, which rewards balanced gains in dungeon depth and experience and limits credit for descending without gaining experience. Interface changes and harness optimization give modest gains, reaching about 1.5x baseline on BAL_min. Prime-Agent-Explore, a checkpoint-selecting search method, reaches 11.4% BAL_min with full vision over 30 attempts, against 4.0% for the strongest single-life BALROG leaderboard entry under fog-of-war, with the authors reporting results on MiniHack, Crafter, and TextWorld as well.",
+  "brief_source": "2a4d9fcce9844045",
+  "written_at": "2026-12-04T05:08:45.778487+00:00"
+ },
+ "5db8e32bd8020191": {
+  "brief": "A developer wrote a bare-metal inference engine in pure C with Cell SPU intrinsics for the 2006 Sony PlayStation 3, targeting its Cell Broadband Engine with one PPE and six active SPEs and about 215 MiB of usable memory. The engine runs HuggingFaceTB/SmolLM2-135M-Instruct using 4-bit block-32 quantization and a MAX_SEQ=512 Q8 KV cache, with a .cbin v1 model format. In benchmarks run with --bench 7 on the live PS3 desktop, clean runs reached 154.5 to 155.2 tokens per second at batch size 1, 288 to 289.5 tokens per second prefill, and 192.8 tokens per second with --spec. The author reports these results against upstream llama.cpp compiled natively on the PS3, whose best score was 1.10 tokens per second at n_threads=2, and the comparison is measured on the same hardware.",
+  "brief_source": "55a258e8966ac32d",
+  "written_at": "2026-12-04T03:09:25.018501+00:00"
+ },
+ "5eca8860eaebf67e": {
+  "brief": "The Qwen Team released Qwen4-35B-A3B, which has roughly 35B main parameters, 3.8B active per token, and about 20.5B per-layer n-gram embedding parameters for roughly 56B total. It accepts text, image and video input and supports a 1M-token context window under an Apache-2.0 license. Hugging Face worked with the Qwen Team to provide day-0 support across transformers, llama.cpp, vLLM, SGLang, MLX, Inference Providers and Inference Endpoints. The text decoder repeats a four-layer pattern in which three layers use Gated DeltaNet and one uses Qwen Sparse Attention, which selects up to 2,048 tokens per query through a grouping indexer. The post also covers how the model runs and how to fine-tune it for specific tasks.",
+  "brief_source": "afffceaf73292532",
+  "written_at": "2026-12-04T03:09:27.533992+00:00"
+ },
+ "5f8b253c73b59bf5": {
+  "brief": "The paper addresses errors in multi-shot audio-video generation, where identity, action, dialogue, or audio mistakes in one shot persist in memory and carry into later shots. GenViC trains a Director to choose actions such as memory selection, prompt rewriting, generation, acceptance, repair, and commitment, based on verification evidence checked against visual, action, and audio requirements. Only accepted, quality-screened shots enter trusted memory. The Director is first trained by supervised fine-tuning on human tool-use demonstrations and then optimized with GRPO, using Restorable-Prefix Group Policy Optimization to restore verified story prefixes instead of replaying each story from the beginning. The authors report the best overall performance across compared methods, with notable gains in visual and action compliance, plus the highest human preference, and show that the decision interface can be paired with Seedance 2.0 as a different generator.",
+  "brief_source": "240af31acc030237",
+  "written_at": "2026-12-03T23:12:56.855827+00:00"
+ }
+}

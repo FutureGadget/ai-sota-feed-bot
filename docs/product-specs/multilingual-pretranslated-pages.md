@@ -223,3 +223,25 @@ The source hash ignores top-level fields attached after publication
 fresh when the video routine adds its video. Artifacts written with the older
 full-object hash stay fresh (`i18n_hash_matches`).
 
+## Recap article briefs (2026-12-04)
+
+Every recap article with an archived brief shows it behind a "Read the brief"
+toggle under its summary, on the daily and weekly pages in every language,
+English included. The toggle is closed by default. An article with no brief
+shows no toggle. On a daily page under 560px the brief stacks under the
+summary in the article's single column. In weekly scan mode the brief stays
+hidden with the summary until the reader expands the article.
+
+The brief is in the page's language: English pages read
+`data/i18n/en/briefs/`, written by the English card summaries
+(`pipeline/summaries.py`), and each localized page reads its own
+`data/i18n/<locale>/briefs/`, written by the localized feed builder. A page
+never shows a brief in another language. The archive outlives the stores that
+write it (30 days for the English summary store, 14 for the per-card
+translations), so a recap keeps its briefs after its stories leave the feed.
+Briefs exist only for cards summarized since 2026-12-01, so older recaps have
+none.
+
+![English daily recap at 1280px with one brief open, light theme](../assets/recap-briefs-2026-12-04/daily-en-1280-light-open.png)
+
+![English daily recap at 390px with one brief open, dark theme](../assets/recap-briefs-2026-12-04/daily-en-390-dark-open.png)

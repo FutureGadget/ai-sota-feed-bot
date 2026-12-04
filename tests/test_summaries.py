@@ -17,9 +17,11 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+import brief_archive  # noqa: E402
 import brief_ledger  # noqa: E402
 import summaries  # noqa: E402
 import translator  # noqa: E402
+from story_store import story_sid  # noqa: E402
 
 NOW = datetime(2026, 11, 20, 12, 0, tzinfo=timezone.utc)
 LONG = "RunAnywhere runs language models on phones without a network connection. " * 6
@@ -608,6 +610,23 @@ class StoreTest(SummarizerCase):
         s2.apply([make_item(1)])  # seen again
         self.assertEqual(s2.save(), 1)
         self.assertEqual(list(summaries.load_store(self.store)), ["https://example.com/post-1"])
+
+    def test_briefs_are_archived_in_english_and_outlive_the_prune(self):
+        repo = Path(self.tmp.name) / "repo"
+        s = self.summarizer(SummaryClient(), archive_root=repo)
+        s.apply([make_item(1), make_item(2, summary="Too short for a brief.")])
+        s.save()
+        archived = {story_sid("https://example.com/post-1"): default_brief("Post 1")}
+        self.assertEqual(brief_archive.load(repo, "en"), archived)
+
+        later = lambda: NOW + timedelta(days=31)  # noqa: E731
+        s2 = summaries.Summarizer(client=SummaryClient(), store_path=self.store, now=later, archive_root=repo)
+        self.assertEqual(s2.save(), 2)
+        self.assertEqual(summaries.load_store(self.store), {})
+        self.assertEqual(brief_archive.load(repo, "en"), archived)
+
+    def test_the_feed_build_archives_into_the_repository(self):
+        self.assertEqual(summaries.for_build(client=SummaryClient()).archive_root, summaries.ROOT)
 
     def test_a_corrupt_store_starts_empty(self):
         self.store.write_text("{not json")
