@@ -9,7 +9,7 @@
 | Phase | What | Status |
 |---|---|---|
 | 1a | Remove four modules from the home page | in review |
-| 1b | Collapse the feed tabs to Brief and All | not started |
+| 1b | Collapse the feed tabs to Brief and All | in review |
 | 2 | Simplify navigation, add the Library page | not started |
 | 3 | Rebuild the daily and weekly email to match the web | not started |
 | 4 | Trim the recap page headers | not started |

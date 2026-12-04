@@ -59,7 +59,7 @@ candidate pool:
   relevance clamp it
 - the score is a continuous Stage C weight plus a headroom floor, not a global
   binary gate
-- release-role items are exempt from the headroom floor so the Releases tab
+- release-role items are exempt from the headroom floor so the Releases view
   and model radar keep their data
 - paragraph excerpts are fetched for candidates whose feed teaser is too short
 - **the judge needs evidence**: items below

@@ -125,7 +125,8 @@ they do not move into Editor's Desk.
 - Daily: previous day, current day picker, next day
 - Weekly: previous week, current week picker, next week
 - Playbook: previous edition, current edition picker, next edition
-- Live feed: existing lens and timeframe controls
+- Live feed: the Brief and All tabs, the More select for every other view,
+  and the timeframe select, on one row at 390px
 - Weekly Detailed/Scan mode: existing content-view control
 
 Unavailable previous/next directions are natively disabled or omitted. Context

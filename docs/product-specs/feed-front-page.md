@@ -21,7 +21,7 @@ echoes the title or is empty, the lead uses the first sentence of the Jev
 |---|---|
 | Page width | One 980px column at every width. The masthead, the lens row and the story list share its left and right edges, as on `/daily`. Nothing sits beside the list |
 | Masthead | Left-aligned Geist "The daily paper for AI engineers." with the status line (story count, last update) set small below it. No kicker or promise line. A 1px rule above the lens controls; the active lens is a filled pill |
-| Lens row | Brief, Platform, Research, Releases, News, Opinions, All, then Saved, each with its count. On phones the row scrolls sideways and brings the active lens into view when the lens changes |
+| Lens row | Two tabs, Brief (with its count) and All, then one native select labelled More with Platform, Research, Releases, News, Opinions and Saved, each with its count. Choosing an option opens that view: Brief and All un-press and the select shows the view as a filled pill, without its count (the status line gives it). Brief or All resets the select to More. The range picker and search sit at the right. At 390px the row fits on one line in every language; on a narrower screen the range picker and search wrap together under the views. One table, `FEED_VIEWS` in `ui/templates/index.html`, defines the views; the tabs, the options, the active state, the view names and the onboarding topics derive from it |
 | Filter chips | Hidden on the default Brief; shown only for a non-default lens or pinned topics |
 | Between the lens row and the front page | Nothing for a first-time reader. A reader who watches at least one entity sees the watchlist module ([watchlist](watchlist.md)); a returning reader with new stories sees Catch me up at the top of the list |
 | Section heading | "Front page" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
@@ -82,7 +82,7 @@ A post from a practitioner the feed watches on X is an opinion: the API sets
 `type: 'opinion'`, with the author in `publisher_name` ("Thorsten Ball
 (@thorstenball)") and a third-person `summary_1line` that says what the person
 said and in what context. Opinions stay ranked in the Brief and have their own
-tab, Opinions (`label=opinion`), between News and All. News no longer
+view, Opinions (`label=opinion`), under More after News. News no longer
 includes them.
 
 An opinion card differs from a story card in four ways, in every view that

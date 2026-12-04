@@ -231,7 +231,7 @@ The same provider and config power the edition builder:
    One request. The request returns `keep`, `platform_relevant`,
    `release_lane`, `corporate_marketing`, and a `category` choice.
 4. The hybrid score is a continuous Stage C weight plus a headroom floor.
-   Release items are exempt so the Releases tab still fills.
+   Release items are exempt so the Releases view still fills.
 5. The store is pruned to `judgment_store.ttl_days` (default 14) and
    `max_entries` (default 6000), then saved. The compact artifact is written
    to `data/processed/classified.json` for the daily/weekly/wiki/playbook/

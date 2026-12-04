@@ -204,7 +204,7 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   (`unjudged.admit_edition_picks`); a judged drop never is. An opinion has its
   own gate (`opinion` in `config/brief.yaml`): it is admitted unless its
   verdict is drop, its score is under 0.10, or it is off-topic, so review-band
-  posts reach the Opinions tab; an unjudged opinion fails open with no
+  posts reach the Opinions view; an unjudged opinion fails open with no
   evidence floor.
 - **Utility:** `config/brief.yaml` weights (judge, platform relevance, source
   coverage, reader tuning, in-edition) plus freshness at admission and a
