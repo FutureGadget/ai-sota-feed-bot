@@ -16,7 +16,11 @@ The template marks it with tokens that this module substitutes:
 ``{{href:/path}}`` the path in this language, where that page exists
 ``{{var:name}}``   a per-language value (``lang``, ``canonical``,
                    ``alternate_links``, ``language_switch``, ``ui_data``,
-                   ``locale_query``, ``manifest_href``)
+                   ``locale_query``, ``manifest_href``, ``source_names``)
+
+``source_names`` is the source slug -> ``display_name`` map from
+``config/sources/*.yaml`` (``source_labels.source_names``), so the feed's script
+names a source exactly as the static pages and the email do.
 
 It also owns the web app manifest of each language (:func:`manifest`), so an app
 installed from a Korean page opens ``/ko/``. The shared fields live in
@@ -47,6 +51,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import locales  # noqa: E402
+import source_labels  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_DIR = ROOT / "ui" / "templates"
@@ -247,6 +252,11 @@ def _ui_data(code: str, strings: Mapping[str, str], html: str) -> str:
     return text.replace("\n", "\n    ")
 
 
+def _source_names_data() -> str:
+    text = json.dumps(source_labels.source_names(), ensure_ascii=False, indent=2, sort_keys=True)
+    return text.replace("</", "<\\/").replace("\n", "\n    ")
+
+
 def _text(strings: Mapping[str, str], key: str, code: str) -> str:
     try:
         return strings[key]
@@ -265,6 +275,7 @@ def substitute(template: str, code: str, page: str = "index") -> str:
         "language_switch": _language_switch(code, page),
         "locale_query": "" if code == locales.DEFAULT else f"?locale={code}",
         "manifest_href": manifest_href(code),
+        "source_names": _source_names_data(),
     }
 
     def replace(match: re.Match[str]) -> str:

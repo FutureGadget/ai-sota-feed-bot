@@ -6,9 +6,14 @@ This guide explains how to add new ingestion sources safely and how to debug whe
 
 Edit: `config/sources/fetched.yaml`
 
+Every source needs a `display_name`. It is the only name readers see for the
+source: card bylines, static pages and email all show it. After adding or
+renaming one, run `python3 pipeline/render_home.py` so the home pages carry it.
+
 Example (RSS):
 ```yaml
 - name: example_source
+  display_name: "Example Blog"
   type: rss
   url: "https://example.com/feed.xml"
   weight: 1.0
@@ -17,6 +22,7 @@ Example (RSS):
 Example (sitemap):
 ```yaml
 - name: example_docs
+  display_name: "Example Docs"
   type: sitemap
   url: "https://example.com/sitemap.xml"
   include_prefixes:
@@ -41,11 +47,11 @@ Example (sitemap):
 Example (YouTube channel):
 ```yaml
 - name: example_channel
+  display_name: "Example Channel"
   type: youtube_channel
   channel_id: UCg3pI4p6OKSFrDVZcwRIx8A
   # Long-form playlist: excludes Shorts at the source.
   playlist_id: UULFg3pI4p6OKSFrDVZcwRIx8A
-  publisher_name: "Example Channel"
   include_shorts: false
   # Optional: the same show's podcast RSS, which publishes official
   # `podcast:transcript` VTT files and full show notes.

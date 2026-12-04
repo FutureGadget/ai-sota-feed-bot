@@ -71,6 +71,9 @@ Jev gate + category (pipeline/editorial_judge.py, config/judge.yaml)
   - hybrid score: `keep` is primary; release/marketing highs and low
     platform relevance clamp it; the category and verdict are joined into the
     editor-deck input bundles by `pipeline/deck_quality.py`
+  - an X post (`type: opinion`) is asked the opinion rubric instead
+    (`rubrics.opinion`): keep, filler, platform_relevant (noul), no
+    category; a high `filler` clamps it to a drop
   - durable judgment store `data/processed/judgments.json`, keyed by item
     identity + model + rubric + prompt fingerprint; only missing or expired
     items call Jev
@@ -203,7 +206,8 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   evidence is admitted only when it won an edition seat
   (`unjudged.admit_edition_picks`); a judged drop never is. An opinion has its
   own gate (`opinion` in `config/brief.yaml`): it is admitted unless its
-  verdict is drop, its score is under 0.10, or it is off-topic, so review-band
+  verdict is drop or its score is under 0.10 (the opinion rubric asks no
+  category, so the off-topic rule never applies), so review-band
   posts reach the Opinions view; an unjudged opinion fails open with no
   evidence floor.
 - **Utility:** `config/brief.yaml` weights (judge, platform relevance, source

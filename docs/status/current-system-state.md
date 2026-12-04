@@ -31,7 +31,7 @@ This file is a snapshot of the **currently deployed behavior** so we can resume 
 - Reader auto-tuning active: `data/feedback/source_adjustments.json`
   (from `pipeline/auto_tune.py`) is applied as `source_tune` in slot scoring.
 
-## End-to-end behavior (two-hour `feed-full-publish` workflow → `run_full.sh`)
+## End-to-end behavior (hourly `feed-full-publish` workflow → `run_full.sh`)
 1. Collect raw items (`collectors/collect.py`, per-source crawl cooldown)
 2. Source health update + local degradation alert artifacts/logs
 3. Single edition build (`pipeline/build_digest.py`):
@@ -67,7 +67,7 @@ Daily companions:
   scheduler injects only its routine's `prompt.md`.
 - Storylines: external Claude Code routine every 5 hours runs
   `storyline-scout` then `storyline-editor`, validates and rebuilds
-  `data/storylines/`, and commits/pushes the result. The two-hour workflow only
+  `data/storylines/`, and commits/pushes the result. The hourly workflow only
   keeps `data/stories/` current as its input.
 
 ## Ranking stages (active)

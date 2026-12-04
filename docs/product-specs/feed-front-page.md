@@ -48,6 +48,12 @@ click or Escape closes it (Escape returns focus to "⋯"). A vote from an email
 link opens the panel of the voted card. Thumbnails are not shown. Every
 language edition uses the same cards and the same panel.
 
+The ranked-because line names the card's lane in the page's language: the
+`slot.<name>` text in `config/ui/<code>.json` ("practitioner opinion",
+"실무자 오피니언"), never the internal slot id. Every slot in
+`config/ranking.yaml` has one in every language (`tests/test_slot_labels.py`);
+a slot without one is left out of the line.
+
 ### Briefs on the front page
 
 A feed item may carry `brief`, a 3-5 sentence summary of the article in the

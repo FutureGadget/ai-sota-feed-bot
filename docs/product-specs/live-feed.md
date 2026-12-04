@@ -53,9 +53,19 @@ release or a version is never typed `release`.
   `isOpinionItem`). `label=opinion` returns only opinions. News and Platform
   do not include them. The Brief lens includes them, and `label_counts`
   carries an `opinion` count.
+- **Judge question.** The quality judge asks an opinion its own question
+  (`rubrics.opinion` in `config/judge.yaml`): would an engineer who builds
+  and operates AI systems learn something from this post, or change a
+  decision after reading it? The judge reads the whole post, including the
+  quote, link card and thread, and judges what the author adds: a reaction
+  to a substantive quote is not a take. A `filler` gate turns chatter,
+  thanks, jokes, hiring calls, event logistics and promotion with no claim
+  into a `drop`. The opinion rubric asks no category question, so an opinion
+  never has `judge_category`. Labeled set and how to measure it:
+  `docs/how-to/jev-quality-benchmark.md` ("Opinion (X post) benchmark").
 - **Admission.** The ledger admits an opinion unless the judge dropped it
-  (`opinion` in `config/brief.yaml`): verdict `drop`, a score under the drop
-  line (0.10), or the off-topic category. Review-band posts are admitted, so
+  (`opinion` in `config/brief.yaml`): verdict `drop`, or a score under the
+  drop line (0.10). Review-band posts are admitted, so
   the Opinions view holds every post the judge kept or held for review. There
   is no evidence floor, because a post is its own whole text, and an unjudged
   post fails open. Opinions have their own daily quota (40) and never count
@@ -66,8 +76,9 @@ release or a version is never typed `release`.
   (`caps.opinion` and `role_totals.opinion` in `config/editorial.yaml`). The
   rest stay in the Brief under the "More from ..." fold and in the Opinions
   view.
-- **Card text.** `publisher_name` is the author as "Name (@handle)". The
-  one-line summary says what the author argued (see Card summaries). An
+- **Card text.** `publisher_name` is the author as "Name (@handle)", with
+  the symbols and emoji people pin to an X name dropped ("Armin Ronacher ⇌"
+  reads "Armin Ronacher"). The one-line summary says what the author argued (see Card summaries). An
   opinion never has a `brief`.
 
 A card admitted as `news` before the collector set the type becomes an
