@@ -96,6 +96,40 @@ dates, 1px lines, 8px controls, and a dark mode designed alongside light.
   highlight ≤ 100, category name ≤ 40 (`recap_i18n.py`); community post title
   ≤ 90 (English) / ≤ 45 (Korean) (`community.py`).
 
+## Icons
+
+Every icon is one set in `web/site-chrome.css`, which every page loads. Each
+icon is a CSS mask painted with `currentColor`, so it takes the theme's text
+color and works the same in templates, shells and JavaScript-built markup.
+
+- Markup: `<span class="ico ico-<name>" aria-hidden="true"></span>` inside a
+  control. The control keeps the accessible name (`aria-label` or visible
+  text). Put a space between the icon and a text label; flex controls use `gap`.
+- The set: moon, sun, globe, search, star, ellipsis, x, chevron-left,
+  chevron-right, chevron-down, thumbs-up, thumbs-down, eye, eye-off, pin,
+  share, mail, clipboard, zap, flame, trending-up, lightbulb, check.
+- State lives in CSS: the theme button carries moon and sun and shows the one
+  for the other theme; `[aria-pressed="true"] > .ico-star` fills the star with
+  the accent. Scripts never swap glyphs in `textContent`.
+- Shapes come from [Lucide](https://lucide.dev) (ISC License, notice in the CSS
+  comment above the set): 24px grid, stroke width 1.75, round caps and joins,
+  no fill except the saved star.
+- To add an icon: take the Lucide SVG, set `stroke='%23000'` and
+  `stroke-width='1.75'`, percent-encode `<` and `>`, and add one
+  `.ico-<name> { --ico: url("data:image/svg+xml,...") }` line next to the
+  others. Add only icons the markup uses.
+- No emoji or glyph stand-ins in UI: not in templates, shells, scripts,
+  renderers or `config/ui/*.json`. The exceptions are 🫧 (the hype flag) and
+  text characters: arrows inside sentences and CTAs, and ✓ in confirmation
+  copy. Dictionary strings never carry an icon; the template adds the span.
+  `tests/test_icons.py` enforces this and that every used icon is defined and
+  every defined icon is used.
+- Touch targets: on `(pointer: coarse)` a compact control grows to a 40px hit
+  box with equal padding, or a transparent border with `background-clip:
+  padding-box`, and the same negative margin, so the layout does not move.
+  Neighbouring hit boxes must not overlap.
+- `@media (forced-colors: active)` paints icons in `CanvasText`.
+
 ## UI framework
 
 Every page loads Tailwind CSS v4 + Basecoat, built into `web/ui.css` from
@@ -140,7 +174,7 @@ Examples: `docs/assets/share-images-2026-11-07/` (current) and
 `web/front-page.css` sets the Brief's first five stories as a front page
 (a lead with its summary, four headlines beside it) and styles every story card
 as a headline plus one source line, with share, hide, feedback and the ranking
-reason in a `details.card-more` "⋯" panel. It resets the UI library's boxed
+reason in a `details.card-more` panel behind an ellipsis icon. It resets the UI library's boxed
 `<details>` styles for that panel. The English and Korean feeds link it after
 their inline `<style>` so it wins ties with the ledger rules. It reflows
 ordinary cards via `#list:has(> article.fp-lead)` without wrapping them; keep
