@@ -1285,6 +1285,18 @@
   "url": "http://arxiv.org/abs/2612.06122v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "30ed6e256f3fcc9b": {
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "4a6765e5f7c26fd3",
+  "published": "2026-12-03T18:59:00+00:00",
+  "sid": "30ed6e256f3fcc9b",
+  "source": "arxiv_cs_ai",
+  "summary": "Modern visual foundation models have demonstrated remarkable semantic representation capabilities. Yet, their dense features often lack the instance-level discrimination needed to separate individual objects, particularly those belonging to the same category. As a result, extracting instance-level predictions from frozen backbones commonly requires sophisticated task-specific decoders. We challenge this paradigm with MINDI, a representation-learning framework that explicitly incorporates category-agnostic instance discrimination into visual foundation models while preserving their semantic capabilities. By jointly optimizing instance discrimination and semantic knowledge distillation, MINDI learns complementary representations within a single backbone. Extensive experiments across six diverse benchmarks (COCO, PASCAL VOC, Cityscapes, ADE20K, LVIS, and iSAID) demonstrate improved instance separability and successful transfer to unseen categories and visual domains, while retaining competitive semantic quality. MINDI-L/16 substantially improves instance ARI over the original DINOv3-L/16 by 20.7 points on LVIS novel, whose vocabulary comprises 1,124 categories, all unseen during MINDI supervision. Crucially, the resulting frozen features support effective instance segmentation through a non-parametric procedure, without a learned downstream decoder or gradient-based adaptation. This direct usability underscores the value of learning instance-discriminative structure within the b",
+  "summary_1line": "MINDI is a representation-learning framework that adds category-agnostic instance discrimination to visual foundation models while keeping semantic quality, improving instance ARI by 20.7 points over DINOv3-L/16 on LVIS novel.",
+  "title": "MINDI: The Missing Instance Dimension in Visual Foundation Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06304v1"
+ },
  "32434a237a54d96d": {
   "content_excerpt": "Recent advances in AI have enabled a new class of self-evolving agents capable of taking in multimodal inputs and feedback for continuous self-adaptation. However, studies have shown that they do not always evolve as intended, resulting in a deterioration of agent's trustworthiness, which is called misevolution. To date, there is no successful method that detects and prevents misevolution. Further, the extent of misevolution in multimodal agents remains unexplored across different trustworthiness aspects, such as safety, robustness, fairness, privacy, and truthfulness. We address this gap by introducing uncertainty and intent alignment as internal and behavioral anomaly measures that can detect misevolution and by analyzing their effectiveness across several dimensions of trustworthiness. Using this analysis, we propose, ADAPT, an intent-based, uncertainty-aware, trajectory-based framework which reduced misevolution by up to 65 percentage points across four evolutionary pathways (model, tool, workflow and memory). Across all settings, ADAPT outperforms the baseline mitigation across almost all four evolutionary pathways and both modalities, and in several settings even surpasses the trustworthiness of the unevolved base agent, showing that the ADAPT framework can do more than undo misevolution. Our findings reveal critical factors affecting agent evolution. (i) Visual cues provide contextual grounding that can partially mitigate misevolution, but may still be overridden by me",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -1699,6 +1711,18 @@
   "type": "release",
   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1YNFczZHg2LVdjay1JdWVCdmM1emJ1Mm51RU9kQW1wbk5SMG50aEJlR29WMUJ1UDlJRFYzcmxNcUFJVVZzQXN6MmQ5UjgwOHc5VDBn?oc=5"
  },
+ "44237630968b75ff": {
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "35ecf8815c6f6864",
+  "published": "2026-12-03T18:52:12+00:00",
+  "sid": "44237630968b75ff",
+  "source": "arxiv_cs_lg",
+  "summary": "Softmax and linear attention sit at opposite ends of a memory tradeoff because they compare tokens with different kernels. The former uses an exponential kernel and caches every token, growing memory linearly with length; the latter uses a linear kernel, which factorizes so that the past compresses into a fixed-size recurrent state, at the cost of limited recall. In both cases the kernel is fixed, so neither adapts computation or memory to the input. We introduce Attention Routing Kernels (Ark), an architecture that chooses the kernel separately for each token, in every layer and KV group. A learned router sends each token to exactly one of two memories: tokens that need the exponential kernel stay in a KV cache, and the rest are folded into a fixed-size recurrent state. Every query reads both memories. The routing split governs cost: training combines a linear-time recurrent pass with pairwise attention over retained keys, while inference carries a fixed-size recurrent state plus the retained entries in the KV cache. Across 400M--2B parameters, Ark is competitive with Transformers and with hybrids that interleave softmax- and linear-attention layers, while storing about 90% and 25--53% less memory, respectively. Ark's smaller memory thus speeds up long-context decoding: at 64K, the 2B model is $1.8\\times$ faster than a GLA hybrid and $3.8\\times$ faster than FlashAttention-4. Code is available at https://github.com/goombalab/ark.",
+  "summary_1line": "Ark is an attention architecture that routes each token, per layer and KV group, to either an exponential-kernel KV cache or a fixed-size linear recurrent state, reporting about 90% less memory than Transformers.",
+  "title": "Not Every Token Deserves Softmax",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06276v1"
+ },
  "4423ff500a05e7a8": {
   "content_excerpt": "Developers can now update system instructions or tools in the middle of a conversation while keeping the prompt cache intact. Today, mid-conversation system instruction and tool changes are available in preview in the Gemini API through the Interactions API . This lets agents adapt to new rules and tools mid-session without re-reading the entire conversation or driving up costs. Long-running agents often work across dozens, if not hundreds, of turns. Along the way, rules, permissions and available tools change. Until now, you couldn't give the model a new system instruction or update tools without invalidating the cache. The Interactions API now allows you to send a system_input step at any turn with system instruction or tool changes. It carries the same authority as your top-level system instruction and takes precedence over user messages, while earlier turns stay cached. To send an instruction mid-conversation, pass the previous turn's ID in previous_interaction_id and place a system_input step directly before user_input in the input array. Keep your top-level system_instruction unchanged across turns so the prompt prefix stays valid in the cache: Each system_input appends to the conversation history as its own step and stays active for the rest of the session alongside the top-level system_instruction . Rules that cover different topics remain in effect together. When a newer system_input conflicts with an earlier instruction, the model favors the most recent instruction.",
   "first_seen": "2026-12-03T18:06:09.888324+00:00",
@@ -2085,6 +2109,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.05890v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "4db93dedb5b78162": {
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "d740573833de41a8",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-04T10:20:43+00:00",
+  "sid": "4db93dedb5b78162",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.176.0-alpha.6",
+  "summary_1line": "Release 0.176.0-alpha.6",
+  "title": "codex rust-v0.176.0-alpha.6",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.6",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "4eb9fc05ae2ee171": {
   "content_excerpt": "Long-term conversational agents require memory systems that continuously acquire and maintain user-specific knowledge from unstructured dialogue histories. Existing LLM memory solutions often rely on flat text storage or coarse summaries, which suffer from redundancy and weak factual grounding, making it difficult to reason over evolving information in long-term interactions. To address this issue, we propose \\textit{Schema-Mem}, a structured and evolving memory framework inspired by Schema Theory in cognitive psychology, which represents conversational knowledge as fact-level schema units. Schema-Mem incrementally builds a connected memory graph by extracting key facts from each dialogue turn, linking related historical units through hybrid lexical-semantic search, and refining memory via LLM-based verification to resolve conflicts and incorporate new details. For response generation, it performs multi-source retrieval to provide grounded evidence for reliable answers. Extensive experiments on LoCoMo and LongMemEval show the efficacy of Schema-Mem in maintaining long-term memory and producing reliable responses during extended interactions.",
@@ -2632,6 +2672,23 @@
   "title": "good news, rex is now available to everyone.",
   "type": "opinion",
   "url": "https://x.com/badlogicgames/status/2128556327962067251"
+ },
+ "615a79d0fdc126f9": {
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "a3f059d7af8dea9a",
+  "image_url": "https://i.ytimg.com/vi/bDeg7BJWVFU/hq720.jpg",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-04T09:36:25+00:00",
+  "sid": "615a79d0fdc126f9",
+  "source": "ai_native_dev",
+  "summary": "What if your software continually regenerated itself, like a living system? Chad Fowler, CTO & GP at BlueYard and author of Regenerative Software, now in early access from O'Reilly, makes the case for treating code as a disposable, compiled artifact while the system itself is the asset. He covers the four things you must keep (intent, architecture, evaluations and provenance), demos Phoenix, his open-source take on the idea, and shares how to start with the most boring component you have. Recorded at AI DevCon New York 2026. What we cover: – From immutable infrastructure to disposable code – Lessons from Heartbleed and a not-so-simple rewrite – Why practices that sound reckless often add rigor – Keeping intent, architecture, evaluations and provenance – Specs as a graph, and a demo of Phoenix regenerating code – Pace layers, compaction and where to start Chapters: 00:00:00 - Introduction: software that regenerates itself 00:01:05 - A provocative way to build software 00:03:01 - From immutable infrastructure to disposable code 00:04:29 - Lessons from Heartbleed 00:08:23 - Rigor in practices that sounded reckless 00:10:19 - Throw away the code, keep the system 00:16:13 - The regeneration loop 00:19:34 - Phoenix: specs as a graph 00:26:45 - Pace layers and compaction 00:29:55 - How to get started Register now for AI DevCon London 2027, June 7–8 at The Brewery, Moorgate: https://tessl.co/c3e Try Tessl today and build a software factory you can trust: https://tessl.co/n1x 🔔 Subscr",
+  "summary_1line": "Chad Fowler, CTO and GP at BlueYard, argues in a recorded AI DevCon New York 2026 talk that code can be treated as a disposable compiled artifact while the system is kept as the asset.",
+  "title": "Chad Fowler: Throw Away the Code, Keep the System | BlueYard",
+  "type": "video",
+  "url": "https://youtu.be/bDeg7BJWVFU",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "61c7c8317811f2b9": {
   "first_seen": "2026-12-04T06:07:13.170947+00:00",
@@ -4218,6 +4275,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04034v1"
  },
+ "9c1f7637487c1e7d": {
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "d608044c5a6472f2",
+  "published": "2026-12-03T16:36:51+00:00",
+  "sid": "9c1f7637487c1e7d",
+  "source": "arxiv_cs_cl",
+  "summary": "Masked Diffusion LLMs can accelerate language generation through parallel decoding, but unmasking incompatible token combinations can degrade quality. Recent attention-based dependency-aware samplers construct a graph where the masked positions are nodes and the edges correspond to direct attention map weights. Though achieving impressive acceleration, these consider only direct or single-hop relations in the graph, disregarding multi-hop connectivity. We introduce GRID -- Graph Resistance Independent Decoding -- a training-free sampler that replaces the direct-edge coupling score with effective resistance, a parameter-free connectivity measure that aggregates both direct and indirect routes between masked positions. To analyze how samplers perform on complex multi-hop graph structures, we introduce Dep-Bench, a controlled benchmark with five datasets spanning four graph structures and known dependencies at varying depths. On Dep-Bench, GRID's advantage over direct-edge methods grows consistently with depth. On ParallelBench, a public benchmark focused on parallel decoding, GRID achieves up to 2x decoding-step speedup over the fastest competing sampler, for a given quality threshold of 95% of the category-level top-1 score. Finally, across 16 leading model and LLM reasoning benchmark combinations, GRID achieves 3-10x speedup over top-1 decoding and 7-11% improvement over the fastest competing sampler, at comparable accuracy. The combined results validate that multi-hop connec",
+  "summary_1line": "Introduces GRID, a training-free sampler for masked diffusion LLMs that scores token coupling with effective resistance over multi-hop attention graphs, reporting 3-10x speedup over top-1 decoding.",
+  "title": "Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06029v1"
+ },
  "9c25ff1e98a707ba": {
   "first_seen": "2026-12-03T07:09:20.747282+00:00",
   "id": "e00a20ba30dc26fb",
@@ -4233,6 +4302,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04274v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "9c9f3cad803c977e": {
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "37c78153b7a65a1c",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-03T16:20:39+00:00",
+  "sid": "9c9f3cad803c977e",
+  "source": "arxiv_cs_ai",
+  "summary": "High-resolution images and multi-view, multi-frame observations impose substantial inference costs on vision-language-action models for autonomous driving. Reducing these costs through visual token compression requires preserving planning-relevant information about traffic participants and drivable space, which involves two coupled decisions: how to select representative tokens and how to assign and aggregate source patches around them. To address this challenge, we introduce DriveZip, a geometry- and semantics-guided compression framework that operates within the vision transformer to reduce computation in subsequent visual blocks and the language model. For representative selection, DriveZip combines predicted actor and road support with visual diversity to prioritize driving-relevant regions while maintaining visual coverage. To construct informative representations around the selected tokens, it complements image-plane proximity with predicted relative depth for patch grouping and learns aggregation weights under the trajectory planning objective. At 10% post-compression token retention, DriveZip achieves the lowest average collision rates among the evaluated compression methods on both nuScenes planners. On NAVSIM, it achieves a Predictive Driver Model Score of 87.55, exceeding the strongest compression baseline by 3.28 points and retaining 95.2% of the uncompressed planner's score. On the evaluated NeuroNCAP rollouts, DriveZip obtains mean and macro scores of 2.22 and 2",
+  "summary_1line": "DriveZip is a visual token compression framework for driving vision-language-action models that keeps 10% of tokens and retains 95.2% of an uncompressed planner's NAVSIM score while speeding inference 1.32 to 1.64 times.",
+  "title": "DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06007v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "9ccc029df024575d": {
   "content_excerpt": "When I have a large feature to build, I break it into dozens of small tasks and give each one to its own AI coding session. A single long-running AI session, which I treat as a Tech Lead , handles the design doc, hands out work, reviews diffs before they leave my machine, and keeps the tracking issue up to date. I rarely read the implementation code line by line anymore; I focus on design calls and rely on strict specs and layered checks to keep what ships solid. Each feature gets its own Tech Lead, so I usually coordinate several of them in parallel. On just one of those tracks (a distributed storage feature), we have merged 22 of the 30 items on its tracking issue, with four new PRs opened on its busiest day and five in review at once. This post lays out how a single Tech Lead setup works, where the bottleneck moves, what goes wrong, and what it costs. I run all of these sessions in T3 Code , an open-source desktop app that spawns and messages coding agents across machines. The interface between me and the Tech Lead is deliberately narrow: it sends up options with a recommendation, and I send back a decision. Before a normal push, every diff has to pass a local review gate built with my open-source tool review-bridge , which hands the diff and a written set of requirements to a model from another provider. Once a diff passes the local gate and the Tech Lead approves it, the worker pushes its branch and opens a draft PR with the description the Tech Lead checked. There are t",
@@ -4454,6 +4539,24 @@
   "title": "What do your MCP tools cost your agent before it starts?",
   "type": "news",
   "url": "https://github.com/Egoushka/switchboard",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "a314ddd20975fc5c": {
+  "content_excerpt": "InfoQ Homepage News AWS Introduces Greenlight to Draft and Formally Verify Policies for AI Agents AWS has introduced AWS Greenlight , an automated reasoning service that drafts policies for an agent's tool calls, checks them formally, and enforces the ones you approve outside the agent. It is available as a power for Kiro and as a plugin for Claude Code and Codex , and deploys approved policies to Amazon Bedrock AgentCore Gateway or Strands Box . The hook for developers is that a rule such as deny any refund over $500 , one of the two rules in AWS's refund sample agent , no longer has to live in a system prompt the model can ignore. A prompt such as govern my agent starts a review loop: Greenlight drafts policies from procedures, regulations, and recorded traces, including unwritten rules, then looks for gaps, conflicts, and risky combinations of access. Nothing is applied until a person approves a policy set. Enforcement runs on the gateway or in the box, so the agent keeps working if the Greenlight service is unavailable. A gateway can start in log-only mode; a Strands Box has no log-only mode. Greenlight writes the policies in Dogwood , an open-source language that extends Cedar with temporal conditions over earlier calls in the same session. According to AWS, an LLM drafts the rules, then automated reasoning, the same family of techniques used in IAM Access Analyzer , translates the set into formal logic and a solver searches every possible sequence of calls in a session ",
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "58552271366d235a",
+  "image_url": "https://res.infoq.com/news/2026/12/aws-greenlight-agents/en/headerimage/generatedHeaderImage-1796312480405.jpg",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-04T10:33:00+00:00",
+  "sid": "a314ddd20975fc5c",
+  "source": "infoq_ai_ml",
+  "summary": "AWS has put Greenlight into preview, a service that drafts agent rules from documents and traces, checks them with automated reasoning, and enforces approved policies outside the agent. By Daniel Dominguez",
+  "summary_1line": "AWS has introduced Greenlight, an automated reasoning service that drafts, formally checks, and enforces policies on AI agent tool calls outside the agent, available for Kiro, Claude Code and Codex.",
+  "title": "AWS Introduces Greenlight to Draft and Formally Verify Policies for AI Agents",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agent."
  },
  "a51a3ff8d7ee533d": {
@@ -4854,6 +4957,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04353v1"
  },
+ "b1a34f9e88e43d21": {
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "685bfc8fb88a0c05",
+  "matched_topics": [
+   "agentic",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-03T07:41:55+00:00",
+  "sid": "b1a34f9e88e43d21",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to respond to execution feedback. We introduce EviPilot, a VLM trained through a unified code-based harness that connects visual reasoning and environment interaction. A persistent Python workspace enables the model to compose tools, compute over their outputs, and reuse intermediate results. Training combines cold-start supervised fine-tuning with agentic reinforcement learning guided by verifiable answer rewards. Visual inputs remain fixed during training, but reasoning is interactive: the model executes code, inspects feedback, and revises its computations. The resulting policy transfers to VIGIL and EmbodiedBench without simulator rollouts during post-training. Across 12 visual benchmarks and closed-loop embodied evaluations, EviPilot improves results over the base VLM using the same harness. Trajectory analyses reveal task-dependent tool use, feedback-guided revision, and evidence acquisition from updated observations. Additional RL on VIGIL training tasks further improves performance. These results establish visual-question training as a practical route to learning evidence-use capabilities for embodied execution.",
+  "summary_1line": "EviPilot is a vision-language model trained through a code-based harness with a persistent Python workspace, using supervised fine-tuning and agentic reinforcement learning to learn evidence use for embodied agents.",
+  "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.05163v1",
+  "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
+ },
  "b23f9c83ca40ca19": {
   "content_excerpt": "Large-scale machine learning (ML) models are often trained in a distributed fashion, bringing in classic distributed computing problems such as network bandwidth and fault tolerance. Bridging compression and robustness in distributed learning remains underexplored. Binary compression is the extreme case where each worker sends 1 bit per coordinate. In ML, SignSGD implements this strategy: each worker sends the signs of its gradient, and the server returns a coordinate-wise aggregate of these signs, usually their majority vote. It is well known that SignSGD offers some form of fault tolerance, but the extent to which it is Byzantine fault tolerant has so far been only partially answered through additional assumptions. We prove that majority vote over sign vectors is (i) a robust aggregation rule against omniscient, colluding adversaries controlling $f$ of the $n$ workers for every $f < n/2$, with no assumption on the inputs, and (ii) an optimal aggregator when inputs and outputs are binary vectors. As a consequence, (iii) SignSGD with majority vote is Byzantine fault tolerant. Our analysis leverages the robustness coefficient $κ^\\star(\\cdot)$ of Bareilles et al. (PODC 2026). With deterministic tie-breaking, majority vote has $κ^\\star(\\mathrm{MV}) = \\frac{n-1}{n-2f+1}$ for odd $n$ and $\\frac{n}{n-2f}$ for even $n$, matching the universal lower bound $\\frac{f}{n-2f}$ at $f = \\frac{n-1}{2}$ for odd $n$. No deterministic rule with binary inputs and outputs does better. Hence an od",
   "first_seen": "2026-12-03T00:09:09.705144+00:00",
@@ -5054,6 +5175,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03969v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "ba50d5fb87f40ce3": {
+  "first_seen": "2026-12-04T11:07:30.509942+00:00",
+  "id": "d72dae1e2eb2369e",
+  "published": "2026-12-04T10:17:36+00:00",
+  "sid": "ba50d5fb87f40ce3",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor The Decoder",
+  "summary_1line": "Alibaba's new open-weight Qwen model reportedly runs tasks for $0.55, about six times cheaper than its predecessor, according to a report by The Decoder.",
+  "title": "Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTnpNN1BSaURjdEU0ZzJGbWUyemE2dDQySVRiZzdZMFdtWUF5Ny02TGNXRUpXbXZuenJTODFwVFdDbExLTGs5VWxzaGNnMDQtWnJpMzNIVWJsS1RmWjhwYzM1TVptWGxxY2ZpYUVSX1QxSkJFOFpuRVZTOTVQNU1zWVZ3SDdBbDZkUmg2UDRWbDNRUDJCVDlWWTlWaWtNbFJwaElxOHhBVVZXQnAxdHdxTk9XYw?oc=5"
  },
  "bb361f4cae70bfb6": {
   "content_excerpt": "An LLM agent can report success even when a database update, shell command, or online purchase falls short of the user's request. We introduce TURF (Trajectory Uncertainty via Risk Fusion), a training-free method for ranking the failure risk of aggregated task results. TURF combines two complementary signals from repeated tool-use rollouts of the same task: dispersion across observable execution outcomes and semantic disagreement among final responses or execution summaries. To accommodate different compute budgets, TURF supports two sampling policies: TURF-Fixed scores a prescribed number of executions, whereas TURF-Adaptive uses a Bayesian stopping rule to halt early when subsequent executions consistently agree with the first. We evaluate TURF on 6,854 matched task-setting records across four tool-use environments, three LLM backbones, and three seeds. Averaged over the six rollout budgets shared by all 15 baselines (2, 3, 4, 6, 8, and 12 rollouts), TURF-Fixed exceeds SGD by 5.14 percentage points in AUROC and 2.94 percentage points in AUPR. SGD has the highest mean AUROC and AUPR among the baselines over these budgets. In replay at a cap of 16 trajectories, TURF-Adaptive inspects 24.00 percent fewer rollouts than TURF-Fixed at the same cap; its AUROC and AUPR point estimates are lower by 0.56 and 0.28 percentage points, respectively. Together, these results highlight the complementary value of observable execution outcomes and semantic disagreement for uncertainty quantif",

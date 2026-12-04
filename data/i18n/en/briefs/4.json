@@ -9,6 +9,11 @@
   "brief_source": "826e6d0cc09e606a",
   "written_at": "2026-12-03T23:11:04.988429+00:00"
  },
+ "44237630968b75ff": {
+  "brief": "Ark selects the attention kernel for each token individually, in every layer and KV group, using a learned router. Tokens routed to the exponential kernel are kept in a KV cache, while the remaining tokens are folded into a fixed-size recurrent state, and every query reads from both memories. Across models from 400M to 2B parameters, the authors report accuracy competitive with Transformers and with softmax/linear hybrids, while storing about 90% less memory than Transformers and 25 to 53% less than the hybrids. The smaller memory footprint speeds up long-context decoding: at 64K context, the 2B model is reported to be 1.8 times faster than a GLA hybrid and 3.8 times faster than FlashAttention-4. Code is published at github.com/goombalab/ark.",
+  "brief_source": "d51bda35b41282dd",
+  "written_at": "2026-12-04T11:08:51.936202+00:00"
+ },
  "4423ff500a05e7a8": {
   "brief": "Developers can update system instructions or function tools partway through a conversation by placing a system_input step directly before user_input and passing the previous turn's ID in previous_interaction_id, while earlier turns stay cached. Each system_input stays active for the rest of the session alongside the top-level system_instruction, and rules on different topics apply together, with the most recent instruction winning when they conflict. Changing the top-level tools list between turns breaks the cache, so the recommended approach is to keep that list fixed and use added_tools and removed_tools to change which functions the model can call. Only function tools are supported this way, not MCP server tools. Each system_input appears as its own step when an interaction is retrieved, which makes multi-turn agent traces easier to audit and debug.",
   "brief_source": "7977e579e18f249c",
