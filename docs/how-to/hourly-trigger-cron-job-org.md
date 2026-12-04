@@ -62,7 +62,7 @@ PAT scoped to *only this repo* with the minimum permission.
      |---|---|
      | `Accept` | `application/vnd.github+json` |
      | `Authorization` | `Bearer github_pat_…` (your token from step 1) |
-     | `X-GitHub-Api-Version` | `2022-11-28` |
+     | `X-GitHub-Api-Version` | `2026-03-10` |
      | `User-Agent` | `cron-job.org` |
    - **Request body:**
      ```json
@@ -72,8 +72,9 @@ PAT scoped to *only this repo* with the minimum permission.
      GitHub-hosted standard runner with publishing enabled. For a manual smoke
      test, use the Actions UI and select `dry_run`; do not add that input to the
      production cron-job.org request.
-   - **Treat as success:** HTTP status `200-299`. A successful dispatch returns
-     **`204 No Content`** with an empty body.
+   - **Treat as success:** HTTP status `200-299`. With API version `2026-03-10`
+     a successful dispatch returns **`200 OK`** with the run's details; the older
+     `2022-11-28` returned `204 No Content` and is retired on 2028-03-10.
 7. **Save** and enable.
 
 > `User-Agent` is required — GitHub's API rejects requests without one.
@@ -83,7 +84,7 @@ PAT scoped to *only this repo* with the minimum permission.
 ## 3) Verify
 
 1. In cron-job.org, use **Run now** (or **Test run**) on the job.
-2. Expect HTTP **204**. (Common failures: `401` = bad/expired token; `403` =
+2. Expect HTTP **200** (or **204** on the old `2022-11-28` version). (Common failures: `401` = bad/expired token; `403` =
    token missing Actions:write or wrong repo scope; `404` = workflow filename or
    `owner/repo` typo; `422` = bad `ref` or malformed JSON body.)
 3. In GitHub → Actions → **AI Feed Full Publish**, confirm a new run appears
@@ -157,7 +158,7 @@ For every job:
 ### Verify
 
 Same procedure as the hourly feed job:
-1. **Run now** on each job → expect HTTP **204**.
+1. **Run now** on each job → expect HTTP **200**.
 2. In GitHub → Actions → **AI Feed Email Digest**, confirm new
    `workflow_dispatch` runs appear.
 3. The `inputs.kind` value drives mode selection, bypassing the cron-expression
@@ -189,7 +190,7 @@ day late.
 4. **Request method:** `POST`.
 5. **Headers:** same four as the hourly feed job (reuse the same PAT).
 6. **Request body:** `{"ref":"main"}`.
-7. Save and enable, then **Run now**: expect HTTP **204** and a new
+7. Save and enable, then **Run now**: expect HTTP **200** and a new
    `workflow_dispatch` run under GitHub → Actions → **Skill Radar Refresh**.
 
 The workflow has no `schedule:` of its own. Its `concurrency` group queues an
