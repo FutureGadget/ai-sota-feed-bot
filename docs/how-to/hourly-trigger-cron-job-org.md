@@ -172,7 +172,33 @@ Same procedure as the hourly feed job:
 
 ---
 
+## Skill Radar Trigger
+
+`skills-refresh.yml` (the Skill Radar census, rising board and new-skill launch
+detection) is dispatched the same way, every six hours. GitHub's own schedule
+ran it once a day from 2026-12-01 to 12-04, so launches reached the feed up to a
+day late.
+
+1. **Title:** `llm-digest skill radar`.
+2. **URL:**
+   ```
+   https://api.github.com/repos/FutureGadget/ai-sota-feed-bot/actions/workflows/skills-refresh.yml/dispatches
+   ```
+3. **Schedule:** custom, minutes = `50`, hours = `1,7,13,19` (UTC). The `:50`
+   offset keeps it away from the feed ticker at `:00` and the model radar at `:20`.
+4. **Request method:** `POST`.
+5. **Headers:** same four as the hourly feed job (reuse the same PAT).
+6. **Request body:** `{"ref":"main"}`.
+7. Save and enable, then **Run now**: expect HTTP **204** and a new
+   `workflow_dispatch` run under GitHub → Actions → **Skill Radar Refresh**.
+
+The workflow has no `schedule:` of its own. Its `concurrency` group queues an
+overlapping run, so a manual dispatch during a ticker run is safe.
+
+---
+
 ## Related
 - `.github/workflows/feed-full-publish.yml` — the hourly feed workflow.
 - `.github/workflows/email-digest.yml` — the email digest workflow.
+- `.github/workflows/skills-refresh.yml` - the Skill Radar workflow.
 - `docs/design-docs/decision-log.md` — 2026-06-14 entries (cron `:37` move; this trigger).
