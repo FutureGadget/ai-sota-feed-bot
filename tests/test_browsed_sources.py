@@ -149,6 +149,16 @@ class XWatchCollectorTest(unittest.TestCase):
         self.assertIn("Shared link: Proof of correctness for agent PRs (simonwillison.net)", summary)
         self.assertIn("The thread continues:\nSecond post of the thread.\nThird post.", summary)
 
+    def test_a_quote_without_its_author_is_not_attributed_to_a_bare_at_sign(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "swyx", "url": "https://x.com/swyx/status/5", "published": "2026-11-29T01:00:00Z",
+             "text": "Big surprise to me.", "quoted": {"handle": "", "text": "What data goes into post-training?"}},
+        ])
+        summary = collect.collect_from_x_watch({"handle": "swyx"}, NOW)[0]["summary"]
+
+        self.assertIn("Quoting a post: What data goes into post-training?", summary)
+        self.assertNotIn("Quoting @:", summary)
+
     def test_the_judge_reads_the_quote_link_card_and_thread_under_the_opinion_rubric(self):
         _write_day(self.base, "2026-11-29", [
             {"handle": "thorstenball", "author": "Thorsten Ball", "url": "https://x.com/thorstenball/status/4",
