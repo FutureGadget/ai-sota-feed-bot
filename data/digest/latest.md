@@ -2,122 +2,122 @@
 
 Focus: AI Platform Engineering
 
-## 1. skill-distill: Distill a good Claude Code / Codex session into a skill an open-weight model can follow to reproduce the task
+## 1. v2: Version control for video projects made with coding agents
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/sybil-solutions/skill-distill
-- Score: 4.49 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, codex, claude code.
-
-## 2. agent-sim: iOS simulators for AI agents, on Linux VMs (No GPU)
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/Developing-Gamer/agent-sim
-- Score: 4.307 | Reliability: 1.0
+- URL: https://github.com/agentnativeinc/v2
+- Score: 4.042 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.454 | Reliability: 1.0
+## 2. safe-anything: Find the holes before someone else does
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/erkamyaman/safe-anything
+- Score: 3.964 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
+
+## 3. Agent memory experiment: 0/20 with a search tool, 20/20 after one prompt line
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/hitl-systems/agent-memory-experiment
+- Score: 3.911 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 4. Black Forest Labs releases new foundational LLM
+- Type: release | Source: hackernews_ai
+- URL: https://bfl.ai/research/flung
+- Score: 3.665 | Reliability: 1.0
 - Why it matters: 
 
-## 4. CircleCI Expands Smarter Testing to Reduce CI/CD Costs and Accelerate AI-Driven Development
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/circleci-ai-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.445 | Reliability: 1.0
+## 5. Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt
+- Type: news | Source: latent_space
+- URL: https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/
+- Score: 3.519 | Reliability: 1.0
+- Why it matters: 
+
+## 6. Add a knowledge and context layer to Gemini with the Neo4j Agent
+- Type: news | Source: google_cloud_blog
+- URL: https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/
+- Score: 3.319 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
+
+## 7. Dolton – Open-source workspace for the agents of an AI-native team
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/dolton-hq/dolton
+- Score: 3.3 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 5. Ash: a leading Physical AI model built for the edge
+## 8. Containing AI agents with honeytokens
+- Type: research | Source: anthropic_research
+- URL: https://www.anthropic.com/research/honeytokens
+- Score: 3.188 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 9. Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.05236v1
+- Score: 3.15 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 10. Ash: a leading Physical AI model built for the edge
 - Type: research | Source: huggingface_blog
 - URL: https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model
-- Score: 3.377 | Reliability: 1.0
+- Score: 3.08 | Reliability: 1.0
 - Why it matters: 
 
-## 6. DP-Bits: Bounding the Influence of Untrusted Data on AI Agent Planners with Priced Guidance
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.05556v1
-- Score: 3.084 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, evaluation.
+## 11. DigitalOcean MicroVMs Simplify Agentic Workflows with Isolated, Resumable Virtual Machines
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 2.835 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 7. We just rolled out mid-conversation system instructions in the Gemini API 🚀 We added a new system_input step that…
-- Type: opinion | Source: x__philschmid
-- URL: https://x.com/_philschmid/status/2128766079128473762
-- Score: 3.024 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 12. Alibaba opens Qwen-powered AI research system to global scientists
+- Type: news | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMiywFBVV95cUxPN3JSNE5nSHlRc2M5TlhNeEZKcVpCSkZkWUNuTTlXbHJ4Qzh6NUQ3bF8wMGUtQlF3Ul9hYnBGbXZMYktsVEhxTktkRjUyY1RERjZHeXZkUUhhRC1YMGp1ckdvN3A4bC1nRVRwcFNJSlJaSnJFZ1FvRmc0RTFwdllNRzRhXzlIemRpQlZBa1Z5bTBoam9GY1NLdkQySHl1Rk1qQm1NR2ZBc2dsVnNNMDhXeFEtR3hPaTA1d0xmdGVTUTN5NURiNmFIR3BwRdIBywFBVV95cUxQUDNtT0c2aGVUMkpfdTF4TjhqaWF2aUlmMjRCRWliVDROMUJ2ekxVTk4xU2F5SDZ5TDkyOTNTeUIwcTJxVDQ3cWszQk5KaTR4NzBZZllfOVR4RUI5VXlUVTF3RnVYSkdoMUllamEzc1pEZERwdkhqQU5pRlR6eDVxZ0tqM21ndXlWckNvdE5OQkZDcFdPUDJMLWxwS2hVOHdFVzh2XzByOE9nSVNhcl9nbWxnNzd0eG0yb0F2WUlTSlRZZHA3al9ZODJMUQ?oc=5
+- Score: 2.483 | Reliability: 1.0
+- Why it matters: 
 
-## 8. VAI-1.3: Sovereign Vietnamese LLMs through Frontier-Scale Post-Training
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.05507v1
-- Score: 2.715 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness.
-
-## 9. Here's Balatro bot on Endless mode, trained for ~$10.
-- Type: opinion | Source: x_kzdagoof
-- URL: https://x.com/kzdagoof/status/2128649484955685172
-- Score: 2.359 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 10. Migrating our Messages API to Rust
-- Type: news | Source: anthropic_engineering
-- URL: https://www.anthropic.com/research/migrating-api-to-rust
-- Score: 1.814 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 11. VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
+## 13. Molmo 3: Bringing 3D understanding and grounding to an open vision-language model
 - Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/qvac/visionpsy2-blog
-- Score: 2.351 | Reliability: 1.0
+- URL: https://huggingface.co/blog/allenai/molmo3
+- Score: 2.392 | Reliability: 1.0
 - Why it matters: 
 
-## 12. coding got a lot easier. deciding what to build and how to spend your time is still hard.
-- Type: opinion | Source: x_dexhorthy
-- URL: https://x.com/dexhorthy/status/2128595126796914808
-- Score: 2.319 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 14. Here is the prompt template I use to kick off an optimization loop with Gemini 4 Neon:
+- Type: opinion | Source: x__philschmid
+- URL: https://x.com/_philschmid/status/2128516609539231818
+- Score: 2.379 | Reliability: 1.0
+- Why it matters: 
 
-## 13. Laplacian Flows for Policy Learning
+## 15. HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems
 - Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.06006v1
-- Score: 2.211 | Reliability: 1.0
-- Why it matters: 
+- URL: http://arxiv.org/abs/2612.05834v1
+- Score: 2.336 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 14. codex rust-v0.176.0-alpha.8
+## 16. codex rust-v0.176.0-alpha.10
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.8
-- Score: 2.167 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.10
+- Score: 2.162 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 15. Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2
-- Score: 2.012 | Reliability: 1.0
-- Why it matters: 
-
-## 16. vllm v0.35.0rc1
+## 17. vllm v0.35.0rc1
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc1
-- Score: 1.642 | Reliability: 1.0
+- Score: 1.418 | Reliability: 1.0
 - Why it matters: 
-
-## 17. Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents
-- Type: news | Source: google_cloud_blog
-- URL: https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/
-- Score: 1.363 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
 
 ## 18. claude-code v2.1.333
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.333
-- Score: 1.308 | Reliability: 1.0
+- Score: 1.263 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
 
-## 19. e2e 0.23 Lets Developers Run Agent Tests Through Their Own Claude Code or Codex Subscriptions
-- Type: news | Source: search_agent_engineering_news
-- URL: https://news.google.com/rss/articles/CBMivwFBVV95cUxPOGF6RTVQOHNpN05qOWhUcTQyYXpIb0diS3dNeU9vSmhIbTM1eDZpZzFsbEJkS2F1MHUwTjJqaWZaOG5uSkY2M2tqTE1mTjRHbEplTnJnTFo3NlZiYVQ1alJhQi1KaWE2TG0wdHRROFRZQi1seXI1LUM2VHlBSzZIUlhENHhrTGh5bzl0S1BETExvSEZrdV8xTWVldURqWGFXOTBWeUM4RERmTWx6QXpqY2l3aWVPZVZHcnphUFItbw?oc=5
-- Score: 1.263 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, codex, claude code.
+## 19. langgraph==1.2.25
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.2.25
+- Score: 1.153 | Reliability: 1.0
+- Why it matters: 
 
-## 20. tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B released on Hugging Face
+## 20. tencent/Tencent-Yuanbao-Reranker-v1.5-2B released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B
-- Score: 0.958 | Reliability: 1.0
+- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B
+- Score: 0.952 | Reliability: 1.0
 - Why it matters:

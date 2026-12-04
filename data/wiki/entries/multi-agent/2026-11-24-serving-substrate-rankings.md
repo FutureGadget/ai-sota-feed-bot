@@ -1,7 +1,7 @@
 ---
 title: "Multi-agent topology rankings flip with the serving stack: Star fell from first to fourth under KV pressure"
 date: 2026-11-24
-theme: when-it-pays
+theme: topology-and-roles
 evidence: [9ef53558a95bc11c]
 also: [agent-latency, agent-benchmarks]
 ---

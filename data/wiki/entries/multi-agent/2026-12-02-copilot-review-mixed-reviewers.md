@@ -1,7 +1,7 @@
 ---
 title: "GitHub Copilot code review mixes reviewers from different labs: recall rises at the same price"
 date: 2026-12-02
-theme: when-it-pays
+theme: topology-and-roles
 evidence: [86e212725e614ccf]
 also: [agent-reliability, llm-as-judge]
 ---

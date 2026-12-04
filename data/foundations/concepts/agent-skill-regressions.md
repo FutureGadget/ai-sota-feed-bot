@@ -5,7 +5,7 @@ question: "Why do reusable skills sometimes make an agent worse?"
 summary: "Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill changing behavior it was never meant to touch."
 status: active
 cluster: tool-use
-updated: 2026-10-06
+updated: 2026-12-04
 audience: "strong-software-engineer"
 math_depth: ""
 related_topics: [tool-use, agent-reliability]
@@ -19,6 +19,13 @@ evidence:
     sid: "89a606f362d88b4e"
     added: 2026-07-29
     note: "Nearly 6,000 runs across two office-automation benchmarks and three harness stacks, with and without a procedural skill. Splits outcomes into regressions (solved without the skill, failed with it) and residual failures. The best skills win mainly by regressing less. Names three regression causes: description osmosis, grounding displacement, verification displacement. Reports direction and mechanism, not per-mechanism percentages."
+  - id: uber-2026-skill-evals-ablation
+    kind: production-field-report
+    title: "Uber Evals 1M Agent Skill Invocations a Month"
+    url: "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills"
+    sid: "ec0ca61f13f2fc36"
+    added: 2026-12-04
+    note: "Uber's marketplace holds over 5,000 skills with more than 1 million invocations in a month. Skills are tested by ablation: real prompts replayed with and without the skill, a blind judge picking the better answer, read against a per-skill noise band from identical runs. For a warehouse-query skill, sessions without it made 13% more tool calls, had six times the tool errors, took 31% longer, and lost 87% of comparisons. Uber also tests removing words. Company-reported."
 ---
 
 ## Builder consequence
@@ -44,6 +51,8 @@ found three mechanisms behind most regressions:
 - **Verification displacement** — the procedure supplies its own sense of
   "done" and suppresses checks the agent would otherwise run.
 
+**Ablation finds the skills that earn their context.** Uber replays real prompts with and without each heavily used skill and lets a blind judge pick the better answer, read against a noise band from two identical runs. The biggest wins came from skills that give the agent something it could not find itself, such as internal documents or a way to run warehouse queries. Uber also tests removing words, because more words can lower performance as models improve.
+
 Residual failures show the same imbalance from the other side: skills
 over-invest in procedural guidance, the stage least often at fault, and
 under-support grounding and verification, where most remaining failures start.
@@ -52,12 +61,16 @@ under-support grounding and verification, where most remaining failures start.
 - **Score two numbers, not one.** For every candidate skill, measure tasks newly solved and previously-passing tasks now failing separately — never collapse them into a single success-rate delta before shipping.
 - **Audit failures for the three named modes.** When a task regresses, check whether the skill changed behavior on a turn it wasn't invoked on (osmosis), overrode input interpretation (grounding displacement), or suppressed an output check (verification displacement) before rewriting the procedure itself.
 - **Write grounding and verification steps as explicitly as the procedure.** If a skill spells out steps but leaves "check your inputs" and "check your output" implicit, it's the shape most likely to displace exactly those checks.
+- **Ablate before you keep a skill.** Replay real prompts with and without it, judge blind, and measure how much two identical runs differ first; a win inside that band is noise.
+- **Ablate words too.** Retest with parts of the skill removed after each model upgrade.
+- **Run skill evals in a clean remote environment.** Uber's caught skills that depended on the author's file paths, cached documents, or OS tooling.
 - **Re-test previously-passing tasks whenever a skill changes.** A skill update that only gets evaluated against its target tasks will never surface a regression on tasks outside that set.
 
 ## Failure modes
 - Grading a skill by aggregate success-rate improvement, which lets regressions on previously-solved tasks hide behind gains on new ones.
 - Assuming a skill only affects behavior when the agent actually invokes it, missing osmosis effects from the skill merely being present in context.
 - Treating every regression as a procedure-writing problem and iterating on the steps, when the study finds grounding and verification gaps cause most of the remaining failures.
+- Keeping a skill because it once helped; a newer model may do better without it.
 - Shipping a skill update without re-running the agent's previously-passing task set, so a new regression ships silently.
 
 ## Related

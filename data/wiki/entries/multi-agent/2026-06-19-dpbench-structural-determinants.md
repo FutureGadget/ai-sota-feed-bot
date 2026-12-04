@@ -1,7 +1,7 @@
 ---
 title: "DPBench: communication structure, not agent count, decides whether coordination helps"
 date: 2026-06-19
-theme: when-it-pays
+theme: topology-and-roles
 evidence: [64ad8e685ed41a9b]
 also: [agent-orchestration]
 ---

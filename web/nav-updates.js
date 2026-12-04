@@ -8,7 +8,10 @@
   // pages without it; tests/test_ui_dictionary.py pins every fallback to
   // config/ui/en.json.
   function tr(key, fallback, vars) {
-    var text = typeof globalThis.t === 'function' ? globalThis.t(key) : fallback;
+    // t() answers a key it lacks with the key. An older copy of the page lacks
+    // the keys added since it was built, so the English text stands in.
+    var found = typeof globalThis.t === 'function' ? globalThis.t(key) : key;
+    var text = found === key ? fallback : found;
     return vars ? text.replace(/\{(\w+)\}/g, function (match, name) { return name in vars ? vars[name] : match; }) : text;
   }
   var KEY = 'ai_feed_editorial_state_v2';

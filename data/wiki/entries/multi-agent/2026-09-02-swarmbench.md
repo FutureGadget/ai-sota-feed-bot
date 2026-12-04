@@ -1,7 +1,7 @@
 ---
 title: "SwarmBench scores models as swarm orchestrators, including the coordination process itself"
 date: 2026-09-02
-theme: when-it-pays
+theme: topology-and-roles
 evidence: [7ac516e280c5ca22]
 ---
 SwarmBench evaluates models as orchestrators of **dynamic agent swarms**, scoring accuracy, efficiency, cost, and process quality rather than only the final answer. Current models **differ substantially in orchestration capability**. The authors also introduce SwarmExp, an experience-extraction-and-replay method they report improves orchestration consistently.
