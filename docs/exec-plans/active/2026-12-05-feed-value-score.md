@@ -10,13 +10,13 @@
 | 2 | Turn the click-rate part of source tuning off | merged, PR #682 |
 | 3 | Brief rank scorecard | merged, PR #684, after an independent ledger and feed parity check |
 | 4 | Run the setwise comparison against owner grades | measured 2026-12-05, not adopted. Workflow merged in PR #681 for an API rerun |
-| 5 | Importance in the Brief, updated while a card is live | measured in PR #685, not shipping as a ranking term |
+| 5 | Importance in the Brief, updated while a card is live | measured in PR #685, not shipping as a ranking term. Moot since phase 10: the Brief's utility is the reader score, with no term to add to |
 | 6 | Source prior from recap keeps | measured 2026-12-05, stopped: no signal beyond source role |
-| 6b | Reserved seat for a rarely shown source | deferred until click learning returns |
-| 7 | One ranker for the edition and the Brief | not started, gated on production cycles |
-| 8 | Show the reason for a card's rank in the UI | not started, nothing to show yet |
+| 6b | Reserved seat for a rarely shown source | moot since phase 10: the Brief has no source caps or source decay for a seat to override |
+| 7 | One ranker for the edition and the Brief | moot as written since phase 10: the Brief utility it would reuse is gone, and the Brief is ordered by the reader score |
+| 8 | Show the reason for a card's rank in the UI | moot as written since phase 10: the utility terms it would show are gone. Reader tags on home page cards are a later UI change |
 | 9 | Labels the owner can give | open. A graded packet was tried and withdrawn (PR #687, reverted in #689). Retention for labeled days merged in PR #686 |
-| 10 | Reader-question ranking in shadow | pipeline half in review (PR #691): Jev labels and `reader_score` on Brief cards, served order unchanged. The alternative order in the feed API and the side-by-side page are a second PR |
+| 10 | The Brief is served in the reader order | labels and `reader_score` merged in PR #691. Serving in the reader order and deleting the old Brief order in review; supersedes the shadow comparison of PR #690 |
 
 Update this table and the results log at the end as each phase lands.
 
@@ -262,7 +262,10 @@ days. It lands with weight 0 like importance, and gets its own packet and its
 own decision after phase 5 is decided. One change is graded at a time so the
 grades say which change helped.
 
-### 6b. Reserved seat for a rarely shown source (deferred)
+### 6b. Reserved seat for a rarely shown source (moot)
+
+Moot since phase 10. The Brief has no source caps and no source decay, so the
+reasoning below, kept as history, no longer applies to it.
 
 A reserved seat pays for itself when exposure produces the labels a system
 learns from. Here it would not. Recap keeps come from bundles built from the
@@ -273,26 +276,36 @@ when item-level impressions (phase 1) have accumulated enough to turn click
 learning back on. Source spread in the top of the Brief is already handled by
 the source-decay rule and the caps.
 
-### 7. One ranker
+### 7. One ranker (moot as written)
+
+Moot as written since phase 10: the Brief utility below is gone, and the
+Brief is ordered by `reader_score`. Kept as history.
 
 The edition's Stage C score and the Brief utility rank the same stories with
 different formulas. Once phases 5 and 6 have run in production, score the
 edition with the Brief utility and delete the Stage C terms it replaces. Not
 started. It needs production cycles first.
 
-### 8. Reasons in the UI
+### 8. Reasons in the UI (moot as written)
+
+Moot as written since phase 10: the utility terms are gone. Showing a card's
+reader tags on the home page is a later UI change. Kept as history.
 
 Each utility term is a reason a card can show: "covered by 6 publishers",
 "first-party launch", "new source". This follows phase 5 and belongs with
 `docs/exec-plans/active/2026-12-04-ui-simplification.md`.
 
-### 10. Reader-question ranking in shadow
+### 10. The Brief is served in the reader order
 
 Phases 4 to 6 added terms to the Brief's utility and none could be told from
 noise. This phase starts from the reader instead. The owner asked for a
 ranking from the point of view of an engineer who uses AI agent tools every
 day or builds them, was shown that day's live Brief ordered that way next to
-the served order, and approved the same-day side-by-side on 2026-12-05.
+the served order, and answered "Looks really good". The same day, 2026-12-05,
+the owner said: "I want to switch to this new algorithm, do not keep old
+one". So the shadow period and the daily side-by-side check this phase first
+planned were dropped, and the Brief moved to the reader order with the old
+order deleted.
 
 - **Labels.** The quality judge answers four questions about every item it
   gates: `job` (changed, proven, new, noise), `distance` (core, adjacent,
@@ -308,18 +321,31 @@ the served order, and approved the same-day side-by-side on 2026-12-05.
   eligible card. One X account holds one seat. A noise story or one with a
   judge score under 0.6 cannot take a seat. Nothing is dropped. The numbers
   are in `config/reader_rank.yaml` `composition`.
-- **Shadow.** The pipeline writes the labels and the score on every Brief
-  card. The feed API offers the reader order as an alternative and a page
-  shows both orders side by side. The served order, admission, the gates and
-  the quotas do not change.
-- **What decides.** The side-by-side is the label the owner gives while
-  reading, the one "What follows" item 1 asks for. The served order changes
-  only after the owner prefers the reader order on that page over several
-  days. One day's agreement with the owner's own top 12 is why the phase
-  exists. It is not the ship gate.
+- **Serving.** The 24-hour Brief is served in that order, from the ledger or
+  the run-pool fallback. It has no per-source cap, no role cap, no over-cap
+  fold flag and no reader tuning. The lead is never a paper or a video.
+- **Admission.** A non-release card's utility is its `reader_score`; an
+  unlabelled card's is 0 until labels reach it; a release's is its tier. The
+  per-source six-hour guard no longer holds or counts a `changed` or
+  `proven` story.
+- **Deleted.** The old utility terms and weights in `config/brief.yaml`,
+  `brief_top_band` and the top-band rules at serving time, the `order=reader`
+  parameter, and the side-by-side comparison with its question and event.
+  The display caps stay for the other views, calendar ranges and RSS.
+- **Failure.** With no labels the Brief is every card, newest first, and
+  admission under the role caps is first come, first served. A Brief with no
+  labelled card sends no front-page push.
+- **Evidence, and how thin it is.** One day, 2026-12-05, 71 cards. The top 12
+  from the Jev labels share 8 of the 12 in the owner-approved table (the old
+  served order shared 4) and hold none of the six stories the owner's table
+  dropped. Two Jev runs gave the same top 12. Cost about $0.004 per 71 cards.
+  `actionable` is compressed. One day's agreement with one reader is thin
+  evidence, and nothing here replaces owner labels over more days.
+- **Rollback.** Revert the serving PR. The labels keep being written.
 
-Contract: `docs/product-specs/live-feed.md`, "Reader labels". Trial script and
-numbers: `docs/how-to/jev-quality-benchmark.md`, "Reader labels".
+Contract: `docs/product-specs/reader-order.md` and
+`docs/product-specs/live-feed.md`, "Reader labels". Trial script and numbers:
+`docs/how-to/jev-quality-benchmark.md`, "Reader labels".
 
 ## Risks
 
@@ -334,7 +360,9 @@ numbers: `docs/how-to/jev-quality-benchmark.md`, "Reader labels".
 - **The Hacker News quota hides recap stories.** 19 of 91 recap-carried
   stories passed the gate and lost their seat to the per-source quota. Which
   Hacker News stories take the quota is an admission question that importance
-  could answer. Not in a phase yet.
+  could answer. Since phase 10 the guard no longer holds a `changed` or
+  `proven` story, so only new, noise, unlabelled and release stories compete
+  for it.
 - **Small label sets.** One grader and few negatives. A difference of a few
   points is noise. The gates ask for agreement across days for that reason.
 
@@ -351,3 +379,4 @@ numbers: `docs/how-to/jev-quality-benchmark.md`, "Reader labels".
 | 2026-12-05 | Reader-question order, Sonnet labels from title and one-line summary | Top-12 stories shared with the owner's own 12, one day, 71 cards | served order 4 | Sonnet 8, Haiku 6 | Approved by the owner as a same-day side-by-side. All six served stories the owner would drop score under 0.17. Haiku and Sonnet agree on job for 62 of 71 cards and on all four labels for 21. Two Haiku runs agree on job for 64 |
 | 2026-12-05 | Reader labels from live Jev, four choice questions | Same measure. Stories the owner would drop that reach the top 12, of 6 | served order 4 shared | 7 shared and 3 dropped present on 59 answered cards. A second run with the X posts answered: 8 shared and 2 present, then 7 and 2 after one rewording | Not used. Jev flattens `use` (apply for 49 of 59, 61 of 71 in the second run) and `evidence` (numbers for 35 of 59) when they are choices |
 | 2026-12-05 | Reader labels from live Jev, production set: job and distance as choices, measured and actionable as yes or no | Same measures | served order 4 shared | 8 shared, 0 of 6 present, under the trial's composition rule (3 changed, 3 new, then proven) | Shipping in shadow. Two runs: job identical for 71 of 71, distance for 69, probabilities within 0.07, same 12 stories. A rerun through the production request gave 8 and 0 in both of its rounds under the same rule. $0.0041 for 71 cards. `actionable` is compressed (10th to 90th percentile 0.14 to 0.63) |
+| 2026-12-05 | The Brief served in the reader order, old order deleted | Same measures, one day | served order 4 shared | 8 shared, 0 of 6 present | Owner: "I want to switch to this new algorithm, do not keep old one". No shadow period. Thin evidence: one day, one reader |
