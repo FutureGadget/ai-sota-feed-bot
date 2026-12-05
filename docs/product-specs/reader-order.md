@@ -36,7 +36,7 @@ Seats fill in this order until twelve are full:
 3. `proven` cards by score. A further core `new` card competes with them at a reduced value: the k-th extra one counts at `score * ((1 - 0.3) * 0.7^k + 0.3)`, which is 0.79, 0.64 and 0.54 of its score for the first three. So a fifth new story takes a seat only when it is clearly better than the proven story it would replace.
 4. Any eligible card, by score.
 
-An X account (a card of type `opinion`) holds at most one seat. No feed source and no source role is capped: a Hacker News card is another site's article. The twelve are shown by `reader_score`. Equal scores put the newer `first_seen` first.
+An X account (a card of type `opinion`) holds at most one seat. No feed source and no source role is capped: a Hacker News card is another site's article. The twelve are shown by `reader_score`. Equal scores put the newer card first (see Ties).
 
 The numbers come from `config/reader_rank.yaml` `composition`. Each feed build copies that block to `data/processed/editorial.json` as `reader_rank.composition`, and the API reads it there (`readerOrderOptions`). A missing or non-numeric key falls back to `READER_ORDER_DEFAULTS`:
 
@@ -52,19 +52,26 @@ The numbers come from `config/reader_rank.yaml` `composition`. Each feed build c
 
 ## The lead
 
-Position 1 is never a paper (`type: paper`, slot `research_watch` or `llm_category: research`) and never a video. When the first card is one, the best-placed card of the lead's own group within the first twelve that is neither moves to the front. The groups are seated, ranked and unlabelled, so the rule never lifts a ranked or unlabelled card over a seated one. The other cards keep their order. A day of nothing but papers keeps its paper lead.
+Position 1 is never a paper (`type: paper`, slot `research_watch` or `llm_category: research`) and never a video. When the first card is one, the best-placed card of the lead's own group that is neither moves to the front. The groups are seated, ranked and unlabelled, and the rule looks through the whole group, not only the first twelve. So it never lifts a ranked or unlabelled card over a seated one. The other cards keep their order. A group of nothing but papers keeps its paper lead. The paper and video tests are `isResearchItem` and `isVideoItem` in `lib/editorial.js`, the same ones the calendar-range top-band rules use.
+
+Known limit: a first-party launch that the research lane carries counts as a paper. On 2026-12-04 "Welcome Qwen 4" (`huggingface_blog`, score 0.832, the day's highest) moved to position 2 behind an X post.
+
+## Ties
+
+"Newest" means first seen by the feed (`first_seen`, else `admitted_at`). Among cards first seen in the same run, the one published last comes first, then the order the cards arrived in. This applies to equal scores and to the unlabelled cards. A run that admits a batch of arXiv papers (twelve or more at 00:09 and 02:07 UTC) would otherwise line them up ahead of that run's other stories.
 
 ## After the twelve
 
-Every other labelled card follows by score (`reader_seat: ranked`). Cards without labels come last, newest `first_seen` first (`reader_seat: unlabelled`).
+Every other labelled card follows by score (`reader_seat: ranked`). Cards without labels come last, newest first (`reader_seat: unlabelled`).
 
 A ranked card that outscored the last seated card carries `reader_held`, which says what rule kept it out:
 
 - `account`: an earlier post from the same X account took the seat.
-- `new_limit`: a core `new` story past the four new seats, not clearly better than the last story in.
+- `changed_limit`: a `changed` story past the three changed seats. That limit is hard.
+- `new_limit`: a core `new` story past the four new seats, not clearly better than the last story in. That limit is soft.
 - `judge`: its judge score is under the floor.
 
-`reader_held` is set only when all twelve seats are full.
+With all twelve seats full, any of the four can apply. With a seat still free, only `account` can: a second post from one X account still carries it.
 
 ## Three states
 
@@ -86,7 +93,8 @@ The home page shows no tags or reasons on its cards. It folds by position: the f
 ## Failure behaviour
 
 - **Jev down, no key, or labels switched off.** No card is labelled. The Brief is every card, newest first. Nothing is dropped.
-- **Admission while labels are missing.** Every non-release story is admitted at utility 0 (`utility_basis: unlabelled`), so under the role caps admission is first come, first served, not best judge score first. A card takes its `reader_score` as utility the first time labels reach it (`live-feed.md`, "Admission ledger").
+- **Admission while labels are missing.** Every non-release story is admitted at utility 0 (`utility_basis: unlabelled`), so under the role caps admission is first come, first served, not best judge score first. An unlabelled story is still held and counted by the role caps and the source guard. A card takes its `reader_score` as utility the first time labels reach it (`live-feed.md`, "Admission ledger").
+- **Cards admitted before labels began, or during a Jev outage.** Labels reach a card only through its pool row, and a row that has left the candidate pool is never judged again. Such a card stays unlabelled until it ages out of the 24-hour window. On 2026-12-05, 54 of the day's 68 cards were in this state after the first four labelled runs.
 - **Reader config unreadable in the build.** The ledger treats every story as unlabelled.
 - **No `reader_rank` in `editorial.json`.** The API uses `READER_ORDER_DEFAULTS`.
 - **Push.** A Brief with no labelled card sends no front-page push (see Push).
@@ -96,7 +104,7 @@ The home page shows no tags or reasons on its cards. It folds by position: the f
 On a Brief card:
 
 - `reader_seat`: `changed`, `new`, `proven` or `fill` for the composed twelve, `ranked` for a labelled card after them, `unlabelled` for a card without labels.
-- `reader_held`: `account`, `new_limit` or `judge`, as above.
+- `reader_held`: `account`, `changed_limit`, `new_limit` or `judge`, as above.
 - `reader` and `reader_score` when labelled.
 
 A Brief card has no `beyond_cap`, `cap_reason` or `reader_adjustment`. On the Brief response, `reader_labelled` counts the window's labelled cards (all of them, not only the returned page), and `reader_tuning` is null. `reader_tuning` is null on every ledger-served view.
@@ -109,9 +117,9 @@ A Brief card has no `beyond_cap`, `cap_reason` or `reader_adjustment`. On the Br
 - every calendar date range, on any lens. The Brief lens of a 3, 7 or 30-day range reads the run pool in the edition ranking's order;
 - RSS (`api/rss.js`).
 
-Calendar ranges no longer get the old top-band rules (research cap, no paper or video lead). The reader tuning banner and the Reader-boosted badge appear only on run-pool views, which the edition ranking orders. The "Ranked: ..." line is not shown on a Brief ledger card (a card with `admitted_at`), because its reasons belong to the edition ranking.
+The Brief lens of a calendar range (`window=published`) still opens as a front page, so it also keeps the top-band rules (`applyTopBandRules` and `balanceTopBand` in `api/feed.js`, `brief_top_band` in `config/editorial.yaml`): at most 3 research items in the top ten, no paper or video lead, and at most 3 cards per source in the top five. A replay of 79 calendar windows without them led 40 with a paper. The 24-hour Brief does not use them. The reader tuning banner and the Reader-boosted badge appear only on run-pool views, which the edition ranking orders. The "Ranked: ..." line is not shown on a Brief ledger card (a card with `admitted_at`), because its reasons belong to the edition ranking.
 
-The ledger serves cards in utility order, then newest admission first. So the other 24-hour views also run newest first while no card is labelled.
+The ledger serves cards in utility order, then newest admission first. So the other 24-hour views also run newest first while no card is labelled. `spreadRepeatedSources` spreads the raw utility when no card is negative, so an unlabelled card (utility 0) does not change how the scored cards spread, and the zeros stay last in the order given. Known limit: in the All view every release (minor 0.02, unknown 0.03) still sorts above an unlabelled story.
 
 ## Push
 
@@ -137,9 +145,9 @@ The page stores nothing and sends no event.
 
 ## Tests
 
-- `tests/test_reader_order.mjs`: the composition, the lead rule, the three states, seat limits, the judge floor, one seat per X account, the soft new limit, ties, and the trial day with the Jev labels (`tests/fixtures/reader_order_2026-12-05.json`). On that day the top 12 are served positions 8, 11, 19, 15, 1, 36, 29, 42, 47, 12, 14, 44, and none of positions 2, 3, 4, 6, 7, 9 of the old order.
+- `tests/test_reader_order.mjs`: the composition, the lead rule over the whole group, the three states, seat limits, the changed limit, the judge floor, one seat per X account, the soft new limit, ties within one run, and the trial day with the Jev labels (`tests/fixtures/reader_order_2026-12-05.json`). On that day the top 12 are served positions 8, 11, 19, 15, 1, 36, 29, 42, 47, 12, 14, 44, and none of positions 2, 3, 4, 6, 7, 9 of the old order.
 - `tests/test_feed_reader_order.mjs`: the handler with zero, some and all cards labelled, the trial day, the composition from `editorial.json`, quarantine, no reader tuning on the Brief, and the caps on the other views of the same window.
-- `tests/test_reader_ledger.py`: utility from the reader score, unlabelled admission, late labels, releases by tier, and the per-source guard by job.
+- `tests/test_reader_ledger.py`: utility from the reader score, unlabelled admission, late labels (in the same run and in yesterday's file), cards labelled as a shadow, releases by tier, and the source and role guards by job.
 - `tests/test_push_notify.py`: the front page is the first seated stories; an unlabelled Brief has none.
 - `tests/test_reader_order_page.py`: the Worker route, `noindex`, absence from the sitemap and navigation, one column, and no trace of the old comparison.
 - `tests/test_feed_opinions.mjs`: the Brief serves every opinion with no fold flag; the Opinions view keeps its lane cap.
