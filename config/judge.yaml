@@ -134,7 +134,12 @@ judgment_store:
 reader_labels:
   enabled: true
   max_workers: 12
+  # The pass stops waiting at the budget. A request already in flight ends on
+  # its own, so the worst case added to a build is the budget plus one
+  # request: 120 + 20 * (1 + 1 retry) + backoff, under three minutes.
   time_budget_seconds: 120
+  request_timeout_seconds: 20
+  request_max_retries: 1
   store:
     path: data/processed/reader_labels.json
     ttl_days: 14

@@ -20,19 +20,19 @@ has no ``reader``.
 from __future__ import annotations
 
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
 try:
+    import budgeted_pool
     import judge
     import judgment_store
     import reader_rank
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"judge", "judgment_store", "reader_rank"}:
+    if exc.name not in {"budgeted_pool", "judge", "judgment_store", "reader_rank"}:
         raise
-    from pipeline import judge, judgment_store, reader_rank
+    from pipeline import budgeted_pool, judge, judgment_store, reader_rank
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE_PATH = ROOT / "data" / "processed" / "reader_labels.json"
@@ -51,6 +51,14 @@ def request_config(judge_cfg: dict[str, Any], reader_cfg: dict[str, Any]) -> dic
     """
     or_cfg = judge_cfg.get("openrouter") or {}
     questions = reader_rank.judge_questions(reader_cfg)
+    # A request still running when the pass's time budget ends cannot be
+    # stopped, so its own timeout is what bounds the overrun. Jev answers in
+    # under a second; the gate's 60s and two retries would allow three minutes.
+    settings = _settings(judge_cfg)
+    limits = {
+        "timeout_seconds": float(settings.get("request_timeout_seconds", 20) or 20),
+        "max_retries": int(settings.get("request_max_retries", 1) or 0),
+    }
     return {
         "provider": judge_cfg.get("provider"),
         "model": judge_cfg.get("model"),
@@ -60,6 +68,7 @@ def request_config(judge_cfg: dict[str, Any], reader_cfg: dict[str, Any]) -> dic
         "content_fetch": judge_cfg.get("content_fetch") or {},
         "openrouter": {
             **{key: or_cfg[key] for key in SHARED_OPENROUTER_KEYS if key in or_cfg},
+            **limits,
             "questions": questions,
             "use_holistic_keep": False,
             # The client reports one yes/no answer as its score and fails without
@@ -135,24 +144,21 @@ def _apply(
         if not provider.configured():
             diag["reason"] = "not_configured"
         else:
-            def ask(index: int) -> tuple[int, dict[str, Any] | None]:
+            def ask(index: int) -> dict[str, Any] | None:
                 try:
                     result = provider.score(items[index], request_cfg)
-                    return index, reader_rank.labels_from_answers(result.get("signals"), result.get("choices"), reader_cfg)
+                    return reader_rank.labels_from_answers(result.get("signals"), result.get("choices"), reader_cfg)
                 except Exception:
-                    return index, None
+                    return None
 
-            budget = float(settings.get("time_budget_seconds", 120) or 120)
-            with ThreadPoolExecutor(max_workers=max(1, int(settings.get("max_workers", 12) or 12))) as pool:
-                futures = []
-                for index, _key in pending:
-                    if time.monotonic() - started > budget:
-                        diag["reason"] = "time_budget"
-                        break
-                    futures.append(pool.submit(ask, index))
-                for future in as_completed(futures):
-                    index, labels = future.result()
-                    asked[index] = labels
+            asked, timed_out = budgeted_pool.run_within_budget(
+                ask,
+                [index for index, _key in pending],
+                max_workers=int(settings.get("max_workers", 12) or 12),
+                budget_seconds=float(settings.get("time_budget_seconds", 120) or 120),
+            )
+            if timed_out:
+                diag["reason"] = "time_budget"
 
     for index, key in pending:
         if index not in asked:

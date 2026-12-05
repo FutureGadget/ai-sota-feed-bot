@@ -300,6 +300,10 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
 - **Trial.** `scripts/reader_label_trial.py` asks live Jev about the
   2026-12-05 Brief and compares the answers with the labels on record
   (`docs/how-to/jev-quality-benchmark.md`, "Reader labels").
+- **Time.** The pass stops waiting at `reader_labels.time_budget_seconds` (120). Requests not yet started are
+  cancelled and their items stay unlabelled until the next build (`reason=time_budget`). A request already in
+  flight cannot be stopped, so `request_timeout_seconds` (20) and `request_max_retries` (1) bound what is left:
+  the worst case added to a build is under three minutes (`pipeline/budgeted_pool.py`).
 
 ## Rolling 24-hour window and stable order
 
