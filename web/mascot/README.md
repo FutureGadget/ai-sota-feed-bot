@@ -1,7 +1,8 @@
 # Bubble Buddy — portable 3D mascot
 
 A self-contained, dependency-light WebGL (Three.js) mascot: a cute-and-intelligent
-bespectacled blue bubble that pops in at random, bobs around, and tucks away.
+bespectacled blue bubble that hops in at random, wobbles like jelly, watches the
+pointer, and tucks away. A poke makes it hop, grin, wave and burst sparkles.
 Decorative and defensive - any failure (no WebGL or a missing local asset) silently no-ops.
 
 It uses the small `mascot.js` module plus the pinned, self-hosted
@@ -98,7 +99,7 @@ The first call still awaits the local Three.js module before it can paint.
 | `dismissible` | `true` | Show the × and remember the opt-out. |
 | `storageKey` | `'bubbleBuddy'` | sessionStorage key for the dismissal. |
 | `respectReducedMotion` | `true` | Skip auto-start under `prefers-reduced-motion`. |
-| `colors` | `null` | Partial palette override, e.g. `{ body, iris, spark, frame, ... }`. |
+| `colors` | `null` | Partial palette override. Keys: `body`, `foot` (limbs and antenna stalk), `glow` (rim light), `blush`, `iris`, `pupil`, `mouth`, `tongue`, `brow`, `frame` (glasses), `spark` (antenna bulb and sparkles), `bubble`, `shadow`. |
 | `threeUrl` | self-hosted `/mascot/vendor/three.module.min.js` (pinned r161) | Where to import Three.js from. |
 | `ariaLabel` | `'Bubble, the mascot'` | Canvas a11y label. |
 
@@ -107,8 +108,13 @@ The first call still awaits the local Three.js module before it can paint.
 - The pinned Three.js module (~675 KB raw, ~168 KB gzip) is imported **once,
   shared across instances**, only on the first appearance - zero cost on initial
   page load.
+- The first appearance also builds the scene once: the geometry, the shaders, and a
+  small studio environment map that gives the body its reflections. No model or
+  texture file is downloaded; everything is generated in code.
 - The render loop runs only while a mascot is on screen; parked (no rAF/GPU) between
   appearances and while the tab is hidden.
+- With a fine pointer, an interactive mascot's eyes and head follow the cursor while
+  it is on screen (the same `pointermove` listener that gates its click target).
 - Fixed/absolute overlay added post-load → no layout shift (CLS).
 - Theme-aware: re-tints live when `document.documentElement[data-theme]` changes.
 - Multiple instances are fine (each owns its own WebGL context — keep it to a few;

@@ -1,9 +1,9 @@
 /*
  * Bubble Buddy — a portable, modular 3D mascot (WebGL / Three.js).
  *
- * A genuinely 3D cute-and-intelligent character (a bespectacled blue bubble
- * with an idea-antenna) that pops in at random intervals, bobs around, and
- * tucks away again. Decorative and defensive: any failure (no WebGL, missing
+ * A genuinely 3D cute-and-intelligent character (a glossy, bespectacled blue
+ * bubble with an idea-antenna) that hops in at random intervals, wobbles like
+ * jelly, watches the pointer, and tucks away again. Decorative and defensive: any failure (no WebGL, missing
  * local asset, etc.) silently no-ops so the host page is never affected.
  *
  * ── Portability ────────────────────────────────────────────────────────────
@@ -70,6 +70,14 @@ const DEFAULTS = {
   ariaLabel: 'Bubble, the mascot',
 };
 
+// Motion and framing, in scene units (the body is about 1 unit in radius) and ms.
+const FLOOR_Y = -1.06;           // where the feet rest and the contact shadow lies
+const FACE_CAMERA = -0.08;       // head tilt (rad) that points the face at the raised camera
+const ARM_X = 0.98;              // shoulder pivot, just inside the body's side
+const HOP_MS = 460, HOP_HEIGHT = 0.3, REACT_MS = 1100;
+const LOOK_REACH_PX = 360;       // pointer distance at which the eyes are turned all the way
+const LOOK_HOLD_MS = 3500;       // how long the eyes stay on a pointer that stopped moving
+
 // --- shared, cross-instance Three.js loader (imported at most once) ----------
 let THREE = null;
 let threePromise = null;
@@ -85,8 +93,11 @@ function loadThree(url) {
 
 // --- pure helpers ------------------------------------------------------------
 function rand(a, b) { return a + Math.random() * (b - a); }
-function easeOutBack(t) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
 function easeInCubic(t) { return t * t * t; }
+function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+function clamp(v, a, b) { return Math.min(Math.max(v, a), b); }
+// GLSL smoothstep; edges may be given high-to-low.
+function sstep(a, b, v) { const k = clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }
 function now() { return performance.now(); }
 
 /**
@@ -97,12 +108,17 @@ export function createBubbleBuddy(userOpts = {}) {
   const opts = Object.assign({}, DEFAULTS, userOpts);
 
   // per-instance state (was module-level in the old singleton)
-  let renderer, scene, camera, buddy, mini = [], pop = [];
+  let renderer, scene, camera, buddy, rig, envTarget, pop = [];
   let container, canvas, tip, dismissBtn;
   let raf = 0, lastTip = -1, lastFrame = 0;
   let state = 'hidden';          // hidden | entering | idle | leaving
   let stateAt = 0, dwell = 0, scheduleTimer = 0;
-  let blinkAt = 0, blinking = 0, reactUntil = 0;
+  let blinkAt = 0, blinking = 0, blinkAgain = false, reactUntil = 0;
+  // Expression: `joy` eases 0..1 through a poke reaction, `wobble` is the jelly
+  // spring every landing and poke kicks, `look` is where the eyes point.
+  let joy = 0, wobble = 0, wobbleV = 0, hopAt = 0;
+  const look = { x: 0, y: 0 };
+  const pointer = { x: 0, y: 0, at: -Infinity };
   let visHandler = null, scrollHandler = null, intentHandler = null, lastScrollT = 0;
   let started = false, destroyed = false, wired = false;
   let themeObserver = null, sizeObserver = null;
@@ -120,12 +136,12 @@ export function createBubbleBuddy(userOpts = {}) {
   function palette() {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     const base = dark
-      ? { body: 0x73a2ff, bodyOpacity: 0.78, glow: 0xa6c8ff, gloss: 0xffffff, core: 0x3f7bff,
-          foot: 0x5b8def, pupil: 0x0b1326, eye: 0xffffff, iris: 0x2f6bff, mouth: 0x0b1326,
-          brow: 0x0b1326, blush: 0xff8fab, frame: 0xe6eeff, spark: 0xffd76b }
-      : { body: 0x6aa0ff, bodyOpacity: 0.74, glow: 0xaecdff, gloss: 0xffffff, core: 0x4f8bef,
-          foot: 0x4f8bef, pupil: 0x16233f, eye: 0xffffff, iris: 0x2f6bff, mouth: 0x16233f,
-          brow: 0x16233f, blush: 0xff9ab0, frame: 0x1b2a4a, spark: 0xffc94d };
+      ? { body: 0x6aa6ff, foot: 0x548ff5, glow: 0xbcdcff, blush: 0xff86ab, iris: 0x5a9bff,
+          pupil: 0x0a1330, mouth: 0x101a40, tongue: 0xff8fa8, brow: 0x16224a, frame: 0xeaf1ff,
+          spark: 0xffd45e, bubble: 0xbcd8ff, shadow: 0x000000 }
+      : { body: 0x5c9dff, foot: 0x4a86f0, glow: 0xd4e7ff, blush: 0xff86ab, iris: 0x4d90ff,
+          pupil: 0x0d1a3a, mouth: 0x18244f, tongue: 0xff8fa8, brow: 0x22325e, frame: 0x1b2a4a,
+          spark: 0xffc93f, bubble: 0x86b6ff, shadow: 0x1e3a8a };
     return opts.colors ? Object.assign(base, opts.colors) : base;
   }
 
@@ -155,7 +171,6 @@ export function createBubbleBuddy(userOpts = {}) {
     container.style.cssText = [
       `pointer-events:${directPointer ? 'auto' : 'none'}`, 'display:none',
       `z-index:${opts.zIndex}`,
-      'filter:drop-shadow(0 10px 16px rgba(30,58,138,.22))',
     ].join(';');
     container.style.position = toBody ? 'fixed' : 'absolute';
     if (!toBody && getComputedStyle(mountEl).position === 'static') mountEl.style.position = 'relative';
@@ -267,203 +282,357 @@ export function createBubbleBuddy(userOpts = {}) {
   // ---------------------------------------------------------------------------
   // Three.js scene
   // ---------------------------------------------------------------------------
-  function makeFresnelMaterial(color) {
+  // Each part registers how it takes its colors, so a theme flip or a `colors`
+  // override re-tints the whole character through this one list.
+  const tints = [];
+  function applyPalette() { const p = palette(); for (const fn of tints) fn(p); }
+
+  // The body is a sphere of revolution pushed toward a mochi: `pear` widens it
+  // below the equator so the weight sits low.
+  const BODY = { width: 1.04, height: 0.95, pear: 0.14 };
+  const girth = (uy) => 1 + BODY.pear * sstep(0.5, -0.7, uy);
+  // z of the body's front surface under the point (x, y): where a face part sits.
+  function onBody(x, y) {
+    const uy = y / BODY.height, g = girth(uy), ux = x / (BODY.width * g);
+    return Math.sqrt(Math.max(0, 1 - ux * ux - uy * uy)) * g;
+  }
+
+  // Paint extra detail into a lit material: `color` runs on the surface color,
+  // `glow` on the emitted light, both with the object-space position `vObj`.
+  // Three caches programs by the text of onBeforeCompile, which is identical for
+  // every painted material, so each one needs its own `key`.
+  function paint(mat, key, uniforms, glsl) {
+    mat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `#include <common>\nvarying vec3 vObj;\n${glsl.decl}`)
+        .replace('#include <color_fragment>', `#include <color_fragment>\n${glsl.color}`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${glsl.glow}`)
+        .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>\n${glsl.matte || ''}`);
+    };
+    mat.customProgramCacheKey = () => key;
+    return mat;
+  }
+
+  // Gradient skin, blush and mouth are painted on the body, so they follow its
+  // curve and its squash without a seam. `uJoy` opens the smile into a grin.
+  const BODY_PAINT = {
+    decl: `
+      uniform vec3 uTop; uniform vec3 uBottom; uniform vec3 uBlush;
+      uniform vec3 uMouth; uniform vec3 uTongue; uniform vec3 uRim; uniform float uJoy;
+      float bbInk = 0.0;
+      float bbArc(vec2 p, vec2 sc, float ra, float rb) {
+        p.x = abs(p.x);
+        return ((sc.y * p.x > sc.x * p.y) ? length(p - sc * ra) : abs(length(p) - ra)) - rb;
+      }`,
+    color: `{
+      vec3 c = mix(uBottom, uTop, smoothstep(-0.85, 0.75, vObj.y));
+      float front = smoothstep(0.0, 0.3, vObj.z);
+      vec2 cheek = vec2(abs(vObj.x) - 0.66, vObj.y + 0.42) * vec2(1.0, 1.45);
+      c = mix(c, uBlush, (1.0 - smoothstep(0.02, 0.21, length(cheek))) * 0.62 * front);
+      vec2 m = vObj.xy - vec2(0.0, -0.36);
+      float smile = bbArc(vec2(m.x, -m.y), vec2(0.891, 0.454), 0.105, 0.026);
+      float grin = max(length(m + vec2(0.0, 0.03)) - 0.125, m.y + 0.03) - 0.012;
+      float mouth = (1.0 - smoothstep(-0.008, 0.008, mix(smile, grin, uJoy))) * front;
+      float tongue = (1.0 - smoothstep(0.075, 0.095, length(m + vec2(0.0, 0.17)))) * uJoy;
+      diffuseColor.rgb = mix(c, mix(uMouth, uTongue, tongue), mouth);
+      bbInk = mouth * (1.0 - tongue);
+    }`,
+    glow: `{
+      float rim = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.6);
+      totalEmissiveRadiance += uRim * rim * 0.28 * (1.0 - bbInk);
+    }`,
+    // The mouth is ink, not jelly: no gloss over it.
+    matte: 'material.clearcoat *= 1.0 - bbInk; material.sheenColor *= 1.0 - bbInk;',
+  };
+
+  // The eye is one dark glossy bead: iris and pupil are painted on it and slide
+  // with `uLook`; the two catchlights stay put, as reflections do.
+  const EYE_PAINT = {
+    decl: 'uniform vec3 uIris; uniform vec3 uPupil; uniform vec2 uLook;',
+    color: `{
+      vec2 q = vObj.xy - uLook * 0.16;
+      float r = length(q);
+      vec3 iris = mix(uIris * 0.25, uIris * 1.35, smoothstep(0.30, -0.62, q.y));
+      iris = mix(iris, uPupil, smoothstep(0.50, 0.78, r) * 0.75);
+      vec3 c = mix(uPupil, iris, 1.0 - smoothstep(0.72, 0.78, r));
+      diffuseColor.rgb = mix(c, uPupil, 1.0 - smoothstep(0.38, 0.44, r));
+    }`,
+    glow: `{
+      vec2 h = vObj.xy - uLook * 0.04;
+      float big = 1.0 - smoothstep(0.19, 0.23, length(h - vec2(-0.30, 0.34)));
+      float small = 1.0 - smoothstep(0.08, 0.11, length(h - vec2(0.30, -0.36)));
+      totalEmissiveRadiance += vec3(big + small * 0.85) * step(0.0, vObj.z);
+    }`,
+  };
+
+  const VIEW_VERTEX =
+    'varying vec3 vN; varying vec3 vP;' +
+    'void main(){ vN = normalize(normalMatrix*normal);' +
+    ' vec4 mv = modelViewMatrix*vec4(position,1.0); vP = mv.xyz;' +
+    ' gl_Position = projectionMatrix*mv; }';
+
+  // A soap bubble: clear in the middle, tinted at the rim, one highlight.
+  function makeBubbleMaterial() {
     return new THREE.ShaderMaterial({
-      uniforms: { glowColor: { value: new THREE.Color(color) }, power: { value: 2.4 } },
-      vertexShader:
-        'varying vec3 vN; varying vec3 vP;' +
-        'void main(){ vN = normalize(normalMatrix*normal);' +
-        ' vec4 mv = modelViewMatrix*vec4(position,1.0); vP = mv.xyz;' +
-        ' gl_Position = projectionMatrix*mv; }',
+      uniforms: { uColor: { value: new THREE.Color() }, uOpacity: { value: 1 } },
+      vertexShader: VIEW_VERTEX,
       fragmentShader:
-        'uniform vec3 glowColor; uniform float power; varying vec3 vN; varying vec3 vP;' +
-        'void main(){ vec3 v = normalize(-vP);' +
-        ' float f = pow(1.0 - max(dot(vN, v), 0.0), power);' +
-        ' gl_FragColor = vec4(glowColor, clamp(f, 0.0, 1.0)); }',
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+        'uniform vec3 uColor; uniform float uOpacity; varying vec3 vN; varying vec3 vP;' +
+        'void main(){ vec3 n = normalize(vN);' +
+        ' float rim = pow(1.0 - max(dot(n, normalize(-vP)), 0.0), 2.4) * 1.5;' +
+        ' float spot = smoothstep(0.90, 0.96, dot(n, normalize(vec3(-0.5, 0.62, 0.6))));' +
+        ' float glint = smoothstep(0.84, 0.97, dot(n, normalize(vec3(0.5, -0.56, 0.66)))) * 0.3;' +
+        ' gl_FragColor = vec4(mix(uColor, vec3(1.0), spot), clamp(rim + 0.07 + spot + glint, 0.0, 1.0) * uOpacity);' +
+        ' gl_FragColor = linearToOutputTexel(gl_FragColor); }',
+      transparent: true, depthWrite: false,
     });
+  }
+
+  // A soft round falloff on a flat quad: the contact shadow under the feet.
+  function makeShadowMaterial() {
+    return new THREE.ShaderMaterial({
+      uniforms: { uColor: { value: new THREE.Color() }, uOpacity: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+      fragmentShader:
+        'uniform vec3 uColor; uniform float uOpacity; varying vec2 vUv;' +
+        'void main(){ float d = 1.0 - smoothstep(0.0, 0.5, length(vUv - 0.5));' +
+        ' gl_FragColor = vec4(uColor, d * d * uOpacity);' +
+        ' gl_FragColor = linearToOutputTexel(gl_FragColor); }',
+      transparent: true, depthWrite: false,
+    });
+  }
+
+  function drawTexture(size, draw) {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    draw(c.getContext('2d'), size);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+  const haloTexture = () => drawTexture(128, (g, s) => {
+    const grad = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    grad.addColorStop(0, 'rgba(255,255,255,.95)');
+    grad.addColorStop(0.3, 'rgba(255,255,255,.4)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, s, s);
+  });
+  // A four-point sparkle with pinched sides.
+  const starTexture = () => drawTexture(96, (g, s) => {
+    const h = s / 2, pinch = s * 0.07;
+    g.translate(h, h);
+    g.beginPath(); g.moveTo(0, -h);
+    for (let i = 1; i <= 4; i++) {
+      const a = (i * Math.PI) / 2, m = a - Math.PI / 4;
+      g.quadraticCurveTo(Math.sin(m) * pinch, -Math.cos(m) * pinch, Math.sin(a) * h, -Math.cos(a) * h);
+    }
+    g.fillStyle = '#fff'; g.fill();
+  });
+
+  // Studio lighting as an environment map: a cool dome, a big soft key from the
+  // upper left (the body's main highlight), a fill, a back rim and a warm floor
+  // bounce. Baked once per instance, then the studio itself is thrown away.
+  function buildStudio() {
+    const studio = new THREE.Scene();
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide }));
+    dome.material.color.setRGB(0.3, 0.38, 0.56);
+    studio.add(dome);
+    const softbox = (w, h, x, y, z, r, g, b) => {
+      const box = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+      box.material.color.setRGB(r, g, b);
+      box.position.set(x, y, z); box.lookAt(0, 0, 0);
+      studio.add(box);
+    };
+    softbox(5, 5, -6, 7, 6, 6, 6, 6);
+    softbox(4, 8, 8, 1, 3, 1.2, 1.5, 2.1);
+    softbox(8, 3, 2, 5, -8, 4, 4.4, 5);
+    softbox(14, 14, 0, -7, 0, 0.6, 0.62, 0.7);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envTarget = pmrem.fromScene(studio, 0.03);
+    pmrem.dispose();
+    studio.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+    scene.environment = envTarget.texture;
   }
 
   function buildBuddy() {
-    const p = palette();
     buddy = new THREE.Group();
-    const ud = buddy.userData;
+    rig = { eyes: [], smiles: [], brows: [], arms: [], feet: [], bubbles: [] };
+    const color = (hex) => new THREE.Color(hex);
+    const white = color(0xffffff);
 
-    // Body — the big squishy bubble, a touch wider than tall (chubby).
-    const bodyMat = new THREE.MeshPhysicalMaterial({
-      color: p.body, transparent: true, opacity: p.bodyOpacity,
-      roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1, ior: 1.4,
+    // --- Body ---------------------------------------------------------------
+    const profile = [];
+    for (let i = 0; i <= 56; i++) {
+      const uy = -Math.cos((i / 56) * Math.PI);
+      profile.push(new THREE.Vector2(Math.sqrt(1 - uy * uy) * girth(uy), uy * BODY.height));
+    }
+    const bodyGeo = new THREE.LatheGeometry(profile, 80);
+    bodyGeo.scale(BODY.width, 1, 1);
+    const bodyU = {
+      uTop: { value: color() }, uBottom: { value: color() }, uBlush: { value: color() },
+      uMouth: { value: color() }, uTongue: { value: color() }, uRim: { value: color() }, uJoy: { value: 0 },
+    };
+    const bodyMat = paint(new THREE.MeshPhysicalMaterial({
+      roughness: 0.36, clearcoat: 1, clearcoatRoughness: 0.12,
+      sheen: 0.25, sheenRoughness: 0.55,
+      iridescence: 0.18, iridescenceIOR: 1.3, iridescenceThicknessRange: [140, 380],
+    }), 'bubble-buddy-body', bodyU, BODY_PAINT);
+    tints.push((p) => {
+      bodyU.uTop.value.set(p.body).lerp(white, 0.22);
+      bodyU.uBottom.value.set(p.body).offsetHSL(0.012, 0.05, -0.07);
+      bodyU.uBlush.value.set(p.blush);
+      bodyU.uMouth.value.set(p.mouth);
+      bodyU.uTongue.value.set(p.tongue);
+      bodyU.uRim.value.set(p.glow);
+      bodyMat.sheenColor.set(p.glow);
     });
-    bodyMat.userData.role = 'body';
-    const body = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), bodyMat);
-    body.scale.set(1.05, 0.96, 1.02);
-    buddy.add(body);
+    buddy.add(new THREE.Mesh(bodyGeo, bodyMat));
+    rig.bodyU = bodyU;
 
-    // Inner glow core — gives the bubble depth so it doesn't read hollow/ghostly.
-    const coreMat = new THREE.MeshBasicMaterial({ color: p.core, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending });
-    coreMat.userData.role = 'core';
-    const core = new THREE.Mesh(new THREE.SphereGeometry(0.74, 32, 32), coreMat);
-    buddy.add(core);
+    const limbMat = new THREE.MeshPhysicalMaterial({ roughness: 0.4, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+    tints.push((p) => limbMat.color.set(p.foot));
 
-    // Rim glow — the tell-tale bubble halo.
-    const rim = new THREE.Mesh(new THREE.SphereGeometry(1.06, 48, 48), makeFresnelMaterial(p.glow));
-    rim.userData.role = 'rim'; rim.scale.set(1.05, 0.96, 1.02);
-    buddy.add(rim);
-
-    // Gloss highlight (fake specular spot, upper-left).
-    const glossMat = new THREE.MeshBasicMaterial({ color: p.gloss, transparent: true, opacity: 0.9, depthWrite: false });
-    const gloss = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 24), glossMat);
-    gloss.position.set(-0.44, 0.52, 0.74); gloss.scale.set(1, 1.5, 0.35);
-    buddy.add(gloss);
-
-    // --- Eyes: BIG, wide-set, LOW on the face (→ big forehead) -------------
-    const eyeMat = new THREE.MeshStandardMaterial({ color: p.eye, roughness: 0.18 });
-    eyeMat.userData.role = 'eye';
-    const irisMat = new THREE.MeshStandardMaterial({ color: p.iris, roughness: 0.25, emissive: p.iris, emissiveIntensity: 0.25 });
-    irisMat.userData.role = 'iris';
-    const pupilMat = new THREE.MeshStandardMaterial({ color: p.pupil, roughness: 0.15 });
-    pupilMat.userData.role = 'pupil';
-    const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    ud.eyes = []; ud.pupils = [];
+    // --- Eyes: big, wide-set, low on the face (big forehead) ----------------
+    const EYE = { x: 0.385, y: -0.06, rx: 0.25, ry: 0.3, rz: 0.17 };
+    const eyeZ = onBody(EYE.x, EYE.y) - 0.05;
+    const eyeU = { uIris: { value: color() }, uPupil: { value: color() }, uLook: { value: new THREE.Vector2() } };
+    const eyeMat = paint(new THREE.MeshPhysicalMaterial({
+      roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.22,
+    }), 'bubble-buddy-eye', eyeU, EYE_PAINT);
+    const inkMat = new THREE.MeshStandardMaterial({ roughness: 0.35 });
+    tints.push((p) => { eyeU.uIris.value.set(p.iris); eyeU.uPupil.value.set(p.pupil); inkMat.color.set(p.pupil); });
+    rig.eyeU = eyeU;
+    const eyeGeo = new THREE.SphereGeometry(1, 40, 32);
+    const smileGeo = new THREE.TorusGeometry(0.16, 0.042, 10, 24, Math.PI);
+    const smileCapGeo = new THREE.SphereGeometry(0.042, 10, 8);
     for (const sx of [-1, 1]) {
-      const eye = new THREE.Group();
-      eye.position.set(sx * 0.4, -0.04, 0.72);
-      const white = new THREE.Mesh(new THREE.SphereGeometry(0.36, 36, 36), eyeMat);
-      white.scale.set(1, 1.18, 0.72);
-      // pupil group (iris + dark pupil + sparkles) — drifts to "look around".
-      const pg = new THREE.Group();
-      pg.position.set(sx * 0.02, -0.01, 0.2);
-      const iris = new THREE.Mesh(new THREE.SphereGeometry(0.26, 28, 28), irisMat);
-      iris.scale.set(1, 1.05, 0.5);
-      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 24), pupilMat);
-      pupil.position.set(0, 0, 0.08); pupil.scale.set(1, 1.05, 0.5);
-      const glint = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 14), glintMat);
-      glint.position.set(sx * 0.09, 0.12, 0.18);
-      const glint2 = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 12), glintMat);
-      glint2.position.set(sx * -0.06, -0.06, 0.18);
-      pg.add(iris, pupil, glint, glint2);
-      eye.add(white, pg);
-      eye.userData.pg = pg; eye.userData.base = pg.position.clone();
+      const eye = new THREE.Mesh(eyeGeo, eyeMat);
+      eye.position.set(sx * EYE.x, EYE.y, eyeZ);
+      eye.scale.set(EYE.rx, EYE.ry, EYE.rz);
+      eye.userData.ry = EYE.ry;
       buddy.add(eye);
-      ud.eyes.push(eye); ud.pupils.push(pg);
+      rig.eyes.push(eye);
+      // The happy "^ ^" eye that replaces it mid-poke.
+      const smile = new THREE.Group();
+      smile.add(new THREE.Mesh(smileGeo, inkMat));
+      for (const cx of [-0.16, 0.16]) {
+        const cap = new THREE.Mesh(smileCapGeo, inkMat);
+        cap.position.x = cx;
+        smile.add(cap);
+      }
+      smile.position.set(sx * EYE.x, EYE.y - 0.07, eyeZ + 0.09);
+      smile.visible = false;
+      buddy.add(smile);
+      rig.smiles.push(smile);
     }
 
-    // --- Eyebrows: small, expressive (raise when curious/poked) ------------
-    const browMat = new THREE.MeshStandardMaterial({ color: p.brow, roughness: 0.4 });
-    browMat.userData.role = 'brow';
-    ud.brows = [];
+    // --- Brows: short and high, inner ends up (the innocent tilt) ------------
+    const browMat = new THREE.MeshStandardMaterial({ roughness: 0.5 });
+    tints.push((p) => browMat.color.set(p.brow));
+    const browGeo = new THREE.CapsuleGeometry(0.032, 0.11, 4, 10);
     for (const sx of [-1, 1]) {
-      const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.2, 4, 10), browMat);
-      brow.rotation.z = Math.PI / 2 + sx * 0.22;       // slight friendly arch
-      brow.position.set(sx * 0.4, 0.34, 0.86);
-      brow.userData.baseY = 0.34;
+      const brow = new THREE.Mesh(browGeo, browMat);
+      const bx = sx * 0.37, by = 0.37;
+      brow.position.set(bx, by, onBody(bx, by) + 0.005);
+      brow.rotation.set(-0.42, sx * 0.36, Math.PI / 2 - sx * 0.2, 'YXZ');
+      brow.userData.baseY = by;
       buddy.add(brow);
-      ud.brows.push(brow);
+      rig.brows.push(brow);
     }
 
-    // --- Glasses: the "smart" cue — round frames + bridge + temples -------
-    const frameMat = new THREE.MeshStandardMaterial({ color: p.frame, roughness: 0.3, metalness: 0.7 });
-    frameMat.userData.role = 'frame';
+    // --- Glasses: the "smart" cue - thin round frames, bridge, temples -------
+    const frameMat = new THREE.MeshPhysicalMaterial({ roughness: 0.28, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.1 });
+    tints.push((p) => frameMat.color.set(p.frame));
     const glasses = new THREE.Group();
+    const LENS = { r: 0.34, z: eyeZ + EYE.rz + 0.035, turn: 0.2 };
+    const ringGeo = new THREE.TorusGeometry(LENS.r, 0.026, 12, 56);
     for (const sx of [-1, 1]) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.03, 12, 36), frameMat);
-      ring.position.set(sx * 0.4, -0.02, 0.92);
+      const ring = new THREE.Mesh(ringGeo, frameMat);
+      ring.position.set(sx * EYE.x, EYE.y, LENS.z);
+      ring.rotation.y = sx * LENS.turn;
       glasses.add(ring);
-      const temple = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 8), frameMat);
-      temple.rotation.z = Math.PI / 2; temple.rotation.y = sx * 0.5;
-      temple.position.set(sx * 0.82, 0.02, 0.55);
-      glasses.add(temple);
+      const hinge = new THREE.Vector3(sx * (EYE.x + LENS.r * Math.cos(LENS.turn)), EYE.y + 0.04, LENS.z - LENS.r * Math.sin(LENS.turn));
+      const ear = hinge.clone().add(new THREE.Vector3(sx * 0.07, 0.02, -0.36));
+      glasses.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(hinge, ear), 4, 0.02, 8), frameMat));
     }
-    const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.22, 8), frameMat);
-    bridge.rotation.z = Math.PI / 2; bridge.position.set(0, 0.02, 0.94);
-    glasses.add(bridge);
+    const gap = EYE.x - LENS.r * Math.cos(LENS.turn);
+    const bridge = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(-gap, EYE.y + 0.05, LENS.z + 0.06),
+      new THREE.Vector3(0, EYE.y + 0.11, LENS.z + 0.09),
+      new THREE.Vector3(gap, EYE.y + 0.05, LENS.z + 0.06),
+    );
+    glasses.add(new THREE.Mesh(new THREE.TubeGeometry(bridge, 10, 0.024, 8), frameMat));
     buddy.add(glasses);
 
-    // Blush cheeks.
-    const blushMat = new THREE.MeshBasicMaterial({ color: p.blush, transparent: true, opacity: 0.5, depthWrite: false });
-    blushMat.userData.role = 'blush';
-    for (const sx of [-1, 1]) {
-      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 20), blushMat);
-      cheek.position.set(sx * 0.66, -0.36, 0.62); cheek.scale.set(1.2, 0.8, 0.3);
-      buddy.add(cheek);
-    }
+    // --- Idea antenna: a bendy stalk with a glowing bulb ---------------------
+    const antenna = new THREE.Group();
+    antenna.position.set(0.04, BODY.height - 0.03, 0);
+    const bulbAt = new THREE.Vector3(0.13, 0.4, 0);
+    const stalk = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0.26, 0), bulbAt);
+    antenna.add(new THREE.Mesh(new THREE.TubeGeometry(stalk, 14, 0.03, 10), limbMat));
+    const bulbMat = new THREE.MeshStandardMaterial({ roughness: 0.35, emissiveIntensity: 0.3 });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.115, 28, 20), bulbMat);
+    bulb.position.copy(bulbAt);
+    const haloMat = new THREE.SpriteMaterial({ map: (rig.haloTex = haloTexture()), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
+    const halo = new THREE.Sprite(haloMat);
+    halo.position.copy(bulbAt);
+    tints.push((p) => { bulbMat.color.set(p.spark); bulbMat.emissive.set(p.spark); haloMat.color.set(p.spark); });
+    antenna.add(bulb, halo);
+    buddy.add(antenna);
+    Object.assign(rig, { antenna, bulb, halo });
 
-    // Tiny mouth — a small soft smile (opens into a happy grin when poked).
-    const mouthMat = new THREE.MeshStandardMaterial({ color: p.mouth, roughness: 0.4 });
-    mouthMat.userData.role = 'mouth';
-    const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.024, 10, 28, Math.PI), mouthMat);
-    mouth.position.set(0, -0.5, 0.9); mouth.rotation.z = Math.PI; mouth.scale.set(1, 0.85, 1);
-    ud.mouth = mouth;
-    buddy.add(mouth);
-
-    // --- Idea antenna: a stalk with a glowing spark on top (intelligence) --
-    const footMat = new THREE.MeshStandardMaterial({ color: p.foot, roughness: 0.5 });
-    footMat.userData.role = 'foot';
-    const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.34, 8), footMat);
-    stalk.position.set(0.05, 1.12, 0); stalk.rotation.z = -0.12;
-    buddy.add(stalk);
-    const sparkMat = new THREE.MeshBasicMaterial({ color: p.spark });
-    sparkMat.userData.role = 'spark';
-    const spark = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 0), sparkMat);
-    spark.position.set(0.02, 1.34, 0);
-    const sparkGlow = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), makeFresnelMaterial(p.spark));
-    sparkGlow.userData.role = 'sparkglow'; sparkGlow.position.copy(spark.position);
-    buddy.add(spark, sparkGlow);
-    ud.spark = spark; ud.sparkGlow = sparkGlow;
-
-    // Stubby, pigeon-toed feet.
+    // --- Stubby arms (pivot at the shoulder) and pigeon-toed feet ------------
+    const limbGeo = new THREE.SphereGeometry(1, 24, 18);
     for (const sx of [-1, 1]) {
-      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 24), footMat);
-      foot.position.set(sx * 0.34, -0.95, 0.18);
-      foot.scale.set(0.85, 0.5, 1.25);
-      foot.rotation.y = sx * 0.5; // toes angled inward
-      buddy.add(foot);
-    }
-    // Stubby little arms.
-    ud.arms = [];
-    for (const sx of [-1, 1]) {
-      const arm = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 20), footMat);
-      arm.position.set(sx * 0.99, -0.3, 0.2); arm.scale.set(0.8, 0.7, 0.8);
-      arm.userData.baseY = -0.3;
+      const arm = new THREE.Group();
+      arm.position.set(sx * ARM_X, -0.3, 0.3);
+      const hand = new THREE.Mesh(limbGeo, limbMat);
+      hand.position.set(sx * 0.16, -0.05, 0);
+      hand.scale.set(0.22, 0.17, 0.18);
+      arm.add(hand);
+      arm.userData.side = sx;
       buddy.add(arm);
-      ud.arms.push(arm);
+      rig.arms.push(arm);
+
+      const foot = new THREE.Mesh(limbGeo, limbMat);
+      foot.position.set(sx * 0.37, -0.9, 0.28);
+      foot.scale.set(0.24, 0.15, 0.33);
+      foot.rotation.y = sx * -0.35;
+      foot.userData.baseY = -0.9;
+      buddy.add(foot);
+      rig.feet.push(foot);
     }
 
-    // Orbiting gold "thinking" sparkles.
-    const miniMat = new THREE.MeshBasicMaterial({ color: p.spark, transparent: true, opacity: 0.9 });
-    miniMat.userData.role = 'spark';
-    mini = [];
+    // --- A few soap bubbles rising past its sides ----------------------------
+    rig.bubbleGeo = new THREE.SphereGeometry(1, 20, 14);
+    rig.bubbleMat = makeBubbleMaterial();
+    tints.push((p) => rig.bubbleMat.uniforms.uColor.value.set(p.bubble));
     for (let i = 0; i < 3; i++) {
-      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05 + i * 0.015, 0), miniMat.clone());
-      m.userData = { ang: Math.random() * Math.PI * 2, r: 1.4 + i * 0.16, sp: 0.35 + i * 0.16, yb: 0.25 + i * 0.12, tw: Math.random() * 6 };
-      buddy.add(m);
-      mini.push(m);
+      const b = new THREE.Mesh(rig.bubbleGeo, rig.bubbleMat.clone());
+      b.scale.setScalar(0.06 + i * 0.025);
+      b.userData = { side: i % 2 ? 1 : -1, x: 1.12 + i * 0.04, speed: 0.09 + i * 0.025, start: Math.random(), sway: Math.random() * 6 };
+      tints.push((p) => b.material.uniforms.uColor.value.set(p.bubble));
+      buddy.add(b);
+      rig.bubbles.push(b);
     }
+    rig.starMat = new THREE.SpriteMaterial({ map: (rig.starTex = starTexture()), depthWrite: false, transparent: true });
+    tints.push((p) => rig.starMat.color.set(p.spark));
 
     buddy.scale.setScalar(0.001);
     scene.add(buddy);
-  }
 
-  // Re-tint every material that carries a role tag (theme switch / color override).
-  function applyPalette() {
-    const p = palette();
-    scene.traverse((o) => {
-      const m = o.material; if (!m) return;
-      const role = m.userData && m.userData.role;
-      if (role === 'body') { m.color.set(p.body); m.opacity = p.bodyOpacity; }
-      else if (role === 'core') m.color.set(p.core);
-      else if (role === 'rim') m.uniforms.glowColor.value.set(p.glow);
-      else if (role === 'sparkglow') m.uniforms.glowColor.value.set(p.spark);
-      else if (role === 'eye') m.color.set(p.eye);
-      else if (role === 'iris') { m.color.set(p.iris); m.emissive.set(p.iris); }
-      else if (role === 'pupil') m.color.set(p.pupil);
-      else if (role === 'brow') m.color.set(p.brow);
-      else if (role === 'frame') m.color.set(p.frame);
-      else if (role === 'spark') m.color.set(p.spark);
-      else if (role === 'mouth') m.color.set(p.mouth);
-      else if (role === 'foot') m.color.set(p.foot);
-      else if (role === 'blush') m.color.set(p.blush);
-    });
+    // Contact shadow: lives in the scene, not on the buddy, so it stays flat on
+    // the floor while the body sways and hops above it.
+    const shadowMat = makeShadowMaterial();
+    tints.push((p) => shadowMat.uniforms.uColor.value.set(p.shadow));
+    rig.shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
+    rig.shadow.rotation.x = -Math.PI / 2;
+    rig.shadow.position.y = FLOOR_Y;
+    scene.add(rig.shadow);
   }
 
   function wireLifecycleListeners() {
@@ -481,6 +650,9 @@ export function createBubbleBuddy(userOpts = {}) {
         if (visible) {
           const r = container.getBoundingClientRect();
           inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          pointer.x = clamp((e.clientX - (r.left + r.width / 2)) / LOOK_REACH_PX, -1, 1);
+          pointer.y = clamp((r.top + r.height * 0.45 - e.clientY) / LOOK_REACH_PX, -1, 1);
+          pointer.at = now();
         }
         const pe = inside ? 'auto' : 'none';
         container.style.pointerEvents = pe;
@@ -498,20 +670,28 @@ export function createBubbleBuddy(userOpts = {}) {
     if (!container) buildDom();
 
     const w = container.clientWidth || opts.width, h = container.clientHeight || opts.height;
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    renderer.setSize(w, h, false);
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
 
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
-    camera.position.set(0, 0.12, 6.0);
-    camera.lookAt(0, 0.06, 0);
+      scene = new THREE.Scene();
+      // Slightly above eye level, so the buddy looks up at the reader.
+      camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
+      camera.position.set(0, 0.94, 6.1);
+      camera.lookAt(0, 0.42, 0);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-    const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(-2, 3, 3); scene.add(key);
-    const fill = new THREE.DirectionalLight(0xbcd4ff, 0.5); fill.position.set(3, -1, 2); scene.add(fill);
-
-    buildBuddy();
+      buildStudio();
+      const key = new THREE.DirectionalLight(0xffffff, 1.0); key.position.set(-2.5, 4, 4.5); scene.add(key);
+      const back = new THREE.DirectionalLight(0xcfe2ff, 0.9); back.position.set(3, 2, -4); scene.add(back);
+      buildBuddy();
+    } catch {
+      // No scene (no float render targets, a refused context): one more quiet no-op.
+      if (renderer) renderer.dispose();
+      renderer = scene = camera = buddy = rig = null;
+      tints.length = 0;
+      return false;
+    }
 
     sizeObserver = new ResizeObserver(() => {
       if (!renderer) return;
@@ -555,7 +735,10 @@ export function createBubbleBuddy(userOpts = {}) {
 
   function onPoke() {
     if (state === 'hidden' || state === 'leaving') return;
-    reactUntil = now() + 650;
+    const t = now();
+    reactUntil = t + REACT_MS;
+    hopAt = t;
+    wobbleV += 2;
     spawnPop();
     showTip();
   }
@@ -581,14 +764,14 @@ export function createBubbleBuddy(userOpts = {}) {
     }, 2600);
   }
 
+  // A poke bursts sparkles and soap bubbles out of the face.
   function spawnPop() {
-    const p = palette();
-    for (let i = 0; i < 6; i++) {
-      const gold = i % 2 === 0;
-      const mat = new THREE.MeshBasicMaterial({ color: gold ? p.spark : p.glow, transparent: true, opacity: 0.9 });
-      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(rand(0.06, 0.13), 0), mat);
-      b.position.set(rand(-0.5, 0.5), rand(0, 0.6), rand(0.4, 0.9));
-      b.userData = { vy: rand(1.0, 1.8), vx: rand(-0.5, 0.5), life: 1 };
+    for (let i = 0; i < 8; i++) {
+      const star = i % 2 === 0;
+      const b = star ? new THREE.Sprite(rig.starMat.clone()) : new THREE.Mesh(rig.bubbleGeo, rig.bubbleMat.clone());
+      if (star) b.material.rotation = rand(-0.4, 0.4);
+      b.position.set(rand(-0.8, 0.8), rand(0, 0.7), rand(0.8, 1.15));
+      b.userData = { star, size: star ? rand(0.2, 0.32) : rand(0.06, 0.12), vx: rand(-0.7, 0.7), vy: rand(0.9, 1.7), life: 1 };
       buddy.add(b); pop.push(b);
     }
   }
@@ -600,19 +783,19 @@ export function createBubbleBuddy(userOpts = {}) {
     if (!lastFrame) lastFrame = t;
     const dt = Math.min((t - lastFrame) / 1000, 1 / 30);
     lastFrame = t;
+    const ph = t / 1000;
 
-    // entering / leaving scale + position
+    // Lifecycle: how far it has grown, and how far below the floor it still is.
+    let grow = 1, sunk = 0;
     if (state === 'entering') {
       const k = Math.min((t - stateAt) / opts.enterMs, 1);
-      const s = easeOutBack(k);
-      buddy.scale.setScalar(Math.max(0.001, s));
-      buddy.position.y = (1 - k) * -1.4;
-      if (k >= 1) { setState('idle'); }
+      grow = easeOutCubic(k);
+      sunk = 1 - grow;
+      if (k >= 1) { setState('idle'); wobbleV -= 1.6; }
     } else if (state === 'leaving') {
       const k = Math.min((t - stateAt) / opts.leaveMs, 1);
-      const s = 1 - easeInCubic(k);
-      buddy.scale.setScalar(Math.max(0.001, s));
-      buddy.position.y = -1.4 * easeInCubic(k);
+      grow = 1 - easeInCubic(k);
+      sunk = easeInCubic(k);
       if (k >= 1) {
         container.style.display = 'none';
         stopLoop(); setState('hidden');
@@ -624,96 +807,99 @@ export function createBubbleBuddy(userOpts = {}) {
         && container.contains(document.activeElement);
       if (t - stateAt > dwell && !focusHeld) setState('leaving');
     }
+    grow = Math.max(0.001, grow);
 
-    // idle life: bob, sway, breathe, blink, react
-    const ph = t / 1000;
-    const react = t < reactUntil;
-    if (state === 'idle' || state === 'entering') {
-      const baseY = state === 'idle' ? 0 : buddy.position.y;
-      const bob = Math.sin(ph * 1.8) * 0.06;
-      buddy.position.y = baseY + (state === 'idle' ? bob : 0);
-      buddy.rotation.z = Math.sin(ph * 1.1) * 0.06;
-      buddy.rotation.y = Math.sin(ph * 0.7) * 0.18;
-      // squishy breathing (+ a happy squash when poked)
-      const squash = react ? 0.12 * Math.sin((reactUntil - t) / 650 * Math.PI * 3) : 0;
-      const breathe = Math.sin(ph * 1.8) * 0.02;
-      buddy.scale.x = 1 - breathe + squash * 0.6;
-      buddy.scale.y = 1 + breathe - squash;
-      buddy.scale.z = 1 - breathe + squash * 0.6;
+    joy += ((t < reactUntil ? 1 : 0) - joy) * (1 - Math.exp(-dt * 16));
+
+    // A poke is a hop; the landing kicks the wobble spring.
+    let hop = 0;
+    if (hopAt) {
+      const u = (t - hopAt) / HOP_MS;
+      if (u < 1) hop = HOP_HEIGHT * 4 * u * (1 - u);
+      else { hopAt = 0; wobbleV -= 2.4; }
     }
 
-    const ud = buddy.userData;
+    // Jelly: a damped spring stretches the body up and squeezes it in (and back),
+    // with the feet kept on the floor.
+    wobbleV += (-190 * wobble - 9 * wobbleV) * dt;
+    wobble += wobbleV * dt;
+    const breathe = Math.sin(ph * 2.1) * 0.014;
+    const tall = 1 + wobble + breathe, wide = 1 - wobble * 0.55 - breathe * 0.6;
+    buddy.scale.set(grow * wide, grow * tall, grow * wide);
+    buddy.position.y = hop - sunk * 1.5 + Math.sin(ph * 1.6) * 0.025 - BODY.height * (1 - tall);
 
-    // blink + pupil drift ("looking around" → alert/intelligent)
-    if (ud.eyes) {
-      if (!blinking && t > blinkAt) { blinking = t; }
-      let ey = 1;
-      if (blinking) {
-        const bk = (t - blinking) / 130;
-        if (bk >= 1) { blinking = 0; blinkAt = t + rand(2200, 5200); }
-        else ey = Math.abs(Math.cos(bk * Math.PI)); // 1→0→1
-      }
-      for (const eye of ud.eyes) eye.scale.y = Math.max(0.08, ey);
+    // Eyes follow a recent pointer, else wander; the head turns a little after them.
+    const tracking = t - pointer.at < LOOK_HOLD_MS;
+    const gazeX = tracking ? pointer.x : Math.sin(ph * 0.5) * 0.4;
+    const gazeY = tracking ? pointer.y : Math.sin(ph * 0.37) * 0.22;
+    const settle = 1 - Math.exp(-dt * 7);
+    look.x += (gazeX * (1 - joy) - look.x) * settle;
+    look.y += (gazeY * (1 - joy) - look.y) * settle;
+    rig.eyeU.uLook.value.set(look.x, look.y);
+    buddy.rotation.set(
+      FACE_CAMERA - look.y * 0.14,
+      Math.sin(ph * 0.7) * 0.08 + look.x * 0.3,
+      Math.sin(ph * 1.1) * 0.045 - look.x * 0.05,
+    );
 
-      const dx = react ? 0 : Math.sin(ph * 0.5) * 0.05;
-      const dy = react ? 0.02 : Math.sin(ph * 0.37) * 0.035;
-      for (let i = 0; i < ud.pupils.length; i++) {
-        const pg = ud.pupils[i], base = ud.eyes[i].userData.base;
-        pg.position.x = base.x + dx;
-        pg.position.y = base.y + dy;
-        pg.scale.setScalar(react ? 1.12 : 1);
-      }
+    // Blink (now and then twice); a poke swaps in the happy "^ ^" eyes.
+    if (!blinking && t > blinkAt) blinking = t;
+    let lid = 1;
+    if (blinking) {
+      const bk = (t - blinking) / 130;
+      if (bk >= 1) {
+        blinking = 0;
+        blinkAgain = !blinkAgain && Math.random() < 0.25;
+        blinkAt = t + (blinkAgain ? 150 : rand(2200, 5200));
+      } else lid = Math.abs(Math.cos(bk * Math.PI));
+    }
+    const happy = sstep(0.25, 0.75, joy);
+    for (let i = 0; i < rig.eyes.length; i++) {
+      const eye = rig.eyes[i], smile = rig.smiles[i];
+      const open = lid * (1 - happy);
+      eye.visible = happy <= 0.5 && open > 0.06;
+      eye.scale.y = eye.userData.ry * Math.max(open, 0.06);
+      smile.visible = happy > 0.5;
+      smile.scale.setScalar(0.6 + 0.4 * happy);
+    }
+    rig.bodyU.uJoy.value = joy;
+    for (const brow of rig.brows) brow.position.y = brow.userData.baseY + joy * 0.07 + Math.sin(ph * 1.5) * 0.008;
+
+    for (const arm of rig.arms) {
+      const side = arm.userData.side;
+      arm.rotation.z = side * (joy * (0.95 + Math.sin(ph * 20) * 0.25) + Math.sin(ph * 1.9 + side) * 0.06);
+      arm.position.x = side * (ARM_X + joy * 0.05);
+    }
+    for (const foot of rig.feet) foot.position.y = foot.userData.baseY - hop * 0.2;
+
+    // Antenna: sways, whips with the wobble, and the bulb brightens on a poke.
+    rig.antenna.rotation.z = -0.06 + Math.sin(ph * 1.3) * 0.05 + clamp(wobbleV * 0.06, -0.3, 0.3);
+    const pulse = Math.sin(ph * 3) * 0.06;
+    rig.bulb.scale.setScalar(1 + pulse + joy * 0.22);
+    rig.bulb.material.emissiveIntensity = 0.3 + joy * 0.35;
+    rig.halo.scale.setScalar(0.5 + pulse + joy * 0.3);
+    rig.halo.material.opacity = 0.6 + joy * 0.4;
+
+    // Each bubble fades in by the feet, rises past one side, fades out overhead.
+    for (const b of rig.bubbles) {
+      const d = b.userData, u = (ph * d.speed + d.start) % 1;
+      b.position.set(d.side * (d.x + Math.sin(ph * 1.3 + d.sway) * 0.05), -0.8 + u * 2.3, 0.55);
+      b.material.uniforms.uOpacity.value = Math.sin(u * Math.PI);
     }
 
-    // eyebrows: gentle bob; pop up when curious/poked
-    if (ud.brows) {
-      for (const b of ud.brows) {
-        const lift = react ? 0.12 : Math.sin(ph * 1.5) * 0.015;
-        b.position.y = b.userData.baseY + lift;
-      }
-    }
-
-    // mouth: opens into a happy grin on poke
-    if (ud.mouth) ud.mouth.scale.set(react ? 1.35 : 1, react ? 1.4 : 0.85, 1);
-
-    // arms: little wave when reacting
-    if (ud.arms) {
-      for (let i = 0; i < ud.arms.length; i++) {
-        const a = ud.arms[i];
-        a.position.y = a.userData.baseY + (react ? 0.18 + Math.sin(ph * 22) * 0.06 : 0);
-      }
-    }
-
-    // idea antenna spark: steady twinkle pulse, brighter on poke
-    if (ud.spark) {
-      const pulse = 1 + Math.sin(ph * 3) * 0.15 + (react ? 0.4 : 0);
-      ud.spark.scale.setScalar(pulse);
-      ud.spark.rotation.y += dt * 1.2; ud.spark.rotation.x += dt * 0.6;
-      if (ud.sparkGlow) ud.sparkGlow.scale.setScalar(pulse * 1.05);
-    }
-
-    // orbiting thinking-sparkles
-    for (const m of mini) {
-      m.userData.ang += m.userData.sp * dt;
-      m.position.set(
-        Math.cos(m.userData.ang) * m.userData.r,
-        0.3 + Math.sin(ph * 1.2 + m.userData.ang) * m.userData.yb,
-        Math.sin(m.userData.ang) * m.userData.r * 0.5 + 0.2,
-      );
-      m.material.opacity = 0.5 + 0.5 * Math.abs(Math.sin(ph * 2 + m.userData.tw));
-      m.rotation.y += dt * 2;
-    }
-
-    // pop particles
     for (let i = pop.length - 1; i >= 0; i--) {
-      const b = pop[i];
-      b.position.y += b.userData.vy * dt;
-      b.position.x += b.userData.vx * dt;
-      b.userData.life -= dt * 1.4;
-      b.material.opacity = Math.max(0, b.userData.life * 0.5);
-      b.scale.setScalar(Math.max(0.01, b.userData.life));
-      if (b.userData.life <= 0) { buddy.remove(b); b.geometry.dispose(); b.material.dispose(); pop.splice(i, 1); }
+      const b = pop[i], d = b.userData;
+      d.life -= dt * 1.3;
+      if (d.life <= 0) { buddy.remove(b); b.material.dispose(); pop.splice(i, 1); continue; }
+      b.position.x += d.vx * dt;
+      b.position.y += d.vy * dt;
+      b.scale.setScalar(d.size * (0.5 + 0.5 * d.life));
+      const fade = Math.min(1, d.life * 2);
+      if (d.star) b.material.opacity = fade; else b.material.uniforms.uOpacity.value = fade;
     }
+
+    rig.shadow.scale.set(grow * (2.2 - hop * 0.8), grow * (1.05 - hop * 0.4), 1);
+    rig.shadow.material.uniforms.uOpacity.value = (0.36 - hop * 0.4) * (1 - sunk);
 
     renderer.render(scene, camera);
     if (state !== 'hidden' && !document.hidden) raf = requestAnimationFrame(tick);
@@ -749,10 +935,11 @@ export function createBubbleBuddy(userOpts = {}) {
       if (o.geometry) o.geometry.dispose();
       const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach((x) => x.dispose());
     });
+    if (rig) for (const res of [rig.haloTex, rig.starTex, rig.bubbleMat, rig.starMat, envTarget]) res.dispose();
     if (renderer) { renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); }
     if (container && container.parentNode) container.parentNode.removeChild(container);
-    renderer = scene = camera = buddy = container = canvas = null;
-    mini = []; pop = [];
+    renderer = scene = camera = buddy = rig = envTarget = container = canvas = null;
+    pop = [];
   }
 
   const api = {
