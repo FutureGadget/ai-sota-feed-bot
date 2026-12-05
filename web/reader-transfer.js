@@ -74,6 +74,7 @@ export const NOT_TRANSFERRED = {
   ai_feed_install_launched_v1: "per-install first-launch marker",
   ai_feed_push_v1: "this device's own push subscription and its switches",
   ai_feed_push_card_dismissed_v1: "per-app dismissal of the notifications card",
+  ai_feed_brief_order_choice_v1: "today's answer on the unlinked Brief order check, per browser",
   bubbleBuddy: "per-session mascot dismissal (sessionStorage)",
 };
 

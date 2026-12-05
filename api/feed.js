@@ -11,6 +11,7 @@ import {
 import { readDataJson } from '../lib/data-source.js';
 import { isLocalized, localizedFeedEnabled } from '../lib/locales.js';
 import { isMechanicalWhy } from '../lib/mechanical-why.js';
+import { readerOrder } from '../lib/reader-order.js';
 
 function readJsonSafe(p, fallback) {
   try {
@@ -797,7 +798,22 @@ function readRunIndexSummaries() {
 // Shared window assembly for the ledger, the run pool, and the no-history
 // latest fallback. Keeping one path means the label lens, cap ordering, and
 // top-band balance cannot drift between serving sources.
-function assembleServedPool(items, { from, to, windowMode, selectedLabels, editorial, readerTuning, limit }) {
+// `order=reader` re-sorts the finished served Brief. Story collapse has already
+// run; the source caps, the fold and the top-band rules are served-order rules
+// and do not bind the composed reader top (docs/product-specs/reader-order.md).
+// Each card keeps where it was served so the comparison page can say so.
+function toReaderOrder(served) {
+  return readerOrder(served).map(({ card, servedRank, seat, held }) => ({
+    ...card,
+    served_rank: servedRank,
+    served_beyond_cap: Boolean(card.beyond_cap),
+    reader_seat: seat,
+    ...(held ? { reader_held: held } : {}),
+    beyond_cap: seat === 'ranked' || seat === 'unlabelled' ? card.beyond_cap : false,
+  }));
+}
+
+function assembleServedPool(items, { from, to, windowMode, selectedLabels, editorial, readerTuning, limit, order }) {
   const windowItems = filterItemsByPublishWindow(items, from, to, windowMode);
   const editorialItems = editorial
     ? orderWithEditorialCaps(collapseStoryClusters(windowItems, editorial), editorial)
@@ -817,13 +833,23 @@ function assembleServedPool(items, { from, to, windowMode, selectedLabels, edito
         primaryCount
       )
     : filtered;
+  const readerApplied = order === 'reader' && selectedLabels.includes('brief');
+  const finalOrder = readerApplied ? toReaderOrder(ordered) : ordered;
   return {
-    items: ordered.slice(0, limit),
+    items: finalOrder.slice(0, limit),
     totalItems,
     availableLabels,
     winPool,
     editorialItems,
+    reader: readerApplied
+      ? { order: 'reader', labelled: finalOrder.filter((it) => it.reader_seat !== 'unlabelled').length }
+      : null,
   };
+}
+
+function withReaderOrder(body, reader) {
+  if (!reader) return body;
+  return { ...body, order: reader.order, reader_labelled: reader.labelled };
 }
 
 export async function GET(request) {
@@ -850,6 +876,7 @@ export async function GET(request) {
     const selectedLabels = parseLabelFilters(url.searchParams);
     const readerTuning = readReaderTuning();
     const editorial = readEditorial();
+    const order = url.searchParams.get('order') === 'reader' ? 'reader' : null;
 
     // Default 24h path: serve the admission ledger, not the accumulated run
     // pool. The ledger already contains every admitted story (including the
@@ -871,6 +898,7 @@ export async function GET(request) {
         editorial,
         readerTuning,
         limit,
+        order,
       });
       const body = {
         mode: 'history',
@@ -896,7 +924,7 @@ export async function GET(request) {
         const mergedCoverage = mergeAlsoCovered(it, ledgerCoverage.get(itemKey(it)));
         if (mergedCoverage.length) it.also_covered = mergedCoverage;
       }
-      return Response.json(withCardTranslations(body, url.searchParams), { status: 200 });
+      return Response.json(withCardTranslations(withReaderOrder(body, assembled.reader), url.searchParams), { status: 200 });
     }
 
     const { runs, baseItems, coverageByItem } = readRunsPool();
@@ -905,7 +933,7 @@ export async function GET(request) {
     if (!runs.length) {
       const assembled = assembleServedPool(
         readLatest().map((it) => ({ ...it, first_seen: null, last_seen: null, seen_count: 1 })),
-        { from, to, windowMode: windowMode, selectedLabels, editorial, readerTuning, limit }
+        { from, to, windowMode: windowMode, selectedLabels, editorial, readerTuning, limit, order }
       );
       const body = {
         mode: 'latest',
@@ -926,7 +954,7 @@ export async function GET(request) {
         const mergedCoverage = mergeAlsoCovered(it, latestCoverage.get(itemKey(it)));
         if (mergedCoverage.length) it.also_covered = mergedCoverage;
       }
-      return Response.json(withCardTranslations(body, url.searchParams), { status: 200 });
+      return Response.json(withCardTranslations(withReaderOrder(body, assembled.reader), url.searchParams), { status: 200 });
     }
 
     const filteredRuns = filterRunsByDate(runs, from, to);
@@ -948,6 +976,7 @@ export async function GET(request) {
       editorial,
       readerTuning,
       limit,
+      order,
     });
 
     const body = {
@@ -968,7 +997,7 @@ export async function GET(request) {
       const mergedCoverage = mergeAlsoCovered(it, coverageByItem.get(itemKey(it)));
       if (mergedCoverage.length) it.also_covered = mergedCoverage;
     }
-    return Response.json(withCardTranslations(body, url.searchParams), { status: 200 });
+    return Response.json(withCardTranslations(withReaderOrder(body, assembled.reader), url.searchParams), { status: 200 });
   } catch (e) {
     return Response.json({ error: 'feed_read_failed', detail: String(e) }, { status: 500 });
   }

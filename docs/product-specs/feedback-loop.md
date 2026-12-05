@@ -65,6 +65,33 @@ these events yet (exec plan `2026-12-05-feed-value-score.md`, phase 1).
   `rank_position` within the same session.
 - Before 2026-12-05 the event carried only `count` (every item in the feed
   reply, seen or not) and `run_id`. Counts across that date do not compare.
+- **Reader-order preview:** on `/?order=reader` every home page event,
+  `impression_batch` and `click` included, adds `brief_order: "reader"`. A
+  rank there is a position in the engineer's order, not the served order, so
+  exclude those events from any served-order rate
+  (`docs/product-specs/reader-order.md`).
+
+## Brief order preference (owner check)
+The unlinked `/reader-order` page shows the Brief as served next to the
+engineer's order and asks "Which would you rather have read today?". Each tap
+sends one `brief_order_preference`:
+
+```json
+{
+  "choice": "reader",
+  "run_id": "2026-12-05T13:07:07.133754+00:00",
+  "served_ids": ["201a613060483fc7", "..."],
+  "reader_ids": ["76764ede79aa6648", "..."],
+  "labelled": 71,
+  "total": 78
+}
+```
+
+`choice` is `served`, `reader` or `no_difference`. `run_id` is the newest run
+in the window. `served_ids` and `reader_ids` are the item ids of the two
+twelve-story lists, in order (the same ids a `click` sends). `labelled` and
+`total` count the window's cards. A changed answer sends another event; the
+latest one per day is the answer. Nothing reads these events yet.
 
 ## Email feedback (one-tap deep link)
 Each item in the daily email brief carries `👍 Useful · 👎 Not relevant` links
