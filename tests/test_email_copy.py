@@ -4,6 +4,7 @@ translated or with a placeholder the renderer does not fill."""
 
 from __future__ import annotations
 
+import ast
 import re
 import sys
 import unittest
@@ -20,6 +21,34 @@ PLACEHOLDER = re.compile(r"\{(\w*)\}")
 # English plural endings ("theme{s}", "{n} {items}"); a language that does not
 # inflect that way leaves them out.
 PLURAL_HELPERS = {"s", "items"}
+OTHER_SCRIPT = re.compile(r"[Ѐ-ӿᄀ-ᇿ㄰-㆏가-힣㐀-䶿一-鿿豈-﫿]")
+# Literals in other scripts that are data, not copy, named by the variable they
+# are assigned to.
+NON_COPY_LITERALS = {
+    "_ABBREVIATIONS",  # Russian abbreviations a sentence never ends after
+    "HAN",  # the Han character range reading_minutes counts
+}
+
+
+def string_literals(path: Path) -> list[tuple[str, str]]:
+    """(assigned name or "", text) for every string literal outside docstrings."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    docstrings = {
+        id(node.body[0].value)
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef))
+        and node.body and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant)
+    }
+    owner: dict[int, str] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
+            for child in ast.walk(node.value):
+                owner[id(child)] = node.targets[0].id
+    return [
+        (owner.get(id(node), ""), node.value)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstrings
+    ]
 
 
 def strings(node: object, path: str = "") -> dict[str, str]:
@@ -63,6 +92,16 @@ class EmailCopyTest(unittest.TestCase):
         for code in locales.LOCALES:
             for path, text in strings(email_copy.COPY[code]).items():
                 self.assertTrue(text.strip(), f"{code}: {path}")
+
+    def test_no_source_file_holds_non_english_copy(self):
+        for path in sorted((ROOT / "publish").glob("*.py")):
+            for name, text in string_literals(path):
+                if name in NON_COPY_LITERALS:
+                    continue
+                with self.subTest(file=path.name, literal=text[:40]):
+                    self.assertIsNone(OTHER_SCRIPT.search(text), "move it to config/email/<code>.json")
+        for path in (ROOT / "api" / "subscribe.js", ROOT / "lib" / "email-copy.js"):
+            self.assertEqual(OTHER_SCRIPT.findall(path.read_text(encoding="utf-8")), [], path.name)
 
     def test_only_the_default_language_has_a_us_morning_edition(self):
         # The us_morning group is DEFAULT_ONLY because of this.

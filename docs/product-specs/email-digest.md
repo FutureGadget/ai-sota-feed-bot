@@ -338,15 +338,15 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   under the source on a narrow screen. Each pill is 44px tall on items with a
   brief and 32px tall on headline rows, 10px apart, so a tap lands on the vote
   the reader meant. They are dropped from the plain-text part.
-- **Theme:** one table, `THEME` in `publish/publish_email.py`, holds every
-  colour both publishers use as a (light, dark) pair per role: bg, wash,
+- **Theme:** one file, `config/email_theme.json` (`colors`), holds every
+  colour the emails use as a [light, dark] pair per role: bg, wash,
   border, line, text, body, muted, accent. The values are the site's Precision
   palette (`web/site-chrome.css`): neutral grays and one red accent, no blue.
   Every text role measures at least 4.5:1 on bg and on wash in both schemes
   (`tests/test_email_readability.py`). Headlines are links in the text colour,
   bold, not underlined; text links (footer, "Read the thread", "Forward it",
   follow-alert actions) are the accent colour, underlined.
-- **Type:** one scale in every language (`TYPE`): email title 24px, section
+- **Type:** one scale in every language (`config/email_theme.json` `type`): email title 24px, section
   and theme titles 20px, item titles 18px (17px on headline rows), body and
   summaries 16px, meta lines (sources, counts, bylines, footer) 14px in the
   muted colour, kickers 13px semibold in sentence case. Nothing is under 13px
@@ -393,6 +393,45 @@ family but is a **conversion utility first** — clarity and trust outrank novel
 - **Follow alerts** (`publish/publish_follows.py`) use the same document,
   theme and type scale.
 
+## Where the email code, copy and theme live (2026-12-05)
+
+Three emails share one set of files: the digest (daily and weekly), the
+follow alerts and the welcome email.
+
+| What | Where |
+|---|---|
+| Every reader-facing string, one file per language | `config/email/<code>.json` |
+| Colour roles (light, dark) and the type scale | `config/email_theme.json` |
+| Per-language line heights, fonts, wrapping, brief length, reading rate | `config/locales.json` `email` |
+| Loading the copy (`_t`) | `publish/email_copy.py`; the Worker imports the files through `lib/email-copy.js` |
+| Theme, inline styles, dark mode, document shell, header, button, feedback pills, source line, footer, plain-text part | `publish/email_design.py` |
+| Recap loading, daily and weekly renderers, sending, cursor state, CLI | `publish/publish_email.py` |
+| Follow alerts | `publish/publish_follows.py` |
+| Welcome email | `api/subscribe.js` `welcomeEmail` |
+
+Each language file has the same groups and keys: `digest` (daily and weekly),
+`welcome`. English alone also carries `us_morning` (the 11:30 UTC send and its
+switch links exist only in English), `follow` and `skill_lab` (those render in
+English only); `publish/email_copy.py` `DEFAULT_ONLY` names them.
+`tests/test_email_copy.py` fails when a language lacks a key or has an extra
+one, when a translation uses a `{placeholder}` English does not fill or drops
+one (only English plural helpers `{s}` and `{items}` may be left out), or when
+a non-English string sits in `publish/*.py` or `api/subscribe.js`.
+`tests/test_email_readability.py` fails on any colour literal in those files.
+
+- **Add a string:** add the key to `config/email/en.json` and to every other
+  language file in the same group, then call `_t(locale, "<key>")` (or
+  `_t(locale, "<key>", group="<group>")`) in Python, or read
+  `EMAIL_COPY[locale].welcome.<key>` in the Worker. A new placeholder is
+  filled with `_t(..., name=value)`.
+- **Add a language:** add its entry to `config/locales.json`, then
+  `config/email/<code>.json` with every key of the English file except the
+  `DEFAULT_ONLY` groups, then its import line in `lib/email-copy.js`
+  (`tests/test_email_copy.mjs` fails until it is there). No Python source
+  changes.
+- **Change a colour or size:** edit `config/email_theme.json`. Both runtimes
+  read it.
+
 ## Send times and welcome email (2026-11-19, send times revised 2026-11-20)
 - **Send times:** two. The original send at 23:00 UTC (08:00 KST; weekly
   Friday 23:00 UTC) goes to every Korean reader and to English readers on the
@@ -433,9 +472,9 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   what arrives and when (daily brief, weekly recap, storyline memory;
   weekly-only signups hear about the weekly only), one button to the latest
   brief or recap, and where to switch to weekly only or unsubscribe. A card
-  layout with light and dark mode. Its colours are a copy of the digest's
-  `THEME` (`WELCOME_THEME`; `tests/test_email_readability.py` keeps them
-  equal), its font stack and line heights come from the language's
+  layout with light and dark mode. Its colours come from
+  `config/email_theme.json`, the digest's file, its copy from the `welcome`
+  group of `config/email/<code>.json`, its font stack and line heights from the language's
   `config/locales.json` `email` entry, and no label is uppercased or
   letter-spaced. No "add us to your
   contacts" and no reply prompt. Best-effort: a failed send never fails the

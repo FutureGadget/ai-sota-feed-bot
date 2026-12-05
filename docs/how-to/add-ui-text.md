@@ -139,7 +139,13 @@ every localized link reaches a page that exists.
 3. Write `config/translation/<code>.md`, the style guide the feed translator and
    the recap agents follow.
 4. Add a `<code>` entry to each copy table `tests/test_locale_coverage.py` lists
-   (recap pages, footer, community, email). The test names any you miss.
+   (recap pages, footer, community). The test names any you miss.
+   Email copy is a file per language: copy `config/email/en.json` to
+   `config/email/<code>.json` without the English-only groups, translate it,
+   and add its import line to `lib/email-copy.js`. `tests/test_email_copy.py`
+   and `tests/test_email_copy.mjs` name any key or import you miss
+   (`docs/product-specs/email-digest.md`, "Where the email code, copy and
+   theme live").
 5. Add the worker's `STATIC_REWRITES` rows for `/<prefix>/`, one per `/ko/` row.
 6. Add a section for the language to `.agents/skills/recap-translation/SKILL.md`
    and `.agents/skills/community-thread/SKILL.md`, and its `data/i18n/<code>/`
