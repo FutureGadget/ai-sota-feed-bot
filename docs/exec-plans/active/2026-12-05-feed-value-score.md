@@ -9,8 +9,9 @@
 | 2 | Turn the click-rate part of source tuning off | PR #682 |
 | 3 | Brief rank scorecard and an owner grading packet | PR #684 |
 | 4 | Run the setwise comparison against owner grades | workflow in PR #681, run it from `main` after merge |
-| 5 | Importance in the Brief, updated while a card is live | planned, gated on phase 3 |
-| 6 | Source prior from recap keeps, and a new-source seat | planned, gated on phase 5 |
+| 5 | Importance in the Brief, updated while a card is live | in progress, stacked on PR #684, lands with weight 0 |
+| 6 | Source prior from recap keeps | planned, after phase 5 is decided |
+| 6b | Reserved seat for a rarely shown source | deferred until click learning returns |
 | 7 | One ranker for the edition and the Brief | not started, gated on production cycles |
 | 8 | Show the reason for a card's rank in the UI | not started, after phase 5 |
 
@@ -61,9 +62,8 @@ The Brief utility becomes four terms on top of the existing gate:
   has few items. It replaces click rate as the learned per-source term.
 - **Freshness at admission.** Unchanged.
 
-Finishing stays deterministic. It gains one rule: a reserved seat in positions
-6 to 10 for the best gated story from a source with few recent admissions,
-chosen by rule so every reader sees the same order.
+Finishing stays deterministic. A reserved seat for a rarely shown source was
+part of the first design and is deferred (phase 6b explains why).
 
 ### What stays out
 
@@ -181,11 +181,23 @@ three variants on the scorecard: baseline, importance added to the coverage
 term, importance replacing it. The term lands with weight 0. The owner's
 grades on the packet choose the weight.
 
-### 6. Source prior and the new-source seat
+### 6. Source prior
 
 Build the prior walk-forward, so a day is scored only with labels from earlier
-days. Add the reserved seat as a finishing rule in the serving path, with the
-card marked so the UI can label it.
+days. It lands with weight 0 like importance, and gets its own packet and its
+own decision after phase 5 is decided. One change is graded at a time so the
+grades say which change helped.
+
+### 6b. Reserved seat for a rarely shown source (deferred)
+
+A reserved seat pays for itself when exposure produces the labels a system
+learns from. Here it would not. Recap keeps come from bundles built from the
+whole judged pool, owner grades come from packets sampled by rule, and click
+learning is off after phase 2. None of them depend on where the Brief showed a
+story. The seat would cost a top-ten position and teach nothing. Revisit it
+when item-level impressions (phase 1) have accumulated enough to turn click
+learning back on. Source spread in the top of the Brief is already handled by
+the source-decay rule and the caps.
 
 ### 7. One ranker
 
