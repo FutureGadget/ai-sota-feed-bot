@@ -46,8 +46,10 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from publish.email_copy import _t  # noqa: E402
 from publish.publish_email import (  # noqa: E402
     TYPE,
+    _keep_arrow,
     email_document,
     header_html,
     html_to_text,
@@ -149,8 +151,13 @@ def _clip(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
+def _copy(key: str, **kw) -> str:
+    return _t("en", key, group="follow", **kw)
+
+
 def _action(url: str, label: str, st: dict) -> str:
-    """A secondary text link (see what changed, unfollow), a 32px-tall target."""
+    """A secondary text link (see what changed, unfollow), a 32px-tall target.
+    ``label`` is HTML."""
     return (
         f'<a href="{html.escape(url)}" style="display:inline-block;margin-right:16px;padding:6px 0;'
         f'font-size:{TYPE["meta"]}px;line-height:20px;{st["link"]}">{label}</a>'
@@ -175,14 +182,14 @@ def watch_blocks(cfg: dict, api_key: str, contact: dict, watched: list[dict], ri
                 f'{html.escape(_clip(item["title"], 140))}</a></div>'
             )
         extra = len(items) - WATCH_ITEMS_PER_TOPIC
-        more = f'<div style="margin-top:6px;{st["meta"]}">+{extra} more on the live feed</div>' if extra > 0 else ""
+        more = f'<div style="margin-top:6px;{st["meta"]}">{_copy("watch_more", n=extra)}</div>' if extra > 0 else ""
         stop = unfollow_url(cfg, api_key, contact["id"], ent["slug"], "w")
         blocks.append(
             f'<div style="padding:16px 0;{st["rule"]}">'
             f'<div style="{st["kicker"]}">{html.escape(ent["label"])}</div>'
             + "".join(rows)
             + more
-            + f'<div style="margin-top:4px">{_action(stop, "Stop watching " + html.escape(ent["label"]), st)}</div></div>'
+            + f'<div style="margin-top:4px">{_action(stop, html.escape(_copy("stop_watching", label=ent["label"])), st)}</div></div>'
         )
     return blocks
 
@@ -197,15 +204,15 @@ def render_follow_email(
     rid = contact.get("reader_id") or ""
     rid_param = f"&rid={rid}" if READER_ID_RE.match(rid) else ""
     if threads and watched:
-        subject = f"{len(threads) + len(watched)} updates on what you follow — LLM Digest"
+        subject = _copy("subject_mixed", n=len(threads) + len(watched))
     elif len(watched) == 1:
-        subject = f"{watched[0]['label']}: {_clip(watched[0]['items'][0]['title'], 70)}"
+        subject = _copy("subject_one_watch", label=watched[0]["label"], title=_clip(watched[0]["items"][0]["title"], 70))
     elif watched:
-        subject = f"{len(watched)} things you watch changed — LLM Digest"
+        subject = _copy("subject_watches", n=len(watched))
     elif len(threads) == 1:
-        subject = f"{threads[0].get('label') or threads[0]['slug']} moved — LLM Digest"
+        subject = _copy("subject_one_thread", label=threads[0].get("label") or threads[0]["slug"])
     else:
-        subject = f"{len(threads)} stories you follow moved — LLM Digest"
+        subject = _copy("subject_threads", n=len(threads))
 
     blocks = []
     for t in threads:
@@ -218,25 +225,25 @@ def render_follow_email(
             f'<div style="padding:16px 0;{st["rule"]}">'
             f'<div style="{st["item"]}"><a href="{html.escape(link)}" style="{st["headlink"]}">{html.escape(label)}</a></div>'
             f'<div style="margin-top:6px;{st["body"]}">{html.escape(copy)}</div>'
-            f'<div style="margin-top:4px">{_action(link, "See what changed&nbsp;→", st)}{_action(stop, "Unfollow this story", st)}</div></div>'
+            f'<div style="margin-top:4px">{_action(link, _keep_arrow(_copy("see_changed")), st)}{_action(stop, html.escape(_copy("unfollow_story")), st)}</div></div>'
         )
     blocks.extend(watch_blocks(cfg, api_key, contact, watched, rid_param))
     stop_all = unfollow_url(cfg, api_key, contact["id"], "*")
     if watched:
-        intro = "New coverage of what you watch." if not threads else "New coverage of what you follow and watch."
-        reason = "You get this because you asked for watchlist or story emails on llm-digest.com."
-        stop_label = "Stop all story and watchlist emails"
+        intro = _copy("intro_watch" if not threads else "intro_both")
+        reason = _copy("reason_watch")
+        stop_label = _copy("stop_all_watch")
     else:
-        intro = "A story you follow picked up new coverage."
-        reason = "You get this because you followed these stories on llm-digest.com."
-        stop_label = "Stop all story emails"
+        intro = _copy("intro_follow")
+        reason = _copy("reason_follow")
+        stop_label = _copy("stop_all_follow")
     inner = (
         f"<div {wrapper_attrs('en')}>"
         + header_html(cfg)
         + f'<h1 style="{st["section"]};margin-top:12px">{intro}</h1>'
         + "".join(blocks)
         + f'<div style="margin-top:24px;{st["meta"]}">{reason}</div>'
-        + f'<div>{_action(stop_all, stop_label, st)}</div></div>'
+        + f'<div>{_action(stop_all, html.escape(stop_label), st)}</div></div>'
     )
     return subject, email_document(inner, "en", subject)
 

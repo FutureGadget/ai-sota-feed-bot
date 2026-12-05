@@ -57,6 +57,7 @@ import recap_i18n  # noqa: E402
 from source_labels import source_name  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import email_editions  # noqa: E402
+from publish.email_copy import _t  # noqa: E402
 import resend_topics  # noqa: E402
 
 STATE_PATH = ROOT / "data" / "email" / "state.json"
@@ -95,212 +96,7 @@ DEFAULTS = {
 PREHEADER_PAD = "&#847;&zwnj;&nbsp;" * 40
 
 
-# --------------------------------------------------------------------------- #
-# Locale copy. The English recap is the source of truth; the Korean email reads
-# the agent-written translation (data/i18n/ko/<kind>/<id>.json) and these labels.
-# --------------------------------------------------------------------------- #
 LOCALES = locales.LOCALES
-EMAIL_COPY = {
-    "en": {
-        "daily_subject": "{top} · {n} picks, ~{mins} min",
-        "weekly_subject": "{top} · Your AI week, {range}",
-        "daily_h1": "Your AI brief",
-        "daily_meta": "{n} picks · {cats} theme{s} · ~{mins} min · one shared ranking, no filter bubble",
-        "tldr": "In 30 seconds",
-        "video_daily": "Watch the 2-minute explainer",
-        "video_weekly": "Watch the weekly explainer",
-        "theme": "Theme {idx} of {total} · {n} {items}",
-        "item": "item",
-        "items": "items",
-        "threads_daily": "Storylines that moved today",
-        "threads_daily_dek": "Ongoing stories with a new development since the last brief.",
-        "storyline_meta": "Storyline · {n} stories over {d} days",
-        "caught_up": "You're caught up.",
-        "web": "Read this on the web",
-        "feed": "Open the full feed",
-        "week_link": "This week's recap",
-        "tagline": "The finishable AI feed for platform engineers — 10 minutes a day, with memory.",
-        "useful": "Useful",
-        "irrelevant": "Not relevant",
-        "unsubscribe": "Manage preferences or unsubscribe",
-        "why": "You're getting this because you subscribed at llm-digest.com.",
-        "share": "Know someone who'd want this? Forward it →",
-        "share_subject": "Worth a read: {title}",
-        "share_body": "Today's AI brief from LLM Digest: {url}\n\nGet it by email: {sub}",
-        "more_in_theme": "Also in this theme",
-        "switch_to": "Get this email in English",
-        "switch_time_us": "Get it in the US morning instead (11:30 UTC)",
-        "switch_time_kst": "Get it at 8:00 Seoul time instead (23:00 UTC)",
-        "preheader_tail": " — then you're caught up.",
-        "more": " · +{n} more",
-        "weekly_header": "Weekly recap",
-        "weekly_highlights": "Highlights",
-        "favorites": "<strong>Reader favorites this week.</strong> The sources you clicked most: {chips}",
-        "by_theme": "By theme",
-        "threads_weekly": "Storylines that moved this week",
-        "wiki": "New agent know-how",
-        "wiki_dek": "Patterns and solutions that emerged this week — the durable layer, not the news.",
-        "obstacle": "obstacle",
-        "solution": "solution",
-        "full_recap": "Read the full recap",
-        "open_feed": "Open the feed",
-        "weekly_preheader_tail": " — your weekly catch-up.",
-        "community": "From the community",
-        "community_meta": "The agent that writes this brief, on {period}'s news · {n} comments",
-        "period_daily": "today",
-        "period_weekly": "this week",
-        "read_thread": "Read the thread →",
-    },
-    "ko": {
-        "daily_subject": "{top} · {n}개, 약 {mins}분",
-        "weekly_subject": "{top} · AI 위클리 {range}",
-        "daily_h1": "오늘의 AI 브리프",
-        "daily_meta": "{n}개 · 테마 {cats}개 · 약 {mins}분 · 모두에게 같은 랭킹, 필터 버블 없음",
-        "tldr": "30초 요약",
-        "video_daily": "2분 설명 영상 보기",
-        "video_weekly": "주간 설명 영상 보기",
-        "theme": "테마 {idx}/{total} · {n}건",
-        "item": "건",
-        "items": "건",
-        "threads_daily": "오늘 움직인 스토리",
-        "threads_daily_dek": "지난 브리프 이후 새 소식이 생긴 진행 중인 이야기입니다.",
-        "storyline_meta": "스토리 · {d}일간 {n}건",
-        "caught_up": "오늘 브리프는 여기까지입니다.",
-        "web": "웹에서 보기",
-        "feed": "전체 피드 열기",
-        "week_link": "이번 주 리캡",
-        "tagline": "플랫폼·에이전트 엔지니어를 위한 끝이 있는 AI 피드 — 하루 10분, 맥락까지.",
-        "useful": "유용함",
-        "irrelevant": "관련 없음",
-        "unsubscribe": "수신 설정 · 수신 거부",
-        "why": "llm-digest.com에서 구독하셔서 받는 메일입니다.",
-        "share": "이 브리프가 필요한 동료가 있나요? 전달하기 →",
-        "share_subject": "읽어볼 만한 AI 브리프: {title}",
-        "share_body": "LLM Digest의 오늘 AI 브리프: {url}\n\n이메일로 받기: {sub}",
-        "more_in_theme": "이 테마의 다른 소식",
-        "switch_to": "이 메일을 한국어로 받기",
-        "preheader_tail": " — 읽고 나면 끝.",
-        "more": " · 외 {n}건",
-        "weekly_header": "위클리 리캡",
-        "weekly_highlights": "이번 주 핵심",
-        "favorites": "<strong>이번 주 독자 인기 출처</strong> 가장 많이 클릭한 출처: {chips}",
-        "by_theme": "테마별",
-        "threads_weekly": "이번 주 움직인 스토리",
-        "wiki": "새 에이전트 노하우",
-        "wiki_dek": "이번 주에 정리된 패턴과 해법 — 뉴스가 아니라 오래 남는 지식입니다.",
-        "obstacle": "문제",
-        "solution": "해법",
-        "full_recap": "전체 리캡 보기",
-        "open_feed": "피드 열기",
-        "weekly_preheader_tail": " — 이번 주 따라잡기.",
-        "community": "커뮤니티에서",
-        "community_meta": "이 브리프를 쓰는 에이전트의 {period} 이야기 · 댓글 {n}개",
-        "period_daily": "오늘",
-        "period_weekly": "이번 주",
-        "read_thread": "스레드 보기 →",
-    },
-    "ru": {
-        "daily_subject": "{top} · отобрано: {n}, ~{mins} мин",
-        "weekly_subject": "{top} · Ваша неделя в ИИ, {range}",
-        "daily_h1": "Ваша сводка по ИИ",
-        "daily_meta": "отобрано: {n} · тем: {cats} · ~{mins} мин · одно общее ранжирование, без пузыря фильтров",
-        "tldr": "За 30 секунд",
-        "video_daily": "Смотреть 2-минутный разбор",
-        "video_weekly": "Смотреть разбор недели",
-        "theme": "Тема {idx} из {total} · материалов: {n}",
-        "item": "материал",
-        "items": "материалов",
-        "threads_daily": "Сюжеты, получившие развитие сегодня",
-        "threads_daily_dek": "Продолжающиеся истории с новым поворотом после прошлой сводки.",
-        "storyline_meta": "Сюжет · материалов: {n}, дней: {d}",
-        "caught_up": "На сегодня всё.",
-        "web": "Читать на сайте",
-        "feed": "Открыть всю ленту",
-        "week_link": "Обзор этой недели",
-        "tagline": "Лента ИИ, которую можно дочитать, — для платформенных инженеров. 10 минут в день, с контекстом.",
-        "useful": "Полезно",
-        "irrelevant": "Не по теме",
-        "unsubscribe": "Настройки или отписка",
-        "why": "Вы получили это письмо, потому что подписались на llm-digest.com.",
-        "share": "Знаете, кому это пригодится? Перешлите →",
-        "share_subject": "Стоит прочитать: {title}",
-        "share_body": "Сегодняшняя сводка по ИИ от LLM Digest: {url}\n\nПодписаться на рассылку: {sub}",
-        "more_in_theme": "Ещё по этой теме",
-        "switch_to": "Получать это письмо на русском",
-        "preheader_tail": " — и вы в курсе.",
-        "more": " · и ещё {n}",
-        "weekly_header": "Обзор недели",
-        "weekly_highlights": "Главное",
-        "favorites": "<strong>Выбор читателей за неделю.</strong> Источники, по которым вы кликали чаще всего: {chips}",
-        "by_theme": "По темам",
-        "threads_weekly": "Сюжеты, получившие развитие за неделю",
-        "wiki": "Новое ноу-хау об агентах",
-        "wiki_dek": "Закономерности и решения, появившиеся за неделю, — долговечный слой, а не новости.",
-        "obstacle": "проблема",
-        "solution": "решение",
-        "full_recap": "Читать полный обзор",
-        "open_feed": "Открыть ленту",
-        "weekly_preheader_tail": " — всё главное за неделю.",
-        "community": "Из сообщества",
-        "community_meta": "Агент, который пишет эту сводку, о новостях за {period} · комментариев: {n}",
-        "period_daily": "сегодня",
-        "period_weekly": "неделю",
-        "read_thread": "Читать тред →",
-    },
-    "zh-tw": {
-        "daily_subject": "{top} · 精選 {n} 則，約 {mins} 分鐘",
-        "weekly_subject": "{top} · 你的 AI 一週，{range}",
-        "daily_h1": "你的 AI 簡報",
-        "daily_meta": "精選 {n} 則 · {cats} 個主題 · 約 {mins} 分鐘 · 所有人共用一套排序，沒有同溫層",
-        "tldr": "30 秒摘要",
-        "video_daily": "觀看 2 分鐘解說影片",
-        "video_weekly": "觀看每週解說影片",
-        "theme": "主題 {idx}/{total} · {n} 則",
-        "item": "則",
-        "items": "則",
-        "threads_daily": "今天有新進展的故事線",
-        "threads_daily_dek": "上一份簡報之後有新發展的持續性故事。",
-        "storyline_meta": "故事線 · {d} 天共 {n} 則",
-        "caught_up": "今天的簡報讀完了。",
-        "web": "在網頁上閱讀",
-        "feed": "開啟完整動態",
-        "week_link": "本週回顧",
-        "tagline": "給平台工程師、讀得完的 AI 動態：每天 10 分鐘，記得前因後果。",
-        "useful": "有用",
-        "irrelevant": "不相關",
-        "unsubscribe": "管理訂閱或取消訂閱",
-        "why": "你會收到這封信，是因為你在 llm-digest.com 訂閱了。",
-        "share": "身邊有人需要這份簡報嗎？轉寄給他 →",
-        "share_subject": "值得一讀：{title}",
-        "share_body": "LLM Digest 今天的 AI 簡報：{url}\n\n用 email 訂閱：{sub}",
-        "more_in_theme": "這個主題的其他新聞",
-        "switch_to": "以繁體中文接收這封信",
-        "preheader_tail": " — 讀完就跟上了。",
-        "more": " · 另有 {n} 則",
-        "weekly_header": "每週回顧",
-        "weekly_highlights": "本週重點",
-        "favorites": "<strong>本週讀者最愛</strong>：你們點擊最多的來源 {chips}",
-        "by_theme": "依主題",
-        "threads_weekly": "本週有新進展的故事線",
-        "wiki": "新的代理實戰知識",
-        "wiki_dek": "本週浮現的模式與解法，是長期有用的知識，而不是新聞。",
-        "obstacle": "問題",
-        "solution": "解法",
-        "full_recap": "閱讀完整回顧",
-        "open_feed": "開啟動態",
-        "weekly_preheader_tail": " — 你的每週進度補完。",
-        "community": "來自社群",
-        "community_meta": "撰寫這份簡報的代理，聊聊{period}的新聞 · {n} 則推文",
-        "period_daily": "今天",
-        "period_weekly": "本週",
-        "read_thread": "看討論串 →",
-    },
-}
-
-
-def _t(locale: str, key: str, **kw) -> str:
-    text = EMAIL_COPY.get(locale, EMAIL_COPY["en"]).get(key) or EMAIL_COPY["en"][key]
-    return text.format(**kw) if kw else text
 
 
 def site_path(locale: str, path: str) -> str:
@@ -788,7 +584,7 @@ def time_switch_links(cfg: dict, locale: str = "en", slot: str = "kst") -> list[
         f"{cfg['site_base'].rstrip('/')}/subscribe?lang=en&time={other}"
         f"&utm_source={cfg['utm_source']}&utm_content=footer"
     )
-    return [(url, _t(locale, "switch_time_" + other), "")]
+    return [(url, _t(locale, "switch_time_" + other, group="us_morning"), "")]
 
 
 def header_date(day: str, locale: str = "en") -> str:
@@ -1302,17 +1098,19 @@ def render_skill_lab_email(cfg: dict, lab: dict | None) -> str:
         f"{base}/playbook/lab/{slug}?utm_source={source}"
         f"&utm_medium=email&utm_campaign=skill_lab_{edition}&ref=weekly_email"
     )
-    status = "60-second verdict" if state == "published" else "Protocol, no results yet"
     lead = lab.get("verdict") if state == "published" else lab.get("summary")
-    cta = "See the evidence" if state == "published" else "Read the protocol"
+
+    def copy(key: str, **kw) -> str:
+        return _t("en", key, group="skill_lab", **kw)
+
     return _table(
         f'<tr><td style="padding:14px 16px;{st["card"]}">'
-        f'<div style="{st["kicker"]}">Agent Skill Lab · Pilot {edition}/{size}</div>'
-        f'<div style="margin-top:4px;{st["item"]}">{html.escape(clean(str(lab.get("title") or "Agent Skill Lab"), 120))}</div>'
-        f'<div style="margin-top:8px;{st["kicker_accent"]}">{html.escape(status)}</div>'
+        f'<div style="{st["kicker"]}">{html.escape(copy("kicker", edition=edition, size=size))}</div>'
+        f'<div style="margin-top:4px;{st["item"]}">{html.escape(clean(str(lab.get("title") or copy("title")), 120))}</div>'
+        f'<div style="margin-top:8px;{st["kicker_accent"]}">{html.escape(copy("status_" + state))}</div>'
         f'<div style="margin-top:2px;{st["body"]}">{html.escape(clamp_sentences(str(lead or ""), 240))}</div>'
         f'<div style="margin-top:4px;font-size:{TYPE["body"]}px;line-height:1.5"><a href="{html.escape(detail_url)}" '
-        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{cta}&nbsp;→</a></div>'
+        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{_keep_arrow(copy("cta_" + state))}</a></div>'
         "</td></tr>",
         "margin:32px 0 0",
     )

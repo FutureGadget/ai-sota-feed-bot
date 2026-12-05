@@ -133,9 +133,8 @@ class EmailReadabilityTest(unittest.TestCase):
             self.assertLess(len(body.encode("utf-8")), 90_000, name)
 
     def test_headings_labels_and_feedback_use_words_not_emoji(self):
-        for locale, copy in email.EMAIL_COPY.items():
-            for key, text in copy.items():
-                self.assertIsNone(EMOJI.search(text), f"{locale}.{key}: {text}")
+        for path in sorted((ROOT / "config" / "email").glob("*.json")):
+            self.assertEqual(EMOJI.findall(path.read_text(encoding="utf-8")), [], path.name)
         for name, _, body in self.rendered:
             for heading in re.findall(r"<h[12][^>]*>(.*?)</h[12]>", body, re.S):
                 self.assertIsNone(EMOJI.search(heading), f"{name}: {heading}")
