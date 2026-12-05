@@ -248,7 +248,7 @@ class KoreanEmailLineBreakTest(unittest.TestCase):
             email.render_weekly(self.cfg, ko_week, [], [], None, "ko"),
         ):
             self.assertIn('lang="ko"', body)
-            self.assertIn("word-break:keep-all", body)
+            self.assertIn("word-break:keep-all;overflow-wrap:anywhere;line-break:strict", body)
             self.assertIn("Apple SD Gothic Neo", body)
 
     def test_english_editions_keep_default_breaking(self):
@@ -257,7 +257,8 @@ class KoreanEmailLineBreakTest(unittest.TestCase):
             email.render_weekly(self.cfg, self.week, [], [], None),
         ):
             self.assertNotIn("keep-all", body)
-            self.assertIn("max-width:640px", body)
+            self.assertNotIn("line-break:strict", body)
+            self.assertIn("max-width:600px", body)
 
 
 class RecapSkillWiringTest(unittest.TestCase):
@@ -292,7 +293,7 @@ class CommunityPositionTest(unittest.TestCase):
         for locale in ("en", "ko"):
             source, used = email.localized_or_english("daily", recap, DAILY_ID, locale)
             _, body = email.render_daily(self.cfg, source, [], used)
-            card = body.index("border-left:4px solid #1a6dd6")
+            card = body.index("utm_content=community")
             first_theme = email.html.escape(source["categories"][0]["name"])
             self.assertLess(body.index(email._t(used, "tldr")), card)
             self.assertLess(card, body.index(first_theme))
@@ -302,6 +303,6 @@ class CommunityPositionTest(unittest.TestCase):
         for locale in ("en", "ko"):
             source, used = email.localized_or_english("weekly", wk, WEEKLY_ID, locale)
             _, body = email.render_weekly(self.cfg, source, [], [], None, used)
-            card = body.index("border-left:4px solid #1a6dd6")
+            card = body.index("utm_content=community")
             self.assertLess(body.index(email._t(used, "weekly_highlights")), card)
             self.assertLess(card, body.index(email._t(used, "by_theme")))

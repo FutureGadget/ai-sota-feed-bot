@@ -47,13 +47,17 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from publish.publish_email import (  # noqa: E402
+    TYPE,
+    email_document,
+    header_html,
     html_to_text,
     load_config,
     load_state,
-    logo_img,
     narrative_copy,
     save_state,
     storyline_url,
+    styles,
+    wrapper_attrs,
 )
 
 API = "https://api.resend.com"
@@ -145,7 +149,16 @@ def _clip(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
+def _action(url: str, label: str, st: dict) -> str:
+    """A secondary text link (see what changed, unfollow), a 32px-tall target."""
+    return (
+        f'<a href="{html.escape(url)}" style="display:inline-block;margin-right:16px;padding:6px 0;'
+        f'font-size:{TYPE["meta"]}px;line-height:20px;{st["link"]}">{label}</a>'
+    )
+
+
 def watch_blocks(cfg: dict, api_key: str, contact: dict, watched: list[dict], rid_param: str) -> list[str]:
+    st = styles("en")
     base = cfg["site_base"].rstrip("/")
     shown: set[str] = set()  # a story that matches two watched topics is listed once
     blocks = []
@@ -158,18 +171,18 @@ def watch_blocks(cfg: dict, api_key: str, contact: dict, watched: list[dict], ri
             shown.add(item["sid"])
             link = f"{base}/story/{quote(str(item['sid']), safe='')}?utm_source={cfg['utm_source']}{rid_param}"
             rows.append(
-                f'<div style="font-size:14px;line-height:1.5;margin-top:4px"><a href="{html.escape(link)}" '
-                f'style="color:#1a1a1a">{html.escape(_clip(item["title"], 140))}</a></div>'
+                f'<div style="margin-top:8px;{st["headline"]}"><a href="{html.escape(link)}" style="{st["headlink"]}">'
+                f'{html.escape(_clip(item["title"], 140))}</a></div>'
             )
         extra = len(items) - WATCH_ITEMS_PER_TOPIC
-        more = f'<span style="color:#666">+{extra} more on the live feed</span><span style="color:#ccc"> · </span>' if extra > 0 else ""
+        more = f'<div style="margin-top:6px;{st["meta"]}">+{extra} more on the live feed</div>' if extra > 0 else ""
         stop = unfollow_url(cfg, api_key, contact["id"], ent["slug"], "w")
         blocks.append(
-            '<div style="margin:0 0 18px">'
-            f'<div style="font-size:13px;font-weight:600;color:#666">{html.escape(ent["label"])}</div>'
+            f'<div style="padding:16px 0;{st["rule"]}">'
+            f'<div style="{st["kicker"]}">{html.escape(ent["label"])}</div>'
             + "".join(rows)
-            + f'<div style="font-size:12px;margin-top:6px">{more}<a href="{html.escape(stop)}" style="color:#999">'
-            f'Stop watching {html.escape(ent["label"])}</a></div></div>'
+            + more
+            + f'<div style="margin-top:4px">{_action(stop, "Stop watching " + html.escape(ent["label"]), st)}</div></div>'
         )
     return blocks
 
@@ -178,7 +191,8 @@ def render_follow_email(
     cfg: dict, api_key: str, contact: dict, threads: list[dict], watched: list[dict] | None = None
 ) -> tuple[str, str]:
     """(subject, html) for one follower: followed threads that moved, then
-    watched topics with new coverage."""
+    watched topics with new coverage. Same theme and type as the digest."""
+    st = styles("en")
     watched = watched or []
     rid = contact.get("reader_id") or ""
     rid_param = f"&rid={rid}" if READER_ID_RE.match(rid) else ""
@@ -201,35 +215,30 @@ def render_follow_email(
         link = storyline_url(cfg, slug) + rid_param
         stop = unfollow_url(cfg, api_key, contact["id"], slug)
         blocks.append(
-            '<div style="margin:0 0 18px">'
-            f'<a href="{html.escape(link)}" style="font-size:17px;font-weight:600;color:#1a1a1a;text-decoration:none">'
-            f"{html.escape(label)}</a>"
-            f'<div style="font-size:14px;line-height:1.5;color:#333;margin-top:4px">{html.escape(copy)}</div>'
-            f'<div style="font-size:12px;margin-top:6px"><a href="{html.escape(link)}" style="color:#2563eb">'
-            "See what changed →</a>"
-            f'<span style="color:#ccc"> · </span><a href="{html.escape(stop)}" style="color:#999">'
-            "Unfollow this story</a></div></div>"
+            f'<div style="padding:16px 0;{st["rule"]}">'
+            f'<div style="{st["item"]}"><a href="{html.escape(link)}" style="{st["headlink"]}">{html.escape(label)}</a></div>'
+            f'<div style="margin-top:6px;{st["body"]}">{html.escape(copy)}</div>'
+            f'<div style="margin-top:4px">{_action(link, "See what changed&nbsp;→", st)}{_action(stop, "Unfollow this story", st)}</div></div>'
         )
     blocks.extend(watch_blocks(cfg, api_key, contact, watched, rid_param))
     stop_all = unfollow_url(cfg, api_key, contact["id"], "*")
     if watched:
         intro = "New coverage of what you watch." if not threads else "New coverage of what you follow and watch."
-        reason = "You get this because you asked for watchlist or story emails on llm-digest.com. "
+        reason = "You get this because you asked for watchlist or story emails on llm-digest.com."
         stop_label = "Stop all story and watchlist emails"
     else:
         intro = "A story you follow picked up new coverage."
-        reason = "You get this because you followed these stories on llm-digest.com. "
+        reason = "You get this because you followed these stories on llm-digest.com."
         stop_label = "Stop all story emails"
-    body = (
-        '<div style="font-family:-apple-system,Segoe UI,sans-serif;max-width:560px;margin:0 auto;padding:16px">'
-        f'<div style="font-size:14px;font-weight:600;margin-bottom:14px">{logo_img(cfg)}LLM Digest</div>'
-        f'<div style="font-size:13px;color:#666;margin-bottom:16px">{intro}</div>'
+    inner = (
+        f"<div {wrapper_attrs('en')}>"
+        + header_html(cfg)
+        + f'<h1 style="{st["section"]};margin-top:12px">{intro}</h1>'
         + "".join(blocks)
-        + '<div style="font-size:12px;color:#999;border-top:1px solid #eee;padding-top:10px;margin-top:8px">'
-        + reason
-        + f'<a href="{html.escape(stop_all)}" style="color:#999">{stop_label}</a></div></div>'
+        + f'<div style="margin-top:24px;{st["meta"]}">{reason}</div>'
+        + f'<div>{_action(stop_all, stop_label, st)}</div></div>'
     )
-    return subject, body
+    return subject, email_document(inner, "en", subject)
 
 
 # --------------------------------------------------------------------------- #

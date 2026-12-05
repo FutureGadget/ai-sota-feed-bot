@@ -57,7 +57,8 @@ class DailyEmailRenderingTest(unittest.TestCase):
         }
 
     def test_daily_email_has_visible_category_headers(self) -> None:
-        _, body = email.render_daily(self.cfg, self.recap, [])
+        _, document = email.render_daily(self.cfg, self.recap, [])
+        body = document[document.index("<body"):]
 
         self.assertIn("Theme 1 · 2 items", body)
         self.assertIn("Hardening agents", body)

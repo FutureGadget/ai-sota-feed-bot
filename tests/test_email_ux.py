@@ -47,15 +47,16 @@ class EmailUxTest(unittest.TestCase):
     def test_only_the_top_items_per_theme_carry_summaries(self):
         source, (_, body) = self.daily()
         per = self.cfg["daily"]["full_items_per_theme"]
+        limit = email.locales.get("en").email["brief_chars"]
         for cat in source["categories"]:
             arts = cat["articles"]
             for a in arts[:per]:
                 if a.get("summary"):
-                    self.assertIn(email.html.escape(email.clean(a["summary"], 180)), body)
+                    self.assertIn(email.html.escape(email.clamp_sentences(a["summary"], limit)), body)
             for a in arts[per:]:
                 self.assertIn(email.html.escape(email.clean(a["title"], 140)), body)
                 if a.get("summary"):
-                    self.assertNotIn(email.html.escape(email.clean(a["summary"], 180)), body)
+                    self.assertNotIn(email.html.escape(email.clamp_sentences(a["summary"], limit)), body)
         self.assertEqual(body.count("Also in this theme"), sum(len(c["articles"]) > per for c in source["categories"]))
 
     def test_feedback_rides_the_source_line_for_every_item(self):
@@ -66,21 +67,19 @@ class EmailUxTest(unittest.TestCase):
         self.assertNotIn("ld-fb", email.html_to_text(body))
         self.assertNotIn("fb=useful", email.html_to_text(body))
 
-    def test_body_text_is_at_least_15px(self):
-        _, (_, body) = self.daily()
-        for m in re.finditer(r'<div style="font-size:(\d+)px;line-height:1.5;color:#444', body):
-            self.assertGreaterEqual(int(m.group(1)), 15)
-        self.assertIn('<ul style="font-size:15px', body)
-
     def test_dark_mode_is_declared_and_every_colour_has_a_class(self):
         for _, (_, body) in (self.daily(), self.daily("ko"), self.weekly(), self.weekly("ko")):
             self.assertTrue(body.startswith("<!DOCTYPE html>"))
             self.assertIn('<meta name="color-scheme" content="light dark">', body)
             self.assertIn("@media (prefers-color-scheme: dark)", body)
-            tags = re.findall(r"<[a-z]+ [^>]*style=\"[^\"]*;color:#(?:111|333|444|888|1a6dd6)[^\"]*\"[^>]*>", body)
+            tags = re.findall(r"<[a-z]+ [^>]*style=\"[^\"]*#[0-9a-f]{6}[^\"]*\"[^>]*>", body)
             self.assertGreater(len(tags), 5)
             for tag in tags:
-                self.assertIn("class=", tag, tag[:120])
+                for prop, value in re.findall(r"(color|background|border[a-z-]*):[^;\"]*?(#[0-9a-f]{6})", tag):
+                    role = next(r for r, (light, _) in email.THEME.items() if light == value)
+                    kind = "c" if prop == "color" else "bg" if prop == "background" else "bd"
+                    self.assertRegex(tag, rf'class="[^"]*\bld-{kind}-{role}\b', tag[:160])
+                    self.assertIn(f".ld-{kind}-{role}{{", body.split("</style>")[0])
             self.assertNotIn("@media", email.html_to_text(body))
 
     def test_footer_says_why_and_offers_forward_and_preferences(self):
@@ -105,7 +104,7 @@ class EmailUxTest(unittest.TestCase):
     def test_reading_time_counts_only_what_the_email_shows(self):
         self.assertEqual(email.reading_minutes("<p>" + "word " * 460 + "</p>"), 2)
         self.assertEqual(email.reading_minutes("<p>" + "word " * 1150 + "</p>"), 5)
-        fb = '<span class="ld-fb"> · <a>👍 Useful</a> · <a>👎 Not relevant</a></span>' * 500
+        fb = email.feedback_links(self.cfg, "https://example.com/a", large=True) * 500
         self.assertEqual(email.reading_minutes(fb), 2)
         _, (en_subject, en) = self.daily()
         _, (ko_subject, _) = self.daily("ko")
@@ -140,7 +139,7 @@ class EmailUxTest(unittest.TestCase):
             "whats_new": "AWS describes cross-Region routing for model serving.",
         }]
         rows = email.render_storyline_rows(self.cfg, threads, "en")
-        self.assertIn("How Salesforce routes inference across Regions →", rows)
+        self.assertIn("How Salesforce routes inference across Regions&nbsp;→", rows)
         self.assertIn("AWS describes cross-Region routing", rows)
         self.assertIn("Storyline · 4 stories over 4 days", rows)
         self.assertNotIn(">Routing Inference", rows)
@@ -159,6 +158,18 @@ class EmailUxTest(unittest.TestCase):
         source, used = email.localized_or_english("daily", self.day, DAILY_ID, "ko")
         _, body = email.render_daily(self.cfg, source, [english], used)
         self.assertNotIn("오늘 움직인 스토리", body)
+
+    def test_localized_weekly_hides_untranslated_know_how(self):
+        english = {"slug": "evals", "title": "Evals in CI", "kind": "solution", "summary": "Run evals on every change."}
+        korean = dict(english, slug="tracing", title="트레이싱", summary="모든 실행을 기록한다.", localized=True)
+        source, used = email.localized_or_english("weekly", self.week, WEEKLY_ID, "ko")
+        _, body = email.render_weekly(self.cfg, source, [], [english, korean], None, used)
+        self.assertIn("트레이싱", body)
+        self.assertNotIn("Evals in CI", body)
+        _, body = email.render_weekly(self.cfg, source, [], [english], None, used)
+        self.assertNotIn(email._t("ko", "wiki"), body)
+        _, en = email.render_weekly(self.cfg, self.week, [], [english], None)
+        self.assertIn("Evals in CI", en)
 
 
 if __name__ == "__main__":

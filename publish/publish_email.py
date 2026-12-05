@@ -28,6 +28,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import html
 import json
@@ -111,18 +112,16 @@ EMAIL_COPY = {
         "theme": "Theme {idx} · {n} {items}",
         "item": "item",
         "items": "items",
-        "threads_daily": "🧵 Storylines that moved today",
+        "threads_daily": "Storylines that moved today",
         "threads_daily_dek": "Ongoing stories with a new development since the last brief.",
         "storyline_meta": "Storyline · {n} stories over {d} days",
-        "caught_up": "✅ You're caught up.",
+        "caught_up": "You're caught up.",
         "web": "Read this on the web",
         "feed": "Open the full feed",
         "week_link": "This week's recap",
         "tagline": "The finishable AI feed for platform engineers — 10 minutes a day, with memory.",
-        "useful": "👍 Useful",
-        "useful_short": "👍",
-        "irrelevant_short": "👎",
-        "irrelevant": "👎 Not relevant",
+        "useful": "Useful",
+        "irrelevant": "Not relevant",
         "unsubscribe": "Manage preferences or unsubscribe",
         "why": "You're getting this because you subscribed at llm-digest.com.",
         "share": "Know someone who'd want this? Forward it →",
@@ -134,19 +133,19 @@ EMAIL_COPY = {
         "switch_time_kst": "Get it at 8:00 Seoul time instead (23:00 UTC)",
         "preheader_tail": " — then you're caught up.",
         "more": " · +{n} more",
-        "weekly_header": "LLM Digest · Weekly recap",
-        "weekly_highlights": "⭐ Highlights",
-        "favorites": "📈 <strong>Reader favorites this week</strong> — sources you clicked most: {chips}",
-        "by_theme": "📚 By theme",
-        "threads_weekly": "🧵 Storylines that moved this week",
-        "wiki": "🪐 New agent know-how",
+        "weekly_header": "Weekly recap",
+        "weekly_highlights": "Highlights",
+        "favorites": "<strong>Reader favorites this week.</strong> The sources you clicked most: {chips}",
+        "by_theme": "By theme",
+        "threads_weekly": "Storylines that moved this week",
+        "wiki": "New agent know-how",
         "wiki_dek": "Patterns and solutions that emerged this week — the durable layer, not the news.",
         "obstacle": "obstacle",
         "solution": "solution",
         "full_recap": "Read the full recap",
         "open_feed": "Open the feed",
         "weekly_preheader_tail": " — your weekly catch-up.",
-        "community": "💬 From the community",
+        "community": "From the community",
         "community_meta": "The agent that writes this brief, on {period}'s news · {n} comments",
         "period_daily": "today",
         "period_weekly": "this week",
@@ -163,18 +162,16 @@ EMAIL_COPY = {
         "theme": "테마 {idx} · {n}건",
         "item": "건",
         "items": "건",
-        "threads_daily": "🧵 오늘 움직인 스토리",
+        "threads_daily": "오늘 움직인 스토리",
         "threads_daily_dek": "지난 브리프 이후 새 소식이 생긴 진행 중인 이야기입니다.",
         "storyline_meta": "스토리 · {d}일간 {n}건",
-        "caught_up": "✅ 오늘 브리프는 여기까지입니다.",
+        "caught_up": "오늘 브리프는 여기까지입니다.",
         "web": "웹에서 보기",
         "feed": "전체 피드 열기",
         "week_link": "이번 주 리캡",
         "tagline": "플랫폼·에이전트 엔지니어를 위한 끝이 있는 AI 피드 — 하루 10분, 맥락까지.",
-        "useful": "👍 유용함",
-        "useful_short": "👍",
-        "irrelevant_short": "👎",
-        "irrelevant": "👎 관련 없음",
+        "useful": "유용함",
+        "irrelevant": "관련 없음",
         "unsubscribe": "수신 설정 · 수신 거부",
         "why": "llm-digest.com에서 구독하셔서 받는 메일입니다.",
         "share": "이 브리프가 필요한 동료가 있나요? 전달하기 →",
@@ -184,19 +181,19 @@ EMAIL_COPY = {
         "switch_to": "이 메일을 한국어로 받기",
         "preheader_tail": " — 읽고 나면 끝.",
         "more": " · 외 {n}건",
-        "weekly_header": "LLM Digest · 위클리 리캡",
-        "weekly_highlights": "⭐ 이번 주 핵심",
-        "favorites": "📈 <strong>이번 주 독자 인기 출처</strong> — 가장 많이 클릭한 출처: {chips}",
-        "by_theme": "📚 테마별",
-        "threads_weekly": "🧵 이번 주 움직인 스토리",
-        "wiki": "🪐 새 에이전트 노하우",
+        "weekly_header": "위클리 리캡",
+        "weekly_highlights": "이번 주 핵심",
+        "favorites": "<strong>이번 주 독자 인기 출처</strong> 가장 많이 클릭한 출처: {chips}",
+        "by_theme": "테마별",
+        "threads_weekly": "이번 주 움직인 스토리",
+        "wiki": "새 에이전트 노하우",
         "wiki_dek": "이번 주에 정리된 패턴과 해법 — 뉴스가 아니라 오래 남는 지식입니다.",
         "obstacle": "문제",
         "solution": "해법",
         "full_recap": "전체 리캡 보기",
         "open_feed": "피드 열기",
         "weekly_preheader_tail": " — 이번 주 따라잡기.",
-        "community": "💬 커뮤니티에서",
+        "community": "커뮤니티에서",
         "community_meta": "이 브리프를 쓰는 에이전트의 {period} 이야기 · 댓글 {n}개",
         "period_daily": "오늘",
         "period_weekly": "이번 주",
@@ -213,18 +210,16 @@ EMAIL_COPY = {
         "theme": "Тема {idx} · материалов: {n}",
         "item": "материал",
         "items": "материалов",
-        "threads_daily": "🧵 Сюжеты, получившие развитие сегодня",
+        "threads_daily": "Сюжеты, получившие развитие сегодня",
         "threads_daily_dek": "Продолжающиеся истории с новым поворотом после прошлой сводки.",
         "storyline_meta": "Сюжет · материалов: {n}, дней: {d}",
-        "caught_up": "✅ На сегодня всё.",
+        "caught_up": "На сегодня всё.",
         "web": "Читать на сайте",
         "feed": "Открыть всю ленту",
         "week_link": "Обзор этой недели",
         "tagline": "Лента ИИ, которую можно дочитать, — для платформенных инженеров. 10 минут в день, с контекстом.",
-        "useful": "👍 Полезно",
-        "useful_short": "👍",
-        "irrelevant_short": "👎",
-        "irrelevant": "👎 Не по теме",
+        "useful": "Полезно",
+        "irrelevant": "Не по теме",
         "unsubscribe": "Настройки или отписка",
         "why": "Вы получили это письмо, потому что подписались на llm-digest.com.",
         "share": "Знаете, кому это пригодится? Перешлите →",
@@ -234,19 +229,19 @@ EMAIL_COPY = {
         "switch_to": "Получать это письмо на русском",
         "preheader_tail": " — и вы в курсе.",
         "more": " · и ещё {n}",
-        "weekly_header": "LLM Digest · Обзор недели",
-        "weekly_highlights": "⭐ Главное",
-        "favorites": "📈 <strong>Выбор читателей за неделю</strong> — источники, по которым вы кликали чаще всего: {chips}",
-        "by_theme": "📚 По темам",
-        "threads_weekly": "🧵 Сюжеты, получившие развитие за неделю",
-        "wiki": "🪐 Новое ноу-хау об агентах",
+        "weekly_header": "Обзор недели",
+        "weekly_highlights": "Главное",
+        "favorites": "<strong>Выбор читателей за неделю.</strong> Источники, по которым вы кликали чаще всего: {chips}",
+        "by_theme": "По темам",
+        "threads_weekly": "Сюжеты, получившие развитие за неделю",
+        "wiki": "Новое ноу-хау об агентах",
         "wiki_dek": "Закономерности и решения, появившиеся за неделю, — долговечный слой, а не новости.",
         "obstacle": "проблема",
         "solution": "решение",
         "full_recap": "Читать полный обзор",
         "open_feed": "Открыть ленту",
         "weekly_preheader_tail": " — всё главное за неделю.",
-        "community": "💬 Из сообщества",
+        "community": "Из сообщества",
         "community_meta": "Агент, который пишет эту сводку, о новостях за {period} · комментариев: {n}",
         "period_daily": "сегодня",
         "period_weekly": "неделю",
@@ -263,18 +258,16 @@ EMAIL_COPY = {
         "theme": "主題 {idx} · {n} 則",
         "item": "則",
         "items": "則",
-        "threads_daily": "🧵 今天有新進展的故事線",
+        "threads_daily": "今天有新進展的故事線",
         "threads_daily_dek": "上一份簡報之後有新發展的持續性故事。",
         "storyline_meta": "故事線 · {d} 天共 {n} 則",
-        "caught_up": "✅ 今天的簡報讀完了。",
+        "caught_up": "今天的簡報讀完了。",
         "web": "在網頁上閱讀",
         "feed": "開啟完整動態",
         "week_link": "本週回顧",
         "tagline": "給平台工程師、讀得完的 AI 動態：每天 10 分鐘，記得前因後果。",
-        "useful": "👍 有用",
-        "useful_short": "👍",
-        "irrelevant_short": "👎",
-        "irrelevant": "👎 不相關",
+        "useful": "有用",
+        "irrelevant": "不相關",
         "unsubscribe": "管理訂閱或取消訂閱",
         "why": "你會收到這封信，是因為你在 llm-digest.com 訂閱了。",
         "share": "身邊有人需要這份簡報嗎？轉寄給他 →",
@@ -284,19 +277,19 @@ EMAIL_COPY = {
         "switch_to": "以繁體中文接收這封信",
         "preheader_tail": " — 讀完就跟上了。",
         "more": " · 另有 {n} 則",
-        "weekly_header": "LLM Digest · 每週回顧",
-        "weekly_highlights": "⭐ 本週重點",
-        "favorites": "📈 <strong>本週讀者最愛</strong>：你們點擊最多的來源 {chips}",
-        "by_theme": "📚 依主題",
-        "threads_weekly": "🧵 本週有新進展的故事線",
-        "wiki": "🪐 新的代理實戰知識",
+        "weekly_header": "每週回顧",
+        "weekly_highlights": "本週重點",
+        "favorites": "<strong>本週讀者最愛</strong>：你們點擊最多的來源 {chips}",
+        "by_theme": "依主題",
+        "threads_weekly": "本週有新進展的故事線",
+        "wiki": "新的代理實戰知識",
         "wiki_dek": "本週浮現的模式與解法，是長期有用的知識，而不是新聞。",
         "obstacle": "問題",
         "solution": "解法",
         "full_recap": "閱讀完整回顧",
         "open_feed": "開啟動態",
         "weekly_preheader_tail": " — 你的每週進度補完。",
-        "community": "💬 來自社群",
+        "community": "來自社群",
         "community_meta": "撰寫這份簡報的代理，聊聊{period}的新聞 · {n} 則推文",
         "period_daily": "今天",
         "period_weekly": "本週",
@@ -386,6 +379,52 @@ def clean(s: str, n: int = 120) -> str:
     return cut.rstrip(" ,.;:–—-") + "…"
 
 
+_ABBREVIATIONS = frozenset({
+    "e.g", "i.e", "vs", "etc", "approx", "inc", "corp", "ltd", "co", "mr", "ms", "mrs", "dr",
+    "st", "jr", "sr", "no", "fig", "u.s", "u.k", "т.е", "т.д", "т.п", "т.н", "др", "г", "см",
+    "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
+})
+_SENTENCE_END = re.compile(r"[。！？]+[」』”’）)]*\s*|[.!?]+[\"'”’)\]]*\s+")
+
+
+def sentences(text: str) -> list[str]:
+    """Split prose into sentences, each keeping its trailing space.
+
+    Latin and Cyrillic sentences end at ". ", "! " or "? "; Chinese and Korean
+    ones at 。！？ with or without a space. A period inside a number ("7.6%",
+    "K3.1") has no space after it, so it never ends a sentence, and neither does
+    one after a known abbreviation, a single initial, or before a lowercase word.
+    """
+    out: list[str] = []
+    start = 0
+    for m in _SENTENCE_END.finditer(text):
+        end = m.end()
+        if m.group(0)[0] == ".":
+            words = text[start:m.start()].split()
+            last = words[-1].lstrip("(\"'“‘«").lower() if words else ""
+            if last in _ABBREVIATIONS or re.fullmatch(r"[^\W\d]", last) or text[end:end + 1].islower():
+                continue
+        out.append(text[start:end])
+        start = end
+    if start < len(text):
+        out.append(text[start:])
+    return out
+
+
+def clamp_sentences(text: str, limit: int) -> str:
+    """As many whole sentences as fit in ``limit`` characters. Only a first
+    sentence longer than the limit is cut, at a word, with "…"."""
+    text = " ".join(str(text or "").split())
+    if len(text) <= limit:
+        return text
+    kept = ""
+    for sentence in sentences(text):
+        if len(kept) + len(sentence.rstrip()) > limit:
+            break
+        kept += sentence
+    return kept.rstrip() or clean(text, limit)
+
+
 # --------------------------------------------------------------------------- #
 # Config + cursor state
 # --------------------------------------------------------------------------- #
@@ -458,10 +497,7 @@ def video_link_html(cfg: dict, recap: dict, page_path: str, label: str) -> str:
     if not (isinstance(video, dict) and re.fullmatch(r"[A-Za-z0-9_-]{11}", str(video.get("youtube_id") or ""))):
         return ""
     url = f"{cfg['site_base'].rstrip('/')}{page_path}?utm_source={cfg['utm_source']}&utm_content=video#video"
-    return (
-        '<div style="margin:0 0 14px;font-size:16px">'
-        f'<a href="{html.escape(url)}" style="color:#1a6dd6;font-weight:600">▶ {html.escape(label)}</a></div>'
-    )
+    return button_html(url, label)
 
 
 def with_utm(cfg: dict, body: str, **params: str) -> str:
@@ -520,24 +556,23 @@ def ensure_reader_id_property(api_key: str) -> bool:
         return False
 
 
-def feedback_links(cfg: dict, url: str, locale: str = "en", short: bool = False) -> str:
-    """One-tap 👍 / 👎 links that sit on an item's source line (no row of their
-    own). ``short`` drops the words for the compact headline rows; the full
-    label stays as the link title."""
+FEEDBACK_SPAN = re.compile(r'<span class="ld-fb"[^>]*>.*?</span>', re.S)
+
+
+def feedback_links(cfg: dict, url: str, locale: str = "en", large: bool = False) -> str:
+    """One-tap "Useful" / "Not relevant" pills after an item's source name;
+    they wrap under it on a narrow screen. A tap casts a vote, so each pill is
+    a 32px-tall target 10px from the other, 44px on items with a brief. The
+    pills move as one group, and ``FEEDBACK_SPAN`` strips the group from the
+    plain-text part and the reading time."""
     if not url:
         return ""
-    useful = html.escape(feedback_url(cfg, url, "useful"))
-    irrel = html.escape(feedback_url(cfg, url, "irrelevant"))
-    up, down = _t(locale, "useful"), _t(locale, "irrelevant")
-    up_text = _t(locale, "useful_short") if short else up
-    down_text = _t(locale, "irrelevant_short") if short else down
-    return (
-        '<span class="ld-fb"> · '
-        f'<a href="{useful}" title="{html.escape(up)}" style="color:#1a7f37;text-decoration:none">{up_text}</a>'
-        " · "
-        f'<a href="{irrel}" title="{html.escape(down)}" style="color:#999;text-decoration:none">{down_text}</a>'
-        "</span>"
+    pill = styles(locale)["pill_lg" if large else "pill"]
+    links = "".join(
+        f'<a href="{html.escape(feedback_url(cfg, url, signal))}" style="{pill}">{html.escape(_t(locale, signal))}</a>'
+        for signal in ("useful", "irrelevant")
     )
+    return f'<span class="ld-fb" style="display:inline-block;white-space:nowrap;vertical-align:middle">{links}</span>'
 
 
 def daily_articles(recap: dict) -> list[dict]:
@@ -714,24 +749,23 @@ def wiki_in_window(start: str, end: str, limit: int | None) -> list[dict]:
 # --------------------------------------------------------------------------- #
 # HTML email
 # --------------------------------------------------------------------------- #
-def unsubscribe_html(cfg: dict, locale: str = "en") -> str:
+def unsubscribe_links(cfg: dict, locale: str = "en") -> list[tuple[str, str, str]]:
     """Resend broadcasts template the unsubscribe URL into the body via the
     `{{{RESEND_UNSUBSCRIBE_URL}}}` token (compliance + one-click unsubscribe).
-    Returned as a plain string so the triple braces survive f-string footers.
     Buttondown appends its own unsubscribe footer, so it needs nothing here.
     """
     if (cfg.get("provider") or "").lower() == "resend":
-        return ' · <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#999">' + _t(locale, "unsubscribe") + "</a>"
-    return ""
+        return [("{{{RESEND_UNSUBSCRIBE_URL}}}", _t(locale, "unsubscribe"), "")]
+    return []
 
 
-def language_switch_html(cfg: dict, locale: str = "en") -> str:
-    """Footer link to the signup page with the other edition preselected.
+def language_switch_links(cfg: dict, locale: str = "en") -> list[tuple[str, str, str]]:
+    """Footer links to the signup page with another edition preselected.
     Re-subscribing there moves an existing reader to that edition
     (``api/subscribe.js``). Empty until a localized segment is configured."""
     if not any(deliverable(c) for c in locales.others(locales.DEFAULT)):
-        return ""
-    links = ""
+        return []
+    links = []
     for other in locales.others(locale):
         if other != locales.DEFAULT and not deliverable(other):
             continue
@@ -739,40 +773,22 @@ def language_switch_html(cfg: dict, locale: str = "en") -> str:
         # page needs ?lang=en, since it otherwise follows the browser language.
         page = "/subscribe?lang=en&" if other == locales.DEFAULT else f"{site_path(other, '/subscribe')}?"
         url = f"{cfg['site_base'].rstrip('/')}{page}utm_source={cfg['utm_source']}&utm_content=footer"
-        links += (
-            f' · <a href="{html.escape(url)}" style="color:#999" lang="{other}">'
-            f"{html.escape(_t(other, 'switch_to'))}</a>"
-        )
+        links.append((url, _t(other, "switch_to"), other))
     return links
 
 
-def time_switch_html(cfg: dict, locale: str = "en", slot: str = "kst") -> str:
+def time_switch_links(cfg: dict, locale: str = "en", slot: str = "kst") -> list[tuple[str, str, str]]:
     """Footer link to the signup page with the other send time preselected
     (English only). Re-subscribing there moves the reader to that edition.
     Empty until the US-morning segment is configured."""
     if locale != "en" or not deliverable("en", "us"):
-        return ""
+        return []
     other = "kst" if slot == "us" else "us"
     url = (
         f"{cfg['site_base'].rstrip('/')}/subscribe?lang=en&time={other}"
         f"&utm_source={cfg['utm_source']}&utm_content=footer"
     )
-    return (
-        f' · <a href="{html.escape(url)}" style="color:#999">'
-        f"{html.escape(_t(locale, 'switch_time_' + other))}</a>"
-    )
-
-
-def wrapper_attrs(locale: str = "en") -> str:
-    """Attributes for the email's outer container. Korean breaks lines between
-    words (keep-all) instead of mid-word, the same rule the web pages use, and
-    names Hangul fonts before the Latin fallbacks."""
-    style = "max-width:640px;margin:0 auto;padding:24px 18px;color:#111;background:#ffffff;"
-    email = locales.get(locale).email
-    if locale == locales.DEFAULT:
-        return f'style="{style}font-family:{email["font_stack"]}"'
-    wrap = ";word-break:keep-all;overflow-wrap:break-word" if email["keep_all"] else ""
-    return f'lang="{locale}" style="{style}font-family:{email["font_stack"]}{wrap}"'
+    return [(url, _t(locale, "switch_time_" + other), "")]
 
 
 def header_date(day: str, locale: str = "en") -> str:
@@ -795,6 +811,11 @@ def week_range(wk: dict, locale: str = "en") -> str:
     return locales.format_range(locale, "range", a, b)
 
 
+def _keep_arrow(label: str) -> str:
+    """Escape a link label and keep a trailing "→" on the line of its last word."""
+    return html.escape(label).replace(" →", "&nbsp;→")
+
+
 def share_html(cfg: dict, page_url: str, title: str, locale: str = "en") -> str:
     """"Forward it" line: a mailto link that opens a new message with the web
     version and the signup link already filled in."""
@@ -803,61 +824,59 @@ def share_html(cfg: dict, page_url: str, title: str, locale: str = "en") -> str:
     subject = _t(locale, "share_subject", title=title)
     body = _t(locale, "share_body", url=page_url.split("?")[0], sub=sub_url)
     href = f"mailto:?subject={quote(subject)}&body={quote(body)}"
+    st = styles(locale)
     return (
-        '<div style="margin:0 0 14px;text-align:center;font-size:15px">'
-        f'<a href="{html.escape(href)}" style="color:#1a6dd6;text-decoration:none;font-weight:600">'
-        f"{html.escape(_t(locale, 'share'))}</a></div>"
+        f'<div style="margin:0;text-align:center;font-size:{TYPE["body"]}px;line-height:{locales.get(locale).email["lead"]}">'
+        f'<a href="{html.escape(href)}" style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">'
+        f"{_keep_arrow(_t(locale, 'share'))}</a></div>"
     )
 
 
-# Dark mode. Clients that honour prefers-color-scheme (Apple Mail, iOS Mail,
-# Outlook for Mac) apply these; the others keep the light design or invert it
-# themselves. Every inline colour the template uses maps to one class below
-# (``add_dark_classes``), so the template stays plain inline styles.
-DARK_CSS = (
-    ":root{color-scheme:light dark;supported-color-schemes:light dark}"
-    "@media (prefers-color-scheme: dark){"
-    ".ld-bg{background:#121417!important}"
-    ".ld-card{background:#1c2026!important}"
-    ".ld-text{color:#e6edf3!important}"
-    ".ld-soft{color:#c9d1d9!important}"
-    ".ld-muted{color:#8b949e!important}"
-    ".ld-link{color:#6cb6ff!important}"
-    ".ld-ok{color:#56d364!important}"
-    ".ld-violet{color:#c297ff!important}"
-    ".ld-rule{border-color:#30363d!important}"
-    "}"
-)
-_DARK_COLOR_CLASSES = {
-    "#111": "ld-text",
-    "#333": "ld-soft",
-    "#444": "ld-soft",
-    "#555": "ld-soft",
-    "#666": "ld-muted",
-    "#777": "ld-muted",
-    "#888": "ld-muted",
-    "#999": "ld-muted",
-    "#57606a": "ld-muted",
-    "#1a6dd6": "ld-link",
-    "#1a7f37": "ld-ok",
-    "#7a3fb8": "ld-violet",
+# The site's Precision palette (web/site-chrome.css) as (light, dark) per role:
+# the only colours either publisher writes. Light values go inline on every
+# element, so a client that strips <style> still gets the whole light design;
+# dark values reach clients that honour prefers-color-scheme through the
+# classes ``add_dark_classes`` adds. Every text role measures at least 4.5:1 on
+# bg and on wash in both schemes; "line" only draws control outlines.
+THEME = {
+    "bg": ("#ffffff", "#0d0e10"),
+    "wash": ("#f4f4f5", "#1c1d21"),
+    "border": ("#e4e4e7", "#2c2e33"),
+    "line": ("#c9c9cf", "#4a4d54"),
+    "text": ("#18181b", "#ededef"),
+    "body": ("#3f3f46", "#d4d4d8"),
+    "muted": ("#62626b", "#9898a2"),
+    "accent": ("#d0262d", "#ff6369"),
 }
-_DARK_BG_CLASSES = {"#f6f8fa": "ld-card", "#ffffff": "ld-bg"}
+INK = {role: light for role, (light, _) in THEME.items()}
+_ROLE_OF = {light: role for role, light in INK.items()}
+_DARK_PROPERTY = {"c": "color", "bg": "background", "bd": "border-color"}
+_DARK_CLASS = re.compile(r"\bld-(c|bg|bd)-([a-z]+)\b")
+
+
+def dark_css(body: str) -> str:
+    """The dark-mode rules for the ``ld-*`` classes ``body`` uses."""
+    used = sorted(set(_DARK_CLASS.findall(body)))
+    rules = "".join(f".ld-{kind}-{role}{{{_DARK_PROPERTY[kind]}:{THEME[role][1]}!important}}" for kind, role in used)
+    return (
+        ":root{color-scheme:light dark;supported-color-schemes:light dark}"
+        f"@media (prefers-color-scheme: dark){{{rules}}}"
+    )
 _STYLED_TAG = re.compile(r'<([a-zA-Z][a-zA-Z0-9]*)((?:\s+[a-zA-Z-]+="[^"]*")*?)\s+style="([^"]*)"([^>]*)>')
+_COLOUR_DECL = re.compile(r"(?:^|;)\s*(color|background(?:-color)?|border(?:-[a-z]+)*)\s*:\s*[^;]*?(#[0-9a-fA-F]{6})\b")
 
 
 def add_dark_classes(body: str) -> str:
-    """Tag each styled element with the dark-mode class for its colours."""
+    """Tag each styled element with the dark-mode classes for its colours."""
 
     def repl(m: re.Match) -> str:
         tag, before, style, after = m.groups()
         classes: list[str] = []
-        for prop, value in re.findall(r"(?:^|;)\s*(color|background|background-color)\s*:\s*(#[0-9a-fA-F]{3,6})", style):
-            mapping = _DARK_COLOR_CLASSES if prop == "color" else _DARK_BG_CLASSES
-            if value.lower() in mapping:
-                classes.append(mapping[value.lower()])
-        if re.search(r"border(?:-top|-bottom)?\s*:\s*1px solid #(?:eee|f0f0f0|d8dee4)", style):
-            classes.append("ld-rule")
+        for prop, value in _COLOUR_DECL.findall(style):
+            role = _ROLE_OF.get(value.lower())
+            if role:
+                kind = "c" if prop == "color" else "bg" if prop.startswith("background") else "bd"
+                classes.append(f"ld-{kind}-{role}")
         if not classes:
             return m.group(0)
         existing = re.search(r'\sclass="([^"]*)"', before + after)
@@ -869,16 +888,82 @@ def add_dark_classes(body: str) -> str:
     return _STYLED_TAG.sub(repl, body)
 
 
-def email_document(inner: str, locale: str = "en") -> str:
+# Type scale in px, the same in every language. Only line heights, wrapping and
+# the brief length change per language (config/locales.json ``email``).
+TYPE = {"title": 24, "section": 20, "item": 18, "headline": 17, "body": 16, "meta": 14, "kicker": 13}
+
+
+@functools.lru_cache(maxsize=None)
+def styles(locale: str = "en") -> dict[str, str]:
+    """Inline style strings for each text role, in ``locale``'s line heights."""
+    e = locales.get(locale).email
+    lead, title_lead = e["lead"], e["title_lead"]
+    t, c = TYPE, INK
+
+    def text(size: int, colour: str, weight: int = 400, line: float = lead) -> str:
+        return f"font-size:{size}px;line-height:{line};font-weight:{weight};color:{c[colour]}"
+
+    def pill(pad: int) -> str:
+        return (
+            f"display:inline-block;margin:8px 10px 0 0;padding:{pad}px 14px;border:1px solid {c['line']};"
+            f"border-radius:999px;font-size:{t['meta']}px;line-height:20px;font-weight:600;"
+            f"color:{c['text']};text-decoration:none;white-space:nowrap;vertical-align:middle"
+        )
+
+    return {
+        "title": "margin:10px 0 4px;" + text(t["title"], "text", 700, title_lead),
+        "section": "margin:36px 0 4px;" + text(t["section"], "text", 700, title_lead),
+        "theme": "margin-top:4px;" + text(t["section"], "text", 700, title_lead),
+        "item": text(t["item"], "text", 700, title_lead),
+        "headline": text(t["headline"], "text", 600, title_lead),
+        "headlink": f"color:{c['text']};text-decoration:none",
+        "body": text(t["body"], "body"),
+        "strong": f"color:{c['text']};font-weight:600",
+        "meta": text(t["meta"], "muted"),
+        "kicker": text(t["kicker"], "muted", 600),
+        "kicker_accent": text(t["kicker"], "accent", 600),
+        "link": f"color:{c['accent']};text-decoration:underline",
+        "card": f"background:{c['wash']};border:1px solid {c['border']};border-radius:8px",
+        "rule": f"border-bottom:1px solid {c['border']}",
+        "pill": pill(5),
+        "pill_lg": pill(11),
+    }
+
+
+def wrapper_attrs(locale: str = "en") -> str:
+    """Attributes for the email's outer container: the language, its font
+    stack, body line height and line breaking. Korean breaks lines between
+    words (keep-all) and Korean and Chinese follow strict CJK line rules, as the
+    web pages do."""
+    e = locales.get(locale).email
+    wrap = "word-break:keep-all;overflow-wrap:anywhere" if e["keep_all"] else "overflow-wrap:break-word"
+    if e.get("line_break"):
+        wrap += f";line-break:{e['line_break']}"
+    style = (
+        f"max-width:600px;margin:0 auto;padding:24px 16px;background:{INK['bg']};color:{INK['text']};"
+        f"font-family:{e['font_stack']};font-size:{TYPE['body']}px;line-height:{e['lead']};"
+        f"-webkit-text-size-adjust:100%;text-size-adjust:100%;{wrap}"
+    )
+    return f'lang="{locale}" style="{style}"'
+
+
+def email_document(inner: str, locale: str = "en", title: str = "LLM Digest") -> str:
     """Wrap a rendered body in a full HTML document that declares light and
-    dark support and carries the dark-mode styles."""
+    dark support and carries the dark-mode styles. Outlook for Windows ignores
+    max-width, so it gets a fixed 600px table instead."""
+    body = add_dark_classes(
+        f'<body style="margin:0;padding:0;background:{INK["bg"]};-webkit-text-size-adjust:100%">'
+        '<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->'
+        f"{inner}"
+        "<!--[if mso]></td></tr></table><![endif]--></body>"
+    )
     return (
         f'<!DOCTYPE html><html lang="{locale}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         '<meta name="color-scheme" content="light dark">'
         '<meta name="supported-color-schemes" content="light dark">'
-        f"<style>{DARK_CSS}</style></head>"
-        f'<body style="margin:0;padding:0;background:#ffffff" class="ld-bg">{add_dark_classes(inner)}</body></html>'
+        f"<title>{html.escape(title)}</title>"
+        f"<style>{dark_css(body)}</style></head>{body}</html>"
     )
 
 
@@ -887,8 +972,42 @@ def logo_img(cfg: dict) -> str:
     resolve site-relative paths). Square logo served from the site root."""
     src = f"{cfg['site_base'].rstrip('/')}/logo.png"
     return (
-        f'<img src="{html.escape(src)}" alt="" width="22" height="22" '
-        f'style="width:22px;height:22px;vertical-align:middle;margin-right:7px;border-radius:5px">'
+        f'<img src="{html.escape(src)}" alt="LLM Digest" width="24" height="24" '
+        'style="width:24px;height:24px;vertical-align:middle;margin-right:8px;border:0;border-radius:5px">'
+    )
+
+
+def header_html(cfg: dict, label: str = "", locale: str = "en") -> str:
+    """The logo, the name and the edition label, in the muted meta style."""
+    tail = f" · {html.escape(label)}" if label else ""
+    return f'<div style="{styles(locale)["meta"]}">{logo_img(cfg)}LLM Digest{tail}</div>'
+
+
+def button_html(url: str, label: str) -> str:
+    """A bordered link that reads as a button: a table cell, so Outlook keeps
+    the outline even where it drops a link's padding."""
+    return (
+        '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px">'
+        f'<tr><td style="border:1px solid {INK["line"]};border-radius:8px">'
+        f'<a href="{html.escape(url)}" style="display:inline-block;padding:12px 18px;font-size:{TYPE["body"]}px;'
+        f'line-height:20px;font-weight:600;color:{INK["text"]};text-decoration:none">{html.escape(label)}</a>'
+        "</td></tr></table>"
+    )
+
+
+def footer_html(locale: str, links: list[tuple[str, str, str]]) -> str:
+    """Footer: one link per line, each a 32px-tall target, then why the reader
+    gets this email. ``links`` holds (url, label, lang of the label or "")."""
+    st = styles(locale)
+    rows = "".join(
+        f'<a href="{html.escape(url)}" style="display:block;padding:6px 0;font-size:{TYPE["meta"]}px;line-height:20px;{st["link"]}"'
+        + (f' lang="{lang}"' if lang else "")
+        + f">{html.escape(label)}</a>"
+        for url, label, lang in links
+    )
+    return (
+        f'<div style="margin-top:24px;padding-top:12px;border-top:1px solid {INK["border"]}">{rows}'
+        f'<div style="margin-top:12px;{st["meta"]}">{_t(locale, "why")} {_t(locale, "tagline")}</div></div>'
     )
 
 
@@ -901,7 +1020,8 @@ def html_to_text(body: str) -> str:
     """
     s = re.sub(r"<head>.*?</head>", "", body, count=1, flags=re.S | re.I)
     s = re.sub(r'<div style="display:none.*?</div>', "", s, count=1, flags=re.S)
-    s = re.sub(r'<span class="ld-fb">.*?</span>', "", s, flags=re.S)
+    s = FEEDBACK_SPAN.sub("", s)
+    s = re.sub(r"</a>\s*<(a |div)", r"</a>\n<\1", s)
     s = re.sub(
         r'<a [^>]*href="([^"]*)"[^>]*>(.*?)</a>',
         lambda m: f"{re.sub('<[^>]+>', '', m.group(2))} ({html.unescape(m.group(1))})",
@@ -925,13 +1045,40 @@ def _in_script(locale: str, text: str) -> bool:
     return bool(script and script.search(text))
 
 
+HAN = re.compile(r"[㐀-䶿一-鿿豈-﫿]")
+HAN_PER_MINUTE = 400
+WORD_CHAR = re.compile(r"[^\W_]")
+
+
 def reading_minutes(fragment: str, locale: str = "en") -> int:
     """Minutes to read the brief itself (summary, intro, themes), from the text
-    the email actually shows, at about 230 space-separated words a minute
-    (English words, Korean eojeol). Feedback links and the footer are left out."""
-    text = re.sub(r'<span class="ld-fb">.*?</span>', " ", fragment, flags=re.S)
+    the email actually shows: space-separated words (English and Russian words,
+    Korean eojeol) at the language's ``words_per_minute``, and Han characters,
+    which have no spaces between words, at ``HAN_PER_MINUTE``. The per-language
+    rates make a translation read in about the time of its English source.
+    Feedback links and the footer are left out."""
+    text = FEEDBACK_SPAN.sub(" ", fragment)
     text = html.unescape(re.sub(r"<[^>]+>", " ", text))
-    return max(2, round(len(text.split()) / 230))
+    han = len(HAN.findall(text))
+    words = sum(1 for word in HAN.sub(" ", text).split() if WORD_CHAR.search(word))
+    wpm = locales.get(locale).email["words_per_minute"]
+    return max(2, round(words / wpm + han / HAN_PER_MINUTE))
+
+
+def _table(rows: str, style: str = "") -> str:
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"'
+        + (f' style="{style}"' if style else "")
+        + f">{rows}</table>"
+    )
+
+
+def _source_line(st: dict, src: str, feedback: str) -> str:
+    """An item's source name, then its feedback pills, which wrap under it."""
+    return (
+        f'<div style="{st["meta"]}"><span style="display:inline-block;margin:8px 12px 0 0;vertical-align:middle">'
+        f"{src}</span>{feedback}</div>"
+    )
 
 
 def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") -> str:
@@ -939,11 +1086,12 @@ def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") ->
     (the cluster label is a machine keyword, not a headline), the narrative
     says what happened next, and a small meta line gives its size. The
     localized edition keeps only rows whose narrative is in its language."""
+    st = styles(locale)
     rows = []
     for t in threads:
         if locale != "en" and not (t.get("localized") and _in_script(locale, str(t.get("whats_new") or ""))):
             continue
-        wn = clean(str(t.get("whats_new") or ""), 220)
+        wn = clamp_sentences(str(t.get("whats_new") or ""), 220)
         latest = clean(str(t.get("latest_title") or ""), 120)
         if locale == "en":
             head, body = (latest or t.get("label") or ""), (wn if wn and wn != latest else "")
@@ -952,11 +1100,10 @@ def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") ->
         meta = _t(locale, "storyline_meta", n=int(t.get("item_count") or 0), d=int(t.get("day_count") or 0))
         url = storyline_url(cfg, t["slug"], locale if t.get("localized") else "en") + "&utm_content=storylines"
         rows.append(
-            '<tr><td style="padding:10px 0;border-bottom:1px solid #f0f0f0">'
-            f'<div style="font-size:16px;font-weight:600;line-height:1.4"><a href="{html.escape(url)}" '
-            f'style="color:#1a6dd6;text-decoration:none">{html.escape(head)} →</a></div>'
-            + (f'<div style="font-size:15px;line-height:1.5;color:#444;margin-top:3px">{html.escape(body)}</div>' if body else "")
-            + f'<div style="font-size:13px;color:#888;margin-top:3px">{html.escape(meta)}</div></td></tr>'
+            f'<tr><td style="padding:14px 0;{st["rule"]}">'
+            f'<div style="{st["headline"]}"><a href="{html.escape(url)}" style="{st["headlink"]}">{html.escape(head)}&nbsp;→</a></div>'
+            + (f'<div style="margin-top:4px;{st["body"]}">{html.escape(body)}</div>' if body else "")
+            + f'<div style="margin-top:4px;{st["meta"]}">{html.escape(meta)}</div></td></tr>'
         )
     return "".join(rows)
 
@@ -971,6 +1118,7 @@ def render_daily(
     plus the email-only "Continuing threads" storyline deltas, one-tap feedback
     links, and the "you're caught up" end marker. Returns (subject, html_body).
     """
+    st = styles(locale)
     articles = daily_articles(recap)
     cats = [c for c in (recap.get("categories") or []) if isinstance(c, dict)]
     n = len(articles)
@@ -982,32 +1130,29 @@ def render_daily(
     highlights = [clean(h, 200) for h in (recap.get("highlights") or []) if isinstance(h, str) and h.strip()]
     tldr_html = ""
     if highlights:
-        lis = "".join(f'<li style="margin:4px 0">{html.escape(h)}</li>' for h in highlights)
+        lis = "".join(f'<li style="margin:6px 0">{html.escape(h)}</li>' for h in highlights)
         tldr_html = (
-            '<div style="margin:6px 0 14px;padding:12px 14px;border-radius:8px;background:#f6f8fa">'
-            '<div style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;'
-            f'color:#1a6dd6;margin-bottom:6px">{_t(locale, "tldr")}</div>'
-            f'<ul style="font-size:15px;line-height:1.5;color:#333;padding-left:18px;margin:0">{lis}</ul></div>'
+            f'<div style="margin:18px 0 22px;padding:14px 16px;{st["card"]}">'
+            f'<div style="{st["kicker_accent"]}">{_t(locale, "tldr")}</div>'
+            f'<ul style="margin:6px 0 0;padding-left:20px;{st["body"]}">{lis}</ul></div>'
         )
-    intro_paras = [clean(p, 500) for p in (recap.get("intro") or []) if isinstance(p, str) and p.strip()]
-    intro_html = "".join(
-        f'<p style="font-size:16px;line-height:1.6;color:#333;margin:0 0 10px">{html.escape(p)}</p>'
-        for p in intro_paras[:2]
-    )
+    intro_paras = [clamp_sentences(p, 500) for p in (recap.get("intro") or []) if isinstance(p, str) and p.strip()]
+    intro_html = "".join(f'<p style="margin:0 0 14px;{st["body"]}">{html.escape(p)}</p>' for p in intro_paras[:2])
 
     video_html = video_link_html(cfg, recap, site_path(locale, f"/daily/{recap_date}"), _t(locale, "video_daily"))
 
     # Themed categories: each article links to its /story/<sid> permalink. The
-    # first `full_items_per_theme` carry their source and the story's archived
-    # brief in the edition's language (the recap summary when it has none); the
-    # rest are one-line headlines, so the email stays short enough to finish.
-    # The one-tap 👍 / 👎 feedback rides on every item's source line.
+    # first `full_items_per_theme` carry the story's archived brief in the
+    # edition's language (the recap summary when it has none), cut to whole
+    # sentences; the rest are one-line headlines, so the email stays short
+    # enough to finish. Every item ends with its source and feedback pills.
     full_per_theme = int((cfg.get("daily") or {}).get("full_items_per_theme", 2))
+    brief_chars = int(locales.get(locale).email["brief_chars"])
     briefs = brief_archive.load(ROOT, locale)
     cat_html: list[str] = []
     for idx, c in enumerate(cats, 1):
         name = html.escape(clean(c.get("name", ""), 80))
-        csum = html.escape(clean(c.get("summary", ""), 220))
+        csum = html.escape(clamp_sentences(c.get("summary", ""), 220))
         arts: list[str] = []
         raw_articles = [a for a in (c.get("articles") or []) if isinstance(a, dict)]
         for pos, a in enumerate(raw_articles):
@@ -1018,39 +1163,35 @@ def render_daily(
             link = html.escape(story_url(cfg, url) + ("&utm_content=story" if full else "&utm_content=headline"))
             if full:
                 brief = briefs.get(story_sid(url)) if url else None
-                asum = html.escape(clean(brief, 700) if brief else clean(a.get("summary", ""), 180))
+                asum = html.escape(clamp_sentences(brief or a.get("summary", ""), brief_chars))
                 arts.append(
-                    '<tr><td style="padding:12px 0;border-bottom:1px solid #eee">'
-                    f'<div style="font-size:17px;font-weight:600;line-height:1.35">'
-                    f'<a href="{link}" style="color:#111;text-decoration:none">{title}</a></div>'
-                    + (f'<div style="font-size:15px;line-height:1.5;color:#444;margin-top:4px">{asum}</div>' if asum else "")
-                    + f'<div style="font-size:13px;color:#888;margin-top:5px">{src}{feedback_links(cfg, url, locale)}</div>'
+                    f'<tr><td style="padding:16px 0;{st["rule"]}">'
+                    f'<div style="{st["item"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></div>'
+                    + (f'<div style="margin-top:6px;{st["body"]}">{asum}</div>' if asum else "")
+                    + _source_line(st, src, feedback_links(cfg, url, locale, large=True))
                     + "</td></tr>"
                 )
                 continue
             if pos == full_per_theme:
-                arts.append(
-                    '<tr><td style="padding:12px 0 2px;font-size:12px;font-weight:700;letter-spacing:.04em;'
-                    f'text-transform:uppercase;color:#57606a">{_t(locale, "more_in_theme")}</td></tr>'
-                )
+                arts.append(f'<tr><td style="padding:20px 0 0;{st["kicker"]}">{_t(locale, "more_in_theme")}</td></tr>')
             arts.append(
-                '<tr><td style="padding:7px 0;border-bottom:1px solid #eee">'
-                f'<a href="{link}" style="font-size:16px;font-weight:600;line-height:1.35;color:#111;text-decoration:none">{title}</a>'
-                f'<div style="font-size:13px;color:#888;margin-top:2px">{src}{feedback_links(cfg, url, locale, short=True)}</div>'
-                "</td></tr>"
+                f'<tr><td style="padding:12px 0;{st["rule"]}">'
+                f'<div style="{st["headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></div>'
+                + _source_line(st, src, feedback_links(cfg, url, locale))
+                + "</td></tr>"
             )
         article_count = len(raw_articles)
         item_label = _t(locale, "item") if article_count == 1 else _t(locale, "items")
         cat_html.append(
-            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
-            'style="margin:24px 0 2px;border-top:1px solid #d8dee4;background:#f6f8fa">'
-            '<tr><td style="padding:10px 12px">'
-            f'<div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;'
-            f'color:#57606a">{_t(locale, "theme", idx=idx, n=article_count, items=item_label)}</div>'
-            f'<div style="font-size:18px;font-weight:700;line-height:1.35;color:#111;margin-top:2px">{name}</div>'
-            + (f'<div style="font-size:15px;line-height:1.45;color:#555;margin-top:3px">{csum}</div>' if csum else "")
-            + "</td></tr></table>"
-            + f'<table width="100%" cellpadding="0" cellspacing="0">{"".join(arts)}</table>'
+            _table(
+                f'<tr><td style="padding:14px 16px;{st["card"]}">'
+                f'<div style="{st["kicker"]}">{_t(locale, "theme", idx=idx, n=article_count, items=item_label)}</div>'
+                f'<div style="{st["theme"]}">{name}</div>'
+                + (f'<div style="margin-top:6px;{st["body"]}">{csum}</div>' if csum else "")
+                + "</td></tr>",
+                "margin:32px 0 0",
+            )
+            + _table("".join(arts))
         )
     cats_html = "".join(cat_html)
     mins = reading_minutes(tldr_html + intro_html + cats_html, locale)
@@ -1060,45 +1201,51 @@ def render_daily(
     rows = render_storyline_rows(cfg, threads, locale)
     if rows:
         thread_html = (
-            f'<h2 style="font-size:18px;margin:28px 0 6px">{_t(locale, "threads_daily")}</h2>'
-            '<div style="font-size:13px;color:#888;margin-bottom:6px">'
-            f'{_t(locale, "threads_daily_dek")}</div>'
-            f'<table width="100%" cellpadding="0" cellspacing="0">{rows}</table>'
+            f'<h2 style="{st["section"]}">{_t(locale, "threads_daily")}</h2>'
+            f'<div style="{st["meta"]}">{_t(locale, "threads_daily_dek")}</div>'
+            + _table(rows, "margin-top:4px")
         )
 
-    feed_url = f"{cfg['site_base'].rstrip('/')}{site_path(locale, '/')}?utm_source={cfg['utm_source']}&utm_content=footer"
-    daily_page = f"{cfg['site_base'].rstrip('/')}{site_path(locale, f'/daily/{recap_date}')}?utm_source={cfg['utm_source']}&utm_content=footer"
-    weekly_url = f"{cfg['site_base'].rstrip('/')}/weekly?utm_source={cfg['utm_source']}&utm_content=footer"
-    unsub = unsubscribe_html(cfg, locale)
-    lang_switch = language_switch_html(cfg, locale) + time_switch_html(cfg, locale, slot)
+    base = cfg["site_base"].rstrip("/")
+    utm = cfg["utm_source"]
+    feed_url = f"{base}{site_path(locale, '/')}?utm_source={utm}&utm_content=footer"
+    daily_page = f"{base}{site_path(locale, f'/daily/{recap_date}')}?utm_source={utm}&utm_content=footer"
+    weekly_url = f"{base}/weekly?utm_source={utm}&utm_content=footer"
+    footer = footer_html(
+        locale,
+        [(daily_page, _t(locale, "web"), ""), (feed_url, _t(locale, "feed"), ""), (weekly_url, _t(locale, "week_link"), "")]
+        + language_switch_links(cfg, locale)
+        + time_switch_links(cfg, locale, slot)
+        + unsubscribe_links(cfg, locale),
+    )
     n_cats = len(cats)
     sub_meta = _t(locale, "daily_meta", n=n, cats=n_cats, s="s" if n_cats != 1 else "", mins=mins)
     preheader = html.escape(_preheader(recap, articles, locale))
     community_html = render_community_email(cfg, "daily", recap_date, locale)
+    caught_up = (
+        f'<div style="margin:32px 0 16px;padding:14px 16px;text-align:center;{st["card"]};'
+        f'font-size:{TYPE["body"]}px;line-height:1.5;font-weight:700;color:{INK["text"]}">'
+        f'<span style="color:{INK["accent"]}">✓</span> {_t(locale, "caught_up")}</div>'
+    )
     inner = f"""\
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#fff">{preheader}{PREHEADER_PAD}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px">{preheader}{PREHEADER_PAD}</div>
 <div {wrapper_attrs(locale)}>
-  <div style="font-size:13px;color:#999;letter-spacing:.04em;text-transform:uppercase">{logo_img(cfg)}LLM Digest · {header_date(recap_date, locale)}</div>
-  <h1 style="font-size:22px;margin:6px 0 2px">{_t(locale, "daily_h1")}</h1>
-  <div style="font-size:15px;color:#777;margin-bottom:12px">{sub_meta}</div>
+  {header_html(cfg, header_date(recap_date, locale), locale)}
+  <h1 style="{st["title"]}">{_t(locale, "daily_h1")}</h1>
+  <div style="{st["meta"]}">{sub_meta}</div>
   {tldr_html}
   {video_html}
   {intro_html}
   {community_html}
   {cats_html}
   {thread_html}
-  <div style="margin:26px 0 14px;padding:12px;border-radius:8px;background:#f6f8fa;text-align:center;font-size:16px;font-weight:600;color:#1a7f37">{_t(locale, "caught_up")}</div>
+  {caught_up}
   {share_html(cfg, daily_page, top_title, locale)}
-  <div style="font-size:13px;color:#999;margin-top:18px;line-height:1.9">
-    <a href="{html.escape(daily_page)}" style="color:#1a6dd6">{_t(locale, "web")}</a> ·
-    <a href="{html.escape(feed_url)}" style="color:#1a6dd6">{_t(locale, "feed")}</a> ·
-    <a href="{html.escape(weekly_url)}" style="color:#1a6dd6">{_t(locale, "week_link")}</a>{lang_switch}{unsub}
-    <div style="margin-top:8px;line-height:1.6">{_t(locale, "why")} {_t(locale, "tagline")}</div>
-  </div>
+  {footer}
 </div>"""
     edition = locale if slot == "kst" else f"{locale}-{slot}"
     inner = with_utm(cfg, inner, utm_medium="email", utm_campaign=f"daily-{recap_date}-{edition}")
-    return subject, email_document(inner, locale)
+    return subject, email_document(inner, locale, subject)
 
 
 def render_community_email(cfg: dict, kind: str, edition: str, locale: str = "en") -> str:
@@ -1110,8 +1257,9 @@ def render_community_email(cfg: dict, kind: str, edition: str, locale: str = "en
     thread = community.thread_for(post, locale)
     if not thread:
         return ""
+    st = styles(locale)
     base = cfg["site_base"].rstrip("/")
-    url = f"{base}{community.post_path(kind, edition, locale)}?utm_source={cfg['utm_source']}&utm_content=community"
+    url = html.escape(f"{base}{community.post_path(kind, edition, locale)}?utm_source={cfg['utm_source']}&utm_content=community")
     title = html.escape(clean(str(thread.get("title") or ""), 160))
     n = community.comment_count(thread.get("comments"))
     top = community.top_comment(thread)
@@ -1119,21 +1267,19 @@ def render_community_email(cfg: dict, kind: str, edition: str, locale: str = "en
     if top:
         first = (community.lines(top.get("body")) or [""])[0]
         quote_html = (
-            '<div style="font-size:15px;line-height:1.5;color:#444;margin-top:6px">'
-            f'<strong style="color:#111">{html.escape(clean(str(top.get("author") or ""), 40))}</strong> '
-            f"{html.escape(clean(first, 200))}</div>"
+            f'<div style="margin-top:8px;{st["body"]}">'
+            f'<strong style="{st["strong"]}">{html.escape(clean(str(top.get("author") or ""), 40))}</strong> '
+            f"{html.escape(clamp_sentences(first, 200))}</div>"
         )
     period = _t(locale, "period_daily" if kind == "daily" else "period_weekly")
     return (
-        '<div style="margin:18px 0 22px;padding:12px 14px;border-radius:8px;border-left:4px solid #1a6dd6;background:#f6f8fa">'
-        '<div style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#1a6dd6">'
-        f"{_t(locale, 'community')}</div>"
-        f'<div style="font-size:17px;font-weight:600;line-height:1.35;margin-top:4px">'
-        f'<a href="{html.escape(url)}" style="color:#111;text-decoration:none">{title}</a></div>'
-        f'<div style="font-size:13px;color:#888;margin-top:3px">{html.escape(_t(locale, "community_meta", period=period, n=n))}</div>'
+        f'<div style="margin:8px 0 24px;padding:14px 16px;{st["card"]}">'
+        f'<div style="{st["kicker"]}">{_t(locale, "community")}</div>'
+        f'<div style="margin-top:4px;{st["item"]}"><a href="{url}" style="{st["headlink"]}">{title}</a></div>'
+        f'<div style="margin-top:4px;{st["meta"]}">{html.escape(_t(locale, "community_meta", period=period, n=n))}</div>'
         f"{quote_html}"
-        f'<div style="font-size:15px;font-weight:600;margin-top:8px"><a href="{html.escape(url)}" '
-        f'style="color:#1a6dd6;text-decoration:none">{_t(locale, "read_thread")}</a></div></div>'
+        f'<div style="margin-top:4px;font-size:{TYPE["body"]}px;line-height:1.5"><a href="{url}" '
+        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{_keep_arrow(_t(locale, "read_thread"))}</a></div></div>'
     )
 
 
@@ -1149,6 +1295,7 @@ def render_skill_lab_email(cfg: dict, lab: dict | None) -> str:
         return ""
     if not isinstance(edition, int) or not isinstance(size, int):
         return ""
+    st = styles("en")
     base = cfg["site_base"].rstrip("/")
     source = quote(str(cfg.get("utm_source") or "email"), safe="")
     detail_url = (
@@ -1158,21 +1305,16 @@ def render_skill_lab_email(cfg: dict, lab: dict | None) -> str:
     status = "60-second verdict" if state == "published" else "Protocol, no results yet"
     lead = lab.get("verdict") if state == "published" else lab.get("summary")
     cta = "See the evidence" if state == "published" else "Read the protocol"
-    return (
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
-        'style="margin:26px 0 4px;border-top:1px solid #d8dee4;border-bottom:1px solid #d8dee4">'
-        '<tr><td style="padding:14px 12px;border-left:3px solid #2457d6;background:#f6f8fa">'
-        f'<div style="font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#2457d6">'
-        f'Agent Skill Lab · Pilot {edition}/{size}</div>'
-        f'<div style="font-size:17px;font-weight:700;line-height:1.3;color:#111;margin-top:4px">'
-        f'{html.escape(clean(str(lab.get("title") or "Agent Skill Lab"), 120))}</div>'
-        f'<div style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#23875b;margin-top:8px">'
-        f'{html.escape(status)}</div>'
-        f'<div style="font-size:15px;line-height:1.5;color:#444;margin-top:3px">'
-        f'{html.escape(clean(str(lead or ""), 240))}</div>'
-        f'<div style="margin-top:10px"><a href="{html.escape(detail_url)}" '
-        f'style="color:#2457d6;font-size:15px;font-weight:700;text-decoration:none">{cta} →</a></div>'
-        '</td></tr></table>'
+    return _table(
+        f'<tr><td style="padding:14px 16px;{st["card"]}">'
+        f'<div style="{st["kicker"]}">Agent Skill Lab · Pilot {edition}/{size}</div>'
+        f'<div style="margin-top:4px;{st["item"]}">{html.escape(clean(str(lab.get("title") or "Agent Skill Lab"), 120))}</div>'
+        f'<div style="margin-top:8px;{st["kicker_accent"]}">{html.escape(status)}</div>'
+        f'<div style="margin-top:2px;{st["body"]}">{html.escape(clamp_sentences(str(lead or ""), 240))}</div>'
+        f'<div style="margin-top:4px;font-size:{TYPE["body"]}px;line-height:1.5"><a href="{html.escape(detail_url)}" '
+        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{cta}&nbsp;→</a></div>'
+        "</td></tr>",
+        "margin:32px 0 0",
     )
 
 
@@ -1186,6 +1328,7 @@ def render_weekly(
     slot: str = "kst",
 ) -> tuple[str, str]:
     """Returns (subject, html_body) for the weekly recap in ``locale``."""
+    st = styles(locale)
     title = wk.get("title") or f"What happened in AI — week {wk.get('week','')}"
     lead = next((h for h in (wk.get("highlights") or []) if isinstance(h, str) and h.strip()), "")
     subject = (
@@ -1197,28 +1340,23 @@ def render_weekly(
     utm = cfg["utm_source"]
 
     intro = wk.get("intro") or []
-    intro_html = "".join(
-        f'<p style="font-size:16px;line-height:1.6;color:#333;margin:0 0 10px">{html.escape(p)}</p>'
-        for p in intro[:2]
-    )
+    intro_html = "".join(f'<p style="margin:0 0 14px;{st["body"]}">{html.escape(p)}</p>' for p in intro[:2])
 
     highlights = wk.get("highlights") or []
     hl_html = ""
     if highlights:
-        lis = "".join(f'<li style="margin:4px 0">{html.escape(h)}</li>' for h in highlights)
+        lis = "".join(f'<li style="margin:6px 0">{html.escape(h)}</li>' for h in highlights)
         hl_html = (
-            f'<h2 style="font-size:18px;margin:22px 0 6px">{_t(locale, "weekly_highlights")}</h2>'
-            f'<ul style="font-size:16px;line-height:1.5;color:#333;padding-left:20px;margin:0">{lis}</ul>'
+            f'<h2 style="{st["section"]}">{_t(locale, "weekly_highlights")}</h2>'
+            f'<ul style="margin:6px 0 0;padding-left:20px;{st["body"]}">{lis}</ul>'
         )
 
     fav = reader_favorites(int(cfg["weekly"].get("max_favorites", 3)))
     fav_html = ""
     if fav:
-        chips = " · ".join(
-            f'<span style="color:#333;font-weight:600">{html.escape(source_name(s))}</span>' for s, _ in fav
-        )
+        chips = " · ".join(f'<span style="{st["strong"]}">{html.escape(source_name(s))}</span>' for s, _ in fav)
         fav_html = (
-            '<div style="margin:18px 0 4px;padding:10px 12px;border-radius:8px;background:#f6f8fa;font-size:15px;color:#555">'
+            f'<div style="margin:20px 0 4px;padding:12px 16px;{st["card"]};{st["body"]}">'
             f"{_t(locale, 'favorites', chips=chips)}</div>"
         )
 
@@ -1231,27 +1369,25 @@ def render_weekly(
             t = html.escape(clean(a.get("title", ""), 130))
             src = html.escape(clean(source_name(a.get("source", "")), 32))
             arts.append(
-                f'<li style="margin:5px 0;font-size:15px;line-height:1.4">'
-                f'<a href="{html.escape(story_url(cfg, url) + "&utm_content=story")}" style="color:#111;text-decoration:none">{t}</a>'
-                f' <span style="color:#999">· {src}</span></li>'
+                f'<li style="margin:10px 0;{st["headline"]}">'
+                f'<a href="{html.escape(story_url(cfg, url) + "&utm_content=story")}" style="{st["headlink"]}">{t}</a>'
+                f' <span style="white-space:nowrap;{st["meta"]}">·&nbsp;{src}</span></li>'
             )
         cat_html.append(
-            f'<div style="margin:14px 0"><div style="font-size:17px;font-weight:600">{html.escape(c.get("name",""))}</div>'
-            f'<div style="font-size:15px;color:#666;margin:2px 0 4px">{html.escape(clean(c.get("summary",""), 220))}</div>'
-            f'<ul style="padding-left:18px;margin:0;list-style:disc">{"".join(arts)}</ul></div>'
+            f'<div style="margin:24px 0 0"><div style="{st["item"]}">{html.escape(c.get("name", ""))}</div>'
+            f'<div style="margin-top:4px;{st["body"]}">{html.escape(clamp_sentences(c.get("summary", ""), 220))}</div>'
+            f'<ul style="margin:4px 0 0;padding-left:20px">{"".join(arts)}</ul></div>'
         )
-    cats_section = (
-        f'<h2 style="font-size:18px;margin:24px 0 4px">{_t(locale, "by_theme")}</h2>' + "".join(cat_html) if cat_html else ""
-    )
+    cats_section = f'<h2 style="{st["section"]}">{_t(locale, "by_theme")}</h2>' + "".join(cat_html) if cat_html else ""
 
     thread_html = ""
     rows = render_storyline_rows(cfg, threads, locale)
     if rows:
-        thread_html = (
-            f'<h2 style="font-size:18px;margin:26px 0 6px">{_t(locale, "threads_weekly")}</h2>'
-            f'<table width="100%" cellpadding="0" cellspacing="0">{rows}</table>'
-        )
+        thread_html = f'<h2 style="{st["section"]}">{_t(locale, "threads_weekly")}</h2>' + _table(rows, "margin-top:4px")
 
+    # Like storylines, a localized edition shows only Know-How rows that have
+    # a translation, so no English section sits inside a Russian email.
+    wiki = [w for w in wiki if locale == "en" or w.get("localized")]
     wiki_html = ""
     if wiki:
         wr = []
@@ -1259,52 +1395,52 @@ def render_weekly(
             topic_url = f"{base}{site_path(locale if w.get('localized') else 'en', '/topic/' + str(w['slug']))}?utm_source={utm}&utm_content=wiki"
             kind = _t(locale, "obstacle") if w["kind"] == "obstacle" else _t(locale, "solution")
             wr.append(
-                f'<tr><td style="padding:9px 0;border-bottom:1px solid #f0f0f0">'
-                f'<div style="font-size:16px;font-weight:600"><a href="{html.escape(topic_url)}" '
-                f'style="color:#7a3fb8;text-decoration:none">{html.escape(clean(w["title"], 120))} →</a>'
-                f'<span style="font-size:12px;color:#999;font-weight:400"> · {kind}</span></div>'
-                f'<div style="font-size:15px;color:#444;margin-top:3px">{html.escape(clean(w["summary"], 200))}</div></td></tr>'
+                f'<tr><td style="padding:14px 0;{st["rule"]}">'
+                f'<div style="{st["headline"]}"><a href="{html.escape(topic_url)}" style="{st["headlink"]}">'
+                f'{html.escape(clean(w["title"], 120))}&nbsp;→</a></div>'
+                f'<div style="margin-top:4px;{st["body"]}">{html.escape(clamp_sentences(w["summary"], 200))}</div>'
+                f'<div style="margin-top:4px;{st["meta"]}">{kind}</div></td></tr>'
             )
         wiki_html = (
-            f'<h2 style="font-size:18px;margin:26px 0 6px">{_t(locale, "wiki")}</h2>'
-            '<div style="font-size:13px;color:#888;margin-bottom:6px">'
-            f'{_t(locale, "wiki_dek")}</div>'
-            f'<table width="100%" cellpadding="0" cellspacing="0">{"".join(wr)}</table>'
+            f'<h2 style="{st["section"]}">{_t(locale, "wiki")}</h2>'
+            f'<div style="{st["meta"]}">{_t(locale, "wiki_dek")}</div>'
+            + _table("".join(wr), "margin-top:4px")
         )
 
     feed_url = f"{base}{site_path(locale, '/')}?utm_source={utm}&utm_content=footer"
     weekly_page = f"{base}{site_path(locale, '/weekly/' + str(wk.get('week', '')))}?utm_source={utm}&utm_content=footer"
-    unsub = unsubscribe_html(cfg, locale)
-    lang_switch = language_switch_html(cfg, locale) + time_switch_html(cfg, locale, slot)
+    footer = footer_html(
+        locale,
+        [(weekly_page, _t(locale, "full_recap"), ""), (feed_url, _t(locale, "open_feed"), "")]
+        + language_switch_links(cfg, locale)
+        + time_switch_links(cfg, locale, slot)
+        + unsubscribe_links(cfg, locale),
+    )
     pre = clean(highlights[0], 110) if highlights else clean(" ".join(intro[:1]), 110)
     preheader = html.escape(f"{pre}{_t(locale, 'weekly_preheader_tail')}")
     skill_lab_html = render_skill_lab_email(cfg, skill_lab)
     community_html = render_community_email(cfg, "weekly", str(wk.get("week") or ""), locale)
     video_html = video_link_html(cfg, wk, site_path(locale, f"/weekly/{wk.get('week','')}"), _t(locale, "video_weekly"))
     inner = f"""\
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#fff">{preheader}{PREHEADER_PAD}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px">{preheader}{PREHEADER_PAD}</div>
 <div {wrapper_attrs(locale)}>
-  <div style="font-size:13px;color:#999;letter-spacing:.04em;text-transform:uppercase">{logo_img(cfg)}{_t(locale, "weekly_header")}</div>
-  <h1 style="font-size:23px;margin:6px 0 10px">{html.escape(title)}</h1>
+  {header_html(cfg, _t(locale, "weekly_header"), locale)}
+  <h1 style="{st["title"]};margin-bottom:16px">{html.escape(title)}</h1>
   {video_html}
   {intro_html}
   {hl_html}
-  {community_html}
+  <div style="margin-top:24px">{community_html}</div>
   {fav_html}
   {cats_section}
   {thread_html}
   {wiki_html}
   {skill_lab_html}
-  <div style="margin-top:24px">{share_html(cfg, weekly_page, title, locale)}</div>
-  <div style="font-size:13px;color:#999;margin-top:18px;line-height:1.9">
-    <a href="{html.escape(weekly_page)}" style="color:#1a6dd6">{_t(locale, "full_recap")}</a> ·
-    <a href="{html.escape(feed_url)}" style="color:#1a6dd6">{_t(locale, "open_feed")}</a>{lang_switch}{unsub}
-    <div style="margin-top:8px;line-height:1.6">{_t(locale, "why")} {_t(locale, "tagline")}</div>
-  </div>
+  <div style="margin-top:32px">{share_html(cfg, weekly_page, title, locale)}</div>
+  {footer}
 </div>"""
     edition = locale if slot == "kst" else f"{locale}-{slot}"
     inner = with_utm(cfg, inner, utm_medium="email", utm_campaign=f"weekly-{wk.get('week', '')}-{edition}")
-    return subject, email_document(inner, locale)
+    return subject, email_document(inner, locale, subject)
 
 
 # --------------------------------------------------------------------------- #
