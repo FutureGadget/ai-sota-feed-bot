@@ -1,4 +1,6 @@
-# Importance signals for the five editor desks (pipeline/deck_importance.py).
+# Importance signals for the Playbook, wiki and Foundations desks
+# (pipeline/deck_importance.py). The daily and weekly recaps follow the reader
+# ranking instead (pipeline/deck_reader.py, config/decks.yaml reader_order).
 #
 # The packet is a sum of the tier weights below, so every point on an article
 # traces to a reason a reader can check. `judge_score` is deliberately absent:
@@ -30,23 +32,12 @@ launch:
   source_roles: [first_party]
   ranking_slots: [frontier_official, frontier_corporate]
 
-# Per desk: whether recap_days counts, and the must-consider list bounds.
-# The daily desk ignores recap_days because an earlier recap there means the
-# story is a follow-up, not that it matters more. `min_score` is the lowest
-# score the list admits; `max_items` caps it. One entry per event.
+# Per desk: the must-consider list bounds. `min_score` is the lowest score
+# the list admits; `max_items` caps it. One entry per event.
 decks:
-  daily:
-    recap_days: false
-    must_consider: {min_score: 3, max_items: 6}
-  weekly:
-    recap_days: true
-    must_consider: {min_score: 5, max_items: 10}
   playbook:
-    recap_days: true
     must_consider: {min_score: 4, max_items: 8}
   wiki:
-    recap_days: true
     must_consider: {min_score: 4, max_items: 8}
   foundations:
-    recap_days: true
     must_consider: {min_score: 5, max_items: 8}
