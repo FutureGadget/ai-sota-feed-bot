@@ -135,9 +135,10 @@ one language with `locale`; blank means all.
 
 | Setting | Scheduled value | Why |
 |---|---|---|
-| `--limit` | 400 pages per language | High enough that the time budget, not the count, bounds a catch-up run, and that a day of new stories (about 140) fits. |
+| `--limit` | 400 pages per language | High enough that the time budget, not the count, bounds a catch-up run. |
 | `--max-minutes` | 30 per language | Starts no new page after 30 minutes, so the run holds the shared `feed-pipeline` group for at most about 1 hour 45 minutes (3 languages, plus the page in progress) on a catch-up day. |
-| `--days` | 2 | Applies to stories (about 10,000 pages) and the dated playbook, so the backlog of old stories is never translated. Storylines, foundations and topics are durable pages and ignore it. |
+| `--days` | 2 | Applies to the dated playbook, and to stories when a run names them. Storylines, foundations and topics are durable pages and ignore it. |
+| surfaces | `surfaces.static.default_surfaces` in `config/translation.json`: playbook, storyline, foundations, topic | Story pages are left out: about 140 new ones a day would be about 85% of the spend. Add `story` to the list, or dispatch with `surface: story`, to translate them. |
 
 The exporter orders candidates by surface (playbook, storyline, foundations,
 topic, story), stale before missing. A new language catches up without a manual
@@ -148,8 +149,7 @@ storyline):
 - Durable pages for one new language: 241 storylines (121,000 characters, about
   12 minutes), 27 foundations (159,000 characters, about 9 minutes) and 25
   topics (910,000 characters, about 52 minutes). About 75 minutes in all.
-- At 30 minutes a run, that is 3 scheduled runs. Stories start once the
-  durable pages are done.
+- At 30 minutes a run, that is 3 scheduled runs.
 
 Estimated cost (an estimate, not a measurement). The 2026-12-04 run spent
 $2.12 on 300,000 source characters, about $7 per million characters; a whole
@@ -160,13 +160,13 @@ $2.12 on 300,000 source characters, about $7 per million characters; a whole
   foundations, translated whole once because no artifact has `translated_from`
   yet). About $24 in all.
 - Steady state per language per day: about 10 topic edits of one entry each
-  (650 characters on average, so 6,500 characters), about 10 storyline changes
-  (5,000), and about 140 new stories (550 characters each, 77,000). About
-  90,000 characters, or $0.65; about $2 a day for three languages. New stories
-  are about 85% of it. Pages whose only change is untranslated metadata cost
-  nothing.
+  (650 characters on average, so 6,500 characters) and about 10 storyline
+  changes (5,000). About 11,500 characters, or $0.08; about $0.25 a day for
+  three languages. Pages whose only change is untranslated metadata cost
+  nothing. With stories added (about 140 new ones a day, 550 characters each,
+  77,000 characters) a language costs about $0.65 a day.
 - Assumptions: the per-character price of Korean holds for Russian and
-  Chinese; topic edits stay one entry; story volume stays near 140 a day.
+  Chinese; topic edits stay one entry.
 
 ## 3. Credentials: workload identity, no API key
 

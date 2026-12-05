@@ -432,6 +432,9 @@ def translate_candidates(
         # Recap routines write their own Korean recaps; only an explicit
         # --surface daily/weekly sends a recap to the translator.
         surfaces = set(exporter.SURFACE_ORDER) - AGENT_TRANSLATED_SURFACES
+        configured = translator.default_surfaces("static")
+        if configured is not None:
+            surfaces &= set(configured)
     payload = exporter.build_export(
         locale=locale,
         surfaces=surfaces,

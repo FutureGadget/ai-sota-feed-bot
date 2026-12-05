@@ -122,6 +122,16 @@ def model_for(surface: str) -> str:
     return _read_policy()["surfaces"][surface]["model"]
 
 
+def default_surfaces(surface: str) -> list[str] | None:
+    """The page kinds a run of this surface covers when none is named, or None for no restriction.
+
+    Story pages are left out of the static default: about 140 new ones a day
+    would be most of the spend. `--surface story` still translates them.
+    """
+    value = _read_policy()["surfaces"][surface].get("default_surfaces")
+    return [str(v) for v in value] if isinstance(value, list) else None
+
+
 def field_version(surface: str) -> int:
     """The surface's reuse version: a stored translation is reused only under the same value.
 

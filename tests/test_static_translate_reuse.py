@@ -292,5 +292,15 @@ class LanguageLoopTests(unittest.TestCase):
         self.assertEqual((ko.stopped, ko.translated, ko.not_tried, ko.exit_code), ("time_budget", 0, 2, 0))
 
 
+
+class DefaultSurfacesTest(unittest.TestCase):
+    def test_a_run_that_names_no_surface_leaves_story_pages_out(self) -> None:
+        # About 140 new stories a day would be most of the spend; the owner
+        # opts in by adding "story" to config/translation.json.
+        configured = static_translate.translator.default_surfaces("static")
+        self.assertIsNotNone(configured)
+        self.assertNotIn("story", configured)
+        self.assertTrue({"storyline", "foundations", "topic"} <= set(configured))
+
 if __name__ == "__main__":
     unittest.main()
