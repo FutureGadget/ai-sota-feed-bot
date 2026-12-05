@@ -24,3 +24,6 @@
 - Select editor-deck candidates from the Jev-judged pool with a budgeted
   min-cost-flow selector, measured by must-cover recall and alpha-nDCG:
   `docs/exec-plans/active/2026-10-29-deck-candidate-selector.md`
+- Rank the Brief by a value score (importance, relative quality, a source prior)
+  measured offline against recap picks and owner grades:
+  `docs/exec-plans/active/2026-12-05-feed-value-score.md`

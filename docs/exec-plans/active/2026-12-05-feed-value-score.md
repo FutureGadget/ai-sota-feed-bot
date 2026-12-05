@@ -1,0 +1,191 @@
+# Feed value score: importance, relative quality and a source prior for the Brief
+
+## Status
+
+| Phase | Change | State |
+|---|---|---|
+| 0 | Judge floor on the edition's top-band promotion | PR #679 |
+| 1 | Log item-level impressions with positions | planned |
+| 2 | Turn the click-rate part of source tuning off | planned |
+| 3 | Brief rank scorecard and an owner grading packet | planned |
+| 4 | Run the setwise comparison against owner grades | planned, needs Anthropic credentials |
+| 5 | Importance in the Brief, updated while a card is live | planned, gated on phase 3 |
+| 6 | Source prior from recap keeps, and a new-source seat | planned, gated on phase 5 |
+| 7 | One ranker for the edition and the Brief | not started, gated on production cycles |
+| 8 | Show the reason for a card's rank in the UI | not started, after phase 5 |
+
+Update this table and the results log at the end as each phase lands.
+
+## Problem
+
+The served Brief orders stories by a utility that is mostly the judge score.
+Four measured facts say that order can be better and that reader clicks cannot
+be what improves it.
+
+1. **The judge gates well and ranks at chance.** It scored AUC 0.97 to 1.00 as
+   a keep/drop gate on the 50-item benchmark, and AUC 0.53 against 70 owner
+   grades for stories that pass the gate (decision log, 2026-10-26 and
+   2026-10-29).
+2. **Importance is computed and the feed does not use it.**
+   `pipeline/deck_importance.py` scores each event by distinct publishers,
+   first-party launch and Hacker News points. Only the five recap bundle
+   builders import it. The Brief has a weaker term,
+   `coverage * log1p(source_count - 1)`, frozen at admission.
+3. **Click data is too thin and its denominator is wrong.** About 100 clicks
+   and 29 feedback votes arrive in 30 days from 5 to 6 returning readers a
+   week. `pipeline/auto_tune.py` divides clicks by what the pipeline ranked,
+   not by what a reader saw, because the client logs impressions as a count
+   with no item ids. Nine sources sit at the maximum -0.15 penalty for zero
+   clicks, among them `openai_blog` and release feeds the default Brief never
+   shows.
+4. **No source is ever given exposure it has not already earned.** Nothing in
+   ranking, the ledger or the serving path explores.
+
+## Direction
+
+Large feed systems moved from click prediction to explicit value scores once
+clicks proved to reward bait. This site has an LLM that reads every article
+and an owner who grades, so it can start at the value score.
+
+The Brief utility becomes four terms on top of the existing gate:
+
+- **Importance.** Independent publishers on one event, first-party original,
+  launch, Hacker News points. Recomputed on every ledger run. A live card's
+  utility can rise and never falls, so no card disappears or sinks because of
+  this term.
+- **Relative quality.** A strength from setwise LLM comparisons
+  (`pipeline/setwise.py`, Bradley-Terry). Adopted only if phase 4 shows it
+  beats the judge on owner grades.
+- **Source prior.** Each source's share of gated items that a daily recap kept
+  or the owner graded useful, shrunk toward the overall rate when the source
+  has few items. It replaces click rate as the learned per-source term.
+- **Freshness at admission.** Unchanged.
+
+Finishing stays deterministic. It gains one rule: a reserved seat in positions
+6 to 10 for the best gated story from a source with few recent admissions,
+chosen by rule so every reader sees the same order.
+
+### What stays out
+
+- Per-reader ranking. Pinned topics, the watchlist and hide stay client-side
+  lenses (BL-003 guardrail).
+- Any learned click model, until item-level impressions have accumulated.
+- An LLM that orders the whole feed. Caps, memory and dedupe stay in code.
+
+## Constraints
+
+- One shared ranking for every reader.
+- The Brief stays append-only inside its 24-hour window. Cards may move up.
+  No card leaves early.
+- One logical ranking change at a time, with 2 to 3 production cycles between
+  merges (`docs/status/tuning-governance.md`). The PRs can be written in
+  parallel. They merge one at a time.
+- No ranking change ships on argument alone. Each one has a number below.
+
+## How each change is measured
+
+Live traffic cannot measure a ranking change at this audience size, so every
+change is replayed offline.
+
+- **Gold labels.** Owner grades (2 must-read, 1 useful, 0 should not be
+  there). The 70 existing grades cover 2026-10-24 to 10-27, which is older
+  than every retained pool file (14 days) and Brief ledger (3 days). Phase 3
+  adds a packet for the retained window. Gold numbers exist once the owner
+  grades it.
+- **Silver labels.** Stories a daily recap carried. Recaps before 2026-12-03
+  were written from bundles that importance had not ordered, so they are an
+  independent label for phase 5. From 2026-12-03 on they are not.
+- **Scorecard.** For each replayed day, rebuild the Brief order under a config
+  variant and report, for the top 5 and the top 12 (the two sizes the home
+  page shows): recall of labeled stories, nDCG, and the existing stability
+  numbers (top-10 Jaccard, unexpected removals).
+
+### Ship gates, fixed before any variant is run
+
+A ranking variant ships only when all of these hold against the baseline:
+
+1. Pooled top-12 recall of labeled stories is higher.
+2. It is equal or higher on at least two thirds of the replayed days.
+3. Unexpected removals stay at 0.
+4. Mean top-10 Jaccard across runs stays at or above 0.80 (it is 0.88 to 0.90
+   today).
+
+A variant that fails is recorded in the results log and does not ship.
+
+## Phases
+
+### 1. Log item-level impressions
+
+The client sends `impression_batch` with `count` and `run_id` only
+(`ui/templates/index.html`, `captureEvents`). Send the item ids and rank
+positions the reader actually saw. Nothing reads them yet. Every later use of
+clicks needs this data, and it only accumulates from the day it ships.
+
+### 2. Turn the click-rate part of source tuning off
+
+Set the click-rate weight to zero in `config/ranking.yaml` `auto_tune`. The
+edition score, the Brief utility and the deck utility all read the same
+`data/feedback/source_adjustments.json`, so one change covers all three. The
+explicit-vote part stays, which keeps the reader-tuning badge honest.
+
+### 3. Brief rank scorecard and grading packet
+
+Extend `scripts/feed_replay.py` and `pipeline/feed_metrics.py` to rebuild the
+Brief under a config variant and report the scorecard above against silver
+and gold labels. Add a packet command that writes the retained window's Brief
+stories for owner grading, in the label format `scripts/deck_replay.py`
+already uses.
+
+### 4. Setwise comparison against owner grades
+
+`scripts/setwise_eval.py` is built and has never been run. It needs Anthropic
+credentials, which no agent session holds. Add a manual workflow that runs it
+with the repository secret and prints the report in the run summary. Adopt the
+relative-quality term only if setwise clears the judge on pooled AUC and on
+most days.
+
+### 5. Importance in the Brief
+
+Add an importance term to the Brief utility from `pipeline/deck_importance.py`
+with recap days excluded, recomputed on each ledger run and applied
+promote-only. Store the reasons on the card so phase 8 can show them. Compare
+three variants on the scorecard: baseline, importance added to the coverage
+term, importance replacing it.
+
+### 6. Source prior and the new-source seat
+
+Build the prior walk-forward, so a day is scored only with labels from earlier
+days. Add the reserved seat as a finishing rule in the serving path, with the
+card marked so the UI can label it.
+
+### 7. One ranker
+
+The edition's Stage C score and the Brief utility rank the same stories with
+different formulas. Once phases 5 and 6 have run in production, score the
+edition with the Brief utility and delete the Stage C terms it replaces. Not
+started. It needs production cycles first.
+
+### 8. Reasons in the UI
+
+Each utility term is a reason a card can show: "covered by 6 publishers",
+"first-party launch", "new source". This follows phase 5 and belongs with
+`docs/exec-plans/active/2026-12-04-ui-simplification.md`.
+
+## Risks
+
+- **Circular labels.** Recap picks from 2026-12-03 on were chosen from
+  importance-ordered bundles. Phase 5 is scored on earlier days only. Phase 6
+  is scored walk-forward.
+- **Coverage is not importance.** A publisher count rewards syndicated
+  rewrites. Event grouping in `deck_importance.py` counts a publisher once and
+  Hacker News once.
+- **Order moves inside the day.** Promote-only updates change positions
+  between refreshes. Gate 4 bounds it.
+- **Small label sets.** One grader and few negatives. A difference of a few
+  points is noise. The gates ask for agreement across days for that reason.
+
+## Results log
+
+| Date | Change | Measure | Baseline | Variant | Decision |
+|---|---|---|---|---|---|
+| 2026-12-05 | Edition top-band judge floor | Stored runs where a below-floor post was promoted | 0 of 500 | 0 of 500 | Fixed in PR #679 as a latent defect |
