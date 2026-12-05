@@ -199,10 +199,18 @@ This is deterministic bookkeeping, not the LLM ranking layer:
   account and two in all (`lib/editorial.js` `orderWithEditorialCaps`). The
   24-hour Brief has no caps: `lib/reader-order.js` orders it
   (`docs/product-specs/reader-order.md`).
+- `brief_top_band`: the top-band rules the API applies to the Brief lens of a
+  calendar date range, on top of the caps: at most 3 research items in the
+  top ten and no paper or video lead (`api/feed.js` `applyTopBandRules`),
+  then at most 3 cards per source in the top five (`balanceTopBand`). A range
+  orders many editions by score, where an arXiv paper scores as high as
+  anything. `tests/test_brief_top_band.py` keeps the rules equal to
+  `config/ranking.yaml` `top_band_constraints`. The 24-hour Brief does not
+  use them.
 
 The pipeline writes `data/processed/editorial.json` (roles, caps, quarantine
-patterns, `source_decay`, the reader order's `reader_rank.composition`,
-diagnostics) so `api/feed.js` and `api/rss.js` apply the same policy
+patterns, `source_decay`, `brief_top_band`, the reader order's
+`reader_rank.composition`, diagnostics) so `api/feed.js` and `api/rss.js` apply the same policy
 without a YAML parser. `data/processed/**` is already bundled into the feed
 function.
 
@@ -227,19 +235,22 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   `reader_score` (`utility_basis: reader`); one without labels at 0
   (`unlabelled`), in first-sighting order; a release at its tier's value in
   `config/brief.yaml` `release` (`release:<tier>`; major 1.55 sits above
-  every reader score). Candidates are admitted in utility order. While labels
-  are missing, admission under the role caps is first come, first served.
-- **Flood guards:** per-role daily caps and 120 per UTC day count every card.
-  The per-source guard (5 in any six-hour window) holds and counts only
-  releases, unlabelled stories and `new` or `noise` stories; a `changed` or
-  `proven` story passes it. These are admission limits, not display limits.
-  Opinions count only against `opinion.per_day` (40), and stories never count
-  against it. The ledger's diagnostics add `source_quota_exempted` and
-  `rejected_quota_jobs`.
+  every reader score; unknown 0.03 and minor 0.02 sit with the noise
+  stories). Candidates are admitted in utility order. While labels are
+  missing, admission under the role caps is first come, first served.
+- **Flood guards:** the per-role daily caps and the per-source guard (5 in
+  any six-hour window) hold and count only releases, unlabelled stories and
+  `new` or `noise` stories; a `changed` or `proven` story passes both. The
+  120 per UTC day counts every story. These are admission limits, not display
+  limits. Opinions count only against `opinion.per_day` (40), and stories
+  never count against it. The ledger's diagnostics add
+  `source_quota_exempted`, `role_quota_exempted` and `rejected_quota_jobs`.
 - **Append-only:** a later build adds stories and updates coverage, but never
   removes an admitted story. A card admitted unlabelled takes its
   `reader_score` as utility the first time labels reach it; a labelled card is
-  never rescored.
+  never rescored. Each run stamps late labels before it admits, and stamps
+  yesterday's file too, so a card admitted before midnight takes labels that
+  arrive after it.
 - **Once:** a story gets one card. A story or article URL already in a
   retained ledger is skipped (`prior_story`, `duplicate_url`), and a story the
   pool first saw more than `admission.max_hours_since_first_sighting` (48h)
@@ -253,8 +264,8 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   unlabelled cards newest first. It has no source or role cap, and its lead
   is never a paper or a video. The other lenses take the display caps. `Last 3d/7d/30d`,
   explicit dates, and the missing-ledger fallback read the accumulated run
-  pool; the calendar ranges are capped on every lens and no longer get
-  top-band rules at serving time.
+  pool; the calendar ranges are capped on every lens, and their Brief lens
+  also gets the top-band rules (`brief_top_band`) at serving time.
 - **Decks:** `deck_candidates.py` joins the ledger as `in_brief`; the pool
   remains the recall superset for the daily/weekly/Playbook/wiki/Foundations
   selectors.
