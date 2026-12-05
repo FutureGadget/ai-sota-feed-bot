@@ -7,10 +7,14 @@ The HTTP fetch itself is exercised by validate_source.py runs, not CI.
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "collectors"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "collectors"))
+sys.path.insert(0, str(ROOT / "tests"))
 
 import collect  # noqa: E402
+import function_tests  # noqa: E402
 from pipeline.sources_config import load_sources
 
 NOW = datetime(2026, 8, 5, 12, 0, 0, tzinfo=timezone.utc)
@@ -60,39 +64,39 @@ def test_blank_entries_are_dropped_from_urls_list():
     assert collect.rss_source_urls(source) == ["https://a/rss/"]
 
 
-def test_collects_union_of_feeds(monkeypatch):
+def test_collects_union_of_feeds():
     feeds = {
         "https://a/rss/": [_entry("Alpha", "https://blog/alpha/")],
         "https://b/rss/": [_entry("Beta", "https://blog/beta/")],
     }
-    monkeypatch.setattr(collect.feedparser, "parse", _fake_parse(feeds))
-    entries = collect.collect_from_rss({"urls": list(feeds)}, NOW)
+    with mock.patch.object(collect.feedparser, "parse", _fake_parse(feeds)):
+        entries = collect.collect_from_rss({"urls": list(feeds)}, NOW)
     assert [e["title"] for e in entries] == ["Alpha", "Beta"]
 
 
-def test_overlapping_feeds_yield_one_item_per_article(monkeypatch):
+def test_overlapping_feeds_yield_one_item_per_article():
     # A post tagged both "ai" and "agents" appears in both tag feeds.
     shared = _entry("Shared", "https://blog/shared/")
     feeds = {
         "https://a/rss/": [shared, _entry("OnlyA", "https://blog/only-a/")],
         "https://b/rss/": [_entry("Shared", "https://blog/shared/"), _entry("OnlyB", "https://blog/only-b/")],
     }
-    monkeypatch.setattr(collect.feedparser, "parse", _fake_parse(feeds))
-    entries = collect.collect_from_rss({"urls": list(feeds)}, NOW)
+    with mock.patch.object(collect.feedparser, "parse", _fake_parse(feeds)):
+        entries = collect.collect_from_rss({"urls": list(feeds)}, NOW)
     assert [e["title"] for e in entries] == ["Shared", "OnlyA", "OnlyB"]
 
 
-def test_dedupe_ignores_trailing_slash_case_and_query(monkeypatch):
+def test_dedupe_ignores_trailing_slash_case_and_query():
     feeds = {
         "https://a/rss/": [_entry("Post", "https://blog/Post/")],
         "https://b/rss/": [_entry("Post", "https://blog/post?utm_source=rss")],
     }
-    monkeypatch.setattr(collect.feedparser, "parse", _fake_parse(feeds))
-    entries = collect.collect_from_rss({"urls": list(feeds)}, NOW)
+    with mock.patch.object(collect.feedparser, "parse", _fake_parse(feeds)):
+        entries = collect.collect_from_rss({"urls": list(feeds)}, NOW)
     assert len(entries) == 1
 
 
-def test_entries_missing_title_or_link_are_skipped(monkeypatch):
+def test_entries_missing_title_or_link_are_skipped():
     feeds = {
         "https://a/rss/": [
             _entry("", "https://blog/no-title/"),
@@ -100,15 +104,15 @@ def test_entries_missing_title_or_link_are_skipped(monkeypatch):
             _entry("Good", "https://blog/good/"),
         ]
     }
-    monkeypatch.setattr(collect.feedparser, "parse", _fake_parse(feeds))
-    entries = collect.collect_from_rss({"urls": list(feeds)}, NOW)
+    with mock.patch.object(collect.feedparser, "parse", _fake_parse(feeds)):
+        entries = collect.collect_from_rss({"urls": list(feeds)}, NOW)
     assert [e["title"] for e in entries] == ["Good"]
 
 
-def test_published_falls_back_to_now(monkeypatch):
+def test_published_falls_back_to_now():
     entry = _Entry(title="No date", link="https://blog/no-date/", summary="")
-    monkeypatch.setattr(collect.feedparser, "parse", _fake_parse({"https://a/rss/": [entry]}))
-    entries = collect.collect_from_rss({"urls": ["https://a/rss/"]}, NOW)
+    with mock.patch.object(collect.feedparser, "parse", _fake_parse({"https://a/rss/": [entry]})):
+        entries = collect.collect_from_rss({"urls": ["https://a/rss/"]}, NOW)
     assert entries[0]["published"] == NOW.isoformat()
 
 
@@ -135,3 +139,6 @@ def test_cloudflare_source_is_mapped_to_a_ranking_slot():
         assert owning == ["cloud_platform_updates"], path
         # One seat per platform, so an Agents Week burst cannot take the slot.
         assert slots["cloud_platform_updates"]["max_per_source"] == 1, path
+
+
+load_tests = function_tests.load_tests_for(__name__)

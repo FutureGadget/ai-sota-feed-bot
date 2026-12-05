@@ -776,6 +776,12 @@ APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
 503 until `VAPID_PUBLIC_KEY` is set).
 
 ## Gotchas (cache these, they cost tokens to rediscover)
+- **Python tests run only under `python -m unittest discover -s tests -p 'test_*.py'`.**
+  pytest is not installed locally or in CI. Discovery skips plain module-level
+  `def test_*` functions, so a file that has them ends with
+  `load_tests = function_tests.load_tests_for(__name__)` (`tests/function_tests.py`).
+  Use `unittest.mock.patch` and `tempfile` instead of pytest fixtures.
+  `tests/test_function_tests_collected.py` fails for any uncollected function.
 - **YouTube items use `youtu.be/<id>`, never `watch?v=<id>`.** Every URL
   canonicaliser in the pipeline drops the query string, so watch URLs collapse
   every video into one item before editorial clustering. The collector's

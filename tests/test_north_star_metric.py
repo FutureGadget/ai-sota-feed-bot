@@ -3,11 +3,16 @@
 Covers only the pure grouping/classification logic — the PostHog HTTP call
 is exercised manually against real credentials, not in CI.
 """
+import json
 import sys
+import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+sys.path.insert(0, str(ROOT / "tests"))
 
+import function_tests  # noqa: E402
 import north_star_metric as nsm  # noqa: E402
 
 
@@ -67,28 +72,23 @@ def test_compute_weeks_handles_zero_readers():
     assert rows[0]["returning_rate"] == 0.0
 
 
-def test_history_round_trip(tmp_path):
-    path = tmp_path / "weekly_returning_readers.json"
-    nsm.save_history(
-        {
-            "2026-06-15": {
-                "week_start": "2026-06-15",
-                "total_readers": 3,
-                "returning_readers": 1,
-                "new_readers": 2,
-                "returning_rate": 0.3333,
-            }
-        },
-        path=path,
-    )
-    loaded = nsm.load_history(path=path)
+def test_history_round_trip():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "weekly_returning_readers.json"
+        nsm.save_history(
+            {
+                "2026-06-15": {
+                    "week_start": "2026-06-15",
+                    "total_readers": 3,
+                    "returning_readers": 1,
+                    "new_readers": 2,
+                    "returning_rate": 0.3333,
+                }
+            },
+            path=path,
+        )
+        loaded = nsm.load_history(path=path)
     assert loaded["2026-06-15"]["total_readers"] == 3
-
-
-if __name__ == "__main__":
-    import pytest
-
-    raise SystemExit(pytest.main([__file__, "-v"]))
 
 
 def test_email_reader_sets_keep_only_email_attributed_rows():
@@ -180,9 +180,13 @@ def test_compute_weeks_keeps_a_week_with_no_readers():
     assert rows["2026-06-15"]["returning_readers"] == 0
 
 
-def test_history_records_the_reader_definition(tmp_path):
-    path = tmp_path / "weekly_returning_readers.json"
-    nsm.save_history({"2026-06-15": {"week_start": "2026-06-15", "total_readers": 0}}, path=path)
-    payload = __import__("json").loads(path.read_text())
+def test_history_records_the_reader_definition():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "weekly_returning_readers.json"
+        nsm.save_history({"2026-06-15": {"week_start": "2026-06-15", "total_readers": 0}}, path=path)
+        payload = json.loads(path.read_text())
     assert payload["reader_definition"] == nsm.READER_DEFINITION
     assert "pageviews" in payload["reader_definition"]
+
+
+load_tests = function_tests.load_tests_for(__name__)

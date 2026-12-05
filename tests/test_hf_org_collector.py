@@ -7,9 +7,12 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "collectors"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "collectors"))
+sys.path.insert(0, str(ROOT / "tests"))
 
 import collect  # noqa: E402
+import function_tests  # noqa: E402
 
 NOW = datetime(2026, 7, 17, 12, 0, 0, tzinfo=timezone.utc)
 
@@ -81,3 +84,6 @@ def test_skips_private_and_malformed_rows():
 def test_missing_created_at_falls_back_to_now():
     entries = collect.hf_models_to_entries([_model("Qwen/Qwen4", created="")], "Qwen", NOW)
     assert entries[0]["published"] == NOW.isoformat()
+
+
+load_tests = function_tests.load_tests_for(__name__)
