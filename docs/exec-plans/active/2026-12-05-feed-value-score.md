@@ -6,9 +6,9 @@
 |---|---|---|
 | 0 | Judge floor on the edition's top-band promotion | PR #679 |
 | 1 | Log item-level impressions with positions | planned |
-| 2 | Turn the click-rate part of source tuning off | planned |
+| 2 | Turn the click-rate part of source tuning off | PR #682 |
 | 3 | Brief rank scorecard and an owner grading packet | planned |
-| 4 | Run the setwise comparison against owner grades | planned, needs Anthropic credentials |
+| 4 | Run the setwise comparison against owner grades | workflow in PR #681, run it from `main` after merge |
 | 5 | Importance in the Brief, updated while a card is live | planned, gated on phase 3 |
 | 6 | Source prior from recap keeps, and a new-source seat | planned, gated on phase 5 |
 | 7 | One ranker for the edition and the Brief | not started, gated on production cycles |
@@ -35,9 +35,9 @@ be what improves it.
    and 29 feedback votes arrive in 30 days from 5 to 6 returning readers a
    week. `pipeline/auto_tune.py` divides clicks by what the pipeline ranked,
    not by what a reader saw, because the client logs impressions as a count
-   with no item ids. Nine sources sit at the maximum -0.15 penalty for zero
-   clicks, among them `openai_blog` and release feeds the default Brief never
-   shows.
+   with no item ids. Nine sources sit at the maximum -0.15 penalty: eight with
+   zero clicks, mostly release feeds the default Brief never shows, and
+   `openai_blog` with one click.
 4. **No source is ever given exposure it has not already earned.** Nothing in
    ranking, the ledger or the serving path explores.
 
@@ -123,7 +123,8 @@ clicks needs this data, and it only accumulates from the day it ships.
 
 ### 2. Turn the click-rate part of source tuning off
 
-Set the click-rate weight to zero in `config/ranking.yaml` `auto_tune`. The
+Set `auto_tune.ctr_enabled: false` in `config/ranking.yaml`. An explicit
+switch keeps "off" distinct from a source that clicks at the average rate. The
 edition score, the Brief utility and the deck utility all read the same
 `data/feedback/source_adjustments.json`, so one change covers all three. The
 explicit-vote part stays, which keeps the reader-tuning badge honest.
@@ -139,8 +140,9 @@ already uses.
 ### 4. Setwise comparison against owner grades
 
 `scripts/setwise_eval.py` is built and has never been run. It needs Anthropic
-credentials, which no agent session holds. Add a manual workflow that runs it
-with the repository secret and prints the report in the run summary. Adopt the
+credentials, which no agent session holds. CI authenticates with a workload
+identity pinned to `main`, so a manual workflow runs it there and prints the
+report in the run summary. Adopt the
 relative-quality term only if setwise clears the judge on pooled AUC and on
 most days.
 
@@ -189,3 +191,4 @@ Each utility term is a reason a card can show: "covered by 6 publishers",
 | Date | Change | Measure | Baseline | Variant | Decision |
 |---|---|---|---|---|---|
 | 2026-12-05 | Edition top-band judge floor | Stored runs where a below-floor post was promoted | 0 of 500 | 0 of 500 | Fixed in PR #679 as a latent defect |
+| 2026-12-05 | Click-rate tuning off | Sources adjusted, on the committed inputs | 32 | 3 | PR #682. `openai_blog` -0.15 to -0.02, `databricks_blog` +0.15 to none, reader-boosted badge 4 sources to 1 |
