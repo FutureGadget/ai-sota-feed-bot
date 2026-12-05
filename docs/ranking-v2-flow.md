@@ -81,13 +81,15 @@ Jev gate + category (pipeline/editorial_judge.py, config/judge.yaml)
     unjudged and the deterministic ranking continues
   - writes data/processed/classified.json (compact, committed) and
     data/quality/classified/<date>.json (full local pool)
-  - reader labels (`pipeline/reader_labels.py`, shadow): the same judge step
+  - reader labels (`pipeline/reader_labels.py`): the same judge step
     then asks Jev four reader questions (`config/reader_rank.yaml`) for every
     item the gate scored, in a separate request with its own store
     (`data/processed/reader_labels.json`). The answers ride on the item as
     `reader`. Stage C, the merge and the top band do not read them. The Brief
-    ledger turns them into `reader_score` on its cards
-    (`docs/product-specs/live-feed.md`, "Reader labels")
+    ledger turns them into `reader_score` on its cards, which is the card's
+    admission utility and orders the served Brief
+    (`docs/product-specs/live-feed.md`, "Reader labels";
+    `docs/product-specs/reader-order.md`)
   - `run_ranking(pool_sink=...)` hands the post-judge pool to the caller;
     after the run snapshot, `pipeline/judged_pool.py` merges it with the
     edition into data/quality/pool/<run-date>.json (committed, 14 days,
@@ -186,17 +188,21 @@ This is deterministic bookkeeping, not the LLM ranking layer:
   editions; `editorial_penalty` softens the rest. `source_overrides` gives
   corporate newsroom posts a shorter run.
 - `caps` / `role_totals`: the per-source and per-role flood guards the API
-  uses to order the top of the requested window. Cap-compliant stories form
-  the finishable Brief; over-cap stories stay in the response below the
-  "More from ..." fold with `beyond_cap: true`, so a refresh never drops an
-  admitted story. `community` is 4 in both maps (matching the ranking slot's
+  uses to order the top of every view except the 24-hour Brief: All, News,
+  Platform, Research, Releases and Opinions, every calendar date range and
+  RSS. Cap-compliant stories lead; over-cap stories stay in the response
+  after them with `beyond_cap: true`, so a refresh never drops an admitted
+  story. `community` is 4 in both maps (matching the ranking slot's
   `max_items`), so a community-only window keeps its depth while the top
   stays mixed. An opinion (`type: opinion`, a watched X account's post) is
   capped as its own `opinion` role, not as a practitioner blog: one per
-  account and two in all (`lib/editorial.js` `orderWithEditorialCaps`).
+  account and two in all (`lib/editorial.js` `orderWithEditorialCaps`). The
+  24-hour Brief has no caps: `lib/reader-order.js` orders it
+  (`docs/product-specs/reader-order.md`).
 
 The pipeline writes `data/processed/editorial.json` (roles, caps, quarantine
-patterns, diagnostics) so `api/feed.js` and `api/rss.js` apply the same policy
+patterns, `source_decay`, the reader order's `reader_rank.composition`,
+diagnostics) so `api/feed.js` and `api/rss.js` apply the same policy
 without a YAML parser. `data/processed/**` is already bundled into the feed
 function.
 
@@ -213,19 +219,27 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   evidence is admitted only when it won an edition seat
   (`unjudged.admit_edition_picks`); a judged drop never is. An opinion has its
   own gate (`opinion` in `config/brief.yaml`): it is admitted unless its
-  verdict is drop or its score is under 0.10 (the opinion rubric asks no
+  verdict is drop or its score is under 0.40 (the opinion rubric asks no
   category, so the off-topic rule never applies), so review-band
   posts reach the Opinions view; an unjudged opinion fails open with no
   evidence floor.
-- **Utility:** `config/brief.yaml` weights (judge, platform relevance, source
-  coverage, reader tuning, in-edition) plus freshness at admission and a
-  major-release must-cover bonus. The math reuses `deck_select.utility`.
-- **Flood guards:** 5 admissions per source in any six-hour window, per-role
-  daily caps, and 120 per UTC day. These are admission limits, not display
-  limits. Opinions count only against `opinion.per_day` (40), and stories
-  never count against it.
+- **Utility:** a non-release story with reader labels is admitted at its
+  `reader_score` (`utility_basis: reader`); one without labels at 0
+  (`unlabelled`), in first-sighting order; a release at its tier's value in
+  `config/brief.yaml` `release` (`release:<tier>`; major 1.55 sits above
+  every reader score). Candidates are admitted in utility order. While labels
+  are missing, admission under the role caps is first come, first served.
+- **Flood guards:** per-role daily caps and 120 per UTC day count every card.
+  The per-source guard (5 in any six-hour window) holds and counts only
+  releases, unlabelled stories and `new` or `noise` stories; a `changed` or
+  `proven` story passes it. These are admission limits, not display limits.
+  Opinions count only against `opinion.per_day` (40), and stories never count
+  against it. The ledger's diagnostics add `source_quota_exempted` and
+  `rejected_quota_jobs`.
 - **Append-only:** a later build adds stories and updates coverage, but never
-  removes or re-ranks an admitted story.
+  removes an admitted story. A card admitted unlabelled takes its
+  `reader_score` as utility the first time labels reach it; a labelled card is
+  never rescored.
 - **Once:** a story gets one card. A story or article URL already in a
   retained ledger is skipped (`prior_story`, `duplicate_url`), and a story the
   pool first saw more than `admission.max_hours_since_first_sighting` (48h)
@@ -233,15 +247,14 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   `first_seen_run` over the retained pool days, because a pool row's own
   `first_seen_run` restarts every UTC day.
 - **Serving:** the default `window=arrival` `/api/feed` path reads the ledger
-  and applies the same display caps and top-band balance as the run path,
-  plus the ranker's top-band rules: `config/editorial.yaml` `brief_top_band`
-  (exported in `editorial.json`) caps research at three of the top ten and
-  keeps a paper or a long video out of the lead. The ranker enforces these on
-  each edition, but the ledger is ordered by admission utility, so
-  `api/feed.js` applies them again. They reorder the cap-compliant top and
-  never drop a card.
-  `Last 3d/7d/30d`, explicit dates, and the missing-ledger fallback read the
-  accumulated run pool.
+  in utility order, newest admission first on ties. The Brief lens is served
+  in the reader order (`lib/reader-order.js`): twelve composed seats by
+  `reader_score`, then every other labelled card by score, then the
+  unlabelled cards newest first. It has no source or role cap, and its lead
+  is never a paper or a video. The other lenses take the display caps. `Last 3d/7d/30d`,
+  explicit dates, and the missing-ledger fallback read the accumulated run
+  pool; the calendar ranges are capped on every lens and no longer get
+  top-band rules at serving time.
 - **Decks:** `deck_candidates.py` joins the ledger as `in_brief`; the pool
   remains the recall superset for the daily/weekly/Playbook/wiki/Foundations
   selectors.
