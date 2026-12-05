@@ -38,9 +38,9 @@ assert.equal(
 );
 
 const sent = [];
-const { captureEvents, trackItemLink } = new Function(
+const trackItemLink = new Function(
   'posthogCapture',
-  ['captureEvents', 'trackItemLink'].map(grab).join('\n') + '\nreturn { captureEvents, trackItemLink };'
+  ['itemLinkFields', 'trackItemLink'].map(grab).join('\n') + '\nreturn trackItemLink;'
 )((event, props) => sent.push({ event, props }));
 const link = {
   dataset: { itemId: 'a1', title: 'T', source: 'openai_blog', rank: '2', runId: 'r1' },

@@ -20,6 +20,52 @@ Every feed card on `/` shows a one-tap feedback row:
 - Works in both the live feed and the Saved view. No-op when PostHog is
   disabled (the local UI state still works).
 
+## Item impressions (web UI)
+The home feed reports which ranked cards a reader actually saw, so clicks can
+later be divided by real exposure and corrected for position. Nothing reads
+these events yet (exec plan `2026-12-05-feed-value-score.md`, phase 1).
+
+- **Seen:** a ranked story card counts once at least half of it is on screen,
+  or half the viewport for a card taller than that, for 1 continuous second
+  (`IMPRESSION_MIN_VISIBLE`, `IMPRESSION_DWELL_MS` in
+  `ui/templates/index.html`). Cards under the closed "More from the past 24
+  hours" fold are never on screen, so they count only after the reader opens
+  it. The Saved view and the catch-up list carry no rank and send nothing.
+- **Once:** a card counts once per page load per position. The position is the
+  lens (view, range, search on or off) plus the rank. Scrolling back to a card
+  adds nothing; the same story at a new rank after a view switch or a refresh
+  is a new impression.
+- **Human only:** nothing is sent before the page's `engaged_visit` (the first
+  trusted pointer, key, wheel or touch input, or 10 seconds of visible time,
+  `web/posthog-client.js`). Sightings before it wait in memory; a page that
+  closes without it sends nothing.
+- **Event:** one `impression_batch` per lens and flush, with at most 20 cards.
+  The page flushes 5 seconds after the last new sighting, at 20 queued cards,
+  and when the tab is hidden or closed.
+
+  ```json
+  {
+    "view": "brief",
+    "range": "1",
+    "searching": false,
+    "count": 2,
+    "items": [
+      {"item_id": "201a613060483fc7", "source": "vllm_blog", "rank_position": 1, "run_id": "2026-12-05T09:07:29.763147+00:00"},
+      {"item_id": "50f2822b3ff5df28", "source": "hackernews_ai", "rank_position": 2, "run_id": "2026-12-05T09:07:29.763147+00:00"}
+    ]
+  }
+  ```
+
+  `view` is the view key (`brief`, `all`, a More view, or `custom` for a
+  multi-topic selection). `range` is the preset day count (`1`, `3`, `7`,
+  `30`, `all`) or `custom`. Each entry uses the field names and values a
+  `click` on that card sends: both read them from the card's link
+  (`itemLinkFields`), so `rank_position` is the same 1-based position among
+  the rendered, unhidden cards. A click joins its impression on `item_id` and
+  `rank_position` within the same session.
+- Before 2026-12-05 the event carried only `count` (every item in the feed
+  reply, seen or not) and `run_id`. Counts across that date do not compare.
+
 ## Email feedback (one-tap deep link)
 Each item in the daily email brief carries `👍 Useful · 👎 Not relevant` links
 (`publish/publish_email.py` → `feedback_row`). They point at the feed with the

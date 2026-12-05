@@ -133,7 +133,7 @@ Current web app behavior:
   after the 3rd story (first visits get topic onboarding instead). Events:
   `subscribe_menu_open`, `subscribe_click` (channel + placement),
   `subscribe_nudge_dismiss`. All pages carry RSS autodiscovery for `/rss.xml`.
-- Sends batched `impression` events to PostHog on feed render
+- Sends `impression_batch` events to PostHog with the ranked cards a reader saw and their positions
 - Sends `click` events to PostHog when opening an item link
 - One-tap reader feedback on every feed card (`👍 Useful / 👎 Not relevant / 🫧 Hype`),
   persisted in localStorage and sent to PostHog as `item_feedback`
