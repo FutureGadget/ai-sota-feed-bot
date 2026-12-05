@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>How the Brief is ordered | LLM Digest</title>
+  <meta name="description" content="The twelve stories of today's Brief and the label that placed each one.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-thirty">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
+    main { max-width: 760px; margin: auto; padding: 1rem; }
+    h1 { font-size: calc(clamp(1.6rem, 5vw, 2.3rem) * var(--display-scale, 1)); margin: .6rem 0; }
+    .muted { color: var(--muted); line-height: calc(1.6 + var(--lead, 0)); }
+    .ro-status { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); }
+    .ro-status strong { color: var(--fg); font-weight: 600; }
+    .ro-notice { margin: 1rem 0 0; padding: .75rem 1rem; border: 1px solid var(--border); border-left: 3px solid var(--warm); border-radius: var(--radius-control); background: var(--card); font-size: .9375rem; line-height: calc(1.5 + var(--lead, 0)); }
+    .ro-rules { margin: 1rem 0 0; padding-left: 1.2rem; font-size: .9375rem; line-height: calc(1.6 + var(--lead, 0)); color: var(--muted); }
+    .ro-h { margin: 2rem 0 .25rem; font-size: 1.125rem; }
+    .ro-sub { margin: 0 0 .75rem; font-size: .875rem; }
+    .ro-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--border); }
+    .ro-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem; padding: .8rem 0; border-top: 1px solid var(--border); }
+    .ro-num { font-family: var(--font-mono); font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .ro-title { display: block; color: var(--fg); font-weight: 600; line-height: calc(1.35 + var(--lead, 0)); text-decoration: none; overflow-wrap: break-word; }
+    .ro-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .ro-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; margin-top: .3rem; font-size: .8125rem; color: var(--muted); }
+    .ro-reason { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-top: .35rem; font-size: .8125rem; color: var(--muted); }
+    .ro-q { white-space: nowrap; }
+    .ro-held { color: var(--fg); white-space: normal; }
+    .ro-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: 1.25rem 0 0; font-size: .8125rem; color: var(--muted); }
+    .ro-legend > span { display: inline-flex; align-items: center; gap: .4rem; }
+    .ro-job { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line-strong); border-radius: 4px; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); line-height: 1.5; }
+    footer { margin: 2.5rem 0 2rem; font-size: .875rem; }
+    footer a { color: var(--accent); white-space: nowrap; }
+  </style>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch (e) {}
+  </script>
+  <script defer src="/site-chrome.js?v=20261205-thirty"></script>
+  <script defer src="/posthog-client.js"></script>
+</head>
+<body>
+<main>
+  <header class="site-chrome" data-site-section="">
+    <div class="site-bar">
+      <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+      <div class="site-bar-actions">
+        <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Editor's Desk</button>
+      </div>
+    </div>
+    <div class="site-page-heading">
+      <h1>How the Brief is ordered</h1>
+      <p class="muted">The Brief is ranked for one reader: an engineer who uses AI agent tools every day, or builds them. These are the twelve stories on the home page now, with the labels that placed each one.</p>
+    </div>
+    <nav class="site-nav-fallback" aria-label="Site navigation">
+      <a href="/" data-site-destination="/">Live feed</a>
+      <a href="/daily" data-site-destination="/daily">Daily recap</a>
+      <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
+      <a href="/storylines" data-site-destination="/storylines">Storylines</a>
+      <a href="/playbook" data-site-destination="/playbook">Playbook</a>
+    </nav>
+    <div class="site-actions-fallback" aria-label="Page actions"><button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button></div>
+  </header>
+
+  <ul class="ro-status" id="roStatus" aria-live="polite"><li>Loading the last 24 hours…</li></ul>
+  <p class="ro-notice" id="roNotice" hidden></p>
+
+  <ul class="ro-rules">
+    <li>Up to three Changed stories take a place first, then up to four New stories about agent work. Proven stories fill the rest.</li>
+    <li>A fifth New story gets in only when it clearly beats the Proven story it would replace.</li>
+    <li>One X account holds one place. A story the quality gate scored under 0.6 holds none.</li>
+    <li>The twelve are shown by score. The lead is never a paper or a video.</li>
+    <li>Every other story follows by score. A story without labels comes after those, newest first. While a place in the twelve is free, the newest of them takes it.</li>
+  </ul>
+  <p class="ro-legend"><span><span class="ro-job">Changed</span> a model, API or tool you can use changed</span> <span><span class="ro-job">Proven</span> someone ran it and reports what happened</span> <span><span class="ro-job">New</span> not yet proven by use</span></p>
+
+  <section aria-labelledby="roTopHead">
+    <h2 class="ro-h" id="roTopHead">The twelve</h2>
+    <p class="muted ro-sub" id="roTopSub">The first twelve stories of the last 24 hours.</p>
+    <ol class="ro-list" id="roTop"></ol>
+  </section>
+  <section id="roMissedWrap" aria-labelledby="roMissedHead" hidden>
+    <h2 class="ro-h" id="roMissedHead">Just missed the twelve</h2>
+    <p class="muted ro-sub">The next five by score, and what kept a story out when a rule did.</p>
+    <ol class="ro-list" id="roMissed" start="13"></ol>
+  </section>
+
+  <footer><a href="/">Back to the live feed</a></footer>
+</main>
+<script>
+  (function () {
+    var btn = document.getElementById('themeToggle');
+    function paint(theme) {
+      var label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-label', label);
+    }
+    paint(document.documentElement.dataset.theme || 'light');
+    btn.addEventListener('click', function () {
+      var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+      paint(theme);
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var SIZE = 12;
+    var COMPOSED = { changed: 1, new: 1, proven: 1, fill: 1 };
+    var MISSED = 5;
+    var HELD_WORDS = {
+      account: 'held: a second post from this account',
+      changed_limit: 'held: past the three Changed places',
+      new_limit: 'held: past the four New places, and not clearly better than the last story in',
+      paper_limit: 'held: past the three places for papers',
+      judge: 'held: under the quality gate',
+    };
+    var JOB_WORDS = { changed: 'Changed', proven: 'Proven', new: 'New', noise: 'Noise' };
+    var MEASURED_AT = 0.7;
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function safeUrl(v) {
+      try {
+        var u = new URL(String(v || ''), location.origin);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      } catch (e) {}
+      return '#';
+    }
+    function reasonHtml(r) {
+      if (!r || !r.job) return 'Not labelled yet';
+      var parts = ['<span class="ro-job">' + esc(JOB_WORDS[r.job] || r.job) + '</span>'];
+      if (Number(r.measured) >= MEASURED_AT) parts.push('<span class="ro-q">measured results</span>');
+      if (r.distance === 'core') parts.push('<span class="ro-q">agent work</span>');
+      else if (r.distance === 'adjacent') parts.push('<span class="ro-q">infrastructure</span>');
+      return parts.join('');
+    }
+    function ago(iso) {
+      var mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+      if (mins < 60) return mins + ' min ago';
+      var h = Math.round(mins / 60);
+      return h + (h === 1 ? ' hour ago' : ' hours ago');
+    }
+
+    function rowHtml(it, n, names) {
+      var name = names[it.source] || it.source || '';
+      return '<li class="ro-row"><span class="ro-num">' + n + '</span><div>'
+        + '<a class="ro-title" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener">' + esc(it.title || 'Untitled') + '</a>'
+        + '<div class="ro-reason">' + reasonHtml(it.reader)
+        + (HELD_WORDS[it.reader_held] ? '<span class="ro-q ro-held">' + esc(HELD_WORDS[it.reader_held]) + '</span>' : '') + '</div>'
+        + '<div class="ro-meta"><span>' + esc(name) + '</span></div></div></li>';
+    }
+
+    function render(data, names) {
+      var items = Array.isArray(data.items) ? data.items : [];
+      var total = Number(data.total_items != null ? data.total_items : items.length);
+      var labelled = Number(data.reader_labelled || 0);
+      var runAt = (data.runs && data.runs[0] && data.runs[0].run_at) || (data.ledger && data.ledger.updated_at) || '';
+      var seated = items.filter(function (it) { return COMPOSED[it.reader_seat]; }).length;
+
+      var runTime = runAt ? new Date(runAt) : null;
+      document.getElementById('roStatus').innerHTML = [
+        runTime ? 'Newest run <strong>' + esc(runTime.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })) + '</strong> (' + esc(ago(runAt)) + ')' : 'No run in this window',
+        '<strong>' + labelled + '</strong> of ' + total + ' stories labelled',
+        'Window: last 24 hours',
+      ].map(function (s) { return '<li>' + s + '</li>'; }).join('');
+
+      var notice = document.getElementById('roNotice');
+      if (!items.length) {
+        notice.textContent = 'No story arrived in the last 24 hours.';
+        notice.hidden = false;
+      } else if (!labelled) {
+        notice.textContent = 'No story in this window is labelled yet, so the Brief is every story, newest first.';
+        notice.hidden = false;
+      } else if (seated < SIZE) {
+        notice.textContent = 'Labelled stories hold ' + seated + ' of the ' + SIZE + ' places so far. The newest stories without labels take the rest.';
+        notice.hidden = false;
+      }
+
+      document.getElementById('roTop').innerHTML = items.slice(0, SIZE).map(function (it, i) {
+        return rowHtml(it, i + 1, names);
+      }).join('');
+      var missed = seated >= SIZE ? items.slice(SIZE, SIZE + MISSED).filter(function (it) { return it.reader_seat === 'ranked'; }) : [];
+      document.getElementById('roMissed').innerHTML = missed.map(function (it, i) {
+        return rowHtml(it, SIZE + i + 1, names);
+      }).join('');
+      document.getElementById('roMissedWrap').hidden = !missed.length;
+    }
+
+    function fail() {
+      document.getElementById('roStatus').innerHTML = '<li>The Brief could not be loaded. Reload to try again.</li>';
+    }
+
+    var now = new Date();
+    var u = new URL('/api/feed', location.origin);
+    u.searchParams.set('from', new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString());
+    u.searchParams.set('to', now.toISOString());
+    u.searchParams.set('window', 'arrival');
+    u.searchParams.set('limit', '200');
+    u.searchParams.set('label', 'brief');
+    Promise.all([
+      fetch(u.pathname + u.search).then(function (r) { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); }),
+      fetch('/source-names.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    ]).then(function (res) { render(res[0], res[1] || {}); }).catch(fail);
+  })();
+</script>
+</body>
+</html>

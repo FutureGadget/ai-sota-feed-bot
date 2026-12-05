@@ -124,13 +124,14 @@ judgment_store:
   ttl_days: 14
   max_entries: 6000
 
-# Reader labels (shadow ranking of the Brief). After the gate, the same model
+# Reader labels (the ranking that orders the Brief). After the gate, the same model
 # answers the reader questions in config/reader_rank.yaml for every item the
 # gate scored, one request per item, separate from the gate's request. The
 # answers are kept in their own store, keyed like the judgments above, so an
 # item is asked once. Fail-open: a failed or skipped request leaves the item
-# without labels and changes nothing else. `enabled: false` turns the pass
-# off; cards already labelled keep their labels.
+# without labels; an unlabelled card is admitted at utility 0 and served after
+# the labelled ones, newest first. `enabled: false` turns the pass off; cards
+# already labelled keep their labels.
 reader_labels:
   enabled: true
   max_workers: 12

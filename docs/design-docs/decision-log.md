@@ -1,5 +1,27 @@
 # Decision Log
 
+## 2026-12-05 (The Brief is served in the reader order; the old Brief order is deleted)
+
+- **Decision:** In the owner's words: "I want to switch to this new algorithm, do not keep old one". The 24-hour Brief (`/api/feed`, `window=arrival`, `brief` lens, from the ledger or the run-pool fallback) is served in the reader order (`lib/reader-order.js`): up to 3 `changed`, up to 4 core `new` (a soft limit), then `proven`, then any eligible card, 12 seats by `reader_score`, one seat per X account, a judge floor of 0.6; then every other labelled card by score; then the unlabelled cards, newest first. Ties and the unlabelled cards go newest first by first sighting, and within one run the card published last comes first. Position 1 is never a paper or a video: the best-placed card of the lead's own group (seated, ranked or unlabelled) that is neither moves to the front. When every seated card is a paper or a video, an unlabelled story that shares the twelve with them leads instead. A ranked card never takes the lead from a seated one. A non-release ledger card's admission utility is its `reader_score` (`utility_basis: reader`), 0 while unlabelled, a release's its tier (major 1.55, unknown 0.03, minor 0.02). The per-source six-hour guard and the role caps hold and count only releases, unlabelled stories and `new` or `noise` stories; `global_per_day` (120) and `opinion.per_day` (40) still count every card of their kind. Each run stamps late labels before it admits, and stamps yesterday's file too. Spec: `docs/product-specs/reader-order.md`.
+- **Context / Problem:** The owner saw the live Brief re-ranked for "an engineer who uses AI agent tools daily, or builds those tools" and answered "Looks really good". The two entries below set that order up as a shadow with a daily side-by-side check. The owner then asked for the switch with no shadow period and no comparison step.
+- **Options considered:** Keep the shadow and switch after several days of owner preference (rejected by the owner). Serve the reader order but keep the old order behind a parameter or a config switch (rejected: "do not keep old one"). Keep the source and role caps on the Brief's twelve (rejected: on the trial day the per-source cap hid four of the twelve approved stories, all proven Hacker News articles from different sites).
+- **Rationale:** The owner decides what the Brief is for, and asked for this order. The weighted utility it replaces ranked at chance against recap picks, and phases 4 to 6 of `docs/exec-plans/active/2026-12-05-feed-value-score.md` could not tell any added term from noise. A second order kept for comparison would keep the old Brief order and its tests alive for a check the owner declined. The role caps follow the source guard because the replay of 2026-12-03 and 12-04 with real labels had them hold 13 and 18 changed or proven stories a day, 8 and 9 of them proven Hacker News stories under the community cap (16). The top-band rules stay for the Brief lens of a calendar date range, which still opens as a front page over the edition ranking's order: a replay of 79 calendar windows without them led 40 with a paper.
+- **Deleted:** the `order=reader` parameter, `served_rank`, `served_beyond_cap` and `order` in the response; `tests/test_home_reader_order.mjs`; the old admission utility (judge keep, platform relevance, coverage, source tune, in-edition, corporate marketing, freshness, must-cover; the `weights`, `freshness` and unjudged prior blocks of `config/brief.yaml`; `freshness_at_admission` on new cards); the side-by-side page, its question, the `brief_order_preference` event, the `brief_order` event property, `meta.readerOrder` and the `ai_feed_brief_order_choice_v1` key.
+- **Kept, with the view that still uses it:** `orderWithEditorialCaps` (`caps`, `role_totals`, `beyond_cap`) and `spreadRepeatedSources` (`source_decay`) order the All, News, Platform, Research, Releases and Opinions views of the 24-hour window, every calendar date range on any lens, and RSS. `applyTopBandRules` and `balanceTopBand` (`api/feed.js`), `brief_top_band` (`config/editorial.yaml`, its `editorial.json` export and the `lib/editorial.js` reader), `tests/test_brief_top_band.py` and `tests/test_feed_top_band_rules.mjs` order and test the Brief lens of a calendar date range. `isResearchItem` and `isVideoItem` in `lib/editorial.js` serve both those rules and the reader order's lead rule. `reader_tuning` and `reader_adjustment` (the banner and the Reader-boosted badge) appear only on run-pool views. `auto_tune` and the edition ranking in `pipeline/ranking.py` stay: they order calendar ranges, the pool the judge reads and the editor decks. Votes are recorded and no longer move the Brief, and the thank-you line now says "Thanks. Your vote is recorded." `deck_select` keeps its own utility. `/reader-order` stays as an unlinked, noindex page that explains the Brief's order.
+- **Evidence (thin):** One day, 2026-12-05, 71 cards. The top 12 from the Jev labels share 8 of the 12 in the owner-approved table (the old served order shared 4, Haiku labels 6, Sonnet labels 8) and hold none of the six stories the owner's table dropped from the served top 12. Two Jev runs gave the same top 12 (job identical for 71 of 71, distance for 69 of 71). Cost about $0.004 per 71 cards. `actionable` is compressed. A replay of 2026-12-03 to 12-05 (12-05 to 14:10 UTC) with real Jev labels on 1147 items ($0.064): cards admitted a day 108, 118 and 66 (old code 85, 91 and 64); `global_per_day` never fired; after the role-cap change no quota held a changed or proven story; top-12 overlap with the old order a mean 3.35 of 12 (1 to 6) over 62 run times; top-10 Jaccard between runs from 12-04 on 0.886 (old 0.860), and 0.18 at worst on 12-03 while the window was mostly unlabelled; unexpected removals 0. Recap-pick recall at 12 moved from 4 to 3 of 19 and stayed at 3 of 21, which says little. One day's agreement with one reader and three replayed days, one of them partial, are thin evidence.
+- **Failure behaviour:** With no labelled card (Jev down, no key, or the first hours after the merge) the Brief is every card, newest first. With some labelled, the seated cards lead, the newest unlabelled cards take the places of the twelve that no card holds, then come the other labelled cards by score and the remaining unlabelled ones, newest first. Nothing is dropped. On main's real data of 2026-12-05, after four labelled runs, 7 cards held a seat. Before this rule the other five places went to labelled cards the judge floor had kept out, one of them an X post titled "2.". While labels are missing every non-release story has utility 0, so admission under the role caps is first come, first served, not best judge score first. A front-page push needs a card holding a composed seat, so an unlabelled Brief sends none. Labels reach a card only through its pool row, and a row that has left the candidate pool is never judged again, so a card admitted before labels began or during a Jev outage stays unlabelled until it ages out (on 2026-12-05, 54 of the day's 68 cards after four labelled runs). A card labelled while the labels were a shadow takes its `reader_score` as utility on the first run; an unlabelled card admitted before the change keeps its old utility until it ages out.
+- **Known limits:** A first-party launch the research lane carries counts as a paper for the lead rule: on 2026-12-04 "Welcome Qwen 4" (`huggingface_blog`, 0.832, the top score) went to position 2 behind an X post. The same story can lead two days under two story keys (the Gemini story led 12-03 as the `google_ai_blog` post and 12-04 as an X post about it). An unlabelled story (utility 0) sorts below every release in the All view. `global_per_day` had thin headroom on one replayed day (118 of 120 on 12-04).
+- **Impact:** `api/feed.js`, `lib/reader-order.js`, `lib/editorial.js`, `pipeline/brief_ledger.py`, `pipeline/push_notify.py`, `config/brief.yaml`, `config/editorial.yaml`, the home template and its four generated pages, `web/reader-order.html`, the feed replay tools. New ledger diagnostics `source_quota_exempted`, `role_quota_exempted`, `stamped_previous_day` and `rejected_quota_jobs`. The home page shows the first twelve and folds the rest by position, with no tags or reasons on its cards yet.
+- **Rollback:** Revert the PR and run `python3 pipeline/render_home.py`. The reader labels keep being written (PR #691 is separate), so a revert loses no data.
+
+## 2026-12-05 (The engineer's order for the Brief is served as a shadow, with a daily owner check)
+
+- **Decision:** `GET /api/feed?order=reader` on the Brief lens returns the window's cards in the engineer's order (`lib/reader-order.js`), from the Jev reader labels a separate change writes onto each card: up to 3 `changed`, up to 3 core `new`, then `proven`, then any eligible card, 12 seats ordered by `reader_score`, then the other labelled cards by score, then unlabelled cards in served order. The unlinked `/reader-order` page shows twelve stories from each order side by side and asks one question, sent as `brief_order_preference`. `/?order=reader` renders the home page in that order and tags every event `brief_order: "reader"`. The default response and the default home page do not change. Spec: `docs/product-specs/reader-order.md`.
+- **Context / Problem:** The owner asked for the Brief to be ranked for an engineer who uses AI agent tools daily or builds them, saw the live Brief re-ranked that way, and approved it. The owner will not grade batches of stories (the 84-story packet was withdrawn the same day), and a story's value is tied to the day it appeared. A label has to be given at reading time, so the check is one comparison a day.
+- **Options considered:** Switch the served order now (rejected: one approved day is not evidence, and the labels are not on production cards yet). Apply the served source caps inside the reader top (rejected: on the trial day the per-source cap hid four of the twelve approved stories, all from Hacker News). Keep the top-band rules (rejected: the research cap and the paper-lead rule overlap the 3-seat `new` limit, which is the reader order's own bound on papers and repositories).
+- **Rationale:** The reader order starts from the finished served list, so duplicate-story collapse holds and no card is lost. Only the composed 12 ignore caps, fold and top-band rules; after them a card keeps its served fold flag, so the home page folds where it always does. With no labelled card the reader order equals the served order, so the page and the preview are safe to ship before the labels. One event per tap with both id lists records exactly what was compared.
+- **Impact:** New `lib/reader-order.js`, `web/reader-order.html`, the `/reader-order` Worker route and the `ai_feed_brief_order_choice_v1` key (not transferred). `api/feed.js` gains the parameter; its default output was checked byte-identical on the committed ledgers. Home page events from the preview carry `brief_order`; `pipeline/auto_tune.py sync-ctr` does not filter them yet, which is harmless while `ctr_enabled` is false.
+- **Rollback:** Revert the PR and run `python3 pipeline/render_home.py`. No data or config changes.
 ## 2026-12-06 (The daily and weekly recaps follow the reader ranking)
 
 - **Decision:** The daily and weekly recap bundles follow the Brief's reader ranking. `pipeline/deck_reader.py` joins each article to its judged pool row by URL and sets `reader` and `reader_score` with `reader_rank.card_fields`, the function the Brief ledger scores its cards with, from the labels, the judge score and the hours from `published` to the pool's first sighting. `articles` arrive by `reader_score`, unlabelled ones last and newest first. `must_consider` is the top of that order: labelled, `job` not `noise`, judge score at least `config/reader_rank.yaml` `composition.judge_floor` or unjudged, one per `event_group` or feed `story_key`, one per X account, 6 entries daily and 10 weekly (`config/decks.yaml` `reader_order`). Each entry gives its reasons in words from the labels. The importance packet no longer orders or annotates these two bundles; `config/importance.yaml` lost their decks and the per-deck `recap_days` switch, which only the daily deck turned off. Both skills tell the agent to choose by the reader's three questions (what changed, what was run or measured, what is new and unproven), what each field means, and to lead with the strongest `changed` story. The recap agent still makes the final choice from the bundle. A story under `reader_order.must_consider_min_score` (0.35) is never listed, so a quiet day gives a short or empty list: the 2026-12-05 bundle would otherwise have listed six launch posts scoring 0.22 to 0.44 as must-reads.
@@ -18,6 +40,7 @@
 - **Impact:** One file plus its README and test. No option, default, DOM, lifecycle or loader change, so the six surface tests pass unchanged; a seventh asserts both themes define exactly the colors the scene uses. The `colors` keys changed: `bodyOpacity`, `gloss`, `core` and `eye` are gone, `tongue`, `bubble` and `shadow` are new (no caller in this repository passes `colors`). The first appearance now also bakes the environment map. Measured in headless Chromium with GPU on an Apple-silicon Mac, two runs each: the time from `appearNow()` to the entering state went from 75 to 76 ms to 116 to 119 ms, and under 4x CPU throttling the longest main-thread task went from 71 to 72 ms to 108 to 111 ms. Both versions held 16.7 ms frames there, which shows only that neither drops frames on that GPU. No phone GPU was measured. Scene construction now sits in a `try`, so a refused WebGL context is a silent no-op where it used to be an unhandled rejection.
 - **Before and after:** `docs/assets/mascot-redesign-2026-12-05/before-after.jpg` (idle and poked, light and dark).
 - **Rollback:** Revert the commit. Nothing outside `web/mascot/` and its test depends on the new character.
+
 ## 2026-12-05 (Reader labels from Jev: a shadow ranking of the Brief by what one reader would ask)
 
 - **Decision:** After the gate, Jev answers four reader questions about every item the gate scored: `reader_job` (choice: changed, proven, new, noise), `reader_distance` (choice: core, adjacent, far), `reader_measured` and `reader_actionable` (noul). The reader is an engineer who uses AI agent tools every day or builds them. The answers travel on the item as `reader`, reach the judged pool, and the Brief ledger stamps `reader` and a deterministic `reader_score` on each card once. `reader_score = JOB * DISTANCE * M * A * J * STALE`, with the weights in `config/reader_rank.yaml`. The pipeline stops at the score. The feed API composes the alternative order from it (`lib/reader-order.js`, a second PR) and reads the rule's numbers from `reader_rank.composition` in `data/processed/editorial.json`: 12 cards, 3 seats for changed stories, 4 for new stories close to the reader's work, 1 per X account, judge floor 0.6. This is a shadow. The served order, admission, the gates and the quotas do not read any of it. Contract: `docs/product-specs/live-feed.md`, "Reader labels". Plan: phase 10 of `docs/exec-plans/active/2026-12-05-feed-value-score.md`.
@@ -1168,7 +1191,6 @@
 - **Impact:** New product spec `docs/product-specs/multilingual-local-translation.md` and product-spec index entry. No runtime behavior, API, data artifact, ranking, workflow, or deployment change yet.
 - **Rollback:** Remove the spec/index entry or supersede it with a new decision. Future implementation rollback remains a static asset removal because no server-side translated state is introduced.
 
-
 ## 2026-07-08 (Dual-emit PostHog pageviews for Web Analytics and legacy insights)
 - **Decision:** Keep `capture_pageview: 'history_change'` in `web/posthog-client.js` so PostHog Web Analytics receives the standard `$pageview`, and restore a guarded custom `page_view` capture after `identify()` for existing dashboards and insights. Bump the shared wrapper asset version to `20260708-dual-pageview`.
 - **Context / Problem:** The 2026-07-03 switch from the custom `page_view` event to `$pageview` fixed PostHog Web Analytics, but any saved insight still charting `page_view` went to zero after the cached wrapper rolled forward. The July 8 report showed exactly that failure mode: the `page_view` trend dropped to 0 even though the new standard event was the intended replacement.
@@ -1273,7 +1295,6 @@
 - **Impact:** No code-level changes to `publish_email.py` or `run_full.sh`. The `workflow_dispatch` input for email digest passes `{"inputs":{"kind":"daily|weekly"}}` so mode selection bypasses the old cron-expression sniffing. All three cron-job.org jobs reuse the same GitHub PAT.
 - **Rollback:** Re-add `schedule:` blocks to the workflow files (the `workflow_dispatch` trigger coexists safely).
 
-
 ## 2026-06-25 (Make daily email category headers unmistakable)
 - **Decision:** Render daily email recap category headers as explicit table-based email sections with a `Theme N · X items` label, category name, and category summary, instead of a small bare heading. Add regression coverage for both the HTML body and the plain-text alternative.
 - **Context / Problem:** The daily email already rendered the same recap categories as `/daily`, but the category boundary was only a small inline-styled heading close in size to article titles. In email clients, that can read as missing compared with the stronger category headers on the web page.
@@ -1294,7 +1315,6 @@
 - **Rationale:** The old JSON file was a historical artifact from an automated bot run and is no longer part of any active storyline index. Deleting it prevents it from hijacking story SID mappings during the static build, restoring proper links on all related story detail pages.
 - **Impact:** Deleted `data/storylines/claude-fable-2026-06-09.json` and `web/storyline/claude-fable-2026-06-09.html`. Re-rendered static pages, which automatically updated the breadcrumbs and "Continues in" links of 8 Fable-related story pages (e.g., `web/story/d55ae15e9c8bf350.html`) to link to `/storyline/claude-fable` instead of the broken duplicate. Committed and pushed the changes to `main`.
 - **Rollback:** Restore the deleted files from git history and re-run the static page renderer.
-
 
 ## 2026-06-24 (Email digest cron runs after recap routines)
 - **Decision:** Move the scheduled email digest sends in `.github/workflows/email-digest.yml` so they run after the agent recap routines they depend on: daily email from `30 22 * * *` (07:30 KST) to `30 1 * * *` (10:30 KST), and weekly email from `0 23 * * 5` (08:00 KST Saturday) to `30 5 * * 6` (14:30 KST Saturday). The workflow's cron-to-kind mapping now treats `30 5 * * 6` as the weekly send.
@@ -3020,7 +3040,6 @@ unchanged. Generated pages pick it up on the next render.
 Rollback: revert the `web/site-chrome.css` inline block, the `.subscribe-cta`
 rules in `render_static_pages.py`, and the copy string.
 
-
 ## 2026-09-29 - Add the claude.dev blog as a frontier_official source
 
 Decision: Add `claude_dev_blog` (`type: rss`, `https://claude.dev/rss.xml`),
@@ -3040,7 +3059,6 @@ Impact: One new source in `config/sources.yaml`, one slot entry and one
 older ones fall to the `frontier_official` freshness window.
 
 Rollback: Remove `claude_dev_blog` from `sources.yaml` and `ranking.yaml`.
-
 
 ## 2026-10-04 - Meter static-page translation and lower the feed cap
 
@@ -3064,7 +3082,6 @@ mode earlier in the month (Sept usage was 313K).
 Rollback: Set `GOOGLE_TRANSLATE_MONTHLY_CHAR_CAP=500000` and a large
 `GOOGLE_TRANSLATE_STATIC_MONTHLY_CHAR_CAP`, and revert the workflow `if:` lines.
 
-
 ## 2026-10-04 - Fail-closed translation spend guard (reserve before send)
 
 Decision: Add `pipeline/translation_guard.py`, installed by the two entry points
@@ -3086,7 +3103,6 @@ days. A guard-stopped feed run reuses the existing `budget_paused` status.
 
 Rollback: `GOOGLE_TRANSLATE_GUARD=0`, or raise the two ceilings.
 
-
 ## 2026-10-04 - Send fewer billed characters per translation
 
 Decision: `translate_texts` skips strings with no Latin letters, sends duplicate
@@ -3103,7 +3119,6 @@ about 14% of spend and the API overlay uses it).
 Impact: Roughly 1-12% fewer characters on typical batches; no change to output.
 
 Rollback: Revert `prepare_payload` / `needs_translation` in `google_translate.py`.
-
 
 ## 2026-10-06 - Move Model Radar to the Artificial Analysis v2 Free endpoint; fail loudly instead of freezing
 
@@ -3141,7 +3156,6 @@ Free quota of 100 per 24 hours. Restoring benchmark scores requires a Pro key,
 Rollback: Revert the commit before 2026-11-04 to return to the legacy endpoint;
 after that date only the v2 endpoints work. Set `max_artifact_age_hours: 0` to
 disable the age check alone.
-
 
 ## 2026-10-13 - Title dedupe keeps the original publication as the card
 
@@ -3811,7 +3825,6 @@ content artifacts stay valid either way.
   `EMAIL_SEGMENT_ID_EN_US`; the signup choice hides itself and every send is
   the original one.
 
-
 ## 2026-11-20 - US-morning send stays off until a fourth Resend segment exists
 
 - **Decision:** Ship the delivery-time code with the US-morning edition turned
@@ -3915,7 +3928,6 @@ content artifacts stay valid either way.
 - **Rationale:** One delivery model for every language, no rollback path to
   keep working, and a segment slot freed on the free plan.
 
-
 ## 2026-12-03 - x-watch reads cut-off posts from their own page
 
 - **Decision:** The x-watch timeline snippet lists kept posts that X shows with
@@ -3930,7 +3942,6 @@ content artifacts stay valid either way.
 - **Impact:** Only `.agents/skills/x-watch/SKILL.md` changes; the file format
   and `x_watch.py` are unchanged (merge already replaces a post by URL).
 - **Rollback:** Revert the SKILL.md change; posts go back to timeline text.
-
 
 ## 2026-12-04 - Mechanical why lines are never translated
 

@@ -46,22 +46,22 @@ def write_pool(pool_dir: Path, day: str, rows: list[dict]) -> None:
 
 class VariantConfigTest(unittest.TestCase):
     def test_assignments_parse_yaml_values_on_a_dotted_path(self):
-        self.assertEqual(br.parse_assignment("weights.coverage=0.5"), (["weights", "coverage"], 0.5))
+        self.assertEqual(br.parse_assignment("quotas.per_source_per_6h=8"), (["quotas", "per_source_per_6h"], 8))
         self.assertEqual(br.parse_assignment("unjudged.admit_edition_picks=false")[1], False)
         with self.assertRaises(ValueError):
-            br.parse_assignment("weights.coverage")
+            br.parse_assignment("quotas.per_source_per_6h")
 
     def test_a_variant_changes_only_the_keys_it_names(self):
         production = bl.load_config()
         with tempfile.TemporaryDirectory() as tmp:
             override = Path(tmp) / "variant.yaml"
-            override.write_text("weights:\n  coverage: 0.9\nquotas:\n  roles:\n    community: 3\n", encoding="utf-8")
-            overrides = br.variant_overrides(override, ["weights.freshness=0", "quotas.roles.community=7"])
+            override.write_text("release:\n  minor: 0.9\nquotas:\n  roles:\n    community: 3\n", encoding="utf-8")
+            overrides = br.variant_overrides(override, ["release.unknown=0", "quotas.roles.community=7"])
         config = br.variant_config(overrides)
-        self.assertEqual(config["weights"]["coverage"], 0.9)
-        self.assertEqual(config["weights"]["freshness"], 0)
+        self.assertEqual(config["release"]["minor"], 0.9)
+        self.assertEqual(config["release"]["unknown"], 0)
         self.assertEqual(config["quotas"]["roles"]["community"], 7)
-        self.assertEqual(config["weights"]["judge_keep"], production["weights"]["judge_keep"])
+        self.assertEqual(config["release"]["major"], production["release"]["major"])
         self.assertEqual(config["quotas"]["roles"]["research"], production["quotas"]["roles"]["research"])
         self.assertEqual(br.variant_config({}), production)
         self.assertEqual(bl.load_config(), production)
@@ -100,11 +100,24 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(items["story:https://a/2"]["admitted_at"], f"{DAY}T08:10:00+00:00")
         self.assertEqual(len(items), 4)
 
-    def test_a_weight_changes_the_utility_a_card_is_ordered_by(self):
-        write_pool(self.pool, DAY, [row("https://a/1", hour=1, source_count=3)])
+    def test_a_release_tier_variant_changes_the_utility_a_release_is_admitted_by(self):
+        write_pool(self.pool, DAY, [row("https://a/1", hour=1, type="release", release_tier="minor")])
         base = self.items(self.replay(br.variant_config({})))["story:https://a/1"]["utility"]
-        heavy = self.items(self.replay(br.variant_config({"weights": {"coverage": 1.25}}), "heavy"))
-        self.assertGreater(heavy["story:https://a/1"]["utility"], base + 1.0)
+        heavy = self.items(self.replay(br.variant_config({"release": {"minor": 1.25}}), "heavy"))
+        self.assertEqual((base, heavy["story:https://a/1"]["utility"]), (0.02, 1.25))
+
+    def test_the_days_source_guard_exemptions_sum_every_run(self):
+        def labelled(url: str, job: str, hour: int) -> dict:
+            reader = {"job": job, "distance": "core", "measured": 0.9, "actionable": 0.4}
+            return row(url, hour=hour, reader=reader)
+
+        rows = [labelled(f"https://a/new{n}", "new", 1) for n in range(5)]
+        rows += [labelled("https://a/proven", "proven", 3), labelled("https://a/late", "new", 9)]
+        write_pool(self.pool, DAY, rows)
+        out = self.replay(br.variant_config({}))
+        diagnostics = json.loads((out / f"{DAY}.json").read_text(encoding="utf-8"))["diagnostics"]
+        self.assertEqual(diagnostics["source_quota_exempted"], 1)
+        self.assertIn("story:https://a/proven", self.items(out))
 
     def test_each_day_reads_the_replayed_days_before_it_and_reruns_are_identical(self):
         write_pool(self.pool, DAY, [row("https://a/1", hour=1)])
@@ -166,18 +179,14 @@ class ServedOrderTest(unittest.TestCase):
         orders = br.served_orders([(noon, self.brief), (before_ledgers, self.brief)])
         # Yesterday's 08:00 card aged out, the release is not in the Brief, and
         # the 22:00 card has not arrived at noon.
-        self.assertEqual([c["url"] for c in orders[0]], ["https://a/high", "https://a/low"])
-        self.assertEqual(orders[0][0]["beyond_cap"], False)
+        self.assertEqual(sorted(c["url"] for c in orders[0]), ["https://a/high", "https://a/low"])
         self.assertIsNone(orders[1])
 
-    def test_cards_over_the_source_cap_come_last_and_are_marked(self):
+    def test_every_card_of_one_source_is_served_and_the_ledgers_are_left_alone(self):
         self.write("2026-11-26", [self.card("https://a/yesterday", 9.0, day="2026-11-26", hour=8)])
         self.write(DAY, [self.card(f"https://a/{n}", 9.0 - n, source="hackernews_ai") for n in range(7)])
         order = br.served_orders([(datetime(2026, 11, 27, 12, 0, tzinfo=timezone.utc), self.brief)])[0]
-        folded = [c["beyond_cap"] for c in order]
-        self.assertEqual(len(order), 7)
-        self.assertIn(True, folded)
-        self.assertEqual(folded, sorted(folded))
+        self.assertEqual(sorted(c["url"] for c in order), [f"https://a/{n}" for n in range(7)])
         self.assertEqual(sorted(p.name for p in self.brief.iterdir()), ["2026-11-26.json", f"{DAY}.json"])
 
 

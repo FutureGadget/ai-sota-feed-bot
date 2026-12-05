@@ -49,6 +49,12 @@ test('missing items yield no rationale', () => {
   assert.equal(context.rankedBecauseText(undefined), '');
 });
 
+test('a Brief ledger card states no ranking rationale: its order is the reader score', () => {
+  const card = { matched_topics: ['agents'], time_decay_factor: 0.9, score_at_first_seen: 0.55 };
+  assert.notEqual(context.rankedBecauseText(card), '');
+  assert.equal(context.rankedBecauseText({ ...card, admitted_at: '2026-12-05T09:00:00Z' }), '');
+});
+
 test('non-finite scores and decay are skipped', () => {
   assert.equal(
     context.rankedBecauseText({ final_score: Number.NaN, time_decay_factor: Infinity }),

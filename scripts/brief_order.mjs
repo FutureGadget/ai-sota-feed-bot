@@ -6,8 +6,9 @@
 //
 // Each job is the home page's default request at `at`: the 24 hours of
 // arrivals up to that time, Brief lens. The real handler runs over the given
-// ledgers, so caps, source spreading and the top-band rules are the served
-// ones. Reads only; the ledgers are reached through a temporary directory of
+// ledgers, so the order is the served one (lib/reader-order.js). Each card
+// carries its `reader_seat` and `reader_score` (null when unlabelled).
+// Reads only; the ledgers are reached through a temporary directory of
 // symlinks because the handler resolves data/ from the working directory.
 
 import fs from 'node:fs';
@@ -23,7 +24,6 @@ const WINDOW_MS = 24 * 60 * 60 * 1000;
 const SERVING_FILES = [
   'processed/editorial.json',
   'processed/runs_index.json',
-  'feedback/source_adjustments.json',
 ];
 const CARD_FIELDS = [
   'story_key',
@@ -36,6 +36,8 @@ const CARD_FIELDS = [
   'utility',
   'published',
   'admitted_at',
+  'reader_seat',
+  'reader_score',
 ];
 
 function stageRoot(briefDir) {
@@ -70,11 +72,7 @@ async function orderAt(at) {
   if (body.has_more) return { at, error: 'window_exceeds_limit' };
   return {
     at,
-    items: body.items.map((item) => {
-      const card = { beyond_cap: Boolean(item.beyond_cap) };
-      for (const field of CARD_FIELDS) card[field] = item[field] ?? null;
-      return card;
-    }),
+    items: body.items.map((item) => Object.fromEntries(CARD_FIELDS.map((field) => [field, item[field] ?? null]))),
   };
 }
 

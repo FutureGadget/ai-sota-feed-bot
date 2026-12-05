@@ -12,15 +12,18 @@ import contextlib
 import io
 import json
 import os
+import re
 import threading
 import unittest
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from unittest import mock
 
 from pipeline import locales
 from pipeline import push_notify as push
 
+ROOT = Path(__file__).resolve().parents[1]
 CFG = push.Config()
 UI = {code: locales.ui(code) for code in locales.LOCALES}
 PAGES = {
@@ -87,6 +90,26 @@ class DetectTest(unittest.TestCase):
         self.assertEqual(state["watch_through"], "2026-12-04T01:00:00+00:00")
         self.assertEqual(state["storylines_through"], "2026-12-04T02:00:00+00:00")
         self.assertEqual((state["daily"], state["weekly"]), ("2026-12-04", "2026-W49"))
+
+    def test_the_front_page_is_the_first_seated_stories_of_the_brief(self) -> None:
+        feed = [
+            {"url": "https://example.com/a", "title": "A", "reader_seat": "changed"},
+            {"url": "https://example.com/b", "title": "B", "reader_seat": "proven"},
+            {"url": "https://example.com/c", "title": "C", "reader_seat": "fill"},
+            {"url": "https://example.com/d", "title": "D", "reader_seat": "ranked"},
+        ]
+        self.assertEqual([s["title"] for s in push.front_page(feed, 2)], ["A", "B"])
+        self.assertEqual([s["title"] for s in push.front_page(feed, 5)], ["A", "B", "C"])
+
+    def test_the_seats_are_the_ones_the_brief_order_gives(self) -> None:
+        source = (ROOT / "lib" / "reader-order.js").read_text(encoding="utf-8")
+        seats = re.search(r"const SEATED = new Set\(\[([^\]]+)\]\)", source)
+        self.assertEqual(set(re.findall(r"'(\w+)'", seats.group(1))), set(push.FRONT_SEATS))
+
+    def test_an_unlabelled_brief_has_no_front_page(self) -> None:
+        # Newest first: every arrival would lead it and push.
+        feed = [{"url": f"https://example.com/{n}", "title": str(n), "reader_seat": "unlabelled"} for n in range(6)]
+        self.assertEqual(push.front_page(feed, 5), [])
 
     def test_only_stories_new_to_the_front_page_are_events(self) -> None:
         state = {**STARTED, "front_seen": {"aaaa": "2026-12-04T10:00:00+00:00"}}

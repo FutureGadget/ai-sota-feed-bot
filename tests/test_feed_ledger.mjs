@@ -110,14 +110,15 @@ test('arrival window serves the admission ledger, not the run pool', async (t) =
   assert.equal(res.body.filters.window, 'arrival');
   assert.equal(res.body.ledger.admitted, 2);
   assert.equal(res.body.items.length, 2);
+  // Neither card has reader labels, so the Brief is newest first.
   assert.deepEqual(
     res.body.items.map((item) => item.url),
-    ['https://example.com/admitted', 'https://example.com/also-admitted'],
+    ['https://example.com/also-admitted', 'https://example.com/admitted'],
   );
   assert.ok(!res.body.items.some((item) => item.url === 'https://example.com/run-only'));
   // The admitted story was published before the arrival window; first_seen
   // (admission) is what keeps it in the 24h Brief.
-  assert.equal(res.body.items[0].first_seen, '2026-10-24T09:00:00Z');
+  assert.equal(res.body.items[1].first_seen, '2026-10-24T09:00:00Z');
 });
 
 test('calendar ranges still use the run pool and published dates', async (t) => {

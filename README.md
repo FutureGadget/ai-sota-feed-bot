@@ -137,11 +137,15 @@ Current web app behavior:
 - Sends `click` events to PostHog when opening an item link
 - One-tap reader feedback on every feed card (`👍 Useful / 👎 Not relevant / 🫧 Hype`),
   persisted in localStorage and sent to PostHog as `item_feedback`
-- Feedback is visibly closed-loop: the feed API exposes the auto-tune output
+- Votes are recorded and feed `auto_tune` and the edition ranking, which
+  orders calendar date ranges. They do not move the 24-hour Brief, which is
+  served in the reader order (`docs/product-specs/reader-order.md`). On a
+  calendar date range the feed API exposes the auto-tune output
   (`reader_tuning` block + per-item `reader_adjustment` from
   `data/feedback/source_adjustments.json`); clearly boosted sources
   (adjustment ≥ 0.05) get a `👍 Reader-boosted` badge on their cards, and the
-  footer states how many sources reader feedback boosted/downweighted and when
+  footer states how many sources reader feedback boosted/downweighted and when.
+  The Brief and the other 24-hour views carry neither
 - Trending badges on feed cards: `🔥 N sources` (cross-source coverage from
   `also_covered`) and `📈 Climbing` (rank improved ≥2 positions between the two
   most recent runs, via `rank_at_last_seen` vs `rank_prev_seen`)

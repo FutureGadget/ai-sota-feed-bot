@@ -254,6 +254,9 @@ def day_summary(
         "keeps_admission_rate": round(keeps_served / len(keeps), 4) if keeps else None,
         "rejected_gate": diagnostics.get("rejected_gate") or {},
         "rejected_quota": diagnostics.get("rejected_quota") or {},
+        "rejected_quota_jobs": diagnostics.get("rejected_quota_jobs") or {},
+        "source_quota_exempted": int(diagnostics.get("source_quota_exempted") or 0),
+        "role_quota_exempted": int(diagnostics.get("role_quota_exempted") or 0),
         "prior_story": int(diagnostics.get("prior_story") or 0),
         "stale_story": int(diagnostics.get("stale_story") or 0),
         "duplicate_url": int(diagnostics.get("duplicate_url") or 0),
@@ -383,13 +386,8 @@ def scorecard(
 
 
 def visible_top(order: Iterable[dict[str, Any]], n: int) -> list[str]:
-    """Story keys in the first ``n`` seats a reader sees.
-
-    The home page fills the front page and the Brief from the cap-compliant
-    cards only, so an over-cap card inside the first ``n`` is skipped, not
-    replaced.
-    """
-    return [story_key(card) for card in list(order)[: max(0, n)] if not card.get("beyond_cap")]
+    """Story keys in the first ``n`` seats of the served order: the home page shows them unfolded."""
+    return [story_key(card) for card in list(order)[: max(0, n)]]
 
 
 def rank_day(
@@ -400,26 +398,24 @@ def rank_day(
 ) -> dict[str, Any]:
     """Score one served Brief against one day's labeled stories.
 
-    ``order`` is the Brief as served. ``stories`` are ``brief_labels.join_labels``
-    rows. A labeled story is one with grade 1 or 2; recall is over all of them,
-    served or not, so the denominator does not move between variants. nDCG is
-    over the whole served order with graded gain, and its ideal list may hold
-    labeled stories the Brief did not serve.
+    ``order`` is the Brief as served, every card visible. ``stories`` are
+    ``brief_labels.join_labels`` rows. A labeled story is one with grade 1 or
+    2; recall is over all of them, served or not, so the denominator does not
+    move between variants. nDCG is over the whole served order with graded
+    gain, and its ideal list may hold labeled stories the Brief did not serve.
     """
     ranked = [story_key(card) for card in order]
-    visible = [story_key(card) for card in order if not card.get("beyond_cap")]
     grades = {story["key"]: float(story["grade"]) for story in stories}
     groups = {story["key"]: story.get("group") or story["key"] for story in stories}
     labeled = {key for key, grade in grades.items() if grade >= 1}
     must = {key for key, grade in grades.items() if grade >= 2}
     largest = max(sizes)
     top = visible_top(order, largest)
-    reachable = len(labeled & set(visible))
+    reachable = len(labeled & set(ranked))
     out: dict[str, Any] = {
         "labeled": len(labeled),
         "must": len(must),
         "served": len(ranked),
-        "visible": len(visible),
         "reachable": reachable,
         "ndcg": deck_metrics.alpha_ndcg(ranked, grades, groups, alpha=0.5),
         "unlabeled_in_top": sum(1 for key in top if key not in grades),
@@ -431,15 +427,15 @@ def rank_day(
         out[f"recall_at_{n}"] = deck_metrics.must_cover_recall(seats, labeled)
         out[f"must_recall_at_{n}"] = deck_metrics.must_cover_recall(seats, must)
     if labeled:
-        seats = min(largest, len(visible))
+        seats = min(largest, len(ranked))
         # Every reachable labeled story on top, and a random order of the
-        # visible list: the two ends a ranking change can move recall between.
+        # served list: the two ends a ranking change can move recall between.
         out[f"ceiling_at_{largest}"] = round(min(largest, reachable) / len(labeled), 4)
         out[f"chance_at_{largest}"] = (
-            round(seats * reachable / len(visible) / len(labeled), 4) if visible else 0.0
+            round(seats * reachable / len(ranked) / len(labeled), 4) if ranked else 0.0
         )
     placement: Counter[str] = Counter()
-    top_set, front, visible_set = set(top), set(visible_top(order, min(sizes))), set(visible)
+    top_set, front, served_set = set(top), set(visible_top(order, min(sizes))), set(ranked)
     for story in stories:
         key = story["key"]
         if key not in labeled:
@@ -448,7 +444,7 @@ def rank_day(
             placement[f"top_{min(sizes)}"] += 1
         elif key in top_set:
             placement[f"top_{largest}"] += 1
-        elif key in visible_set:
+        elif key in served_set:
             placement[f"below_top_{largest}"] += 1
         else:
             placement[str(story.get("status") or "unknown")] += 1
@@ -538,13 +534,13 @@ def random_order_null(
 ) -> dict[str, Any]:
     """What a ranking with no signal scores, and how often it clears gates 1 and 2.
 
-    Each day is (visible story keys, labeled keys, the baseline's hits in the
-    top ``size``). A draw shuffles every day's visible list. The band is the
+    Each day is (served story keys, labeled keys, the baseline's hits in the
+    top ``size``). A draw shuffles every day's served list. The band is the
     noise a real variant has to beat, and ``false_pass_rate`` is the share of
     draws that beat the baseline on pooled recall and hold two thirds of the
     days. Seeded, so the same inputs give the same numbers.
     """
-    days = [(sorted(visible), set(labeled), int(hits)) for visible, labeled, hits in days if labeled]
+    days = [(sorted(served), set(labeled), int(hits)) for served, labeled, hits in days if labeled]
     labeled_total = sum(len(labeled) for _, labeled, _ in days)
     if not days or not labeled_total:
         return {"draws": 0, "recall_mean": None, "recall_p05": None, "recall_p95": None, "false_pass_rate": None}
@@ -554,8 +550,8 @@ def random_order_null(
     passes = 0
     for _ in range(draws):
         total = held = 0
-        for visible, labeled, hits in days:
-            drawn = len(labeled.intersection(rng.sample(visible, min(size, len(visible)))))
+        for served, labeled, hits in days:
+            drawn = len(labeled.intersection(rng.sample(served, min(size, len(served)))))
             total += drawn
             held += drawn >= hits
         totals.append(total)

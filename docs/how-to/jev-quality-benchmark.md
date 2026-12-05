@@ -329,8 +329,9 @@ and ranking run unchanged.
 
 After the gate, the same model answers four more questions about every item
 the gate scored: `reader_job` and `reader_distance` (choice), `reader_measured`
-and `reader_actionable` (noul). They feed a shadow ranking of the Brief and
-never the gate. Contract: `docs/product-specs/live-feed.md`, "Reader labels".
+and `reader_actionable` (noul). They order the served Brief and never feed
+the gate. Contract: `docs/product-specs/live-feed.md`, "Reader labels", and
+`docs/product-specs/reader-order.md`.
 
 - The questions, the label weights and the composition numbers are in
   `config/reader_rank.yaml`. The switch and the request budget are

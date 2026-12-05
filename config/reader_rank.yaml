@@ -1,10 +1,12 @@
-# Reader-question ranking for the Brief (shadow).
+# Reader-question ranking for the Brief.
 #
 # The quality judge (Jev) answers four questions about each item it gates,
 # from the point of view of one reader. Those answers are the item's reader
 # labels, and `reader_score` is a deterministic product of them and the judge
-# score. Nothing here changes the served order: the feed API offers a
-# composed reader order as an alternative for a side-by-side comparison.
+# score. The score is a Brief card's admission utility
+# (pipeline/brief_ledger.py), and the feed API serves the Brief in the
+# composed reader order below (lib/reader-order.js,
+# docs/product-specs/reader-order.md).
 #
 # pipeline/reader_rank.py reads this file, pipeline/reader_labels.py asks the
 # questions, and docs/product-specs/live-feed.md ("Reader labels") is the
@@ -148,6 +150,11 @@ score:
 # account_seats    seats one X account can hold
 # judge_floor      a card with a judge score under this takes no seat (an
 #                  unjudged card can). A noise story never takes one
+# paper_seats      seats papers can hold. One past the limit follows every
+#                  other eligible story (the owner's earlier top-band rule)
+# seat_floor       a labelled card scoring under this takes no seat. The twelfth
+#                  seat of the approved day scored 0.35; a far-off paper
+#                  scores about 0.05
 composition:
   size: 12
   changed_seats: 3
@@ -156,3 +163,5 @@ composition:
   extra_new_decay: 0.7
   extra_new_floor: 0.3
   judge_floor: 0.6
+  seat_floor: 0.2
+  paper_seats: 3

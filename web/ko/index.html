@@ -156,7 +156,7 @@
         "feed.unavailableStatus": "피드를 사용할 수 없습니다. 지금은 피드를 불러올 수 없습니다.",
         "feedback.hype": "🫧 과장",
         "feedback.irrelevant": "관련 없음",
-        "feedback.thanks": "감사합니다. 보내 주신 의견은 내일의 랭킹에 반영됩니다.",
+        "feedback.thanks": "감사합니다. 의견이 기록되었습니다.",
         "feedback.useful": "유용함",
         "form.emailAddress": "이메일 주소",
         "form.emailMe": "이메일로 받기",
@@ -2356,7 +2356,7 @@
     // tap Not relevant. Stored LOCALLY ONLY and NEVER synced to the ranking:
     // hiding lets a reader clear out read stories so the feed shows what's new,
     // and that is deliberately NOT a relevance vote. The Not relevant button
-    // still fires its own `item_feedback` signal (that part tunes ranking), but
+    // still fires its own `item_feedback` signal (the recorded vote), but
     // the hide it triggers is independent — see the decoupling note in the
     // `irrelevant` branch of the feedback click handler. `item_hide` analytics
     // events are emitted but pipeline/feedback.py only ingests `item_feedback`,
@@ -3292,7 +3292,9 @@
     // real ranking adjustments (pipeline/auto_tune.py via the feed API's
     // reader_tuning block), surface it as a visible top-of-feed banner with
     // honest counts — our most differentiating, anti-filter-bubble signal.
-    // Stays hidden while no adjustments exist.
+    // Stays hidden while no adjustments exist. The API sends the block only
+    // with a view in the edition ranking's order (a calendar date range): the
+    // Brief is ordered by reader score, which no vote or click changes.
     function renderReaderTuningNote(rt) {
       const banner = document.getElementById('readerTuningBanner');
       if (!banner) return;
@@ -4108,6 +4110,9 @@
       if (!it || typeof it !== 'object') return '';
       const why = cleanText(it.why_it_matters);
       if (why && !isMechanicalWhy(why)) return '';
+      // A Brief ledger card is ordered by its reader score
+      // (docs/product-specs/reader-order.md), not by the reasons below.
+      if (it.admitted_at) return '';
       const parts = [];
       const topics = (Array.isArray(it.matched_topics) ? it.matched_topics : [])
         .filter((t) => String(t || '').trim())
@@ -4278,7 +4283,8 @@
       const { attr: enAttr, tag: languageTag } = languageMarks(it);
       // Reciprocity: surface when reader clicks/feedback boosted this source's
       // ranking (auto-tune adjustment via the feed API). Threshold keeps the
-      // badge meaningful — only clearly boosted sources get it.
+      // badge meaningful: only clearly boosted sources get it. A Brief card
+      // never carries reader_adjustment.
       const isReaderBoosted = Number(it.reader_adjustment || 0) >= 0.05;
       const alsoHtml = alsoCovered
         .map((e) => `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener" title="${esc(e.title || '')}">${esc(sourceDisplayName(e.source))}</a>`)
@@ -5031,11 +5037,12 @@
     }
 
     // How the visible stories split on the Brief lens: whether they open as a
-    // front page, and where the fold starts. The front page is composed of
-    // the cap-compliant Brief, never of the expandable pool, so on a thin day
-    // an over-cap card cannot fill a slot. Its brief ends at BRIEF_STORIES;
-    // the stories after that join the over-cap pool under the fold. Search
-    // and the other views never fold.
+    // front page, and where the fold starts. The brief ends at BRIEF_STORIES
+    // and the stories after it sit under the fold. The 24-hour Brief arrives
+    // in the reader order with no `beyond_cap` card, so it folds by position
+    // alone. A calendar date range still arrives capped: there the front page
+    // is composed of the cap-compliant cards only, so on a thin day an
+    // over-cap card cannot fill a slot. Search and the other views never fold.
     function briefLayout(visible, briefLens) {
       const capStart = briefLens ? visible.findIndex((it) => it.beyond_cap) : -1;
       const capCompliant = capStart >= 0 ? capStart : visible.length;
@@ -5103,9 +5110,8 @@
         </div>`;
     }
 
-    // The editorial caps keep the TOP of the brief mixed. A story beyond the
-    // mix is still admitted for the window, so it continues below this fold
-    // instead of disappearing when a newer story arrives from the same source.
+    // Every story after the brief's twelve is still admitted for the window,
+    // so it continues below this fold instead of disappearing.
     function poolToggleLabel(open, remaining, where) {
       const one = remaining === 1;
       const key = open ? (one ? 'pool.hideOne' : 'pool.hideMany') : (one ? 'pool.showOne' : 'pool.showMany');
@@ -5771,7 +5777,7 @@
             runId: fbBtn.dataset.runId || null,
           });
           // Not relevant also clears the story from the feed — but only as a
-          // LOCAL hide. The relevance vote above is the part that tunes ranking;
+          // LOCAL hide. The relevance vote above is the part that is recorded;
           // the hide is the reader's view bookkeeping and is never synced as a
           // signal. (Retracting the vote does not auto-unhide; use Undo/Restore.)
           if (fbBtn.dataset.fbSignal === 'irrelevant' && active === 'irrelevant' && viewState === 'feed') {

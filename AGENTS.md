@@ -21,7 +21,7 @@ pipeline/build_digest.py               -> data/processed/latest.json + data/dige
    raw -> editorial pre-ranking -> Jev gate/category -> ranking -> edition
    (pipeline/judge.py + pipeline/editorial_judge.py; incremental no-delta skip)
    after the gate, pipeline/reader_labels.py asks Jev the reader questions
-   (shadow ranking labels; own request and store; fail-open)
+   (labels that order the Brief; own request and store; fail-open)
    then pipeline/summaries.py: Haiku summary_1line + brief per edition + ledger card
    (cache data/processed/summaries.json; shared USD ledger; fail-open)
 pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission ledger)
@@ -149,8 +149,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   reads posts the x-watch routine committed under `data/browsed/x/` and never
   contacts X; it stamps them `type: "opinion"`, the one definition being
   `sources_config.is_opinion()` in Python and `isOpinionItem()` in
-  `lib/editorial.js`. Opinions stay ranked in the Brief (capped to two above
-  the fold), get their own Opinions view, leave the News and Platform views, and
+  `lib/editorial.js`. Opinions stay ranked in the Brief (one of the twelve
+  composed seats per X account; the Opinions view keeps its lane cap of two),
+  get their own Opinions view, leave the News and Platform views, and
   every opinion card shows its `summary_1line`. The `skill_launches` type
   reads Skill Radar's committed `data/skills/launches.json` and never contacts
   GitHub: one `news` item per launch, ranked in its own judge-gated
@@ -186,7 +187,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     and attaches `reader` to the item. Fail-open, one `reader_labels ...` log
     line per build, switch `reader_labels.enabled` in `config/judge.yaml`. The
     gate's scores, cache keys and store are the same with it on or off
-  - `reader_rank.py` - pure functions for the shadow reader ranking of the
+  - `reader_rank.py` - pure functions for the reader ranking that orders the
     Brief: label validation, the judge questions built from the config,
     `reader_score` (label weights, judge term, stale-on-arrival factor) and
     the card fields. It does not compose the order: the feed API does, from
@@ -243,9 +244,15 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     judged pool, applies the `config/brief.yaml` gate and quotas, and appends
     one card per admitted story to `data/brief/<UTC date>.json`. The default
     24h feed reads this ledger; calendar ranges still read the run pool. Also
-    a CLI: `backfill --days N`, `prune`, `show`. `stamp_reader_fields` gives a
-    card its `reader` labels and `reader_score` once, from its pool row; they
-    never affect admission or the served order.
+    a CLI: `backfill --days N`, `prune`, `show`. A card's `utility` is its
+    `reader_score` (`utility_basis: reader`), 0 while it has no labels
+    (`unlabelled`), or its release tier's value (`release:<tier>`).
+    `stamp_reader_fields` gives a card its `reader` labels and `reader_score`
+    once, from its pool row; a card admitted unlabelled then takes the score
+    as its utility. Each run stamps before it admits, and
+    `stamp_previous_day` stamps yesterday's file too. The per-source six-hour
+    guard and the role caps hold and count only releases, unlabelled cards
+    and `new`/`noise` stories.
   - `enrich.py`, `content_fetch.py` — mechanical enrichment, page excerpts
     (`build_content_map` is called from the collector for `fetch_content`
     sources; the excerpt feeds keyword gates only, never display).
@@ -349,11 +356,14 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     join to Brief cards and the grading-packet sample. Used by
     `scripts/feed_replay.py`
   - `feed_metrics.py` - pure replay metrics for the served Brief: admission
-    coverage vs judge keeps, gate/quota reasons, role/source mix, publish-to-
-    admission lag, top-10 Jaccard/rank displacement, and unexpected-eviction
-    detection, plus the rank scorecard (recall of labeled stories in the top 5
-    and top 12, nDCG, the four ship gates, a seeded random-order noise band).
-    Used by `scripts/feed_replay.py`.
+    coverage vs judge keeps, gate/quota reasons (with the ledger's
+    `rejected_quota_jobs`, `source_quota_exempted` and
+    `role_quota_exempted`), role/source mix,
+    publish-to-admission lag, top-10 Jaccard/rank displacement, and
+    unexpected-eviction detection, plus the rank scorecard over the whole
+    served order (recall of labeled stories in the top 5 and top 12, nDCG,
+    the four ship gates, a seeded random-order noise band). Used by
+    `scripts/feed_replay.py`.
   - `source_health.py`, `source_alerts.py`, `ops_daily_summary.py`,
     `prune_runtime_data.py` — ops
   - `collect_models.py` - Model Release Radar data layer: joins LMArena
@@ -397,8 +407,13 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   per Web Push subscription under `push/subs/`; parses every field, rate limited
   by the `PUSH_LIMITER` binding, 503 until `VAPID_PUBLIC_KEY` is set).
   Shared JavaScript lives in the root `lib/` directory (`editorial.js`,
-  `editorial-catalog.js`, `follow.js`, `reader-id.js`, `data-source.js`), never
-  under `api/`, so the Worker imports plain modules.
+  `editorial-catalog.js`, `follow.js`, `reader-id.js`, `data-source.js`,
+  `reader-order.js`), never under `api/`, so the Worker imports plain modules.
+  `editorial.js` holds the display caps (`orderWithEditorialCaps`) for every
+  view except the 24-hour Brief, and the title quarantine for all of them.
+  `reader-order.js` (`readerOrder`) orders the Brief: a composed top twelve
+  from the cards' reader labels, then every other card, no source or role
+  caps (`docs/product-specs/reader-order.md`).
   Data reaches them through `lib/data-source.js`: disk in Node/tests, R2 in the
   Worker. The R2 key allowlist is `scripts/r2_sync.py`
   (`EXACT_FILES` + `TOP_LEVEL_DIRS`) and each route's preload list in
@@ -421,8 +436,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   watch something) between them. On the default Brief the list opens with
   "Today in 30 seconds" (the first five stories, each with its why line,
   beside a rail of developing storylines, the daily recap link and the email
-  signup), then "The rest of the brief" to story 12; every list row puts the
-  source in a right column aligned with the rail. `nav-updates.js` (shared,
+  signup), then "The rest of the brief" to story 12, then the rest of the
+  window under a collapsed fold; every list row puts the source in a right
+  column aligned with the rail. `reader-order.html` is the unlinked
+  `/reader-order` page that explains the Brief's order. `nav-updates.js` (shared,
   deferred) renders published-item discovery in the Desk and section roots;
   `editorial-state.js` tracks opened versions.
   `updates.html` is the complete Latest/Unread collection.
@@ -529,18 +546,20 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `models.yaml` - Model Release Radar source config: LMArena/Artificial
     Analysis endpoints, join alias map, license classification, recency/
     max-models policy
-  - `editorial.yaml` - source roles/caps, search and first-party quarantine
-    patterns, story-cluster thresholds, seen-memory edition caps, and
-    `brief_top_band` (research cap and lead rule for the ledger-served Brief;
-    kept equal to `ranking.yaml` `top_band_constraints` by
-    `tests/test_brief_top_band.py`)
+  - `editorial.yaml` - source roles, the display caps (`caps`, `role_totals`,
+    `source_decay`) for every view except the 24-hour Brief, search and
+    first-party quarantine patterns, story-cluster thresholds,
+    seen-memory edition caps, and `brief_top_band` (research cap and lead
+    rule for the Brief lens of a calendar date range; kept equal to
+    `ranking.yaml` `top_band_constraints` by `tests/test_brief_top_band.py`)
   - `decks.yaml` - deck selector weights, unjudged priors, release-tier
     scores, story-collapse switch, and per-deck budget/min_utility/source,
     role and category caps (daily, weekly), plus the published recap's
     per-role card caps (`recap`)
   - `brief.yaml` - served-Brief admission ledger: release/review/unjudged
-    gates, utility weights (judge, platform, coverage, source tune, freshness,
-    must-cover), and generous daily/per-source quotas
+    and opinion gates, the release tier utilities, and the flood-guard quotas
+    (daily; per role and per source per six hours, both skipping `changed`
+    and `proven` stories)
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -549,11 +568,13 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     feed-quality-v3 rubric, `rubrics.opinion` (opinion-quality-v1, the X-post
     question with a filler gate), evidence floor (300 chars, releases
     exempt), thresholds, cache, and context budget
-  - `reader_rank.yaml` - shadow reader ranking of the Brief: the reader
+  - `reader_rank.yaml` - the reader ranking that orders the Brief: the reader
     sentence, the four judge questions (`job`, `distance`, `measured`,
     `actionable`) with label weights, the score terms and the stale-on-arrival
-    grace and half-life per job, and `composition`, the numbers the feed API
-    composes the reader order with (size, seats, judge floor).
+    grace and half-life per job, and `composition`, the numbers
+    `lib/reader-order.js` composes the Brief with (size, seats, judge floor),
+    published to the API as `reader_rank.composition` in
+    `data/processed/editorial.json`.
     `config/judge.yaml` `reader_labels` holds the switch, the request budget
     and the store path
   - `skills.yaml` - Skill Radar discovery channels (momentum star bands, topics,
@@ -565,8 +586,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `public/`), `r2_sync.py` (publishes the API's data allowlist to R2),
   `build_served_data.mjs` (precomputes the expensive multi-file reads),
   `feed_replay.py` (served-Brief stability/admission scorecard; `rank`
-  replays the Brief under a config variant and scores its top 5 and top 12
-  against recap and owner labels, `compare` prints the four ship gates,
+  replays the Brief under a config variant, orders it through
+  `scripts/brief_order.mjs` (each card with its `reader_seat` and
+  `reader_score`), and scores its top 5 and top 12 against recap and owner
+  labels, `compare` prints the four ship gates,
   `packet` writes the owner's grading sample; runbook
   `docs/how-to/feed-replay.md`),
   `persist_static_i18n.py` (paid static-output checkpoint/recovery and offline
@@ -673,9 +696,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   sources read the last 3 days of files
 - `data/brief/<YYYY-MM-DD>.json` - the served Brief admission ledger (UTC
   day): `items` keyed by story id, with display/judge fields, `admitted_at`,
-  `first_seen`, `last_seen`, `utility`, and `also_covered`, plus `reader`
-  (four labels and the rubric version) and `reader_score` on a card the judge
-  labelled (shadow ranking, read by nothing that orders the feed). Append-only
+  `first_seen`, `last_seen`, `utility`, `utility_basis` (`reader`,
+  `unlabelled` or `release:<tier>`) and `also_covered`, plus `reader` (four
+  labels and the rubric version) and `reader_score` on a card the judge
+  labelled; the score orders the Brief. `diagnostics` adds
+  `source_quota_exempted`, `role_quota_exempted` and `rejected_quota_jobs`. Append-only
   within the day; 3-day retention. The default 24h `/api/feed` window reads it; the
   editor-deck selector joins it as `in_brief`. Written by
   `pipeline/brief_ledger.py`, committed by `run_full.sh`, and served by the
@@ -820,9 +845,13 @@ Lab protocol and results, nested under Playbook) ·
 `/models` (Model Release Radar: price/capability/community signal per model) ·
 `/skills` / `/skills/<family>` (Skill Radar: agent skills ranked by momentum
 and adoption, static, no API) ·
-`/voices` · `/updates` · `/s?u=<url>` share redirect ·
+`/voices` · `/updates` · `/reader-order` (unlinked, noindex: explains the
+Brief's order, the twelve with their labels and the stories that just
+missed) · `/s?u=<url>` share redirect ·
 `/rss.xml` · `/sitemap.xml` · `/llms.txt` ·
-APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
+APIs: `/api/feed` (the Brief lens of the 24-hour arrival window is served in
+the reader order, `lib/reader-order.js`; spec
+`docs/product-specs/reader-order.md`), `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
 `/api/storylines`, `/api/topics`, `/api/foundations`, `/api/playbook`
 (`?lab=latest|list|<slug>` for the Skill Lab pilot),
 `/api/models`, `/api/client-config`, `/api/updates`
@@ -857,16 +886,25 @@ APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
   and the global `judge_gate` is off, so a drop consumes `max_per_source` before
   the merge discards it at `headroom_min_score`. `judge_gate.slot_overrides`
   gates it at selection time for the lanes where that seat is scarce.
-- **The served Brief is append-only within its 24-hour arrival window.**
+- **The served Brief is append-only within its 24-hour arrival window, and
+  ordered by reader score, not by caps.**
   The default `window=arrival` path reads `data/brief/<date>.json`, written by
   `pipeline/brief_ledger.py` from the day's judged pool. Admission is one card
   per story, once: a pool row's `first_seen_run` restarts every UTC day, so
   the ledger bounds admission by the earliest sighting across the retained
   pool days (`config/brief.yaml` `admission`) and never by that field alone.
-  Quotas are flood guards, and `caps`/`role_totals`
-  only order the top (over-cap stories stay in the response with
-  `beyond_cap: true` under a collapsed fold). Calendar ranges still read the
-  accumulated run pool, ordered by `score_at_first_seen`. RSS uses
+  A card's utility is its `reader_score`; while labels are missing it is 0,
+  and admission under the role caps is first come, first served. Quotas are
+  flood guards. The Brief lens is ordered by `lib/reader-order.js`, from the
+  ledger or the run-pool fallback alike: twelve composed seats, then every
+  other card, nothing dropped, no source or role cap, no `beyond_cap`. While
+  a seat is free the newest unlabelled cards fill the twelve. With no
+  labelled card it is every card, newest first, and no front-page push goes
+  out. `caps`/`role_totals` still order every other view, calendar ranges and
+  RSS (over-cap stories stay with `beyond_cap: true`). Calendar ranges read
+  the accumulated run pool, ordered by `score_at_first_seen`, and their Brief
+  lens also keeps the top-band rules (`brief_top_band`, `applyTopBandRules`,
+  `balanceTopBand`): without them 40 of 79 replayed windows led with a paper. RSS uses
   `orderWithEditorialCaps` and keeps over-cap admitted items; do not
   reintroduce a primary-only cap that drops them. When the ledger is missing,
   or a retained or already-built day has no file, the run pool is the
@@ -948,7 +986,8 @@ those products are structurally bad at:
    you're caught up"), vs. infinite engagement-optimized feeds.
 2. **Transparent / anti-hype** — one shared deterministic ranking for everyone,
    🫧 hype flagging, source reliability tracking, and visible reader-tuning
-   (Reader-boosted badges). Explicitly not a personalized filter bubble; pinned
+   on calendar date ranges (the Reader-boosted badge and tuning banner); the
+   Brief shows one shared order that no vote or click moves. Explicitly not a personalized filter bubble; pinned
    topics are a lens, not a bubble.
 3. **Memory** — storylines ("what happened next with X"), daily/weekly recaps
    ("what did I miss this week"), and durable `/story/<sid>` permalinks. This

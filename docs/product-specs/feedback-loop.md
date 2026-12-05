@@ -119,6 +119,12 @@ item highlighted and a feedback signal:
   events count individually) and reports counts by signal and by item source.
 
 ## Consumption: source weight auto-tuning (v1.3)
+Votes are recorded. They feed `auto_tune` and, through it, the edition
+ranking (`pipeline/ranking.py`), which orders calendar date ranges, the pool
+the judge reads and the editor decks. They do not move the Brief: the Brief is
+served in the reader order (`reader-order.md`), which reads no vote or click.
+The thank-you line after a vote says "Thanks. Your vote is recorded."
+
 `pipeline/auto_tune.py` turns accumulated signal into per-source score
 adjustments applied by the ranking pipeline:
 
@@ -129,7 +135,10 @@ adjustments applied by the ranking pipeline:
   keeps every `delta_ctr` at 0. `apply` still computes and records each
   source's `ctr_ratio` in `details`, and the file's `config.ctr_enabled`
   says the part is off, so the reader-tuning banner, the "Reader-boosted"
-  badge and the ops summary reflect explicit votes only. Turn it back on only
+  badge and the ops summary reflect explicit votes only. The banner and the
+  badge appear only on run-pool views (calendar date ranges); the feed API
+  sends no `reader_tuning` or `reader_adjustment` with the Brief or any other
+  ledger-served view. Turn it back on only
   when the client logs item-level impressions with positions (exec plan
   `2026-12-05-feed-value-score.md`, phase 1) with enough volume, and the
   `sync-ctr` click query filters bots. When on: per-source clicks pulled from PostHog

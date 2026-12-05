@@ -14,8 +14,13 @@ Sources (RSS/sitemap/arXiv/GitHub releases)
       cached in data/processed/summaries.json; after the gate,
       pipeline/reader_labels.py asks Jev the reader questions for the gated
       items, answers stored in data/processed/reader_labels.json, and the
-      Brief ledger stamps reader + reader_score on its cards: a shadow
-      ranking that the served order does not read)
+      Brief ledger stamps reader + reader_score on its cards; reader_score is
+      the card's admission utility and orders the served Brief)
+   -> pipeline/brief_ledger.py         (data/brief/<date>.json: the 24h Brief's
+                                        admission ledger)
+   -> api/feed.js + lib/reader-order.js (the Brief at request time: a composed
+                                        top twelve by reader_score, then every
+                                        other card; docs/product-specs/reader-order.md)
    -> data/processed/latest.json       (the feed)
    -> data/processed/classified.json   (judge verdicts/categories; joined into the editor-deck input bundles by pipeline/deck_quality.py)
    -> data/quality/pool/<date>.json    (whole post-judge Stage A pool per UTC day with edition membership;
@@ -48,6 +53,7 @@ Reader feedback loop (daily):
                   -> pipeline/auto_tune.py (CTR + feedback)
                   -> data/feedback/source_adjustments.json
                   -> applied as source_tune in the next ranking run
+                     (the edition ranking; the Brief's reader order reads no vote)
 ```
 
 ## Runtime
