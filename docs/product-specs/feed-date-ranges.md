@@ -55,3 +55,10 @@ result and asks the reader to narrow the range. The Brief's fold is not a
 truncation: the stories under it are already in `items`. On the 24-hour Brief
 the fold starts after story 12 (`reader-order.md`). On a calendar range it can
 start earlier, at the first card with `beyond_cap: true`.
+
+The Brief lens of a calendar range is not the reader order. It reads the run
+pool in the edition ranking's order under the editorial caps, and the
+top-band rules (`config/editorial.yaml` `brief_top_band`, `api/feed.js`
+`applyTopBandRules` and `balanceTopBand`) then reorder its cap-compliant top:
+at most 3 research items in the top ten, no paper or video lead, and at most
+3 cards per source in the top five. They never drop a card.
