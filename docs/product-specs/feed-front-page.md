@@ -1,43 +1,63 @@
 # Live feed front page
 
-Status: shipped as the only feed layout (2026-10-10); simplified the same day.
+Status: shipped as the only feed layout (2026-10-10); simplified the same day;
+"Today in 30 seconds" on a 1240px page since 2026-12-05.
 Decision records: `docs/design-docs/decision-log.md` (2026-10-10, "Broadsheet
-theme for every page; the feed front page replaces the ledger opening" and
-"Quieter feed front page: a headline and one source line per story").
+theme for every page; the feed front page replaces the ledger opening";
+"Quieter feed front page: a headline and one source line per story"; and
+2026-12-05, "Today in 30 seconds: a twelve-story brief on a 1240px home page").
 Site-wide palette and type: `docs/FRONTEND.md`, "Site theme".
 
 ## What it is
 
-The Brief's first five stories are set like a newspaper front page. Ranking
-and item selection are unchanged; the API supplies a stable admission order,
-and a top-band pass keeps one source from taking more than three of the five
-slots. Only the presentation differs from the rest of the list. Each story
-reads as a headline plus one source line; only the lead carries a standfirst
-(an opinion always shows its summary, see [Opinions](#opinions)). The standfirst is `summary_1line`; when that
-echoes the title or is empty, the lead uses the first sentence of the Jev
-`content_excerpt` (HN link posts often need this).
+The default Brief opens as a front page: "Today in 30 seconds", five numbered
+stories a reader can take in at a glance, with a rail beside them, then "The
+rest of the brief" to story 12. The brief ends there; everything after it
+waits under the collapsed fold. Ranking and item selection are unchanged: the
+order is the Brief order from `/api/feed`, and a top-band pass keeps one source
+from taking more than three of the five slots.
+
+Each of the twelve stories shows its headline (the card title, as everywhere
+else), its why line, and a source line. The why line is the card's
+`summary_1line`, cleaned like any card summary; a card without one shows no
+why line. The lead alone falls back to the first sentence of the Jev
+`content_excerpt` when its `summary_1line` is empty or echoes the title (HN
+link posts often need this), never under a translated headline and never for
+an opinion.
 
 | Element | Treatment |
 |---|---|
-| Page width | One 980px column at every width. The masthead, the lens row and the story list share its left and right edges, as on `/daily`. Nothing sits beside the list |
+| Page width | One 1240px column. The masthead, the lens row and the story list share its left and right edges |
 | Masthead | Left-aligned Geist "The daily paper for AI engineers." with the status line (story count, last update) set small below it. The status line wraps only at its " · " separators, so each part ("2시간 전 업데이트") stays whole unless it alone is wider than the line. No kicker or promise line. A 1px rule above the lens controls; the active lens is a filled pill |
 | Lens row | Two tabs, Brief (with its count) and All, then one native select labelled More with Platform, Research, Releases, News, Opinions and Saved, each with its count. Choosing an option opens that view: Brief and All un-press and the select shows the view as a filled pill, without its count (the status line gives it). Brief or All resets the select to More. The range picker and search sit at the right. Both selects are as wide as the option they show, from the first paint (CSS `field-sizing: content`, with a measured width where a browser lacks it), never as wide as their longest option. At 390px the row fits on one line in every language; on a narrower screen the range picker and search wrap together under the views. One table, `FEED_VIEWS` in `ui/templates/index.html`, defines the views; the tabs, the options, the active state, the view names and the onboarding topics derive from it |
 | Filter chips | Hidden on the default Brief; shown only for a non-default lens or pinned topics |
 | Between the lens row and the front page | Nothing for a first-time reader. A reader who watches at least one entity sees the watchlist module ([watchlist](watchlist.md)); a returning reader with new stories sees Catch me up at the top of the list |
-| Section heading | "Front page" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
-| Rank 1 | **Lead**: kicker (`01 Agent engineering`: red mono rank, sentence-case category from the judge), large tight Geist headline, muted standfirst with no drop cap, left 58% column |
-| Ranks 2-5 | **Headlines**: numbered, beside the lead, headline and source line only (three headlines when the Brief has exactly four stories) |
-| Rank 6+ | The same headline cards under "The rest of the brief" (with the curated remainder count) |
-| Pool fold | After the last cap-compliant story: "More from the past 24 hours" plus a Show/Hide control for the over-cap pool |
+| Section heading | "Today in 30 seconds" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
+| Ranks 1-5 | The left column, `minmax(0,1.6fr)` of the page, with a 1px rule between it and the rail. Each story: a mono rank (red for 01), the headline, the why line (16px, at most about 36rem wide, in `color-mix(in srgb, var(--fg) 80%, var(--bg))`), then a mono source line with ☆ save and "⋯". **Story 01** adds a red mono uppercase kicker (the judge category) and a 2.375rem display headline, with a 17px why line. Stories 02-05 use 1.25rem headlines |
+| Rail | The right column, `minmax(0,1fr)`. "Still developing": the three storylines updated most recently (`/api/storylines`, the data the page already loads for its badges), each with its label, "day N · M stories", and the narrative's what's-new line (the latest title when there is no narrative), linking to the storyline page in the reader's language. Then "Read the latest daily recap →", then an email card ("Tomorrow's five, by email") whose button is the in-page signup CTA (`data-subscribe-inline`, placement `feed_rail`). Without storylines the rail has no storyline block and no empty heading. A reader this browser already subscribed sees no email card |
+| Ranks 6-12 | "The rest of the brief" (with its count), as rows: rank, headline (1.125rem) and why line in the text column; on desktop the source name, then age and badges, in the right column aligned with the rail. No brief control |
+| Rank 13+ | Under the collapsed "More from the past 24 hours" fold, with the over-cap pool, as plain rows (no why line) |
+| Pool fold | After story 12, or after the last cap-compliant story on a thinner day: "More from the past 24 hours" and the count beside a Show/Hide control |
+| Finish line | "You're caught up on the brief", "12 stories, read top to bottom. The next brief arrives by email each morning." and the email CTA |
 | Reader-tuning note | A footnote under the finish line, not a banner above the list |
+
+Below 761px everything is one column: the five, then the rail, then the rest
+of the brief, with the source line under each story's text.
 
 ### Story cards
 
 Every card in the list, front page or not, is:
 
-- the headline (Geist semibold), with a small Geist Mono rank to its left, then
-- one source line: source (muted), time, type and New badges, the
-  storyline badge, then ☆ save and a "⋯" button.
+- a small Geist Mono rank to the left,
+- the headline (Geist semibold), then the why line on the twelve stories of
+  the brief, then
+- one source line: source, time, type and New badges, the storyline badge,
+  then ☆ save and a "⋯" button. On desktop a row puts the source line in the
+  right column: the source name on its own line, then the time and badges.
+
+Every other view (All, Platform, Research, Releases, News, Opinions, Saved,
+other ranges, search) uses the same rows at the same widths, so a long title
+never runs the full page width. Those views show no why lines.
 
 An opinion card adds its summary between the two (see [Opinions](#opinions)).
 
@@ -57,7 +77,7 @@ a slot without one is left out of the line.
 ### Briefs on the front page
 
 A feed item may carry `brief`, a 3-5 sentence summary of the article in the
-card's language. Only the five front-page cards show it, and only when the
+card's language. Only the five stories of "Today in 30 seconds" show it, and only when the
 item has one. Every other card, and every view without a front page, shows no
 brief and no control for one.
 
@@ -69,12 +89,12 @@ On those cards the headline opens the brief in place:
   the chevron.
 - A plain click, Enter, or Space on the headline toggles the brief. Several
   briefs can be open at once.
-- The open panel sits under the headline (under the lead's standfirst, which
+- The open panel sits under the headline (under the why line, which
   stays): the brief, then one link, "Read the original ↗" (`card.briefOriginal`),
   which opens the article in a new tab. The label names no source: for an
   aggregator item the card's source is the aggregator, while the link opens
-  the article itself. A thin rule on its left sets it apart from the
-  standfirst.
+  the article itself. A thin rule on its left sets it apart from the why
+  line.
 - The headline stays a real link to the article. Cmd/ctrl/shift/alt-click,
   middle click, long-press, and the `o` shortcut open the article as before.
 
@@ -100,7 +120,7 @@ shows one (Brief, front page, Opinions, All, search, Saved):
 - The type badge reads "Opinion" (`badge.opinion`). As the front-page lead,
   the kicker reads "Opinion" instead, and the badge is left out.
 - The summary is always visible under the headline, muted, at list size
-  (`.opinion-summary`; the lead keeps its standfirst style). A post's title is
+  (`.opinion-summary`; in the brief it is the why line). A post's title is
   its first words ("thanks", "Hell yes!"), so the summary carries the context.
   It is cleaned like any card summary: a summary that only echoes the title
   is dropped, and the card is then the headline and the source line. The lead
@@ -124,33 +144,38 @@ Precision styling, 2026-11-07).
 ## When it renders
 
 The front page renders only when **all** of these hold. Otherwise the feed
-shows the ordinary ledger:
+shows the ordinary rows:
 
 - the Brief lens is active,
 - no search query,
-- at least 4 visible stories.
+- at least 4 cap-compliant stories.
 
-The five stories come from the stable pool for the selected window. A refresh
+The stories come from the stable pool for the selected window. A refresh
 does not reshuffle them unless a newly admitted story's score enters the top
 band; the body below stays in place.
 
-Five stories is the full layout: a lead plus four headlines. With exactly four,
-the front page renders as a lead plus three headlines and the "rest of the
-brief" heading is omitted. Fewer than four falls back to the ordinary ledger,
-which is clearer than a front page with too little to fill it.
+Five stories is the full layout. With exactly four, the five become four, the
+rail sits beside them, and the "rest of the brief" heading is omitted. Fewer
+than four falls back to the ordinary rows, which are clearer than a front page
+with too little to fill it. `briefLayout()` in `ui/templates/index.html` owns
+the split (`FRONT_PAGE_STORIES = 5`, `FRONT_PAGE_MIN_STORIES = 4`,
+`BRIEF_STORIES = 12`); `tests/test_feed_front_page_layout.mjs` runs it.
 
 Saved, Platform/Research/Releases/News/Opinions/All, and search views never use
-the front page; they use the same headline cards. Feed companions that would land inside
-it (first-visit prompt, subscribe nudge, Editor's Desk notes) move three stories past the "rest of the brief" heading, so nothing
-interrupts the front page or the heading. The finish line is unchanged.
+the front page; they use the same rows. Feed companions that would land inside
+the brief (first-visit prompt, subscribe nudge, Editor's Desk notes) move to
+after story 8, so nothing interrupts the five, the rail or the heading under
+them. The finish line closes the Brief.
 
 ## Interaction contract
 
 Front-page stories are ordinary feed cards (`#list > article[data-item-key]`)
-with an extra `fp-lead`/`fp-second` class. CSS floats reflow them
-(`#list:has(> article.fp-lead)`); there is no wrapper element. Save, share, hide
-with undo, swipe-to-hide, `j`/`k` selection, focus restoration, impressions and
-click tracking therefore behave exactly as in the ledger.
+with an extra `fp-lead`/`fp-second`/`fp-row` class; stories under the fold
+carry `folded-card`. On desktop the five float down the text column and the
+rail (`aside.fp-rail`) is the block after them, so the reading and tab order is
+the five, then the rail, then the rest. There is no wrapper element. Save,
+share, hide with undo, swipe-to-hide, `j`/`k` selection, focus restoration,
+impressions and click tracking therefore behave exactly as in the ledger.
 
 The Useful / Not relevant / Hype buttons live in the "⋯" panel on every card.
 They stay in the DOM (inside the closed `<details>`), because they feed
@@ -173,7 +198,7 @@ Briefs:
   belongs to that control; Enter on a selected card with nothing focused, and
   `o` always, open the article.
 
-Below 860px the front page is a single column in rank order. At no width may it
+Below 761px the front page is a single column in rank order. At no width may it
 add horizontal scrolling.
 
 ## Watching it

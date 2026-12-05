@@ -81,7 +81,7 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn('data-catchup-open=', self.html)
         self.assertIn('data-pool-toggle="1"', self.html)
         self.assertIn("t('pool.moreFrom', { range: where })", self.html)
-        self.assertIn("beyond-cap-card", self.html)
+        self.assertIn("folded-card", self.html)
         self.assertIn("beyond_cap", self.html)
 
     def test_empty_window_widens_once(self) -> None:
@@ -118,7 +118,7 @@ class LiveFeedSurfaceTest(unittest.TestCase):
     def test_rank_climb_context_is_available_to_assistive_technology(self) -> None:
         self.assertIn("const climbingLabel = isClimbing", self.html)
         self.assertIn("const rankLabel = rank === null ? '' : `${t('card.rank', { rank })}${climbingLabel}`;", self.html)
-        self.assertEqual(self.html.count('aria-label="${esc(rankLabel)}"'), 2)
+        self.assertEqual(self.html.count('aria-label="${esc(rankLabel)}"'), 1)
 
     def test_list_rewrites_restore_focus_with_ordered_fallbacks(self) -> None:
         self.assertIn("function captureListFocus(list)", self.html)
@@ -169,31 +169,18 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertEqual(json.loads(embedded.group(1)), config)
         self.assertIn(".trust-banner[hidden]", self.html)
 
-    def test_front_page_roles_follow_rank(self) -> None:
-        role = _extract_js_function(self.html, "frontPageRole")
-        script = f"""
-          const FRONT_PAGE_STORIES = 5;
-          {role}
-          console.log([0, 1, 2, 3, 4, 5, 9].map(frontPageRole).join(','));
-        """
-        self.assertEqual(_run_node(script), "lead,second,second,second,second,,")
-
     def test_front_page_only_on_the_unsearched_brief(self) -> None:
+        # The split itself is tested in tests/test_feed_front_page_layout.mjs.
         render = _extract_js_function(self.html, "renderFeedList")
-        self.assertIn("const frontPage = !q\n          && activeSection() === 'brief'", render)
-        self.assertIn("&& capCompliant >= FRONT_PAGE_MIN_STORIES;", render)
-        self.assertIn("const capCompliant = overflowCount > 0 ? overflowStart : visible.length;", render)
-        self.assertIn("frontPage: frontPage && i < capCompliant ? frontPageRole(i) : ''", render)
-        self.assertIn("const FRONT_PAGE_MIN_STORIES = 4;", self.html)
-        self.assertIn("const FRONT_PAGE_STORIES = 5;", self.html)
-        # Companions never split the full five-story front page or its heading.
-        self.assertIn("const companionAfter = Math.min(capCompliant, FRONT_PAGE_STORIES + 3);", render)
+        self.assertIn("briefLayout(visible, !q && activeSection() === 'brief')", render)
+        self.assertIn("frontPage: frontPage && i < overflowStart ? frontPageRole(i) : ''", render)
+        # Companions never split the five, the rail or the heading under them.
+        self.assertIn("const companionAfter = Math.min(overflowStart, FRONT_PAGE_STORIES + 3);", render)
         self.assertIn("insert.after = Math.max(Number(insert.after) || 0, companionAfter);", render)
         self.assertIn("html: frontPageRuleHtml(restOfBrief)", render)
+        self.assertIn("html: frontPageRailHtml()", render)
 
     def test_front_page_lead_has_a_standfirst(self) -> None:
-        css = (ROOT / "web" / "front-page.css").read_text(encoding="utf-8")
-        self.assertNotIn("text-transform:uppercase", css)  # Precision: sentence case
         self.assertIn("function leadExcerpt(it)", self.html)
         # The English excerpt is the fallback standfirst, never under a translated
         # headline, and never for an opinion (tests/test_feed_opinion_card.mjs).
@@ -228,8 +215,9 @@ class LiveFeedSurfaceTest(unittest.TestCase):
 
     def test_story_cards_are_a_headline_and_one_source_line(self) -> None:
         card = self.html.split("function cardHtml(", 1)[1].split("function matchesQuery(", 1)[0]
-        # Only the lead story and opinions carry their summary; thumbnails are gone.
-        self.assertIn("const summaryClass = frontPage === 'lead' ? 'why' : isOpinion ? 'opinion-summary' : '';", card)
+        # The brief's twelve stories carry their why line and opinions their
+        # summary; thumbnails are gone.
+        self.assertIn("const summaryClass = frontPage ? 'why' : isOpinion ? 'opinion-summary' : '';", card)
         self.assertIn("${summary && summaryClass ? `<p class=\"${summaryClass}\"${enAttr}>${summary}</p>` : ''}", card)
         self.assertNotIn('class="thumb"', card)
         # Save stays one tap away; everything else sits in the card's "⋯" panel.

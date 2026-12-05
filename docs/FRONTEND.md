@@ -233,14 +233,16 @@ Examples: `docs/assets/share-images-2026-11-07/` (current) and
 
 ## Feed front page
 
-`web/front-page.css` sets the Brief's first five stories as a front page
-(a lead with its summary, four headlines beside it) and styles every story card
-as a headline plus one source line, with share, hide, feedback and the ranking
-reason in a `details.card-more` panel behind an ellipsis icon. It resets the UI library's boxed
-`<details>` styles for that panel. The English and Korean feeds link it after
-their inline `<style>` so it wins ties with the ledger rules. It reflows
-ordinary cards via `#list:has(> article.fp-lead)` without wrapping them; keep
-`#list > article` as the card contract. Contract:
+`web/front-page.css` sets the Brief's first five stories as "Today in 30
+seconds" (a lead and four more, each with its why line, floated down the text
+column beside the `.fp-rail` aside), stories 6 to 12 as rows, and styles every
+story card as a headline plus one source line, with share, hide, feedback and
+the ranking reason in a `details.card-more` panel behind an ellipsis icon. On
+desktop every row is a two-column grid whose source column lines up with the
+rail. It resets the UI library's boxed `<details>` styles for that panel. Every
+home page links it after its inline `<style>` so it wins ties with the ledger
+rules. It reflows ordinary cards via `#list:has(> article.fp-lead)` without
+wrapping them; keep `#list > article` as the card contract. Contract:
 `docs/product-specs/feed-front-page.md`.
 
 ## Editorial discovery

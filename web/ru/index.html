@@ -138,6 +138,7 @@
         "end.range3": "последние 3 дня",
         "end.range30": "последние 30 дней",
         "end.range7": "последние 7 дней",
+        "end.subBrief": "Прочитано материалов: {n}, от первого до последнего. Следующая сводка приходит на почту каждое утро.",
         "end.subNone": "Заметки о релизах - в разделе «Релизы» в меню «Ещё», когда понадобятся.",
         "end.subOverflow": "{note} Заметки о релизах - в разделе «Релизы» в меню «Ещё».",
         "end.subRange": "Это всё, что стоит прочитать за {range}. Заметки о релизах - в разделе «Релизы» в меню «Ещё».",
@@ -183,7 +184,7 @@
         "fp.moreMany": "Ещё новостей: {n}",
         "fp.moreOne": "Ещё новостей: {n}",
         "fp.rest": "Остальное в сводке",
-        "fp.title": "Первая полоса",
+        "fp.title": "Сегодня за 30 секунд",
         "hidden.barMany": "Скрыто новостей за этот период: {n}",
         "hidden.barOne": "Скрыто новостей за этот период: {n}",
         "hidden.hideAgain": "Снова скрыть",
@@ -211,7 +212,7 @@
         "meta.filtered": "{n} из {total} новостей",
         "meta.hidden": "скрыто: {n}",
         "meta.newSince": "новых с прошлого визита: {n}",
-        "meta.overflow": "главных новостей: {top} · ещё {more} за {range}",
+        "meta.overflow": "материалов: {top} · ещё {more} за {range}",
         "meta.storiesMany": "новостей: {n}",
         "meta.storiesOf": "{n} из {total} новостей",
         "meta.storiesOne": "новостей: {n}",
@@ -284,6 +285,14 @@
         "push.watch": "Список отслеживания",
         "push.watchEmpty": "Отслеживайте тему из любой новости, чтобы получать их",
         "push.watchHint": "Новые материалы по отслеживаемым темам",
+        "rail.developing": "Сюжеты в развитии",
+        "rail.developingSub": "Истории, за которыми мы следим уже несколько дней.",
+        "rail.label": "Что ещё посмотреть",
+        "rail.mailCta": "Получать сводку по email",
+        "rail.mailSub": "Одно письмо каждое утро. Прочитали, и вы в курсе.",
+        "rail.mailTitle": "Пять главных историй завтра по почте",
+        "rail.recap": "Читать свежий обзор дня →",
+        "rail.storylineMeta": "день {day} · материалов: {n}",
         "ranked.fresh": "свежесть {value}",
         "ranked.prefix": "Ранжирование: {parts}",
         "ranked.score": "оценка {value}",
@@ -1273,7 +1282,7 @@
     .pool-toggle:hover {
       background: color-mix(in srgb, var(--accent) 12%, transparent);
     }
-    #list.pool-fold:not(.pool-open) > article.beyond-cap-card {
+    #list.pool-fold:not(.pool-open) > article.folded-card {
       display: none;
     }
     .catchup-dismiss {
@@ -1555,7 +1564,7 @@
        behavior; this layer makes order, evidence, and completion visually true.
        Colours and type tokens come from site-chrome.css. */
     body { font-family:var(--font-sans); }
-    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    main { max-width:1240px; padding-left:1.35rem; padding-right:1.35rem; }
     .topbar h1 { font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.025em * var(--tight, 1)); }
     .topbar-actions button, .topbar-actions select {
@@ -1850,7 +1859,7 @@
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261205-glitch" />
+  <link rel="stylesheet" href="/front-page.css?v=20261205-thirty" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -4005,7 +4014,7 @@
       return `${esc(head)}<span class="brief-tail">${esc(tail)}<span class="brief-chev" aria-hidden="true"></span></span>`;
     }
 
-    function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '' } = {}) {
+    function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '', folded = false } = {}) {
       const key = itemKey(it);
       const rawTitle = String(it.title || t('card.untitled'));
       const title = esc(trimTitleSuffix(rawTitle, it.source, it.url));
@@ -4042,9 +4051,9 @@
       // translated headline.
       if (!summaryRaw && frontPage === 'lead' && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
       const summary = esc(summaryRaw);
-      // Only the lead carries a standfirst, except that an opinion always shows
-      // its summary: the headline is the post's first words and needs context.
-      const summaryClass = frontPage === 'lead' ? 'why' : isOpinion ? 'opinion-summary' : '';
+      // The brief's twelve stories carry their one-line why; elsewhere only an
+      // opinion shows its summary, because its headline is the post's first words.
+      const summaryClass = frontPage ? 'why' : isOpinion ? 'opinion-summary' : '';
       const published = fmtCardDate(it.published || it.first_seen || it.last_seen);
       const watchDuration = fmtWatchDuration(it.duration_s);
       const whyRaw = whyItMattersText(it);
@@ -4089,23 +4098,21 @@
       // Release items without a real excerpt render as compact rows, not
       // full cards; class-only so save/share/hide/swipe handlers keep working.
       const isReleaseRow = type === 'release' && (!summaryRaw || isGenericReleaseNotes(summaryRaw));
-      // Only the front page carries a brief: there the headline opens it in
-      // place, and everywhere else the headline is a plain article link.
-      const brief = frontPage && rank !== null && !isOpinion ? String(it.brief || '').trim() : '';
+      // Only the five front-page stories carry a brief: there the headline
+      // opens it in place, and everywhere else the headline is a plain link.
+      const brief = (frontPage === 'lead' || frontPage === 'second') && rank !== null && !isOpinion ? String(it.brief || '').trim() : '';
       const briefId = brief ? `fp-brief-${rank}` : '';
       const briefOpen = !!brief && openBriefKeys.has(key);
-      const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', it.beyond_cap ? 'beyond-cap-card' : '', frontPage ? `fp-${frontPage}` : ''].filter(Boolean).join(' ');
+      const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', folded ? 'folded-card' : '', frontPage ? `fp-${frontPage}` : ''].filter(Boolean).join(' ');
       // An opinion lead's kicker already reads "Opinion"; a second badge would repeat it.
       const showTypeBadge = type !== 'news' && !(isOpinion && frontPage === 'lead');
-      const kicker = isOpinion ? typeLabel : frontPage
-        ? (FRONT_PAGE_CATEGORY_LABELS[String(it.judge_category || '').toLowerCase()]
+      const kicker = isOpinion ? typeLabel
+        : (FRONT_PAGE_CATEGORY_LABELS[String(it.judge_category || '').toLowerCase()]
           || SLOT_LABELS[it.slot]
-          || (type !== 'news' ? typeLabel : t('tabs.news')))
-        : (SLOT_LABELS[it.slot] || (type !== 'news' ? typeLabel : t('tabs.news')));
+          || (type !== 'news' ? typeLabel : t('tabs.news')));
       return `
         <article${articleClass ? ` class="${articleClass}"` : ''} data-item-key="${itemId}">
-          ${frontPage === 'lead' && rank !== null ? `<p class="fp-kicker"><span class="fp-rank" aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span> ${esc(kicker)}</p>` : ''}
-          ${frontPage !== 'lead' && rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
+          ${rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
               <span class="card-byline"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
@@ -4139,6 +4146,7 @@
           </div>
           <div class="card-main">
             <div class="card-text">
+              ${frontPage === 'lead' ? `<p class="fp-kicker">${esc(kicker)}</p>` : ''}
               <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url)) : title}</a></h3>
               ${summary && summaryClass ? `<p class="${summaryClass}"${enAttr}>${summary}</p>` : ''}
               ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
@@ -4640,16 +4648,16 @@
       return keys[presetDaysState] ? t(keys[presetDaysState]) : '';
     }
 
-    function endMarkerHtml(overflowCount = 0) {
+    // briefCount: the front page's story count, which the finish line names.
+    function endMarkerHtml(overflowCount = 0, briefCount = 0) {
       const rangeLabel = presetRangeLabel();
       const overflowNote = overflowCount > 0
         ? t(overflowCount === 1 ? 'end.overflowOne' : 'end.overflowMany', { n: overflowCount, heading: t('pool.moreFrom', { range: rangeLabel || t('end.thisWindow') }) })
         : '';
-      const sub = overflowCount > 0
-        ? t('end.subOverflow', { note: overflowNote })
-        : rangeLabel
-          ? t('end.subRange', { range: rangeLabel })
-          : t('end.subNone');
+      let sub = t('end.subNone');
+      if (briefCount > 0) sub = t('end.subBrief', { n: briefCount });
+      else if (overflowCount > 0) sub = t('end.subOverflow', { note: overflowNote });
+      else if (rangeLabel) sub = t('end.subRange', { range: rangeLabel });
       return `
         <div class="end-marker">
           <div class="end-marker-title">✓ ${esc(overflowCount > 0 ? t('end.caughtBrief') : t('end.caughtAll'))}</div>
@@ -4711,20 +4719,68 @@
       return cards;
     }
 
-    // Front page: the Brief's first stories are set as a lead plus a column
-    // of secondaries, then the ledger continues. Cards stay direct children of #list so selection,
-    // swipe, focus restore and feedback handlers are untouched.
-    // A front page needs a lead and at least a few headlines to read as a
-    // newspaper. Five is the full layout (lead plus four headlines); four is
-    // the quiet-day floor (lead plus three). Below that the ledger is clearer.
+    // Front page: "Today in 30 seconds" sets the Brief's first five stories as
+    // numbered statements with a rail beside them, then "The rest of the
+    // brief" runs as rows to the twelfth story. Cards stay direct children of
+    // #list so selection, swipe, focus restore and feedback handlers are
+    // untouched. Four stories is the quiet-day floor; below that the ledger
+    // is clearer.
     const FRONT_PAGE_STORIES = 5;
     const FRONT_PAGE_MIN_STORIES = 4;
+    // The finishable brief ends here; later stories join the collapsed pool.
+    const BRIEF_STORIES = 12;
+    const RAIL_STORYLINES = 3;
 
-    // Rank 1 leads with its standfirst; ranks 2-5 run beside it as a headline
-    // list. A four-story day uses ranks 2-4 and leaves the fifth slot empty.
+    // Rank 1 is the lead, ranks 2-5 the rest of the five, ranks 6-12 rows.
     function frontPageRole(index) {
       if (index === 0) return 'lead';
-      return index < FRONT_PAGE_STORIES ? 'second' : '';
+      if (index < FRONT_PAGE_STORIES) return 'second';
+      return index < BRIEF_STORIES ? 'row' : '';
+    }
+
+    // How the visible stories split on the Brief lens: whether they open as a
+    // front page, and where the fold starts. The front page is composed of
+    // the cap-compliant Brief, never of the expandable pool, so on a thin day
+    // an over-cap card cannot fill a slot. Its brief ends at BRIEF_STORIES;
+    // the stories after that join the over-cap pool under the fold. Search
+    // and the other views never fold.
+    function briefLayout(visible, briefLens) {
+      const capStart = briefLens ? visible.findIndex((it) => it.beyond_cap) : -1;
+      const capCompliant = capStart >= 0 ? capStart : visible.length;
+      const frontPage = briefLens && capCompliant >= FRONT_PAGE_MIN_STORIES;
+      const overflowStart = frontPage ? Math.min(capCompliant, BRIEF_STORIES) : capCompliant;
+      const overflowCount = briefLens && overflowStart > 0 ? visible.length - overflowStart : 0;
+      return { frontPage, overflowStart, overflowCount };
+    }
+
+    // The rail beside the five: storylines that moved most recently, the
+    // latest daily recap, and the email signup. A block with nothing to show
+    // is left out, never rendered as an empty heading.
+    function frontPageRailHtml() {
+      const recent = [...storylineIndex]
+        .filter((sl) => sl && sl.slug && sl.label)
+        .sort((a, b) => String(b.last_updated || '').localeCompare(String(a.last_updated || '')))
+        .slice(0, RAIL_STORYLINES);
+      // /api/storylines is English only.
+      const englishData = window.UI.locale === window.UI.defaultLocale ? '' : ' lang="en"';
+      const developing = recent.length ? `
+          <section class="fp-dev" aria-labelledby="fpDevHead">
+            <h2 class="fp-dev-h" id="fpDevHead">${esc(t('rail.developing'))}</h2>
+            <p class="fp-dev-sub">${esc(t('rail.developingSub'))}</p>
+            ${recent.map((sl) => `<a class="fp-sl" href="${esc(localHref('/storyline/' + sl.slug))}" data-storyline-rail="${esc(sl.slug)}">
+              <span class="fp-sl-label"><span>${esc(sl.label)}</span><span class="fp-sl-day">${esc(t('rail.storylineMeta', { day: sl.day_count || 1, n: sl.item_count || 0 }))}</span></span>
+              ${cleanText(sl.editorial?.whats_new || sl.latest_title) ? `<span class="fp-sl-new"${englishData}>${esc(cleanText(sl.editorial?.whats_new || sl.latest_title))}</span>` : ''}
+            </a>`).join('')}
+          </section>` : '';
+      return `
+        <aside class="fp-rail" aria-label="${esc(t('rail.label'))}">${developing}
+          <a class="fp-recap" href="${esc(localHref('/daily'))}">${esc(t('rail.recap'))}</a>
+          <div class="subscribe-cta fp-mail">
+            <p class="fp-mail-t">${esc(t('rail.mailTitle'))}</p>
+            <p class="fp-mail-s">${esc(t('rail.mailSub'))}</p>
+            <a class="fp-mail-btn" href="${esc(localHref('/subscribe'))}" data-subscribe-channel="email" data-subscribe-placement="feed_rail" data-subscribe-inline>${esc(t('rail.mailCta'))}</a>
+          </div>
+        </aside>`;
     }
 
     function frontPageEditionName(date) {
@@ -4749,7 +4805,7 @@
 
     function frontPageRuleHtml(remaining) {
       return `
-        <div class="fp-head fp-head-more">
+        <div class="fp-head fp-head-more fp-head-rest">
           <h2>${esc(t('fp.rest'))}</h2>
           <span class="fp-head-meta">${esc(t(remaining === 1 ? 'fp.moreOne' : 'fp.moreMany', { n: remaining }))}</span>
         </div>`;
@@ -4793,14 +4849,7 @@
       // The editorial caps split the window into a mixed, finishable brief
       // and the rest of the admitted pool. The rest stays expandable; it is
       // never dropped. Search and the firehose views show everything.
-      const overflowStart = !q && activeSection() === 'brief'
-        ? visible.findIndex((it) => it.beyond_cap)
-        : -1;
-      const overflowCount = overflowStart > 0 ? visible.length - overflowStart : 0;
-      // The front page is a newspaper composition of the cap-compliant Brief,
-      // never of the expandable pool. A thin day can have fewer than five
-      // primary cards; the fourth slot must not become a hidden over-cap card.
-      const capCompliant = overflowCount > 0 ? overflowStart : visible.length;
+      const { frontPage, overflowStart, overflowCount } = briefLayout(visible, !q && activeSection() === 'brief');
 
       // Reader-facing summary line: stories + recency, not pipeline jargon.
       const latestRunAt = runs.reduce((acc, r) => {
@@ -4873,13 +4922,11 @@
           }${somethingToClear ? ` <button type="button" data-clear-filters="1">${esc(t('state.clearFilters'))}</button>` : ''}</div>`;
         }
       } else {
-        const frontPage = !q
-          && activeSection() === 'brief'
-          && capCompliant >= FRONT_PAGE_MIN_STORIES;
         const storyCards = visible.map((it, i) => cardHtml(it, {
           rank: i + 1,
           runId,
-          frontPage: frontPage && i < capCompliant ? frontPageRole(i) : '',
+          frontPage: frontPage && i < overflowStart ? frontPageRole(i) : '',
+          folded: overflowCount > 0 && i >= overflowStart,
         }));
         if (!q) {
           // Promos and editorial companion surfaces use story ranks, not the
@@ -4895,18 +4942,17 @@
             // Nothing interrupts the front page or the heading under it:
             // companions move a few stories into the rest of the brief, but
             // never past a short cap-compliant prefix into the hidden pool.
-            const companionAfter = Math.min(capCompliant, FRONT_PAGE_STORIES + 3);
+            const companionAfter = Math.min(overflowStart, FRONT_PAGE_STORIES + 3);
             for (const insert of feedInserts) {
               insert.after = Math.max(Number(insert.after) || 0, companionAfter);
             }
             // The "rest of the brief" is the curated remainder, not the
             // expandable pool below the fold.
-            const restOfBrief = overflowCount > 0
-              ? Math.max(0, capCompliant - FRONT_PAGE_STORIES)
-              : visible.length - FRONT_PAGE_STORIES;
+            const restOfBrief = overflowStart - FRONT_PAGE_STORIES;
             if (restOfBrief > 0) {
               feedInserts.unshift({ after: FRONT_PAGE_STORIES, html: frontPageRuleHtml(restOfBrief) });
             }
+            feedInserts.unshift({ after: Math.min(FRONT_PAGE_STORIES, overflowStart), html: frontPageRailHtml() });
           }
           if (overflowCount > 0) {
             feedInserts.push({ after: overflowStart, html: poolMarkerHtml(overflowCount, isPoolOpen(), rangeLabel) });
@@ -4920,7 +4966,7 @@
           // Finish line for the Brief default — make the "finishable" promise
           // visible. Only on the Brief lens (not the firehose/topic views).
           if (activeSection() === 'brief') {
-            cards.push(hasMore ? truncatedMarkerHtml(totalItems, items.length) : endMarkerHtml(overflowCount));
+            cards.push(hasMore ? truncatedMarkerHtml(totalItems, items.length) : endMarkerHtml(overflowCount, frontPage ? overflowStart : 0));
           }
           html = cards.join('');
         } else {
