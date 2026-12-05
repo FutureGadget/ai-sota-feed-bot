@@ -29,6 +29,8 @@ SURFACE_ORDER = {
     "story": 60,
 }
 
+DURABLE_SURFACES = frozenset({"storyline", "foundations", "topic"})
+
 SURFACE_CONTRACTS = {
     "daily": {
         "artifact_path": "data/i18n/<locale>/daily/<YYYY-MM-DD>.json",
@@ -242,9 +244,9 @@ def iter_sources() -> list[tuple[str, str, str, dict[str, Any]]]:
 
 def _is_within_days(surface: str, ident: str, source: dict[str, Any], days: int) -> bool:
     import re
-    # Wiki topics and foundations concepts are durable, low-volume reference pages.
-    # If they are missing or stale, they should always be translated regardless of age.
-    if surface in ("topic", "foundations"):
+    # Wiki topics, foundations concepts and storylines are durable, low-volume
+    # pages: a new language catches up on all of them, whatever their age.
+    if surface in DURABLE_SURFACES:
         return True
 
     date_str = None
@@ -260,9 +262,7 @@ def _is_within_days(surface: str, ident: str, source: dict[str, Any], days: int)
                 pass
     elif surface == "story":
         date_str = source.get("published") or source.get("first_seen") or source.get("last_seen")
-    elif surface == "storyline":
-        date_str = source.get("last_updated") or source.get("generated_at")
-    
+
     if not date_str:
         return False
 

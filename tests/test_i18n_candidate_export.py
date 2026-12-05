@@ -80,6 +80,7 @@ class I18nCandidateExportTest(unittest.TestCase):
         # topic / foundations: always True
         self.assertTrue(export._is_within_days("topic", "xyz", {}, 1))
         self.assertTrue(export._is_within_days("foundations", "xyz", {}, 1))
+        self.assertTrue(export._is_within_days("storyline", "xyz", {"last_updated": "2026-01-01"}, 1))
 
         # standard surface (e.g. story): threshold is days
         self.assertTrue(export._is_within_days("story", "xyz", {"published": yesterday_str}, 1))

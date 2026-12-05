@@ -52,7 +52,7 @@ class StaticTranslateTests(unittest.TestCase):
             return static_translate.translate_candidates(
                 locale="ko", surfaces=None, target_id=None, limit=10,
                 dry_run=False, include_fresh=include_fresh, client=client,
-            )
+            ).exit_code
 
     def artifact(self, candidate) -> dict:
         return json.loads((self.root / candidate["artifact_path"]).read_text())

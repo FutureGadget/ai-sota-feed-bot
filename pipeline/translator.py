@@ -122,6 +122,15 @@ def model_for(surface: str) -> str:
     return _read_policy()["surfaces"][surface]["model"]
 
 
+def field_version(surface: str) -> int:
+    """The surface's reuse version: a stored translation is reused only under the same value.
+
+    Raise it in config/translation.json after a style guide or glossary change
+    to translate every page whole once.
+    """
+    return int(_read_policy()["surfaces"][surface].get("field_version", 1))
+
+
 def thinking_for(surface: str) -> dict | None:
     """The surface's ``thinking`` request parameter, None to leave the model's default.
 

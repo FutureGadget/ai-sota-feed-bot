@@ -11,15 +11,21 @@ Usage:
     # Translate up to 5 candidates across all surfaces:
     python scripts/translate.py --locale ko --limit 5
 
-    # Dry run (show what would be translated without calling the API):
+    # Dry run (show what would be translated, and how many fields each page
+    # reuses or sends, without calling the API):
     python scripts/translate.py --locale ko --surface daily --dry-run
+
+    # Every non-English language in config/locales.json, one after another:
+    python scripts/translate.py --limit 150 --days 2 --max-minutes 30
 
 Prerequisites:
     - Anthropic credentials in the environment (workload identity in CI)
 
+A page whose artifact records the English each field came from sends only the
+fields whose English changed; the rest are reused (see "Field reuse" below).
 Spend is metered in USD by the ledger shared with the live feed
 (data/i18n/translation_spend.json). Each page is saved as soon as it is
-translated, so a stop at the monthly cap keeps everything done so far.
+translated, so a stop at the API limit keeps everything done so far.
 """
 
 from __future__ import annotations
@@ -27,12 +33,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
+import re
 import sys
 import time
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 # ---------------------------------------------------------------------------
 # Allow importing from pipeline/
@@ -48,7 +55,6 @@ import persist_static_i18n as persistence  # noqa: E402
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-DEFAULT_LOCALE = "ko"
 # Surfaces whose Korean version the agent routine writes in the same run as
 # the English one (.agents/skills/daily-summary, weekly-summary).
 AGENT_TRANSLATED_SURFACES = {"daily", "weekly"}
@@ -118,6 +124,7 @@ def _assemble_artifact(
     candidate: dict[str, Any],
     translated: dict[str, Any],
     model_name: str,
+    record: dict[str, Any],
 ) -> dict[str, Any]:
     """Build the final translation artifact JSON."""
     artifact: dict[str, Any] = {
@@ -131,7 +138,100 @@ def _assemble_artifact(
     # Merge translated fields recursively on top of the original source
     merged = _deep_merge(candidate.get("source", {}), translated)
     artifact.update(merged)
+    artifact[FIELD_RECORD_KEY] = record
     return artifact
+
+
+# ---------------------------------------------------------------------------
+# Field reuse
+# ---------------------------------------------------------------------------
+#
+# An artifact records, under FIELD_RECORD_KEY, the English each translated field
+# came from: {"version": <field_version>, "fields": {"entries[3].html": <hash>}}.
+# The translation itself stays where the renderer reads it, at that address.
+# The next run looks each current English string up by hash, never by address,
+# because adding an entry shifts every later index.
+
+FIELD_RECORD_KEY = "translated_from"
+# 64 bits: a collision inside one page (a few hundred strings) would reuse a
+# wrong translation, and has a probability near 1e-15.
+HASH_CHARS = 16
+
+Address = list[Any]  # dict keys (str) and list indexes (int), from the page root
+Entry = tuple[Address, str]  # where an English string sits, and the string
+
+
+@dataclass(frozen=True)
+class PagePlan:
+    reused: dict[int, str]  # entry index -> translation carried over from the old artifact
+    queued: list[int]  # entry indexes whose English has no stored translation
+
+
+def field_hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:HASH_CHARS]
+
+
+def address_path(address: Address) -> str:
+    """``['entries', 3, 'html']`` as ``entries[3].html``."""
+    path = ""
+    for key in address:
+        path += f"[{key}]" if isinstance(key, int) else (f".{key}" if path else key)
+    return path
+
+
+_PATH_SEGMENT = re.compile(r"\[(\d+)\]|\.?([^.\[\]]+)")
+
+
+def parse_address(path: str) -> Address:
+    return [int(index) if index else key for index, key in _PATH_SEGMENT.findall(path)]
+
+
+def _value_at(root: Any, address: Address) -> Any:
+    for key in address:
+        if isinstance(key, int) and isinstance(root, list) and key < len(root):
+            root = root[key]
+        elif isinstance(key, str) and isinstance(root, dict) and key in root:
+            root = root[key]
+        else:
+            return None
+    return root
+
+
+def field_record(entries: list[Entry], version: int) -> dict[str, Any]:
+    return {"version": version, "fields": {address_path(a): field_hash(text) for a, text in entries}}
+
+
+def plan_page(old_artifact: dict[str, Any] | None, entries: list[Entry], version: int) -> PagePlan:
+    """Which current fields keep their stored translation and which go to the model.
+
+    A stored translation is reused when the old artifact's record has the same
+    ``version`` and lists a field with the same English hash. Without a record,
+    or under another version, every field is queued.
+    """
+    record = (old_artifact or {}).get(FIELD_RECORD_KEY)
+    stored: dict[str, str] = {}
+    if isinstance(record, dict) and record.get("version") == version and isinstance(record.get("fields"), dict):
+        for path, digest in record["fields"].items():
+            value = _value_at(old_artifact, parse_address(path))
+            if isinstance(value, str):
+                stored.setdefault(digest, value)
+    reused: dict[int, str] = {}
+    queued: list[int] = []
+    for i, (_, text) in enumerate(entries):
+        value = stored.get(field_hash(text))
+        if value is None:
+            queued.append(i)
+        else:
+            reused[i] = value
+    return PagePlan(reused=reused, queued=queued)
+
+
+def _old_artifact(path: Path) -> dict[str, Any] | None:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return value if isinstance(value, dict) else None
 
 
 def _rebuild_playbook_i18n_index(locale: str) -> None:
@@ -262,21 +362,56 @@ def _candidate_payload_hash(candidate: dict[str, Any]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def page_job(candidate: dict[str, Any], entries: list[tuple[list[Any], str]]) -> translator.Job:
-    """One job per page: its collected strings keyed by their index in ``entries``."""
+def page_job(candidate: dict[str, Any], entries: list[Entry], indexes: list[int]) -> translator.Job:
+    """One job per page: the queued strings keyed by their index in ``entries``."""
     return translator.Job(
         key=f"{candidate['surface']}/{candidate['id']}",
-        fields={str(i): text for i, (_, text) in enumerate(entries)},
+        fields={str(i): entries[i][1] for i in indexes},
         context=candidate.get("title", ""),
     )
 
 
-def _translated_fields(entries: list[tuple[list[Any], str]], result: translator.Result) -> dict[str, Any]:
+def _translated_fields(entries: list[Entry], values: dict[int, str]) -> dict[str, Any]:
     """The translated strings placed at their source addresses."""
     translated: dict[str, Any] = {}
     for i, (address, _) in enumerate(entries):
-        _set_at_address(translated, address, result.fields[str(i)])
+        _set_at_address(translated, address, values[i])
     return translated
+
+
+@dataclass
+class RunReport:
+    """One language's run, or the sum of several."""
+
+    candidates: int = 0
+    translated: int = 0
+    failed: int = 0
+    skipped: int = 0  # paid output unavailable
+    fields_reused: int = 0
+    fields_sent: int = 0
+    stopped: str = ""  # "api_limit", "time_budget", or "" when every candidate was tried
+
+    @property
+    def not_tried(self) -> int:
+        return self.candidates - self.translated - self.failed - self.skipped
+
+    @property
+    def exit_code(self) -> int:
+        # Reaching the API limit or the time budget is a normal stop: finished
+        # pages are kept and the rest wait for the next run.
+        return 0 if self.failed == 0 else 1
+
+    def add(self, other: "RunReport") -> None:
+        for name in ("candidates", "translated", "failed", "skipped", "fields_reused", "fields_sent"):
+            setattr(self, name, getattr(self, name) + getattr(other, name))
+        self.stopped = self.stopped or other.stopped
+
+    def log_fields(self) -> str:
+        return (
+            f"candidates={self.candidates} translated={self.translated} failed={self.failed} "
+            f"skipped={self.skipped} not_tried={self.not_tried} "
+            f"fields_reused={self.fields_reused} fields_sent={self.fields_sent} stopped={self.stopped or 'none'}"
+        )
 
 
 def translate_candidates(
@@ -288,14 +423,15 @@ def translate_candidates(
     dry_run: bool,
     include_fresh: bool,
     days: int | None = None,
+    max_minutes: float | None = None,
     client=None,
-) -> int:
-    """Translate candidates and write artifact files. Return exit code."""
+) -> RunReport:
+    """Translate one language's candidates and write artifact files."""
+    report = RunReport()
     if surfaces is None:
         # Recap routines write their own Korean recaps; only an explicit
         # --surface daily/weekly sends a recap to the translator.
         surfaces = set(exporter.SURFACE_ORDER) - AGENT_TRANSLATED_SURFACES
-    # Build the candidate list via the existing exporter
     payload = exporter.build_export(
         locale=locale,
         surfaces=surfaces,
@@ -306,46 +442,54 @@ def translate_candidates(
     )
     items = payload.get("items", [])
 
-    # Filter to specific ID if requested
     if target_id is not None:
         items = [it for it in items if it["id"] == target_id]
         if not items:
             print(f"ERROR: No candidate found with id '{target_id}'", file=sys.stderr)
-            return 1
+            report.failed = 1
+            return report
 
-    if not items:
-        print("No candidates to translate (all fresh).")
-        return 0
-
-    print(f"Found {len(items)} candidate(s) to translate\n")
+    print(f"\n=== {locale}: {len(items)} candidate(s) ===")
+    version = translator.field_version("static")
 
     if dry_run:
-        print("DRY RUN — would translate:\n")
+        print("DRY RUN - would translate:\n")
         for it in items:
-            print(f"  [{it['status']:>7}] {it['surface']:>12} / {it['id']}")
-            print(f"           {it['title'][:80]}")
-        return 0
+            entries = _candidate_entries(it)
+            plan = plan_page(_old_artifact(ROOT / it["artifact_path"]), entries, version)
+            sent_chars = sum(len(entries[i][1]) for i in plan.queued)
+            print(
+                f"  [{it['status']:>7}] {it['surface']:>12} / {it['id']}  "
+                f"fields={len(entries)} reused={len(plan.reused)} sent={len(plan.queued)} sent_chars={sent_chars}"
+            )
+            report.fields_reused += len(plan.reused)
+            report.fields_sent += len(plan.queued)
+        return report
 
-    successes = 0
-    failures = 0
-    unavailable_skipped = 0
+    report.candidates = len(items)
+    if not items:
+        return report
 
-    # The ledger reserves before every call and records after it, so a crash or
-    # cancelled run never loses metering. Each page is written as soon as it is
-    # translated: a failure or the cap never discards finished pages.
+    # The ledger records after every call, so a crash or cancelled run never
+    # loses metering. Each page is written as soon as it is translated: a
+    # failure or a stop never discards finished pages.
     ledger = translator.Ledger(ROOT / "data" / "i18n" / "translation_spend.json")
-    print(f"translate_static_spend usd_spent={ledger.spent:.4f}")
+    print(f"translate_static_spend locale={locale} usd_spent={ledger.spent:.4f}")
     model = translator.model_for("static")
-    client = client or translator.make_client()
+    deadline = None if max_minutes is None else time.monotonic() + max_minutes * 60
 
     for i, candidate in enumerate(items, 1):
         surface = candidate["surface"]
         ident = candidate["id"]
         status = candidate["status"]
-        title = candidate.get("title", "")[:60]
+
+        if deadline is not None and time.monotonic() > deadline:
+            print(f"  STOP: the {max_minutes:g}-minute budget for {locale} is used; the rest wait for the next run")
+            report.stopped = "time_budget"
+            break
 
         print(f"\n[{i}/{len(items)}] {surface}/{ident} ({status})")
-        print(f"  Title: {title}")
+        print(f"  Title: {candidate.get('title', '')[:60]}")
 
         # An acknowledged lost output was already paid for. A later scheduled run
         # must not silently buy the identical text after metadata-only rebuilds.
@@ -356,67 +500,94 @@ def translate_candidates(
             )
         except persistence.PersistenceError as exc:
             print(f"  STOP: unreadable persistence receipt: {exc}", file=sys.stderr)
-            return 1
+            report.failed += 1
+            report.stopped = "receipts"
+            break
         if lost_run:
             print(f"  SKIP: paid output unavailable run={lost_run} source_hash={candidate['source_hash']}")
-            unavailable_skipped += 1
+            report.skipped += 1
             continue
 
         if not candidate.get("source"):
             print("  SKIP: No source data available")
-            failures += 1
+            report.failed += 1
             continue
 
+        artifact_path = ROOT / candidate["artifact_path"]
         entries = _candidate_entries(candidate)
-        print(f"  Translating via {model}...", end="", flush=True)
-        start = time.monotonic()
-        try:
-            [result] = translator.translate(
-                [page_job(candidate, entries)], locale, "static", client=client, ledger=ledger
-            )
-        except Exception as exc:
-            if translator.is_api_limit(exc):
-                print(" STOPPED")
-                print(f"  STOP: the API key reached its limit ({exc}); not trying remaining candidates", file=sys.stderr)
-                break
-            print(f" FAILED ({time.monotonic() - start:.1f}s)")
-            print(f"  Error: {exc}", file=sys.stderr)
-            failures += 1
-            continue
-        print(f" done ({time.monotonic() - start:.1f}s)")
+        plan = plan_page(_old_artifact(artifact_path), entries, version)
+        page_log = (
+            f"translate_static_page locale={locale} surface={surface} id={ident} status={status} "
+            f"fields={len(entries)} reused={len(plan.reused)} sent={len(plan.queued)}"
+        )
+        values = dict(plan.reused)
+        if plan.queued:
+            print(f"  Translating {len(plan.queued)} of {len(entries)} fields via {model}...", end="", flush=True)
+            start = time.monotonic()
+            try:
+                # Built on first use: a run that reuses every field needs no credentials.
+                client = client or translator.make_client()
+                [result] = translator.translate(
+                    [page_job(candidate, entries, plan.queued)], locale, "static", client=client, ledger=ledger
+                )
+            except Exception as exc:
+                if translator.is_api_limit(exc):
+                    print(" STOPPED")
+                    print(f"  STOP: the API key reached its limit ({exc}); not trying remaining candidates", file=sys.stderr)
+                    report.stopped = "api_limit"
+                    break
+                print(f" FAILED ({time.monotonic() - start:.1f}s)")
+                print(f"  Error: {exc}", file=sys.stderr)
+                print(f"{page_log} result=failed")
+                report.failed += 1
+                continue
+            print(f" done ({time.monotonic() - start:.1f}s)")
+            values |= {j: result.fields[str(j)] for j in plan.queued}
 
-        translated = _translated_fields(entries, result)
-        warnings = _validate_translation(translated, candidate["contract"], surface)
-        for w in warnings:
+        translated = _translated_fields(entries, values)
+        for w in _validate_translation(translated, candidate["contract"], surface):
             print(f"  WARNING: {w}")
 
-        # Assemble and write artifact
-        artifact = _assemble_artifact(candidate, translated, model)
-        artifact_path = ROOT / candidate["artifact_path"]
+        artifact = _assemble_artifact(candidate, translated, model, field_record(entries, version))
         artifact_path.parent.mkdir(parents=True, exist_ok=True)
-
         text = json.dumps(artifact, ensure_ascii=False, indent=2) + "\n"
         temporary_path = artifact_path.with_name(artifact_path.name + ".tmp")
         temporary_path.write_text(text, encoding="utf-8")
         temporary_path.replace(artifact_path)
         print(f"  Written: {artifact_path.relative_to(ROOT)}")
-        successes += 1
+        print(f"{page_log} result=written")
+        report.translated += 1
+        report.fields_reused += len(plan.reused)
+        report.fields_sent += len(plan.queued)
 
-    not_tried = len(items) - successes - failures - unavailable_skipped
-    print(f"\n{'='*50}")
-    print(
-        f"Done: {successes} translated, {failures} failed, "
-        f"{unavailable_skipped} skipped (paid output unavailable), "
-        f"{not_tried} not tried (monthly cap), {len(items)} total"
-    )
-    print(f"translate_static_spend_done usd_spent={ledger.spent:.4f}")
-
-    if successes > 0 and not dry_run:
+    print(f"translate_static_locale_done locale={locale} {report.log_fields()} usd_spent={ledger.spent:.4f}")
+    if report.translated > 0:
         _rebuild_playbook_i18n_index(locale)
+    return report
 
-    # Reaching the cap is a normal stop, not a failure: the finished pages are
-    # committed and the rest wait for the next month.
-    return 0 if failures == 0 else 1
+
+def translate_locales(locales_to_run: Sequence[str], **options: Any) -> int:
+    """Translate each language in turn. Return the exit code of the whole run.
+
+    A language that fails, even with an unexpected error, does not stop the
+    next one; the run still exits 1. Reaching the API limit stops the run,
+    since every later language would be refused too.
+    """
+    total = RunReport()
+    code = 0
+    for locale in locales_to_run:
+        try:
+            report = translate_candidates(locale=locale, **options)
+        except Exception as exc:
+            print(f"translate_static_locale_failed locale={locale} error={exc!r}", file=sys.stderr)
+            code = 1
+            continue
+        total.add(report)
+        code |= report.exit_code
+        if report.stopped == "api_limit":
+            break
+    print(f"\ntranslate_static_run_done locales={','.join(locales_to_run)} {total.log_fields()}")
+    return code
 
 
 # ---------------------------------------------------------------------------
@@ -430,8 +601,8 @@ def parse_args() -> argparse.Namespace:
         epilog=__doc__,
     )
     parser.add_argument(
-        "--locale", default=DEFAULT_LOCALE, choices=locales.others(locales.DEFAULT),
-        help=f"Target locale (default: {DEFAULT_LOCALE})",
+        "--locale", action="append", choices=locales.others(locales.DEFAULT),
+        help="Target language; repeat for several (default: every non-English language in config/locales.json)",
     )
     parser.add_argument(
         "--surface", action="append",
@@ -444,11 +615,15 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--limit", type=int, default=10,
-        help="Max candidates to translate (default: 10)",
+        help="Max candidates to translate per language (default: 10)",
     )
     parser.add_argument(
         "--days", type=int,
-        help="Limit candidates to those modified within N days from today",
+        help="Limit dated candidates (stories, recaps, playbook) to those within N days of today",
+    )
+    parser.add_argument(
+        "--max-minutes", type=float,
+        help="Start no new page in a language after this many minutes (default: no limit)",
     )
     parser.add_argument(
         "--include-fresh", action="store_true",
@@ -456,21 +631,22 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--dry-run", action="store_true",
-        help="Show candidates without translating",
+        help="Show candidates and how many fields each would reuse or send, without translating",
     )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    return translate_candidates(
-        locale=args.locale,
+    return translate_locales(
+        args.locale or locales.others(locales.DEFAULT),
         surfaces=set(args.surface or []) or None,
         target_id=args.target_id,
         limit=args.limit,
         dry_run=args.dry_run,
         include_fresh=args.include_fresh,
         days=args.days,
+        max_minutes=args.max_minutes,
     )
 
 
