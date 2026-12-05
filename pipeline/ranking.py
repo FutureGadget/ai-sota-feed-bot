@@ -828,7 +828,7 @@ def global_merge(slot_selections: dict[str, list[dict[str, Any]]], cfg: dict[str
 
 
 def enforce_top_band_constraints(items: list[dict[str, Any]], cfg: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    cfg = (cfg.get("top_band_constraints", {}) or {})
+    band_cfg = (cfg.get("top_band_constraints", {}) or {})
 
     band_diag = {
         "dedup_removed": 0,
@@ -850,13 +850,13 @@ def enforce_top_band_constraints(items: list[dict[str, Any]], cfg: dict[str, Any
         seen.add(key)
         deduped.append(it)
 
-    if not cfg.get("enabled", False):
+    if not band_cfg.get("enabled", False):
         return deduped, band_diag
-    top_n = max(1, int(cfg.get("top_n", 10)))
-    min_frontier = int(cfg.get("min_frontier_official", 0))
+    top_n = max(1, int(band_cfg.get("top_n", 10)))
+    min_frontier = int(band_cfg.get("min_frontier_official", 0))
     judge_min = float((cfg.get("judge_ranking", {}) or {}).get("headroom_min_score", 0.0) or 0.0)
-    min_anthropic = int(cfg.get("min_anthropic_frontier", 0))
-    max_research = int(cfg.get("max_research_in_top_n", 99))
+    min_anthropic = int(band_cfg.get("min_anthropic_frontier", 0))
+    max_research = int(band_cfg.get("max_research_in_top_n", 99))
 
     out = list(deduped)
     top = out[:top_n]
@@ -941,7 +941,7 @@ def enforce_top_band_constraints(items: list[dict[str, Any]], cfg: dict[str, Any
     # practitioner / tooling item, not a paper. Lift the best-scoring
     # non-research item to the lead; only the lead moves, the rest keep their
     # global_score order. No-op when the whole band is research (quiet paper day).
-    if cfg.get("lead_excludes_research", False) and top and is_research(top[0]):
+    if band_cfg.get("lead_excludes_research", False) and top and is_research(top[0]):
         j = next((k for k, x in enumerate(top) if not is_research(x)), None)
         if j is not None and j > 0:
             top.insert(0, top.pop(j))
@@ -952,7 +952,7 @@ def enforce_top_band_constraints(items: list[dict[str, Any]], cfg: dict[str, Any
     # the "read this first" lead off the video lane; the video can still sit
     # anywhere else in the band. Run after the research lift so it cannot
     # promote a video to the lead on a research-heavy day.
-    if cfg.get("lead_excludes_video", False) and top and is_video(top[0]):
+    if band_cfg.get("lead_excludes_video", False) and top and is_video(top[0]):
         j = next((k for k, x in enumerate(top) if not is_video(x)), None)
         if j is not None and j > 0:
             top.insert(0, top.pop(j))

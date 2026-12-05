@@ -119,5 +119,47 @@ class AnthropicEngineeringBandTest(unittest.TestCase):
         self.assertIn("anthropic_engineering", [item["source"] for item in out[:4]])
 
 
+class PromotionJudgeFloorTest(unittest.TestCase):
+    CFG = {
+        "judge_ranking": {"headroom_min_score": 0.35},
+        "top_band_constraints": {
+            "enabled": True,
+            "top_n": 3,
+            "min_frontier_official": 0,
+            "min_anthropic_frontier": 1,
+            "max_research_in_top_n": 3,
+        },
+    }
+
+    def _band(self) -> list[dict]:
+        return [
+            _item("simon_willison", "practitioner_analysis", 3.0, judge_score=0.8, judge_verdict="keep"),
+            _item("infoq_ai_ml", "practitioner_analysis", 2.9, judge_score=0.8, judge_verdict="keep"),
+            _item("latent_space", "practitioner_analysis", 2.8, judge_score=0.8, judge_verdict="keep"),
+        ]
+
+    def _top_sources(self, anthropic_item: dict) -> tuple[list[str], dict]:
+        out, diag = enforce_top_band_constraints(self._band() + [anthropic_item], self.CFG)
+        return [item["source"] for item in out[:3]], diag
+
+    def test_item_below_the_judge_floor_is_not_promoted(self) -> None:
+        weak = _item("anthropic_engineering", "frontier_official", 0.5, judge_score=0.12, judge_verdict="review")
+        top, diag = self._top_sources(weak)
+        self.assertNotIn("anthropic_engineering", top)
+        self.assertEqual(diag["promoted_anthropic_frontier"], 0)
+
+    def test_item_at_the_judge_floor_is_promoted(self) -> None:
+        ok = _item("anthropic_engineering", "frontier_official", 0.5, judge_score=0.35, judge_verdict="keep")
+        top, diag = self._top_sources(ok)
+        self.assertIn("anthropic_engineering", top)
+        self.assertEqual(diag["promoted_anthropic_frontier"], 1)
+
+    def test_unjudged_item_is_promoted(self) -> None:
+        unjudged = _item("anthropic_engineering", "frontier_official", 0.5)
+        top, diag = self._top_sources(unjudged)
+        self.assertIn("anthropic_engineering", top)
+        self.assertEqual(diag["promoted_anthropic_frontier"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
