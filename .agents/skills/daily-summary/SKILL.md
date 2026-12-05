@@ -112,7 +112,7 @@ when additions ran, `pool_additions` (`pool_additions.added` counts the
   - `reader_score`: the score the Brief ranks by, built from those labels and `judge_score`.
   - `story_key`: the feed's story id. Articles that share one are the same story.
 - `articles[]` arrives ordered by `reader_score`, highest first. Articles without `reader` follow, newest first. Judge those yourself.
-- Read `must_consider` first. Its `reasons` say in words why each entry ranks there. Give each entry a card unless it is off the audience lens or already covered. List each skipped entry with a one-line reason in your final run report.
+- Read `must_consider` first. It can be short or empty on a quiet day; do not fill it yourself. Its `reasons` say in words why each entry ranks there. Give each entry a card unless it is off the audience lens or already covered. List each skipped entry with a one-line reason in your final run report.
 - Give a `noise` article a card only when you judge the label wrong.
 - `judge_score` is a junk filter, not a rank.
 

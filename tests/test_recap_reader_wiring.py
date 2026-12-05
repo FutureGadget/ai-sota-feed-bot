@@ -68,7 +68,8 @@ class RecapReaderMixin:
         self.assertEqual(by_url[LAUNCH_URL]["reader"]["job"], "changed")
         self.assertGreater(by_url[LAUNCH_URL]["reader_score"], by_url[HN_URL]["reader_score"])
         self.assertNotIn("reader", by_url[NEWEST_URL])
-        self.assertEqual([p["url"] for p in bundle["must_consider"]], [LAUNCH_URL, HN_URL])
+        # The Show HN post scores under the must-consider minimum, so only the launch is listed.
+        self.assertEqual([p["url"] for p in bundle["must_consider"]], [LAUNCH_URL])
         self.assertEqual(bundle["must_consider"][0]["reasons"][:2], ["changed", "close to agent work"])
 
     def test_the_importance_packet_is_gone(self):

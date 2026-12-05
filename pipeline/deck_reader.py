@@ -98,12 +98,16 @@ def must_consider(
 ) -> list[dict[str, Any]]:
     """The first eligible articles of ``ordered``, one per event and one per X account.
 
+    Only an article scoring at least ``must_consider_min_score`` is listed, so a
+    quiet day gives a short or empty list instead of promoting weak stories.
+
     Two articles are one event when they share an ``event_group`` or a
     ``story_key``. An article with neither is its own event.
     """
     spec = cfg["reader_order"]
     limit, reason_at = int(spec["must_consider"][deck]), float(spec["reason_at"])
     floor = float(reader_cfg["composition"]["judge_floor"])
+    min_score = float(spec.get("must_consider_min_score", 0.0) or 0.0)
     picks: list[dict[str, Any]] = []
     taken: set[tuple[str, str]] = set()
     for article in ordered:
@@ -111,6 +115,8 @@ def must_consider(
             break
         reader, judge = article.get("reader"), article.get("judge_score")
         if "reader_score" not in article or reader.get("job") == "noise" or (judge is not None and judge < floor):
+            continue
+        if article["reader_score"] < min_score:
             continue
         keys = {(kind, str(article[kind])) for kind in ("event_group", "story_key") if article.get(kind)}
         keys = keys or {("url", str(article.get("url") or ""))}
