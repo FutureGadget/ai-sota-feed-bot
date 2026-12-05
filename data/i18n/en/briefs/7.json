@@ -24,6 +24,11 @@
   "brief_source": "e2ffb0ff000f9b31",
   "written_at": "2026-12-04T12:17:26.531143+00:00"
  },
+ "7614136c26e5a116": {
+  "brief": "Speculative decoding uses a small draft model to propose several tokens that the large target model verifies in one parallel forward pass, and because accepted tokens follow the target distribution the method is lossless. Inferact and the Red Hat AI Speculators team developed two draft models: Kimi K3.1 Pro DSpark, which pairs a parallel drafting backbone with a Markov head and a confidence head, and Muse Spark Open DFlash2, which adds local dynamic convolutions and a candidate selector. The Kimi DSpark checkpoint uses five dense decoder layers, proposes seven tokens per pass, and applies a 2,048-token sliding window in every draft layer instead of reusing the target's MLA attention. It reaches an acceptance length of 5.566 on GSM8K and 4.16 on SPEED-Bench coding. In InferenceX AgentX benchmarks with vLLM and NVIDIA Dynamo, it delivers 3,064 output tokens per second at concurrency 64 on 24 B300 GPUs, and 19,371 tokens per second at concurrency 660 on 72 B300 GPUs.",
+  "brief_source": "346ead87fc7072af",
+  "written_at": "2026-12-05T00:08:23.429926+00:00"
+ },
  "79ba35bd57d75e4f": {
   "brief": "The paper introduces VeilGRPO, a training method for multi-turn LLM agents that samples full-context trajectories but, at update time, randomly masks input tool observations and drops the immediately following response from the loss, with no extra environment interaction. The authors report that the combination of observation masking and next-response filtering was best or tied-best in every ablation condition. On WebShop, ALFWorld, ScienceWorld, and DeepSearch, the method outperforms the full-observation GRPO baseline in most cases. When only the latest tool observation is retained, WebShop's 3-seed mean success rate rises from 4.60% to 43.87%, and when only the latest interaction step is retained, ALFWorld rises from 16.42% to 63.43%. Across 40 conditions where the baseline drops by at least 10 percentage points, VeilGRPO drops less, and the gains extend to perturbations not seen in training, such as summary compression and missing newly arrived feedback.",
   "brief_source": "28b129ab75cbbae3",
