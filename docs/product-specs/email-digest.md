@@ -433,7 +433,11 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   what arrives and when (daily brief, weekly recap, storyline memory;
   weekly-only signups hear about the weekly only), one button to the latest
   brief or recap, and where to switch to weekly only or unsubscribe. A card
-  layout with light and dark mode, in the digest's palette. No "add us to your
+  layout with light and dark mode. Its colours are a copy of the digest's
+  `THEME` (`WELCOME_THEME`; `tests/test_email_readability.py` keeps them
+  equal), its font stack and line heights come from the language's
+  `config/locales.json` `email` entry, and no label is uppercased or
+  letter-spaced. No "add us to your
   contacts" and no reply prompt. Best-effort: a failed send never fails the
   signup. Needs `EMAIL_FROM` in the Worker (`worker/wrangler.jsonc` vars).
 

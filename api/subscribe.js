@@ -167,13 +167,26 @@ const WELCOME = {
 };
 
 const WELCOME_FONTS = "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+// The digest's palette (publish/publish_email.py THEME, light then dark);
+// tests/test_email_readability.py keeps the two in step.
+const WELCOME_THEME = {
+  bg: ['#ffffff', '#0d0e10'],
+  wash: ['#f4f4f5', '#1c1d21'],
+  border: ['#e4e4e7', '#2c2e33'],
+  text: ['#18181b', '#ededef'],
+  body: ['#3f3f46', '#d4d4d8'],
+  muted: ['#62626b', '#9898a2'],
+  accent: ['#d0262d', '#ff6369'],
+};
+const INK = Object.fromEntries(Object.entries(WELCOME_THEME).map(([role, [light]]) => [role, light]));
+const DARK = Object.fromEntries(Object.entries(WELCOME_THEME).map(([role, [, dark]]) => [role, dark]));
 const WELCOME_DARK_CSS =
   ':root{color-scheme:light dark;supported-color-schemes:light dark}' +
   '@media (prefers-color-scheme: dark){' +
-  '.w-bg{background:#121417!important}.w-card{background:#1c2026!important;border-color:#30363d!important}' +
-  '.w-text{color:#e6edf3!important}.w-soft{color:#c9d1d9!important}.w-muted{color:#8b949e!important}' +
-  '.w-accent{color:#ff7b72!important}.w-rule{border-color:#30363d!important}' +
-  '.w-btn{background:#e6edf3!important;color:#111111!important}}';
+  `.w-bg{background:${DARK.bg}!important}.w-card{background:${DARK.wash}!important;border-color:${DARK.border}!important}` +
+  `.w-text{color:${DARK.text}!important}.w-soft{color:${DARK.body}!important}.w-muted{color:${DARK.muted}!important}` +
+  `.w-accent{color:${DARK.accent}!important}.w-rule{border-color:${DARK.border}!important}` +
+  `.w-btn{background:${DARK.text}!important;color:${DARK.bg}!important}}`;
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -188,13 +201,17 @@ export function welcomeEmail({ from, locale = 'en', weeklyOnly = false, slot = '
   const latest = `${base}${prefix}${weeklyOnly ? '/weekly' : '/daily'}?utm_source=email&utm_medium=email&utm_campaign=welcome-${locale}`;
   const items = (weeklyOnly ? [t.weekly, t.memory] : [t.daily, t.weekly, t.memory]).map(fill);
   const cta = weeklyOnly ? t.ctaWeekly : t.cta;
-  const keepAll = getLocale(locale)?.email.keep_all ? ';word-break:keep-all' : '';
+  const email = getLocale(locale)?.email || {};
+  const keepAll = email.keep_all ? ';word-break:keep-all;overflow-wrap:anywhere' : '';
+  const fonts = email.font_stack || WELCOME_FONTS;
+  const lead = email.lead || 1.55;
+  const titleLead = email.title_lead || 1.3;
   const rows = items
     .map(
       ([name, desc], i) =>
-        `<tr><td class="w-rule" style="padding:14px 0;${i ? 'border-top:1px solid #e6e8eb;' : ''}">` +
-        `<div class="w-text" style="font-size:17px;font-weight:700;line-height:1.35;color:#111">${escapeHtml(name)}</div>` +
-        `<div class="w-soft" style="font-size:15px;line-height:1.55;color:#444;margin-top:3px">${escapeHtml(desc)}</div></td></tr>`,
+        `<tr><td class="w-rule" style="padding:14px 0;${i ? `border-top:1px solid ${INK.border};` : ''}">` +
+        `<div class="w-text" style="font-size:17px;font-weight:700;line-height:${titleLead};color:${INK.text}">${escapeHtml(name)}</div>` +
+        `<div class="w-soft" style="font-size:16px;line-height:${lead};color:${INK.body};margin-top:3px">${escapeHtml(desc)}</div></td></tr>`,
     )
     .join('');
   const html =
@@ -202,22 +219,22 @@ export function welcomeEmail({ from, locale = 'en', weeklyOnly = false, slot = '
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">' +
     `<style>${WELCOME_DARK_CSS}</style></head>` +
-    '<body class="w-bg" style="margin:0;padding:0;background:#f4f5f7">' +
+    `<body class="w-bg" style="margin:0;padding:0;background:${INK.bg};-webkit-text-size-adjust:100%">` +
     `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(t.preheader)}</div>` +
-    `<div class="w-bg" lang="${locale}" style="background:#f4f5f7;padding:20px 12px;font-family:${WELCOME_FONTS}${keepAll}">` +
+    `<div class="w-bg" lang="${locale}" style="background:${INK.bg};padding:20px 12px;font-family:${fonts}${keepAll}">` +
     '<div style="max-width:560px;margin:0 auto">' +
-    `<div class="w-muted" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6e7781;margin:0 0 12px 4px">` +
+    `<div class="w-muted" style="font-size:14px;color:${INK.muted};margin:0 0 12px 4px">` +
     `<img src="${base}/logo.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px;border-radius:6px">LLM Digest</div>` +
-    '<div class="w-card" style="background:#ffffff;border:1px solid #e6e8eb;border-radius:14px;padding:28px 24px">' +
-    `<div class="w-accent" style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d1242f">${escapeHtml(t.kicker)}</div>` +
-    `<h1 class="w-text" style="font-size:30px;line-height:1.2;margin:6px 0 12px;color:#111">${escapeHtml(t.title)}</h1>` +
-    `<p class="w-soft" style="font-size:17px;line-height:1.6;color:#333;margin:0 0 22px">${escapeHtml(t.lead)}</p>` +
-    `<div class="w-muted" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6e7781">${escapeHtml(t.whatLabel)}</div>` +
+    `<div class="w-card" style="background:${INK.wash};border:1px solid ${INK.border};border-radius:8px;padding:28px 24px">` +
+    `<div class="w-accent" style="font-size:13px;font-weight:600;color:${INK.accent}">${escapeHtml(t.kicker)}</div>` +
+    `<h1 class="w-text" style="font-size:28px;line-height:${titleLead};margin:6px 0 12px;color:${INK.text}">${escapeHtml(t.title)}</h1>` +
+    `<p class="w-soft" style="font-size:17px;line-height:${lead};color:${INK.body};margin:0 0 22px">${escapeHtml(t.lead)}</p>` +
+    `<div class="w-muted" style="font-size:13px;font-weight:600;color:${INK.muted}">${escapeHtml(t.whatLabel)}</div>` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px">${rows}</table>` +
-    `<a href="${escapeHtml(latest)}" class="w-btn" style="display:block;text-align:center;padding:14px 18px;border-radius:10px;background:#111;color:#ffffff;font-size:17px;font-weight:700;text-decoration:none">${escapeHtml(cta)} →</a>` +
+    `<a href="${escapeHtml(latest)}" class="w-btn" style="display:block;text-align:center;padding:14px 18px;border-radius:8px;background:${INK.text};color:${INK.bg};font-size:17px;font-weight:700;text-decoration:none">${escapeHtml(cta)}&nbsp;→</a>` +
     '</div>' +
-    `<p class="w-muted" style="font-size:13px;line-height:1.6;color:#6e7781;margin:16px 4px 4px">${escapeHtml(t.manage)}</p>` +
-    `<p class="w-muted" style="font-size:13px;line-height:1.6;color:#6e7781;margin:0 4px">${escapeHtml(t.tagline)} · <a href="${base}${prefix}/" class="w-muted" style="color:#6e7781;white-space:nowrap">llm-digest.com</a></p>` +
+    `<p class="w-muted" style="font-size:14px;line-height:${lead};color:${INK.muted};margin:16px 4px 4px">${escapeHtml(t.manage)}</p>` +
+    `<p class="w-muted" style="font-size:14px;line-height:${lead};color:${INK.muted};margin:0 4px">${escapeHtml(t.tagline)} · <a href="${base}${prefix}/" class="w-accent" style="color:${INK.accent};white-space:nowrap">llm-digest.com</a></p>` +
     '</div></div></body></html>';
   const text = [
     t.title,

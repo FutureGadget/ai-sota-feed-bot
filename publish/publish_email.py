@@ -906,8 +906,8 @@ def styles(locale: str = "en") -> dict[str, str]:
     def pill(pad: int) -> str:
         return (
             f"display:inline-block;margin:8px 10px 0 0;padding:{pad}px 14px;border:1px solid {c['line']};"
-            f"border-radius:999px;font-size:{t['meta']}px;line-height:20px;font-weight:600;"
-            f"color:{c['text']};text-decoration:none;white-space:nowrap;vertical-align:middle"
+            f"border-radius:999px;font-size:{t['meta']}px;line-height:20px;font-weight:500;"
+            f"color:{c['muted']};text-decoration:none;white-space:nowrap;vertical-align:middle"
         )
 
     return {
@@ -972,7 +972,7 @@ def logo_img(cfg: dict) -> str:
     resolve site-relative paths). Square logo served from the site root."""
     src = f"{cfg['site_base'].rstrip('/')}/logo.png"
     return (
-        f'<img src="{html.escape(src)}" alt="LLM Digest" width="24" height="24" '
+        f'<img src="{html.escape(src)}" alt="" width="24" height="24" '
         'style="width:24px;height:24px;vertical-align:middle;margin-right:8px;border:0;border-radius:5px">'
     )
 
@@ -1371,7 +1371,7 @@ def render_weekly(
             arts.append(
                 f'<li style="margin:10px 0;{st["headline"]}">'
                 f'<a href="{html.escape(story_url(cfg, url) + "&utm_content=story")}" style="{st["headlink"]}">{t}</a>'
-                f' <span style="white-space:nowrap;{st["meta"]}">·&nbsp;{src}</span></li>'
+                f'<div style="margin-top:2px;{st["meta"]}">{src}</div></li>'
             )
         cat_html.append(
             f'<div style="margin:24px 0 0"><div style="{st["item"]}">{html.escape(c.get("name", ""))}</div>'

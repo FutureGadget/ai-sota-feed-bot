@@ -247,5 +247,28 @@ class FollowAlertThemeTest(unittest.TestCase):
         self.assertIn("See what changed", follows.html_to_text(body))
 
 
+
+class WelcomeEmailThemeTest(unittest.TestCase):
+    """api/subscribe.js sends the welcome email from the Worker, so it cannot
+    import the Python theme; these keep its copy equal."""
+
+    SOURCE = (Path(__file__).resolve().parents[1] / "api" / "subscribe.js").read_text(encoding="utf-8")
+
+    def test_welcome_palette_equals_the_digest_theme(self) -> None:
+        block = re.search(r"const WELCOME_THEME = \{(.*?)\};", self.SOURCE, re.S).group(1)
+        roles = {m.group(1): (m.group(2), m.group(3))
+                 for m in re.finditer(r"(\w+): \['(#[0-9a-f]{6})', '(#[0-9a-f]{6})'\]", block)}
+        self.assertGreaterEqual(len(roles), 6)
+        for role, pair in roles.items():
+            self.assertEqual(pair, email.THEME[role], f"welcome email {role} drifted from THEME")
+
+    def test_welcome_email_takes_every_colour_from_its_theme(self) -> None:
+        rest = re.sub(r"const WELCOME_THEME = \{.*?\};", "", self.SOURCE, flags=re.S)
+        self.assertEqual(re.findall(r"#[0-9a-fA-F]{6}\b", rest), [])
+
+    def test_welcome_email_has_no_uppercase_or_tracked_labels(self) -> None:
+        self.assertNotIn("text-transform", self.SOURCE)
+        self.assertNotIn("letter-spacing", self.SOURCE)
+
 if __name__ == "__main__":
     unittest.main()
