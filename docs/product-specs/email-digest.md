@@ -51,11 +51,12 @@ routine (intro, highlights, themed categories); the email renderer in
    TL;DR built from `highlights` (the same lead the `/daily` page shows).
 3. **Themed categories** — each recap category (name + summary) with its
    articles: title → `/story/<sid>` permalink, source, the one-line recap
-   summary, and a one-tap 👍/👎 feedback link (feeds the auto-tune loop).
+   summary, and one-tap "Useful" / "Not relevant" feedback links (feed the
+   auto-tune loop).
 4. **Continuing threads** (1–3): storylines that **moved since the last send**
    (see "Change detection") — each shows the narrative `whats_new` line and a
    `/storyline/<slug>` link. Change-driven, so it never repeats a quiet thread.
-5. **Hard end marker** — `✅ You're caught up` — reinforces *finishable*.
+5. **Hard end marker**: `✓ You're caught up` reinforces *finishable*.
 6. **Footer** — read on the web (`/daily/<date>`), full feed, this week's
    recap, manage-subscription (provider).
 
@@ -326,20 +327,46 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   (`config/email.yaml`, default 2) items with their brief, in the edition's
   language, from `data/i18n/<locale>/briefs/` (English included), or with the
   recap summary when the story has no brief; the rest are one-line headlines
-  under "Also in this theme".
-- **Feedback:** the 👍 / 👎 links sit on each item's source line (words on
-  full items, icons on headline rows), so every item still feeds the
-  auto-tune loop without a row of its own. They are dropped from the
-  plain-text part.
-- **Type:** body text 15–16px, item titles 16–17px, footer 13px.
-- **Reading time** (`reading_minutes`): words the brief itself shows (summary,
-  intro, themes; not feedback links, storylines or the footer) at about 230
-  space-separated words a minute, so English and Korean agree.
+  under "Also in this theme". A brief keeps as many whole sentences as fit in
+  the language's `brief_chars` (`config/locales.json`: 480 for English and
+  Russian, 240 for Korean and Chinese). Only a first sentence longer than the
+  limit is cut, at a word, with "…". Sentences end at ". ", "! ", "? " and at
+  。！？; a period inside a number ("7.6%", "K3.1") or after an abbreviation
+  ("U.S.", "e.g.", "Dec.") does not end one (`sentences`, `clamp_sentences`).
+- **Feedback:** "Useful" and "Not relevant" in words, as bordered pill links
+  after each item's source name. The two pills move as one group and wrap
+  under the source on a narrow screen. Each pill is 44px tall on items with a
+  brief and 32px tall on headline rows, 10px apart, so a tap lands on the vote
+  the reader meant. They are dropped from the plain-text part.
+- **Theme:** one table, `THEME` in `publish/publish_email.py`, holds every
+  colour both publishers use as a (light, dark) pair per role: bg, wash,
+  border, line, text, body, muted, accent. The values are the site's Precision
+  palette (`web/site-chrome.css`): neutral grays and one red accent, no blue.
+  Every text role measures at least 4.5:1 on bg and on wash in both schemes
+  (`tests/test_email_readability.py`). Headlines are links in the text colour,
+  bold, not underlined; text links (footer, "Read the thread", "Forward it",
+  follow-alert actions) are the accent colour, underlined.
+- **Type:** one scale in every language (`TYPE`): email title 24px, section
+  and theme titles 20px, item titles 18px (17px on headline rows), body and
+  summaries 16px, meta lines (sources, counts, bylines, footer) 14px in the
+  muted colour, kickers 13px semibold in sentence case. Nothing is under 13px
+  except the hidden preheader, and no text is uppercased or letter-spaced.
+  Line heights come from the language (`config/locales.json` `email`): body
+  1.55 and titles 1.3 for English and Russian, body 1.7 and titles 1.4 for
+  Korean and Chinese. Headings and labels carry no emoji; the end marker is a
+  text ✓ and the video link is a bordered button.
+- **Reading time** (`reading_minutes`): text the brief itself shows (summary,
+  intro, themes; not feedback links, storylines or the footer). Space-separated
+  words count at the language's `words_per_minute` (English 230, Russian 190,
+  Korean eojeol 150, calibrated so a translation reads in the time of its
+  English source), and Han characters, which have no spaces, at 400 a minute.
+  On the 2026-12-04 daily every language reads ~5 min.
 - **Storylines** ("Storylines that moved today" / "this week"): each row links
   the thread's newest story title (the cluster label is a machine keyword),
   adds the narrative's what-happened-next when it differs, and a
-  "Storyline · N stories over D days" line. The Korean edition shows only rows
-  whose narrative is in Korean and drops the section when none are.
+  "Storyline · N stories over D days" line. A localized edition shows only rows
+  whose narrative is in its language and drops the section when none are. The
+  weekly's "New agent know-how" rows follow the same rule.
 - **Click attribution:** every tracked site link carries `utm_medium=email`,
   `utm_campaign=<kind>-<id>-<locale>` (e.g. `daily-2026-11-18-ko`) and
   `utm_content` for its section: `story` (items with a summary), `headline`
@@ -347,13 +374,24 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   PostHog records these on the landing page view, so per-issue and
   per-section clicks are a breakdown away; feedback links keep their `fb=`.
 - **Dark mode:** the email is a full HTML document that declares
-  `color-scheme: light dark`; `add_dark_classes` tags every inline colour
-  with a class that a `prefers-color-scheme: dark` block restyles. Clients
-  that ignore the media query keep the light design or invert it themselves.
+  `color-scheme: light dark`. The light design is entirely inline, so a client
+  that strips `<style>` still renders it; `add_dark_classes` tags every inline
+  colour with an `ld-<c|bg|bd>-<role>` class, and the `<style>` block holds
+  only the `prefers-color-scheme: dark` rules for the classes the document
+  uses, with the role's dark value. Clients that ignore the media query keep
+  the light design or invert it themselves.
+- **Markup:** table layout with inline styles only (no flex, grid, CSS
+  variables, masks or SVG), `role="presentation"` on every table, a `<title>`,
+  `lang` on the wrapper, 600px max width (a fixed 600px table for Outlook on
+  Windows), and `-webkit-text-size-adjust:100%`. Each edition stays under 90KB
+  so Gmail does not clip it (55-62KB daily and 22-34KB weekly on 2026-12-04).
 - **Footer:** web/feed/week links, the language switch, "Manage preferences or
   unsubscribe" (Resend's per-contact page, which also holds the daily/weekly
-  choice), and "You're getting this because you subscribed at llm-digest.com."
+  choice), one link per line at 14px with a 32px-tall target, then "You're
+  getting this because you subscribed at llm-digest.com." in the muted colour.
   Resend Broadcasts add the List-Unsubscribe headers themselves.
+- **Follow alerts** (`publish/publish_follows.py`) use the same document,
+  theme and type scale.
 
 ## Send times and welcome email (2026-11-19, send times revised 2026-11-20)
 - **Send times:** two. The original send at 23:00 UTC (08:00 KST; weekly
@@ -417,8 +455,10 @@ single source; the Korean edition reads the agent-written translation of it.
   and links to `/ko/daily/<date>`, `/ko/weekly/<week>`, `/ko/community/...`,
   `/ko/`. Story links stay on the English `/story/<sid>` permalink.
 - **Korean line breaking.** The Korean edition's outer container carries
-  `lang="ko"`, `word-break:keep-all` and Hangul fonts first, so lines break
-  between words instead of mid-word (the same rule as the `/ko/` pages).
+  `lang="ko"`, `word-break:keep-all` with `overflow-wrap:anywhere`,
+  `line-break:strict` and Hangul fonts first, so lines break between words
+  instead of mid-word (the same rule as the `/ko/` pages). The Chinese edition
+  gets `line-break:strict` too.
 - **Missing translation.** No fresh Korean recap for the edition → the Korean
   send is held: nothing goes to the Korean list, its cursor stays put, and the
   run exits 1 (`email_send_held=true ... reason=no_fresh_translation`). Once
