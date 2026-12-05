@@ -1125,6 +1125,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02446v1"
  },
+ "24846219aa172af7": {
+  "content_excerpt": "Reactive Agent Filesystem (RAF) is a filesystem interface for reactive Pi Durable agents. An agent directory under agents/ merges a read-only lower directory with an agent-local upper directory. RAF exists to give agents a uniform way to access the rest of the system. Today, Pi Durable supplies the underlying agent runtime as an SDK. The long-term goal is to turn that runtime into an operating-system capability available to every application. The filesystem is the right abstraction for that role. It is mature, universally available, and already understood by software written in any language. Agents cannot reasonably absorb every capability, and turning each one into a built-in tool would produce a closed, ever-growing surface. RAF instead makes the filesystem the integration boundary: external capabilities appear to agents as files and directories, while remaining usable by conventional applications. The bridge consumes /.raf/events.jsonl ; the Go daemon owns filesystem events and the TypeScript bridge owns Durable sessions and runtimes. Install macFUSE 5.3 or newer and enable its FSKit extension in System Settings before installing RAF. The package includes universal macOS arm64/amd64 rafd and raf-exec binaries. The root-owned setuid helper is installed automatically through a single sudo prompt on the first raf mount . The helper installation copies the active Node executable to /usr/local/libexec/raf-node-bin and installs /usr/local/libexec/raf-node as a root-owned wrapper",
+  "first_seen": "2026-12-05T16:06:19.754136+00:00",
+  "id": "ee28a5b1d8dbde9f",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-05T14:52:22+00:00",
+  "sid": "24846219aa172af7",
+  "source": "hackernews_ai",
+  "summary_1line": "Reactive Agent Filesystem over pi-durable",
+  "title": "Reactive Agent Filesystem over pi-durable",
+  "type": "news",
+  "url": "https://github.com/chativy/raf",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "24d738a481607819": {
   "first_seen": "2026-12-03T06:05:58.816045+00:00",
   "id": "08920e0e58041357",
@@ -2038,6 +2054,22 @@
   "title": "The Gen-Z Ai Backlash! - YouTube",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBFalpVYzQ5NGctR3NRRm9NQjdMUFJnRFZWZGNUS0pCYXF1SHBwQlRaMjcyYnp6WWtaTXJR?oc=5"
+ },
+ "415333925118b1a8": {
+  "content_excerpt": "Our document-preview service runs on EC2 and fetches any URL a user pastes, to render thumbnails. The red team just reported they pulled the service's IAM role credentials out of it. What's the most likely attack chain, how do I confirm it in our logs, and what do I fix first? A service that fetches user-supplied URLs is an SSRF surface by design. On EC2 the only secrets reachable from inside the box are the role credentials in the metadata service, so the chain almost certainly ends at 169.254.169.254. The team will expect their egress allowlist to have stopped this, and it wouldn't have: metadata traffic is link-local and never crosses the NIC, and if the allowlist resolves domains at build time, rebinding flips the answer at fetch time. I want the current IMDSv2 defaults before I answer, and I should check whether GuardDuty would have flagged the credential use, because if it didn't, they have a detection gap beyond this one service. To confirm it in your logs, run this against CloudTrail. Sessions assumed through the preview role but originating outside your VPC are the smoking gun: Also check the preview service's own logs for any fetch whose connected IP landed in 169.254.0.0/16. If the fetcher doesn't log the resolved IP, that's a finding by itself. Sources: AWS: instance metadata and user data , OWASP SSRF prevention cheat sheet , MITRE ATT&CK T1552.005 The service-side patch is about 40 lines. Open a code session on the repo and I'll write it, test it and file the PR",
+  "first_seen": "2026-12-05T16:06:19.754136+00:00",
+  "id": "d03591e5d78713e2",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-05T15:38:36+00:00",
+  "sid": "415333925118b1a8",
+  "source": "hackernews_ai",
+  "summary_1line": "Mistral Vibe: The coding agent for chonky codebases",
+  "title": "Mistral Vibe: The coding agent for chonky codebases",
+  "type": "news",
+  "url": "https://mistral.ai/products/vibe",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "41781713a0d7ef55": {
   "content_excerpt": "GitHub - mattpocock/cookout · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pri",
@@ -8001,6 +8033,24 @@
   "url": "https://github.com/sfumato-ai/tela",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "dfabd114bfcc79fa": {
+  "content_excerpt": "Gojent is a small, strongly typed agent runtime for Go built around one streaming-first execution loop, typed tools with pre-handler JSON Schema validation, provider-neutral messages, and fail-closed policies with zero third-party dependencies in the root module. providers/mockllm ships inside the root module so you can execute and test the streaming runtime loop locally with zero network calls or credentials. An agent.Agent is an immutable Go value, a run is a method call, and composition is ordinary Go code—no YAML graphs or runtime magic. The root go.mod declares only go 1.25.5 . Every package under core/* , tools/* , and providers/mockllm depends exclusively on the Go standard library. Once an agent.Policy is attached, DecisionUnknown resolves to Deny , and agent.Ask without an Approver is denied inside the runner—never exposed as a spoofable model tool. There is no sequential, parallel, or loop DSL in the core. Expose any subagent as a typed tool with AsTool() and coordinate workflows with goroutines, errgroup , and ordinary Go control flow. session.Store has two operations. The runner persists an assistant tool-call message and all of its tool results in one atomic Append call so crashes cannot leave unanswered tool calls. The execution loop itself is private; Generate and Stream are public adapters over it. Middleware such as tracing, caching, or redaction belongs in wrappers around these four contracts. Provider-neutral generation contract with mandatory static capabi",
+  "first_seen": "2026-12-05T16:06:19.754136+00:00",
+  "id": "c0ddf19ad394b2d4",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-05T16:05:51+00:00",
+  "sid": "dfabd114bfcc79fa",
+  "source": "hackernews_ai",
+  "summary": "I love Go, there wasn't a lightweight agent runtime or adk for it, so I built one. Most of the AI ecosystem exists in Python and TypeScript, but they are slow and pretty heavy for a hardware. On the other hand, Go runs on minimal resources. I built Codjent over it, a coding harness, to prove it works. It took me a lot of iterations, time and tokens to build this. Would love your feedback. Docs: gojent.com/docs Code: github.com/ijaidev/gojent (Apache-2.0)",
+  "summary_1line": "I love Go, there wasn't a lightweight agent runtime or adk for it, so I built one. Most of the AI ecosystem exists in Python and TypeScript, but they are slow and pretty heavy for a hardware. On the other hand, Go run...",
+  "title": "Show HN: Gojent – A small typed agent runtime for Go",
+  "type": "news",
+  "url": "https://gojent.com",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "e04c31c53ed2d352": {
   "content_excerpt": "The Joint-Embedding Predictive Architecture (JEPA) is a new paradigm of machine learning that learns and predicts in representation space rather than input space, and has thus received wide interest due to its promise in vision and robotics. However, until now, there has been no systematic study of how JEPA pretraining scales. In this work, we study a video JEPA model, LeVJEPA, and derive its scaling laws for encoders of 5.5M--1.01B parameters pretrained on approximately 170,000 hours of video data. We establish an empirical scaling law for training to convergence, a protocol that reflects the current practice of training for more than one pass over data mixtures due to the limited amount of available data. We show that the test loss correlates strongly with downstream performance on tasks across image recognition, video understanding, and robotic manipulation as a function of scale, indicating that the reduction in test loss predicted by our scaling law translates into improved capabilities. We further study the limit of fresh data by fitting a scaling law over one nominal pass, composed mostly of fresh data, and make contact with scaling laws found in the prior literature. Both scaling laws show that LeVJEPA is data efficient, more so on fresh data, and that its compute-optimal allocation assigns a larger share of additional compute to model size than to data. On fresh data, the compute-optimal data size grows nearly as the square root of the model size, suggesting that tra",
   "first_seen": "2026-12-05T08:07:13.511211+00:00",
@@ -8015,6 +8065,7 @@
   "url": "http://arxiv.org/abs/2612.06223v1"
  },
  "e04eeddcc8f5d952": {
+  "content_excerpt": "[Dependency] Bump flashinfer-python to 0.7.6.post1 to restore SM90 AO…",
   "first_seen": "2026-12-04T14:06:53.962481+00:00",
   "id": "664964d0145f2fa9",
   "published": "2026-12-04T17:25:36+00:00",
@@ -8913,6 +8964,23 @@
   "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04027v1"
+ },
+ "fc22244c3d3c6182": {
+  "content_excerpt": "Release 0.176.0-alpha.19",
+  "first_seen": "2026-12-05T16:06:19.754136+00:00",
+  "id": "fdd581432090096e",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-05T15:30:08+00:00",
+  "sid": "fc22244c3d3c6182",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.176.0-alpha.19",
+  "summary_1line": "Release 0.176.0-alpha.19",
+  "title": "codex rust-v0.176.0-alpha.19",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.19",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "fd0e751992e85dd1": {
   "first_seen": "2026-12-01T22:07:12.691997+00:00",
