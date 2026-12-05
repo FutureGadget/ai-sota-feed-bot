@@ -103,12 +103,12 @@ test('with no labelled card the Brief is every card, newest first, with no caps'
   }
 });
 
-test('with some labelled cards they lead by score and the rest follow, newest first', async (t) => {
+test('with some labelled cards the seated lead, then the unlabelled newest first, then the noise', async (t) => {
   withLedger(t, ledgerCards({ hn5: ['proven', 0.9], blog2: ['changed', 0.8], hn1: ['noise', 0.01] }));
   const { body } = await invoke(BRIEF_QUERY);
-  assert.deepEqual(ids(body), ['hn5', 'blog2', 'hn1', 'hn4', 'hn3', 'blog1', 'hn2']);
+  assert.deepEqual(ids(body), ['hn5', 'blog2', 'hn4', 'hn3', 'blog1', 'hn2', 'hn1']);
   assert.equal(body.reader_labelled, 3);
-  assert.deepEqual(body.items.map((it) => it.reader_seat), ['proven', 'changed', 'ranked', 'unlabelled', 'unlabelled', 'unlabelled', 'unlabelled']);
+  assert.deepEqual(body.items.map((it) => it.reader_seat), ['proven', 'changed', 'unlabelled', 'unlabelled', 'unlabelled', 'unlabelled', 'ranked']);
 });
 
 test('with every card labelled the Brief is ordered by score, five from one source included', async (t) => {

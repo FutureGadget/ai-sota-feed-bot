@@ -51,7 +51,7 @@ test('with no labelled card the Brief is every card, newest first', () => {
   assert.deepEqual(order.map((r) => r.seat), ['unlabelled', 'unlabelled', 'unlabelled']);
 });
 
-test('labelled cards lead by score and unlabelled cards follow, newest first', () => {
+test('seated cards lead by score, unlabelled ones take the free places, newest first', () => {
   const cards = [
     card('u-old', null, { first_seen: '2026-12-05T01:00:00Z' }),
     card('low', ['proven', 'core', 0.2]),
@@ -60,8 +60,12 @@ test('labelled cards lead by score and unlabelled cards follow, newest first', (
     card('noise', ['noise', 'core', 0.95]),
   ];
   const order = readerOrder(cards);
-  assert.deepEqual(ids(order), ['high', 'low', 'noise', 'u-new', 'u-old']);
-  assert.deepEqual(order.map((r) => r.seat), ['changed', 'proven', 'ranked', 'unlabelled', 'unlabelled']);
+  assert.deepEqual(ids(order), ['high', 'low', 'u-new', 'u-old', 'noise'], 'a noise story never sits ahead of one nobody has labelled');
+  assert.deepEqual(order.map((r) => r.seat), ['changed', 'proven', 'unlabelled', 'unlabelled', 'ranked']);
+  const tight = readerOrder(cards, { size: 3 });
+  assert.deepEqual(ids(tight), ['high', 'low', 'u-new', 'noise', 'u-old'], 'one free place, then the ranked card, then the rest');
+  const full = readerOrder(cards, { size: 2 });
+  assert.deepEqual(ids(full), ['high', 'low', 'noise', 'u-new', 'u-old'], 'with every place seated the labelled cards come first');
 });
 
 test('the lead is never a paper or a video: the best seated card that is neither moves up', () => {
@@ -82,7 +86,7 @@ test('the lead rule holds with no labels, and never lifts a card over the seated
   ];
   assert.deepEqual(ids(readerOrder(unlabelled)), ['post', 'paper']);
   const mixed = [card('paper', ['new', 'core', 0.9], { type: 'paper' }), card('noise', ['noise', 'core', 0.5]), ...unlabelled.slice(1)];
-  assert.deepEqual(ids(readerOrder(mixed)), ['paper', 'noise', 'post'], 'a noise or unlabelled card does not take the lead from a seated paper');
+  assert.deepEqual(ids(readerOrder(mixed)), ['paper', 'post', 'noise'], 'a noise or unlabelled card does not take the lead from a seated paper');
 });
 
 test('cards of one run are newest published first, so a batch of papers does not lead it', () => {
@@ -104,6 +108,8 @@ test('a card says why it has no seat: past the changed places, or its account al
   const post = (id, score) => card(id, ['proven', 'core', score], { source: 'x_someone', type: 'opinion' });
   const thin = readerOrder([post('p1', 0.9), post('p2', 0.8)]);
   assert.deepEqual(thin.map((r) => [r.seat, r.held]), [['proven', undefined], ['ranked', 'account']], 'with seats to spare');
+  const weak = readerOrder([card('ok', ['proven', 'core', 0.3]), card('weak', ['proven', 'core', 0.9], { judge_score: 0.4 }), card('noise', ['noise', 'core', 0.95])]);
+  assert.deepEqual(weak.map((r) => [r.card.id, r.held]), [['ok', undefined], ['noise', undefined], ['weak', 'judge']], 'with seats to spare, the judge floor still says so');
 });
 
 test('the composition numbers come from the published config, with defaults for what is missing', () => {
