@@ -1925,7 +1925,7 @@
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261205-glitch" />
+  <link rel="stylesheet" href="/front-page.css?v=20261205-bio" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -3473,6 +3473,25 @@
       "x_thorstenball": "Thorsten Ball",
       "x_trq212": "Thariq Shihipar"
     };
+    // X account slug -> its curated credential line in this page's language
+    // (config/sources/browsed.yaml `bio`), shown after the author on an opinion card.
+    const SOURCE_BIOS = {
+      "x__philschmid": "Google DeepMind AI 개발자 관계 담당, 전 Hugging Face",
+      "x_addyosmani": "『Beyond Vibe Coding』 저자, 오랜 Google Chrome 리드",
+      "x_badlogicgames": "코딩 에이전트 Pi와 libGDX 개발자",
+      "x_bcherny": "Anthropic에서 Claude Code를 만든 개발자",
+      "x_dexhorthy": "『12-Factor Agents』 저자, HumanLayer 창업자",
+      "x_hamelhusain": "『Evals for AI Engineers』 공저자, AI 평가 강의 진행",
+      "x_hwchase17": "LangChain 공동 창업자 겸 CEO",
+      "x_karpathy": "OpenAI 공동 창업자, 전 Tesla AI 총괄",
+      "x_kzdagoof": "Duper 공동 창업자, 게임 플레이 에이전트 개발",
+      "x_mitsuhiko": "Flask 개발자, Earendil 공동 창업자",
+      "x_ofirpress": "SWE-bench·SWE-agent 공동 개발자",
+      "x_poteto": "전 Meta React 코어 팀 엔지니어",
+      "x_swyx": "Latent Space 진행자, AI Engineer 콘퍼런스 창립자",
+      "x_thorstenball": "코딩 에이전트 Amp 공동 개발자",
+      "x_trq212": "전 Anthropic Claude Code 엔지니어"
+    };
     const SOURCE_ACRONYMS = new Set(['ai', 'ml', 'llm', 'aws', 'api', 'sdk', 'gpu']);
 
     // Storylines: cross-day threads built by pipeline/build_storylines.py and
@@ -4099,6 +4118,7 @@
       const rawType = String(it.type || 'news').toLowerCase();
       const isOpinion = isOpinionItem(it);
       const authorHandle = isOpinion ? opinionAuthor(it).handle : '';
+      const authorBio = isOpinion ? String(SOURCE_BIOS[it.source] || '') : '';
       const type = esc(rawType);
       const typeLabel = TYPE_BADGE_LABELS[type] || (type.charAt(0).toUpperCase() + type.slice(1));
       const summaryRaw0 = cleanText(it.summary_1line);
@@ -4205,7 +4225,7 @@
           ${frontPage !== 'lead' && rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
-              <span class="card-byline"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
+              <span class="card-byline${authorBio ? ' has-bio' : ''}"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${authorBio ? `<span class="src-bio">${esc(authorBio)}</span> ` : ''}${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
               ${watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : ''}
               ${showTypeBadge ? `<span class="badge">${typeLabel}</span>` : ''}
               ${languageTag}

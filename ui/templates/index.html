@@ -1428,7 +1428,7 @@
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261205-glitch" />
+  <link rel="stylesheet" href="/front-page.css?v=20261205-bio" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -2873,6 +2873,9 @@
     // Source slug -> display_name from config/sources/*.yaml, embedded by
     // pipeline/render_home.py (the same names the static pages and email use).
     const SOURCE_NAMES = {{var:source_names}};
+    // X account slug -> its curated credential line in this page's language
+    // (config/sources/browsed.yaml `bio`), shown after the author on an opinion card.
+    const SOURCE_BIOS = {{var:source_bios}};
     const SOURCE_ACRONYMS = new Set(['ai', 'ml', 'llm', 'aws', 'api', 'sdk', 'gpu']);
 
     // Storylines: cross-day threads built by pipeline/build_storylines.py and
@@ -3499,6 +3502,7 @@
       const rawType = String(it.type || 'news').toLowerCase();
       const isOpinion = isOpinionItem(it);
       const authorHandle = isOpinion ? opinionAuthor(it).handle : '';
+      const authorBio = isOpinion ? String(SOURCE_BIOS[it.source] || '') : '';
       const type = esc(rawType);
       const typeLabel = TYPE_BADGE_LABELS[type] || (type.charAt(0).toUpperCase() + type.slice(1));
       const summaryRaw0 = cleanText(it.summary_1line);
@@ -3605,7 +3609,7 @@
           ${frontPage !== 'lead' && rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
-              <span class="card-byline"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
+              <span class="card-byline${authorBio ? ' has-bio' : ''}"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${authorBio ? `<span class="src-bio">${esc(authorBio)}</span> ` : ''}${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
               ${watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : ''}
               ${showTypeBadge ? `<span class="badge">${typeLabel}</span>` : ''}
               ${languageTag}

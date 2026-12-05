@@ -1,5 +1,5 @@
 // Opinion cards (2026-12-03): an X post from a watched practitioner renders
-// with the author's name, an "Opinion" badge (the kicker on a front-page lead),
+// with the author's name and their curated credential line (2026-12-05), an "Opinion" badge (the kicker on a front-page lead),
 // and its summary always under the headline. It never opens a brief, even on
 // the front page, so its headline stays a plain link to the post.
 import assert from 'node:assert/strict';
@@ -37,7 +37,7 @@ const PURE = [
   'languageMarks', 'titleWithChevronHtml', 'youtubeVideoId', 'cardHtml',
 ];
 const CONSTS = [
-  'SOURCE_NAMES', 'SOURCE_ACRONYMS', 'GNEWS_SITE_TAIL_RE', 'MECHANICAL_WHY', 'SLOT_LABELS',
+  'SOURCE_NAMES', 'SOURCE_BIOS', 'SOURCE_ACRONYMS', 'GNEWS_SITE_TAIL_RE', 'MECHANICAL_WHY', 'SLOT_LABELS',
   'FRONT_PAGE_CATEGORY_LABELS', 'TYPE_BADGE_LABELS', 'FEEDBACK_THANKS', 'YOUTUBE_ID_RE',
 ];
 
@@ -93,6 +93,13 @@ assert.match(listCard, /<span class="badge">Opinion<\/span>/);
 assert.match(listCard, /<p class="opinion-summary">Thorsten Ball urges developers/);
 assert.doesNotMatch(listCard, /data-brief-toggle|card-brief/);
 assert.match(listCard, /<h3><a href="https:\/\/x\.com\/thorstenball\/status\/2127762675665113136" target="_blank"[^>]* data-track="item-link"/);
+
+// The author's credential follows the name, in the page's language, on opinions only.
+assert.match(listCard, /Thorsten Ball<\/span> <span class="src-bio">Co-creator of the Amp coding agent<\/span> <span class="when">/);
+assert.match(listCard, /<span class="card-byline has-bio">/);
+assert.doesNotMatch(cardHtml({ ...opinion, source: 'x_unlisted' }, { rank: 7 }), /src-bio|has-bio/);
+assert.doesNotMatch(cardHtml({ ...story, source: 'x_thorstenball' }, { rank: 7 }), /src-bio|has-bio/);
+assert.match(render('ko/index.html')(opinion, { rank: 7 }), /<span class="src-bio">코딩 에이전트 Amp 공동 개발자<\/span>/);
 
 // On the front page an opinion never carries the brief, beside the lead or as the lead.
 const second = cardHtml(opinion, { rank: 3, frontPage: 'second' });

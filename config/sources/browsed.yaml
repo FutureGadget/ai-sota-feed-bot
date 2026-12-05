@@ -5,13 +5,22 @@
 # data/browsed/x/<YYYY-MM-DD>.json, and commits that file. The collector's
 # `x_watch` type then reads the committed files; it never contacts X.
 #
-# Adding an account: add an entry here AND add its name to the
-# `practitioner_posts` slot in config/ranking.yaml and
+# Adding an account: add an entry here, with a `bio` in every language, AND add
+# its name to the `practitioner_posts` slot in config/ranking.yaml and
 # config/presets/balanced.yaml (tests/test_browsed_sources.py fails otherwise).
 #
 # Fields: name (x_<handle>, lowercase), display_name (the person's name as X
 # shows it; the byline when a post has no author), type: x_watch, handle (as on
-# X), optional lookback_days (default 3: how many day files the collector reads).
+# X), bio, optional lookback_days (default 3: how many day files the collector
+# reads).
+#
+# bio is the credential line the feed shows after the author's name on each of
+# their posts, so a reader knows why this person is worth reading. Write it
+# yourself, never copy the X profile: one short line naming what the person
+# built or is known for. Prefer durable credentials (a project they created, a
+# book, a team they were on) over a current employer alone, since employers
+# change. One entry per language code in config/locales.json, each a single
+# line of at most 70 characters (tests/test_browsed_sources.py).
 #
 # Every post from these accounts is an opinion: the collector sets the item
 # type to `opinion` (pipeline/sources_config.py OPINION_TYPE). Opinions have
@@ -23,59 +32,134 @@ sources:
     display_name: "Andrej Karpathy"
     type: x_watch
     handle: karpathy
+    bio:
+      en: "OpenAI co-founder; former head of AI at Tesla"
+      ko: "OpenAI 공동 창업자, 전 Tesla AI 총괄"
+      ru: "Сооснователь OpenAI, бывший глава ИИ в Tesla"
+      zh-tw: "OpenAI 共同創辦人，前 Tesla AI 負責人"
   - name: x_bcherny
     display_name: "Boris Cherny"
     type: x_watch
     handle: bcherny
+    bio:
+      en: "Creator of Claude Code at Anthropic"
+      ko: "Anthropic에서 Claude Code를 만든 개발자"
+      ru: "Создатель Claude Code в Anthropic"
+      zh-tw: "Anthropic Claude Code 的創造者"
   - name: x_poteto
     display_name: "lauren"
     type: x_watch
     handle: poteto
+    bio:
+      en: "Former React core team engineer at Meta"
+      ko: "전 Meta React 코어 팀 엔지니어"
+      ru: "Бывший инженер команды React core в Meta"
+      zh-tw: "前 Meta React 核心團隊工程師"
   - name: x_addyosmani
     display_name: "Addy Osmani"
     type: x_watch
     handle: addyosmani
+    bio:
+      en: "Author of Beyond Vibe Coding; longtime Google Chrome lead"
+      ko: "『Beyond Vibe Coding』 저자, 오랜 Google Chrome 리드"
+      ru: "Автор книги Beyond Vibe Coding, многолетний руководитель Google Chrome"
+      zh-tw: "《Beyond Vibe Coding》作者，長期擔任 Google Chrome 主管"
   - name: x_thorstenball
     display_name: "Thorsten Ball"
     type: x_watch
     handle: thorstenball
+    bio:
+      en: "Co-creator of the Amp coding agent"
+      ko: "코딩 에이전트 Amp 공동 개발자"
+      ru: "Соавтор агента для программирования Amp"
+      zh-tw: "AI 程式設計代理 Amp 共同開發者"
   - name: x_mitsuhiko
     display_name: "Armin Ronacher"
     type: x_watch
     handle: mitsuhiko
+    bio:
+      en: "Creator of Flask; co-founder of Earendil"
+      ko: "Flask 개발자, Earendil 공동 창업자"
+      ru: "Создатель Flask, сооснователь Earendil"
+      zh-tw: "Flask 作者，Earendil 共同創辦人"
   - name: x_badlogicgames
     display_name: "Mario Zechner"
     type: x_watch
     handle: badlogicgames
+    bio:
+      en: "Creator of the Pi coding agent and libGDX"
+      ko: "코딩 에이전트 Pi와 libGDX 개발자"
+      ru: "Создатель агента для программирования Pi и libGDX"
+      zh-tw: "AI 程式設計代理 Pi 與 libGDX 作者"
   - name: x_swyx
     display_name: "swyx"
     type: x_watch
     handle: swyx
+    bio:
+      en: "Latent Space host; founder of the AI Engineer conference"
+      ko: "Latent Space 진행자, AI Engineer 콘퍼런스 창립자"
+      ru: "Ведущий Latent Space, основатель конференции AI Engineer"
+      zh-tw: "Latent Space 主持人，AI Engineer 大會創辦人"
   - name: x_hwchase17
     display_name: "Harrison Chase"
     type: x_watch
     handle: hwchase17
+    bio:
+      en: "Co-founder and CEO of LangChain"
+      ko: "LangChain 공동 창업자 겸 CEO"
+      ru: "Сооснователь и CEO LangChain"
+      zh-tw: "LangChain 共同創辦人暨執行長"
   - name: x_hamelhusain
     display_name: "Hamel Husain"
     type: x_watch
     handle: HamelHusain
+    bio:
+      en: "Co-author of Evals for AI Engineers; teaches AI evals"
+      ko: "『Evals for AI Engineers』 공저자, AI 평가 강의 진행"
+      ru: "Соавтор книги Evals for AI Engineers, ведёт курс по оценке ИИ"
+      zh-tw: "《Evals for AI Engineers》共同作者，教授 AI 評估課程"
   - name: x_kzdagoof
     display_name: "Kevin Zhang"
     type: x_watch
     handle: kzdagoof
+    bio:
+      en: "Co-founder of Duper; builds game-playing agents"
+      ko: "Duper 공동 창업자, 게임 플레이 에이전트 개발"
+      ru: "Сооснователь Duper, создаёт агентов для видеоигр"
+      zh-tw: "Duper 共同創辦人，打造玩遊戲的 AI 代理"
   - name: x_trq212
     display_name: "Thariq Shihipar"
     type: x_watch
     handle: trq212
+    bio:
+      en: "Former Claude Code engineer at Anthropic"
+      ko: "전 Anthropic Claude Code 엔지니어"
+      ru: "Бывший инженер Claude Code в Anthropic"
+      zh-tw: "前 Anthropic Claude Code 工程師"
   - name: x__philschmid
     display_name: "Philipp Schmid"
     type: x_watch
     handle: _philschmid
+    bio:
+      en: "AI developer relations at Google DeepMind; ex-Hugging Face"
+      ko: "Google DeepMind AI 개발자 관계 담당, 전 Hugging Face"
+      ru: "Developer relations по ИИ в Google DeepMind, ранее Hugging Face"
+      zh-tw: "Google DeepMind AI 開發者關係，前 Hugging Face"
   - name: x_dexhorthy
     display_name: "Dex Horthy"
     type: x_watch
     handle: dexhorthy
+    bio:
+      en: "Author of 12-Factor Agents; founder of HumanLayer"
+      ko: "『12-Factor Agents』 저자, HumanLayer 창업자"
+      ru: "Автор 12-Factor Agents, основатель HumanLayer"
+      zh-tw: "《12-Factor Agents》作者，HumanLayer 創辦人"
   - name: x_ofirpress
     display_name: "Ofir Press"
     type: x_watch
     handle: OfirPress
+    bio:
+      en: "Co-creator of SWE-bench and SWE-agent"
+      ko: "SWE-bench·SWE-agent 공동 개발자"
+      ru: "Соавтор SWE-bench и SWE-agent"
+      zh-tw: "SWE-bench 與 SWE-agent 共同作者"

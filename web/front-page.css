@@ -78,13 +78,23 @@
 #list > article .card-meta { --meta-sep:1.3rem; gap:.2rem 0; align-items:baseline;
   margin-left:calc(-1 * var(--meta-sep)); clip-path:inset(-1rem -1rem -1rem var(--meta-sep)); }
 #list > article .card-meta > * { position:relative; padding-left:var(--meta-sep); }
-#list > article .card-meta > .badge::before { content:"·"; position:absolute; top:0; bottom:0; left:0;
+#list > article .card-meta > .badge::before,
+#list > article .has-bio > .src-bio::before, #list > article .has-bio > .when::before { content:"·";
+  position:absolute; top:0; bottom:0; left:0;
   display:flex; align-items:center; justify-content:center; width:var(--meta-sep); color:var(--separator); }
 #list > article .card-byline { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .55rem;
   min-width:0; }
 #list > article .card-top .src { font-family:var(--font-sans); font-size:.8125rem; font-weight:500;
   letter-spacing:0; text-transform:none; color:var(--muted); }
 #list > article .when { font-size:.8125rem; }
+/* An opinion's author carries a curated credential line (config/sources/browsed.yaml
+   `bio`). Its byline dissolves into the meta line, so the name, bio and time each
+   take a dotted slot and wrap like the badges: a narrow card puts the bio on its
+   own line and the time beside the badges, never a dot at a line start. */
+#list > article .card-byline.has-bio { display:contents; }
+#list > article .has-bio > * { position:relative; padding-left:var(--meta-sep); }
+#list > article .src-bio { min-width:0; font-family:var(--font-sans);
+  font-size:.8125rem; font-weight:400; color:var(--muted); text-wrap:balance; }
 /* An opinion card keeps its summary visible under the headline in every view. */
 #list > article .opinion-summary { margin:.3rem 0 0; max-width:40em; overflow-wrap:anywhere;
   font-family:var(--font-sans); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
