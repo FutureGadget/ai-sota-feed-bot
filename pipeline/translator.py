@@ -42,9 +42,17 @@ MIN_OUTPUT_TOKENS = 4096
 # Longest non-streaming request the SDK allows without raising.
 MAX_OUTPUT_TOKENS = 16000
 CHARS_PER_TOKEN = 3
-# Most source characters one request carries: the most whose output budget
-# (``_max_tokens``) fits under MAX_OUTPUT_TOKENS without being clamped.
-MAX_PART_CHARS = MAX_OUTPUT_TOKENS * CHARS_PER_TOKEN // 3
+# Expected reply tokens per English source character, for every target language
+# (Korean, Russian and Chinese tokenize heavier than English). Visible replies
+# measured 0.33 to 0.66, but a 15,626-character topic part still hit a
+# 15,626-token limit on 2026-12-04: Sonnet 5.5 thinks by default, and thinking
+# counts against max_tokens.
+OUTPUT_TOKENS_PER_CHAR = 1.0
+# A request's output limit is this many times its expected reply.
+OUTPUT_HEADROOM = 2
+# Most source characters one request carries: the most whose expected reply,
+# with OUTPUT_HEADROOM, fits under MAX_OUTPUT_TOKENS. A longer field fails its job.
+MAX_PART_CHARS = int(MAX_OUTPUT_TOKENS / OUTPUT_HEADROOM / OUTPUT_TOKENS_PER_CHAR)
 LATIN = re.compile(r"[A-Za-z]")
 
 # USD per million tokens: input, output, cache read, cache write.
@@ -274,15 +282,23 @@ def _cost(model: str, usage) -> float:
 
 
 def _max_tokens(field_chars: int) -> int:
-    """Output budget for one request: twice the input's length plus half again, within the SDK's limits."""
-    return min(MAX_OUTPUT_TOKENS, max(MIN_OUTPUT_TOKENS, int(3 * field_chars / CHARS_PER_TOKEN)))
+    """Output limit for one request: OUTPUT_HEADROOM times its expected reply, within the SDK's limits."""
+    expected = field_chars * OUTPUT_TOKENS_PER_CHAR
+    return min(MAX_OUTPUT_TOKENS, max(MIN_OUTPUT_TOKENS, int(OUTPUT_HEADROOM * expected)))
 
 
-def _parts(fields: dict[str, str]) -> list[dict[str, str]]:
+def _parts(key: str, fields: dict[str, str]) -> list[dict[str, str]]:
     """``fields`` in order, cut into requests of at most MAX_PART_CHARS characters.
 
-    A field is never split: one longer than MAX_PART_CHARS is a part of its own.
+    A field is never split, so one longer than MAX_PART_CHARS can never fit:
+    it raises before any request is sent.
     """
+    for name, text in fields.items():
+        if len(text) > MAX_PART_CHARS:
+            raise TranslationError(
+                f"{key}: field {name} has {len(text)} characters; its reply cannot fit the "
+                f"{MAX_OUTPUT_TOKENS}-token output limit (at most {MAX_PART_CHARS} characters per field)"
+            )
     parts: list[dict[str, str]] = []
     size = 0
     for name, text in fields.items():
@@ -411,7 +427,7 @@ def translate(
             todo[BRIEF] = BRIEF_REQUEST
         translated: dict[str, str] = {}
         cost = 0.0
-        for part in _parts(todo):
+        for part in _parts(job.key, todo):
             fields, spent = request_json(
                 model=model,
                 system_text=system_text,
