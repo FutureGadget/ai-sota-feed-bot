@@ -21,6 +21,7 @@ from judged_pool import record_run as record_judged_pool
 from enrich import enrich_items, record_duplicate
 from llm_label import label_items, load_cfg as load_llm_cfg
 from llm_rerank import rerank_candidates
+import reader_labels
 import summaries
 
 # Optional server-side operational telemetry. Never fatal.
@@ -815,7 +816,7 @@ def run():
             profile,
             load_llm_cfg(),
             source_health,
-            judge_fn=apply_judge,
+            judge_fn=reader_labels.after_gate(apply_judge),
             pool_sink=judged_pool_candidates.extend,
         )
         ranking_diag["editorial"] = editorial_diag
@@ -840,6 +841,7 @@ def run():
             f"categories={judge_diag.get('categories', {})} "
             f"reason={judge_diag.get('reason', 'ok')}"
         )
+        print(reader_labels.log_line(judge_diag.get("reader_labels")))
 
         # Haiku one-sentence summaries replace teasers that echo the title or
         # open mid-thought. Optional: with no credentials or budget the items
