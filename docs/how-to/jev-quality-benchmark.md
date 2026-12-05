@@ -324,3 +324,76 @@ genuinely new or changed ones.
 The gate fails open. If `OPENROUTER_API_KEY` is missing, the build logs
 `judge_skipped reason=not_configured` and the deterministic editorial policy
 and ranking run unchanged.
+
+## Reader labels
+
+After the gate, the same model answers four more questions about every item
+the gate scored: `reader_job` and `reader_distance` (choice), `reader_measured`
+and `reader_actionable` (noul). They feed a shadow ranking of the Brief and
+never the gate. Contract: `docs/product-specs/live-feed.md`, "Reader labels".
+
+- The questions, the label weights and the composition numbers are in
+  `config/reader_rank.yaml`. The switch and the request budget are
+  `reader_labels` in `config/judge.yaml`.
+- `pipeline/reader_labels.py` sends the reader questions in a request of their
+  own, one per item, with the gate's model, state and evidence rules. The
+  request carries no rubric overlay, so an opinion gets the same four
+  questions as an article.
+- Answers are stored in `data/processed/reader_labels.json`, keyed like a gate
+  judgment. A build asks only about items with no stored answer.
+- Each build logs one line, for example
+  `reader_labels labelled=3 cached=137 failed=0 skipped=0 judged=140 store_entries=4210 seconds=1.4 reason=ok`.
+  `failed` counts requests that errored or answered outside the label words.
+  `skipped` counts gate-judged items that were not asked (`reason` says why:
+  `disabled`, `not_configured`, `time_budget`).
+
+### Check the questions against live Jev
+
+`scripts/reader_label_trial.py` asks live Jev about the 71 cards of the
+2026-12-05 Brief through the production request. It compares the answers with
+the labels and scores Jev gave the same cards that day
+(`tests/fixtures/reader_rank_trial.json`) and with a second round. Run it
+after any change to the question wording. It does not compose an order:
+`lib/reader-order.js` owns that rule, so compare orders through the feed API.
+
+`OPENROUTER_API_KEY` is set only in an interactive shell on the owner's Mac.
+Start one for the command, with single quotes, and never print the key:
+
+```bash
+zsh -ic 'cd /path/to/ai-sota-feed-bot && python3 scripts/reader_label_trial.py run --out data/quality/reader_trial/<name>'
+```
+
+Each round costs about half a cent. `report` rebuilds the report from saved
+rounds with no API call. The rounds hold the labels per card and the usage
+totals, and no raw API response.
+
+Results on 2026-12-05 (`data/quality/reader_trial/2026-12-05/`), two rounds of
+71 cards:
+
+| Measure | Result |
+|---|---|
+| Cards labelled | 71 of 71 in both rounds, no errors |
+| Same answer in both rounds | job 71 of 71, distance 71 of 71, probabilities within 0.05, `reader_score` within 0.015 |
+| Same answer as the reference run that day | job 71 of 71, distance 70 of 71, probabilities within 0.07 |
+| The one distance flip | served position 23 went from adjacent to core, which moved its `reader_score` from 0.204 to 0.373 |
+| `job` | new 51, proven 12, noise 6, changed 2 |
+| `distance` | core 53, adjacent 9, far 9 |
+| `measured` | 10th percentile 0.04, median 0.76, 90th percentile 0.97 |
+| `actionable` | 10th percentile 0.13, median 0.29, 90th percentile 0.64 |
+| Cost the API reported | $0.0041 a round: 98,429 input tokens, 8,754 output tokens |
+
+The owner's comparison used the composition rule of that day's trial: up to 3
+changed stories, up to 3 new stories with distance core, then proven stories.
+Under it the reference labels put 8 of the owner's own 12 stories in the top
+12 and none of the six served stories the owner would drop. The served order
+shared 4, Haiku labels 6 and Sonnet labels 8. Both rounds above gave the same
+8 and none under that rule. The rule has since changed and lives in
+`lib/reader-order.js`.
+
+Two things to know when reading a result. Jev flattens these questions when
+they are asked as choices: a first version asked for `evidence` (numbers,
+detail, claim, none) and `use` (apply, inform, curio) and got "numbers" and
+"apply" for most cards, which is why both became yes or no questions. And
+`actionable` is compressed, so it separates cards less than `job` and
+`distance` do. A `distance` flip between runs is rare and costly: core against
+adjacent changes a score by 45%.
