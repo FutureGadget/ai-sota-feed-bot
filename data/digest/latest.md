@@ -2,110 +2,98 @@
 
 Focus: AI Platform Engineering
 
-## 1. Decodrs – optimised inference engine using ptx based kernels
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/lingster/decodrs
-- Score: 3.418 | Reliability: 1.0
-- Why it matters: 
-
-## 2. An agent governance framework for enterprises
-- Type: news | Source: hackernews_ai
-- URL: https://luciobaiocchi.com/blog/agent-governance-security-framework
-- Score: 3.286 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 3. Show HN: Roundtable-agent – Claude Code chairs the AI apps on my Android phone
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/bluelikeness/roundtable-agent
-- Score: 3.245 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 4. clipy: The AI-native screen recorder
+## 1. 100x-engineer-skill: 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/clipy-recorder/clipy
-- Score: 3.024 | Reliability: 1.0
+- URL: https://github.com/DeadInternetStudios/100x-engineer-skill
+- Score: 2.979 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 5. Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ
+## 2. Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.938 | Reliability: 1.0
+- Score: 2.908 | Reliability: 1.0
 - Why it matters: 
 
-## 6. StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery
+## 3. SAFE-IR: Evidence-Constrained Authorization for Agentic Incident Recovery
 - Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.06134v1
-- Score: 2.844 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, eval.
+- URL: http://arxiv.org/abs/2612.05996v1
+- Score: 2.731 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, evaluation.
 
-## 7. RAPID: How to distill models in-domain (fast)
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.06138v1
-- Score: 2.609 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 8. Learning to Learn Experiential Knowledge
+## 4. RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.06319v1
-- Score: 2.495 | Reliability: 1.0
-- Why it matters: Matches feed focus: harness.
+- URL: http://arxiv.org/abs/2612.06002v1
+- Score: 2.658 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 9. It's important to look at least one trace before relying on an AI benchmark, because it always reveals important…
+## 5. DeepSeek-V4-Flash on a 16 GB GPU: SGLang’s run
+- Type: news | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMiiAFBVV95cUxORkJOMW9GRl9RZTFLVFhKbFNnOXRoRUdreDRQaFlPbDRidTc3SmVMdzdGaHNiQ3lNNk9DaXkyX05hQ0E0NXh5WTdFSXRxNEJ4dUNuVC1fM09TU2VNdU1jWXBhNWZ6YThNejRQSHFoTWpQS3dTRFJFLXVLMmJUNFJkRmtxQUE0VzBv?oc=5
+- Score: 2.656 | Reliability: 1.0
+- Why it matters: 
+
+## 6. Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.06122v1
+- Score: 2.512 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 7. It's important to look at least one trace before relying on an AI benchmark, because it always reveals important…
 - Type: opinion | Source: x_hamelhusain
 - URL: https://x.com/HamelHusain/status/2128680354659831904
-- Score: 2.352 | Reliability: 1.0
+- Score: 2.324 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 10. Chad Fowler: Throw Away the Code, Keep the System | BlueYard
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/bDeg7BJWVFU
-- Score: 2.251 | Reliability: 0.786
-- Why it matters: Matches feed focus: evaluation.
-
-## 11. GlimpseBC: Learning Saccadic Visual Policies from Global View Demonstrations
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.06251v1
-- Score: 2.476 | Reliability: 1.0
+## 8. Qwen4-35B-A3B on vLLM: Day-0 Support
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b
+- Score: 2.25 | Reliability: 1.0
 - Why it matters: 
 
-## 12. Welcome Qwen 4: Cutting-edge intelligence on-device
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/qwen4
-- Score: 2.401 | Reliability: 1.0
-- Why it matters: 
-
-## 13. codex rust-v0.176.0-alpha.17
+## 9. codex 0.176.0-alpha.17
 - Type: release | Source: openai_codex_releases
 - URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.17
-- Score: 2.191 | Reliability: 1.0
+- Score: 2.114 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 14. Fine-tuning an open model on our docs agent's traces
+## 10. Fine-tuning an open model on our docs agent's traces
 - Type: news | Source: langchain_blog
 - URL: https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces
-- Score: 2.14 | Reliability: 1.0
+- Score: 2.075 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. Announcing Conversational Analytics for Bigtable and Firestore
-- Type: news | Source: google_cloud_blog
-- URL: https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud/
-- Score: 1.481 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
-
-## 16. claude-code v2.1.335
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.335
-- Score: 1.46 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, claude code.
-
-## 17. tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B released on Hugging Face
-- Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B
-- Score: 0.889 | Reliability: 1.0
+## 11. Not Every Token Deserves Softmax
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.06276v1
+- Score: 2.397 | Reliability: 1.0
 - Why it matters: 
 
-## 18. vllm v0.35.0rc0
+## 12. Generation of Cryptography Algorithms Using AI Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.05468v1
+- Score: 2.359 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
+
+## 13. claude-code v2.1.335
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.335
+- Score: 1.405 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, claude code.
+
+## 14. Google achieves approval for NATO restricted workloads across cloud and AI services
+- Type: news | Source: google_cloud_blog
+- URL: https://cloud.google.com/blog/topics/public-sector/google-achieves-approval-for-nato-restricted-workloads-across-cloud-and-ai-services/
+- Score: 0.897 | Reliability: 1.0
+- Why it matters: 
+
+## 15. tencent/Tencent-Yuanbao-Reranker-v1.5-2B released on Hugging Face
+- Type: release | Source: hf_tencent_hunyuan_releases
+- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B
+- Score: 0.891 | Reliability: 1.0
+- Why it matters: 
+
+## 16. vllm v0.35.0rc0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc0
-- Score: 0.471 | Reliability: 1.0
+- Score: 0.467 | Reliability: 1.0
 - Why it matters:
