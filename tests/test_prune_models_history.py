@@ -1,7 +1,9 @@
-import sys, tempfile, json, unittest
+import sys, tempfile, json
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, str(Path.cwd() / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import function_tests
 import prune_runtime_data as pr
 
 def test_prune_dated_dir_deletes_only_old_snapshots():
@@ -61,10 +63,4 @@ def test_labeled_days_reads_daily_label_files():
     assert pr.labeled_days(Path("/nonexistent-dir-xyz")) == set()
 
 
-def load_tests(loader, tests, pattern):
-    """Run the plain-function tests under `unittest discover` (the CI runner)."""
-    suite = unittest.TestSuite()
-    for name, obj in sorted(globals().items()):
-        if name.startswith("test_") and callable(obj):
-            suite.addTest(unittest.FunctionTestCase(obj, description=name))
-    return suite
+load_tests = function_tests.load_tests_for(__name__)
