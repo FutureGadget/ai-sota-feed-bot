@@ -158,6 +158,7 @@ const STATIC_REWRITES = [
   [/^\/ru\/daily\/(\d{4}-\d{2}-\d{2})$/, (m) => `/web/ru/daily/${m[1]}.html`],
   [/^\/updates\/?$/, '/web/updates.html'],
   [/^\/voices\/?$/, '/web/voices.html'],
+  [/^\/reader-order\/?$/, '/web/reader-order.html'],
   [/^\/subscribe\/?$/, '/web/subscribe.html'],
   [/^\/offline\/?$/, '/web/offline.html'],
   [/^\/(ko|ru|zh-tw)\/offline\/?$/, (m) => `/web/${m[1]}/offline.html`],

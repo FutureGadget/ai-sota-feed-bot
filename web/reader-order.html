@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Brief order check | LLM Digest</title>
+  <meta name="description" content="Today's Brief as served next to the engineer's order.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-thirty">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
+    main { max-width: 1120px; margin: auto; padding: 1rem; }
+    h1 { font-size: calc(clamp(1.6rem, 5vw, 2.3rem) * var(--display-scale, 1)); margin: .6rem 0; }
+    .muted { color: var(--muted); line-height: calc(1.6 + var(--lead, 0)); }
+    .ro-status { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); }
+    .ro-status strong { color: var(--fg); font-weight: 600; }
+    .ro-notice { margin: 1rem 0 0; padding: .75rem 1rem; border: 1px solid var(--border); border-left: 3px solid var(--warm); border-radius: var(--radius-control); background: var(--card); font-size: .9375rem; line-height: calc(1.5 + var(--lead, 0)); }
+    .ro-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.75rem; }
+    @media (min-width: 900px) { .ro-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; } }
+    .ro-col h2 { margin: 0 0 .25rem; font-size: 1.125rem; }
+    .ro-col .ro-sub { margin: 0 0 .75rem; font-size: .875rem; }
+    .ro-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--border); }
+    .ro-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem; padding: .8rem 0; border-top: 1px solid var(--border); }
+    .ro-num { font-family: var(--font-mono); font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .ro-title { display: block; color: var(--fg); font-weight: 600; line-height: calc(1.35 + var(--lead, 0)); text-decoration: none; overflow-wrap: anywhere; }
+    .ro-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .ro-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; margin-top: .3rem; font-size: .8125rem; color: var(--muted); }
+    .ro-reason { margin-top: .3rem; font-size: .875rem; color: var(--fg); }
+    .ro-both { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); line-height: 1.5; }
+    .ro-empty { padding: 1rem 0; border-top: 1px solid var(--border); }
+    .ro-ask { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+    .ro-ask h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+    .ro-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .ro-choices button { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--bg); color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; }
+    .ro-choices button:hover { background: var(--card); }
+    .ro-choices button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+    .ro-choices button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .ro-chosen { min-height: 1.5em; margin: .75rem 0 0; }
+    footer { margin: 2.5rem 0 2rem; font-size: .875rem; }
+    footer a { color: var(--accent); }
+  </style>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch (e) {}
+  </script>
+  <script defer src="/site-chrome.js?v=20261205-thirty"></script>
+  <script defer src="/posthog-client.js"></script>
+</head>
+<body>
+<main>
+  <header class="site-chrome" data-site-section="">
+    <div class="site-bar">
+      <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+      <div class="site-bar-actions">
+        <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Editor's Desk</button>
+      </div>
+    </div>
+    <div class="site-page-heading">
+      <h1>Brief order check</h1>
+      <p class="muted">Today's Brief as it was served, next to the order for an engineer who uses AI agent tools every day or builds them.</p>
+    </div>
+    <nav class="site-nav-fallback" aria-label="Site navigation">
+      <a href="/" data-site-destination="/">Live feed</a>
+      <a href="/daily" data-site-destination="/daily">Daily recap</a>
+      <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
+      <a href="/storylines" data-site-destination="/storylines">Storylines</a>
+      <a href="/playbook" data-site-destination="/playbook">Playbook</a>
+    </nav>
+    <div class="site-actions-fallback" aria-label="Page actions"><button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button></div>
+  </header>
+
+  <ul class="ro-status" id="roStatus" aria-live="polite"><li>Loading the last 24 hours…</li></ul>
+  <p class="ro-notice" id="roNotice" hidden></p>
+
+  <div class="ro-cols">
+    <section class="ro-col" aria-labelledby="roServedHead">
+      <h2 id="roServedHead">As served</h2>
+      <p class="muted ro-sub">The first twelve stories on the home page.</p>
+      <ol class="ro-list" id="roServed"></ol>
+    </section>
+    <section class="ro-col" aria-labelledby="roReaderHead">
+      <h2 id="roReaderHead">Engineer's order</h2>
+      <p class="muted ro-sub">The same window, ranked by what changed, what was proven and what is new. <a href="/?order=reader">See it on the home page</a>.</p>
+      <ol class="ro-list" id="roReader"></ol>
+    </section>
+  </div>
+
+  <section class="ro-ask" id="roAsk" aria-labelledby="roAskHead" hidden>
+    <h2 id="roAskHead">Which would you rather have read today?</h2>
+    <div class="ro-choices" role="group" aria-labelledby="roAskHead">
+      <button type="button" data-choice="served" aria-pressed="false">As served</button>
+      <button type="button" data-choice="reader" aria-pressed="false">Engineer's order</button>
+      <button type="button" data-choice="no_difference" aria-pressed="false">No real difference</button>
+    </div>
+    <p class="muted ro-chosen" id="roChosen" aria-live="polite"></p>
+  </section>
+
+  <footer><a href="/">Back to the live feed</a></footer>
+</main>
+<script>
+  (function () {
+    var btn = document.getElementById('themeToggle');
+    function paint(theme) {
+      var label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-label', label);
+    }
+    paint(document.documentElement.dataset.theme || 'light');
+    btn.addEventListener('click', function () {
+      var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+      paint(theme);
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var SIZE = 12;
+    var CHOICE_KEY = 'ai_feed_brief_order_choice_v1';
+    var COMPOSED = { changed: 1, new: 1, proven: 1, fill: 1 };
+    var CHOICE_LABELS = { served: 'As served', reader: "Engineer's order", no_difference: 'No real difference' };
+    var JOB_WORDS = { changed: 'Changed', proven: 'Proven', new: 'New', noise: 'Nothing new for this reader' };
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function safeUrl(v) {
+      try {
+        var u = new URL(String(v || ''), location.origin);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      } catch (e) {}
+      return '#';
+    }
+    function itemId(it) { return String(it.id || (it.url || '') + '::' + (it.title || '')); }
+    function localDay(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function capture(event, props) {
+      try { window.aiFeedPostHog && window.aiFeedPostHog.capture && window.aiFeedPostHog.capture(event, props); } catch (e) {}
+    }
+
+    function reason(r) {
+      if (!r || !r.job) return 'Not labelled yet';
+      var parts = [JOB_WORDS[r.job] || r.job];
+      if (r.job === 'changed') parts.push(r.use === 'apply' ? 'an API or tool you can use' : 'a model or tool you rely on');
+      else if (r.job === 'proven') parts.push(r.evidence === 'numbers' ? 'with numbers' : r.evidence === 'detail' ? 'with specifics' : 'reported from use');
+      else if (r.job === 'new') parts.push(r.use === 'apply' ? 'worth trying' : 'worth a look');
+      if (r.distance === 'adjacent') parts.push('next to agent work');
+      else if (r.distance === 'far') parts.push('far from agent work');
+      return parts.join(' · ');
+    }
+    function placement(it) {
+      var folded = it.served_beyond_cap || it.served_rank > SIZE;
+      return 'served ' + it.served_rank + (folded ? ', under the fold' : '');
+    }
+    function ago(iso) {
+      var mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+      if (mins < 60) return mins + ' min ago';
+      var h = Math.round(mins / 60);
+      return h + (h === 1 ? ' hour ago' : ' hours ago');
+    }
+
+    function rowHtml(it, n, names, inBoth, withReason) {
+      var name = names[it.source] || it.source || '';
+      return '<li class="ro-row"><span class="ro-num">' + n + '</span><div>'
+        + '<a class="ro-title" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener">' + esc(it.title || 'Untitled') + '</a>'
+        + (withReason ? '<div class="ro-reason">' + esc(reason(it.reader)) + '</div>' : '')
+        + '<div class="ro-meta"><span>' + esc(name) + '</span>'
+        + (withReason ? '<span>' + esc(placement(it)) + '</span>' : '')
+        + (inBoth ? '<span class="ro-both" title="In both lists">In both</span>' : '')
+        + '</div></div></li>';
+    }
+
+    function readChoice() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(CHOICE_KEY) || 'null');
+        return saved && saved.day === localDay(new Date()) ? saved : null;
+      } catch (e) { return null; }
+    }
+    function showChoice(choice) {
+      document.querySelectorAll('[data-choice]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.choice === choice ? 'true' : 'false');
+      });
+      document.getElementById('roChosen').textContent = choice
+        ? 'You chose: ' + CHOICE_LABELS[choice] + '. Tap another answer to change it.'
+        : '';
+    }
+
+    function render(data, names) {
+      var items = Array.isArray(data.items) ? data.items : [];
+      var total = Number(data.total_items != null ? data.total_items : items.length);
+      var labelled = Number(data.reader_labelled || 0);
+      var runAt = (data.runs && data.runs[0] && data.runs[0].run_at) || (data.ledger && data.ledger.updated_at) || '';
+      var served = items.slice().sort(function (a, b) { return a.served_rank - b.served_rank; })
+        .filter(function (it) { return !it.served_beyond_cap; }).slice(0, SIZE);
+      var reader = labelled ? items.slice(0, SIZE) : [];
+      var composed = items.filter(function (it) { return COMPOSED[it.reader_seat]; }).length;
+
+      var servedIds = served.map(itemId);
+      var readerIds = reader.map(itemId);
+      var inServed = new Set(servedIds);
+      var inReader = new Set(readerIds);
+
+      var runTime = runAt ? new Date(runAt) : null;
+      document.getElementById('roStatus').innerHTML = [
+        runTime ? 'Newest run <strong>' + esc(runTime.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })) + '</strong> (' + esc(ago(runAt)) + ')' : 'No run in this window',
+        '<strong>' + labelled + '</strong> of ' + total + ' cards labelled',
+        'Window: last 24 hours',
+      ].map(function (s) { return '<li>' + s + '</li>'; }).join('');
+
+      var notice = document.getElementById('roNotice');
+      if (!labelled) {
+        notice.textContent = 'No card in this window is labelled yet, so there is nothing to compare. The engineer’s order appears once the reader labels reach the Brief.';
+        notice.hidden = false;
+      } else if (composed < SIZE) {
+        notice.textContent = 'Too few cards are labelled to compare fairly: labelled cards filled ' + composed + ' of the engineer’s ' + SIZE + ' places. The rest follow the served order.';
+        notice.hidden = false;
+      }
+
+      document.getElementById('roServed').innerHTML = served.map(function (it, i) {
+        return rowHtml(it, i + 1, names, inReader.has(itemId(it)), false);
+      }).join('');
+      document.getElementById('roReader').innerHTML = reader.length
+        ? reader.map(function (it, i) { return rowHtml(it, i + 1, names, inServed.has(itemId(it)), true); }).join('')
+        : '<li class="ro-empty muted">Waiting for labelled cards.</li>';
+
+      if (!labelled) return;
+      var ask = document.getElementById('roAsk');
+      ask.hidden = false;
+      var saved = readChoice();
+      showChoice(saved && saved.choice);
+      ask.querySelectorAll('[data-choice]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var choice = b.dataset.choice;
+          capture('brief_order_preference', {
+            choice: choice,
+            run_id: runAt || null,
+            served_ids: servedIds,
+            reader_ids: readerIds,
+            labelled: labelled,
+            total: total,
+          });
+          try { localStorage.setItem(CHOICE_KEY, JSON.stringify({ day: localDay(new Date()), choice: choice, run_id: runAt || null })); } catch (e) {}
+          showChoice(choice);
+        });
+      });
+    }
+
+    function fail() {
+      document.getElementById('roStatus').innerHTML = '<li>The Brief could not be loaded. Reload to try again.</li>';
+    }
+
+    var now = new Date();
+    var u = new URL('/api/feed', location.origin);
+    u.searchParams.set('from', new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString());
+    u.searchParams.set('to', now.toISOString());
+    u.searchParams.set('window', 'arrival');
+    u.searchParams.set('limit', '200');
+    u.searchParams.set('label', 'brief');
+    u.searchParams.set('order', 'reader');
+    Promise.all([
+      fetch(u.pathname + u.search).then(function (r) { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); }),
+      fetch('/source-names.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    ]).then(function (res) { render(res[0], res[1] || {}); }).catch(fail);
+  })();
+</script>
+</body>
+</html>
