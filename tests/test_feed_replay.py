@@ -5,7 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 import brief_labels  # noqa: E402
 import brief_ledger  # noqa: E402
+import brief_replay  # noqa: E402
 import deck_replay  # noqa: E402
 import feed_replay as fr  # noqa: E402
 
@@ -45,8 +46,31 @@ def ledger_card(n: int, *, day: str = DAY, hour: int = 9) -> dict:
     }
 
 
+def fake_served_orders(jobs):
+    """The order script's output shape over the jobs' ledgers: the window's non-release cards
+    by utility, each with its reader seat and score. None when no ledger holds the window's start."""
+    orders = []
+    for at, brief_dir in jobs:
+        start = at - timedelta(hours=24)
+        if not (Path(brief_dir) / f"{start.date().isoformat()}.json").exists():
+            orders.append(None)
+            continue
+        cards = [
+            card
+            for path in sorted(Path(brief_dir).glob("*.json"))
+            for card in json.loads(path.read_text())["items"].values()
+            if card.get("type") != "release" and start < brief_ledger.parse_ts(card["admitted_at"]) <= at
+        ]
+        cards.sort(key=lambda card: (-card["utility"], card["admitted_at"]))
+        orders.append([{**card, "reader_seat": "unlabelled", "reader_score": None} for card in cards])
+    return orders
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
+        served = patch.object(brief_replay, "served_orders", fake_served_orders)
+        served.start()
+        self.addCleanup(served.stop)
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.tmp = Path(self._tmp.name)
@@ -109,6 +133,8 @@ class RankScorecardTest(Fixture):
         row = report["days"][0]
         self.assertEqual(row["at"], f"{DAY}T22:15:00+00:00")
         self.assertEqual(row["top"], [f"story:{n}" for n in range(1, 13)])
+        self.assertEqual(row["top_seats"], {"unlabelled": 12})
+        self.assertEqual(row["order"][0], {"key": "story:1", "seat": "unlabelled"})
         silver = row["silver"]
         self.assertEqual((silver["labeled"], silver["hits_at_5"], silver["hits_at_12"]), (3, 1, 1))
         self.assertEqual(silver["placement"], {"below_top_12": 1, "not_admitted": 1, "top_5": 1})
@@ -147,6 +173,26 @@ class RankScorecardTest(Fixture):
         self.assertEqual(list(fr.scorable_days(days, warmup=3, daily_dir=self.daily)), [])
         self.assertEqual(list(fr.scorable_days(days, warmup=2, daily_dir=self.daily)), [DAY])
         self.assertEqual(list(fr.scorable_days(days + ["2026-11-28"], warmup=0, daily_dir=self.daily)), days[1:])
+
+    def test_the_report_says_per_day_how_many_cards_the_source_guard_let_through(self):
+        summary = {
+            "date": DAY,
+            "items": 41,
+            "admitted": 3,
+            "source_quota_exempted": 6,
+            "rejected_quota_jobs": {"source_quota:new": 7, "role_quota:proven": 2},
+        }
+        report = {"name": "baseline", "overrides": {}, "admission": [fr.admission_row(summary)], **self.scorecard()}
+        self.assertEqual(
+            report["admission"],
+            [{"date": DAY, "admitted": 41, "source_quota_exempted": 6, "rejected_quota_jobs": summary["rejected_quota_jobs"]}],
+        )
+        self.assertIn(
+            f'feed_rank_admission date={DAY} admitted=41 source_quota_exempted=6 '
+            'rejected_quota_jobs={"role_quota:proven": 2, "source_quota:new": 7}',
+            fr.rank_lines(report),
+        )
+        self.assertIn(f"| {DAY} | 41 | 6 | source_quota:new:7, role_quota:proven:2 |", fr.rank_markdown(report))
 
     def test_periods_split_on_the_day_recaps_stopped_being_independent(self):
         self.assertTrue(fr.in_period("2026-12-02", "before_split", "2026-12-03"))

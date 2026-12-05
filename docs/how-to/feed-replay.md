@@ -40,8 +40,9 @@ keeps_rate=0.2766 top10_jaccard_mean=0.8956 top10_jaccard_min=0.5385
 rank_displacement_mean=0.3 unexpected_removals=0 expired_removals=126
 ```
 
-`feed_day` lines follow with per-day admission, gate/quota rejections, prior
-story skips, and median publish-to-admission lag.
+`feed_day` lines follow with per-day admission, gate/quota rejections, quota
+rejections by reader job, source-guard exemptions, prior story skips, and
+median publish-to-admission lag.
 
 ## How to read it
 
@@ -49,6 +50,15 @@ story skips, and median publish-to-admission lag.
   were served at the end of that day (the 24h window at 23:59 UTC). It is not
   meant to be 100%: the source/role quotas are flood guards. A low rate with
   high `source_quota` means the quotas bind; tune `config/brief.yaml`.
+- **`quota_jobs`** (`rejected_quota_jobs` in the ledger diagnostics) splits
+  each quota's rejections by the row's reader job, for example
+  `{"source_quota:new": 7, "role_quota:proven": 2}`. The source guard never
+  holds a `changed` or `proven` story, so a `role_quota:proven` or
+  `global_quota:changed` count is the signal that a remaining cap binds on
+  the stories the reader order wants most.
+- **`source_quota_exempted`** counts `changed` or `proven` stories admitted
+  that the per-source guard would have held when it counted every card. It
+  sums every run of the day.
 - **`unexpected_removals`** must be 0. A non-zero value means a story left the
   visible 24h window before its admission aged out. That is the bug Phase 1/2
   fixed; investigate the ledger writer or API merge if it moves.
@@ -77,8 +87,8 @@ story skips, and median publish-to-admission lag.
 The gates and quotas live in `config/brief.yaml`. The scorecard's `gate` and
 `quota` counters show which one is binding. After changing quotas, rerun the
 replay and compare `keeps_admission_rate`, `admitted`, and `top10_jaccard`.
-Do not tune for a higher admission rate alone: the default Brief is meant to
-stay finishable, and the over-cap pool is folded under "More from ...".
+Do not tune for a higher admission rate alone: every admitted card is served,
+and the home page shows the first 12 of the order and folds the rest.
 
 ## Ops line
 
@@ -101,11 +111,11 @@ the order unstable? The plan that uses it is
 python3 scripts/feed_replay.py rank
 
 # A variant: key.path=value pairs, a YAML file laid over config/brief.yaml, or both
-python3 scripts/feed_replay.py rank --name coverage-off --set weights.coverage=0
+python3 scripts/feed_replay.py rank --name source-guard-8 --set quotas.per_source_per_6h=8
 python3 scripts/feed_replay.py rank --name my-variant --config /path/to/override.yaml
 
 # The four ship gates, variant against baseline
-python3 scripts/feed_replay.py compare baseline coverage-off
+python3 scripts/feed_replay.py compare baseline source-guard-8
 
 # A grading packet for the owner
 python3 scripts/feed_replay.py packet
@@ -125,8 +135,10 @@ report holds no timestamp, so the same inputs give the same files.
    once-per-story guard) and are not scored.
 2. **It orders the Brief with the real handler.** `scripts/brief_order.mjs`
    calls `api/feed.js` over the replayed ledgers with the home page's default
-   request, so caps, source spreading and the top-band rules are the served
-   ones.
+   request, so the order is the served reader order. Every card is in it;
+   each carries its `reader_seat` (`changed`, `new`, `proven` or `fill` for
+   the composed first 12, `ranked` for a labelled card after them,
+   `unlabelled`) and its `reader_score`.
 3. **It scores each day** on the Brief as served when that day's recap bundle
    was built (about 22:15 UTC). The Brief then shows the same 24 hours of
    arrivals the recap was written from.
@@ -159,28 +171,33 @@ top10_jaccard_mean=0.8709 top10_jaccard_min=0.4286 unexpected_removals=0
 ```
 
 - **`recall_at_5`, `recall_at_12`:** labeled stories in the first 5 and 12
-  seats, over all labeled stories of the day, served or not. An over-cap card
-  never fills a seat. Pooled numbers sum hits and labeled stories first.
+  cards of the served order, over all labeled stories of the day, served or
+  not. Pooled numbers sum hits and labeled stories first.
 - **`ndcg`:** graded gain over the whole served order. A labeled story the
   Brief did not serve lowers it.
 - **`reachable`, `ceiling_at_12`, `chance_at_12`:** how many labeled stories
-  are in the visible list, the recall if all of them were on top, and the
+  are in the served order, the recall if all of them were on top, and the
   recall of a random order of that list. A ranking change moves recall between
   chance and ceiling. It cannot reach the rest.
 - **`placement`:** where each labeled story is. `top_5`, `top_12`,
-  `below_top_12` (visible, lower), `beyond_cap` (folded under "More from"),
+  `below_top_12` (served, lower),
   `outside_window` (has a card, admitted outside these 24 hours),
   `not_admitted` (passed the gate, no card: a quota or a once-per-story rule),
   `below_gate`, `not_in_brief_lens` (a release or a quarantined title),
   `not_in_pool` (unjoined).
 - **`top_published_before_day`:** top-12 seats holding a story published
   before the recap's day. See the limits below.
+- **`top_seats`:** the `reader_seat` of each top-12 card, counted.
+- **Admission** (`feed_rank_admission` lines, the report's `admission`
+  block): per replayed day, the cards admitted, `source_quota_exempted` and
+  `rejected_quota_jobs`, read as in the first half of this page.
 - **Stability** is the same top-10 Jaccard and unexpected-removal count as the
   first half of this page, over every run of the scored days.
 - **Replay against what was served** (baseline only) compares the replay with
   the committed ledgers on the days both hold.
 
-`compare` prints the plan's four gates and one noise line:
+`compare` prints the plan's four gates and one noise line. This output is
+from 2026-12-05, a weights variant of the old utility:
 
 ```text
 feed_rank_compare baseline=baseline variant=coverage-off labels=silver period=before_split split=2026-12-03 days=8 ship=fail
@@ -193,9 +210,23 @@ feed_rank_noise draws=2000 random_order_recall_at_12=0.2969 p05=0.2527 p95=0.340
 
 It defaults to silver labels on the days before the split. Use
 `--labels gold` once grades exist, and `--period all` or `from_split` to
-change the days. `feed_rank_noise` shuffles the baseline's visible list 2,000
+change the days. `feed_rank_noise` shuffles the baseline's served order 2,000
 times (seeded). The band is what a ranking with no signal scores. The last
 number is how often such a ranking passes gates 1 and 2.
+
+### What changed on 2026-12-05
+
+The Brief moved to the reader order. Admission now scores a story by its
+`reader_score` (`utility_basis: reader`), an unlabelled story at 0 and a
+release by its tier, and the served order has no display caps. So:
+
+- A seat is a place in the order. The `beyond_cap` card field, the
+  `beyond_cap` placement and the `visible` count are gone; `reachable`,
+  `chance_at_12` and the noise band are over the whole served order.
+- A report's `order` entries are `{"key", "seat"}`. `packet --against`
+  still reads an older report: it uses only the keys.
+- The limits below were measured under the weighted utility and the capped
+  order. Rerun them before reading a number from them as current.
 
 ### Limits measured on 2026-12-05
 
@@ -230,10 +261,13 @@ Read these before trusting a pass.
   the opinion and skill-launch config changed on 2026-12-04, so part of that
   gap is intended.
 - **A variant that changes a card after admission needs more.** The order at
-  a past run is read from the finished ledgers. That is exact while utility is
-  frozen at admission. A promote-only update has to snapshot the ledger per
-  run and pass each snapshot directory to `brief_replay.served_orders`, or
-  gate 4 will not see the movement.
+  a past run is read from the finished ledgers. That is exact while a card's
+  score is fixed from admission on. In production a card admitted unlabelled
+  takes its reader score on a later build; a replayed card already has the
+  labels its pool row ended the day with. A variant that moves cards after
+  admission has to snapshot the ledger per run and pass each snapshot
+  directory to `brief_replay.served_orders`, or gate 4 will not see the
+  movement.
 
 The same measurement replaced a Python approximation of the order
 (`feed_metrics.brief_order`). Against the real handler over 57 runs of the
