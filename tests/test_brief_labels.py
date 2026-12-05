@@ -230,6 +230,12 @@ class PacketSampleTest(unittest.TestCase):
         self.assertEqual([stratum for _, stratum in picks], ["variant", "boundary", "front"])
         self.assertIn(("s20", "variant"), lab.packet_sample(self.ORDER, [], per_day=6, other_order=other))
 
+    def test_a_variant_only_sample_is_every_story_the_two_rankings_seat_differently(self):
+        other = [{"story_key": "s20"}, {"story_key": "s21"}] + self.ORDER[:10] + self.ORDER[12:19]
+        picks = lab.packet_sample(self.ORDER, [], per_day=10, other_order=other, only=["variant"])
+        self.assertEqual({stratum for _, stratum in picks}, {"variant"})
+        self.assertEqual({key for key, _ in picks}, {"s11", "s12", "s20", "s21"})
+
     def test_stories_already_in_the_label_file_are_not_asked_again(self):
         picks = lab.packet_sample(self.ORDER, [], per_day=2, skip={"s12", "s1"})
         self.assertEqual(picks, [("s13", "boundary"), ("s2", "front")])

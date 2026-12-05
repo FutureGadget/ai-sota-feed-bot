@@ -505,6 +505,7 @@ def write_packet(
     per_day: int,
     labels_dir: Path,
     against: dict[str, Any] | None = None,
+    strata: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Add each day's sample to its label file. Existing entries are never touched."""
     other_days = {row["date"]: row for row in (against or {}).get("days") or []}
@@ -530,6 +531,7 @@ def write_packet(
             if other
             else None,
             skip=stories.keys(),
+            only=strata,
         )
         for key, stratum in picks:
             stories[key] = packet_entry(key, stratum, cards.get(key), silver.get(key))
@@ -560,7 +562,7 @@ def cmd_packet(args: argparse.Namespace) -> None:
     }
     labels_dir = Path(args.labels_dir) if args.labels_dir else deck_replay.LABELS_DIR
     for row in write_packet(
-        report, cards, days=args.days, per_day=args.per_day, labels_dir=labels_dir, against=against
+        report, cards, days=args.days, per_day=args.per_day, labels_dir=labels_dir, against=against, strata=args.strata
     ):
         print(f"feed_packet date={row['date']} added={row['added']} pending={row['pending']} path={row['path']}")
 
@@ -705,6 +707,12 @@ def main() -> None:
     packet.add_argument("--against", help="A second rank run: stories the two rank differently come first.")
     packet.add_argument("--days", type=int, default=7, help="Most recent scored days to sample.")
     packet.add_argument("--per-day", type=int, default=4, help="Stories per day.")
+    packet.add_argument(
+        "--strata",
+        action="append",
+        choices=brief_labels.STRATA,
+        help="Sample only this stratum; repeatable. `--strata variant` with --against is the ship-gate packet.",
+    )
     packet.add_argument("--labels-dir", help="Label directory (default data/quality/deck_benchmark/labels).")
     packet.set_defaults(handler=cmd_packet)
 
