@@ -96,7 +96,19 @@ python3 scripts/setwise_eval.py --model claude-haiku-5-5 --rounds 6
 ```
 
 It needs the translator's Anthropic credentials and records spend in
-`data/i18n/translation_spend.json`. The 70 graded stories take 44 calls
+`data/i18n/translation_spend.json`.
+
+Without local credentials, use the on-demand workflow. It authenticates with
+the repository's workload identity, which works only on `main`, commits
+nothing, and puts the per-day and pooled lines in the run summary and the
+report in a `setwise-eval` artifact. Its spend is printed and not added to
+the committed ledger:
+
+```bash
+gh workflow run setwise-eval.yml -f model=claude-sonnet-5-5 -f rounds=4
+gh run list --workflow setwise-eval.yml --limit 1
+```
+ The 70 graded stories take 44 calls
 (well under $1 on Sonnet). The report goes to
 `data/quality/deck_benchmark/runs/setwise-<stamp>/report.json` (gitignored).
 
