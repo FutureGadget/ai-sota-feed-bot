@@ -113,7 +113,7 @@ test('cards of one run are newest published first, so a batch of papers does not
 
 test('a card says why it has no seat: past the changed places, or its account already has one', () => {
   const changed = [0.95, 0.94, 0.93, 0.92].map((sc, i) => card(`c${i}`, ['changed', 'core', sc]));
-  const proven = Array.from({ length: 10 }, (_, i) => card(`p${i}`, ['proven', 'core', 0.05]));
+  const proven = Array.from({ length: 10 }, (_, i) => card(`p${i}`, ['proven', 'core', 0.25]));
   const full = readerOrder([...changed, ...proven]);
   assert.equal(full.find((r) => r.card.id === 'c3').held, 'changed_limit');
   const post = (id, score) => card(id, ['proven', 'core', score], { source: 'x_someone', type: 'opinion' });
@@ -205,4 +205,15 @@ test('a new story past the new seats gets in only when it is clearly better than
   const clear = readerOrder([...news, fifth(0.5), proven], { size: 5 });
   assert.ok(ids(clear.slice(0, 5)).includes('n4'), '0.5 * 0.79 beats 0.3, so the fifth new story takes it');
   assert.equal(clear.find((r) => r.card.id === 'n4').seat, 'new');
+});
+
+test('a labelled card under the seat floor takes no seat, and unlabelled stories fill before it', () => {
+  const strong = card('strong', ['proven', 'core', 0.6]);
+  const weak = card('weak', ['new', 'far', 0.055]);
+  const fresh = { id: 'fresh', title: 'fresh', source: 'src', first_seen: '2026-12-05T12:00:00Z' };
+  const order = readerOrder([weak, strong, fresh], { size: 2 });
+  assert.deepEqual(order.map((r) => r.card.id), ['strong', 'fresh', 'weak']);
+  assert.deepEqual(order.map((r) => r.seat), ['proven', 'unlabelled', 'ranked']);
+  const allLabelled = readerOrder([weak, strong], { size: 2 });
+  assert.deepEqual(allLabelled.map((r) => r.card.id), ['strong', 'weak'], 'with nothing else to show, the weak card still follows');
 });

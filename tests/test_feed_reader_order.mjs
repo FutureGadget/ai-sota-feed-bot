@@ -112,7 +112,7 @@ test('with some labelled cards the seated lead, then the unlabelled newest first
 });
 
 test('with every card labelled the Brief is ordered by score, five from one source included', async (t) => {
-  const scores = { hn1: 0.1, hn2: 0.7, blog1: 0.6, hn3: 0.5, hn4: 0.4, hn5: 0.9, blog2: 0.3 };
+  const scores = { hn1: 0.25, hn2: 0.7, blog1: 0.6, hn3: 0.5, hn4: 0.4, hn5: 0.9, blog2: 0.3 };
   withLedger(t, ledgerCards(Object.fromEntries(Object.entries(scores).map(([id, s]) => [id, ['proven', s]]))));
   const { body } = await invoke(BRIEF_QUERY);
   assert.deepEqual(ids(body), ['hn5', 'hn2', 'blog1', 'hn3', 'hn4', 'blog2', 'hn1']);

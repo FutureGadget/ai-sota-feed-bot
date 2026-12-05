@@ -36,6 +36,7 @@ CHOICE = "choice"
 NOUL = "noul"
 COMPOSITION_KEYS = (
     "size", "changed_seats", "new_seats", "account_seats", "extra_new_decay", "extra_new_floor", "judge_floor",
+    "seat_floor",
 )
 
 Labels = dict[str, Any]

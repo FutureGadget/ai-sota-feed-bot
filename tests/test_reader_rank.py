@@ -157,6 +157,7 @@ class SharedConfigTest(unittest.TestCase):
                 "extra_new_decay": 0.7,
                 "extra_new_floor": 0.3,
                 "judge_floor": 0.6,
+                "seat_floor": 0.2,
             },
         })
 

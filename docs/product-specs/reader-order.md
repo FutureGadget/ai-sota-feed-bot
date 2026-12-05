@@ -71,7 +71,9 @@ A ranked card that outscored the last seated card carries `reader_held`, which s
 - `new_limit`: a core `new` story past the four new seats, not clearly better than the last story in. That limit is soft.
 - `judge`: its judge score is under the floor.
 
-With all twelve seats full, any of the four can apply. With a seat still free, only `account` can: a second post from one X account still carries it.
+With all twelve seats full, any of the four can apply.
+
+A labelled card scoring under `seat_floor` (0.2) takes no seat. While seats are free, unlabelled stories fill them before such a card, so a far-off paper at 0.05 never sits ahead of a story that has simply not been labelled yet. With every card labelled it still follows the seated ones by score.
 
 ## Three states
 
@@ -118,6 +120,8 @@ A Brief card has no `beyond_cap`, `cap_reason` or `reader_adjustment`. On the Br
 - RSS (`api/rss.js`).
 
 The Brief lens of a calendar range (`window=published`) still opens as a front page, so it also keeps the top-band rules (`applyTopBandRules` and `balanceTopBand` in `api/feed.js`, `brief_top_band` in `config/editorial.yaml`): at most 3 research items in the top ten, no paper or video lead, and at most 3 cards per source in the top five. A replay of 79 calendar windows without them led 40 with a paper. The 24-hour Brief does not use them. The reader tuning banner and the Reader-boosted badge appear only on run-pool views, which the edition ranking orders. The "Ranked: ..." line is not shown on a Brief ledger card (a card with `admitted_at`), because its reasons belong to the edition ranking.
+
+These views read the same ledger, so two things about them change with this order even though their own rules do not. Their cards are ranked by the reader score in place of the old utility. And a release's utility is now its tier value alone (`release` in `config/brief.yaml`), so the Releases view runs major releases first and newest first within a tier, where the old formula also mixed in freshness and source terms; on 2026-12-05, 21 of 36 pairs of releases changed order. For up to a day after the switch, a card admitted under the old formula keeps its old utility (about 1.2) and sorts above the new ones in these views.
 
 The ledger serves cards in utility order, then newest admission first. So the other 24-hour views also run newest first while no card is labelled. `spreadRepeatedSources` spreads the raw utility when no card is negative, so an unlabelled card (utility 0) does not change how the scored cards spread, and the zeros stay last in the order given. Known limit: in the All view every release (minor 0.02, unknown 0.03) still sorts above an unlabelled story.
 
