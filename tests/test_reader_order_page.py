@@ -1,4 +1,4 @@
-"""The unlinked Brief order check page (`/reader-order`).
+"""The unlinked page that explains the Brief's order (`/reader-order`).
 
 Run by `python -m unittest discover` in CI, so this file must not import pytest.
 """
@@ -47,15 +47,30 @@ class ReaderOrderPageTest(unittest.TestCase):
                 self.assertNotIn("llm-digest.com/reader-order", text)
                 self.assertNotRegex(text, r"""["'(]/reader-order\b""")
 
-    def test_page_reads_the_reader_order_and_sends_one_preference_event(self) -> None:
+    def test_page_explains_the_served_brief_in_one_column(self) -> None:
         html = PAGE.read_text(encoding="utf-8")
         self.assertLess(html.index('href="/ui.css?v='), html.index('href="/site-chrome.css?v='))
-        self.assertIn("u.searchParams.set('order', 'reader')", html)
-        self.assertEqual(html.count("capture('brief_order_preference'"), 1)
-        for prop in ("choice:", "run_id:", "served_ids:", "reader_ids:"):
-            self.assertIn(prop, html)
-        for choice in ('data-choice="served"', 'data-choice="reader"', 'data-choice="no_difference"'):
-            self.assertIn(choice, html)
+        self.assertIn("u.searchParams.set('label', 'brief')", html)
+        self.assertIn("u.searchParams.set('window', 'arrival')", html)
+        self.assertIn('id="roTop"', html)
+        self.assertIn("Just missed the twelve", html)
+        for held in ("account:", "new_limit:", "judge:"):
+            self.assertIn(held, html)
+
+    def test_nothing_of_the_comparison_remains(self) -> None:
+        html = PAGE.read_text(encoding="utf-8")
+        for gone in (
+            "'order'",
+            "order=reader",
+            "As served",
+            "served_rank",
+            "brief_order_preference",
+            "ai_feed_brief_order_choice_v1",
+            "data-choice",
+            "localStorage.setItem(CHOICE",
+        ):
+            with self.subTest(gone=gone):
+                self.assertNotIn(gone, html)
 
 
 if __name__ == "__main__":
