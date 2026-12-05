@@ -277,7 +277,20 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   card whose pool row has labels. A card admitted before its labels existed
   gets them on a later run, the way a late judgment arrives
   (`brief_ledger.stamp_reader_fields`), and a non-release card then takes its
-  `reader_score` as its utility. A stamped card is never rescored.
+  `reader_score` as its utility. Each run stamps the day's cards before it
+  admits new ones, so a card that just became `changed` or `proven` frees its
+  source and role in the same run. Each run also stamps yesterday's file
+  (`stamp_previous_day`), because a card admitted late in the UTC day is
+  served from it: a card admitted at 23:30 takes labels that reach the pool at
+  00:10. A stamped card is never rescored.
+- **Cards that stay unlabelled.** Labels reach a card only through its pool
+  row, and a row that has left the candidate pool is never judged again. A
+  card admitted before labels began, or during a Jev outage, keeps no label
+  until it ages out of the 24-hour window. On 2026-12-05, after the first four
+  labelled runs, 197 of 392 pool rows and 14 of the day's 68 cards carried
+  `reader`. Every judged row a run saw since labels began was labelled. The 54
+  unlabelled cards all had pool rows that left the candidate pool before
+  15:07 UTC.
 - **Composed order.** The feed API builds the Brief's order from the window's
   cards at request time. `lib/reader-order.js` owns the rule and nothing in
   the pipeline repeats it. A tool that needs the order asks the feed handler,
@@ -336,7 +349,17 @@ stories come first; over-cap stories follow with `beyond_cap: true` and are
 never dropped. Within the cap-compliant cards of those views, repeated sources
 are spread out (`config/editorial.yaml` `source_decay`, `lib/editorial.js`
 `spreadRepeatedSources`): the k-th card already placed from one source ranks
-at `utility * ((1 - floor) * decay^k + floor)`.
+at `utility * ((1 - floor) * decay^k + floor)`. When no card is negative the
+raw utility is used, so an unlabelled card (utility 0) does not change how the
+scored cards spread, and the zeros stay last in the order given.
+
+The Brief lens of a calendar date range (`window=published`) still opens as a
+front page, so on top of the caps it keeps the top-band rules
+(`config/editorial.yaml` `brief_top_band`, `api/feed.js` `applyTopBandRules`
+and `balanceTopBand`): at most 3 research items in the top ten, no paper or
+video lead, and at most 3 cards per source in the top five. A replay of 79
+calendar windows without them led 40 with a paper. The 24-hour Brief does not
+use them; its lead rule is in `lib/reader-order.js`.
 
 The 24-hour views other than the Brief read the ledger in utility order, then
 newest admission first, so while no card is labelled they also run newest
@@ -360,14 +383,17 @@ one card per story when it first passes:
   own gate (see Opinions).
 - **Flood guards:** per-role daily caps (research 28, first-party 28,
   practitioner 18, community 16, release 12, search 4, aggregator 4, launch
-  6, default 12) and 120 admissions per UTC day count every card. Opinions
-  count only against their own 40 a day. The per-source guard allows 5
-  admissions per source in any six-hour window. It holds and counts only
-  releases, unlabelled stories and stories whose reader job is `new` or
-  `noise`. A `changed` or `proven` story is neither held nor counted. Each
-  ledger's diagnostics report `source_quota_exempted` (the day's `changed` or
-  `proven` stories the guard would have held had it counted every card) and
-  `rejected_quota_jobs` (each quota's rejections by reader job).
+  6, default 12) and a per-source guard of 5 admissions per source in any
+  six-hour window. Both hold and count only releases, unlabelled stories and
+  stories whose reader job is `new` or `noise`. A `changed` or `proven` story
+  is neither held nor counted. The 120 admissions per UTC day count every
+  story. Opinions count only against their own 40 a day. Each ledger's
+  diagnostics report `source_quota_exempted` and `role_quota_exempted` (the
+  day's `changed` or `proven` stories admitted past a guard that would have
+  held them had it counted every card, summed over every run of the day) and
+  `rejected_quota_jobs` (each quota's rejections by reader job). A replay of
+  2026-12-03 and 12-04 with real labels admitted 108 and 118 cards, so 12-04
+  came close to the 120.
 
 Candidates are admitted in utility order, then first sighting. A card's
 `utility` and `utility_basis` are:
@@ -377,13 +403,19 @@ Candidates are admitted in utility order, then first sighting. A card's
 - `unlabelled`: a non-release story without labels, at utility 0. It takes
   its `reader_score` as utility the first time labels reach it.
 - `release:<tier>`: a release, at its tier's value in `config/brief.yaml`
-  `release` (major 1.55, minor 0.20, unknown 0.30). A major release sits
-  above every `reader_score`, so the Releases view leads with it.
+  `release` (major 1.55, unknown 0.03, minor 0.02). A major release sits
+  above every `reader_score`, so the Releases view leads with it. Unknown and
+  minor sit with the noise stories. At 0.30 and 0.20 they outranked 47 and 26
+  of the 71 labelled cards of 2026-12-05 in the All view. Known limit: an
+  unlabelled story (utility 0) still sorts below every release in the All
+  view.
 
 While labels are missing, every non-release story has utility 0, so under the
 role caps admission is first come, first served, not best judge score first.
-Cards admitted before this rule keep their old `utility` until they age out,
-unless labels reach them.
+A card labelled while the labels were a shadow (it carries `reader_score` but
+still the old weighted utility) takes its `reader_score` as utility on the first run
+after the merge. A card admitted before this rule and still unlabelled keeps
+its old `utility` until it ages out.
 
 Once admitted, a story keeps its card for the window; later builds update
 coverage and `last_seen`, never remove it. A story gets one card: it is not
