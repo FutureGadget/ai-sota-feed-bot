@@ -7,20 +7,24 @@ on:
   workflow_dispatch:
     inputs:
       locale:
-        description: "Target locale"
-        default: "ko"
+        description: "Language code (blank = every non-English language in config/locales.json)"
+        default: ""
         type: string
       surface:
         description: "Surface to translate (blank = all)"
         default: ""
         type: string
       limit:
-        description: "Max candidates to translate"
-        default: "10"
+        description: "Max pages per language"
+        default: "400"
         type: string
       days:
-        description: "Translate pages modified within N days (blank = no limit)"
-        default: "7"
+        description: "Translate dated pages (stories, playbook) within N days (blank = no limit)"
+        default: "2"
+        type: string
+      max_minutes:
+        description: "Minutes per language after which no new page starts (blank = no limit)"
+        default: "30"
         type: string
 
 concurrency:
@@ -89,36 +93,52 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: .venv/bin/python scripts/persist_static_i18n.py recover
 
+      # One checkpoint covers every language of the run. Without a locale input
+      # both scripts read the languages from config/locales.json.
       - name: Refresh main before spending
         id: prepare
         env:
-          INPUT_LOCALE: ${{ inputs.locale || 'ko' }}
+          INPUT_LOCALE: ${{ inputs.locale }}
         run: |
+          args=()
+          if [ -n "$INPUT_LOCALE" ]; then
+            args+=(--locale "$INPUT_LOCALE")
+          fi
           .venv/bin/python scripts/persist_static_i18n.py prepare \
             --checkpoint "$RUNNER_TEMP/static-i18n/checkpoint.json" \
             --run-id "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
-            --locale "$INPUT_LOCALE"
+            "${args[@]}"
 
+      # Languages run one after another; one that fails does not stop the next,
+      # and the step still fails when any page failed. The scheduled values are
+      # explained in docs/how-to/translation-budget-and-quota.md.
       - name: Translate static pages
         env:
+          INPUT_LOCALE: ${{ inputs.locale }}
           INPUT_SURFACE: ${{ inputs.surface }}
-          INPUT_DAYS: ${{ inputs.days || '2' }}
-          INPUT_LOCALE: ${{ inputs.locale || 'ko' }}
-          INPUT_LIMIT: ${{ inputs.limit || '10' }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_DAYS: ${{ inputs.days }}
+          INPUT_MAX_MINUTES: ${{ inputs.max_minutes }}
         run: |
-          SURFACE_ARG=""
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            limit="${INPUT_LIMIT:-400}" days="$INPUT_DAYS" minutes="$INPUT_MAX_MINUTES"
+          else
+            limit=400 days=2 minutes=30
+          fi
+          args=(--limit "$limit")
+          if [ -n "$INPUT_LOCALE" ]; then
+            args+=(--locale "$INPUT_LOCALE")
+          fi
           if [ -n "$INPUT_SURFACE" ]; then
-            SURFACE_ARG="--surface $INPUT_SURFACE"
+            args+=(--surface "$INPUT_SURFACE")
           fi
-          DAYS_ARG=""
-          if [ -n "$INPUT_DAYS" ]; then
-            DAYS_ARG="--days $INPUT_DAYS"
+          if [ -n "$days" ]; then
+            args+=(--days "$days")
           fi
-          .venv/bin/python scripts/translate.py \
-            --locale "$INPUT_LOCALE" \
-            --limit "$INPUT_LIMIT" \
-            $SURFACE_ARG \
-            $DAYS_ARG
+          if [ -n "$minutes" ]; then
+            args+=(--max-minutes "$minutes")
+          fi
+          .venv/bin/python scripts/translate.py "${args[@]}"
 
       # Save outputs and both ledger versions before rendering or publishing.
       # This also runs after partial failures/cancellation. Recovery is required

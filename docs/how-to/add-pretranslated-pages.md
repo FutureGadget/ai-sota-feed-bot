@@ -67,6 +67,28 @@ Each item includes:
 
 The external system should return JSON artifacts at each item's `artifact_path`.
 
+`--days N` drops stories, recaps and playbook editions older than N days.
+Storylines, topics and foundations are durable pages and are always listed when
+missing or stale.
+
+## 2a. Or translate with Claude
+
+`scripts/translate.py` reads the same candidates and writes the artifacts
+itself. It sends only the fields whose English changed since the page's last
+translation and reuses the rest
+(`docs/how-to/translation-budget-and-quota.md`, section 2a):
+
+```bash
+# See the reuse plan per page, without calling the API.
+python3 scripts/translate.py --locale ko --surface topic --dry-run
+
+# Translate one page.
+python3 scripts/translate.py --locale ko --surface topic --id agent-memory
+
+# Every non-English language, as the daily workflow does.
+python3 scripts/translate.py --limit 400 --days 2 --max-minutes 30
+```
+
 ## 3. Create the translation artifact
 
 Put the artifact under the matching path:
@@ -94,6 +116,10 @@ Required fields:
   "description": "..."
 }
 ```
+
+`scripts/translate.py` also writes `translated_from`, the hash of the English
+each translated field came from. An artifact without it is valid; its next
+Claude translation sends every field once.
 
 Daily and weekly artifacts should be field-complete when possible:
 

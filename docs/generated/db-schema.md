@@ -370,7 +370,16 @@ accumulated ranked pool (calendar ranges):
   `highlights`, `categories[].{name,summary}`, and
   `categories[].articles[].{title,summary}` overlays. `pipeline/render_static_pages.py`
   recomputes `source_hash` from the current English source and renders only
-  fresh artifacts to `web/<locale>/...`. APIs remain English in v1. Operating
+  fresh artifacts to `web/<locale>/...`. Artifacts written by
+  `scripts/translate.py` since 2026-12-05 also carry `translated_from:
+  {version, fields: {<address>: <hash>}}`: one entry per translated field, keyed
+  by its address in the artifact (`title`, `entries[3].html`), with the first 16
+  hex characters of the SHA-256 of the exact English it was translated from.
+  `version` is `surfaces.static.field_version` in `config/translation.json`. The
+  next run reuses the stored translation of every field whose English hash
+  matches. The renderer, `i18n_hash_matches` and the email ignore the key; an
+  artifact without it is valid and is translated whole on its next refresh.
+  APIs remain English in v1. Operating
   guide: `docs/how-to/add-pretranslated-pages.md`; candidate exporter:
   `pipeline/export_i18n_candidates.py`.
 - `data/i18n/<locale>/feed/cards.json` — per-card translations of the English
@@ -425,8 +434,9 @@ accumulated ranked pool (calendar ranges):
   `docs/how-to/translation-budget-and-quota.md`.
 - `data/i18n/static_runs.json` — pipeline-only receipts for paid static
   translation runs (`scripts/persist_static_i18n.py`). Shape: `{static_runs:
-  {"actions-<run-id>-<attempt>": {sha256, locale, at, usage, lost_outputs,
-  lost_payloads}}}`. A receipt makes replaying a checkpoint a no-op, and
+  {"actions-<run-id>-<attempt>": {sha256, locales, at, usage, lost_outputs,
+  lost_payloads}}}` (receipts before 2026-12-05 hold one `locale` instead of the
+  `locales` list). A receipt makes replaying a checkpoint a no-op, and
   `lost_outputs`/`lost_payloads` stop `scripts/translate.py` from buying a
   lost output again. `usage` is `{spend: {period, usd}}` for new receipts;
   receipts from the Google era carry character counts. Not served or bundled.

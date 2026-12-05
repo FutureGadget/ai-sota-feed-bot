@@ -85,11 +85,11 @@ class TranslateTest(unittest.TestCase):
         tr.translate([tr.Job("k", {"title": "Title"})], "ko", "feed", client=small)
         self.assertEqual(small.calls[0]["max_tokens"], tr.MIN_OUTPUT_TOKENS)
         page = FakeClient(reply({"0": "본문"}))
-        tr.translate([tr.Job("k", {"0": "word " * 3000})], "ko", "static", client=page)
+        tr.translate([tr.Job("k", {"0": "word " * 1000})], "ko", "static", client=page)
         self.assertGreater(page.calls[0]["max_tokens"], tr.MIN_OUTPUT_TOKENS)
-        huge = FakeClient(reply({"0": "본문"}))
-        tr.translate([tr.Job("k", {"0": "word " * 30000})], "ko", "static", client=huge)
-        self.assertEqual(huge.calls[0]["max_tokens"], tr.MAX_OUTPUT_TOKENS)
+        largest = FakeClient(reply({"0": "본문"}))
+        tr.translate([tr.Job("k", {"0": "x" * tr.MAX_PART_CHARS})], "ko", "static", client=largest)
+        self.assertEqual(largest.calls[0]["max_tokens"], tr.MAX_OUTPUT_TOKENS)
 
     def test_a_page_too_long_for_one_reply_is_translated_in_parts_that_each_fit(self):
         model = OutputLimitedModel()
@@ -99,6 +99,33 @@ class TranslateTest(unittest.TestCase):
         self.assertEqual(list(res.fields), list(fields))
         self.assertGreater(len(model.calls), 1)
         self.assertEqual(set(model.stop_reasons), {"end_turn"})
+
+    def test_every_part_of_a_large_page_has_twice_its_expected_reply_as_its_limit(self):
+        # 79,920 characters in 281 fields, like topic/agent-evaluation, which hit
+        # a 15,626-token limit in one 15,626-character part on 2026-12-04.
+        sizes = [100 + (i * 37) % 450 for i in range(281)]
+        fields = {str(i): "x" * n for i, n in enumerate(sizes)}
+        sent = []
+
+        def spy(**kwargs):
+            sent.append(kwargs)
+            return {k: "번역" for k in kwargs["keys"]}, 0.0
+
+        with patch.object(tr, "request_json", spy):
+            [res] = tr.translate([tr.Job("topic/agent-evaluation", fields)], "ko", "static", client=FakeClient())
+        self.assertEqual(len(res.fields), 281)
+        self.assertGreater(len(sent), 1)
+        for call in sent:
+            expected_reply = call["field_chars"] * tr.OUTPUT_TOKENS_PER_CHAR
+            self.assertLessEqual(2 * expected_reply, tr._max_tokens(call["field_chars"]))
+            self.assertLessEqual(tr._max_tokens(call["field_chars"]), tr.MAX_OUTPUT_TOKENS)
+
+    def test_a_field_too_long_to_ever_fit_fails_its_job_before_any_call(self):
+        client = FakeClient()
+        job = tr.Job("topic/huge", {"0": "short", "1": "x" * (tr.MAX_PART_CHARS + 1)})
+        with self.assertRaisesRegex(tr.TranslationError, r"topic/huge: field 1 has \d+ characters"):
+            tr.translate([job], "ko", "static", client=client)
+        self.assertEqual(client.calls, [])
 
     def test_a_job_split_into_parts_asks_for_its_brief_once(self):
         model = OutputLimitedModel()

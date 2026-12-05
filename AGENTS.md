@@ -50,6 +50,7 @@ snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 | `ci.yml` | pushes to `main` and pull requests | Python and JavaScript regression suites on a clean hosted runner |
 | `judge-benchmark.yml` | manual `workflow_dispatch` only | `pipeline/quality_benchmark.py run --provider openrouter` on a labeled set (default the X-post opinion set) with the `OPENROUTER_API_KEY` secret; report in the run summary and an artifact; commits nothing |
 | `skills-refresh.yml` | cron-job.org external ticker every 6h (01:50/07:50/13:50/19:50 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`) and launch detection (`data/skills/launches.json`, read by the feed's `skill_radar_launches` source). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
+| `i18n-translate.yml` | GitHub `schedule:` daily 23:30 UTC; `workflow_dispatch` (`locale` blank = all) | `scripts/translate.py` for every non-English language in `config/locales.json`, one after another under the `feed-pipeline` group: at most 400 pages and 30 minutes per language, a 2-day window for stories, only changed fields sent. One paid checkpoint per run through `scripts/persist_static_i18n.py` (recover, prepare, checkpoint, publish), then a deploy. Red when any page failed |
 | `push-notify.yml` | `workflow_run` after "Deploy to Cloudflare" succeeds; `workflow_dispatch` (dry run by default) | `pipeline/push_notify.py` - Web Push for the installed app: front-page, Watchlist, followed-storyline and recap events, folded to one push per reader per run, quiet hours and a daily cap. Reads subscriptions and keeps its cursor in R2 `push/` (no git commits). No-ops without `VAPID_PRIVATE_KEY` |
 
 `feed-full-publish.yml`, `email-digest.yml` and `skills-refresh.yml` have **no GitHub `schedule:`
@@ -266,9 +267,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     the recap pages in every language and the daily email read
   - `translator.py` - the only module that calls the Anthropic API:
     `request_json` is the one call site; one
-    Messages call per `Job`, or one per part of at most `MAX_PART_CHARS` source
-    characters when its fields are longer (a reply cut off at `max_tokens` is
-    never retried), cached system prompt (`config/translation/<locale>.md`
+    Messages call per `Job`, or one per part when its fields are longer: a part
+    carries at most `MAX_PART_CHARS` (8,000) source characters, so its output
+    limit is twice its expected reply at one token per character, and a single
+    longer field fails its job before any call (a reply cut off at `max_tokens`
+    is never retried), cached system prompt (`config/translation/<locale>.md`
     style guide plus the `config/glossary.yaml` do-not-translate list), policy in
     `config/translation.json`, USD `Ledger` in `data/i18n/translation_spend.json`
     (a spend record; no cap, the Anthropic API key's limits bound spend). `build_localized_feed.py`
@@ -276,7 +279,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     `data/i18n/<locale>/feed/cards.json`), `build_localized_updates.py` (the
     Editor's Desk items, reusing current Korean artifacts first, stored per item
     in `data/i18n/<locale>/updates/titles.json`) and `scripts/translate.py`
-    (static pages, one job per page) share it; see
+    (static pages, every non-English language in `config/locales.json` by
+    default, one job per page holding only the fields whose English changed:
+    each artifact's `translated_from` records a hash of the English behind each
+    translated field, matching hashes are reused, and a page with no new English
+    is refreshed with no call; `surfaces.static.field_version` in
+    `config/translation.json` forces whole re-translation) share it; see
     `docs/how-to/translation-budget-and-quota.md`
   - `hn_signal.py` - re-reads points and comment counts for the last three days
     of HN stories from the HN API (the collector's `hnrss.org/newest` items all

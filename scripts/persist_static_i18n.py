@@ -25,11 +25,12 @@ import zipfile
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
-from typing import Any, Callable
+from typing import Any, Callable, Collection, Sequence
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+import locales  # noqa: E402
 import translator  # noqa: E402
 
 LEDGER = "data/i18n/translation_spend.json"
@@ -78,32 +79,43 @@ def _at_commit(root: Path, commit: str, path: str) -> str | None:
     return None
 
 
-def _allowed_path(path: str, locale: str) -> bool:
+def _allowed_path(path: str, bundle_locales: Collection[str]) -> bool:
     if path == LEDGER:
         return True
     parts = PurePosixPath(path).parts
     return (
-        len(parts) == 5 and list(parts[:3]) == ["data", "i18n", locale]
+        len(parts) == 5 and list(parts[:2]) == ["data", "i18n"] and parts[2] in bundle_locales
         and parts[3] in SURFACES and parts[4].endswith(".json")
         and ".." not in parts and "\\" not in path
     )
 
 
+def checkpoint_locales(bundle: dict[str, Any]) -> list[str]:
+    """The languages a checkpoint may write: version 1 names one, version 2 a list."""
+    if bundle.get("version") == 1:
+        return [str(bundle.get("locale", ""))]
+    value = bundle.get("locales")
+    return [str(code) for code in value] if isinstance(value, list) else []
+
+
 def validate_bundle(bundle: dict[str, Any], *, complete: bool = True) -> None:
-    if bundle.get("version") != 1:
+    if bundle.get("version") not in (1, 2):
         raise PersistenceError("unsupported static i18n checkpoint version")
     if complete and bundle.get("checkpoint_complete") is not True:
         raise PersistenceError("incomplete paid checkpoint; refusing new charges")
     if not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", str(bundle.get("run_id", ""))):
         raise PersistenceError("invalid checkpoint run_id")
-    if not re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", str(bundle.get("locale", ""))):
+    codes = checkpoint_locales(bundle)
+    if not codes or len(set(codes)) != len(codes) or not all(
+        re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", code) for code in codes
+    ):
         raise PersistenceError("invalid checkpoint locale")
     if not re.fullmatch(r"[0-9a-f]{40}", str(bundle.get("base_commit", ""))):
         raise PersistenceError("invalid checkpoint base commit")
     if not isinstance(bundle.get("files"), dict):
         raise PersistenceError("checkpoint files must be an object")
     for path, change in bundle["files"].items():
-        if not _allowed_path(path, bundle["locale"]):
+        if not _allowed_path(path, codes):
             raise PersistenceError(f"unexpected checkpoint path: {path}")
         if not isinstance(change, dict) or set(change) != {"before", "after"}:
             raise PersistenceError(f"invalid checkpoint change: {path}")
@@ -120,13 +132,13 @@ def validate_bundle(bundle: dict[str, Any], *, complete: bool = True) -> None:
         if not isinstance(losses, dict):
             raise PersistenceError(f"{key} must be an object")
         for path, fingerprint in losses.items():
-            if not _allowed_path(path, bundle["locale"]) or path == LEDGER:
+            if not _allowed_path(path, codes) or path == LEDGER:
                 raise PersistenceError(f"unexpected lost output path: {path}")
             if not re.fullmatch(r"[0-9a-f]{64}", str(fingerprint)):
                 raise PersistenceError(f"invalid lost output fingerprint: {path}")
 
 
-def prepare(root: Path, path: Path, run_id: str, locale: str) -> None:
+def prepare(root: Path, path: Path, run_id: str, run_locales: Sequence[str]) -> None:
     if _git(root, "status", "--porcelain").stdout:
         raise PersistenceError("refusing to refresh a dirty checkout before translation")
     _git(root, "fetch", "origin", "main")
@@ -134,7 +146,7 @@ def prepare(root: Path, path: Path, run_id: str, locale: str) -> None:
     # group. This checkout is still clean and has no paid outputs to discard.
     _git(root, "checkout", "--detach", "origin/main")
     bundle = {
-        "version": 1, "run_id": run_id, "locale": locale,
+        "version": 2, "run_id": run_id, "locales": list(run_locales),
         "base_commit": _git(root, "rev-parse", "HEAD").stdout.strip(),
         "started_at": datetime.now(timezone.utc).isoformat(), "files": {},
         "checkpoint_complete": False,
@@ -146,11 +158,12 @@ def prepare(root: Path, path: Path, run_id: str, locale: str) -> None:
 def checkpoint(root: Path, path: Path) -> dict[str, Any]:
     bundle = _json(path.read_text(encoding="utf-8"))
     validate_bundle(bundle, complete=False)
+    codes = checkpoint_locales(bundle)
     changed = _git(root, "diff", "--name-only", "-z", bundle["base_commit"], "--", "data/i18n").stdout
     untracked = _git(root, "ls-files", "--others", "--exclude-standard", "-z", "--", "data/i18n").stdout
     try:
         for name in sorted(set((changed + untracked).split("\0")) - {""}):
-            if not _allowed_path(name, bundle["locale"]):
+            if not _allowed_path(name, codes):
                 raise PersistenceError(f"unexpected static translation change: {name}")
             output = root / name
             bundle["files"][name] = {
@@ -272,7 +285,7 @@ def apply_bundle(root: Path, bundle: dict[str, Any]) -> bool:
             writes[path] = change["after"]
 
     receipts[bundle["run_id"]] = {
-        "sha256": digest, "locale": bundle["locale"],
+        "sha256": digest, "locales": checkpoint_locales(bundle),
         "at": bundle["started_at"], "usage": usage,
         "lost_outputs": bundle.get("lost_outputs", {}),
         "lost_payloads": bundle.get("lost_payloads", {}),
@@ -439,7 +452,10 @@ def main() -> int:
     parser.add_argument("command", choices=["prepare", "checkpoint", "publish", "apply", "recover"])
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--run-id")
-    parser.add_argument("--locale", default="ko")
+    parser.add_argument(
+        "--locale", action="append", choices=locales.others(locales.DEFAULT),
+        help="A language the run may write; repeat for several (default: every non-English language)",
+    )
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", ""))
     args = parser.parse_args()
     try:
@@ -448,7 +464,7 @@ def main() -> int:
         elif args.command == "prepare":
             if args.checkpoint is None or args.run_id is None:
                 parser.error("prepare needs --checkpoint and --run-id")
-            prepare(ROOT, args.checkpoint, args.run_id, args.locale)
+            prepare(ROOT, args.checkpoint, args.run_id, args.locale or locales.others(locales.DEFAULT))
         elif args.checkpoint is None:
             parser.error("command needs --checkpoint")
         elif args.command == "checkpoint":

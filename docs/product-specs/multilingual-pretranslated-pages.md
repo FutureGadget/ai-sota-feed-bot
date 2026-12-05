@@ -70,10 +70,20 @@ Each translation file includes:
 - `model`
 - translated fields keyed by the source field name
 - optional `review_status`: `machine`, `reviewed`, or `needs_update`
+- optional `translated_from`: `{"version": <n>, "fields": {"<address>": "<hash>"}}`,
+  the hash of the English each translated field came from (written by
+  `scripts/translate.py`; the renderer ignores it)
 
 `source_hash` is computed from the English fields that feed the localized page.
 If it changes, the translation is stale and the localized page should either be
 regenerated or omitted from the localized manifest.
+
+Regenerating a stale page re-translates only what changed. The unit of
+translation is the field: a field whose English hash appears in the old
+artifact's `translated_from` keeps its translation, and only the rest go to the
+model. A daily wiki edit that adds one entry to a topic page sends that entry,
+not the page's 280 other fields. A change to untranslated data only (a
+reordered list, a new evidence link) refreshes the artifact with no model call.
 
 ## Translation Scope
 
@@ -109,7 +119,17 @@ routine can spend model calls only where they improve reader reach.
 Current implementation note: `pipeline/export_i18n_candidates.py` exports
 missing/stale translation candidates for the six static surfaces, with optional
 English source payloads for an external translation system. It does not yet join
-PostHog view counts; that is the next prioritization input to add.
+PostHog view counts; that is the next prioritization input to add. It orders
+candidates by surface (playbook, storyline, foundations, topic, story), stale
+before missing.
+
+The daily `i18n-translate.yml` run translates every non-English language in
+`config/locales.json`, one after another, with at most 400 pages and 30 minutes
+per language. Storylines, foundations and topics are durable and always
+eligible, so a new language catches up on them within about three daily runs.
+Stories are eligible only within 2 days of publication, so the archive of about
+10,000 stories is not translated. Budget and arithmetic:
+`docs/how-to/translation-budget-and-quota.md`, sections 2a and 2b.
 
 ## Publishing Flow
 

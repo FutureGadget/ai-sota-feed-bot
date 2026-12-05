@@ -137,6 +137,23 @@ class LedgerMergeTests(unittest.TestCase):
             with self.assertRaisesRegex(persistence.PersistenceError, "unexpected checkpoint path"):
                 persistence.apply_bundle(self.root, saved)
 
+    def test_one_checkpoint_carries_every_language_of_the_run(self):
+        saved = bundle()
+        del saved["locale"]
+        saved.update(version=2, locales=["ko", "ru", "zh-tw"])
+        ru = "data/i18n/ru/topic/agent-memory.json"
+        saved["files"][ru] = {"before": None, "after": encoded({"title": "Память агента"})}
+        self.assertTrue(persistence.apply_bundle(self.root, saved))
+        self.assertEqual(self.read(ru)["title"], "Память агента")
+        self.assertEqual(self.read(ARTIFACT)["title"], "클로드")
+        self.assertEqual(self.read(RECEIPTS)["static_runs"]["actions-123-1"]["locales"], ["ko", "ru", "zh-tw"])
+
+        outside = copy.deepcopy(saved)
+        outside["run_id"] = "actions-124-1"
+        outside["locales"] = ["ko"]
+        with self.assertRaisesRegex(persistence.PersistenceError, "unexpected checkpoint path: data/i18n/ru"):
+            persistence.apply_bundle(self.root, outside)
+
     def test_playbook_array_indexes_are_checkpointable(self):
         saved = bundle()
         saved["files"]["data/i18n/ko/playbook/index.json"] = {"before": None, "after": "[]\n"}
@@ -282,7 +299,7 @@ class GitPublicationTests(unittest.TestCase):
         self.git(self.root, "clone", str(self.remote), str(self.static))
         self.identity(self.static)
         self.saved_path = self.root / "checkpoint.json"
-        persistence.prepare(self.static, self.saved_path, "actions-123-1", "ko")
+        persistence.prepare(self.static, self.saved_path, "actions-123-1", ["ko"])
         for path, change in bundle()["files"].items():
             target = self.static / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -374,7 +391,7 @@ class GitPublicationTests(unittest.TestCase):
 
     def test_prepare_refuses_dirty_checkout_instead_of_discarding_outputs(self):
         with self.assertRaisesRegex(persistence.PersistenceError, "dirty checkout"):
-            persistence.prepare(self.static, self.root / "other.json", "actions-456-1", "ko")
+            persistence.prepare(self.static, self.root / "other.json", "actions-456-1", ["ko"])
         self.assertTrue((self.static / ARTIFACT).exists())
 
     def test_prepare_refreshes_a_stale_trigger_sha_before_spending(self):
@@ -382,8 +399,23 @@ class GitPublicationTests(unittest.TestCase):
         fresh = self.root / "fresh"
         self.git(self.root, "clone", str(self.remote), str(fresh))
         self.git(fresh, "checkout", "--detach", self.saved["base_commit"])
-        persistence.prepare(fresh, self.root / "fresh.json", "actions-456-1", "ko")
+        persistence.prepare(fresh, self.root / "fresh.json", "actions-456-1", ["ko"])
         self.assertEqual(json.loads((fresh / LEDGER).read_text())["usd"], 4.125)
+
+    def test_a_run_over_several_languages_checkpoints_each_and_only_those(self):
+        fresh = self.root / "languages"
+        self.git(self.root, "clone", str(self.remote), str(fresh))
+        saved_path = self.root / "languages.json"
+        persistence.prepare(fresh, saved_path, "actions-789-1", ["ko", "ru"])
+        for path in ("data/i18n/ko/topic/a.json", "data/i18n/ru/topic/a.json"):
+            write(fresh, path, {"title": path})
+        saved = persistence.checkpoint(fresh, saved_path)
+        self.assertEqual(sorted(saved["files"]), ["data/i18n/ko/topic/a.json", "data/i18n/ru/topic/a.json"])
+        self.assertEqual(saved["locales"], ["ko", "ru"])
+
+        write(fresh, "data/i18n/zh-tw/topic/a.json", {"title": "outside the run"})
+        with self.assertRaisesRegex(persistence.PersistenceError, "unexpected static translation change"):
+            persistence.checkpoint(fresh, saved_path)
 
     def test_recovery_restores_checkpoint_before_another_paid_run(self):
         self.advance_feed()
