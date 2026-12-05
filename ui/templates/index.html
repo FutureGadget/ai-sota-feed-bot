@@ -1689,6 +1689,9 @@
     let customRangeState = { from: '', to: '' };
     let limitState = '200';
     let searchQueryState = '';
+    // ?order=reader previews the Brief in the engineer's order
+    // (docs/product-specs/reader-order.md). Every event from this view says so.
+    const briefOrderState = new URLSearchParams(window.location.search).get('order') === 'reader' ? 'reader' : '';
 
     function setDateRangeDays(days) {
       presetDaysState = String(days);
@@ -2453,6 +2456,7 @@
       }
 
       if (limitState !== '200') p.set('limit', limitState);
+      if (briefOrderState) p.set('order', briefOrderState);
 
       const qs = p.toString();
       history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
@@ -2703,6 +2707,7 @@
       if (rolling24h) u.searchParams.set('window', 'arrival');
       u.searchParams.set('limit', limitState);
       for (const l of getSelectedLabels()) u.searchParams.append('label', l);
+      if (briefOrderState) u.searchParams.set('order', briefOrderState);
       return u.pathname + u.search + localeParam(u.search ? '&' : '?');
     }
 
@@ -2814,7 +2819,7 @@
 
     function posthogCapture(event, properties = {}) {
       try {
-        window.aiFeedPostHog?.capture?.(event, properties);
+        window.aiFeedPostHog?.capture?.(event, briefOrderState ? { ...properties, brief_order: briefOrderState } : properties);
       } catch (e) {
         console.debug('posthog_capture_failed', e);
       }
