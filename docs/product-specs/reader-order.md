@@ -52,7 +52,7 @@ The numbers come from `config/reader_rank.yaml` `composition`. Each feed build c
 
 ## The lead
 
-Position 1 is never a paper (`type: paper`, slot `research_watch` or `llm_category: research`) and never a video. When the first card is one, the best-placed card of the lead's own group that is neither moves to the front. The groups are seated, ranked and unlabelled, and the rule looks through the whole group, not only the first twelve. So it never lifts a ranked or unlabelled card over a seated one. The other cards keep their order. A group of nothing but papers keeps its paper lead. The paper and video tests are `isResearchItem` and `isVideoItem` in `lib/editorial.js`, the same ones the calendar-range top-band rules use.
+Position 1 is never a paper (`type: paper`, slot `research_watch` or `llm_category: research`) and never a video. When the first card is one, the best-placed card of the lead's own group that is neither moves to the front. The groups are seated, ranked and unlabelled, and the rule looks through the whole group, not only the first twelve. When every seated card is a paper or a video, an unlabelled story that shares the twelve with them leads instead. A ranked card never takes the lead from a seated one. A rule or a noise label kept that card out. The other cards keep their order. With no such card the paper keeps the lead. The paper and video tests are `isResearchItem` and `isVideoItem` in `lib/editorial.js`, the same ones the calendar-range top-band rules use.
 
 Known limit: a first-party launch that the research lane carries counts as a paper. On 2026-12-04 "Welcome Qwen 4" (`huggingface_blog`, score 0.832, the day's highest) moved to position 2 behind an X post.
 
@@ -62,9 +62,9 @@ Known limit: a first-party launch that the research lane carries counts as a pap
 
 ## After the twelve
 
-Every other labelled card follows by score (`reader_seat: ranked`). Cards without labels come last, newest first (`reader_seat: unlabelled`).
+Every other labelled card follows by score (`reader_seat: ranked`). Cards without labels come last, newest first (`reader_seat: unlabelled`). One exception keeps the twelve readable while labels are thin: while fewer than twelve cards hold a seat, the newest unlabelled cards take the free places, ahead of the ranked cards. With a seat free, a ranked card is one the judge floor or a noise label kept out, and a story nobody has labelled yet is the better guess.
 
-A ranked card that outscored the last seated card carries `reader_held`, which says what rule kept it out:
+A ranked card that outscored the last seated card carries `reader_held`, which says what rule kept it out. With a seat still free, only `judge` and `account` can apply:
 
 - `account`: an earlier post from the same X account took the seat.
 - `changed_limit`: a `changed` story past the three changed seats. That limit is hard.
@@ -80,7 +80,7 @@ Labels reach a card some time after it is admitted, and Jev can be down for a da
 | state | the Brief | home page | `/reader-order` |
 | --- | --- | --- | --- |
 | No card labelled | Every card, newest first. The lead rule still applies. | The twelve newest, the rest under the fold. | A notice: "No story in this window is labelled yet, so the Brief is every story, newest first." Each row says "Not labelled yet". |
-| Some labelled | The labelled cards lead: the seated ones by score, then the ranked ones. The unlabelled cards follow, newest first. | The first twelve of that order, the rest under the fold. | With fewer than twelve seats held, a notice says how many places labelled stories hold so far. |
+| Some labelled | The seated cards lead by score. While fewer than twelve cards hold a seat, the newest unlabelled cards take the free places of the twelve, ahead of the labelled cards that hold no seat (with a seat free, those are the ones the judge floor or a noise label kept out). Then the ranked cards by score, then the remaining unlabelled ones, newest first. | The first twelve of that order, the rest under the fold. | With fewer than twelve seats held, a notice says how many places labelled stories hold so far, and the rows of the twelve without labels say "Not labelled yet". |
 | All labelled | The composed twelve, then the ranked cards by score. | The first twelve, the rest under the fold. | The twelve with their tags, and "Just missed the twelve". |
 
 The home page shows no tags or reasons on its cards. It folds by position: the first twelve open, the rest under "More from the past 24 hours" (`briefLayout`).

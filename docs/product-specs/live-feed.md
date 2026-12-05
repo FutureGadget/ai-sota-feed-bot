@@ -307,7 +307,8 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   `config/judge.yaml`, no key, a failed request, an answer outside the label
   words or an exhausted time budget, the item has no labels and the build
   goes on. An unlabelled card is admitted at utility 0 and served after the
-  labelled ones, newest first (`reader-order.md`, "Three states"). Each build
+  labelled ones, newest first, except that it takes a place of the twelve
+  that no card holds (`reader-order.md`, "Three states"). Each build
   logs one line:
   `reader_labels labelled=3 cached=137 failed=0 skipped=0 judged=140 store_entries=4210 seconds=1.4 reason=ok`.
 - **Cost.** The 2026-12-05 trial asked Jev about 71 cards for $0.0041, as the

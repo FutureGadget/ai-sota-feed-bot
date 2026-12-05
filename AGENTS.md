@@ -886,7 +886,8 @@ the reader order, `lib/reader-order.js`; spec
   and admission under the role caps is first come, first served. Quotas are
   flood guards. The Brief lens is ordered by `lib/reader-order.js`, from the
   ledger or the run-pool fallback alike: twelve composed seats, then every
-  other card, nothing dropped, no source or role cap, no `beyond_cap`. With no
+  other card, nothing dropped, no source or role cap, no `beyond_cap`. While
+  a seat is free the newest unlabelled cards fill the twelve. With no
   labelled card it is every card, newest first, and no front-page push goes
   out. `caps`/`role_totals` still order every other view, calendar ranges and
   RSS (over-cap stories stay with `beyond_cap: true`). Calendar ranges read

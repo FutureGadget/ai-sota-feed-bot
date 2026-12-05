@@ -79,14 +79,25 @@ test('the lead is never a paper or a video: the best seated card that is neither
   assert.deepEqual(ids(readerOrder(cards.filter((c) => c.id !== 'post'))), ['paper', 'video', 'research-slot'], 'a day of nothing else keeps its paper lead');
 });
 
-test('the lead rule holds with no labels, and never lifts a card over the seated ones', () => {
+test('the lead rule holds with no labels, and a held or noise card never takes the lead', () => {
   const unlabelled = [
     card('paper', null, { type: 'paper', first_seen: '2026-12-05T09:00:00Z' }),
     card('post', null, { first_seen: '2026-12-05T05:00:00Z' }),
   ];
   assert.deepEqual(ids(readerOrder(unlabelled)), ['post', 'paper']);
-  const mixed = [card('paper', ['new', 'core', 0.9], { type: 'paper' }), card('noise', ['noise', 'core', 0.5]), ...unlabelled.slice(1)];
-  assert.deepEqual(ids(readerOrder(mixed)), ['paper', 'post', 'noise'], 'a noise or unlabelled card does not take the lead from a seated paper');
+  const seatedPaper = card('paper', ['new', 'core', 0.9], { type: 'paper' });
+  const rejects = [card('noise', ['noise', 'core', 0.5]), card('weak', ['proven', 'core', 0.8], { judge_score: 0.4 })];
+  assert.deepEqual(ids(readerOrder([seatedPaper, ...rejects])), ['paper', 'weak', 'noise'], 'with only held and noise cards beside it, the paper leads');
+  assert.deepEqual(
+    ids(readerOrder([seatedPaper, ...rejects, unlabelled[1]])),
+    ['post', 'paper', 'weak', 'noise'],
+    'when every seated card is a paper, an unlabelled story in the twelve leads'
+  );
+  assert.deepEqual(
+    ids(readerOrder([seatedPaper, ...rejects, unlabelled[1]], { size: 1 })),
+    ['paper', 'weak', 'noise', 'post'],
+    'an unlabelled story outside the twelve does not'
+  );
 });
 
 test('cards of one run are newest published first, so a batch of papers does not lead it', () => {

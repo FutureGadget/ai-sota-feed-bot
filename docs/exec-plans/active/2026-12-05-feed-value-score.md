@@ -325,7 +325,8 @@ order deleted.
   the run-pool fallback. It has no per-source cap, no role cap, no over-cap
   fold flag and no reader tuning. The lead is never a paper or a video: the
   best-placed card of the lead's group (seated, ranked or unlabelled) that is
-  neither moves to the front. Among cards of one run, the one published last
+  neither moves to the front, or an unlabelled story inside the twelve when
+  every seated card is a paper or a video. Among cards of one run, the one published last
   comes first, so a run's batch of arXiv papers does not lead it.
 - **Admission.** A non-release card's utility is its `reader_score`; an
   unlabelled card's is 0 until labels reach it; a release's is its tier

@@ -261,7 +261,9 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   in utility order, newest admission first on ties. The Brief lens is served
   in the reader order (`lib/reader-order.js`): twelve composed seats by
   `reader_score`, then every other labelled card by score, then the
-  unlabelled cards newest first. It has no source or role cap, and its lead
+  unlabelled cards newest first. While fewer than twelve cards hold a seat,
+  the newest unlabelled cards take the free places of the twelve first. It
+  has no source or role cap, and its lead
   is never a paper or a video. The other lenses take the display caps. `Last 3d/7d/30d`,
   explicit dates, and the missing-ledger fallback read the accumulated run
   pool; the calendar ranges are capped on every lens, and their Brief lens
