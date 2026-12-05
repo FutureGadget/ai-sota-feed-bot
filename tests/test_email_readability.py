@@ -21,6 +21,8 @@ WEEKLY_ID = "2026-W49"
 HEX = re.compile(r"(?<![&\w])#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b")
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐✅]")
 PREHEADER = re.compile(r'<div style="display:none.*?</div>', re.S)
+# Everything that renders an email. Colours come only from config/email_theme.json.
+EMAIL_SOURCES = (*sorted((ROOT / "publish").glob("*.py")), ROOT / "api" / "subscribe.js")
 
 
 def contrast(a: str, b: str) -> float:
@@ -66,12 +68,9 @@ class EmailReadabilityTest(unittest.TestCase):
     def setUpClass(cls):
         cls.rendered = editions() + [("follow-en", "en", follow_alert())]
 
-    def test_the_theme_table_is_the_only_source_of_colour(self):
-        for path in (ROOT / "publish" / "publish_email.py", ROOT / "publish" / "publish_follows.py"):
-            source = path.read_text(encoding="utf-8")
-            theme = re.search(r"\nTHEME = \{\n.*?\n\}\n", source, re.S)
-            outside = source.replace(theme.group(0), "") if theme else source
-            self.assertEqual(HEX.findall(outside), [], path.name)
+    def test_the_theme_file_is_the_only_source_of_colour(self):
+        for path in EMAIL_SOURCES:
+            self.assertEqual(HEX.findall(path.read_text(encoding="utf-8")), [], path.relative_to(ROOT))
         allowed = {light for light, _ in email.THEME.values()} | {dark for _, dark in email.THEME.values()}
         for name, _, body in self.rendered:
             self.assertLessEqual({h.lower() for h in HEX.findall(body)}, allowed, name)
@@ -248,22 +247,11 @@ class FollowAlertThemeTest(unittest.TestCase):
 
 
 class WelcomeEmailThemeTest(unittest.TestCase):
-    """api/subscribe.js sends the welcome email from the Worker, so it cannot
-    import the Python theme; these keep its copy equal."""
+    """api/subscribe.js imports config/email_theme.json; the source-scan test
+    above keeps it from defining a colour of its own, and
+    tests/test_email_theme.mjs checks the colours it renders."""
 
     SOURCE = (Path(__file__).resolve().parents[1] / "api" / "subscribe.js").read_text(encoding="utf-8")
-
-    def test_welcome_palette_equals_the_digest_theme(self) -> None:
-        block = re.search(r"const WELCOME_THEME = \{(.*?)\};", self.SOURCE, re.S).group(1)
-        roles = {m.group(1): (m.group(2), m.group(3))
-                 for m in re.finditer(r"(\w+): \['(#[0-9a-f]{6})', '(#[0-9a-f]{6})'\]", block)}
-        self.assertGreaterEqual(len(roles), 6)
-        for role, pair in roles.items():
-            self.assertEqual(pair, email.THEME[role], f"welcome email {role} drifted from THEME")
-
-    def test_welcome_email_takes_every_colour_from_its_theme(self) -> None:
-        rest = re.sub(r"const WELCOME_THEME = \{.*?\};", "", self.SOURCE, flags=re.S)
-        self.assertEqual(re.findall(r"#[0-9a-fA-F]{6}\b", rest), [])
 
     def test_welcome_email_has_no_uppercase_or_tracked_labels(self) -> None:
         self.assertNotIn("text-transform", self.SOURCE)

@@ -19,6 +19,7 @@ import { readerIdFor } from '../lib/reader-id.js';
 import { DEFAULT_LOCALE, LOCALES, getLocale, localePath, parseLocale } from '../lib/locales.js';
 import { contactPlan, deliverable } from '../lib/email-editions.js';
 import { EMAIL_COPY } from '../lib/email-copy.js';
+import THEME from '../config/email_theme.json' with { type: 'json' };
 
 export { readerIdFor };
 
@@ -92,19 +93,8 @@ export async function switchEdition(apiKey, email, targetSegment, otherSegments)
 // button to the latest brief. Sent once, only when the contact was just
 // created, and best-effort: a failure never fails the signup. Needs EMAIL_FROM.
 const WELCOME_FONTS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-// The digest's palette (publish/publish_email.py THEME, light then dark);
-// tests/test_email_readability.py keeps the two in step.
-const WELCOME_THEME = {
-  bg: ['#ffffff', '#0d0e10'],
-  wash: ['#f4f4f5', '#1c1d21'],
-  border: ['#e4e4e7', '#2c2e33'],
-  text: ['#18181b', '#ededef'],
-  body: ['#3f3f46', '#d4d4d8'],
-  muted: ['#62626b', '#9898a2'],
-  accent: ['#d0262d', '#ff6369'],
-};
-const INK = Object.fromEntries(Object.entries(WELCOME_THEME).map(([role, [light]]) => [role, light]));
-const DARK = Object.fromEntries(Object.entries(WELCOME_THEME).map(([role, [, dark]]) => [role, dark]));
+const INK = Object.fromEntries(Object.entries(THEME.colors).map(([role, [light]]) => [role, light]));
+const DARK = Object.fromEntries(Object.entries(THEME.colors).map(([role, [, dark]]) => [role, dark]));
 const WELCOME_DARK_CSS =
   ':root{color-scheme:light dark;supported-color-schemes:light dark}' +
   '@media (prefers-color-scheme: dark){' +

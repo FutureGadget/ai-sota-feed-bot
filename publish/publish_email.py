@@ -628,22 +628,13 @@ def share_html(cfg: dict, page_url: str, title: str, locale: str = "en") -> str:
     )
 
 
-# The site's Precision palette (web/site-chrome.css) as (light, dark) per role:
-# the only colours either publisher writes. Light values go inline on every
-# element, so a client that strips <style> still gets the whole light design;
-# dark values reach clients that honour prefers-color-scheme through the
-# classes ``add_dark_classes`` adds. Every text role measures at least 4.5:1 on
-# bg and on wash in both schemes; "line" only draws control outlines.
-THEME = {
-    "bg": ("#ffffff", "#0d0e10"),
-    "wash": ("#f4f4f5", "#1c1d21"),
-    "border": ("#e4e4e7", "#2c2e33"),
-    "line": ("#c9c9cf", "#4a4d54"),
-    "text": ("#18181b", "#ededef"),
-    "body": ("#3f3f46", "#d4d4d8"),
-    "muted": ("#62626b", "#9898a2"),
-    "accent": ("#d0262d", "#ff6369"),
-}
+# Colour roles as (light, dark) and the type scale: config/email_theme.json.
+# Light values go inline on every element, so a client that strips <style>
+# still gets the whole light design; dark values reach the rest through the
+# classes ``add_dark_classes`` adds.
+_THEME_FILE = json.loads((ROOT / "config" / "email_theme.json").read_text(encoding="utf-8"))
+THEME = {role: tuple(pair) for role, pair in _THEME_FILE["colors"].items()}
+TYPE = _THEME_FILE["type"]
 INK = {role: light for role, (light, _) in THEME.items()}
 _ROLE_OF = {light: role for role, light in INK.items()}
 _DARK_PROPERTY = {"c": "color", "bg": "background", "bd": "border-color"}
@@ -682,11 +673,6 @@ def add_dark_classes(body: str) -> str:
         return f'<{tag}{before} style="{style}" class="{" ".join(dict.fromkeys(classes))}"{after}>'
 
     return _STYLED_TAG.sub(repl, body)
-
-
-# Type scale in px, the same in every language. Only line heights, wrapping and
-# the brief length change per language (config/locales.json ``email``).
-TYPE = {"title": 24, "section": 20, "item": 18, "headline": 17, "body": 16, "meta": 14, "kicker": 13}
 
 
 @functools.lru_cache(maxsize=None)
