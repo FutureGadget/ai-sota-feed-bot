@@ -37,13 +37,16 @@ try:
     import deck_select
     import editorial
     import judged_pool
+    import reader_rank
     import story_store
     from content_fetch import strip_leading_code
     from sources_config import OPINION_TYPE, is_opinion
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"deck_select", "editorial", "judged_pool", "story_store", "content_fetch", "sources_config"}:
+    if exc.name not in {
+        "deck_select", "editorial", "judged_pool", "reader_rank", "story_store", "content_fetch", "sources_config",
+    }:
         raise
-    from pipeline import deck_select, editorial, judged_pool, story_store
+    from pipeline import deck_select, editorial, judged_pool, reader_rank, story_store
     from pipeline.content_fetch import strip_leading_code
     from pipeline.sources_config import OPINION_TYPE, is_opinion
 
@@ -411,6 +414,49 @@ def first_sightings(
     return seen
 
 
+def _first_sighting(sightings: dict[str, str], sid: str, url: Any) -> datetime | None:
+    """The pool's earliest sighting of a story or of its article, from ``first_sightings``."""
+    stamps = [stamp for stamp in (sightings.get(sid), sightings.get(f"url:{normalize_url(url)}")) if stamp]
+    return parse_ts(min(stamps)) if stamps else None
+
+
+def stamp_reader_fields(
+    cards: dict[str, dict[str, Any]],
+    pool_rows: dict[str, dict[str, Any]],
+    sightings: dict[str, str],
+) -> int:
+    """Give each card that has none its article's reader labels and the score. Returns cards stamped.
+
+    A card is scored once, with the lag from ``published`` to the pool's first
+    sighting of the story, so its place in the reader order does not move
+    while it is live. A card whose pool row has no usable labels is left
+    exactly as it is.
+    """
+    todo = [
+        (sid, item, pool_rows.get(normalize_url(item.get("url"))) or {})
+        for sid, item in cards.items()
+        if isinstance(item, dict) and not isinstance(item.get("reader"), dict)
+    ]
+    todo = [(sid, item, row) for sid, item, row in todo if isinstance(row.get("reader"), dict)]
+    if not todo:
+        return 0
+    try:
+        cfg = reader_rank.load_config()
+    except Exception:
+        return 0
+    stamped = 0
+    for sid, item, row in todo:
+        labels = reader_rank.clean_labels(row["reader"], cfg)
+        if labels is None:
+            continue
+        seen = _first_sighting(sightings, sid, item.get("url")) or parse_ts(item.get("admitted_at"))
+        published = parse_ts(item.get("published"))
+        lag_hours = (seen - published).total_seconds() / 3600 if seen and published else None
+        item.update(reader_rank.card_fields(labels, item.get("judge_score"), cfg, lag_hours))
+        stamped += 1
+    return stamped
+
+
 def _source_role(row: dict[str, Any], editorial_cfg: dict[str, Any]) -> str:
     role = str(row.get("source_role") or "").strip()
     if role:
@@ -725,12 +771,7 @@ def _admit(
         # freshness window allows (up to ten days), longer than the ledgers
         # the prior_story guard can read, so the bound is on the pool's own
         # first sighting of the story or of its article.
-        origins = [
-            stamp
-            for stamp in (sightings.get(sid), sightings.get(f"url:{normalize_url(row.get('url'))}"))
-            if stamp
-        ]
-        origin = parse_ts(min(origins)) if origins else None
+        origin = _first_sighting(sightings, sid, row.get("url"))
         if max_wait > 0 and origin is not None and admitted_time - origin >= timedelta(hours=max_wait):
             diag["stale_story"] += 1
             continue
@@ -827,6 +868,9 @@ def admit_run(
         admission_time_mode=admission_time_mode,
         sightings=sightings,
     )
+    # After the refresh above, so a card judged late is scored with its judge score.
+    updated += stamp_reader_fields(existing, pool_rows, sightings)
+    stamp_reader_fields(new_items, pool_rows, sightings)
     return {**existing, **new_items}, new_items, admit_diag, updated
 
 

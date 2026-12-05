@@ -1,0 +1,171 @@
+"""Reader-question ranking: the labels, the score, and the numbers the feed API composes with."""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+
+import reader_rank  # noqa: E402
+
+TRIAL = json.loads((ROOT / "tests" / "fixtures" / "reader_rank_trial.json").read_text(encoding="utf-8"))
+CFG = reader_rank.load_config()
+LABELS = {"job": "proven", "distance": "core", "measured": 0.8, "actionable": 0.4}
+GRACE = {"changed": 48, "new": 96, "proven": 168, "noise": 48}
+HALF_LIFE = {"changed": 24, "new": 72, "proven": 168, "noise": 24}
+
+
+class ScoreTest(unittest.TestCase):
+    def test_the_formula_reproduces_every_score_of_the_jev_trial_to_three_decimals(self):
+        self.assertEqual(len(TRIAL["cards"]), 71)
+        for c in TRIAL["cards"]:
+            with self.subTest(served=c["served"]):
+                score = reader_rank.reader_score(c["reader"], c["judge_score"], CFG, c["lag_hours"])
+                self.assertAlmostEqual(score, c["trial_score"], delta=0.00051)
+                stamped = reader_rank.card_fields(c["reader"], c["judge_score"], CFG, c["lag_hours"])
+                self.assertAlmostEqual(stamped["reader_score"], c["trial_score"], delta=0.00056)
+
+    def test_the_score_multiplies_the_two_weights_the_two_probability_terms_and_the_judge_term(self):
+        labels = {"job": "new", "distance": "adjacent", "measured": 0.2, "actionable": 0.6}
+        want = 0.6 * 0.55 * (0.5 + 0.5 * 0.2) * (0.5 + 0.5 * 0.6) * (0.5 + 0.5 * 0.8)
+        self.assertAlmostEqual(reader_rank.reader_score(labels, 0.8, CFG), want)
+
+    def test_a_change_is_not_scored_on_measurements(self):
+        low = {**LABELS, "job": "changed", "measured": 0.0}
+        high = {**LABELS, "job": "changed", "measured": 1.0}
+        self.assertEqual(reader_rank.reader_score(low, 0.9, CFG), reader_rank.reader_score(high, 0.9, CFG))
+        self.assertAlmostEqual(reader_rank.reader_score(low, 0.9, CFG), 1.0 * 1.0 * (0.5 + 0.5 * 0.4) * (0.5 + 0.5 * 0.9))
+
+    def test_an_unjudged_card_scores_as_judge_one_half(self):
+        self.assertEqual(reader_rank.reader_score(LABELS, None, CFG), reader_rank.reader_score(LABELS, 0.5, CFG))
+
+    def test_a_card_carries_its_labels_the_rubric_version_and_a_rounded_score(self):
+        fields = reader_rank.card_fields(LABELS, 0.98, CFG, lag_hours=30.0)
+        self.assertEqual(fields["reader"], {**LABELS, "rubric": CFG["version"]})
+        self.assertEqual(fields["reader_score"], round(0.9 * 1.0 * 0.9 * 0.7 * 0.99, 4))
+        self.assertEqual(set(fields), {"reader", "reader_score"})
+
+
+class StaleTest(unittest.TestCase):
+    def test_no_penalty_below_and_at_the_grace_of_each_job(self):
+        for job, grace in GRACE.items():
+            with self.subTest(job=job):
+                self.assertEqual(reader_rank.stale_factor(job, grace - 1, CFG), 1.0)
+                self.assertEqual(reader_rank.stale_factor(job, grace, CFG), 1.0)
+
+    def test_one_half_life_past_the_grace_halves_the_score_of_each_job(self):
+        for job, grace in GRACE.items():
+            with self.subTest(job=job):
+                self.assertAlmostEqual(reader_rank.stale_factor(job, grace + HALF_LIFE[job], CFG), 0.5)
+                self.assertAlmostEqual(reader_rank.stale_factor(job, grace + HALF_LIFE[job] / 2, CFG), 0.5 ** 0.5)
+
+    def test_the_factor_stops_at_the_floor(self):
+        for job, grace in GRACE.items():
+            with self.subTest(job=job):
+                self.assertEqual(reader_rank.stale_factor(job, grace + 2 * HALF_LIFE[job], CFG), 0.25)
+                self.assertEqual(reader_rank.stale_factor(job, grace + 40 * HALF_LIFE[job], CFG), 0.25)
+
+    def test_a_card_with_no_publish_time_or_published_after_its_sighting_is_not_stale(self):
+        self.assertEqual(reader_rank.stale_factor("changed", None, CFG), 1.0)
+        self.assertEqual(reader_rank.stale_factor("changed", -5.0, CFG), 1.0)
+
+    def test_a_stale_card_scores_lower_and_says_by_how_much(self):
+        labels = {**LABELS, "job": "changed"}
+        fresh = reader_rank.card_fields(labels, 0.9, CFG, lag_hours=47.0)
+        stale = reader_rank.card_fields(labels, 0.9, CFG, lag_hours=72.0)
+        self.assertNotIn("stale", fresh["reader"])
+        self.assertEqual(stale["reader"]["stale"], 0.5)
+        self.assertAlmostEqual(stale["reader_score"], fresh["reader_score"] / 2, places=3)
+
+    def test_no_card_of_the_trial_is_past_its_grace(self):
+        for c in TRIAL["cards"]:
+            with self.subTest(served=c["served"]):
+                self.assertEqual(reader_rank.stale_factor(c["reader"]["job"], c["lag_hours"], CFG), 1.0)
+
+
+class LabelsTest(unittest.TestCase):
+    def test_the_judge_is_asked_two_choice_and_two_yes_no_questions(self):
+        questions = reader_rank.judge_questions(CFG)
+        self.assertEqual(
+            {name: q["type"] for name, q in questions.items()},
+            {"reader_job": "choice", "reader_distance": "choice", "reader_measured": "noul", "reader_actionable": "noul"},
+        )
+        self.assertEqual(list(questions["reader_job"]["criteria"]), ["changed", "proven", "new", "noise"])
+        self.assertEqual(list(questions["reader_distance"]["criteria"]), ["core", "adjacent", "far"])
+        self.assertNotIn("criteria", questions["reader_measured"])
+
+    def test_the_reader_sentence_opens_the_questions_that_name_the_reader(self):
+        questions = reader_rank.judge_questions(CFG)
+        reader = "The reader is an engineer who uses AI agent tools every day"
+        for name in ("reader_job", "reader_distance", "reader_actionable"):
+            self.assertTrue(questions[name]["instructions"].startswith(reader), name)
+        self.assertTrue(questions["reader_measured"]["instructions"].startswith("Does the item report measured results"))
+
+    def test_the_judges_answers_become_the_four_labels(self):
+        signals = {"reader_measured": 0.96, "reader_actionable": 0.412345, "keep": 0.9}
+        choices = {"reader_job": {"choice": "Changed", "confidence": 0.9}, "reader_distance": {"choice": "adjacent"}}
+        self.assertEqual(
+            reader_rank.labels_from_answers(signals, choices, CFG),
+            {"job": "changed", "distance": "adjacent", "measured": 0.96, "actionable": 0.4123},
+        )
+
+    def test_a_missing_or_out_of_range_answer_rejects_the_whole_set(self):
+        good = {"job": "new", "distance": "core", "measured": 0.5, "actionable": 0.5}
+        for bad in (
+            {**good, "job": "launched"},
+            {**good, "distance": None},
+            {**good, "measured": 1.2},
+            {**good, "actionable": "0.4"},
+            {**good, "actionable": True},
+            {**good, "measured": float("nan")},
+            {k: v for k, v in good.items() if k != "actionable"},
+            "changed",
+            None,
+        ):
+            with self.subTest(bad=bad):
+                self.assertIsNone(reader_rank.clean_labels(bad, CFG))
+        self.assertIsNone(reader_rank.labels_from_answers({"reader_measured": 0.5}, {}, CFG))
+
+    def test_keys_that_are_not_labels_are_dropped(self):
+        self.assertEqual(reader_rank.clean_labels({**LABELS, "rubric": "reader-v0", "stale": 0.5}, CFG), LABELS)
+
+    def test_a_config_missing_a_weight_or_a_score_term_does_not_load(self):
+        no_weight = copy.deepcopy(CFG)
+        del no_weight["labels"]["distance"]["values"]["far"]["weight"]
+        no_term = copy.deepcopy(CFG)
+        del no_term["score"]["actionable"]
+        no_half_life = copy.deepcopy(CFG)
+        del no_half_life["score"]["stale"]["half_life_hours"]
+        for broken in (no_weight, no_term, no_half_life):
+            with self.assertRaises(ValueError):
+                reader_rank.validate_config(broken)
+
+
+class SharedConfigTest(unittest.TestCase):
+    def test_the_api_gets_the_rubric_version_and_the_composition_numbers(self):
+        self.assertEqual(reader_rank.shared_config(CFG), {
+            "rubric": "reader-v1",
+            "composition": {
+                "size": 12,
+                "changed_seats": 3,
+                "new_seats": 4,
+                "account_seats": 1,
+                "extra_new_decay": 0.7,
+                "extra_new_floor": 0.3,
+                "judge_floor": 0.6,
+            },
+        })
+
+    def test_a_config_missing_a_composition_number_does_not_load(self):
+        broken = copy.deepcopy(CFG)
+        del broken["composition"]["account_seats"]
+        with self.assertRaises(ValueError):
+            reader_rank.validate_config(broken)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -8,6 +8,19 @@
 - **Rationale:** The reader order starts from the finished served list, so duplicate-story collapse holds and no card is lost. Only the composed 12 ignore caps, fold and top-band rules; after them a card keeps its served fold flag, so the home page folds where it always does. With no labelled card the reader order equals the served order, so the page and the preview are safe to ship before the labels. One event per tap with both id lists records exactly what was compared.
 - **Impact:** New `lib/reader-order.js`, `web/reader-order.html`, the `/reader-order` Worker route and the `ai_feed_brief_order_choice_v1` key (not transferred). `api/feed.js` gains the parameter; its default output was checked byte-identical on the committed ledgers. Home page events from the preview carry `brief_order`; `pipeline/auto_tune.py sync-ctr` does not filter them yet, which is harmless while `ctr_enabled` is false.
 - **Rollback:** Revert the PR and run `python3 pipeline/render_home.py`. No data or config changes.
+
+## 2026-12-05 (Reader labels from Jev: a shadow ranking of the Brief by what one reader would ask)
+
+- **Decision:** After the gate, Jev answers four reader questions about every item the gate scored: `reader_job` (choice: changed, proven, new, noise), `reader_distance` (choice: core, adjacent, far), `reader_measured` and `reader_actionable` (noul). The reader is an engineer who uses AI agent tools every day or builds them. The answers travel on the item as `reader`, reach the judged pool, and the Brief ledger stamps `reader` and a deterministic `reader_score` on each card once. `reader_score = JOB * DISTANCE * M * A * J * STALE`, with the weights in `config/reader_rank.yaml`. The pipeline stops at the score. The feed API composes the alternative order from it (`lib/reader-order.js`, a second PR) and reads the rule's numbers from `reader_rank.composition` in `data/processed/editorial.json`: 12 cards, 3 seats for changed stories, 4 for new stories close to the reader's work, 1 per X account, judge floor 0.6. This is a shadow. The served order, admission, the gates and the quotas do not read any of it. Contract: `docs/product-specs/live-feed.md`, "Reader labels". Plan: phase 10 of `docs/exec-plans/active/2026-12-05-feed-value-score.md`.
+- **Context / Problem:** Three terms added to the Brief's utility could not be told from noise the same day, and the owner declined to grade a packet of past stories. The owner then asked for a ranking from one reader's point of view, was shown that day's live Brief ordered that way beside the served order, and approved a same-day side-by-side. On that day the served top 12 shared 4 stories with the owner's own 12.
+- **Options considered:** (1) A Claude Sonnet call per Brief card through `translator.request_json`, the first plan. In the first trial Sonnet labels shared 8 of the owner's 12 and Haiku labels 6, from the title and one-line summary alone. The owner asked for Jev instead before it was built. (2) More keys on the Haiku summary call. Rejected with (1): Haiku and Sonnet agreed on all four labels for only 21 of 71 cards. (3) Jev with all four labels as choice questions. Measured and rejected: Jev answered "apply" for 49 of 59 cards and "numbers" for 35, and the top 12 shared 7 of the owner's 12 while holding 3 of the six served stories the owner would drop. A second run that also covered the X posts shared 8 and held 2, then 7 and 2 after one rewording. (4) A plain decay by publish age instead of the stale-on-arrival factor. Rejected on the same day's data, below. (5) The composition rule in Python as well as in the API, so offline tooling could build the order. Written and removed: the rule gained an account seat and a soft limit for new stories the same day, and two copies would drift. Tooling that needs the order calls the feed handler through Node.
+- **Rationale:** Jev already reads up to 2,500 characters of every Stage A candidate each run, so the labels cost one more request per new item and no new provider, key or spend ledger. Asked `job` and `distance` as choices and the other two as yes or no questions, live Jev gave a top 12 that shares 8 of the owner's 12 and holds none of the six stories the owner would drop, under the trial's composition rule (3 changed, 3 new, then proven). Two runs gave the same job for 71 of 71 cards, the same distance for 69, probabilities within 0.07 and the same 12 stories. A rerun through the production request path (`scripts/reader_label_trial.py`, results in `data/quality/reader_trial/2026-12-05/`) gave 8 and none in both rounds under the same rule, the same job as the first run for 71 of 71 cards and the same distance for 70. The API reported $0.0041 for 71 cards. The reader request is separate from the gate's request and has its own store, so the gate's score, signals, category, cache keys and `judgments.json` entries are the same with the pass on or off (`GateUnchangedTest`). The request has no rubric overlay: in the first trial `rubric_config` swapped in the opinion rubric and 12 X posts got no reader answers.
+- **Stale on arrival:** `STALE` is 1.0 while the hours from `published` to the feed's first sighting are within the job's grace (changed 48, new 96, proven 168, noise 48), then `max(0.25, 0.5 ** ((lag - grace) / half_life))` with half-lives of 24, 72, 168 and 24 hours. In the 2026-12-05 Brief, publish ages ran from 7 to 63 hours and 27 of 71 cards reached the feed more than a day after publication (arXiv 36 to 46 hours late, X posts up to 60). A plain 24-hour half-life on changed stories moved the Gemini API change from 1st to 7th and Qwen4 on vLLM from 5th to 12th, penalising the day's most useful stories for the feed's own ingestion delay. The grace period keeps a change from yesterday at the top and still demotes a weeks-old post that arrives as if it were news. The lag ends at the first sighting, so a card's score is fixed once and the reader order does not move during the day. No card of the trial day is past its grace.
+- **Impact:** New `config/reader_rank.yaml`, `pipeline/reader_rank.py`, `pipeline/reader_labels.py`, `scripts/reader_label_trial.py`, and `reader_labels` in `config/judge.yaml`. `judged_pool` rows gain `reader`. Brief ledger cards gain `reader` and `reader_score`, which `/api/feed` passes through. `data/processed/editorial.json` gains `reader_rank`. `data/processed/reader_labels.json` is a new committed store. The decks do not see the labels: `classified.json` and the deck bundles are unchanged, and the pool rows carry them if a deck needs them later. The pass adds 350 to 630 Jev requests a day (the gate's own new judgments) and 2 to 4 cents. Replaying the 15 retained pool days gives byte-identical ledgers before and after this change, and with stand-in labels on every judged row the real feed handler serves the same order at 44 of 44 times checked.
+- **Known weak spot:** `actionable` is compressed (10th to 90th percentile 0.13 to 0.64) and sometimes odd, so it separates cards less than `job` and `distance` do. One day's agreement with one reader is why the shadow exists. It is not evidence that the reader order is better.
+- **What decides:** the served order changes only after the owner prefers the reader order on the side-by-side page over several days. That is a separate change with its own entry.
+- **Rollback:** Set `reader_labels.enabled: false` in `config/judge.yaml` to stop the requests. Cards keep the labels they have and new cards get none. Reverting the PR removes the fields from new cards. Delete `data/processed/reader_labels.json` after a revert.
+
 ## 2026-12-05 (Reader clicks leave the ranking; three value-score terms were measured and none is adopted)
 
 - **Decision:** The click-rate part of source tuning is turned off until the client logs item-level impressions. The Brief's utility stays as it is. Three candidate terms for it were measured the same day and none is adopted: importance (independent publishers, first-party launch, Hacker News points), a relative-quality strength from setwise LLM comparison, and a per-source prior learned from recap keeps. A ranking change needs an independent label to pass a gate fixed in advance. The first attempt at one, a packet of 84 past stories for the owner to grade, was withdrawn the same day: it is too much work, and a story's importance is tied to the day it appeared, so a later grade measures hindsight. A label has to be given at reading time. Plan, gates and numbers: `docs/exec-plans/active/2026-12-05-feed-value-score.md`.
@@ -1146,7 +1159,6 @@
 - **Impact:** New product spec `docs/product-specs/multilingual-local-translation.md` and product-spec index entry. No runtime behavior, API, data artifact, ranking, workflow, or deployment change yet.
 - **Rollback:** Remove the spec/index entry or supersede it with a new decision. Future implementation rollback remains a static asset removal because no server-side translated state is introduced.
 
-
 ## 2026-07-08 (Dual-emit PostHog pageviews for Web Analytics and legacy insights)
 - **Decision:** Keep `capture_pageview: 'history_change'` in `web/posthog-client.js` so PostHog Web Analytics receives the standard `$pageview`, and restore a guarded custom `page_view` capture after `identify()` for existing dashboards and insights. Bump the shared wrapper asset version to `20260708-dual-pageview`.
 - **Context / Problem:** The 2026-07-03 switch from the custom `page_view` event to `$pageview` fixed PostHog Web Analytics, but any saved insight still charting `page_view` went to zero after the cached wrapper rolled forward. The July 8 report showed exactly that failure mode: the `page_view` trend dropped to 0 even though the new standard event was the intended replacement.
@@ -1251,7 +1263,6 @@
 - **Impact:** No code-level changes to `publish_email.py` or `run_full.sh`. The `workflow_dispatch` input for email digest passes `{"inputs":{"kind":"daily|weekly"}}` so mode selection bypasses the old cron-expression sniffing. All three cron-job.org jobs reuse the same GitHub PAT.
 - **Rollback:** Re-add `schedule:` blocks to the workflow files (the `workflow_dispatch` trigger coexists safely).
 
-
 ## 2026-06-25 (Make daily email category headers unmistakable)
 - **Decision:** Render daily email recap category headers as explicit table-based email sections with a `Theme N · X items` label, category name, and category summary, instead of a small bare heading. Add regression coverage for both the HTML body and the plain-text alternative.
 - **Context / Problem:** The daily email already rendered the same recap categories as `/daily`, but the category boundary was only a small inline-styled heading close in size to article titles. In email clients, that can read as missing compared with the stronger category headers on the web page.
@@ -1272,7 +1283,6 @@
 - **Rationale:** The old JSON file was a historical artifact from an automated bot run and is no longer part of any active storyline index. Deleting it prevents it from hijacking story SID mappings during the static build, restoring proper links on all related story detail pages.
 - **Impact:** Deleted `data/storylines/claude-fable-2026-06-09.json` and `web/storyline/claude-fable-2026-06-09.html`. Re-rendered static pages, which automatically updated the breadcrumbs and "Continues in" links of 8 Fable-related story pages (e.g., `web/story/d55ae15e9c8bf350.html`) to link to `/storyline/claude-fable` instead of the broken duplicate. Committed and pushed the changes to `main`.
 - **Rollback:** Restore the deleted files from git history and re-run the static page renderer.
-
 
 ## 2026-06-24 (Email digest cron runs after recap routines)
 - **Decision:** Move the scheduled email digest sends in `.github/workflows/email-digest.yml` so they run after the agent recap routines they depend on: daily email from `30 22 * * *` (07:30 KST) to `30 1 * * *` (10:30 KST), and weekly email from `0 23 * * 5` (08:00 KST Saturday) to `30 5 * * 6` (14:30 KST Saturday). The workflow's cron-to-kind mapping now treats `30 5 * * 6` as the weekly send.
@@ -2998,7 +3008,6 @@ unchanged. Generated pages pick it up on the next render.
 Rollback: revert the `web/site-chrome.css` inline block, the `.subscribe-cta`
 rules in `render_static_pages.py`, and the copy string.
 
-
 ## 2026-09-29 - Add the claude.dev blog as a frontier_official source
 
 Decision: Add `claude_dev_blog` (`type: rss`, `https://claude.dev/rss.xml`),
@@ -3018,7 +3027,6 @@ Impact: One new source in `config/sources.yaml`, one slot entry and one
 older ones fall to the `frontier_official` freshness window.
 
 Rollback: Remove `claude_dev_blog` from `sources.yaml` and `ranking.yaml`.
-
 
 ## 2026-10-04 - Meter static-page translation and lower the feed cap
 
@@ -3042,7 +3050,6 @@ mode earlier in the month (Sept usage was 313K).
 Rollback: Set `GOOGLE_TRANSLATE_MONTHLY_CHAR_CAP=500000` and a large
 `GOOGLE_TRANSLATE_STATIC_MONTHLY_CHAR_CAP`, and revert the workflow `if:` lines.
 
-
 ## 2026-10-04 - Fail-closed translation spend guard (reserve before send)
 
 Decision: Add `pipeline/translation_guard.py`, installed by the two entry points
@@ -3064,7 +3071,6 @@ days. A guard-stopped feed run reuses the existing `budget_paused` status.
 
 Rollback: `GOOGLE_TRANSLATE_GUARD=0`, or raise the two ceilings.
 
-
 ## 2026-10-04 - Send fewer billed characters per translation
 
 Decision: `translate_texts` skips strings with no Latin letters, sends duplicate
@@ -3081,7 +3087,6 @@ about 14% of spend and the API overlay uses it).
 Impact: Roughly 1-12% fewer characters on typical batches; no change to output.
 
 Rollback: Revert `prepare_payload` / `needs_translation` in `google_translate.py`.
-
 
 ## 2026-10-06 - Move Model Radar to the Artificial Analysis v2 Free endpoint; fail loudly instead of freezing
 
@@ -3119,7 +3124,6 @@ Free quota of 100 per 24 hours. Restoring benchmark scores requires a Pro key,
 Rollback: Revert the commit before 2026-11-04 to return to the legacy endpoint;
 after that date only the v2 endpoints work. Set `max_artifact_age_hours: 0` to
 disable the age check alone.
-
 
 ## 2026-10-13 - Title dedupe keeps the original publication as the card
 
@@ -3789,7 +3793,6 @@ content artifacts stay valid either way.
   `EMAIL_SEGMENT_ID_EN_US`; the signup choice hides itself and every send is
   the original one.
 
-
 ## 2026-11-20 - US-morning send stays off until a fourth Resend segment exists
 
 - **Decision:** Ship the delivery-time code with the US-morning edition turned
@@ -3893,7 +3896,6 @@ content artifacts stay valid either way.
 - **Rationale:** One delivery model for every language, no rollback path to
   keep working, and a segment slot freed on the free plan.
 
-
 ## 2026-12-03 - x-watch reads cut-off posts from their own page
 
 - **Decision:** The x-watch timeline snippet lists kept posts that X shows with
@@ -3908,7 +3910,6 @@ content artifacts stay valid either way.
 - **Impact:** Only `.agents/skills/x-watch/SKILL.md` changes; the file format
   and `x_watch.py` are unchanged (merge already replaces a post by URL).
 - **Rollback:** Revert the SKILL.md change; posts go back to timeline text.
-
 
 ## 2026-12-04 - Mechanical why lines are never translated
 

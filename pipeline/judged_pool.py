@@ -64,6 +64,7 @@ ITEM_FIELDS = (
     "judge_model",
     "judge_rubric_version",
     "judge_judged_at",
+    "reader",
     "prefilter_score",
     "source_tune",
     "release_tier",
