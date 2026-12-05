@@ -494,7 +494,7 @@ single source; the Korean edition reads the agent-written translation of it.
   translation when one is fresh, and stay in English otherwise. Nothing is
   translated at send time.
 - **Template.** Same layout as English with Korean labels, subject
-  (`AI 브리프 — {N}개 · 약 {mins}분 · {headline}` / the Korean weekly title),
+  (`{top} · {n}개, 약 {mins}분` / the Korean weekly title),
   and links to `/ko/daily/<date>`, `/ko/weekly/<week>`, `/ko/community/...`,
   `/ko/`. Story links stay on the English `/story/<sid>` permalink.
 - **Korean line breaking.** The Korean edition's outer container carries
