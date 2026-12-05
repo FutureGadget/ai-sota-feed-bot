@@ -17,7 +17,7 @@ values apply:
 - Scenes: 7-10, at most 12: cold open, lead, 3 deep, quick, close. The default `--max-scenes 12` applies. Scene 1 is
   the hook and states the through-line from the recap intro. End with a recap
   scene that names `llm-digest.com`.
-- Duration: 150-180 s.
+- Duration: 150-180 s. Lead scene floor: 45 s.
 - Voice: the run needs up to 12 requests, more than one model's 10 per day.
   The fallback chain covers it; expect two models to voice one video and
   report both.
