@@ -312,10 +312,20 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     non-fatal (no-ops without `POSTHOG_PROJECT_API_KEY`); uses `requests` and
     the project write key (`phc_…`), NOT the personal API key the read-side
     helpers use
+  - `brief_replay.py`, `brief_labels.py` - inputs of the offline Brief rank
+    scorecard. `brief_replay` rebuilds the ledgers for the retained pool days
+    under a `config/brief.yaml` variant (one `brief_ledger.admit_run` per
+    production run, never into `data/brief`) and gets the served order from
+    `api/feed.js` through `scripts/brief_order.mjs`. `brief_labels` holds the
+    labels (silver: stories a daily recap carried; gold: owner grades), their
+    join to Brief cards and the grading-packet sample. Used by
+    `scripts/feed_replay.py`
   - `feed_metrics.py` - pure replay metrics for the served Brief: admission
     coverage vs judge keeps, gate/quota reasons, role/source mix, publish-to-
     admission lag, top-10 Jaccard/rank displacement, and unexpected-eviction
-    detection. Used by `scripts/feed_replay.py`.
+    detection, plus the rank scorecard (recall of labeled stories in the top 5
+    and top 12, nDCG, the four ship gates, a seeded random-order noise band).
+    Used by `scripts/feed_replay.py`.
   - `source_health.py`, `source_alerts.py`, `ops_daily_summary.py`,
     `prune_runtime_data.py` — ops
   - `collect_models.py` - Model Release Radar data layer: joins LMArena
@@ -519,7 +529,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `build_site.py` (the deploy build: regenerates static pages and stages
   `public/`), `r2_sync.py` (publishes the API's data allowlist to R2),
   `build_served_data.mjs` (precomputes the expensive multi-file reads),
-  `feed_replay.py` (served-Brief stability/admission scorecard; runbook
+  `feed_replay.py` (served-Brief stability/admission scorecard; `rank`
+  replays the Brief under a config variant and scores its top 5 and top 12
+  against recap and owner labels, `compare` prints the four ship gates,
+  `packet` writes the owner's grading sample; runbook
   `docs/how-to/feed-replay.md`),
   `persist_static_i18n.py` (paid static-output checkpoint/recovery and offline
   publication; delta-merges the spend ledger with idempotent receipts in
@@ -637,7 +650,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   foundations), attaches the judge fields, filters known drops, and uses
   judge categories as the starting `category_hint`.
 - `data/quality/feed_benchmark/runs/` - generated `feed_replay.py` reports
-  (`report.json`, `report.md`); gitignored, never read at request time.
+  (`report.json`, `report.md`; a `rank-<name>/` run also holds its replayed
+  `ledger/`); gitignored, never read at request time.
 - `data/quality/benchmark/` — frozen 50-item Jev benchmark (`items.json`,
   `labels.md`, fetched `content_cache.json`, synthetic `fixture_scores.json`)
   and generated `runs/`; `data/quality/cache/` holds judge responses;

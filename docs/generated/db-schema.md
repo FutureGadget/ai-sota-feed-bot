@@ -160,8 +160,10 @@ available to each function.
   the `data/processed` window (45 days) instead, so the Brief scorecard can
   still replay a day the owner graded. Not read by any API or the static build.
 - `data/quality/deck_benchmark/labels/<deck>-<window>.json` — committed owner
-  grades for the deck selector benchmark, written by
-  `scripts/deck_replay.py --packet`: `deck`, `window`, `guide`, and `stories`
+  grades for the deck selector benchmark and the Brief rank scorecard, written
+  by `scripts/deck_replay.py --packet` and `scripts/feed_replay.py packet`
+  (same format; the Brief packet's `picked_by` is its sampling stratum:
+  variant/boundary/recap_outside/front): `deck`, `window`, `guide`, and `stories`
   keyed by `story_id` (`grade` 0/1/2 or null, `same_as`, `note`, `picked_by`
   published/selector/both, `title`, `url`, `source`, `judge_score`,
   `judge_category`, `summary`, `silver`). Reruns append and never change a
