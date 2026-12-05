@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
@@ -51,6 +52,15 @@ class MascotSurfaceTest(unittest.TestCase):
         self.assertIn("async function appear({ deferForScroll = true } = {})", self.source)
         self.assertIn("if (deferForScroll && now() - lastScrollT < 1500)", self.source)
         self.assertIn("appear({ deferForScroll: false });", self.source)
+
+    def test_both_themes_define_exactly_the_colors_the_character_uses(self) -> None:
+        start = self.source.index("function palette()")
+        body = self.source[start:self.source.index("return opts.colors", start)]
+        dark, light = (set(re.findall(r"(\w+): 0x", half)) for half in body.split("\n      : "))
+        scene = self.source[self.source.index("function buildBuddy()"):self.source.index("function wireLifecycleListeners()")]
+        used = set(re.findall(r"\bp\.(\w+)\)", scene))
+        self.assertEqual(dark, light)
+        self.assertEqual(used, light)
 
 
 if __name__ == "__main__":
