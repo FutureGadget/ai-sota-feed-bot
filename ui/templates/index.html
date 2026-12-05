@@ -4547,7 +4547,8 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}`, liveCueParts());
+      const orderNote = briefOrderState ? ` · ${t('meta.readerOrder')}` : '';
+      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}${orderNote}`, liveCueParts());
       setFeedStatus(countText);
       syncViewControls();
 

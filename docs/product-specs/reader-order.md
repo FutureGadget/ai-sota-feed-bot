@@ -43,13 +43,14 @@ Without `order=reader` the response is byte-identical to the response before thi
 `/reader-order` (`web/reader-order.html`) is unlinked, `noindex, nofollow`, and left out of the sitemap, `llms.txt` and the navigation. English only.
 
 - Above the columns: the time of the newest run, how many of the window's cards are labelled, and the window. With no labelled card, a notice says there is nothing to compare and the engineer's column waits. With fewer than 12 composed seats, a notice says the comparison is partial.
-- Two columns, stacked on a phone: "As served" (the first 12 cap-compliant stories, as on the home page) and "Engineer's order" (the first 12 of the reader order). Each row has the number, the title as a link and the source. An engineer row adds the reason built from the labels: the job in plain words ("Changed: a model, API or tool you can use", "Proven: someone ran it and reports what happened", "New: not yet proven by use"), then "with measured results" when `measured` is at least 0.7, then "close to agent work" for `core` or "infrastructure" for `adjacent`. Raw probabilities and `actionable` are never shown. The row also says where the story was served ("served 42, under the fold"). Stories in both lists are marked "In both".
+- Two columns, stacked on a phone: "As served" (the first 12 cap-compliant stories, as on the home page) and "Engineer's order" (the first 12 of the reader order). Each row has the number, the title as a link and the source. An engineer row adds the reason built from the labels: a tag for the job ("Changed", "Proven", "New"), then "measured results" when `measured` is at least 0.7, then "agent work" for `core` or "infrastructure" for `adjacent`. A legend above the columns says what the three tags mean, once. Raw probabilities and `actionable` are never shown. The row also says where the story was served ("served 42, under the fold"). Stories in both lists are marked "In both".
 - Below: "Which would you rather have read today?" with "As served", "Engineer's order" and "No real difference". A tap sends one `brief_order_preference` event and shows the choice; another tap changes it and sends another event. Today's choice is stored in `ai_feed_brief_order_choice_v1` (local date, choice, run id), so a reload shows it. The key is not transferred between browsers.
 - The footer links to `/?order=reader`.
 
 ## Home page preview
 
 `/?order=reader` renders the normal home page with the feed request carrying `order=reader`. The page keeps the parameter when it rewrites its URL. Every event the home page sends from that view carries `brief_order: "reader"`, including `click`, `brief_open`, `impression_batch` and `feed_view`. The default home page sends no such property.
+- The status line above the list ends with "engineer's order preview" (`meta.readerOrder`, in every language), so the view cannot be mistaken for the served Brief.
 
 ## Screenshots
 

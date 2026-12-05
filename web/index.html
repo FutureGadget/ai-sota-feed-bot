@@ -218,6 +218,7 @@
         "meta.hidden": "{n} hidden",
         "meta.newSince": "{n} new since your last visit",
         "meta.overflow": "{top} stories · {more} more from {range}",
+        "meta.readerOrder": "engineer's order preview",
         "meta.storiesMany": "{n} stories",
         "meta.storiesOf": "{n} of {total} stories",
         "meta.storiesOne": "{n} story",
@@ -5094,7 +5095,8 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}`, liveCueParts());
+      const orderNote = briefOrderState ? ` · ${t('meta.readerOrder')}` : '';
+      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}${orderNote}`, liveCueParts());
       setFeedStatus(countText);
       syncViewControls();
 

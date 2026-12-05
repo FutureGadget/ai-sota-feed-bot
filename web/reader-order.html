@@ -30,8 +30,11 @@
     .ro-title { display: block; color: var(--fg); font-weight: 600; line-height: calc(1.35 + var(--lead, 0)); text-decoration: none; overflow-wrap: break-word; }
     .ro-title:hover { text-decoration: underline; text-underline-offset: 3px; }
     .ro-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; margin-top: .3rem; font-size: .8125rem; color: var(--muted); }
-    .ro-reason { margin-top: .3rem; font-size: .875rem; color: var(--fg); }
+    .ro-reason { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-top: .35rem; font-size: .8125rem; color: var(--muted); }
     .ro-q { white-space: nowrap; }
+    .ro-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: .75rem 0 1.5rem; font-size: .8125rem; color: var(--muted); }
+    .ro-legend > span { display: inline-flex; align-items: center; gap: .4rem; }
+    .ro-job { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line-strong); border-radius: 4px; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); line-height: 1.5; }
     .ro-both { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); line-height: 1.5; }
     .ro-empty { padding: 1rem 0; border-top: 1px solid var(--border); }
     .ro-ask { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
@@ -77,6 +80,7 @@
   <ul class="ro-status" id="roStatus" aria-live="polite"><li>Loading the last 24 hours…</li></ul>
   <p class="ro-notice" id="roNotice" hidden></p>
 
+  <p class="ro-legend"><span><span class="ro-job">Changed</span> a model, API or tool you can use changed</span> <span><span class="ro-job">Proven</span> someone ran it and reports what happened</span> <span><span class="ro-job">New</span> not yet proven by use</span></p>
   <div class="ro-cols">
     <section class="ro-col" aria-labelledby="roServedHead">
       <h2 id="roServedHead">As served</h2>
@@ -125,12 +129,7 @@
     var CHOICE_KEY = 'ai_feed_brief_order_choice_v1';
     var COMPOSED = { changed: 1, new: 1, proven: 1, fill: 1 };
     var CHOICE_LABELS = { served: 'As served', reader: "Engineer's order", no_difference: 'No real difference' };
-    var JOB_WORDS = {
-      changed: 'Changed: a model, API or tool you can use',
-      proven: 'Proven: someone ran it and reports what happened',
-      new: 'New: not yet proven by use',
-      noise: 'Noise: nothing new for this reader',
-    };
+    var JOB_WORDS = { changed: 'Changed', proven: 'Proven', new: 'New', noise: 'Noise' };
     var MEASURED_AT = 0.7;
 
     function esc(v) {
@@ -153,18 +152,13 @@
       try { window.aiFeedPostHog && window.aiFeedPostHog.capture && window.aiFeedPostHog.capture(event, props); } catch (e) {}
     }
 
-    // A line never starts with the separator: it ends the segment before it,
-    // and the short qualifiers do not break inside.
     function reasonHtml(r) {
       if (!r || !r.job) return 'Not labelled yet';
-      var parts = [JOB_WORDS[r.job] || r.job];
-      if (Number(r.measured) >= MEASURED_AT) parts.push('with measured results');
-      if (r.distance === 'core') parts.push('close to agent work');
-      else if (r.distance === 'adjacent') parts.push('infrastructure');
-      return parts.map(function (p, i) {
-        var text = esc(p) + (i < parts.length - 1 ? ' \u00b7' : '');
-        return i ? '<span class="ro-q">' + text + '</span>' : text;
-      }).join(' ');
+      var parts = ['<span class="ro-job">' + esc(JOB_WORDS[r.job] || r.job) + '</span>'];
+      if (Number(r.measured) >= MEASURED_AT) parts.push('<span class="ro-q">measured results</span>');
+      if (r.distance === 'core') parts.push('<span class="ro-q">agent work</span>');
+      else if (r.distance === 'adjacent') parts.push('<span class="ro-q">infrastructure</span>');
+      return parts.join('');
     }
     function placement(it) {
       var folded = it.served_beyond_cap || it.served_rank > SIZE;

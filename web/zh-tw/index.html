@@ -218,6 +218,7 @@
         "meta.hidden": "{n} 則已隱藏",
         "meta.newSince": "上次造訪後新增 {n} 則",
         "meta.overflow": "{top} 則 · {range}另有 {more} 則",
+        "meta.readerOrder": "工程師排序預覽",
         "meta.storiesMany": "{n} 則新聞",
         "meta.storiesOf": "{total} 則新聞中的 {n} 則",
         "meta.storiesOne": "{n} 則新聞",
@@ -5100,7 +5101,8 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}`, liveCueParts());
+      const orderNote = briefOrderState ? ` · ${t('meta.readerOrder')}` : '';
+      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}${orderNote}`, liveCueParts());
       setFeedStatus(countText);
       syncViewControls();
 

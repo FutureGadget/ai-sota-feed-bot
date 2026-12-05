@@ -218,6 +218,7 @@
         "meta.hidden": "숨김 {n}건",
         "meta.newSince": "지난 방문 이후 새 기사 {n}건",
         "meta.overflow": "기사 {top}건 · {range} 기사 {more}건 더",
+        "meta.readerOrder": "엔지니어 순서 미리보기",
         "meta.storiesMany": "기사 {n}건",
         "meta.storiesOf": "기사 {total}건 중 {n}건",
         "meta.storiesOne": "기사 {n}건",
@@ -5175,7 +5176,8 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}`, liveCueParts());
+      const orderNote = briefOrderState ? ` · ${t('meta.readerOrder')}` : '';
+      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}${orderNote}`, liveCueParts());
       setFeedStatus(countText);
       syncViewControls();
 
