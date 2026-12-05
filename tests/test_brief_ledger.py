@@ -987,6 +987,26 @@ class BriefImportanceRunTest(unittest.TestCase):
             for day in (DAY, self.YESTERDAY):
                 self.assertEqual((broken / f"{day}.json").read_bytes(), (without / f"{day}.json").read_bytes())
 
+    def test_a_card_whose_packet_fails_keeps_the_runs_admissions(self):
+        with patch.object(bl.deck_importance, "brief_packet", side_effect=RuntimeError("odd card")):
+            diag, brief = self.run_record("odd")
+        card = self.items(brief)[f"story:{self.LAUNCH}"]
+        self.assertNotIn("importance", card)
+        self.assertEqual(card["utility"], card["score_at_first_seen"])
+        self.assertEqual((diag["importance"]["status"], diag["importance"]["card_errors"]), ("ok", 2))
+
+    def test_a_rebuild_of_one_day_leaves_yesterdays_file_alone(self):
+        _, brief = self.run_record("rebuilt", enabled=False)
+        before = (brief / f"{self.YESTERDAY}.json").read_bytes()
+        config = self.root / "rebuilt.yaml"
+        _write(config, {**bl.load_config(), "importance": {"enabled": True}})
+        bl.record_run(
+            None, None, run_at=RUN_AT, brief_dir=brief, pool_dir=self.pool, config_path=config,
+            importance_root=self.root, rebuild=True,
+        )
+        self.assertEqual(self.items(brief)[f"story:{self.LAUNCH}"]["importance"]["publishers"], 3)
+        self.assertEqual((brief / f"{self.YESTERDAY}.json").read_bytes(), before)
+
     def test_production_ships_the_term_switched_on_at_weight_zero(self):
         config = bl.load_config()
         self.assertEqual(config["weights"]["importance"], 0)

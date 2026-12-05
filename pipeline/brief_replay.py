@@ -125,9 +125,9 @@ def replay_day(
     Each run sees the rows the pool had first seen by then, so a story that
     arrived early keeps its seat when a stronger one arrives after the quota
     filled. ``importance_at`` gives a run's importance lookup, which promotes
-    the cards still served, the ``prior_ledgers``' in place. ``on_run`` is
-    called after each run with its time and the day's cards. Returns the
-    ledger payload.
+    the cards still served, the ``prior_ledgers``' in place. ``on_run`` sees
+    the day's cards after each run, before a later run can promote them.
+    Returns the ledger payload.
     """
     first_seen = {key: brief_ledger.parse_ts(row.get("first_seen_run")) for key, row in rows.items()}
     items: dict[str, dict[str, Any]] = {}

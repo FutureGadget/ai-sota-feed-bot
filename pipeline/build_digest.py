@@ -921,6 +921,7 @@ def run():
             f"events={importance_diag.get('events', 0)} "
             f"cards={importance_diag.get('cards', 0)} "
             f"raised={importance_diag.get('raised', 0)} "
+            f"card_errors={importance_diag.get('card_errors', 0)} "
             f"error={json.dumps(importance_diag.get('error', ''))}"
         )
         if summarizer is not None:

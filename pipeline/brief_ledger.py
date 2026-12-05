@@ -800,7 +800,6 @@ def importance_lookup(
     if not (config.get("importance") or {}).get("enabled", False):
         return None, {"status": "off"}
     started = clock.perf_counter()
-    lookup: ImportanceOf | None = None
     try:
         at = parse_ts(run_at)
         if at is None:
@@ -809,9 +808,18 @@ def importance_lookup(
         errors = index.diagnostics.get("errors") or []
         if errors:
             raise RuntimeError("; ".join(errors))
-        lookup = lambda card: deck_importance.brief_packet(index, card)  # noqa: E731
-        diag: dict[str, Any] = {"status": "ok", "events": index.diagnostics.get("events", 0)}
+        diag: dict[str, Any] = {"status": "ok", "events": index.diagnostics.get("events", 0), "card_errors": 0}
+
+        def lookup(card: dict[str, Any]) -> dict[str, Any] | None:
+            # One odd card must not cost the run its admissions.
+            try:
+                return deck_importance.brief_packet(index, card)
+            except Exception:
+                diag["card_errors"] += 1
+                return None
+
     except Exception as exc:
+        lookup = None
         diag = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
     diag["seconds"] = round(clock.perf_counter() - started, 2)
     return lookup, diag
@@ -1018,7 +1026,10 @@ def record_run(
         existing = dict(existing_payload.get("items") or {})
         prior_days = prior_ledger_days(day, config)
         prior_payloads = [_read(directory / f"{prior_day}.json", {}) for prior_day in prior_days]
-        importance_of, importance_diag = importance_lookup(stamp, config, root=importance_root)
+        # A rebuild scores a past run, so it reads the index as that run had it.
+        importance_of, importance_diag = importance_lookup(
+            stamp, config, root=importance_root, as_of=parse_ts(stamp) if rebuild else None
+        )
         items, new_items, admit_diag, updated, promoted = admit_run(
             pool_rows,
             existing,
@@ -1031,13 +1042,14 @@ def record_run(
             admission_time_mode=admission_time_mode,
             importance_of=importance_of,
         )
-        # A card admitted late yesterday is still served today, in yesterday's file.
+        # A card admitted late yesterday is still served today, in yesterday's
+        # file. A rebuild of one day leaves the other days' files alone.
         for prior_day, payload, count in zip(prior_days, prior_payloads, promoted["prior"]):
-            if count:
+            if count and not rebuild:
                 _atomic_write(directory / f"{prior_day}.json", payload)
         diag["importance"] = {
             **importance_diag,
-            "cards": promoted["today"] + sum(promoted["prior"]),
+            "cards": promoted["today"] + (0 if rebuild else sum(promoted["prior"])),
             "raised": promoted["raised"],
         }
         previous_diag = existing_payload.get("diagnostics") or {}
