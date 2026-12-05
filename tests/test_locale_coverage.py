@@ -10,20 +10,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
-sys.path.insert(0, str(ROOT / "publish"))
 sys.path.insert(0, str(ROOT))
 
 import community  # noqa: E402
 import locales  # noqa: E402
-import publish_email  # noqa: E402
 import render_static_pages  # noqa: E402
 
 COPY_TABLES = {
     "pipeline/render_static_pages.py RECAP_COPY": render_static_pages.RECAP_COPY,
     "pipeline/render_static_pages.py FOOTER_COPY": render_static_pages.FOOTER_COPY,
     "pipeline/community.py COPY": community.COPY,
-    "publish/publish_email.py EMAIL_COPY": publish_email.EMAIL_COPY,
 }
+# Email copy (config/email/<code>.json) has its own stricter test: tests/test_email_copy.py.
 
 
 class LocaleCoverageTest(unittest.TestCase):
@@ -42,8 +40,6 @@ class LocaleCoverageTest(unittest.TestCase):
             for code in locales.others(locales.DEFAULT):
                 with self.subTest(table=name, locale=code):
                     missing = sorted(set(base) - set(table[code]))
-                    # Email copy for the default language holds its own send-time links.
-                    missing = [k for k in missing if not k.startswith("switch_time_")]
                     self.assertEqual(missing, [], f"{name}[{code!r}] lacks keys")
 
     def test_every_localized_language_has_ui_text_and_a_translation_guide(self):

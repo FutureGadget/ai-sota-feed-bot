@@ -248,7 +248,7 @@ class KoreanEmailLineBreakTest(unittest.TestCase):
             email.render_weekly(self.cfg, ko_week, [], [], None, "ko"),
         ):
             self.assertIn('lang="ko"', body)
-            self.assertIn("word-break:keep-all", body)
+            self.assertIn("word-break:keep-all;overflow-wrap:anywhere;line-break:strict", body)
             self.assertIn("Apple SD Gothic Neo", body)
 
     def test_english_editions_keep_default_breaking(self):
@@ -257,7 +257,8 @@ class KoreanEmailLineBreakTest(unittest.TestCase):
             email.render_weekly(self.cfg, self.week, [], [], None),
         ):
             self.assertNotIn("keep-all", body)
-            self.assertIn("max-width:640px", body)
+            self.assertNotIn("line-break:strict", body)
+            self.assertIn("max-width:600px", body)
 
 
 class RecapSkillWiringTest(unittest.TestCase):
@@ -287,21 +288,29 @@ class CommunityPositionTest(unittest.TestCase):
     def setUp(self):
         self.cfg = email.load_config()
 
-    def test_daily_community_card_sits_between_intro_and_themes(self):
+    THREAD = {"slug": "gpt-6", "label": "GPT-6", "latest_title": "GPT-6 ships", "whats_new": "GPT-6 shipped.",
+              "item_count": 4, "day_count": 3}
+
+    def test_daily_community_card_follows_the_last_theme(self):
         recap = json.loads((ROOT / "data" / "daily" / f"{DAILY_ID}.json").read_text(encoding="utf-8"))
         for locale in ("en", "ko"):
             source, used = email.localized_or_english("daily", recap, DAILY_ID, locale)
-            _, body = email.render_daily(self.cfg, source, [], used)
-            card = body.index("border-left:4px solid #1a6dd6")
-            first_theme = email.html.escape(source["categories"][0]["name"])
-            self.assertLess(body.index(email._t(used, "tldr")), card)
-            self.assertLess(card, body.index(first_theme))
+            _, body = email.render_daily(self.cfg, source, [self.THREAD], used)
+            card = body.index("utm_content=community")
+            last_story = email.html.escape(email.clean(source["categories"][-1]["articles"][-1]["title"], 140))
+            self.assertLess(body.index(last_story), card)
+            if used == "en":
+                self.assertLess(card, body.index(email._t(used, "threads_daily")))
+            self.assertLess(card, body.index(email._t(used, "caught_up")))
 
-    def test_weekly_community_card_follows_the_highlights(self):
+    def test_weekly_community_card_follows_the_themes(self):
         wk = json.loads((ROOT / "data" / "weekly" / f"{WEEKLY_ID}.json").read_text(encoding="utf-8"))
         for locale in ("en", "ko"):
             source, used = email.localized_or_english("weekly", wk, WEEKLY_ID, locale)
-            _, body = email.render_weekly(self.cfg, source, [], [], None, used)
-            card = body.index("border-left:4px solid #1a6dd6")
-            self.assertLess(body.index(email._t(used, "weekly_highlights")), card)
-            self.assertLess(card, body.index(email._t(used, "by_theme")))
+            _, body = email.render_weekly(self.cfg, source, [self.THREAD], [], None, used)
+            card = body.index("utm_content=community")
+            self.assertLess(body.index(email._t(used, "weekly_highlights")), body.index(email._t(used, "by_theme")))
+            self.assertLess(body.index(email._t(used, "by_theme")), card)
+            if used == "en":
+                self.assertLess(card, body.index(email._t(used, "threads_weekly")))
+            self.assertLess(card, body.index(email._t(used, "caught_up_weekly")))
