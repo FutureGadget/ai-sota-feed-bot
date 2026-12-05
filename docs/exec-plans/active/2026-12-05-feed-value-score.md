@@ -323,24 +323,46 @@ order deleted.
   are in `config/reader_rank.yaml` `composition`.
 - **Serving.** The 24-hour Brief is served in that order, from the ledger or
   the run-pool fallback. It has no per-source cap, no role cap, no over-cap
-  fold flag and no reader tuning. The lead is never a paper or a video.
+  fold flag and no reader tuning. The lead is never a paper or a video: the
+  best-placed card of the lead's group (seated, ranked or unlabelled) that is
+  neither moves to the front. Among cards of one run, the one published last
+  comes first, so a run's batch of arXiv papers does not lead it.
 - **Admission.** A non-release card's utility is its `reader_score`; an
-  unlabelled card's is 0 until labels reach it; a release's is its tier. The
-  per-source six-hour guard no longer holds or counts a `changed` or
-  `proven` story.
-- **Deleted.** The old utility terms and weights in `config/brief.yaml`,
-  `brief_top_band` and the top-band rules at serving time, the `order=reader`
-  parameter, and the side-by-side comparison with its question and event.
-  The display caps stay for the other views, calendar ranges and RSS.
+  unlabelled card's is 0 until labels reach it; a release's is its tier
+  (major 1.55, unknown 0.03, minor 0.02). Neither the per-source six-hour
+  guard nor the role caps hold or count a `changed` or `proven` story;
+  `global_per_day` (120) still counts every story. Each run stamps late
+  labels before it admits, and stamps yesterday's file too. A card labelled
+  while the labels were a shadow takes its `reader_score` as utility.
+- **Deleted.** The old utility terms and weights in `config/brief.yaml`, the
+  `order=reader` parameter, and the side-by-side comparison with its
+  question and event.
+- **Kept.** The display caps for the other views, calendar ranges and RSS.
+  The top-band rules (`brief_top_band`, `applyTopBandRules`,
+  `balanceTopBand`) for the Brief lens of a calendar date range: a replay of
+  79 calendar windows without them led 40 with a paper.
 - **Failure.** With no labels the Brief is every card, newest first, and
   admission under the role caps is first come, first served. A Brief with no
-  labelled card sends no front-page push.
+  labelled card sends no front-page push. A card admitted before labels
+  began, or during a Jev outage, stays unlabelled until it ages out, because
+  its pool row has left the candidate pool and is never judged again.
+- **Known limits.** A first-party launch the research lane carries counts as
+  a paper for the lead rule ("Welcome Qwen 4", the top score on 2026-12-04,
+  went to position 2). The same story can lead two days under two story keys
+  (Gemini on 12-03 and 12-04). An unlabelled story sorts below every release
+  in the All view. `global_per_day` had little headroom on one replayed day
+  (118 of 120).
 - **Evidence, and how thin it is.** One day, 2026-12-05, 71 cards. The top 12
   from the Jev labels share 8 of the 12 in the owner-approved table (the old
   served order shared 4) and hold none of the six stories the owner's table
   dropped. Two Jev runs gave the same top 12. Cost about $0.004 per 71 cards.
-  `actionable` is compressed. One day's agreement with one reader is thin
-  evidence, and nothing here replaces owner labels over more days.
+  `actionable` is compressed. A replay of 2026-12-03 to 12-05 with real Jev
+  labels (1147 items, $0.064) admitted 108, 118 and 66 cards a day (old code
+  85, 91 and 64), shared a mean 3.35 of the top 12 with the old order over 62
+  run times, and from 12-04 on held top-10 Jaccard between runs at 0.886
+  (old 0.860) with no unexpected removal. One day's agreement with one
+  reader and three replayed days, one partial, are thin evidence, and nothing
+  here replaces owner labels over more days.
 - **Rollback.** Revert the serving PR. The labels keep being written.
 
 Contract: `docs/product-specs/reader-order.md` and
@@ -360,9 +382,9 @@ Contract: `docs/product-specs/reader-order.md` and
 - **The Hacker News quota hides recap stories.** 19 of 91 recap-carried
   stories passed the gate and lost their seat to the per-source quota. Which
   Hacker News stories take the quota is an admission question that importance
-  could answer. Since phase 10 the guard no longer holds a `changed` or
-  `proven` story, so only new, noise, unlabelled and release stories compete
-  for it.
+  could answer. Since phase 10 neither the guard nor the role caps hold a
+  `changed` or `proven` story, so only new, noise, unlabelled and release
+  stories compete for them.
 - **Small label sets.** One grader and few negatives. A difference of a few
   points is noise. The gates ask for agreement across days for that reason.
 
@@ -380,3 +402,5 @@ Contract: `docs/product-specs/reader-order.md` and
 | 2026-12-05 | Reader labels from live Jev, four choice questions | Same measure. Stories the owner would drop that reach the top 12, of 6 | served order 4 shared | 7 shared and 3 dropped present on 59 answered cards. A second run with the X posts answered: 8 shared and 2 present, then 7 and 2 after one rewording | Not used. Jev flattens `use` (apply for 49 of 59, 61 of 71 in the second run) and `evidence` (numbers for 35 of 59) when they are choices |
 | 2026-12-05 | Reader labels from live Jev, production set: job and distance as choices, measured and actionable as yes or no | Same measures | served order 4 shared | 8 shared, 0 of 6 present, under the trial's composition rule (3 changed, 3 new, then proven) | Shipping in shadow. Two runs: job identical for 71 of 71, distance for 69, probabilities within 0.07, same 12 stories. A rerun through the production request gave 8 and 0 in both of its rounds under the same rule. $0.0041 for 71 cards. `actionable` is compressed (10th to 90th percentile 0.14 to 0.63) |
 | 2026-12-05 | The Brief served in the reader order, old order deleted | Same measures, one day | served order 4 shared | 8 shared, 0 of 6 present | Owner: "I want to switch to this new algorithm, do not keep old one". No shadow period. Thin evidence: one day, one reader |
+| 2026-12-05 | Replay of the reader order with real Jev labels, 2026-12-03 to 12-05 (12-05 to 14:10 UTC) | Cards admitted a day; changed or proven stories the count-everything quotas would hold; top-12 overlap; top-10 Jaccard between runs | old code: 85, 91, 64 admitted; Jaccard mean 0.868 (min 0.54), from 12-04 on 0.860 (min 0.54) | new code: 108, 118, 66 admitted; held by the source guard 11, 20, 2 and by the role caps 13, 15, 0 under the old rule, none after; top-12 overlap with the old order mean 3.35 of 12 (1 to 6) over 62 runs; Jaccard mean 0.854 (min 0.18 on 12-03 while most of the window was unlabelled), from 12-04 on 0.886 (min 0.67); unexpected removals 0 for both | Role caps now skip changed and proven stories like the source guard. `global_per_day` never fired, but 12-04 came within 2. Recap-pick recall at 12 (before the role-cap change) old 4 and new 3 of 19 on 12-03, old 3 and new 3 of 21 on 12-04, which says little. 1147 labels cost $0.064. Thin: three days, one partial |
+| 2026-12-05 | Labels on the live data after four labelled hourly runs | Pool rows and ledger cards carrying `reader` | pool 197 of 392; ledger 14 of 68 | next run with this code, in a temp copy: today 19 of 73, yesterday 0 to 16 (`stamped_previous_day` 16), 8 shadow-labelled cards took their reader score | Every judged row since 15:07 UTC is labelled. The 54 unlabelled cards have pool rows that left the candidate pool before labels began, so they stay unlabelled until they age out. A Jev outage reopens this for the cards admitted during it |
