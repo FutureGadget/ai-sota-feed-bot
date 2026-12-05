@@ -10,12 +10,13 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "collectors"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "collectors"))
+sys.path.insert(0, str(ROOT / "tests"))
 
 import collect  # noqa: E402
+import function_tests  # noqa: E402
 from pipeline.sources_config import load_sources
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def _excluded(source, title):
@@ -90,3 +91,6 @@ def test_databricks_is_mapped_to_a_ranking_slot():
         # max_per_source keeps a single platform from taking the whole slot.
         assert slot["max_per_source"] == 1, path
         assert slot["max_items"] == len(slot["sources"]), path
+
+
+load_tests = function_tests.load_tests_for(__name__)

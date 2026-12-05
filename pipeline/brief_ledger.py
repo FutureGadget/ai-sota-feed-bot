@@ -767,6 +767,69 @@ def _admit(
     return new_items, diag
 
 
+def prior_ledger_days(day: str, config: dict[str, Any]) -> list[str]:
+    """The earlier days whose ledgers guard ``day`` against a second card, newest first."""
+    lookback = max(2, int(config.get("retention_days", 3) or 3))
+    day_date = date.fromisoformat(day)
+    return [(day_date - timedelta(days=offset)).isoformat() for offset in range(1, lookback + 1)]
+
+
+def admit_run(
+    pool_rows: dict[str, dict[str, Any]],
+    existing: dict[str, dict[str, Any]],
+    prior_ledgers: list[dict[str, dict[str, Any]]],
+    run_at: str,
+    config: dict[str, Any],
+    editorial_cfg: dict[str, Any],
+    display: dict[str, dict[str, Any]],
+    sightings: dict[str, str],
+    *,
+    admission_time_mode: str = "run",
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, Any], int]:
+    """One build's ledger step, with no file access.
+
+    Refreshes the day's admitted cards (``existing``, in place) from the pool,
+    then admits new stories. ``prior_ledgers`` holds the ``items`` of the
+    ``prior_ledger_days`` ledgers. ``record_run`` wraps this with the file
+    reads and the write; an offline replay calls it once per run of a day.
+    Returns (all cards, cards admitted now, admission diagnostics, refreshed count).
+    """
+    prior_stories: dict[str, str] = {}
+    prior_items: list[dict[str, Any]] = []
+    for ledger in prior_ledgers:
+        for pid, pitem in ledger.items():
+            if not isinstance(pitem, dict):
+                continue
+            prior_items.append(pitem)
+            admitted = str(pitem.get("admitted_at") or "")
+            if admitted and admitted > prior_stories.get(pid, ""):
+                prior_stories[pid] = admitted
+    updated = 0
+    pool_by_story: dict[str, list[dict[str, Any]]] = {}
+    for row in pool_rows.values():
+        sid = story_id(row)
+        if sid:
+            pool_by_story.setdefault(sid, []).append(row)
+    for key, item in list(existing.items()):
+        for row in pool_by_story.get(key, []):
+            if _update_item(item, row, display.get(normalize_url(row.get("url")), {})):
+                updated += 1
+
+    new_items, admit_diag = _admit(
+        pool_rows,
+        existing,
+        run_at,
+        config,
+        editorial_cfg,
+        display,
+        prior_stories=prior_stories,
+        prior_items=prior_items,
+        admission_time_mode=admission_time_mode,
+        sightings=sightings,
+    )
+    return {**existing, **new_items}, new_items, admit_diag, updated
+
+
 def edit_items(
     day: str,
     edit: Callable[[list[dict[str, Any]]], int],
@@ -845,45 +908,20 @@ def record_run(
 
         existing_payload = {} if rebuild else _read(path, {})
         existing = dict(existing_payload.get("items") or {})
-        prior_stories: dict[str, str] = {}
-        prior_items: list[dict[str, Any]] = []
-        day_date = date.fromisoformat(day)
-        lookback = max(2, int(config.get("retention_days", 3) or 3))
-        for offset in range(1, lookback + 1):
-            prior_day = (day_date - timedelta(days=offset)).isoformat()
-            prior_payload = _read(directory / f"{prior_day}.json", {})
-            for pid, pitem in (prior_payload.get("items") or {}).items():
-                if not isinstance(pitem, dict):
-                    continue
-                prior_items.append(pitem)
-                admitted = str(pitem.get("admitted_at") or "")
-                if admitted and admitted > prior_stories.get(pid, ""):
-                    prior_stories[pid] = admitted
-        updated = 0
-        pool_by_story: dict[str, list[dict[str, Any]]] = {}
-        for row in pool_rows.values():
-            sid = story_id(row)
-            if sid:
-                pool_by_story.setdefault(sid, []).append(row)
-        for key, item in list(existing.items()):
-            for row in pool_by_story.get(key, []):
-                if _update_item(item, row, display.get(normalize_url(row.get("url")), {})):
-                    updated += 1
-
-        editorial_cfg = editorial.load_config()
-        new_items, admit_diag = _admit(
+        items, new_items, admit_diag, updated = admit_run(
             pool_rows,
             existing,
+            [
+                _read(directory / f"{prior_day}.json", {}).get("items") or {}
+                for prior_day in prior_ledger_days(day, config)
+            ],
             stamp,
             config,
-            editorial_cfg,
+            editorial.load_config(),
             display,
-            prior_stories=prior_stories,
-            prior_items=prior_items,
+            first_sightings(day, config, pool_dir=pool_dir),
             admission_time_mode=admission_time_mode,
-            sightings=first_sightings(day, config, pool_dir=pool_dir),
         )
-        items = {**existing, **new_items}
         previous_diag = existing_payload.get("diagnostics") or {}
         diag_changed = any(
             admit_diag.get(key) != previous_diag.get(key)

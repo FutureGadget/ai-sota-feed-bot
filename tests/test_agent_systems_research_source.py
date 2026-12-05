@@ -2,14 +2,18 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
+sys.path.insert(0, str(ROOT / "tests"))
 
+import function_tests  # noqa: E402
 import ranking  # noqa: E402
 from pipeline.sources_config import load_sources
 
@@ -34,12 +38,7 @@ def test_targeted_agent_systems_source_is_configured_and_mapped_to_research_watc
         assert SOURCE in cfg["source_bias"], path
 
 
-def test_fresh_agent_optimization_paper_can_reach_the_feed(monkeypatch, tmp_path):
-    monkeypatch.setattr(ranking, "_now_utc", lambda: NOW)
-    # Keep the heuristic label pass off the committed data/llm/labels.json.
-    label_module = sys.modules[ranking.label_items.__module__]
-    for name in ("CACHE_FILE", "CACHE_FILE_V2"):
-        monkeypatch.setattr(label_module, name, tmp_path / "labels.json")
+def test_fresh_agent_optimization_paper_can_reach_the_feed():
     profile = yaml.safe_load((ROOT / "config" / "profile.yaml").read_text(encoding="utf-8"))
     paper = {
         "id": "gepa-fixture",
@@ -50,8 +49,19 @@ def test_fresh_agent_optimization_paper_can_reach_the_feed(monkeypatch, tmp_path
         "published": "2026-09-03T11:00:00+00:00",
     }
 
-    top, _ = ranking.run_ranking([paper], profile, {"enabled": False}, {SOURCE: 1.0})
+    # Keep the heuristic label pass off the committed data/llm/labels.json.
+    label_module = sys.modules[ranking.label_items.__module__]
+    with tempfile.TemporaryDirectory() as tmp:
+        labels = Path(tmp) / "labels.json"
+        with (
+            mock.patch.object(ranking, "_now_utc", lambda: NOW),
+            mock.patch.multiple(label_module, CACHE_FILE=labels, CACHE_FILE_V2=labels),
+        ):
+            top, _ = ranking.run_ranking([paper], profile, {"enabled": False}, {SOURCE: 1.0})
 
     assert len(top) == 1
     assert top[0]["source"] == SOURCE
     assert top[0]["slot"] == "research_watch"
+
+
+load_tests = function_tests.load_tests_for(__name__)

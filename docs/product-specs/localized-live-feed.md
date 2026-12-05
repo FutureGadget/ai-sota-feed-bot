@@ -248,7 +248,7 @@ python3 pipeline/build_localized_updates.py --locale ko # needs credentials
 python3 scripts/translation_preview.py --limit 2 --dry-run
 python3 pipeline/render_home.py --check
 node --test tests/test_feed_card_translations.mjs tests/test_update_translations.mjs tests/test_nav_updates_locale.mjs
-python3 -m pytest -q tests/test_localized_feed.py tests/test_card_store.py tests/test_localized_updates.py
+python3 -m unittest tests.test_localized_feed tests.test_card_store tests.test_localized_updates
 ```
 
 ## Project structure

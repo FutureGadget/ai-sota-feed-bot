@@ -5,12 +5,18 @@ Artificial Analysis HTTP calls are exercised manually against live
 endpoints, not in CI.
 """
 import sys
+import tempfile
+import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+sys.path.insert(0, str(ROOT / "tests"))
 
 import collect_models as cm  # noqa: E402
+import function_tests  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -1209,32 +1215,35 @@ def test_build_output_emits_first_party_only_launch_when_benchmarks_lag():
 # save_output / load_output round trip
 # ---------------------------------------------------------------------------
 
-def test_save_and_load_output_round_trip(tmp_path):
-    latest_path = tmp_path / "latest.json"
-    history_dir = tmp_path / "history"
+def test_save_and_load_output_round_trip():
     output = {
         "generated_at": "2026-08-05T00:00:00+00:00",
         "sources": {"lmarena": {"available": True}, "artificial_analysis": {"available": False}},
         "models": [{"slug": "m1", "name": "Model One"}],
     }
-    history_path = cm.save_output(output, latest_path=latest_path, history_dir=history_dir)
-    assert history_path == history_dir / "2026-08-05.json"
-    assert history_path.exists()
+    with tempfile.TemporaryDirectory() as tmp:
+        latest_path = Path(tmp) / "latest.json"
+        history_dir = Path(tmp) / "history"
+        history_path = cm.save_output(output, latest_path=latest_path, history_dir=history_dir)
+        assert history_path == history_dir / "2026-08-05.json"
+        assert history_path.exists()
 
-    loaded = cm.load_output(latest_path=latest_path)
+        loaded = cm.load_output(latest_path=latest_path)
     assert loaded["models"][0]["slug"] == "m1"
 
 
-def test_load_output_missing_file_returns_none(tmp_path):
-    assert cm.load_output(latest_path=tmp_path / "missing.json") is None
+def test_load_output_missing_file_returns_none():
+    with tempfile.TemporaryDirectory() as tmp:
+        assert cm.load_output(latest_path=Path(tmp) / "missing.json") is None
 
 
 # ---------------------------------------------------------------------------
 # load_config
 # ---------------------------------------------------------------------------
 
-def test_load_config_defaults_when_file_missing(tmp_path):
-    cfg = cm.load_config(path=tmp_path / "missing.yaml")
+def test_load_config_defaults_when_file_missing():
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg = cm.load_config(path=Path(tmp) / "missing.yaml")
     assert cfg["recency_days"] == 90
     assert cfg["sources"]["lmarena"]["enabled"] is True
     assert cfg["trust_env_proxies"] is False
@@ -1275,25 +1284,27 @@ def test_load_config_reads_real_variant_and_organization_config():
     ) == ("claudefable51", "max")
 
 
-def test_load_config_trust_env_proxies_is_overridable(tmp_path):
-    path = tmp_path / "models.yaml"
-    path.write_text("trust_env_proxies: true\n", encoding="utf-8")
-    cfg = cm.load_config(path=path)
+def test_load_config_trust_env_proxies_is_overridable():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "models.yaml"
+        path.write_text("trust_env_proxies: true\n", encoding="utf-8")
+        cfg = cm.load_config(path=path)
     assert cfg["trust_env_proxies"] is True
 
 
-def test_load_config_merges_source_overrides(tmp_path):
-    path = tmp_path / "models.yaml"
-    path.write_text(
-        "recency_days: 30\n"
-        "sources:\n"
-        "  lmarena:\n"
-        "    page_size: 50\n"
-        "aliases:\n"
-        "  foo: bar\n",
-        encoding="utf-8",
-    )
-    cfg = cm.load_config(path=path)
+def test_load_config_merges_source_overrides():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "models.yaml"
+        path.write_text(
+            "recency_days: 30\n"
+            "sources:\n"
+            "  lmarena:\n"
+            "    page_size: 50\n"
+            "aliases:\n"
+            "  foo: bar\n",
+            encoding="utf-8",
+        )
+        cfg = cm.load_config(path=path)
     assert cfg["recency_days"] == 30
     assert cfg["sources"]["lmarena"]["page_size"] == 50
     # Unrelated default source keys survive the shallow merge.
@@ -1935,12 +1946,6 @@ def test_build_output_frontier_defaults_to_empty_dict_without_config():
     assert output["models"][0]["frontier"] == {}
 
 
-if __name__ == "__main__":
-    import pytest
-
-    raise SystemExit(pytest.main([__file__, "-v"]))
-
-
 def test_propagate_group_licensing_fills_from_a_sibling_variant():
     """A model's licensing is a property of the model, not of an effort setting."""
     rows = [
@@ -2448,11 +2453,13 @@ def test_round_or_none_handles_nan_and_types():
     assert cm.round_or_none(123.456, 2) == 123.46
 
 
-def test_fetch_lmarena_rows_parquet_mock(monkeypatch):
+def test_fetch_lmarena_rows_parquet_mock():
     import io
-    import pytest
-    pa = pytest.importorskip("pyarrow")
-    import pyarrow.parquet as pq
+    try:
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+    except ImportError:
+        raise unittest.SkipTest("pyarrow is not installed")
 
     schema = pa.schema([
         ("model_name", pa.string()),
@@ -2490,8 +2497,6 @@ def test_fetch_lmarena_rows_parquet_mock(monkeypatch):
         def raise_for_status(self):
             pass
 
-    monkeypatch.setattr(cm, "_get_with_retry", lambda session, url, **kwargs: FakeResponse())
-
     cfg = {
         "sources": {
             "lmarena": {
@@ -2505,7 +2510,8 @@ def test_fetch_lmarena_rows_parquet_mock(monkeypatch):
         "trust_env_proxies": False,
     }
 
-    result = cm.fetch_lmarena_rows(cfg, ["overall", "coding"])
+    with mock.patch.object(cm, "_get_with_retry", lambda session, url, **kwargs: FakeResponse()):
+        result = cm.fetch_lmarena_rows(cfg, ["overall", "coding"])
     assert len(result["overall"]) == 2
     assert len(result["coding"]) == 1
     assert result["overall"][0]["rating"] == 1500.0
@@ -2514,18 +2520,14 @@ def test_fetch_lmarena_rows_parquet_mock(monkeypatch):
     assert result["coding"][0]["model_name"] == "m3"
 
 
-def test_fetch_lmarena_rows_fallback_on_parquet_error(monkeypatch):
+def test_fetch_lmarena_rows_fallback_on_parquet_error():
     def fake_get(session, url, **kwargs):
         raise ConnectionError("Parquet download failed")
-
-    monkeypatch.setattr(cm, "_get_with_retry", fake_get)
 
     called_categories = []
     def fake_category(cfg, cat):
         called_categories.append(cat)
         return [{"model_name": f"fallback-{cat}", "category": cat}]
-
-    monkeypatch.setattr(cm, "fetch_lmarena_category", fake_category)
 
     cfg = {
         "sources": {
@@ -2540,8 +2542,14 @@ def test_fetch_lmarena_rows_fallback_on_parquet_error(monkeypatch):
         "trust_env_proxies": False,
     }
 
-    result = cm.fetch_lmarena_rows(cfg, ["overall", "coding"])
+    with (
+        mock.patch.object(cm, "_get_with_retry", fake_get),
+        mock.patch.object(cm, "fetch_lmarena_category", fake_category),
+    ):
+        result = cm.fetch_lmarena_rows(cfg, ["overall", "coding"])
     assert called_categories == ["overall", "coding"]
     assert result["overall"][0]["model_name"] == "fallback-overall"
     assert result["coding"][0]["model_name"] == "fallback-coding"
 
+
+load_tests = function_tests.load_tests_for(__name__)
