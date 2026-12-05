@@ -17,6 +17,7 @@
 | 8 | Show the reason for a card's rank in the UI | not started, nothing to show yet |
 | 9 | Labels the owner can give | open. A graded packet was tried and withdrawn (PR #687, reverted in #689). Retention for labeled days merged in PR #686 |
 | 10 | Reader-question ranking in shadow | pipeline half in review (PR #691): Jev labels and `reader_score` on Brief cards, served order unchanged. The alternative order in the feed API and the side-by-side page are a second PR |
+| 11 | Recaps follow the reader ranking | in review: daily and weekly bundles ordered by `reader_score`, `must_consider` from the top, importance packet removed from these two desks |
 
 Update this table and the results log at the end as each phase lands.
 
@@ -321,6 +322,37 @@ the served order, and approved the same-day side-by-side on 2026-12-05.
 Contract: `docs/product-specs/live-feed.md`, "Reader labels". Trial script and
 numbers: `docs/how-to/jev-quality-benchmark.md`, "Reader labels".
 
+### 11. Recaps follow the reader ranking
+
+The owner expects the daily and weekly recaps to follow the Brief's ranking,
+and prefers one ranking to two side by side. The recap bundles were ordered by
+the importance packet (`pipeline/deck_importance.py`).
+
+- **Join.** `pipeline/deck_reader.py` joins each bundle article to its row in
+  the judged pool by URL and sets `reader` and `reader_score` with
+  `reader_rank.card_fields`, the function the Brief ledger uses, from the
+  labels, the judge score and the hours from `published` to the pool's first
+  sighting. One story has one score in the Brief and in the recaps.
+- **Order.** `articles` by `reader_score`, newest first on a tie, then the
+  unlabelled articles, newest first.
+- **Must consider.** The top of that order: labelled, `job` not `noise`, judge
+  score at least `composition.judge_floor` or unjudged, one entry per
+  `event_group` or feed `story_key`, one per X account. Each entry says why in
+  words from the labels. Sizes stay 6 (daily) and 10 (weekly), in
+  `config/decks.yaml` `reader_order`.
+- **Removed.** The importance packet no longer orders or annotates these two
+  bundles, and `config/importance.yaml` lost their decks and the per-deck
+  `recap_days` switch. Playbook, wiki and Foundations keep it. The weekly
+  bundle no longer says which stories ran in a daily recap: nothing in the
+  weekly skill used it apart from the old order.
+- **The agent.** Both skills tell it to choose by the reader's three
+  questions, what each field means, to read `must_consider` first and to lead
+  with the strongest `changed` story. It still makes the final choice.
+
+On real data the pool carried no labels yet (the reader pass started on
+2026-12-05), so a temp copy was labelled with the live reader pass. Numbers
+are in the results log.
+
 ## Risks
 
 - **Circular labels.** Recap picks from 2026-12-03 on were chosen from
@@ -351,3 +383,4 @@ numbers: `docs/how-to/jev-quality-benchmark.md`, "Reader labels".
 | 2026-12-05 | Reader-question order, Sonnet labels from title and one-line summary | Top-12 stories shared with the owner's own 12, one day, 71 cards | served order 4 | Sonnet 8, Haiku 6 | Approved by the owner as a same-day side-by-side. All six served stories the owner would drop score under 0.17. Haiku and Sonnet agree on job for 62 of 71 cards and on all four labels for 21. Two Haiku runs agree on job for 64 |
 | 2026-12-05 | Reader labels from live Jev, four choice questions | Same measure. Stories the owner would drop that reach the top 12, of 6 | served order 4 shared | 7 shared and 3 dropped present on 59 answered cards. A second run with the X posts answered: 8 shared and 2 present, then 7 and 2 after one rewording | Not used. Jev flattens `use` (apply for 49 of 59, 61 of 71 in the second run) and `evidence` (numbers for 35 of 59) when they are choices |
 | 2026-12-05 | Reader labels from live Jev, production set: job and distance as choices, measured and actionable as yes or no | Same measures | served order 4 shared | 8 shared, 0 of 6 present, under the trial's composition rule (3 changed, 3 new, then proven) | Shipping in shadow. Two runs: job identical for 71 of 71, distance for 69, probabilities within 0.07, same 12 stories. A rerun through the production request gave 8 and 0 in both of its rounds under the same rule. $0.0041 for 71 cards. `actionable` is compressed (10th to 90th percentile 0.14 to 0.63) |
+| 2026-12-06 | Recaps in the reader order, 2026-12-04 daily bundle rebuilt from committed data, pool rows labelled in a temp copy by the live reader pass (2,916 judged rows 2026-11-27..12-05, all answered, 324 with a page excerpt) | Published recap cards (16 of 21 in the rebuilt bundle) in the top 15 | importance order 6 | reader order 7 | Shipping. `must_consider` 3 entries (Qwen4 on vLLM, a 17-publisher DeepSeek policy story, an 852-point HN essay) became 6 (Gemini API mid-conversation instructions, Qwen 4, a measured Qwen cost story, CircleCI, a multi-agent measurement, Azure HorizonDB). Jev labels the DeepSeek story and the HN essay noise. W49 weekly (unpublished, 587 of 590 labelled): the old top 15 held 11 echoes of one DeepSeek-on-Ascend event, the new top 15 holds only changed or proven core stories, though the first three are one Gemini API launch (two URLs of one post and an X post about it). Playbook, wiki and Foundations bundles identical apart from clock fields |

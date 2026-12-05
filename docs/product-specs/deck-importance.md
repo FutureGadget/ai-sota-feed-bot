@@ -1,12 +1,14 @@
 # Deck importance packet
 
-Status: wired into all five desk bundle builders and their `SKILL.md` files
-(2026-12-03).
+Status: wired into the Playbook, wiki and Foundations bundle builders and
+their `SKILL.md` files (2026-12-03). The daily and weekly recaps used it from
+2026-12-03 to 2026-12-06 and now follow the reader ranking
+(`pipeline/deck_reader.py`; "Recaps follow the reader ranking" in
+`docs/exec-plans/active/2026-12-05-feed-value-score.md`).
 
 ## Problem
 
-The five editor desks (daily recap, weekly recap, Playbook, wiki, Foundations)
-read input bundles sorted newest-first with one number per article, Jev's
+The Playbook, wiki and Foundations desks read input bundles sorted newest-first with one number per article, Jev's
 `judge_score`. It saturates and ranks at chance against owner grades (AUC 0.53).
 The site already holds better signals and never passed them on. Stories are
 grouped by a title-based `story_key`, so 1 of 2,384 story groups was
@@ -50,8 +52,7 @@ All weights are in `config/importance.yaml`:
 - publishers: 2 -> 1, 3 -> 2, 5 -> 3
 - first party +1, launch +2 (a lab's own launch post starts at 3)
 - HN points: 30 -> 1, 75 -> 2, 200 -> 3
-- recap days: 1 -> 1, 2 -> 2, switched per deck. The daily desk ignores it,
-  because an earlier recap there means follow-up, not importance.
+- recap days: 1 -> 1, 2 -> 2
 
 ## API
 
@@ -82,8 +83,6 @@ recorded in the same `errors` list, and its packets stay valid with
 
 | Desk | Bundle | Window | Ranked list |
 |---|---|---|---|
-| `daily` | `data/daily/input/<date>.json` | the day (+ late arrivals) | `articles` |
-| `weekly` | `data/weekly/input/<week>.json` | the ISO week (+ late arrivals) | `articles` |
 | `playbook` | `data/playbook/input/<date>.json` | the lookback window | `articles` |
 | `wiki` | `data/wiki/input/latest.json` | `--days` back from now | each `stories_by_area[area]`, ranked once over all stories |
 | `foundations` | `data/foundations/input/latest.json` | `--days` back from now | `candidate_stories` |
@@ -93,10 +92,7 @@ Each `SKILL.md` tells the agent that articles arrive ranked by
 first and give each entry a card or entry unless it is off the audience lens,
 already covered (Playbook and Foundations also: lacks the evidence the desk
 requires), to list each skipped entry with a reason in the run report, and that
-`judge_score` is a junk filter, not a rank. The daily recap leads with a
-frontier-lab or major open-weight launch in `must_consider` and opens
-`highlights` with it. The weekly recap leads with the week's biggest events
-from `must_consider`, then the pattern categories.
+`judge_score` is a junk filter, not a rank.
 
 The Playbook, wiki and Foundations builders also apply the Hacker News vote
 floor (`deck_bundle.floor_hn`, the recap builders' rule: under 10 points, only

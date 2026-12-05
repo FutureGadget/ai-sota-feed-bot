@@ -1,4 +1,4 @@
-"""What each editor desk's agent sees: bundles ranked by importance.
+"""What the Playbook, wiki and Foundations agents see: bundles ranked by importance.
 
 Every test runs a real bundle builder over a temp tree and reads the bundle it
 wrote, so it asserts the file an agent is handed. The fixture is one launch
@@ -14,7 +14,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -25,7 +25,7 @@ for path in (ROOT / "pipeline", ROOT / "tests"):
 
 import deck_importance  # noqa: E402
 import hn_signal  # noqa: E402
-from test_deck_bundle_plumbing import SCENARIOS, BundleCase, _fixed_datetime  # noqa: E402
+from test_deck_bundle_plumbing import _fixed_datetime  # noqa: E402
 
 LAUNCH_URL = "https://openai.com/index/gpt-6-2"
 HN_URL = "https://a.example/show"
@@ -99,90 +99,6 @@ def hn_store(points: dict[str, int]) -> dict:
         "version": 1,
         "items": {str(100 + i): {"url": url, "points": n, "comments": 0} for i, (url, n) in enumerate(points.items())},
     }
-
-
-class RecapBundleCase(BundleCase):
-    """daily and weekly: BundleCase plus the raw items the index reads."""
-
-    def scenario(self, *, late=False):
-        s = self.s
-        day = s["pub_in_window"][:10]
-        if late:
-            self.write_previous_bundle()
-            launch_at = s["pub_late"]
-            stamp = datetime.fromisoformat(launch_at.replace("Z", "+00:00"))
-            extra = [(stamp + timedelta(minutes=10)).isoformat(), (stamp + timedelta(minutes=25)).isoformat()]
-            run_at = s["run_after_prev"]
-        else:
-            launch_at, extra, run_at = f"{day}T09:00:00Z", [f"{day}T10:00:00Z", f"{day}T11:00:00Z"], s["run_in_window"]
-        hn_at = f"{day}T12:00:00Z"
-        rows = [launch(launch_at), hn_story(hn_at)]
-        self.add_run(run_at, rows)
-        write_raw(self.root, rows + press(*extra))
-        write_judge_scores(self.processed, {LAUNCH_URL: 0.5, HN_URL: 0.99})
-        self.hn_store = hn_store({HN_URL: 12})
-
-    def build_bundle(self):
-        with patch.object(self.common, "ROOT", self.root):
-            return self.run_builder()
-
-    def ranks(self, bundle):
-        return [a["url"] for a in bundle["articles"]]
-
-
-class RecapImportanceMixin:
-    def test_three_publisher_launch_outranks_a_newer_higher_judge_score_hn_post(self):
-        self.scenario()
-        bundle = self.build_bundle()
-        by_url = {a["url"]: a for a in bundle["articles"]}
-        self.assertGreater(by_url[HN_URL]["judge_score"], by_url[LAUNCH_URL]["judge_score"])
-        self.assertGreater(by_url[HN_URL]["published"], by_url[LAUNCH_URL]["published"])
-        self.assertEqual(by_url[LAUNCH_URL]["importance"]["publishers"], 3)
-        self.assertLess(self.ranks(bundle).index(LAUNCH_URL), self.ranks(bundle).index(HN_URL))
-        self.assertEqual(bundle["must_consider"][0]["url"], LAUNCH_URL)
-        self.assertIn("3 publishers", bundle["must_consider"][0]["reasons"])
-        self.assertTrue(all("importance" in a for a in bundle["articles"]))
-
-    def test_the_bundle_records_what_the_index_did(self):
-        self.scenario()
-        info = self.build_bundle()["importance"]
-        self.assertEqual(info["errors"], [])
-        self.assertGreaterEqual(info["items"], 4)
-        self.assertGreaterEqual(info["events"], 2)
-        self.assertEqual(info["config_version"], "importance-v1")
-        self.assertIsInstance(info["build_seconds"], float)
-
-    def test_a_late_arrival_is_scored_against_coverage_before_the_window_starts(self):
-        self.scenario(late=True)
-        bundle = self.build_bundle()
-        late = next(a for a in bundle["articles"] if a["url"] == LAUNCH_URL)
-        self.assertTrue(late["late_arrival"])
-        self.assertEqual(late["importance"]["publishers"], 3)
-
-    def test_an_index_failure_still_yields_a_bundle_in_the_old_order(self):
-        self.scenario()
-        with patch.object(deck_importance.ImportanceIndex, "build", side_effect=RuntimeError("index down")):
-            bundle = self.build_bundle()
-        self.assertEqual(self.ranks(bundle), [HN_URL, LAUNCH_URL])  # newest first
-        self.assertEqual(bundle["must_consider"], [])
-        self.assertIn("index down", " ".join(bundle["importance"]["errors"]))
-        self.assertFalse(any("importance" in a for a in bundle["articles"]))
-
-    def test_an_annotation_failure_still_yields_a_bundle_in_the_old_order(self):
-        self.scenario()
-        with patch.object(deck_importance, "annotate", side_effect=RuntimeError("annotate down")):
-            bundle = self.build_bundle()
-        self.assertEqual(self.ranks(bundle), [HN_URL, LAUNCH_URL])
-        self.assertIn("annotate down", " ".join(bundle["importance"]["errors"]))
-        self.assertFalse(any("importance" in a for a in bundle["articles"]))
-
-
-class DailyImportanceTest(RecapImportanceMixin, RecapBundleCase, unittest.TestCase):
-    kind = "daily"
-
-
-class WeeklyImportanceTest(RecapImportanceMixin, RecapBundleCase, unittest.TestCase):
-    kind = "weekly"
 
 
 # --- Playbook ------------------------------------------------------------

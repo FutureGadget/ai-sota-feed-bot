@@ -95,11 +95,24 @@ substance, never to pick a story on points alone. The bundle also carries
 when additions ran, `pool_additions` (`pool_additions.added` counts the
 `from_pool` articles).
 
-**Importance order.**
-- `articles[]` arrives ranked by `importance.score`, highest first. Each article's `importance.reasons` says why it ranks there.
-- Read `must_consider` first. Give each entry a card unless it is off the audience lens or already covered. List each skipped entry with a one-line reason in your final run report.
-- `judge_score` is a junk filter, not a rank. An unjudged first-party post is not weak.
-- Lead the recap with the week's biggest events from `must_consider`, then the pattern categories.
+**Reader order.**
+- Write for one reader: an engineer who uses AI agent tools every day (coding agents, agent SDKs, MCP servers, model APIs) or builds such tools. Choose cards by the reader's three questions:
+  1. What changed in a model, API or tool the reader can use?
+  2. What did someone run or measure, and what do they report?
+  3. What is new and not yet proven?
+- A labelled article carries `reader` and `reader_score`:
+  - `reader.job`: the question it answers. `changed`, `proven` and `new` are questions 1, 2 and 3. `noise` answers none of them.
+  - `reader.distance`: `core` (agents and the models and APIs they run on), `adjacent` (inference, hardware, training, data platforms) or `far`.
+  - `reader.measured`: the probability, 0 to 1, that it reports measured results.
+  - `reader.actionable`: the probability that the reader changes something in their agent setup, code or model choice this week because of it.
+  - `reader.stale`, when present: the feed first saw the story long after it was published, and the score was cut by this factor.
+  - `reader_score`: the score the Brief ranks by, built from those labels and `judge_score`.
+  - `story_key`: the feed's story id. Articles that share one are the same story.
+- `articles[]` arrives ordered by `reader_score`, highest first. Articles without `reader` follow, newest first. Judge those yourself.
+- Read `must_consider` first. It can be short or empty on a quiet day; do not fill it yourself. Its `reasons` say in words why each entry ranks there. Give each entry a card unless it is off the audience lens or already covered. List each skipped entry with a one-line reason in your final run report.
+- Give a `noise` article a card only when you judge the label wrong.
+- `judge_score` is a junk filter, not a rank.
+- Lead the recap with the week's strongest `changed` story when there is one, then the pattern categories.
 
 Write `data/weekly/<week>.json` (e.g. `data/weekly/2026-W23.json`):
 ```json
