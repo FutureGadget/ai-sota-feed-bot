@@ -94,7 +94,7 @@ class EmailReadabilityTest(unittest.TestCase):
 
     def test_type_scale(self):
         for name, _, body in self.rendered:
-            self.assertRegex(body, r"<h1 style=\"[^\"]*font-size:(30|20)px", name)
+            self.assertRegex(body, r"<h1 style=\"[^\"]*font-size:(30|26|20)px", name)
         daily = dict((n, b) for n, _, b in self.rendered)["daily-en"]
         self.assertIn(design.styles("en")["body"], daily)
         self.assertIn("font-size:16px", design.styles("en")["body"])
@@ -102,6 +102,10 @@ class EmailReadabilityTest(unittest.TestCase):
         self.assertIn("font-size:18px", design.styles("en")["item"])
         self.assertIn("font-size:22px", design.styles("en")["theme"])
         self.assertIn("font-size:30px", design.styles("en")["title"])
+        # Hangul and Han glyphs are wider: at the Latin size a Chinese weekly
+        # title split a word across lines.
+        for locale in ("ko", "zh-tw"):
+            self.assertIn("font-size:26px", design.styles(locale)["title"])
 
     def test_line_height_and_wrapping_follow_the_script(self):
         for locale in email.LOCALES:

@@ -92,7 +92,7 @@ def styles(locale: str = "en") -> dict[str, str]:
 
     return {
         "wordmark": text(t["wordmark"], "text", 800, 1.2),
-        "title": "margin:24px 0 6px;" + text(t["display"], "text", 800, title_lead),
+        "title": "margin:24px 0 6px;" + text(t[e.get("display_role", "display")], "text", 800, title_lead),
         "section": text(t["section"], "text", 800, title_lead),
         "theme": text(t["theme"], "text", 800, title_lead),
         "item": text(t["item"], "text", 700, title_lead),
