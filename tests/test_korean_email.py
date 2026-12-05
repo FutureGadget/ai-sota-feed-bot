@@ -313,4 +313,4 @@ class CommunityPositionTest(unittest.TestCase):
             self.assertLess(body.index(email._t(used, "by_theme")), card)
             if used == "en":
                 self.assertLess(card, body.index(email._t(used, "threads_weekly")))
-            self.assertLess(card, body.index(email._t(used, "caught_up")))
+            self.assertLess(card, body.index(email._t(used, "caught_up_weekly")))

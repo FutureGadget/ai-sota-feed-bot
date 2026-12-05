@@ -209,7 +209,7 @@ class FrontPageStyleTest(unittest.TestCase):
         double = rf'border-top:3px solid {text}"[^>]*></div><div style="margin-top:2px;border-top:1px solid {text}"'
         for name, (locale, body) in self.rendered.items():
             self.assertRegex(body, double, name)
-            end = body.index(copy._t(locale, "caught_up"))
+            end = body.index(copy._t(locale, "caught_up_weekly" if name.startswith("weekly") else "caught_up"))
             self.assertIn(f"border-top:1px solid {text}", body[end - 400:end], name)
             self.assertIn(f"border-top:3px solid {text}", body[end:end + 200], name)
         self.assertRegex(follow_alert(), double)

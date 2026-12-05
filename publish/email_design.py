@@ -197,12 +197,12 @@ def section_head(locale: str, title: str, dek: str = "") -> str:
     )
 
 
-def end_marker_html(locale: str) -> str:
-    """"You're caught up" between a 1px and a 3px rule."""
+def end_marker_html(locale: str, key: str = "caught_up") -> str:
+    """"You're caught up" (copy ``key``) between a 1px and a 3px rule."""
     return (
         rule(1, top=40)
         + f'<div style="padding:16px 0;text-align:center;font-size:{TYPE["headline"]}px;line-height:1.5;'
-        f'font-weight:700;color:{INK["text"]}"><span style="color:{INK["accent"]}">✓</span> {_t(locale, "caught_up")}</div>'
+        f'font-weight:700;color:{INK["text"]}"><span style="color:{INK["accent"]}">✓</span> {_t(locale, key)}</div>'
         + rule(3)
     )
 

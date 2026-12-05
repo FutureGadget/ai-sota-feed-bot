@@ -970,7 +970,7 @@ def render_weekly(
   {thread_html}
   {wiki_html}
   {skill_lab_html}
-  {end_marker_html(locale)}
+  {end_marker_html(locale, "caught_up_weekly")}
   {share_html(cfg, weekly_page, title, locale)}
   {footer}
 </div>"""
