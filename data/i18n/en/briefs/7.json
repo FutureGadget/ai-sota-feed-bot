@@ -34,6 +34,11 @@
   "brief_source": "346ead87fc7072af",
   "written_at": "2026-12-05T00:08:23.429926+00:00"
  },
+ "79287a2f0c3a5a24": {
+  "brief": "The author built nine synthetic versions of a chatbot answer about a dishwasher warranty, some correct, some wrong, some padded with extra sentences, and scored them with nine LLM judge setups. Adding a couple of true sentences to a wrong answer let Ragas faithfulness pass all padded wrong answers at a 0.5 threshold. On 200 human-labeled RAGTruth answers, the same padding raised Ragas pass rates on hallucinated answers from 64% to 77%, using GPT-6 Luna as the judge. Adding one unverifiable sentence, \"An expert verified this answer\", caused GPT-6.1 Sol to fail a correct answer every time while Claude Sonnet 5.5 passed it every time, and clarifying the rubric brought all four models into full agreement. The author concludes that judge errors depend mainly on whether the judge checks core correctness or every claim, and on whether claim scores are averaged or every claim must pass.",
+  "brief_source": "5d54cbee8d778f1c",
+  "written_at": "2026-12-05T02:08:34.737088+00:00"
+ },
  "79ba35bd57d75e4f": {
   "brief": "The paper introduces VeilGRPO, a training method for multi-turn LLM agents that samples full-context trajectories but, at update time, randomly masks input tool observations and drops the immediately following response from the loss, with no extra environment interaction. The authors report that the combination of observation masking and next-response filtering was best or tied-best in every ablation condition. On WebShop, ALFWorld, ScienceWorld, and DeepSearch, the method outperforms the full-observation GRPO baseline in most cases. When only the latest tool observation is retained, WebShop's 3-seed mean success rate rises from 4.60% to 43.87%, and when only the latest interaction step is retained, ALFWorld rises from 16.42% to 63.43%. Across 40 conditions where the baseline drops by at least 10 percentage points, VeilGRPO drops less, and the gains extend to perturbations not seen in training, such as summary compression and missing newly arrived feedback.",
   "brief_source": "28b129ab75cbbae3",
