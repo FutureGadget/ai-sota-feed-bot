@@ -56,6 +56,7 @@ export const TRANSFER_KEYS = {
   ai_feed_anon_user_id: { kind: "identity" },
   theme: { kind: "keep", allow: ["light", "dark"], startup: true }, // the page writes its default on load
   weekly_view_mode: { kind: "keep", allow: ["scan", "detailed"] },
+  ai_feed_language_choice_v1: { kind: "keep" }, // the language the reader kept or chose
 };
 
 // Keys that are read or written but never move, with the reason.

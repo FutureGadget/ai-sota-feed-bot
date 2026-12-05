@@ -284,21 +284,33 @@ def _alternate_links(code: str, page: str = "index") -> str:
     return "\n".join(rows)
 
 
+def language_link(locale: str, href: str, label: str) -> str:
+    """One link to this page in another language, for every page type.
+
+    site-chrome.js lists it in the language menu, and offers it in the
+    language suggestion with the sentence and link text it carries, written in
+    that language (``language.offer``, ``language.read``).
+    """
+    ui = locales.ui(locale)
+    offer, read = (htmllib.escape(text, quote=True) for text in (ui["language.offer"], ui["language.read"]))
+    href, locale, label = (htmllib.escape(text, quote=True) for text in (href, locale, label))
+    return (
+        f'<a class="site-language-action" href="{href}"'
+        f' data-language-link data-language-locale="{locale}" hidden'
+        f' data-language-offer="{offer}" data-language-read="{read}"'
+        f' aria-label="Read this page in {label}" title="Read in {label}">'
+        f'<span class="ico ico-globe" aria-hidden="true"></span><span>{locale.upper()}</span></a>'
+    )
+
+
 def _language_switch(code: str, page: str = "index") -> str:
     """Links to this page in every other language (shown by site-chrome.js
     only to visitors whose browser prefers that language)."""
-    rows = []
-    for other in page_locales(page):
-        if other == code:
-            continue
-        label = htmllib.escape(locales.get(other).label)
-        rows.append(
-            f'<a class="site-language-action" href="{page_path(other, page)}"'
-            f' data-language-link data-language-locale="{other}" hidden'
-            f' aria-label="Read this page in {label}" title="Read in {label}">'
-            f'<span class="ico ico-globe" aria-hidden="true"></span><span>{other.upper()}</span></a>'
-        )
-    return "\n        ".join(rows)
+    return "\n        ".join(
+        language_link(other, page_path(other, page), locales.get(other).label)
+        for other in page_locales(page)
+        if other != code
+    )
 
 
 # Scripts a loaded script imports on demand. Their text keys must reach the
@@ -351,15 +363,17 @@ def substitute(template: str, code: str, page: str = "index") -> str:
     """Replace every token in ``template`` with its ``code`` value."""
     strings = locales.ui(code)
     links = localized_links(code)
+    # Computed only for the tokens a template uses: the language switch reads
+    # every other language's dictionary.
     values = {
-        "lang": code,
-        "canonical": page_url(code, page),
-        "alternate_links": _alternate_links(code, page),
-        "language_switch": _language_switch(code, page),
-        "locale_query": "" if code == locales.DEFAULT else f"?locale={code}",
-        "manifest_href": manifest_href(code),
-        "source_names": _source_names_data(),
-        "mechanical_why": json.dumps(mechanical_why.CONFIG, ensure_ascii=False).replace("</", "<\\/"),
+        "lang": lambda: code,
+        "canonical": lambda: page_url(code, page),
+        "alternate_links": lambda: _alternate_links(code, page),
+        "language_switch": lambda: _language_switch(code, page),
+        "locale_query": lambda: "" if code == locales.DEFAULT else f"?locale={code}",
+        "manifest_href": lambda: manifest_href(code),
+        "source_names": _source_names_data,
+        "mechanical_why": lambda: json.dumps(mechanical_why.CONFIG, ensure_ascii=False).replace("</", "<\\/"),
     }
 
     def replace(match: re.Match[str]) -> str:
@@ -372,7 +386,7 @@ def substitute(template: str, code: str, page: str = "index") -> str:
             return htmllib.escape(links.get(name, name), quote=True)
         if name == "ui_data":
             return match.group(0)  # needs the finished page, see below
-        return values[name]
+        return values[name]()
 
     html = _TOKEN.sub(replace, template)
     return html.replace("{{var:ui_data}}", _ui_data(code, strings, html))

@@ -48,6 +48,7 @@ window.UI = {
     "install.stepShareViewMore": "Нажмите {share} «Поделиться», затем {viewMore} «Ещё».",
     "install.stepViewMoreAdd": "Нажмите {viewMore} «Ещё», затем {add} «На экран «Домой»». Оставьте включённым «Открывать как веб-приложение» и нажмите «Добавить».",
     "install.title": "Добавьте LLM Digest на экран «Домой»",
+    "language.keep": "Остаться на русском",
     "nav.daily": "Обзор дня",
     "nav.desc.community": "Обзоры, пересказанные агентом в виде тредов",
     "nav.desc.daily": "Что изменилось сегодня",

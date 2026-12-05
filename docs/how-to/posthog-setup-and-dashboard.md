@@ -19,6 +19,10 @@ This runbook describes how to enable PostHog for `ai-sota-feed-bot`, verify inge
     the page lacks in the reply's top 12 and showed the "N new stories ·
     Refresh" chip; once per chip; properties `count`, `selected_labels`) and
     `feed_new_stories_refresh` (the reader clicked the chip; same properties)
+  - `language_suggestion_shown`, `language_suggestion_accepted`,
+    `language_suggestion_kept` (the one-line offer of this page in the
+    reader's browser language under the site bar; properties `suggested`,
+    `page_locale`)
   - `engaged_visit` (once per page load, on the first trusted pointer, key,
     wheel or touch input, or after 10 seconds of visible time; properties
     `path`, `trigger`, `ms_since_load`)

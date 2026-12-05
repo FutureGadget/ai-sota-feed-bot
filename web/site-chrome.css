@@ -374,6 +374,60 @@ code, kbd, samp, pre {
   letter-spacing: 0;
 }
 
+/* The language suggestion (site-chrome.js): one line under the site bar, in
+   the suggested language, with a link to that edition and a button to keep
+   this one. It wraps on a phone. */
+.site-language-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--fg);
+  font-size: 0.9375rem;
+  line-height: calc(1.4 + var(--lead, 0));
+}
+
+.site-language-suggest a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-language-suggest a:hover {
+  text-decoration: underline;
+}
+
+.site-language-suggest button {
+  min-height: 0;
+  margin: 0 0 0 auto;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: calc(1.2 + var(--lead, 0));
+  cursor: pointer;
+}
+
+.site-language-suggest button:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+@media (max-width: 640px) {
+  .site-language-suggest button {
+    margin-left: 0;
+  }
+}
+
 /* The language menu (site-chrome.js): a closed summary that is one more bar
    button, and a list of every language below it. The UI library's boxed
    <details> defaults (border, clipping, chevron row, inset content) are
