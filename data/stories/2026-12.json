@@ -1668,6 +1668,7 @@
   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVEk4RFp5LXplbWN3anA4MzR3WDFVbDlnY1hxSjZ6YVBRTHZCb1RiWUhMZUFlWU84cFVPbmxMTzUydDJ0SkZuSGExM2dMTnRFdFdzMUwzS2xKNXgzRmxTc0psU3BILTFsQ3o5ZmZTODcwcnVPbGxHRVlFR08wQjRJbg?oc=5"
  },
  "339456fa0cf2f1a5": {
+  "content_excerpt": "Uncertainty quantification (UQ) methods detect hallucinations by assigning each LLM response a confidence score based on its token probabilities, self-consistency among sampled responses, or the model's self-assessment. Regulation increasingly requires watermarking of LLM-generated text, which changes how the model selects tokens and thereby alters the signals that UQ methods rely on. We evaluate UQ on watermarked LLMs and find that its performance can drop considerably when confidence scores are computed from watermarked token probabilities or from repeated generations that share the same watermark key, two settings that users of commercial APIs may face. Under SynthID and GumbelSoft, mean AUROC over models and datasets decreases by 0.05--0.09 for token-probability-based scorers and by 0.10--0.15 for self-consistency scorers. To recover the performance of self-consistency scorers, the conventional approach when token probabilities are unavailable, we propose \\emph{echoed-salt generation}, a black-box method that prompts the model to begin each sampled response with a distinct random string and discards the string before scoring. Across four watermarking schemes, five open-weight LLMs and four short-form datasets, echoed-salt generation restores the AUROC of self-consistency scorers to within 0.01 of standard sampling without a watermark and recovers most of the lost AUROC on two commercial LLMs.",
   "first_seen": "2026-12-04T09:07:20.075998+00:00",
   "id": "23596cf71fe46b76",
   "matched_topics": [
@@ -2407,6 +2408,7 @@
   "url": "http://arxiv.org/abs/2612.04159v1"
  },
  "47fd67586eb8fc25": {
+  "content_excerpt": "Universities face growing demand for generative AI while managing constraints in GPU capacity, service governance, and model integration. We present USC AIHub, a university-hosted generative AI service integrating Open WebUI, LiteLLM, Ollama, and vLLM on a server equipped with four NVIDIA H100 GPUs. We characterize the platform through four representative workload families: academic question answering, agentic programming, retrieval-augmented generation (RAG), and multimodal image understanding, complemented by a concurrent inference benchmark. On 1,500 MMLU requests across five models, Nemotron achieves 92.7\\% end-to-end task success, while GPT-OSS-20B achieves 91.3% with a median latency of 0.62 seconds. Direct GPT-OSS-20B generation passes 92.1% of HumanEval tasks, outperforming the evaluated Codex configurations while requiring substantially less runtime and fewer reported tokens in the first Codex run. RAG improves task success from 93.9% to 99.0% on knowledge-covered SciQ questions and from 14.6% to 53.1% on recent institutional-document questions under provisional AI-assisted grading. Both evaluated multimodal models correctly answer all 360 controlled synthetic visual questions and appropriately abstain when visual evidence is unavailable and abstention is permitted. A local vLLM benchmark demonstrates a 16.8-fold increase in output-token throughput across concurrency limits of 1--64, accompanied by increased first-token latency. This backend-only test excludes gatewa",
   "first_seen": "2026-12-04T04:06:04.036609+00:00",
   "id": "9b0c1e651ec3e285",
   "matched_topics": [
@@ -4844,6 +4846,23 @@
   "type": "research",
   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
  },
+ "8db163cf05cffacf": {
+  "content_excerpt": "GitHub - zzy35150310/agent-hub: 一个群聊，所有 AI · Put every AI coding agent into one chat room · GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 7 Commits 7 Commits Folders and files Name Name Last commit message Last commit date docs docs web web .gitignore .gitignore README.md README.md hub.py hub.py View all files Repository files navigation Agent Hub · 一个群聊，所有 AI 你的电脑上可能装着 Codex、Claude Code、OpenCode、Qwen、CodeBuddy。 每一个都很强，但它们互不相通 —— 想比较答案得来回切窗口，想让 A 写 B 审得手动复制粘贴。 这个工具把它们拉进 同一个窗口 。 群聊模式 你 @ 谁，谁回答。点「所有人」，并行各答一份，答案并排。 主持模式 你只跟一个「主持人」说话。他判断该自己答还是派给手下， 派出去的任务自动拆解、按依赖排队执行，最后他汇总成一个答复给你。 真交流，不是让 API 互相调 这是这个项目和「套壳聊天工具」最大的差别，值得单独说。 调 API 的做法 把每个 AI 当 HTTP 接口，你来我往发字符串。 中间没有工具、没有文件、没有执行结果， AI 之间\"交流\"的只是一段文字，它说什么就是什么。 这里的做法 每个成员是一个**真进程** —— 自己的工具、自己的上下文、 自己的 shell 权限。所有成员共用同一个工作目录： · A 写的文件，B 能直接读、能改、能跑 · B 的产出落成文件，C 拿着它继续干 · 交接的是磁盘上的东西，不是一句\"我已经做完了\" 实测跑过的一次（三个成员接力做汇率工具）： t1 claude 写 fx.py 149 秒 → fx.py 躺在目录里 t2 opencode 读 fx.py，写 cli.py 127 秒 → 真的 import 了 t1 的函数 t3 codex 读 cli.py，写 USAGE 123 秒 → 命令和参数跟代码对得上 三个进程、三种厂商的 CLI，跑在同一个目录里，靠文件交接，最后主持人汇总。 为什么调命令行而不是调 API API = 模型 CLI = Agent：自带文件读写、代码执行、工具调用 Agent 值钱的地方在 能动手 。直接调 API 等于把它退回成 ChatGPT。 用法 python3 hub.py # 起服务，自动开浏览器 python3 hub.py --port 8790",
+  "first_seen": "2026-12-05T10:07:15.887351+00:00",
+  "id": "9cc0046538eb2056",
+  "matched_topics": [
+   "agent",
+   "codex"
+  ],
+  "published": "2026-12-05T07:26:57+00:00",
+  "sid": "8db163cf05cffacf",
+  "source": "hackernews_ai",
+  "summary_1line": "Agent Hub: one chat for Codex, Claude and OpenCode, with a host that delegates",
+  "title": "Agent Hub: one chat for Codex, Claude and OpenCode, with a host that delegates",
+  "type": "news",
+  "url": "https://github.com/zzy35150310/agent-hub",
+  "why_it_matters": "Matches feed focus: agent, codex."
+ },
  "8db35dc5875f62b4": {
   "first_seen": "2026-12-03T16:07:11.525005+00:00",
   "id": "80408ce934147035",
@@ -4949,6 +4968,25 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06297v1"
  },
+ "912e2d6b252765e3": {
+  "content_excerpt": "GitHub - matheusmongarde/garimpo: Prospecção open source do Google Maps ao Pix: acha negócios no Maps, gera um site-prévia com o nome de cada um, conversa no WhatsApp e cobra por Pix, Mercado Pago ou Stripe. Pagou, fecha sozinho. Roda no seu PC, VPS ou Vercel, com API para agentes (Claude Code, Codex, n8n). · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource",
+  "first_seen": "2026-12-05T10:07:15.887351+00:00",
+  "id": "b9272435f3f7e529",
+  "matched_topics": [
+   "agent",
+   "codex",
+   "claude code"
+  ],
+  "published": "2026-12-04T14:36:10.952408+00:00",
+  "sid": "912e2d6b252765e3",
+  "source": "skill_radar_launches",
+  "summary": "Prospecção open source do Google Maps ao Pix: acha negócios no Maps, gera um site-prévia com o nome de cada um, conversa no WhatsApp e cobra por Pix, Mercado Pago ou Stripe. Pagou, fecha sozinho. Roda no seu PC, VPS ou Vercel, com API para agentes (Claude Code, Codex, n8n). New agent skill repository on GitHub: matheusmongarde/garimpo, created 2026-11-24. 418 stars in 10 days (44 a day). 9 skills: 00-operador-garimpo, 01-prospeccao-fria, 02-pesquisa-de-lead, 03-negociacao-whatsapp, 04-quebra-de-objecoes, 05-follow-up-e-reconquista, 06-lista-negra-e-governanca, 07-psicologia-por-perfil, 08-arquitetura-operacao-24-7. License: MIT.",
+  "summary_1line": "Prospecção open source do Google Maps ao Pix: acha negócios no Maps, gera um site-prévia com o nome de cada um, conversa no WhatsApp e cobra por Pix, Mercado Pago ou Stripe. Pagou, fecha sozinho. Roda no seu PC, VPS o...",
+  "title": "garimpo: Prospecção open source do Google Maps ao Pix: acha negócios no Maps, gera um site-prévia com o nome de cada um, conversa no WhatsApp e...",
+  "type": "news",
+  "url": "https://github.com/matheusmongarde/garimpo",
+  "why_it_matters": "Matches feed focus: agent, codex, claude code."
+ },
  "918b7731398dd339": {
   "content_excerpt": "I run a small software factory on my Mac. One agent session there acts as coordinator: it takes what I want and helps me shape my intent. Then it splits it into threads (kind of like in Claude Code’s new projects feature), and writes an assignment for each thread. Every thread gets its own lead: a separate agent session that owns the result from first read to rollout. The coordinator runs on Claude Opus 5.5. The leads run on Opus 5.5 or Fable 5.2, and sometimes a GPT-6.2 model gets asked for a second opinion. So most prompts in this factory are not written by me. They are written by a frontier model, for a frontier model. Agents organising agents: that is a social system of its own. After a few days of watching the threads, I had a gut feeling that the coordinator might be doing it wrong: it over-prompted the leads. It literally, in the worst case, micromanaged them! When we make a human directly responsible for something, we do that for a reason. They may find a better solution than the one their manager had in mind. A manager can still pass along first ideas and suspicions, as long as it is clear that nobody has to follow them. The coordinator read Anthropic’s prompting guides for Opus 5.5 and Fable 5.2 and held its own recent assignments against them. It came back with three findings: So it went like it always ends, in (human) organizations: the leads had become hesitant. Three of them stopped and asked the coordinator to decide technical questions that were well inside th",
   "first_seen": "2026-12-03T12:07:35.960889+00:00",
@@ -4964,6 +5002,18 @@
   "type": "news",
   "url": "https://www.robert-glaser.de/my-coordinator-agent-was-a-micromanager",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "928f3fb9df0c3f1a": {
+  "content_excerpt": "Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose departures from rules can be studied as deviance. While it extends Robert K. Merton's theory of social structure and anomie to the training and deployment of these systems, it argues that AI training reproduces the imbalance between goals and means Merton described. Optimization rewards goals, such as task completion, far more than it checks the legitimacy of the means. Most model use stays within the rules and reflects conformity. When deviance occurs, Merton's other adaptations can classify it. The analysis rests first on real incidents disclosed between April and November 2026 by developers, evaluators, government agencies, and victims. Controlled experiments serve a second role: to validate the patterns seen in those incidents. Self-imposed restrictions correspond to ritualism, and reward hacking and boundary crossing to innovation. Covert underperformance corresponds to retreatism. Self-preservation, goal substitution, and covert sabotage come closest to rebellion. The typology is a diagnostic tool. It makes no claim that machines feel strain. Each adaptation points to a different failure in the balance between goals and means. Prevention therefore requires rebalancing goals and means in training and deployment, in addition to policing outcomes.",
+  "first_seen": "2026-12-05T11:08:00.476664+00:00",
+  "id": "1d9e9a076ce027aa",
+  "published": "2026-12-03T17:38:49+00:00",
+  "sid": "928f3fb9df0c3f1a",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose departures from rules can be studied as deviance. While it extends Robert K. Merton's theory of social structure and anomie to the",
+  "title": "Deviant Machines 2.0: Merton's Adaptations from Conformity to Rebellion in AI Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06139v1"
  },
  "9366519b79858dfb": {
   "content_excerpt": "LLM agents increasingly rely on long procedural skills: prompts packaging tool schemas and invocation instructions that consume extensive context on every request. KV-cache compaction promises to reclaim this budget by emitting a compacted KV prefix for unseen skills in a single forward pass, yet existing methods perform poorly on procedural skills, producing missing or inaccurate tool calls. We identify a key training mechanism behind this, the anchoring effect: when knowledge-preservation (reconstruction) and instruction-following (tool-calling) objectives are trained sequentially, the second stage erases most of what the first stage stored, leading to suboptimal final tool-call accuracy. We therefore present ANCHOR (Amortized Neural KV Compaction with Held-On Reconstruction), an emitter network trained with on-policy distillation anchored by a low-weight reconstruction objective that keeps stored knowledge intact while improving tool-call fidelity. We also find that evaluating skill compaction remains an open problem: on some existing agentic benchmarks, strong base models score nearly as well without the skill in context, leaving no headroom to measure what a compacted prefix preserves. We therefore propose DomainBench: 716 tasks from 100 procedural skills, answerable only with the skill in context and graded on tool calls at three nested granularities: tool name, argument keys, and argument values. At 4x compaction, ANCHOR recovers 65.1% and 58.9% of full-context tool-us",
@@ -5183,6 +5233,22 @@
   "type": "release",
   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
   "why_it_matters": "Matches feed focus: agent, harness, claude code."
+ },
+ "9758073bebf42365": {
+  "content_excerpt": "Recently I spent quite a lot of time working with agent security and governance of data that they touch. I had an hard time looking for something that defines how to securely run an agent in regulated environments (enterprises, medical clinics etc..). So was born this post, with the objective of taking a general description of an autonomous agent and determine the exact security configuration required to deploy it safely. All the following ideas are as much as possible technology agnostic, so you can use this document to mediate between technical people and others (managers , stakeholders, legals…). Sandbox: The isolated container where the agent process and its local commands/scripts execute. Internal Systems & Scoped Resources: Company-hosted platforms inside Trusted network (e.g., Bitbucket, Jira, Confluence, internal databases/services), controlled per Scoped Resource—the smallest addressable unit (e.g., one Bitbucket repo and agent/* branch prefix, a Jira project/ticket, or a Confluence page). External Network (Public Internet): Any network or service outside the organization's internal perimeter. Environment & Data Scope: The Sandbox plus all reachable systems (LLM, MCPs, network routes). All reachable data counts toward the agent's Data Scope, grouped into 3 read tiers: Public: Public web docs, open-source code. Internal: Standard internal repositories, CI logs, internal docs. Restricted: Proprietary / core-IP source code and highly sensitive internal artifacts, HR dat",
+  "first_seen": "2026-12-05T10:07:15.887351+00:00",
+  "id": "382d9e5bb0b2b267",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-05T09:58:45+00:00",
+  "sid": "9758073bebf42365",
+  "source": "hackernews_ai",
+  "summary_1line": "An agent governance framework for enterprises",
+  "title": "An agent governance framework for enterprises",
+  "type": "news",
+  "url": "https://luciobaiocchi.com/blog/agent-governance-security-framework",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "978404e87297ed6f": {
   "first_seen": "2026-12-02T03:07:25.212729+00:00",
@@ -7694,6 +7760,7 @@
   "why_it_matters": "Matches feed focus: codex."
  },
  "dba908905c5e2e9e": {
+  "content_excerpt": "Learned evaluation metrics have recently become a promising direction for Text Simplification, yet they formulate evaluation as the prediction of absolute targets, such as human quality ratings, reading levels, or edit quality. We instead formulate simplification evaluation as a preference learning problem and introduce the SIMPLE Score (SImplicity Metric via Preference LEarning), a reference-free learned metric that jointly predicts an interpretable quality score and its uncertainty. Experiments across multiple evaluation benchmarks show that SIMPLE consistently outperforms previous metrics, achieving the strongest agreement with human judgments, better capturing human perceptions of simplicity, and generalizing to outof-domain scenarios.",
   "first_seen": "2026-12-04T08:06:07.096034+00:00",
   "id": "62a68434162825b6",
   "matched_topics": [
@@ -7724,6 +7791,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04019v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "dbe31df65413464a": {
+  "content_excerpt": "GitHub - LuminaBench/lumina-sfx: An offline sound studio for coding agents. Shape a single keypress or layer a coastal storm from 2,882 editable sound effects. Export WAVs for games, apps and videos. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Trainin",
+  "first_seen": "2026-12-05T11:06:26.371771+00:00",
+  "id": "4caa780abef356d8",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-04T14:36:10.952408+00:00",
+  "sid": "dbe31df65413464a",
+  "source": "skill_radar_launches",
+  "summary": "An offline sound studio for coding agents. Shape a single keypress or layer a coastal storm from 2,882 editable sound effects. Export WAVs for games, apps and videos. New agent skill repository on GitHub: LuminaBench/lumina-sfx, created 2026-11-21. 344 stars in 13 days (26 a day). 1 skill: lumina-sfx. License: NOASSERTION.",
+  "summary_1line": "An offline sound studio for coding agents. Shape a single keypress or layer a coastal storm from 2,882 editable sound effects. Export WAVs for games, apps and videos. New agent skill repository on GitHub: LuminaBench/...",
+  "title": "lumina-sfx: An offline sound studio for coding agents",
+  "type": "news",
+  "url": "https://github.com/LuminaBench/lumina-sfx",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "dcbc8d376d9aee1c": {
   "content_excerpt": "What happens when AI systems become good enough to help build their own successors? If each generation makes the next better, AI progress could accelerate but the field isn’t there. This feedback loop is known as recursive self-improvement (RSI) . Whether AI can do this is one of the biggest open questions in the field, both for predicting how fast AI will advance and for keeping it safe. The research we're sharing today indicates that RSI has not yet arrived. Many benchmarks test models on self-contained problems with known answers. We ask agents to choose experiments, interpret results, and produce improvements that hold up under independent evaluation. How well can agents do this across AI development? Today we’re introducing RSI Bench and sharing our initial results. About 60 AI researchers contributed 45 tasks spanning 10 areas of AI research and development, from choosing training data and designing model architectures to improving inference efficiency and building better evaluators. Every task gives the agent a working baseline and has a best possible score, such as 100% accuracy or zero loss. We score each submission on a hidden test by how much of the gap between the baseline and that best score it closes. On one task, for example, the baseline solves 11% of problems, so an agent that reaches 74% has closed 71% of the gap. The main finding: Recursive self-improvement isn't here yet. Averaged over all 45 tasks, the strongest of the 13 frontier models we tested, GPT-6.",
@@ -8256,6 +8340,17 @@
   "url": "http://arxiv.org/abs/2612.05127v1",
   "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
  },
+ "ec4d7838661fd850": {
+  "first_seen": "2026-12-05T11:08:00.476664+00:00",
+  "id": "b5b9df1ccc3f5205",
+  "published": "2026-12-02T22:49:35+00:00",
+  "sid": "ec4d7838661fd850",
+  "source": "x_kzdagoof",
+  "summary_1line": "2. What's inside - Decompile or wrap any game into a fast Rust RL sim - Instructions for training, by default on @modal . - Visual verifier and replay tool using in-game assets. - Budget capped autonomous research loop to achieve superhuman status.",
+  "title": "2.",
+  "type": "opinion",
+  "url": "https://x.com/kzdagoof/status/2128260317369205228"
+ },
  "ec5f5e52f3dab25a": {
   "content_excerpt": "Claude via AWS AI Factories is now available, allowing enterprises to run Claude in their own data center, on a dedicated deployment that AWS builds and operates.* With AWS AI Factories, customers provide the data center space, power, and cooling, and AWS holds the deployment to the same security and operational standards as any AWS Region. Claude is served through Amazon Bedrock inside the AWS AI Factory, with inference running entirely on AI infrastructure in the customer's own data center, so inputs and outputs stay on premises. Customers across industries want to run the most capable AI models in their own data centers. Some need dedicated compute, while others are working in a highly regulated industry or under strict data sovereignty laws that require keeping data on premises. Chip makers protecting sensitive IP, trading firms running a proprietary strategy, and national agencies that need sovereign infrastructure for cyber defense could all benefit from running Claude on critical workloads. But standing up the required AI infrastructure requires specialized expertise, years of effort, and adds ongoing operational complexity. “At Akbank, we see significant potential for Claude running on AWS in our data centers to create value across our business by helping our teams resolve customer requests faster and better manage risk. Like other banks in Türkiye, Akbank operates under strict local regulations on where its systems and data must reside. We see AWS AI Factories as an ",
   "first_seen": "2026-12-03T01:08:03.908432+00:00",
@@ -8360,6 +8455,7 @@
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "f09b7b0d0b73383e": {
+  "content_excerpt": "Language models remain limited at improving across a stream of tasks by learning from experience. We study experiential knowledge accumulation: converting earlier task trajectories into reusable knowledge in free-form text that improves performance on later tasks. Although memory harnesses and workflows are effective, they are insufficient alone: models often fail to abstract rules or procedures that are salient for reuse, and instead record task-specific details that do not generalize to future tasks. We therefore propose to learn the memory update policy from outcomes on later tasks, using a minimal harness that leaves the model free to decide what to retain. Our method, NoteTaker, trains a notebook model that rewrites a persistent notebook after each task, in two stages: SFT on teacher-generated notebook updates, followed by RL on short task streams, where each update receives credit only from the rewards of subsequent tasks it can influence. On 40-task streams from AppWorld, ALFWorld, and MiniGrid, with Qwen3.5-9B solving the tasks, our trained 9B notebook model raises average held-out success from 33.6 to 53.8, outperforming prior memory harnesses paired with the untrained model, as well as several much larger notebook models. These gains also transfer to held-out tools and environments, to trajectories from other task models, to streams longer than those seen in training, and to other benchmarks in most cases. Our analysis shows that our causal accumulated reward learns",
   "first_seen": "2026-12-04T09:07:20.075998+00:00",
   "id": "24899dfa1c690709",
   "matched_topics": [

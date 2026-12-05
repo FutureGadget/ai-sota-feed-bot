@@ -49,6 +49,7 @@ snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 | `model-prices-refresh.yml` | GitHub schedule every 15 minutes | `pipeline/model_pricing.py` - OpenRouter catalog and provider offers into `data/models/pricing.json`; static rendering joins benchmark and pricing snapshots for `/models` and `/models/compare` |
 | `ci.yml` | pushes to `main` and pull requests | Python and JavaScript regression suites on a clean hosted runner |
 | `judge-benchmark.yml` | manual `workflow_dispatch` only | `pipeline/quality_benchmark.py run --provider openrouter` on a labeled set (default the X-post opinion set) with the `OPENROUTER_API_KEY` secret; report in the run summary and an artifact; commits nothing |
+| `setwise-eval.yml` | manual `workflow_dispatch` only, from `main` | `scripts/setwise_eval.py` on the owner-graded stories with the workload-identity Anthropic credentials; per-day and pooled AUC in the run summary and the report as an artifact; commits nothing |
 | `skills-refresh.yml` | cron-job.org external ticker every 6h (01:50/07:50/13:50/19:50 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`) and launch detection (`data/skills/launches.json`, read by the feed's `skill_radar_launches` source). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
 | `i18n-translate.yml` | GitHub `schedule:` daily 23:30 UTC; `workflow_dispatch` (`locale` blank = all) | `scripts/translate.py` for every non-English language in `config/locales.json`, one after another under the `feed-pipeline` group: at most 400 pages and 30 minutes per language, a 2-day window for stories, only changed fields sent. One paid checkpoint per run through `scripts/persist_static_i18n.py` (recover, prepare, checkpoint, publish), then a deploy. Red when any page failed |
 | `push-notify.yml` | `workflow_run` after "Deploy to Cloudflare" succeeds; `workflow_dispatch` (dry run by default) | `pipeline/push_notify.py` - Web Push for the installed app: front-page, Watchlist, followed-storyline and recap events, folded to one push per reader per run, quiet hours and a daily cap. Reads subscriptions and keeps its cursor in R2 `push/` (no git commits). No-ops without `VAPID_PRIVATE_KEY` |
@@ -311,10 +312,20 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     non-fatal (no-ops without `POSTHOG_PROJECT_API_KEY`); uses `requests` and
     the project write key (`phc_…`), NOT the personal API key the read-side
     helpers use
+  - `brief_replay.py`, `brief_labels.py` - inputs of the offline Brief rank
+    scorecard. `brief_replay` rebuilds the ledgers for the retained pool days
+    under a `config/brief.yaml` variant (one `brief_ledger.admit_run` per
+    production run, never into `data/brief`) and gets the served order from
+    `api/feed.js` through `scripts/brief_order.mjs`. `brief_labels` holds the
+    labels (silver: stories a daily recap carried; gold: owner grades), their
+    join to Brief cards and the grading-packet sample. Used by
+    `scripts/feed_replay.py`
   - `feed_metrics.py` - pure replay metrics for the served Brief: admission
     coverage vs judge keeps, gate/quota reasons, role/source mix, publish-to-
     admission lag, top-10 Jaccard/rank displacement, and unexpected-eviction
-    detection. Used by `scripts/feed_replay.py`.
+    detection, plus the rank scorecard (recall of labeled stories in the top 5
+    and top 12, nDCG, the four ship gates, a seeded random-order noise band).
+    Used by `scripts/feed_replay.py`.
   - `source_health.py`, `source_alerts.py`, `ops_daily_summary.py`,
     `prune_runtime_data.py` — ops
   - `collect_models.py` - Model Release Radar data layer: joins LMArena
@@ -518,7 +529,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `build_site.py` (the deploy build: regenerates static pages and stages
   `public/`), `r2_sync.py` (publishes the API's data allowlist to R2),
   `build_served_data.mjs` (precomputes the expensive multi-file reads),
-  `feed_replay.py` (served-Brief stability/admission scorecard; runbook
+  `feed_replay.py` (served-Brief stability/admission scorecard; `rank`
+  replays the Brief under a config variant and scores its top 5 and top 12
+  against recap and owner labels, `compare` prints the four ship gates,
+  `packet` writes the owner's grading sample; runbook
   `docs/how-to/feed-replay.md`),
   `persist_static_i18n.py` (paid static-output checkpoint/recovery and offline
   publication; delta-merges the spend ledger with idempotent receipts in
@@ -636,7 +650,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   foundations), attaches the judge fields, filters known drops, and uses
   judge categories as the starting `category_hint`.
 - `data/quality/feed_benchmark/runs/` - generated `feed_replay.py` reports
-  (`report.json`, `report.md`); gitignored, never read at request time.
+  (`report.json`, `report.md`; a `rank-<name>/` run also holds its replayed
+  `ledger/`); gitignored, never read at request time.
 - `data/quality/benchmark/` — frozen 50-item Jev benchmark (`items.json`,
   `labels.md`, fetched `content_cache.json`, synthetic `fixture_scores.json`)
   and generated `runs/`; `data/quality/cache/` holds judge responses;
@@ -775,6 +790,12 @@ APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
 503 until `VAPID_PUBLIC_KEY` is set).
 
 ## Gotchas (cache these, they cost tokens to rediscover)
+- **Python tests run only under `python -m unittest discover -s tests -p 'test_*.py'`.**
+  pytest is not installed locally or in CI. Discovery skips plain module-level
+  `def test_*` functions, so a file that has them ends with
+  `load_tests = function_tests.load_tests_for(__name__)` (`tests/function_tests.py`).
+  Use `unittest.mock.patch` and `tempfile` instead of pytest fixtures.
+  `tests/test_function_tests_collected.py` fails for any uncollected function.
 - **YouTube items use `youtu.be/<id>`, never `watch?v=<id>`.** Every URL
   canonicaliser in the pipeline drops the query string, so watch URLs collapse
   every video into one item before editorial clustering. The collector's

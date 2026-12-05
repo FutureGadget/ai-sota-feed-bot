@@ -19,6 +19,10 @@ Use this to avoid overfitting one run/day.
 - Keep `max_per_source` constraints in slots.
 - Keep `vendor_general_updates` low priority unless explicitly needed.
 - Prefer slot changes over aggressive bias swings.
+- Learned source tuning (`auto_tune:` in `config/ranking.yaml`) uses explicit
+  reader votes only. The click-rate part is off (`ctr_enabled: false`) until
+  the client logs item-level impressions with enough volume and the click
+  query filters bots (decision log, 2026-12-05).
 
 ## Minimum validation checklist
 - `run_full.sh` reaches `FULL_RUN_OK`

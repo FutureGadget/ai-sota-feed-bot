@@ -79,7 +79,14 @@ adjustments applied by the ranking pipeline:
 - **Explicit signal:** net feedback per source within the rolling window;
   score = (useful − irrelevant − hype) / n, scaled by `explicit_weight`.
   Requires `min_explicit_events` before a source moves.
-- **Implicit signal (CTR blend):** per-source clicks pulled from PostHog
+- **Implicit signal (CTR blend), off since 2026-12-05:** `ctr_enabled: false`
+  keeps every `delta_ctr` at 0. `apply` still computes and records each
+  source's `ctr_ratio` in `details`, and the file's `config.ctr_enabled`
+  says the part is off, so the reader-tuning banner, the "Reader-boosted"
+  badge and the ops summary reflect explicit votes only. Turn it back on only
+  when the client logs item-level impressions with positions (exec plan
+  `2026-12-05-feed-value-score.md`, phase 1) with enough volume, and the
+  `sync-ctr` click query filters bots. When on: per-source clicks pulled from PostHog
   (`auto_tune.py sync-ctr` → `data/feedback/ctr_clicks.json`) divided by
   rank-weighted exposure (1/log2(rank+1)) computed from
   `data/processed/runs/` snapshots — the web client only reports batched
