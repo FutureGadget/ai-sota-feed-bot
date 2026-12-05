@@ -55,7 +55,7 @@ function ledgerCards(labels = {}) {
     judge_score: 0.8,
     ...(labels[id]
       ? {
-          reader: { job: labels[id][0], distance: 'core', evidence: 'numbers', use: 'apply', rubric: 'r1' },
+          reader: { job: labels[id][0], distance: 'core', measured: 0.9, actionable: 0.6, rubric: 'r1' },
           reader_score: labels[id][1],
         }
       : {}),

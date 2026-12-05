@@ -27,10 +27,11 @@
     .ro-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--border); }
     .ro-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem; padding: .8rem 0; border-top: 1px solid var(--border); }
     .ro-num { font-family: var(--font-mono); font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.4; }
-    .ro-title { display: block; color: var(--fg); font-weight: 600; line-height: calc(1.35 + var(--lead, 0)); text-decoration: none; overflow-wrap: anywhere; }
+    .ro-title { display: block; color: var(--fg); font-weight: 600; line-height: calc(1.35 + var(--lead, 0)); text-decoration: none; overflow-wrap: break-word; }
     .ro-title:hover { text-decoration: underline; text-underline-offset: 3px; }
     .ro-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; margin-top: .3rem; font-size: .8125rem; color: var(--muted); }
     .ro-reason { margin-top: .3rem; font-size: .875rem; color: var(--fg); }
+    .ro-q { white-space: nowrap; }
     .ro-both { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); line-height: 1.5; }
     .ro-empty { padding: 1rem 0; border-top: 1px solid var(--border); }
     .ro-ask { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
@@ -42,7 +43,7 @@
     .ro-choices button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .ro-chosen { min-height: 1.5em; margin: .75rem 0 0; }
     footer { margin: 2.5rem 0 2rem; font-size: .875rem; }
-    footer a { color: var(--accent); }
+    footer a { color: var(--accent); white-space: nowrap; }
   </style>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch (e) {}
@@ -84,7 +85,7 @@
     </section>
     <section class="ro-col" aria-labelledby="roReaderHead">
       <h2 id="roReaderHead">Engineer's order</h2>
-      <p class="muted ro-sub">The same window, ranked by what changed, what was proven and what is new. <a href="/?order=reader">See it on the home page</a>.</p>
+      <p class="muted ro-sub">Ranked by what changed, what was proven and what is new.</p>
       <ol class="ro-list" id="roReader"></ol>
     </section>
   </div>
@@ -99,7 +100,7 @@
     <p class="muted ro-chosen" id="roChosen" aria-live="polite"></p>
   </section>
 
-  <footer><a href="/">Back to the live feed</a></footer>
+  <footer><a href="/?order=reader">See the engineer's order on the home page</a> · <a href="/">Back to the live feed</a></footer>
 </main>
 <script>
   (function () {
@@ -124,7 +125,13 @@
     var CHOICE_KEY = 'ai_feed_brief_order_choice_v1';
     var COMPOSED = { changed: 1, new: 1, proven: 1, fill: 1 };
     var CHOICE_LABELS = { served: 'As served', reader: "Engineer's order", no_difference: 'No real difference' };
-    var JOB_WORDS = { changed: 'Changed', proven: 'Proven', new: 'New', noise: 'Nothing new for this reader' };
+    var JOB_WORDS = {
+      changed: 'Changed: a model, API or tool you can use',
+      proven: 'Proven: someone ran it and reports what happened',
+      new: 'New: not yet proven by use',
+      noise: 'Noise: nothing new for this reader',
+    };
+    var MEASURED_AT = 0.7;
 
     function esc(v) {
       return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -146,15 +153,18 @@
       try { window.aiFeedPostHog && window.aiFeedPostHog.capture && window.aiFeedPostHog.capture(event, props); } catch (e) {}
     }
 
-    function reason(r) {
+    // A line never starts with the separator: it ends the segment before it,
+    // and the short qualifiers do not break inside.
+    function reasonHtml(r) {
       if (!r || !r.job) return 'Not labelled yet';
       var parts = [JOB_WORDS[r.job] || r.job];
-      if (r.job === 'changed') parts.push(r.use === 'apply' ? 'an API or tool you can use' : 'a model or tool you rely on');
-      else if (r.job === 'proven') parts.push(r.evidence === 'numbers' ? 'with numbers' : r.evidence === 'detail' ? 'with specifics' : 'reported from use');
-      else if (r.job === 'new') parts.push(r.use === 'apply' ? 'worth trying' : 'worth a look');
-      if (r.distance === 'adjacent') parts.push('next to agent work');
-      else if (r.distance === 'far') parts.push('far from agent work');
-      return parts.join(' · ');
+      if (Number(r.measured) >= MEASURED_AT) parts.push('with measured results');
+      if (r.distance === 'core') parts.push('close to agent work');
+      else if (r.distance === 'adjacent') parts.push('infrastructure');
+      return parts.map(function (p, i) {
+        var text = esc(p) + (i < parts.length - 1 ? ' \u00b7' : '');
+        return i ? '<span class="ro-q">' + text + '</span>' : text;
+      }).join(' ');
     }
     function placement(it) {
       var folded = it.served_beyond_cap || it.served_rank > SIZE;
@@ -171,7 +181,7 @@
       var name = names[it.source] || it.source || '';
       return '<li class="ro-row"><span class="ro-num">' + n + '</span><div>'
         + '<a class="ro-title" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener">' + esc(it.title || 'Untitled') + '</a>'
-        + (withReason ? '<div class="ro-reason">' + esc(reason(it.reader)) + '</div>' : '')
+        + (withReason ? '<div class="ro-reason">' + reasonHtml(it.reader) + '</div>' : '')
         + '<div class="ro-meta"><span>' + esc(name) + '</span>'
         + (withReason ? '<span>' + esc(placement(it)) + '</span>' : '')
         + (inBoth ? '<span class="ro-both" title="In both lists">In both</span>' : '')

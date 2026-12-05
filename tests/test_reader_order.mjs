@@ -12,7 +12,7 @@ function card(id, reader, extra = {}) {
   const base = { id, title: id, source: 'src' };
   if (!reader) return { ...base, ...extra };
   const [job, distance, score] = reader;
-  return { ...base, reader: { job, distance, evidence: 'detail', use: 'apply', rubric: 'r' }, reader_score: score, ...extra };
+  return { ...base, reader: { job, distance, measured: 0.8, actionable: 0.5, rubric: 'r' }, reader_score: score, ...extra };
 }
 
 const ids = (rows) => rows.map((r) => r.card.id);
@@ -20,6 +20,7 @@ const ids = (rows) => rows.map((r) => r.card.id);
 test('the owner-approved trial day composes the approved top 12', () => {
   const order = readerOrder(trial);
   const top = order.slice(0, 12).map((r) => r.servedRank);
+  assert.deepEqual(top, [8, 11, 19, 15, 1, 36, 29, 42, 47, 12, 54, 44]);
   for (const served of [19, 42, 8, 11, 44, 15]) assert.ok(top.includes(served), `served ${served} is in the top 12`);
   for (const served of [2, 3, 4, 6, 7, 9]) assert.ok(!top.includes(served), `served ${served} is not in the top 12`);
   assert.equal(order.length, trial.length);
