@@ -67,6 +67,7 @@ test('Past 24h sends a rolling arrival window, not the local calendar day', () =
     const customRangeState = { from: '', to: '' };
     const presetDaysState = '1';
     const limitState = '200';
+    const briefOrderState = '';
     const window = { location: { origin: 'https://example.test' }, UI: { locale: 'en', defaultLocale: 'en' } };
     function getSelectedLabels() { return ['brief']; }
     console.log(buildFeedUrl());
@@ -99,6 +100,7 @@ test('wider presets keep local calendar boundaries and publish-date windows', ()
     const customRangeState = { from: '', to: '' };
     const presetDaysState = '3';
     const limitState = '200';
+    const briefOrderState = '';
     const window = { location: { origin: 'https://example.test' }, UI: { locale: 'en', defaultLocale: 'en' } };
     function getSelectedLabels() { return ['brief']; }
     console.log(buildFeedUrl());
@@ -122,6 +124,7 @@ test('a page in another language asks the feed API for that language', () => {
     const customRangeState = { from: '', to: '' };
     const presetDaysState = 'all';
     const limitState = '200';
+    const briefOrderState = '';
     const ui = (locale) => ({ locale, defaultLocale: 'en' });
     const urlFor = (locale) => {
       globalThis.window = { location: { origin: 'https://example.test' }, UI: ui(locale) };
