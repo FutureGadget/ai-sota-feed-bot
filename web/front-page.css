@@ -27,6 +27,25 @@
   background:radial-gradient(circle, currentColor 0 .85px, transparent 1.25px) no-repeat center / 100% 100%; }
 /* A status part ("2시간 전 업데이트") breaks only where it is wider than the line. */
 .meta-part { display:inline-block; max-width:100%; }
+/* Live cue: a dot that breathes while the feed is fresh, the age, then
+   "checked hourly" or the new-stories chip in one grid cell. The hidden
+   sizer holds the longest chip, so the chip never changes the line. */
+.live-dot { display:inline-block; width:8px; height:8px; margin-right:.5rem; border-radius:50%;
+  background:var(--muted); opacity:.6; }
+.live-cue.is-fresh .live-dot { background:var(--signal); opacity:1; }
+@media (prefers-reduced-motion: no-preference) {
+  .live-cue.is-fresh .live-dot { animation:live-breathe .7s ease-in-out infinite alternate; }
+}
+@keyframes live-breathe { from { opacity:.3; } to { opacity:1; } }
+.live-tail { display:inline-grid; vertical-align:bottom; }
+.live-tail > * { grid-area:1 / 1; justify-self:start; }
+.live-new { min-height:0; margin:0; padding:0 .55rem; border:0; border-radius:999px;
+  background:color-mix(in srgb, var(--signal) 14%, var(--bg)); color:var(--signal);
+  font-family:var(--font-mono); font-size:.75rem; font-weight:600; line-height:inherit;
+  white-space:nowrap; cursor:pointer; }
+.live-new:hover { text-decoration:underline; }
+.live-sizer, .live-tail[data-live-tail="checked"] > .live-new,
+.live-tail[data-live-tail="new"] > .live-checked { visibility:hidden; }
 .controls-bar { border-top:1px solid var(--border); padding-block:4px; }
 /* The active tab is a boxed pill and the search toggle sits behind a hairline
    divider; the row's vertical padding keeps the pill off the row's rules on

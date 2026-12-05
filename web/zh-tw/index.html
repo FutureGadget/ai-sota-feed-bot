@@ -209,6 +209,10 @@
         "install.stepShareViewMore": "點選 {share} 分享，再點選 {viewMore} 檢視更多。",
         "install.stepViewMoreAdd": "點選 {viewMore} 檢視更多，再點選 {add} 加入主畫面。保持「作為網頁 App 開啟」開啟，然後點選「加入」。",
         "install.title": "把 LLM Digest 加入主畫面",
+        "live.checked": "每小時檢查",
+        "live.newMany": "{n} 則新報導 · 重新整理",
+        "live.newOne": "{n} 則新報導 · 重新整理",
+        "live.updated": "{when}更新",
         "meta.filtered": "{total} 則新聞中的 {n} 則",
         "meta.hidden": "{n} 則已隱藏",
         "meta.newSince": "上次造訪後新增 {n} 則",
@@ -217,7 +221,6 @@
         "meta.storiesOf": "{total} 則新聞中的 {n} 則",
         "meta.storiesOne": "{n} 則新聞",
         "meta.topics": "主題：{labels}",
-        "meta.updated": "{when}更新",
         "meta.updating": "正在更新簡報...",
         "meta.withRange": "{range}的 {count}",
         "nav.daily": "每日回顧",
@@ -4178,21 +4181,98 @@
     // space with its dot painted as the background, so where the line wraps
     // the browser drops that space, dot and all, instead of ending a line
     // with a stray "·". The line wraps only there: each part stays whole.
-    function setMetaLine(text) {
+    // `tail` holds ready-made parts (the live cue) that follow the text.
+    function setMetaLine(text, tail = []) {
       const meta = document.getElementById('meta');
       meta.replaceChildren();
-      text.split(' · ').forEach((part, i) => {
+      const parts = text.split(' · ').map((part) => {
+        const item = document.createElement('span');
+        item.className = 'meta-part';
+        item.textContent = part;
+        return item;
+      });
+      [...parts, ...tail].forEach((part, i) => {
         if (i) {
           const sep = document.createElement('span');
           sep.className = 'meta-sep';
           sep.textContent = ' ';
           meta.append(sep);
         }
-        const item = document.createElement('span');
-        item.className = 'meta-part';
-        item.textContent = part;
-        meta.append(item);
+        meta.append(part);
       });
+    }
+
+    // Live cue: when the shown feed was built, and whether newer stories
+    // wait. The dot breathes only while that build is fresh. A poll while the
+    // tab is visible never touches the list; it swaps "checked hourly" for a
+    // chip that re-renders from the fetched reply. The chip and the text share
+    // one grid cell sized for the longest chip, so neither moves the line.
+    const LIVE_FRESH_MS = 90 * 60 * 1000;
+    const FEED_POLL_MS = 10 * 60 * 1000;
+    // A poll reply with stories the page lacks: { key, data, count }.
+    let pendingFeed = null;
+
+    function liveCueState(updatedAt, now) {
+      const at = Date.parse(updatedAt || '');
+      if (!Number.isFinite(at)) return null;
+      return { when: fmtRelTime(new Date(at).toISOString()), fresh: now - at < LIVE_FRESH_MS };
+    }
+
+    function liveCueParts() {
+      const state = liveCueState(feedCache.updatedAt, Date.now());
+      if (!state) return [];
+      const cue = document.createElement('span');
+      cue.className = 'meta-part live-cue';
+      cue.dataset.liveCue = '';
+      cue.classList.toggle('is-fresh', state.fresh);
+      const dot = document.createElement('span');
+      dot.className = 'live-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      const updated = document.createElement('span');
+      updated.className = 'live-updated';
+      updated.textContent = t('live.updated', { when: state.when });
+      cue.append(dot, updated);
+
+      const tail = document.createElement('span');
+      tail.className = 'meta-part live-tail';
+      tail.dataset.liveTail = pendingFeed ? 'new' : 'checked';
+      tail.setAttribute('aria-live', 'polite');
+      const checked = document.createElement('span');
+      checked.className = 'live-checked';
+      checked.textContent = t('live.checked');
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'live-new';
+      chip.dataset.liveRefresh = '';
+      chip.textContent = pendingFeed ? liveChipText(pendingFeed.count) : '';
+      const sizer = document.createElement('span');
+      sizer.className = 'live-new live-sizer';
+      sizer.setAttribute('aria-hidden', 'true');
+      sizer.textContent = liveChipText(BRIEF_STORIES);
+      tail.append(checked, chip, sizer);
+      return [cue, tail];
+    }
+
+    function liveChipText(n) {
+      return t(n === 1 ? 'live.newOne' : 'live.newMany', { n });
+    }
+
+    // The minute tick rewrites the age and the dot, nothing else.
+    function tickLiveCue() {
+      const cue = document.querySelector('[data-live-cue]');
+      const state = liveCueState(feedCache.updatedAt, Date.now());
+      if (!cue || !state) return;
+      cue.classList.toggle('is-fresh', state.fresh);
+      const text = t('live.updated', { when: state.when });
+      const updated = cue.querySelector('.live-updated');
+      if (updated.textContent !== text) updated.textContent = text;
+    }
+
+    function showNewStoriesChip() {
+      const tail = document.querySelector('[data-live-tail]');
+      if (!tail || !pendingFeed) return;
+      tail.querySelector('[data-live-refresh]').textContent = liveChipText(pendingFeed.count);
+      tail.dataset.liveTail = 'new';
     }
 
     const LIST_FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -4626,7 +4706,9 @@
     }
 
     // Last fetched feed payload; search re-renders from here without refetching.
-    let feedCache = { items: [], runs: [], freshAdded: 0, runId: null, totalItems: 0, hasMore: false, labelCounts: null };
+    // updatedAt: when the shown feed was built (the newest run, else the
+    // Brief ledger's last write), for the live cue.
+    let feedCache = { items: [], runs: [], freshAdded: 0, runId: null, totalItems: 0, hasMore: false, labelCounts: null, updatedAt: '' };
     // Render bookkeeping. lastRenderedListHtml mirrors what we last wrote to
     // #list so identical re-renders (decoration pass, retried runs) skip the
     // DOM write; lastGoodListHtml holds the newest markup that contained real
@@ -4856,7 +4938,6 @@
         const t = Date.parse(r?.run_at || '');
         return Number.isFinite(t) && t > acc ? t : acc;
       }, 0);
-      const updatedNote = latestRunAt ? ` · ${t('meta.updated', { when: fmtRelTime(new Date(latestRunAt).toISOString()) })}` : '';
       const newSince = visible.filter((it) => String(it.tier_hint || '') !== 'tier1_fresh' && isNewSinceLastVisit(it)).length;
       const newNote = newSince > 0 ? ` · ${t('meta.newSince', { n: newSince })}` : '';
       const selectedLabels = getSelectedLabels();
@@ -4876,7 +4957,7 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      setMetaLine(`${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`);
+      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}`, liveCueParts());
       setFeedStatus(countText);
       syncViewControls();
 
@@ -5032,6 +5113,50 @@
       }
     }
 
+    // Shows a feed reply: the list, the status line and the reader-tuning
+    // note, then records the view and the impressions.
+    function applyFeedPayload(data) {
+      const items = data.items || [];
+      const runs = data.runs || [];
+      const runId = runs?.[0]?.run_at || null;
+      feedCache = {
+        items,
+        runs,
+        freshAdded: Number(data.tier1_blend?.fresh_added || 0),
+        runId,
+        totalItems: Number(data.total_items ?? items.length),
+        hasMore: Boolean(data.has_more),
+        labelCounts: (data.label_counts && typeof data.label_counts === 'object') ? data.label_counts : null,
+        updatedAt: runs?.[0]?.run_at || data.ledger?.updated_at || '',
+      };
+      itemsByKey = new Map(items.map((it) => [itemKey(it), it]));
+      feedFetchedAt = Date.now();
+      pendingFeed = null;
+      removeResumePill();
+      renderFeedList();
+      renderReaderTuningNote(data.reader_tuning);
+      maybeHighlightSharedItem();
+
+      posthogCapture('feed_view', {
+        items_count: items.length,
+        runs_count: runs.length,
+        fresh_added: feedCache.freshAdded,
+        selected_labels: getSelectedLabels(),
+      });
+
+      const impressions = items.slice(0, 200).map((it, i) => ({
+        event_type: 'impression',
+        item_id: it.id || `${it.url || ''}::${it.title || ''}`,
+        title: it.title || '',
+        url: it.url || '',
+        source: it.source || '',
+        rank_position: i + 1,
+        run_id: it.ingest_batch_id || it.run_id || runId,
+        ts: new Date().toISOString(),
+      }));
+      captureEvents(impressions);
+    }
+
     async function runInner() {
       // Decorations ride along but never gate the first paint: kick them off,
       // render as soon as feed data lands, re-render once they arrive.
@@ -5069,8 +5194,6 @@
         };
       }
       const items = data.items || [];
-      const runs = data.runs || [];
-      const runId = runs?.[0]?.run_at || null;
 
       // A share landing has its own, wider retry keyed on the default window
       // (maybeHighlightSharedItem widens straight to 30d). Widening to 3d here
@@ -5090,40 +5213,7 @@
         return;
       }
 
-      feedCache = {
-        items,
-        runs,
-        freshAdded: Number(data.tier1_blend?.fresh_added || 0),
-        runId,
-        totalItems: Number(data.total_items ?? items.length),
-        hasMore: Boolean(data.has_more),
-        labelCounts: (data.label_counts && typeof data.label_counts === 'object') ? data.label_counts : null,
-      };
-      itemsByKey = new Map(items.map((it) => [itemKey(it), it]));
-      feedFetchedAt = Date.now();
-      removeResumePill();
-      renderFeedList();
-      renderReaderTuningNote(data.reader_tuning);
-      maybeHighlightSharedItem();
-
-      posthogCapture('feed_view', {
-        items_count: items.length,
-        runs_count: runs.length,
-        fresh_added: feedCache.freshAdded,
-        selected_labels: getSelectedLabels(),
-      });
-
-      const impressions = items.slice(0, 200).map((it, i) => ({
-        event_type: 'impression',
-        item_id: it.id || `${it.url || ''}::${it.title || ''}`,
-        title: it.title || '',
-        url: it.url || '',
-        source: it.source || '',
-        rank_position: i + 1,
-        run_id: it.ingest_batch_id || it.run_id || runId,
-        ts: new Date().toISOString(),
-      }));
-      captureEvents(impressions);
+      applyFeedPayload(data);
 
       // Decoration pass, after analytics so it can't interleave with the
       // first-paint render: re-renders in place (renderFeedList skips the
@@ -5181,21 +5271,59 @@
       document.body.append(pill);
     }
 
-    async function probeFeedForNewRun() {
-      if (resumeProbing || runInFlight) return;
+    // Stories in a reply that the page lacks, among its first `limit`. A new
+    // run can reorder the same stories, which is not news.
+    function unseenStories(items, limit = items.length) {
+      return items.slice(0, limit).filter((it) => !itemsByKey.has(itemKey(it))).length;
+    }
+
+    // What the feed URL asks for, without the rolling window's timestamps,
+    // which change on every call.
+    function feedRequestKey() {
+      return JSON.stringify([getSelectedLabels(), presetDaysState, customRangeState.from, customRangeState.to, limitState]);
+    }
+
+    // The current feed URL's reply, without showing it; null on any failure.
+    async function fetchFeedQuietly() {
+      if (resumeProbing || runInFlight) return null;
       resumeProbing = true;
       try {
+        const key = feedRequestKey();
         const { response, data } = await fetchJsonWithTimeout(buildFeedUrl());
-        if (!response.ok || !data || Array.isArray(data)) return;
+        if (!response.ok || !data || Array.isArray(data)) return null;
         feedFetchedAt = Date.now();
-        // Say "new stories" only when the reply holds a story the page lacks;
-        // a new run can reorder the same stories.
-        const items = Array.isArray(data.items) ? data.items : [];
-        if (items.some((it) => !itemsByKey.has(itemKey(it)))) showResumePill();
+        return { key, data, items: Array.isArray(data.items) ? data.items : [] };
       } catch (_) {
+        return null;
       } finally {
         resumeProbing = false;
       }
+    }
+
+    async function probeFeedForNewRun() {
+      const reply = await fetchFeedQuietly();
+      if (reply && unseenStories(reply.items) > 0) showResumePill();
+    }
+
+    async function pollFeed() {
+      if (document.visibilityState !== 'visible' || viewState !== 'feed' || !feedFetchedAt) return;
+      const reply = await fetchFeedQuietly();
+      if (!reply || viewState !== 'feed' || reply.key !== feedRequestKey()) return;
+      const count = unseenStories(reply.items, BRIEF_STORIES);
+      if (!count) return;
+      const first = !pendingFeed;
+      pendingFeed = { key: reply.key, data: reply.data, count };
+      showNewStoriesChip();
+      if (first) posthogCapture('feed_new_stories_shown', { count, selected_labels: getSelectedLabels() });
+    }
+
+    // The chip: show the reply the poll fetched, in place, with no reload.
+    function applyPendingFeed() {
+      const pending = pendingFeed;
+      if (!pending) return;
+      posthogCapture('feed_new_stories_refresh', { count: pending.count, selected_labels: getSelectedLabels() });
+      if (pending.key === feedRequestKey() && viewState === 'feed' && !runInFlight) applyFeedPayload(pending.data);
+      else refreshFeed({ exitSaved: true });
     }
 
     function onPageResume() {
@@ -5676,6 +5804,11 @@
     });
     window.addEventListener('pageshow', (event) => {
       if (event.persisted) onPageResume();
+    });
+    setInterval(tickLiveCue, 60 * 1000);
+    setInterval(pollFeed, FEED_POLL_MS);
+    document.getElementById('meta').addEventListener('click', (e) => {
+      if (e.target.closest('[data-live-refresh]')) applyPendingFeed();
     });
     window.addEventListener('pageshow', (event) => {
       if (!event.persisted) return;
