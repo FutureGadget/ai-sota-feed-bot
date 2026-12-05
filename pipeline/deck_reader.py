@@ -38,7 +38,7 @@ except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
         raise
     from pipeline import deck_bundle, deck_candidates, deck_select, judged_pool, reader_rank, sources_config
 
-JOB_WORDS = {"changed": "changed", "proven": "proven", "new": "new, not yet proven", "noise": "noise"}
+JOB_WORDS = {"changed": "changed", "proven": "proven", "new": "new, not yet proven"}
 DISTANCE_WORDS = {"core": "close to agent work", "adjacent": "adjacent to agent work", "far": "far from agent work"}
 MEASURED_WORDS = "with measured results"
 ACTIONABLE_WORDS = "actionable this week"
