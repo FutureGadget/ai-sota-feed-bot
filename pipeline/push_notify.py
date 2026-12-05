@@ -365,16 +365,31 @@ def _recap(kind: str, id_field: str) -> dict | None:
     return {id_field: latest[id_field], "text": str(highlights[0] if highlights else latest.get("title") or "")}
 
 
-def load_inputs(state: dict, now: datetime, cfg: Config) -> Inputs:
-    feed = build_localized_feed.fetch_english_feed(build_localized_feed.home_params(now))
+# The seats of the Brief's composed first twelve (lib/reader-order.js).
+FRONT_SEATS = frozenset({"changed", "new", "proven", "fill"})
+
+
+def front_page(items: list[dict], size: int) -> list[dict]:
+    """The first ``size`` stories of the home Brief that hold a composed seat.
+
+    A card without reader labels has no seat. While no card is labelled the
+    Brief is newest first, so every arrival would lead it; none of those is a
+    front-page event.
+    """
     front = []
-    for item in feed.get("items") or []:
-        if item.get("beyond_cap") or not item.get("url"):
+    for item in items:
+        if len(front) == size:
+            break
+        if item.get("reader_seat") not in FRONT_SEATS or not item.get("url"):
             continue
         front.append({"sid": story_store.story_sid(item["url"]), "url": story_store.norm_url(item["url"]),
                       "title": str(item.get("title") or "")})
-        if len(front) == cfg.front_page_size:
-            break
+    return front
+
+
+def load_inputs(state: dict, now: datetime, cfg: Config) -> Inputs:
+    feed = build_localized_feed.fetch_english_feed(build_localized_feed.home_params(now))
+    front = front_page(feed.get("items") or [], cfg.front_page_size)
     storylines = []
     if state.get("storylines_through"):
         for row in publish_follows.moved_storylines(state["storylines_through"]):

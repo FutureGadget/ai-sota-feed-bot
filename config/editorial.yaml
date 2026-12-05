@@ -87,9 +87,11 @@ source_role_prefixes:
 # community: 4 matches the ranking community_signal slot's max_items. At 2 a
 # quiet Saturday whose only fresh source is Hacker News capped the default
 # view at exactly 2 cards while the accumulated pool held 9.
-# The feed API uses these as flood guards for the TOP of the served window:
-# cap-compliant stories lead the Brief, over-cap stories continue under a
-# "More from ..." fold (`beyond_cap`) instead of being removed.
+# The feed API also uses these to keep the top of a view mixed: cap-compliant
+# stories lead and over-cap stories follow them (`beyond_cap`), never removed.
+# That covers the All, News, Platform, Research, Releases and Opinions views,
+# calendar date ranges and RSS. The Brief has its own order and no caps
+# (lib/reader-order.js, config/reader_rank.yaml `composition`).
 caps:
   search: 1
   aggregator: 3
@@ -100,18 +102,17 @@ caps:
   research: 4
   # Posts from watched practitioner X accounts (type: opinion). The API caps
   # them as their own lane, not as practitioner blogs: one per account here,
-  # two in all (role_totals), and the rest under the fold and in the
-  # Opinions tab.
+  # two in all (role_totals), and the rest after them.
   opinion: 1
   launch: 2
   default: 3
 
 # Cross-source totals for the API's accumulated pool. Per-source caps alone
 # let four first-party blogs fill the whole page; these keep the mix bounded.
-# community: 4 is a mix bound for the top of the Brief, not a per-day ceiling:
+# community: 4 is a mix bound for the top of a view, not a per-day ceiling:
 # keep it aligned with the per-source cap and the ranking slot so a
-# community-only window keeps its depth. Over-cap stories stay accessible
-# below the fold rather than disappearing.
+# community-only window keeps its depth. Over-cap stories follow the
+# cap-compliant ones rather than disappearing.
 role_totals:
   search: 1
   aggregator: 2
@@ -124,12 +125,10 @@ role_totals:
   # The skill_launches ranking lane's max_items.
   launch: 2
 
-# Spread repeated sources through the served Brief. Within the cap-compliant
-# cards, the k-th card already placed from one source ranks at
+# Spread repeated sources through the capped views (not the Brief). Within the
+# cap-compliant cards, the k-th card already placed from one source ranks at
 # utility * ((1 - floor) * decay^k + floor) (lib/editorial.js
-# spreadRepeatedSources). Replay of the 2026-11-21..24 ledgers at 0.7/0.3:
-# Hacker News cards in the top ten 4 -> 1-3 and distinct sources 4-6 -> 6-9,
-# for 1-10% lower mean top-ten utility. Remove the key to turn it off.
+# spreadRepeatedSources). Remove the key to turn it off.
 source_decay: {decay: 0.7, floor: 0.3}
 
 search_quarantine:
@@ -188,11 +187,12 @@ search_quarantine:
 # frontier slot should not spend a seat on an ad campaign, a customer story, or
 # an appointment. These patterns apply only to `first_party` sources and are
 # rescued by a concrete engineering signal in the title.
-# Top of the ledger-served Brief (api/feed.js). The ranker enforces the same
-# rules on each edition (config/ranking.yaml `top_band_constraints`), but the
-# default Brief is ordered by admission utility, not by edition rank, so they
-# have to be applied again at serving time. tests/test_brief_top_band.py keeps
-# the two in step. Rules reorder the cap-compliant top; they never drop a card.
+# Top of the Brief lens on a calendar date range (api/feed.js). The ranker
+# enforces the same rules on each edition (config/ranking.yaml
+# `top_band_constraints`), but a range orders many editions by score, so they
+# are applied again at serving time. tests/test_brief_top_band.py keeps the two
+# in step. Rules reorder the cap-compliant top; they never drop a card. The
+# 24-hour Brief has its own order and lead rule (lib/reader-order.js).
 brief_top_band:
   enabled: true
   top_n: 10

@@ -42,6 +42,13 @@ test('non-positive utility keeps a repeat below a close rival', () => {
   assert.equal(sources(spreadRepeatedSources(items, CFG)), 'hn,blog,hn');
 });
 
+test('a card with utility 0 leaves the scored cards as their scores spread them', () => {
+  const scored = [card('hn', 0.9, 'h1'), card('hn', 0.8, 'h2'), card('blog', 0.7), card('hn', 0.6, 'h3')];
+  const urls = (items) => items.map((it) => it.url);
+  const withZeros = spreadRepeatedSources([...scored, card('other', 0, 'z1'), card('hn', 0, 'z2')], CFG);
+  assert.deepEqual(urls(withZeros), [...urls(spreadRepeatedSources(scored, CFG)), 'z1', 'z2']);
+});
+
 test('over-cap cards stay below every cap-compliant card', () => {
   const editorial = {
     caps: { community: 2, default: 3 },

@@ -5,12 +5,16 @@ import crypto from 'node:crypto';
 import {
   collapseStoryClusters,
   isOpinionItem,
+  isResearchItem,
+  isVideoItem,
   orderWithEditorialCaps,
   readEditorial,
+  withoutQuarantined,
 } from '../lib/editorial.js';
 import { readDataJson } from '../lib/data-source.js';
 import { isLocalized, localizedFeedEnabled } from '../lib/locales.js';
 import { isMechanicalWhy } from '../lib/mechanical-why.js';
+import { readerOrder, readerOrderOptions } from '../lib/reader-order.js';
 
 function readJsonSafe(p, fallback) {
   try {
@@ -88,9 +92,10 @@ function readLatest() {
   return readDataJson('processed/latest.json', []);
 }
 
-// Reader-driven source tuning (pipeline/auto_tune.py output). Exposed so the
-// UI can show readers that their clicks/feedback actually move the ranking —
-// the reciprocity that keeps the feedback loop fed.
+// Reader-driven source tuning (pipeline/auto_tune.py output). It moves the
+// edition ranking, so only a view served in that order carries it: the run
+// pool's views. The Brief and the other ledger views are ordered by reader
+// score, which no vote or click changes.
 function readReaderTuning() {
   const data = readDataJson('feedback/source_adjustments.json', null);
   const adj = data?.adjustments;
@@ -331,10 +336,14 @@ function applyLabelFilter(items, selectedLabels) {
   });
 }
 
+// The Brief lens of a calendar date range (the home page's 3, 7 and 30 day
+// views) reads the run pool in the edition ranking's order and still opens as
+// a front page. The two functions below keep its top mixed. The 24-hour
+// Brief does not use them: lib/reader-order.js composes it.
+//
 // The stable score can put four cards from one source in the five-story front
-// page. Keep the pipeline's mix without touching the body: only the top band
-// is rebalanced, and only from the cap-compliant prefix, so an over-cap story
-// never jumps the fold.
+// page. Only the top band is rebalanced, and only from the cap-compliant
+// prefix, so an over-cap story never jumps the fold.
 const BRIEF_TOP_BAND = 5;
 const BRIEF_MAX_PER_SOURCE = 3;
 
@@ -374,21 +383,10 @@ function balanceTopBand(items, primaryCount, topN = BRIEF_TOP_BAND, maxPerSource
   return out.concat(tail, overflow);
 }
 
-function isResearchItem(it) {
-  const slot = String(it?.slot || it?.v2_slot || '').trim().toLowerCase();
-  const cat = String(it?.llm_category || '').trim().toLowerCase();
-  const type = String(it?.type || '').trim().toLowerCase();
-  return slot === 'research_watch' || cat === 'research' || type === 'paper';
-}
-
-function isVideoItem(it) {
-  return String(it?.type || it?.content_kind || '').trim().toLowerCase() === 'video';
-}
-
 // The ranker caps research in an edition's top ten and keeps a paper or a
 // long video out of the lead (pipeline/ranking.py enforce_top_band_constraints).
-// The ledger-served Brief is ordered by admission utility, where an on-topic
-// arXiv paper scores as high as anything, so the same rules are applied here.
+// A range accumulates many editions by score, where an on-topic arXiv paper
+// scores as high as anything, so the same rules are applied here.
 // Each top-band seat goes to the best remaining story the rules allow; a story
 // passed over keeps its place in line for the next seat, so nothing is dropped
 // and the rest of the order is untouched. Only the cap-compliant prefix moves.
@@ -731,9 +729,10 @@ export function readBriefLedger() {
     const ua = Number(a.utility ?? 0);
     const ub = Number(b.utility ?? 0);
     if (ub !== ua) return ub - ua;
+    // Cards without reader labels all have utility 0: newest first.
     const fa = String(a.admitted_at || a.first_seen || '');
     const fb = String(b.admitted_at || b.first_seen || '');
-    if (fa !== fb) return fa.localeCompare(fb);
+    if (fa !== fb) return fb.localeCompare(fa);
     return String(a.url || '').localeCompare(String(b.url || ''));
   });
   const result = { items, files, updated_at: updatedAt, signature };
@@ -795,34 +794,52 @@ function readRunIndexSummaries() {
 }
 
 // Shared window assembly for the ledger, the run pool, and the no-history
-// latest fallback. Keeping one path means the label lens, cap ordering, and
-// top-band balance cannot drift between serving sources.
+// latest fallback, so the label lens and the order cannot drift between
+// serving sources.
+//
+// The Brief is the 24-hour arrival window on the brief lens, what the home
+// page requests. Its order is the reader order (lib/reader-order.js): no source
+// or role caps, no fold flag, no reader tuning. Every other view keeps the
+// editorial caps over the order its source gives it, and the Brief lens of a
+// calendar date range keeps the top-band rules on top of them.
+function inReaderOrder(cards, editorial) {
+  const options = readerOrderOptions(editorial?.reader_rank?.composition);
+  return readerOrder(cards, options).map(({ card, seat, held }) => ({
+    ...card,
+    reader_seat: seat,
+    ...(held ? { reader_held: held } : {}),
+  }));
+}
+
 function assembleServedPool(items, { from, to, windowMode, selectedLabels, editorial, readerTuning, limit }) {
   const windowItems = filterItemsByPublishWindow(items, from, to, windowMode);
-  const editorialItems = editorial
-    ? orderWithEditorialCaps(collapseStoryClusters(windowItems, editorial), editorial)
-    : windowItems;
+  const briefLens = selectedLabels.includes('brief');
+  const brief = briefLens && windowMode === 'arrival';
+  const stories = collapseStoryClusters(windowItems, editorial);
+  const editorialItems = brief ? withoutQuarantined(stories, editorial) : orderWithEditorialCaps(stories, editorial);
+  const tuning = brief ? null : readerTuning;
   const mergedWithLabels = editorialItems.map((it) =>
-    withReaderAdjustment({ ...it, labels: labelsFromItem(it) }, readerTuning)
+    withReaderAdjustment({ ...it, labels: labelsFromItem(it) }, tuning)
   );
-  const availableLabels = summarizeLabels(mergedWithLabels);
-  const winPool = mergedWithLabels;
   const filtered = applyLabelFilter(mergedWithLabels, selectedLabels);
-  const totalItems = filtered.length;
-  const firstOverflow = filtered.findIndex((it) => it.beyond_cap);
-  const primaryCount = firstOverflow === -1 ? filtered.length : firstOverflow;
-  const ordered = selectedLabels.includes('brief')
-    ? balanceTopBand(
-        applyTopBandRules(filtered, primaryCount, editorial?.brief_top_band),
-        primaryCount
-      )
-    : filtered;
+  let ordered = filtered;
+  if (brief) {
+    ordered = inReaderOrder(filtered, editorial);
+  } else if (briefLens) {
+    const firstOverflow = filtered.findIndex((it) => it.beyond_cap);
+    const primaryCount = firstOverflow === -1 ? filtered.length : firstOverflow;
+    ordered = balanceTopBand(applyTopBandRules(filtered, primaryCount, editorial?.brief_top_band), primaryCount);
+  }
   return {
     items: ordered.slice(0, limit),
-    totalItems,
-    availableLabels,
-    winPool,
+    totalItems: filtered.length,
+    availableLabels: summarizeLabels(mergedWithLabels),
+    winPool: mergedWithLabels,
     editorialItems,
+    extras: {
+      reader_tuning: readerTuningSummary(tuning),
+      ...(brief ? { reader_labelled: ordered.filter((it) => it.reader_seat !== 'unlabelled').length } : {}),
+    },
   };
 }
 
@@ -869,7 +886,8 @@ export async function GET(request) {
         windowMode: 'arrival',
         selectedLabels,
         editorial,
-        readerTuning,
+        // Ledger cards are ordered by reader score on every lens.
+        readerTuning: null,
         limit,
       });
       const body = {
@@ -881,7 +899,7 @@ export async function GET(request) {
         total_items: assembled.totalItems,
         has_more: assembled.totalItems > limit,
         available_labels: assembled.availableLabels,
-        reader_tuning: readerTuningSummary(readerTuning),
+        ...assembled.extras,
         ledger: {
           files: usableLedger.files.length,
           updated_at: usableLedger.updated_at,
@@ -905,7 +923,7 @@ export async function GET(request) {
     if (!runs.length) {
       const assembled = assembleServedPool(
         readLatest().map((it) => ({ ...it, first_seen: null, last_seen: null, seen_count: 1 })),
-        { from, to, windowMode: windowMode, selectedLabels, editorial, readerTuning, limit }
+        { from, to, windowMode, selectedLabels, editorial, readerTuning, limit }
       );
       const body = {
         mode: 'latest',
@@ -916,7 +934,7 @@ export async function GET(request) {
         total_items: assembled.totalItems,
         has_more: assembled.totalItems > limit,
         available_labels: assembled.availableLabels,
-        reader_tuning: readerTuningSummary(readerTuning),
+        ...assembled.extras,
       };
       body.label_counts = labelCounts(assembled.winPool);
       // No runs -> the pool-built side map is empty; cluster this fallback's
@@ -939,11 +957,11 @@ export async function GET(request) {
     // seen_count must reflect an item's true feed-arrival time; bounding the
     // scan by the request window makes an item that drops out and later
     // re-enters look freshly "new" again. The shared assembly below applies
-    // the requested window, the editorial mix, and the top-band balance.
+    // the requested window and the view's order.
     const assembled = assembleServedPool(baseItems, {
       from,
       to,
-      windowMode: windowMode,
+      windowMode,
       selectedLabels,
       editorial,
       readerTuning,
@@ -959,7 +977,7 @@ export async function GET(request) {
       total_items: assembled.totalItems,
       has_more: assembled.totalItems > limit,
       available_labels: assembled.availableLabels,
-      reader_tuning: readerTuningSummary(readerTuning),
+      ...assembled.extras,
     };
     body.label_counts = labelCounts(assembled.winPool);
     // The items here are per-request {...it} copies (labels step above), so

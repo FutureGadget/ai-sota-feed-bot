@@ -6,9 +6,11 @@ import test from 'node:test';
 
 import { GET } from '../api/feed.js';
 
-// The ledger-served Brief is ordered by admission utility. The ranker's
-// top-band rules (at most three papers in the top ten, no paper or long video
-// in the lead) are applied again at serving time from editorial.json.
+// The Brief lens of a calendar date range reads the run pool, ordered by the
+// score each story first had. The ranker's top-band rules (at most three
+// papers in the top ten, no paper or long video in the lead) are applied again
+// at serving time from editorial.json. The 24-hour Brief has its own order
+// (tests/test_feed_reader_order.mjs).
 
 const DAY = '2026-10-24';
 const RULES = {
@@ -38,11 +40,7 @@ function card(id, utility, overrides = {}) {
     slot: 'practitioner_analysis',
     v2_slot: 'practitioner_analysis',
     published: `${DAY}T00:00:00Z`,
-    admitted_at: `${DAY}T09:00:00Z`,
-    first_seen: `${DAY}T09:00:00Z`,
-    last_seen: `${DAY}T09:00:00Z`,
-    utility,
-    score_at_first_seen: utility,
+    global_score: utility,
     also_covered: [],
     ...overrides,
   };
@@ -58,10 +56,9 @@ async function brief(t, items, rules) {
     process.chdir(oldCwd);
     fs.rmSync(tmp, { recursive: true, force: true });
   });
-  writeJson(path.join(tmp, 'data', 'brief', `${DAY}.json`), {
-    date: DAY,
-    updated_at: `${DAY}T09:00:00Z`,
-    items: Object.fromEntries(items.map((it) => [it.story_key, it])),
+  writeJson(path.join(tmp, 'data', 'processed', 'runs', '2026', '10', 'run.json'), {
+    run_at: `${DAY}T09:00:00Z`,
+    items,
   });
   // Roomy caps so the fold does not interfere with what is under test.
   const editorial = {
@@ -71,16 +68,17 @@ async function brief(t, items, rules) {
   };
   if (rules) editorial.brief_top_band = rules;
   writeJson(path.join(tmp, 'data', 'processed', 'editorial.json'), editorial);
-  writeJson(path.join(tmp, 'data', 'processed', 'runs_index.json'), []);
+  writeJson(path.join(tmp, 'data', 'processed', 'runs_index.json'), [
+    { run_at: `${DAY}T09:00:00Z`, path: '2026/10/run.json', item_count: items.length },
+  ]);
   process.chdir(tmp);
   const url = new URL('https://example.test/api/feed');
-  url.searchParams.set('window', 'arrival');
   url.searchParams.set('from', `${DAY}T00:00:00Z`);
   url.searchParams.set('to', `${DAY}T23:59:59Z`);
   url.searchParams.set('label', 'brief');
   const res = await GET(new Request(url));
   const body = await res.json();
-  assert.ok(body.ledger, 'the ledger must be the serving source');
+  assert.ok(!body.ledger, 'a calendar range reads the run pool');
   return body.items;
 }
 
@@ -133,7 +131,7 @@ test('the lead lift keeps the front page to three cards per source', async (t) =
   assert.equal(out.length, items.length);
 });
 
-test('without rules in editorial.json the order is the utility order', async (t) => {
+test('without rules in editorial.json the order is the score order', async (t) => {
   const items = [paper('paper0', 2), card('news0', 1.5), card('news1', 1.4)];
   const out = await brief(t, items, null);
   assert.deepEqual(out.map((it) => it.id), ['paper0', 'news0', 'news1']);

@@ -6,9 +6,9 @@ Usage:
     python scripts/feed_replay.py --days 7 --end 2026-10-31 --no-write
 
     python scripts/feed_replay.py rank                 # rank scorecard, production config
-    python scripts/feed_replay.py rank --name coverage-off --set weights.coverage=0
+    python scripts/feed_replay.py rank --name source-guard-8 --set quotas.per_source_per_6h=8
     python scripts/feed_replay.py rank --name variant --config path/to/override.yaml
-    python scripts/feed_replay.py compare baseline coverage-off
+    python scripts/feed_replay.py compare baseline source-guard-8
     python scripts/feed_replay.py packet               # grading packet for the owner
 
 ``rank`` rebuilds the Brief for every retained pool day under a config
@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -142,12 +143,10 @@ def score_day(
         "top_published_before_day": sum(
             1
             for card in order[:BRIEF_SIZE]
-            if not card.get("beyond_cap")
-            and (feed_metrics.parse_ts(card.get("published")) or at) < _day_start(day)
+            if (feed_metrics.parse_ts(card.get("published")) or at) < _day_start(day)
         ),
-        "order": [
-            {"key": feed_metrics.story_key(card), "beyond_cap": bool(card.get("beyond_cap"))} for card in order
-        ],
+        "top_seats": dict(sorted(Counter(str(card.get("reader_seat")) for card in order[:BRIEF_SIZE]).items())),
+        "order": [{"key": feed_metrics.story_key(card), "seat": card.get("reader_seat")} for card in order],
         "labels": {},
     }
     for name, labels in label_sets.items():
@@ -278,6 +277,20 @@ def rank_markdown(report: dict[str, Any]) -> str:
                 f"{_pct(m['ceiling_at_12'])} | {m['ndcg_mean']} |"
             )
         lines.append("")
+    if report.get("admission"):
+        lines += [
+            "## Admission",
+            "",
+            "| day | cards admitted | source guard exempted | role caps exempted | quota rejections by reader job |",
+            "|---|---:|---:|---:|---|",
+        ]
+        for row in report["admission"]:
+            jobs = ", ".join(f"{key}:{value}" for key, value in row["rejected_quota_jobs"].items()) or "-"
+            lines.append(
+                f"| {row['date']} | {row['admitted']} | {row['source_quota_exempted']} | "
+                f"{row['role_quota_exempted']} | {jobs} |"
+            )
+        lines.append("")
     stability = report["stability"]
     lines += [
         "## Stability",
@@ -355,9 +368,30 @@ def rank_lines(report: dict[str, Any]) -> list[str]:
             f"chance_at_12={m.get('chance_at_12')} ceiling_at_12={m.get('ceiling_at_12')} "
             f"ndcg={m['ndcg']} join_rate={m['join']['join_rate']} card_rate={m['join']['card_rate']} "
             f"top_published_before_day={row['top_published_before_day']} "
+            f"top_seats={json.dumps(row.get('top_seats') or {}, sort_keys=True)} "
             f"gold_labeled={row['gold']['labeled']} placement={json.dumps(m['placement'], sort_keys=True)}"
         )
+    for row in report.get("admission") or []:
+        lines.append(
+            "feed_rank_admission "
+            f"date={row['date']} admitted={row['admitted']} "
+            f"source_quota_exempted={row['source_quota_exempted']} "
+            f"role_quota_exempted={row['role_quota_exempted']} "
+            f"rejected_quota_jobs={json.dumps(row['rejected_quota_jobs'], sort_keys=True)}"
+        )
     return lines
+
+
+def admission_row(summary: dict[str, Any]) -> dict[str, Any]:
+    """One replayed day's admission: cards, changed or proven stories the source guard and the
+    role caps let through, and each quota's rejections by reader job at the day's last run."""
+    return {
+        "date": summary["date"],
+        "admitted": summary.get("items", 0),
+        "source_quota_exempted": summary.get("source_quota_exempted", 0),
+        "role_quota_exempted": summary.get("role_quota_exempted", 0),
+        "rejected_quota_jobs": summary.get("rejected_quota_jobs") or {},
+    }
 
 
 def run_dir(name_or_path: str) -> Path:
@@ -379,6 +413,7 @@ def cmd_rank(args: argparse.Namespace) -> None:
         "name": name,
         "overrides": overrides,
         "replayed_days": [row["date"] for row in replay],
+        "admission": [admission_row(row) for row in replay],
         **rank_scorecard(ledger_dir, config, warmup=warmup, split=args.split, first=args.first, last=args.last),
     }
     if not overrides:
@@ -421,7 +456,7 @@ def cmd_compare(args: argparse.Namespace) -> None:
     rows = [{row["date"]: row for row in report["days"]} for report in reports]
     null = feed_metrics.random_order_null(
         (
-            [entry["key"] for entry in rows[0][day]["order"] if not entry["beyond_cap"]],
+            [entry["key"] for entry in rows[0][day]["order"]],
             {story["key"] for story in rows[0][day]["labels"][args.labels] if story["grade"] >= 1},
             sides[0][day][f"hits_at_{BRIEF_SIZE}"],
         )
@@ -485,16 +520,13 @@ def write_packet(
         }
         stories = existing.setdefault("stories", {})
         silver = {story["key"]: story for story in row["labels"]["silver"]}
-        as_cards = [{"story_key": entry["key"], "beyond_cap": entry["beyond_cap"]} for entry in row["order"]]
         other = other_days.get(row["date"])
         picks = brief_labels.packet_sample(
-            as_cards,
+            [{"story_key": entry["key"]} for entry in row["order"]],
             list(silver.values()),
             per_day=per_day,
             rotate=date.fromisoformat(row["date"]).toordinal(),
-            other_order=[{"story_key": e["key"], "beyond_cap": e["beyond_cap"]} for e in other["order"]]
-            if other
-            else None,
+            other_order=[{"story_key": entry["key"]} for entry in other["order"]] if other else None,
             skip=stories.keys(),
         )
         for key, stratum in picks:
@@ -551,6 +583,9 @@ def _day_lines(scorecard: dict) -> list[str]:
             f"keeps_rate={row['keeps_admission_rate']} "
             f"gate={gate} "
             f"quota={quota} "
+            f"quota_jobs={json.dumps(row.get('rejected_quota_jobs') or {}, sort_keys=True)} "
+            f"source_quota_exempted={row.get('source_quota_exempted', 0)} "
+            f"role_quota_exempted={row.get('role_quota_exempted', 0)} "
             f"prior_story={row['prior_story']} "
             f"stale_story={row.get('stale_story', 0)} "
             f"duplicate_url={row.get('duplicate_url', 0)} "
@@ -569,15 +604,17 @@ def _markdown(scorecard: dict) -> str:
         f"- Judge keeps: {scorecard['keeps_total']}",
         f"- Keeps admitted: {scorecard['keeps_admitted']} ({scorecard['keeps_admission_rate']})",
         "",
-        "| day | admitted | keeps | keeps admitted | gate rejects | quota rejects | lag median (h) |",
-        "|---|---:|---:|---:|---|---|---:|",
+        "| day | admitted | keeps | keeps admitted | gate rejects | quota rejects | quota rejects by reader job | source guard exempted | role caps exempted | lag median (h) |",
+        "|---|---:|---:|---:|---|---|---|---:|---:|---:|",
     ]
     for row in scorecard.get("day_summaries") or []:
         gate = ", ".join(f"{k}:{v}" for k, v in sorted((row.get("rejected_gate") or {}).items())) or "-"
         quota = ", ".join(f"{k}:{v}" for k, v in sorted((row.get("rejected_quota") or {}).items())) or "-"
+        jobs = ", ".join(f"{k}:{v}" for k, v in sorted((row.get("rejected_quota_jobs") or {}).items())) or "-"
         lines.append(
             f"| {row['date']} | {row['admitted']} | {row['keeps_total']} | "
-            f"{row['keeps_admitted']} | {gate} | {quota} | {row['published_lag_median_hours']} |"
+            f"{row['keeps_admitted']} | {gate} | {quota} | {jobs} | {row.get('source_quota_exempted', 0)} | "
+            f"{row.get('role_quota_exempted', 0)} | {row['published_lag_median_hours']} |"
         )
     stability = scorecard.get("stability") or {}
     lines += [

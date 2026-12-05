@@ -13,9 +13,14 @@ Site-wide palette and type: `docs/FRONTEND.md`, "Site theme".
 The default Brief opens as a front page: "Today in 30 seconds", five numbered
 stories a reader can take in at a glance, with a rail beside them, then "The
 rest of the brief" to story 12. The brief ends there; everything after it
-waits under the collapsed fold. Ranking and item selection are unchanged: the
-order is the Brief order from `/api/feed`, and a top-band pass keeps one source
-from taking more than three of the five slots.
+waits under the collapsed fold. The page does not choose or reorder stories:
+the order is the Brief order from `/api/feed`, the reader order
+([reader-order.md](reader-order.md)). The five and the twelve are its first
+five and first twelve stories. The page shows no reader tags or reasons on a
+card. On a 3, 7 or 30-day range the Brief lens is the edition ranking's order
+under the editorial caps, with the top-band rules on its top (no paper or video
+lead, at most 3 research items in the top ten, at most 3 cards per source in
+the top five; [feed-date-ranges.md](feed-date-ranges.md)).
 
 Each of the twelve stories shows its headline (the card title, as everywhere
 else), its why line, and a source line. The why line is the card's
@@ -36,8 +41,8 @@ an opinion.
 | Ranks 1-5 | The left column, `minmax(0,1.6fr)` of the page, with a 1px rule between it and the rail. Each story: a mono rank (red for 01), the headline, the why line (16px, at most about 36rem wide, in `color-mix(in srgb, var(--fg) 80%, var(--bg))`), then a mono source line with ☆ save and "⋯". **Story 01** adds a red sentence-case kicker (the judge category) and a 2.375rem display headline, with a 17px why line. Stories 02-05 use 1.25rem headlines |
 | Rail | The right column, `minmax(0,1fr)`. "Still developing": the three storylines updated most recently (`/api/storylines`, the data the page already loads for its badges), each with its label, "day N · M stories", and the narrative's what's-new line (the latest title when there is no narrative), linking to the storyline page in the reader's language. Then "Read the latest daily recap →", then an email card ("Tomorrow's five, by email") whose button is the in-page signup CTA (`data-subscribe-inline`, placement `feed_rail`). Without storylines the rail has no storyline block and no empty heading. A reader this browser already subscribed sees no email card |
 | Ranks 6-12 | "The rest of the brief" (with its count), as rows: rank, headline (1.125rem) and why line in the text column; on desktop the source name, then age and badges, in the right column aligned with the rail. No brief control |
-| Rank 13+ | Under the collapsed "More from the past 24 hours" fold, with the over-cap pool, as plain rows (no why line) |
-| Pool fold | After story 12, or after the last cap-compliant story on a thinner day: "More from the past 24 hours" and the count beside a Show/Hide control |
+| Rank 13+ | Under the collapsed "More from the past 24 hours" fold, as plain rows (no why line) |
+| Pool fold | After story 12: "More from the past 24 hours" and the count beside a Show/Hide control. The 24-hour Brief folds by position alone. On a calendar date range the Brief lens still arrives capped, and the fold starts at the first over-cap (`beyond_cap`) card when that comes before story 12 |
 | Finish line | "You're caught up on the brief", "12 stories, read top to bottom. The next brief arrives by email each morning." and the email CTA |
 | Reader-tuning note | A footnote under the finish line, not a banner above the list |
 
@@ -189,11 +194,12 @@ shows the ordinary rows:
 
 - the Brief lens is active,
 - no search query,
-- at least 4 cap-compliant stories.
+- at least 4 stories before the first over-cap card. The 24-hour Brief has no
+  over-cap card, so it needs 4 stories.
 
 The stories come from the stable pool for the selected window. A refresh
-does not reshuffle them unless a newly admitted story's score enters the top
-band; the body below stays in place.
+moves them only when a newly admitted or newly labelled story's
+`reader_score` places it among them; the body below stays in place.
 
 Five stories is the full layout. With exactly four, the five become four, the
 rail sits beside them, and the "rest of the brief" heading is omitted. Fewer

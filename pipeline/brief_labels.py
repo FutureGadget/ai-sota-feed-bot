@@ -38,8 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DAILY_DIR = ROOT / "data" / "daily"
 
 # Where a labeled story stands against the Brief at the scored moment.
-SERVED = "served"  # in the cap-compliant list a reader scrolls
-BEYOND_CAP = "beyond_cap"  # admitted, folded under "More from ..."
+SERVED = "served"  # in the served order
 OUTSIDE_WINDOW = "outside_window"  # has a card, admitted outside these 24 hours
 NOT_IN_LENS = "not_in_brief_lens"  # has a card the Brief lens leaves out (a release, a quarantined title)
 BELOW_GATE = "below_gate"  # in the pool, rejected by the admission gate
@@ -157,7 +156,6 @@ def join_labels(
     """
     cards = list(cards)
     rank = {card_key(card): place for place, card in enumerate(order, start=1)}
-    beyond = {card_key(card) for card in order if card.get("beyond_cap")}
     tiers = {
         "story_id": _index(cards, lambda c: [card_key(c)]),
         "url": _index(cards, lambda c: [norm_url(c.get("url"))]),
@@ -204,7 +202,7 @@ def join_labels(
         if card is not None:
             key = card_key(card)
             if key in rank:
-                status = BEYOND_CAP if key in beyond else SERVED
+                status = SERVED
             else:
                 admitted = brief_ledger.parse_ts(card.get("admitted_at"))
                 if admitted is not None and lo <= admitted <= at:
@@ -297,8 +295,7 @@ def packet_sample(
     One story is taken from each stratum in that order, round and round, until
     ``per_day`` are picked. ``skip`` holds keys already in the label file.
     """
-    visible = [card_key(card) for card in order if not card.get("beyond_cap")]
-    top = visible[:brief_size]
+    top = [card_key(card) for card in order[:brief_size]]
     below = [card_key(card) for card in order if card_key(card) not in set(top)]
     inside = list(reversed(top))
     boundary = [key for pair in zip(inside, below) for key in pair]
@@ -306,23 +303,19 @@ def packet_sample(
 
     variant: list[str] = []
     if other_order is not None:
-        other_top = [card_key(card) for card in other_order if not card.get("beyond_cap")][:brief_size]
+        other_top = [card_key(card) for card in other_order[:brief_size]]
         moved = [(brief_size - place, key) for place, key in enumerate(top) if key not in set(other_top)]
         moved += [(brief_size - place, key) for place, key in enumerate(other_top) if key not in set(top)]
         variant = [key for _, key in sorted(moved)]
 
-    unserved = [s["key"] for s in stories if s["grade"] >= 1 and s["status"] not in (SERVED, BEYOND_CAP)]
-    folded = [
-        s["key"]
-        for s in stories
-        if s["grade"] >= 1 and s["status"] in (SERVED, BEYOND_CAP) and s["key"] not in set(top)
-    ]
+    unserved = [s["key"] for s in stories if s["grade"] >= 1 and s["status"] != SERVED]
+    below_top = [s["key"] for s in stories if s["grade"] >= 1 and s["status"] == SERVED and s["key"] not in set(top)]
     front = top[:front_size]
     start = rotate % len(front) if front else 0
     strata = [
         ("variant", variant),
         ("boundary", boundary),
-        ("recap_outside", unserved + folded),
+        ("recap_outside", unserved + below_top),
         ("front", front[start:] + front[:start]),
     ]
     taken = set(skip)

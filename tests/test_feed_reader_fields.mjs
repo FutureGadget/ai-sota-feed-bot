@@ -79,25 +79,3 @@ test('a ledger card reaches /api/feed with its reader labels and reader_score', 
   assert.equal('reader' in byTitle['Story 3'], false);
   assert.equal('reader_score' in byTitle['Story 3'], false);
 });
-
-test('reader fields do not move the served order', async (t) => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-reader-'));
-  const oldCwd = process.cwd();
-  t.after(() => {
-    process.chdir(oldCwd);
-    fs.rmSync(tmp, { recursive: true, force: true });
-  });
-  process.chdir(tmp);
-
-  const plain = [1, 2, 3, 4, 5, 6].map((n) => card(n));
-  // The reader score runs against the served order: the last card scores highest.
-  const labelled = plain.map((c, i) => ({
-    ...c,
-    reader: { ...READER, job: i % 2 ? 'proven' : 'noise' },
-    reader_score: (i + 1) / 10,
-  }));
-  const before = (await brief(tmp, plain)).map((it) => it.title);
-  const after = (await brief(tmp, labelled)).map((it) => it.title);
-  assert.equal(before.length, 6);
-  assert.deepEqual(after, before);
-});

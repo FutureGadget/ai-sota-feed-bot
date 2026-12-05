@@ -73,6 +73,10 @@ class FeedMetricsTest(unittest.TestCase):
         self.assertEqual(summary["keeps_admission_rate"], 0.5)
         self.assertEqual(summary["rejected_quota"], {"source_quota": 2})
         self.assertEqual(summary["prior_story"], 1)
+        self.assertEqual((summary["source_quota_exempted"], summary["rejected_quota_jobs"]), (0, {}))
+        ledger["diagnostics"].update(source_quota_exempted=3, rejected_quota_jobs={"source_quota:new": 2})
+        summary = fm.day_summary("2026-10-27", ledger, pool)
+        self.assertEqual((summary["source_quota_exempted"], summary["rejected_quota_jobs"]), (3, {"source_quota:new": 2}))
 
     def test_stability_reports_no_unexpected_removals(self):
         entries = [
@@ -96,8 +100,8 @@ class FeedMetricsTest(unittest.TestCase):
         self.assertEqual(block["expired_total"], 1)
 
 
-def card(key: str, beyond_cap: bool = False) -> dict:
-    return {"story_key": key, "beyond_cap": beyond_cap}
+def card(key: str, seat: str = "fill") -> dict:
+    return {"story_key": key, "reader_seat": seat, "reader_score": 0.5}
 
 
 def story(key: str, grade: float = 1.0, status: str = "served", **extra) -> dict:
@@ -118,12 +122,12 @@ class RankScorecardTest(unittest.TestCase):
             row["placement"], {"below_top_12": 1, "not_admitted": 1, "top_12": 1, "top_5": 1}
         )
 
-    def test_an_over_cap_card_never_fills_a_brief_seat(self):
-        order = [card(f"s{i}") for i in range(1, 12)] + [card("folded", beyond_cap=True), card("late", beyond_cap=True)]
-        row = fm.rank_day(order, [story("folded", status="beyond_cap"), story("late", status="beyond_cap")])
-        self.assertEqual(fm.visible_top(order, 12), [f"s{i}" for i in range(1, 12)])
-        self.assertEqual(row["hits_at_12"], 0)
-        self.assertEqual(row["placement"], {"beyond_cap": 2})
+    def test_the_seats_are_the_first_cards_of_the_order_whatever_their_reader_seat(self):
+        order = [card(f"s{i}") for i in range(1, 11)] + [card("ranked", "ranked"), card("late", "unlabelled"), card("s13")]
+        row = fm.rank_day(order, [story("late"), story("s13")])
+        self.assertEqual(fm.visible_top(order, 12), [f"s{i}" for i in range(1, 11)] + ["ranked", "late"])
+        self.assertEqual((row["hits_at_12"], row["reachable"], row["served"]), (1, 2, 13))
+        self.assertEqual(row["placement"], {"below_top_12": 1, "top_12": 1})
 
     def test_ndcg_rewards_labeled_stories_higher_and_charges_for_unserved_ones(self):
         top = fm.rank_day(self.ORDER, [story("s1"), story("s2")])

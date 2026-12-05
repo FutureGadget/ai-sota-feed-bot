@@ -26,3 +26,4 @@
 - [Deck importance packet](deck-importance.md)
 - [Home Screen install](home-screen-install.md)
 - [Push notifications](push-notifications.md)
+- [Reader order](reader-order.md)

@@ -17,14 +17,15 @@ AT = datetime(2026, 11, 27, 22, 15, tzinfo=timezone.utc)
 CONFIG = {"min_admit_score": 0.35, "min_evidence_chars": 300, "exclude_categories": ["off_topic"]}
 
 
-def card(url: str, *, hours_ago: float = 2, beyond_cap: bool = False, **extra) -> dict:
+def card(url: str, *, hours_ago: float = 2, **extra) -> dict:
     return {
         "story_key": f"story:{url}",
         "url": url,
         "title": f"A plain headline for {url}",
         "type": "news",
         "admitted_at": (AT - timedelta(hours=hours_ago)).isoformat(),
-        "beyond_cap": beyond_cap,
+        "reader_seat": "unlabelled",
+        "reader_score": None,
         **extra,
     }
 
@@ -50,13 +51,13 @@ def join(labels, order, cards=None, pool=None):
 
 class JoinTest(unittest.TestCase):
     def test_a_recap_article_joins_its_card_by_url_and_reports_the_rank(self):
-        order = [card("https://a/1"), card("https://a/2"), card("https://a/3", beyond_cap=True)]
+        order = [card("https://a/1"), card("https://a/2"), card("https://a/3", reader_seat="ranked", reader_score=0.2)]
         rows = {row["url"]: row for row in join([label("https://a/2/"), label("https://a/3")], order)}
         self.assertEqual(
             (rows["https://a/2/"]["via"], rows["https://a/2/"]["status"], rows["https://a/2/"]["rank"]),
             ("url", lab.SERVED, 2),
         )
-        self.assertEqual(rows["https://a/3"]["status"], lab.BEYOND_CAP)
+        self.assertEqual((rows["https://a/3"]["status"], rows["https://a/3"]["rank"]), (lab.SERVED, 3))
         self.assertEqual(rows["https://a/2/"]["key"], "story:https://a/2")
 
     def test_another_outlet_joins_through_coverage_then_story_key_then_title(self):
@@ -240,12 +241,6 @@ class PacketSampleTest(unittest.TestCase):
         self.assertEqual(len(first), 4)
         self.assertIn(("s1", "front"), first)
         self.assertIn(("s3", "front"), third)
-
-    def test_an_over_cap_card_is_below_the_boundary_not_inside_it(self):
-        order = [{"story_key": f"s{i}"} for i in range(1, 6)] + [{"story_key": "folded", "beyond_cap": True}]
-        picks = lab.packet_sample(order, [], per_day=2)
-        self.assertEqual(picks[0], ("s5", "boundary"))
-        self.assertEqual(lab.packet_sample(order, [], per_day=4)[2], ("folded", "boundary"))
 
 
 if __name__ == "__main__":
