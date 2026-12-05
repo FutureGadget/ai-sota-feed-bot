@@ -144,12 +144,31 @@ def _rows(data: Any) -> list[dict[str, Any]]:
     return [r for r in rows or [] if isinstance(r, dict)]
 
 
-def _source_rows(root: Path, start: datetime, end: datetime, diag: dict[str, Any]) -> Iterable[dict[str, Any]]:
-    """Raw items, feed-run items and judged-pool rows, in that order."""
+def _known(stamp: Any, as_of: datetime | None) -> bool:
+    """Whether a row stamped ``stamp`` was on disk at ``as_of``. No stamp counts as known."""
+    if as_of is None or not stamp:
+        return True
+    try:
+        ts = _utc(datetime.fromisoformat(str(stamp).replace("Z", "+00:00")))
+    except ValueError:
+        ts = _parse_ts(stamp)
+    return ts is None or ts <= as_of
+
+
+def _source_rows(
+    root: Path, start: datetime, end: datetime, diag: dict[str, Any], as_of: datetime | None = None
+) -> Iterable[dict[str, Any]]:
+    """Raw items, feed-run items and judged-pool rows, in that order.
+
+    With ``as_of``, only rows a build at that time could read: raw items
+    collected, runs finished and pool rows first seen by then.
+    """
     days = _days(start, end)
     counts = {"raw": 0, "runs": 0, "pool": 0}
     for day in days:
         for row in _rows(_read(root / "data" / "raw" / day / "items.json")):
+            if not _known(row.get("collected_at"), as_of):
+                continue
             counts["raw"] += 1
             yield row
     index = _read(root / "data" / "processed" / "runs_index.json")
@@ -157,13 +176,15 @@ def _source_rows(root: Path, start: datetime, end: datetime, diag: dict[str, Any
     for entry in index if isinstance(index, list) else []:
         run_at = _parse_ts(entry.get("run_at")) if isinstance(entry, dict) else None
         rel = entry.get("path") or entry.get("file") if isinstance(entry, dict) else None
-        if run_at is None or not rel or not lo <= run_at <= hi:
+        if run_at is None or not rel or not lo <= run_at <= hi or (as_of is not None and run_at > as_of):
             continue
         for row in _rows(_read(root / "data" / "processed" / "runs" / str(rel))):
             counts["runs"] += 1
             yield row
     for day in days:
         for row in _rows(_read(root / "data" / "quality" / "pool" / f"{day}.json")):
+            if not _known(row.get("first_seen_run"), as_of):
+                continue
             counts["pool"] += 1
             yield row
     diag["rows_read"] = counts
@@ -296,14 +317,26 @@ class ImportanceIndex:
         *,
         root: Path = ROOT,
         cfg: dict[str, Any] | None = None,
+        as_of: datetime | None = None,
+        hn_latest: bool = False,
+        recaps: bool = True,
     ) -> "ImportanceIndex":
+        """Index the window's events.
+
+        ``as_of`` rebuilds the index a run at that time would have built: rows
+        that reached disk later are left out, and so are Hacker News reads
+        taken later unless ``hn_latest`` keeps the store's current ones.
+        ``recaps=False`` leaves the recap tier at zero for every event.
+        """
         start, end = _utc(start), _utc(end)
+        as_of = _utc(as_of) if as_of is not None else None
         index = cls(cfg if cfg is not None else load_config(), editorial.load_config())
         try:
-            items = index._collect(root, start, end)
+            items = index._collect(root, start, end, as_of)
             index._form_events(items)
-            index._attach_hn(root, items)
-            index._attach_recaps(root, start, end)
+            index._attach_hn(root, None if hn_latest else as_of)
+            if recaps:
+                index._attach_recaps(root, start, end)
         except Exception as exc:  # fail open: a degraded packet beats a failed bundle
             index.diagnostics["errors"].append(f"{type(exc).__name__}: {exc}")
         index.diagnostics["events"] = len(index._events)
@@ -311,9 +344,11 @@ class ImportanceIndex:
 
     # steps ---------------------------------------------------------------
 
-    def _collect(self, root: Path, start: datetime, end: datetime) -> list[dict[str, Any]]:
+    def _collect(
+        self, root: Path, start: datetime, end: datetime, as_of: datetime | None = None
+    ) -> list[dict[str, Any]]:
         by_key: dict[str, dict[str, Any]] = {}
-        for row in _source_rows(root, start, end, self.diagnostics):
+        for row in _source_rows(root, start, end, self.diagnostics, as_of):
             key = judged_pool.normalize_url(row.get("url"))
             if not key:
                 continue
@@ -355,8 +390,14 @@ class ImportanceIndex:
                 self._event_of_url[m["_key"]] = event_id
                 self._event_of_canon.setdefault(editorial.canonical_url(m["url"]), event_id)
 
-    def _attach_hn(self, root: Path, items: list[dict[str, Any]]) -> None:
+    def _attach_hn(self, root: Path, as_of: datetime | None = None) -> None:
         store = hn_signal.load_store(root / "data" / "processed" / "hn_signal.json")["items"]
+        if as_of is not None:
+            store = {
+                key: entry
+                for key, entry in store.items()
+                if isinstance(entry, dict) and _known(entry.get("checked_at"), as_of)
+            }
         by_url = {}
         for entry in store.values():
             if isinstance(entry, dict) and "points" in entry:
@@ -438,6 +479,34 @@ class ImportanceIndex:
     def events(self) -> list[dict[str, Any]]:
         """Every event with its members, for inspection and reports."""
         return [{"event_id": eid, **ev} for eid, ev in self._events.items()]
+
+
+# --- the served Brief -----------------------------------------------------
+
+
+def brief_index(
+    run_at: datetime,
+    *,
+    root: Path = ROOT,
+    cfg: dict[str, Any] | None = None,
+    as_of: datetime | None = None,
+    hn_latest: bool = False,
+) -> ImportanceIndex:
+    """The index one Brief ledger run reads: the ``brief.window_days`` up to ``run_at``."""
+    cfg = cfg if cfg is not None else load_config()
+    spec = cfg.get("brief") or {}
+    start = _utc(run_at) - timedelta(days=float(spec.get("window_days", 3)))
+    return ImportanceIndex.build(
+        start, run_at, root=root, cfg=cfg, as_of=as_of, hn_latest=hn_latest, recaps=bool(spec.get("recap_days", False))
+    )
+
+
+def brief_packet(index: ImportanceIndex, card: dict[str, Any]) -> dict[str, Any]:
+    """The packet a Brief card stores. It has no ``recap_days``: the Brief is upstream of the recaps."""
+    packet = asdict(index.of(card))
+    del packet["recap_days"]
+    packet["reasons"] = list(packet["reasons"])
+    return packet
 
 
 # --- bundle helpers -------------------------------------------------------
