@@ -151,13 +151,14 @@ video's still. The client takes the id from the URL (`youtubeVideoId` in
 ledger, the run pool, a Saved snapshot, or another source that links a video.
 Only video cards show an image; article images stay off the feed.
 
-- In the list the still sits at the right of the headline and the source line,
-  7rem wide at 16:9, about the height of a one-line headline and its source
-  line. It loads `mqdefault.jpg` (320x180), which every video has, lazily.
-- Where the column is narrow (a phone, or the four headlines beside the lead
-  on a wide screen) the still is 6rem and sits beside the headline only. The
-  source line runs full width under both, so save and "⋯" keep their place.
-- As the front-page lead the still runs full column width between the kicker
+- In a row the still sits at the right of the text column, 7rem wide at 16:9,
+  beside the headline. The source column keeps its place. It loads
+  `mqdefault.jpg` (320x180), which every video has, lazily.
+- Where the column is narrow (a phone, or stories 02 to 05 on a wide screen)
+  the still is 6rem and sits beside the headline only. On a phone the why
+  line, the brief and the source line run full width under both, so save and
+  "⋯" keep their place.
+- As the front-page lead the still runs full column width above the kicker
   and the headline. It loads `hq720.jpg` and falls back once to
   `hqdefault.jpg` when the video has no HD still.
 - A centred play mark sits on every still. The still is a second link to the

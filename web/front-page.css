@@ -153,13 +153,20 @@
   #list > article.has-thumb { --thumb-w:6rem; column-gap:.85rem; }
   #list > article.has-thumb > .card-top { grid-column:1 / -1; }
   #list > article.has-thumb > .card-thumb { grid-row:1 / 2; }
+  /* The why line and the brief would be squeezed beside the still for their
+     whole height, so they run full width under the headline. */
+  #list > article.has-thumb:not(.fp-lead) { grid-template-rows:none; }
+  #list > article.has-thumb:not(.fp-lead) > .card-main,
+  #list > article.has-thumb:not(.fp-lead) > .card-main > .card-text { display:contents; }
+  #list > article.has-thumb:not(.fp-lead) h3 { grid-area:1 / 1; }
+  #list > article.has-thumb:not(.fp-lead) .card-text > :not(h3) { grid-column:1 / -1; }
+  #list > article.has-thumb:not(.fp-lead) > .card-top { grid-row:auto; order:1; }
 }
-/* The lead runs its still full width between the kicker and the headline. */
+/* The lead runs its still full width above its kicker and headline. */
 #list > article.fp-lead.has-thumb { grid-template-columns:minmax(0,1fr); grid-template-rows:none; }
-#list > article.fp-lead.has-thumb > .fp-kicker { grid-area:1 / 1; }
-#list > article.fp-lead.has-thumb > .card-thumb { --play:3rem; grid-area:2 / 1; margin:.15rem 0 1.1rem; }
-#list > article.fp-lead.has-thumb > .card-main { grid-area:3 / 1; }
-#list > article.fp-lead.has-thumb > .card-top { grid-area:4 / 1; }
+#list > article.fp-lead.has-thumb > .card-thumb { --play:3rem; grid-area:1 / 1; margin:.15rem 0 1.1rem; }
+#list > article.fp-lead.has-thumb > .card-main { grid-area:2 / 1; }
+#list > article.fp-lead.has-thumb > .card-top { grid-area:3 / 1; }
 }
 /* The older dark-theme pills outrank the inline override; keep the storyline
    a red link and "New" plain text, as in the light theme. */
@@ -281,6 +288,12 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   #list > article:not(.fp-lead):not(.fp-second) .card-byline > * { position:relative; padding-left:var(--meta-sep); }
   #list > article:not(.fp-lead):not(.fp-second) .card-top .src { flex-basis:100%; margin-bottom:.1rem;
     font-family:var(--font-sans); font-size:.9375rem; font-weight:500; color:var(--fg); }
+  /* A video row keeps its still at the right of the text column, so the
+     source column stays where it is on every row. */
+  #list > article.has-thumb:not(.fp-lead):not(.fp-second) { column-gap:0; }
+  #list > article.has-thumb:not(.fp-lead):not(.fp-second) > .card-main { padding-right:calc(3rem + var(--thumb-w)); }
+  #list > article.has-thumb:not(.fp-lead):not(.fp-second) > .card-thumb { grid-area:1 / 1; justify-self:end;
+    width:var(--thumb-w); margin-right:2rem; }
 }
 
 /* A boxed module between story rows needs air above and below. */
