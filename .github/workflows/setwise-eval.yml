@@ -1,0 +1,85 @@
+name: Setwise Eval
+
+# On demand only. Asks Claude to rank groups of owner-graded stories
+# (scripts/setwise_eval.py) and reports Bradley-Terry AUC next to the judge's
+# AUC on the same grades. It commits nothing and publishes nothing, so the
+# spend it prints is not added to data/i18n/translation_spend.json.
+# Runbook: docs/how-to/deck-selector-benchmark.md.
+on:
+  workflow_dispatch:
+    inputs:
+      deck:
+        description: Labeled deck under data/quality/deck_benchmark/labels
+        default: daily
+      model:
+        description: Claude model that ranks each group
+        default: claude-sonnet-5-5
+      size:
+        description: Stories per group
+        default: "8"
+      rounds:
+        description: Groups each story appears in
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: setwise-eval
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ANTHROPIC_FEDERATION_RULE_ID: fdrl_01GN2AuwqLTq1XD8kxxuTbqr
+      ANTHROPIC_ORGANIZATION_ID: c5b5d449-b5e3-4ee2-8710-0214f52e2d83
+      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01Tf5xcLoVaBZiGUC7e5K38f
+      ANTHROPIC_WORKSPACE_ID: wrkspc_016Khe3Wp6MbgC6YGEbWB7xi
+    steps:
+      # The Anthropic federation rule is pinned to main: a run from another ref
+      # gets a GitHub token that Anthropic refuses.
+      - name: Reject a run from a non-main ref
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "setwise-eval can reach the Anthropic API only from main." >&2
+          exit 1
+
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run the comparison
+        env:
+          DECK: ${{ inputs.deck }}
+          MODEL: ${{ inputs.model }}
+          SIZE: ${{ inputs.size }}
+          ROUNDS: ${{ inputs.rounds }}
+        run: |
+          set -euo pipefail
+          python scripts/setwise_eval.py \
+            --deck "$DECK" --model "$MODEL" --size "$SIZE" --rounds "$ROUNDS" \
+            | tee setwise.log
+          {
+            echo '```text'
+            grep -E '^setwise_(day|eval) ' setwise.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: setwise-eval
+          path: data/quality/deck_benchmark/runs/
+          if-no-files-found: ignore
