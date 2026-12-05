@@ -353,14 +353,48 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   (`tests/test_email_readability.py`). Headlines are links in the text colour,
   bold, not underlined; text links (footer, "Read the thread", "Forward it",
   follow-alert actions) are the accent colour, underlined.
-- **Type:** one scale in every language (`config/email_theme.json` `type`): email title 24px, section
-  and theme titles 20px, item titles 18px (17px on headline rows), body and
-  summaries 16px, meta lines (sources, counts, bylines, footer) 14px in the
-  muted colour, kickers 13px semibold in sentence case. Nothing is under 13px
+- **The look (2026-12-05, "Front page"):** the site's newspaper identity in
+  structure, not colour. Every email opens on a masthead: the mark and a heavy
+  "LLM Digest" wordmark, the date (or "Weekly recap") on the right, and a
+  double rule (3px, then 1px) in the text colour. The title follows at 30px,
+  heavy. Daily stories are numbered 01 to N straight through every theme in a
+  narrow left column (`publish_email.render_daily`), the number in the accent
+  colour on the theme's lead story and muted on headline rows; title, brief
+  and source sit in the right column. Each theme opens with a progress rule,
+  one segment per theme, filled in the text colour through the current theme
+  and in the border colour after it (`email_design.progress_rule`), then the
+  accent kicker ("Theme 2 of 5 · 4 items"), the 22px theme title and its
+  summary. The 30-second summary and the weekly highlights are a real list
+  with small accent squares (`bullet_list`). Items are separated by hairlines
+  in the border colour, not boxes; the community and Skill Lab cards keep a
+  wash card because they are a different kind of content. The weekly's
+  sections (Highlights, By theme, storylines, know-how) and the daily's
+  storylines open on a 2px rule and a heavy heading (`section_head`). Both
+  digests end on "You're caught up" between a 1px and a 3px rule
+  (`end_marker_html`). The follow alerts use the same masthead, label face and
+  rules; the welcome email (`api/subscribe.js`) takes the masthead and double
+  rule and keeps its card and button.
+- **Label face:** datelines, counts, kickers and source lines use the
+  monospace stack in `config/email_theme.json` `fonts.mono` where
+  `config/locales.json` `email.label_face` is `mono` (English, Russian) and
+  the language's own `font_stack` where it is `sans` (Korean, Chinese), because
+  Hangul and Han glyphs fall out of a monospace face into a fallback and leave
+  ragged spacing. Story numbers are digits and use the monospace stack in every
+  language. Prose stays in the body face, including the daily's "One shared
+  ranking, no filter bubble." line and the section deks. A new language sets
+  `label_face`; no renderer branches on a language code.
+- **Type:** one scale in every language (`config/email_theme.json` `type`):
+  email title (`display`) 30px, theme titles 22px, section titles and the
+  wordmark 20px, item titles 18px (17px on headline rows), body and summaries
+  16px, meta and label lines (sources, counts, bylines, footer) and story
+  numbers 14px in the muted colour, kickers 13px semibold in sentence case.
+  Titles are 800 weight (items 700, headline rows 600) and set
+  `text-wrap:pretty` so a last line is not one word. Nothing is under 13px
   except the hidden preheader, and no text is uppercased or letter-spaced.
   Line heights come from the language (`config/locales.json` `email`): body
   1.55 and titles 1.3 for English and Russian, body 1.7 and titles 1.4 for
-  Korean and Chinese. Headings and labels carry no emoji; the end marker is a
+  Korean and Chinese; a story number's line height is its title's first line,
+  so the two align. Headings and labels carry no emoji; the end marker is a
   text ✓ and the video link is a bordered button.
 - **Reading time** (`reading_minutes`): text the brief itself shows (summary,
   the intro when it renders, themes; not feedback links, storylines or the footer). Space-separated
@@ -391,7 +425,7 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   variables, masks or SVG), `role="presentation"` on every table, a `<title>`,
   `lang` on the wrapper, 600px max width (a fixed 600px table for Outlook on
   Windows), and `-webkit-text-size-adjust:100%`. Each edition stays under 90KB
-  so Gmail does not clip it (55-62KB daily and 22-34KB weekly on 2026-12-04).
+  so Gmail does not clip it (37-45KB daily and 24-39KB weekly on 2026-12-04).
 - **Footer:** web/feed/week links, the language switch, "Manage preferences or
   unsubscribe" (Resend's per-contact page, which also holds the daily/weekly
   choice), one link per line at 14px with a 32px-tall target, then "You're
@@ -408,10 +442,10 @@ follow alerts and the welcome email.
 | What | Where |
 |---|---|
 | Every reader-facing string, one file per language | `config/email/<code>.json` |
-| Colour roles (light, dark) and the type scale | `config/email_theme.json` |
-| Per-language line heights, fonts, wrapping, brief length, reading rate | `config/locales.json` `email` |
+| Colour roles (light, dark), the label font and the type scale | `config/email_theme.json` |
+| Per-language line heights, fonts (body stack and label face), wrapping, brief length, reading rate | `config/locales.json` `email` |
 | Loading the copy (`_t`) | `publish/email_copy.py`; the Worker imports the files through `lib/email-copy.js` |
-| Theme, inline styles, dark mode, document shell, header, button, feedback pills, source line, footer, plain-text part | `publish/email_design.py` |
+| Theme, inline styles, dark mode, document shell, masthead, rules, progress rule, section heads, bullet list, button, source line, end marker, footer, plain-text part | `publish/email_design.py` |
 | Recap loading, daily and weekly renderers, sending, cursor state, CLI | `publish/publish_email.py` |
 | Follow alerts | `publish/publish_follows.py` |
 | Welcome email | `api/subscribe.js` `welcomeEmail` |

@@ -25,3 +25,14 @@ test('every colour the welcome email renders is a theme colour, light and dark',
     assert.ok(seen.has(THEME.colors[role][0]) && seen.has(THEME.colors[role][1]), role);
   }
 });
+
+test('the welcome email opens on the masthead and uses the language label face', () => {
+  const mono = `font-family:${THEME.fonts.mono}`;
+  const ink = THEME.colors.text[0];
+  for (const [locale, face] of [['en', 'mono'], ['ru', 'mono'], ['ko', 'sans'], ['zh-tw', 'sans']]) {
+    const { html } = welcomeEmail({ from: 'a@b.c', locale });
+    assert.ok(html.includes(`border-top:3px solid ${ink}"></div><div class="w-ink" style="margin-top:2px;border-top:1px solid ${ink}"`), locale);
+    assert.equal(html.includes(mono), face === 'mono', `${locale} label face`);
+    assert.match(html, new RegExp(`<h1 [^>]*font-size:${THEME.type.display}px`), locale);
+  }
+});

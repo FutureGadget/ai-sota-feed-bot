@@ -156,6 +156,82 @@ class EmailReadabilityTest(unittest.TestCase):
             self.assertIn("text-decoration:underline", style)
 
 
+class FrontPageStyleTest(unittest.TestCase):
+    """Direction A, "Front page" (2026-12-05): masthead, numbered stories,
+    progress rules, label face per language."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rendered = {name: (locale, body) for name, locale, body in editions()}
+        cls.day = json.loads((ROOT / "data" / "daily" / f"{DAILY_ID}.json").read_text(encoding="utf-8"))
+
+    def test_story_numbers_run_from_01_to_n_without_gaps(self):
+        for locale in email.LOCALES:
+            body = self.rendered[f"daily-{locale}"][1]
+            numbers = re.findall(r'<td width="36"[^>]*>(\d+)</td>', body)
+            total = sum(len(c["articles"]) for c in self.day["categories"])
+            self.assertEqual(numbers, [f"{i:02d}" for i in range(1, total + 1)], locale)
+
+    def test_lead_stories_number_in_accent_and_headlines_in_muted(self):
+        body = self.rendered["daily-en"][1]
+        cells = re.findall(r'<td width="36" style="([^"]*)"[^>]*>(\d+)</td>', body)
+        firsts = {sum(len(c["articles"]) for c in self.day["categories"][:i]) + 1 for i in range(len(self.day["categories"]))}
+        for style, number in cells:
+            colour = design.INK["accent"] if int(number) in firsts else design.INK["muted"]
+            self.assertIn(f"color:{colour}", style, number)
+            self.assertIn(design.FONTS["mono"], style, number)
+
+    def test_each_theme_has_a_progress_rule_filled_through_itself(self):
+        filled, empty = (f"border-top:3px solid {design.INK[r]}" for r in ("text", "border"))
+        for locale in email.LOCALES:
+            body = self.rendered[f"daily-{locale}"][1]
+            bars = re.findall(r'<table[^>]*table-layout:fixed[^>]*><tr>(.*?)</tr></table>', body)
+            total = len(self.day["categories"])
+            self.assertEqual(len(bars), total, locale)
+            for idx, bar in enumerate(bars, 1):
+                self.assertEqual((bar.count(filled), bar.count(empty)), (idx, total - idx), f"{locale} theme {idx}")
+
+    def test_labels_use_mono_in_english_and_russian_and_sans_in_korean_and_chinese(self):
+        mono = f"font-family:{design.FONTS['mono']}"
+        for locale, face in (("en", "mono"), ("ru", "mono"), ("ko", "sans"), ("zh-tw", "sans")):
+            self.assertEqual(email.locales.get(locale).email["label_face"], face)
+            st = design.styles(locale)
+            for role in ("label", "kicker", "kicker_accent"):
+                self.assertEqual(mono in st[role], face == "mono", f"{locale} {role}")
+            self.assertIn(mono, st["number"], locale)
+            self.assertNotIn(mono, st["body"], locale)
+            source = design.source_line(st, "vLLM Blog")
+            self.assertIn(source.split(">")[0], self.rendered[f"daily-{locale}"][1], locale)
+            self.assertEqual(mono in source, face == "mono", f"{locale} source line")
+
+    def test_masthead_and_end_marker_rules(self):
+        text = design.INK["text"]
+        double = rf'border-top:3px solid {text}"[^>]*></div><div style="margin-top:2px;border-top:1px solid {text}"'
+        for name, (locale, body) in self.rendered.items():
+            self.assertRegex(body, double, name)
+            end = body.index(copy._t(locale, "caught_up"))
+            self.assertIn(f"border-top:1px solid {text}", body[end - 400:end], name)
+            self.assertIn(f"border-top:3px solid {text}", body[end:end + 200], name)
+        self.assertRegex(follow_alert(), double)
+
+    def test_summary_is_a_list_of_accent_squares(self):
+        body = self.rendered["daily-en"][1]
+        self.assertRegex(body, r'<ul style="[^"]*list-style-type:square')
+        for h in self.day["highlights"]:
+            self.assertIn(f'<li style="margin:6px 0;color:{design.INK["accent"]}"', body)
+            self.assertIn(email.html.escape(email.clean(h, 200)), body)
+
+    def test_plain_text_keeps_numbers_bullets_and_sections(self):
+        text = design.html_to_text(self.rendered["daily-en"][1])
+        self.assertIn("\n- " + self.day["highlights"][0][:40], text)
+        first = self.day["categories"][0]["articles"][0]["title"]
+        self.assertIn(f"\n01 {email.clean(first, 140)[:40]}", text)
+        self.assertIn("\n\nTheme 2 of", text)
+        weekly = design.html_to_text(self.rendered["weekly-en"][1])
+        self.assertRegex(weekly, r"\n\nHighlights\n- ")
+        self.assertIn("\n\nBy theme\n", weekly)
+
+
 class SentenceClampTest(unittest.TestCase):
     def test_keeps_whole_sentences_and_never_splits_numbers(self):
         text = (
