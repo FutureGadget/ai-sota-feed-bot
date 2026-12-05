@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-05 (Opinion cards name why the author is worth reading)
+
+- **Decision:** Every `x_watch` source in `config/sources/browsed.yaml` carries a required `bio`: one line, at most 70 characters, in every language code in `config/locales.json`. `pipeline/source_labels.py` `source_bios(locale)` reads it, `pipeline/render_home.py` embeds the page language's map as `SOURCE_BIOS`, and the feed shows it after the author's name on opinion cards (`.src-bio` in `web/front-page.css`). `tests/test_browsed_sources.py` enforces the languages, the length and a single line.
+- **Rationale:** A reader who does not know an X handle has no reason to trust the post above it, and the job is "why we follow them". The owner writes the line instead of scraping the X bio, which is self-promotional, changes without notice, and is in one language. The line names durable credentials (what the person built, wrote or was part of) rather than only a current employer, because employers changed for several of these accounts during 2026, and a credential like "Creator of Flask" stays true.
+- **Impact:** Opinion cards on every home page language show the credential; other cards are unchanged. On a narrow screen the byline wraps into the meta line, so the bio takes its own line and the time sits beside the badges. Adding an X account now needs a bio in four languages (`.agents/skills/add-source/SKILL.md`). No data, API or ranking change.
+- **Rollback:** Revert the commit and run `python3 pipeline/render_home.py`. Without `SOURCE_BIOS` entries the cards render the old byline.
+
 ## 2026-12-05 (Video cards in the feed show the video's still)
 
 - **Decision:** A feed card whose link names one YouTube video shows the video's still: at the right of the headline and source line in the list (7rem, `mqdefault.jpg`), beside the headline only in narrow columns (6rem, source line full width below), and full column width above the headline as the front-page lead (`hq720.jpg`, falling back to `hqdefault.jpg`). The id comes from the item URL in the client (`youtubeVideoId`), not from a stored field. The still is a pointer-only duplicate link with the headline's tracking attributes. No other card shows an image.

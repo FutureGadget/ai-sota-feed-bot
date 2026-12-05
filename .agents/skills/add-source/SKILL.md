@@ -47,9 +47,14 @@ The registry is split by who gathers the source:
 - `config/sources/browsed.yaml`: a scheduled browsing routine gathers it and
   commits files under `data/browsed/`; the collector reads those files. Today
   this is only `x_watch` (X accounts, gathered by the `x-watch` routine). Add an
-  entry `{name: x_<handle lowercase>, display_name: <name as X shows it>, type: x_watch, handle: <handle>}`, map it
+  entry `{name: x_<handle lowercase>, display_name: <name as X shows it>, type: x_watch, handle: <handle>, bio: {<code>: <line>}}`, map it
   to the `practitioner_posts` slot in step 2, and skip steps 3-4: the source has
   no items until the routine's next run.
+- Write the `bio` yourself in every language code in `config/locales.json`: one
+  line of at most 70 characters naming what the person built or is known for
+  (a project, a book, a team), not their X profile text and not a current
+  employer alone. The feed shows it after the author's name on each post
+  (`tests/test_browsed_sources.py` checks it).
 
 Every source needs a `display_name`: the only name readers see for it in
 bylines, on static pages and in email (`tests/test_source_display_names.py`).

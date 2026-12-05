@@ -18,12 +18,15 @@ The template marks it with tokens that this module substitutes:
 ``{{var:name}}``   a per-language value (``lang``, ``canonical``,
                    ``alternate_links``, ``language_switch``, ``ui_data``,
                    ``locale_query``, ``manifest_href``, ``source_names``,
-                   ``mechanical_why``)
+                   ``source_bios``, ``mechanical_why``)
 
 ``source_names`` is the source slug -> ``display_name`` map from
 ``config/sources/*.yaml`` (``source_labels.source_names``), so the feed's script
 names a source exactly as the static pages and the email do. The same map is
 written to ``web/source-names.json`` for the hand-edited recap shells.
+``source_bios`` is the slug -> ``bio`` map in the page's language
+(``source_labels.source_bios``): the credential line an opinion card shows after
+the X author's name.
 ``mechanical_why`` is ``config/mechanical_why.json``, the ranking diagnostics the
 feed's script hides from a card's why line (``mechanical_why.py``).
 
@@ -335,8 +338,8 @@ def _ui_data(code: str, strings: Mapping[str, str], html: str) -> str:
     return text.replace("\n", "\n    ")
 
 
-def _source_names_data() -> str:
-    text = json.dumps(source_labels.source_names(), ensure_ascii=False, indent=2, sort_keys=True)
+def _script_map(data: Mapping[str, str]) -> str:
+    text = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True)
     return text.replace("</", "<\\/").replace("\n", "\n    ")
 
 
@@ -358,7 +361,8 @@ def substitute(template: str, code: str, page: str = "index") -> str:
         "language_switch": _language_switch(code, page),
         "locale_query": "" if code == locales.DEFAULT else f"?locale={code}",
         "manifest_href": manifest_href(code),
-        "source_names": _source_names_data(),
+        "source_names": _script_map(source_labels.source_names()),
+        "source_bios": _script_map(source_labels.source_bios(code)),
         "mechanical_why": json.dumps(mechanical_why.CONFIG, ensure_ascii=False).replace("</", "<\\/"),
     }
 
