@@ -32,6 +32,8 @@
     .ro-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; margin-top: .3rem; font-size: .8125rem; color: var(--muted); }
     .ro-reason { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-top: .35rem; font-size: .8125rem; color: var(--muted); }
     .ro-q { white-space: nowrap; }
+    .ro-missed-h { margin: 2rem 0 .25rem; font-size: 1rem; }
+    .ro-held { color: var(--fg); }
     .ro-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: .75rem 0 1.5rem; font-size: .8125rem; color: var(--muted); }
     .ro-legend > span { display: inline-flex; align-items: center; gap: .4rem; }
     .ro-job { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line-strong); border-radius: 4px; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); line-height: 1.5; }
@@ -91,6 +93,11 @@
       <h2 id="roReaderHead">Engineer's order</h2>
       <p class="muted ro-sub">Ranked by what changed, what was proven and what is new.</p>
       <ol class="ro-list" id="roReader"></ol>
+      <div id="roMissedWrap" hidden>
+        <h3 class="ro-missed-h">Just missed the twelve</h3>
+        <p class="muted ro-sub">The next five by score, and what kept a story out when a rule did.</p>
+        <ol class="ro-list" id="roMissed" start="13"></ol>
+      </div>
     </section>
   </div>
 
@@ -129,6 +136,12 @@
     var CHOICE_KEY = 'ai_feed_brief_order_choice_v1';
     var COMPOSED = { changed: 1, new: 1, proven: 1, fill: 1 };
     var CHOICE_LABELS = { served: 'As served', reader: "Engineer's order", no_difference: 'No real difference' };
+    var MISSED = 5;
+    var HELD_WORDS = {
+      account: 'held: a second post from this account',
+      new_limit: 'held: past the four New places, and not clearly better than the last story in',
+      judge: 'held: under the quality gate',
+    };
     var JOB_WORDS = { changed: 'Changed', proven: 'Proven', new: 'New', noise: 'Noise' };
     var MEASURED_AT = 0.7;
 
@@ -175,7 +188,8 @@
       var name = names[it.source] || it.source || '';
       return '<li class="ro-row"><span class="ro-num">' + n + '</span><div>'
         + '<a class="ro-title" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener">' + esc(it.title || 'Untitled') + '</a>'
-        + (withReason ? '<div class="ro-reason">' + reasonHtml(it.reader) + '</div>' : '')
+        + (withReason ? '<div class="ro-reason">' + reasonHtml(it.reader)
+          + (HELD_WORDS[it.reader_held] ? '<span class="ro-q ro-held">' + esc(HELD_WORDS[it.reader_held]) + '</span>' : '') + '</div>' : '')
         + '<div class="ro-meta"><span>' + esc(name) + '</span>'
         + (withReason ? '<span>' + esc(placement(it)) + '</span>' : '')
         + (inBoth ? '<span class="ro-both" title="In both lists">In both</span>' : '')
@@ -236,6 +250,11 @@
         : '<li class="ro-empty muted">Waiting for labelled cards.</li>';
 
       if (!labelled) return;
+      var missed = composed >= SIZE ? items.slice(SIZE, SIZE + MISSED).filter(function (it) { return it.reader_seat === 'ranked'; }) : [];
+      document.getElementById('roMissed').innerHTML = missed.map(function (it, i) {
+        return rowHtml(it, SIZE + i + 1, names, inServed.has(itemId(it)), true);
+      }).join('');
+      document.getElementById('roMissedWrap').hidden = !missed.length;
       var ask = document.getElementById('roAsk');
       ask.hidden = false;
       var saved = readChoice();

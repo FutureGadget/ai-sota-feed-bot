@@ -803,11 +803,12 @@ function readRunIndexSummaries() {
 // and do not bind the composed reader top (docs/product-specs/reader-order.md).
 // Each card keeps where it was served so the comparison page can say so.
 function toReaderOrder(served) {
-  return readerOrder(served).map(({ card, servedRank, seat }) => ({
+  return readerOrder(served).map(({ card, servedRank, seat, held }) => ({
     ...card,
     served_rank: servedRank,
     served_beyond_cap: Boolean(card.beyond_cap),
     reader_seat: seat,
+    ...(held ? { reader_held: held } : {}),
     beyond_cap: seat === 'ranked' || seat === 'unlabelled' ? card.beyond_cap : false,
   }));
 }

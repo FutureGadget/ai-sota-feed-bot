@@ -17,19 +17,20 @@ A card without both, or with a `job` outside the four values, is unlabelled. The
 
 ## The order
 
-`lib/reader-order.js` `readerOrder(cards, options)` takes the window's cards in served order and returns every card once, as `{card, servedRank, seat}`.
+`lib/reader-order.js` `readerOrder(cards, options)` takes the window's cards in served order and returns every card once, as `{card, servedRank, seat, held}`.
 
 1. Eligible cards are labelled, have a `job` other than `noise`, and have `judge_score` of at least the judge floor. An unjudged card is eligible.
-2. Seats fill in this order: up to 3 `changed` by score, up to 3 `new` with `distance: core` by score, then `proven` by score, then any eligible card by score, until 12 seats are full.
+2. Seats fill in this order: up to 3 `changed` by score, up to 4 `new` with `distance: core` by score, then `proven` by score together with any further core `new` story at a reduced score, then any eligible card by score, until 12 seats are full. The four new seats are a soft limit: the first extra new story counts at 0.79 of its score, the second at 0.64, the third at 0.54 (`0.7 * 0.7^k + 0.3`, the shape the served order uses for repeated sources), so one gets in only when it is clearly better than the proven story it would replace. An X account (a card of type `opinion`) holds at most one seat. No feed source is capped: a Hacker News card is another site's article.
 3. The 12 are ordered by `reader_score`; ties keep served order.
 4. Every other labelled card follows by score (`seat: ranked`), then every unlabelled card in served order (`seat: unlabelled`). Nothing is dropped.
+5. A card that outscored the last seated card and has no seat carries `held`: `account` (an earlier post from the same X account took it), `new_limit` (past the four new places, and not clearly better than the last story in) or `judge` (under the judge floor). The page lists the next five after the twelve as "Just missed the twelve" and shows that reason, so the cost of each rule is visible every day.
 
-`options` takes `size` (12), `changedSeats` (3), `newSeats` (3) and `judgeFloor` (0.6). The defaults are the decided values; a shared config artifact will supply them later.
+`options` takes `size` (12), `changedSeats` (3), `newSeats` (4), `accountSeats` (1), `extraNewDecay` (0.7), `extraNewFloor` (0.3) and `judgeFloor` (0.6). The defaults are the decided values; a shared config artifact will supply them later.
 
 ### Which served-order rules apply
 
 - Duplicate-story collapse applies. The reader order starts from the finished served list, after collapse.
-- The per-source caps, the over-cap fold and the top-band rules (research cap, no paper or video lead, at most three cards from one source in the top five) do not apply to the 12 composed seats, whatever their job. On the trial day the cap hid four of the twelve stories the owner approved. The limit of three `new` seats bounds a flood of papers or repositories instead.
+- The per-source caps, the over-cap fold and the top-band rules (research cap, no paper or video lead, at most three cards from one source in the top five) do not apply to the 12 composed seats, whatever their job. On the trial day the cap hid four of the twelve stories the owner approved. The limit of four `new` seats bounds a flood of papers or repositories instead.
 - After the 12, a card keeps its served fold flag. The home page folds at the twelfth story or at the first over-cap card, whichever comes first, as it does for the served order.
 
 ## Feed API
@@ -74,3 +75,7 @@ The home page in the engineer's order:
 - `tests/test_feed_reader_order.mjs`: the handler with zero, some and all cards labelled, the default response, and the parameter outside the Brief lens.
 - `tests/test_home_reader_order.mjs`: the home page request and event tagging.
 - `tests/test_reader_order_page.py`: the Worker route, `noindex`, absence from the sitemap and navigation, and the event.
+
+## Why four new seats and one per account (2026-12-05)
+
+The owner asked whether the limit on new stories should go, having disliked a Brief with too many Hacker News cards and not wanting good stories lost to a limit. On the trial day the 24-hour Brief held 16 Hacker News cards from 10 sites: 12 were new (9 of them Show HN) and none reached the twelve, and the 4 proven ones all did, each from a different site. So the pile-up is the new kind, which the seat limit and the lower weight for new stories already hold back, and a cap on the Hacker News feed would only hide the proven articles. With three new seats, the freed twelfth seat went to a lower-scoring proven post over a paper with measured results, so the limit is four, which is also what the approved table held, and it is soft: a further new story can still take a seat from a proven one when it clearly outscores it, which answers the worry about losing a good story to a fixed number. The one case of a single voice taking two seats was an X account, hence one seat per account.
