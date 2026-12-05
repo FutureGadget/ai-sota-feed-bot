@@ -29,6 +29,17 @@ class RoutineStagingTest(unittest.TestCase):
                         self.assertIn(f"web/{code}/{kind}/", staged, f"{prompt.relative_to(ROOT)} stages web/{kind}/ without web/{code}/{kind}/")
         self.assertGreaterEqual(checked, 4)
 
+    def test_the_storyline_routine_stages_the_pages_of_the_storylines_it_publishes(self) -> None:
+        # tests/test_editorial_catalog.mjs requires a rendered page for every
+        # storyline in data/storylines/index.json. A routine that commits only
+        # the data left main's CI red from each run that added a storyline
+        # until the next feed run rendered it (2026-12-03, 12-04, 12-05).
+        staged = {m.group(1) for m in re.finditer(
+            r"^\s*((?:data|web)/[\w./-]+)\s*$",
+            (ROUTINES / "storyline-five-hourly" / "prompt.md").read_text(encoding="utf-8"), re.M)}
+        self.assertIn("data/storylines/", staged)
+        self.assertIn("web/storyline/", staged)
+
     def test_skills_leave_staging_to_their_routine(self) -> None:
         # Commit policy lives in the routine prompt (AGENTS.md). A skill that
         # also names what to stage drifts from it: daily-video's "Stage only

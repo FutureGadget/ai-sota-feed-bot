@@ -71,6 +71,8 @@ rollback procedure remain documented in `infra/actions-runner/README.md`.
 No GitHub Actions workflow builds storylines. The hourly feed workflow only
 syncs `data/stories/`; the external Claude Code routine owns
 `build_storylines.py`, scout/editor work, validation, and publishing every 5h.
+It also renders and commits `web/storyline/`, so a new storyline never lands
+on `main` without its page.
 
 Daily/weekly recaps are produced by **agent routines** (Claude Code), not
 workflows: `.agents/skills/daily-summary/` and `.agents/skills/weekly-summary/`

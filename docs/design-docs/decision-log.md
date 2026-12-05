@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-05 (The storyline routine commits the pages of the storylines it publishes)
+
+- **Decision:** `.agents/routines/storyline-five-hourly/prompt.md` runs `pipeline/render_static_pages.py` after `build_storylines.py` and stages `web/storyline/` and `web/sitemap.xml` with `data/storylines/`, as the wiki routine stages `web/topic/`.
+- **Context / Problem:** The routine committed only `data/storylines/`. `tests/test_editorial_catalog.mjs` requires a rendered page for every storyline in the index, so each run that added a storyline left CI on `main` red until the next feed run rendered the page (the 00:13 UTC runs on 2026-12-03, 12-04 and 12-05). Every pull request merged from `main` in that window failed the same check.
+- **Rationale:** Production was never affected, because the deploy build renders every page. The gap was only in the committed tree, so the fix belongs in the routine that creates the storyline, not in the test.
+- **Impact:** The routine's commits now include storyline HTML. A push race with the hourly feed run can conflict in `web/storyline/`; the routine's existing rebuild-and-retry procedure covers it and now renders again. `tests/test_routine_staging.py` checks that the routine stages the pages.
+- **Rollback:** Revert the prompt and the test. Main returns to the transient red window.
+
 ## 2026-12-05 (Explainer videos teach the lead story step by step, with a checked everyday picture)
 
 - **Decision:** The daily and weekly explainer videos explain like one engineer at a whiteboard. The lead scene climbs five steps: the problem as a situation the viewer has been in, one everyday picture with the same moving parts as the mechanism, the real thing swapped in part by part, the limit of the picture, and a spoken so-what. Deep scenes climb three (problem, the real thing in plain words, so-what). Narration is one new idea per sentence, plain words before any term, at most 20 words a sentence. The lead takes about 35 percent of the runtime (floor 35 s daily, 45 s weekly) and the daily video grows from 90-120 s to 100-140 s. `check_coverage.py` now requires the lead's `picture` (image, at least two picture-part to real-part pairs, the limit) or `picture.none` with a reason, and estimates pacing from the word count before any voice request: sentence length, no colons, the cold open (2 sentences, 16 words), the scene count, the total runtime, and the lead and deep floors. The reference animation is a complete worked example of the form (`example-animation.html` with `example-narration.json` and `example-coverage.json`) and gains `beat()`, `swap()` and `tag()`.

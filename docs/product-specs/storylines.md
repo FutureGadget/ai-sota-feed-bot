@@ -140,7 +140,8 @@ permission for this repository and injects only
 `.agents/routines/storyline-five-hourly/prompt.md` into agent context.
 
 The prompt runs `storyline-scout` before `storyline-editor`, validates both
-sidecar types, rebuilds deterministic storyline outputs, and publishes one
-data-only commit directly to `main`. It retries push races up to three times;
+sidecar types, rebuilds deterministic storyline outputs, renders the static
+pages, and publishes one data-only commit (`data/storylines/`,
+`web/storyline/`, `web/sitemap.xml`) directly to `main`. It retries push races up to three times;
 generated-output conflicts are handled by preserving agent-authored sidecars
 and rebuilding rather than manually merging generated JSON.
