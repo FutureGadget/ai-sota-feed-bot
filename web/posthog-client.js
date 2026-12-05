@@ -5,6 +5,8 @@
   var scrollDepthStarted = false;
   var engagementStarted = false;
   var linkTrackingStarted = false;
+  var engagedVisit = false;
+  var engagedCallbacks = [];
   // `data-track` values the static recap, story and storyline pages put on
   // their links. The home feed's `item-link` is left out: index.html already
   // sends it as `click`, the event auto_tune.py reads for source CTR.
@@ -163,6 +165,13 @@
   // after ENGAGED_DWELL_MS of visible time. Nothing captured on load proves a
   // person was there: `scroll_depth` fires when the page fits the viewport and
   // `editorial_update_open` when the page renders.
+  // Runs fn once this page load has had its `engaged_visit`: now, if it
+  // already fired.
+  function onEngaged(fn) {
+    if (engagedVisit) fn();
+    else engagedCallbacks.push(fn);
+  }
+
   function startEngagementTracking() {
     if (engagementStarted) return;
     engagementStarted = true;
@@ -195,6 +204,16 @@
           trigger: trigger,
           ms_since_load: Date.now() - startedAt,
         });
+        engagedVisit = true;
+        var callbacks = engagedCallbacks;
+        engagedCallbacks = [];
+        for (var i = 0; i < callbacks.length; i += 1) {
+          try {
+            callbacks[i]();
+          } catch (e) {
+            console.debug('posthog_engaged_callback_failed', e);
+          }
+        }
       }
 
       function onInput(event) {
@@ -393,6 +412,7 @@
       return profileState;
     },
     init: init,
+    onEngaged: onEngaged,
     startEngagementTracking: startEngagementTracking,
     startScrollDepthTracking: startScrollDepthTracking,
     startLinkTracking: startLinkTracking,
