@@ -5,16 +5,17 @@
 | Phase | Change | State |
 |---|---|---|
 | 0 | Judge floor on the edition's top-band promotion | merged, PR #679 |
-| 1 | Log item-level impressions with positions | PR #683 |
-| 2 | Turn the click-rate part of source tuning off | PR #682 |
-| 3 | Brief rank scorecard and an owner grading packet | PR #684 |
-| 4 | Run the setwise comparison against owner grades | measured 2026-12-05, not adopted. PR #681 reruns it through the API |
+| - | Run the 253 plain test functions CI never collected | merged, PR #688 |
+| 1 | Log item-level impressions with positions | PR #683, merges after an independent browser check |
+| 2 | Turn the click-rate part of source tuning off | merged, PR #682 |
+| 3 | Brief rank scorecard | merged, PR #684, after an independent ledger and feed parity check |
+| 4 | Run the setwise comparison against owner grades | measured 2026-12-05, not adopted. Workflow merged in PR #681 for an API rerun |
 | 5 | Importance in the Brief, updated while a card is live | measured in PR #685, not shipping as a ranking term |
 | 6 | Source prior from recap keeps | measured 2026-12-05, stopped: no signal beyond source role |
 | 6b | Reserved seat for a rarely shown source | deferred until click learning returns |
 | 7 | One ranker for the edition and the Brief | not started, gated on production cycles |
 | 8 | Show the reason for a card's rank in the UI | not started, nothing to show yet |
-| 9 | Owner grades for the retained window | packet in PR #687, retention fix in PR #686 |
+| 9 | Labels the owner can give | open. A graded packet was tried and withdrawn (PR #687, reverted in #689). Retention for labeled days merged in PR #686 |
 
 Update this table and the results log at the end as each phase lands.
 
@@ -123,7 +124,8 @@ Measured on the 8 retained days before 2026-12-03, 91 recap-carried stories:
 The gates were tightened after the baseline, before any ranking variant was
 scored. A ranking variant ships only when all of these hold:
 
-1. **Gold decides.** The owner grades a packet built from the stories that are
+1. **Gold decides.** (Not achievable as written, see "The owner will not grade
+   a packet" above.) The owner grades a packet built from the stories that are
    in the top 12 of exactly one of the two orders
    (`feed_replay.py packet --against <variant>`). With at least 20 such
    stories graded, the stories only the variant shows have a higher mean grade
@@ -174,18 +176,40 @@ So the statement "the judge ranks at chance past its gate" rests on 70 grades
 that cannot detect anything short of a strong effect. It is unproven, not
 shown. Owner grades are the only independent label, and there are too few.
 
+### The owner will not grade a packet (2026-12-05)
+
+A packet of 84 past stories was built for the owner to grade, with a page to
+grade them on. The owner declined for two reasons, both of which stand:
+
+- **It is too much.** 84 stories is not a five-minute task.
+- **Importance is tied to the moment.** Some stories matter only on the day
+  they appear. A grade given a week later measures hindsight, not what the
+  Brief should have shown that morning.
+
+The second reason also weakens the 70 October grades, which were given after
+the fact. And it agrees with the one probe that cleared the random band on
+recap picks: raising the freshness weight alone (top-12 recall 0.374 against a
+band of 0.253 to 0.341). That is a lead, not a result. Recap picks favour the
+day's own stories by construction.
+
+Gate 1 below cannot be met as written. Until a label source exists that the
+owner can give at reading time, no ranking term changes.
+
 ### What follows
 
-1. **Grade.** The packet in PR #687 holds 84 stories from the retained window.
-   About 150 graded stories with a real share of grade 0 are needed before a
-   comparison means something.
-2. **Give the comparison real evidence.** Rerun setwise with the content
-   excerpt the judge reads, not the title. That needs label files that carry
-   the excerpt.
+1. **Find a label the owner can give while reading.** It has to be captured in
+   the moment, with the Brief's order at that time, and cost a few taps a day
+   at most. The cards already carry useful, irrelevant and hype buttons, and
+   phase 1 records which cards were seen and where. Whether the owner will use
+   them, and in what form, is the owner's call and is not decided.
+2. **Treat recency as part of value.** Test the freshness weight first once a
+   label exists.
 3. **Look at the quota before the score.** 19 of 91 recap-carried stories
    never got a card because of the per-source quota. Which stories take the
    quota is a larger lever than how admitted cards are ordered.
-4. **Keep the Brief's score as it is.** No measured change beats it.
+4. **Give the comparison real evidence.** Rerun setwise with the content
+   excerpt the judge reads, not the title.
+5. **Keep the Brief's score as it is.** No measured change beats it.
 
 ## Phases
 
