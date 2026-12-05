@@ -47,15 +47,16 @@ routine (intro, highlights, themed categories); the email renderer in
 
 1. **Subject** that sells finishable:
    `Your AI brief — {N} picks · ~{mins} min · {top headline}`.
-2. **Editorial lead** — the recap's `intro` paragraphs and an **"In 30 seconds"**
-   TL;DR built from `highlights` (the same lead the `/daily` page shows).
+2. **Editorial lead** - an **"In 30 seconds"** TL;DR built from `highlights`
+   (the same lead the `/daily` page shows), or the recap's `intro` paragraphs
+   when it has no highlights.
 3. **Themed categories** — each recap category (name + summary) with its
-   articles: title → `/story/<sid>` permalink, source, the one-line recap
-   summary, and a one-tap 👍/👎 feedback link (feeds the auto-tune loop).
+   articles: title → `/story/<sid>` permalink, source, and the one-line recap
+   summary.
 4. **Continuing threads** (1–3): storylines that **moved since the last send**
    (see "Change detection") — each shows the narrative `whats_new` line and a
    `/storyline/<slug>` link. Change-driven, so it never repeats a quiet thread.
-5. **Hard end marker** — `✅ You're caught up` — reinforces *finishable*.
+5. **Hard end marker**: `✓ You're caught up` reinforces *finishable*.
 6. **Footer** — read on the web (`/daily/<date>`), full feed, this week's
    recap, manage-subscription (provider).
 
@@ -318,28 +319,95 @@ family but is a **conversion utility first** — clarity and trust outrank novel
 - **Subject** leads with the news: the daily's top story then
   `· {N} picks, ~{mins} min`; the weekly's first highlight then
   `· Your AI week, {range}` (Korean: `· {N}개, 약 {mins}분`, `· AI 위클리 {range}`).
-- **Order:** header (readable date), 30-second summary, video link, intro,
-  the community card, then the themes, continuing threads, the "caught up"
-  marker, a "Forward it" mailto link, and the footer. The weekly puts the
-  community card right after its highlights.
+- **Order (2026-12-05):** the daily is masthead (readable date), title and
+  counts, 30-second summary, video link, the themes, the community card,
+  "Storylines that moved today", the "caught up" marker, a "Forward it" mailto
+  link, and the footer. The weekly is masthead, title, video link,
+  Highlights, By theme, the community card, reader favorites, storylines,
+  know-how, Skill Lab, the "caught up" marker, "Forward it" and the footer.
+  The news comes first; the community card is a different kind of content and
+  follows it.
+- **Say it once:** the recap's `intro` paragraphs restate its highlights, so
+  both emails render the intro only when the recap has no highlights. Every
+  email still opens with a lead.
 - **Length:** each theme shows its first `daily.full_items_per_theme`
-  (`config/email.yaml`, default 2) items with their brief, in the edition's
+  (`config/email.yaml`, 1 since 2026-12-05) items with their brief, in the edition's
   language, from `data/i18n/<locale>/briefs/` (English included), or with the
   recap summary when the story has no brief; the rest are one-line headlines
-  under "Also in this theme".
-- **Feedback:** the 👍 / 👎 links sit on each item's source line (words on
-  full items, icons on headline rows), so every item still feeds the
-  auto-tune loop without a row of its own. They are dropped from the
-  plain-text part.
-- **Type:** body text 15–16px, item titles 16–17px, footer 13px.
-- **Reading time** (`reading_minutes`): words the brief itself shows (summary,
-  intro, themes; not feedback links, storylines or the footer) at about 230
-  space-separated words a minute, so English and Korean agree.
+  under "Also in this theme". A brief keeps as many whole sentences as fit in
+  the language's `brief_chars` (`config/locales.json`: 480 for English and
+  Russian, 240 for Korean and Chinese). Only a first sentence longer than the
+  limit is cut, at a word, with "…". Sentences end at ". ", "! ", "? " and at
+  。！？; a period inside a number ("7.6%", "K3.1") or after an abbreviation
+  ("U.S.", "e.g.", "Dec.") does not end one (`sentences`, `clamp_sentences`).
+- **Feedback:** none in the email (removed 2026-12-05). A vote link has to
+  open the site in a browser, which pulls the reader out of a brief meant to
+  be finished in the inbox, and the 42 links were 57% of a daily's links for
+  29 feedback clicks a month across every surface. Readers vote on the site.
+  The site still honours `?fb=` links in emails already delivered.
+- **Theme:** one file, `config/email_theme.json` (`colors`), holds every
+  colour the emails use as a [light, dark] pair per role: bg, wash,
+  border, line, text, body, muted, accent. The values are the site's Precision
+  palette (`web/site-chrome.css`): neutral grays and one red accent, no blue.
+  Every text role measures at least 4.5:1 on bg and on wash in both schemes
+  (`tests/test_email_readability.py`). Headlines are links in the text colour,
+  bold, not underlined; text links (footer, "Read the thread", "Forward it",
+  follow-alert actions) are the accent colour, underlined.
+- **The look (2026-12-05, "Front page"):** the site's newspaper identity in
+  structure, not colour. Every email opens on a masthead: the mark and a heavy
+  "LLM Digest" wordmark, the date (or "Weekly recap") on the right, and a
+  double rule (3px, then 1px) in the text colour. The title follows at 30px,
+  heavy. Daily stories are numbered 01 to N straight through every theme in a
+  narrow left column (`publish_email.render_daily`), the number in the accent
+  colour on the theme's lead story and muted on headline rows; title, brief
+  and source sit in the right column. Each theme opens with a progress rule,
+  one segment per theme, filled in the text colour through the current theme
+  and in the border colour after it (`email_design.progress_rule`), then the
+  accent kicker ("Theme 2 of 5 · 4 items"), the 22px theme title and its
+  summary. The 30-second summary and the weekly highlights are a real list
+  with small accent squares (`bullet_list`). Items are separated by hairlines
+  in the border colour, not boxes; the community and Skill Lab cards keep a
+  wash card because they are a different kind of content. The weekly's
+  sections (Highlights, By theme, storylines, know-how) and the daily's
+  storylines open on a 2px rule and a heavy heading (`section_head`). Both
+  digests end on "You're caught up" between a 1px and a 3px rule
+  (`end_marker_html`). The follow alerts use the same masthead, label face and
+  rules; the welcome email (`api/subscribe.js`) takes the masthead and double
+  rule and keeps its card and button.
+- **Label face:** datelines, counts, kickers and source lines use the
+  monospace stack in `config/email_theme.json` `fonts.mono` where
+  `config/locales.json` `email.label_face` is `mono` (English, Russian) and
+  the language's own `font_stack` where it is `sans` (Korean, Chinese), because
+  Hangul and Han glyphs fall out of a monospace face into a fallback and leave
+  ragged spacing. Story numbers are digits and use the monospace stack in every
+  language. Prose stays in the body face, including the daily's "One shared
+  ranking, no filter bubble." line and the section deks. A new language sets
+  `label_face`; no renderer branches on a language code.
+- **Type:** one scale in every language (`config/email_theme.json` `type`):
+  email title (`display`) 30px, theme titles 22px, section titles and the
+  wordmark 20px, item titles 18px (17px on headline rows), body and summaries
+  16px, meta and label lines (sources, counts, bylines, footer) and story
+  numbers 14px in the muted colour, kickers 13px semibold in sentence case.
+  Titles are 800 weight (items 700, headline rows 600) and set
+  `text-wrap:pretty` so a last line is not one word. Nothing is under 13px
+  except the hidden preheader, and no text is uppercased or letter-spaced.
+  Line heights come from the language (`config/locales.json` `email`): body
+  1.55 and titles 1.3 for English and Russian, body 1.7 and titles 1.4 for
+  Korean and Chinese; a story number's line height is its title's first line,
+  so the two align. Headings and labels carry no emoji; the end marker is a
+  text ✓ and the video link is a bordered button.
+- **Reading time** (`reading_minutes`): text the brief itself shows (summary,
+  the intro when it renders, themes; not feedback links, storylines or the footer). Space-separated
+  words count at the language's `words_per_minute` (English 230, Russian 190,
+  Korean eojeol 150, calibrated so a translation reads in the time of its
+  English source), and Han characters, which have no spaces, at 400 a minute.
+  On the 2026-12-04 daily every language reads ~5 min.
 - **Storylines** ("Storylines that moved today" / "this week"): each row links
   the thread's newest story title (the cluster label is a machine keyword),
   adds the narrative's what-happened-next when it differs, and a
-  "Storyline · N stories over D days" line. The Korean edition shows only rows
-  whose narrative is in Korean and drops the section when none are.
+  "Storyline · N stories over D days" line. A localized edition shows only rows
+  whose narrative is in its language and drops the section when none are. The
+  weekly's "New agent know-how" rows follow the same rule.
 - **Click attribution:** every tracked site link carries `utm_medium=email`,
   `utm_campaign=<kind>-<id>-<locale>` (e.g. `daily-2026-11-18-ko`) and
   `utm_content` for its section: `story` (items with a summary), `headline`
@@ -347,13 +415,63 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   PostHog records these on the landing page view, so per-issue and
   per-section clicks are a breakdown away; feedback links keep their `fb=`.
 - **Dark mode:** the email is a full HTML document that declares
-  `color-scheme: light dark`; `add_dark_classes` tags every inline colour
-  with a class that a `prefers-color-scheme: dark` block restyles. Clients
-  that ignore the media query keep the light design or invert it themselves.
+  `color-scheme: light dark`. The light design is entirely inline, so a client
+  that strips `<style>` still renders it; `add_dark_classes` tags every inline
+  colour with an `ld-<c|bg|bd>-<role>` class, and the `<style>` block holds
+  only the `prefers-color-scheme: dark` rules for the classes the document
+  uses, with the role's dark value. Clients that ignore the media query keep
+  the light design or invert it themselves.
+- **Markup:** table layout with inline styles only (no flex, grid, CSS
+  variables, masks or SVG), `role="presentation"` on every table, a `<title>`,
+  `lang` on the wrapper, 600px max width (a fixed 600px table for Outlook on
+  Windows), and `-webkit-text-size-adjust:100%`. Each edition stays under 90KB
+  so Gmail does not clip it (37-45KB daily and 24-39KB weekly on 2026-12-04).
 - **Footer:** web/feed/week links, the language switch, "Manage preferences or
   unsubscribe" (Resend's per-contact page, which also holds the daily/weekly
-  choice), and "You're getting this because you subscribed at llm-digest.com."
+  choice), one link per line at 14px with a 32px-tall target, then "You're
+  getting this because you subscribed at llm-digest.com." in the muted colour.
   Resend Broadcasts add the List-Unsubscribe headers themselves.
+- **Follow alerts** (`publish/publish_follows.py`) use the same document,
+  theme and type scale.
+
+## Where the email code, copy and theme live (2026-12-05)
+
+Three emails share one set of files: the digest (daily and weekly), the
+follow alerts and the welcome email.
+
+| What | Where |
+|---|---|
+| Every reader-facing string, one file per language | `config/email/<code>.json` |
+| Colour roles (light, dark), the label font and the type scale | `config/email_theme.json` |
+| Per-language line heights, fonts (body stack and label face), wrapping, brief length, reading rate | `config/locales.json` `email` |
+| Loading the copy (`_t`) | `publish/email_copy.py`; the Worker imports the files through `lib/email-copy.js` |
+| Theme, inline styles, dark mode, document shell, masthead, rules, progress rule, section heads, bullet list, button, source line, end marker, footer, plain-text part | `publish/email_design.py` |
+| Recap loading, daily and weekly renderers, sending, cursor state, CLI | `publish/publish_email.py` |
+| Follow alerts | `publish/publish_follows.py` |
+| Welcome email | `api/subscribe.js` `welcomeEmail` |
+
+Each language file has the same groups and keys: `digest` (daily and weekly),
+`welcome`. English alone also carries `us_morning` (the 11:30 UTC send and its
+switch links exist only in English), `follow` and `skill_lab` (those render in
+English only); `publish/email_copy.py` `DEFAULT_ONLY` names them.
+`tests/test_email_copy.py` fails when a language lacks a key or has an extra
+one, when a translation uses a `{placeholder}` English does not fill or drops
+one (only English plural helpers `{s}` and `{items}` may be left out), or when
+a non-English string sits in `publish/*.py` or `api/subscribe.js`.
+`tests/test_email_readability.py` fails on any colour literal in those files.
+
+- **Add a string:** add the key to `config/email/en.json` and to every other
+  language file in the same group, then call `_t(locale, "<key>")` (or
+  `_t(locale, "<key>", group="<group>")`) in Python, or read
+  `EMAIL_COPY[locale].welcome.<key>` in the Worker. A new placeholder is
+  filled with `_t(..., name=value)`.
+- **Add a language:** add its entry to `config/locales.json`, then
+  `config/email/<code>.json` with every key of the English file except the
+  `DEFAULT_ONLY` groups, then its import line in `lib/email-copy.js`
+  (`tests/test_email_copy.mjs` fails until it is there). No Python source
+  changes.
+- **Change a colour or size:** edit `config/email_theme.json`. Both runtimes
+  read it.
 
 ## Send times and welcome email (2026-11-19, send times revised 2026-11-20)
 - **Send times:** two. The original send at 23:00 UTC (08:00 KST; weekly
@@ -395,7 +513,11 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   what arrives and when (daily brief, weekly recap, storyline memory;
   weekly-only signups hear about the weekly only), one button to the latest
   brief or recap, and where to switch to weekly only or unsubscribe. A card
-  layout with light and dark mode, in the digest's palette. No "add us to your
+  layout with light and dark mode. Its colours come from
+  `config/email_theme.json`, the digest's file, its copy from the `welcome`
+  group of `config/email/<code>.json`, its font stack and line heights from the language's
+  `config/locales.json` `email` entry, and no label is uppercased or
+  letter-spaced. No "add us to your
   contacts" and no reply prompt. Best-effort: a failed send never fails the
   signup. Needs `EMAIL_FROM` in the Worker (`worker/wrangler.jsonc` vars).
 
@@ -413,12 +535,14 @@ single source; the Korean edition reads the agent-written translation of it.
   translation when one is fresh, and stay in English otherwise. Nothing is
   translated at send time.
 - **Template.** Same layout as English with Korean labels, subject
-  (`AI 브리프 — {N}개 · 약 {mins}분 · {headline}` / the Korean weekly title),
+  (`{top} · {n}개, 약 {mins}분` / the Korean weekly title),
   and links to `/ko/daily/<date>`, `/ko/weekly/<week>`, `/ko/community/...`,
   `/ko/`. Story links stay on the English `/story/<sid>` permalink.
 - **Korean line breaking.** The Korean edition's outer container carries
-  `lang="ko"`, `word-break:keep-all` and Hangul fonts first, so lines break
-  between words instead of mid-word (the same rule as the `/ko/` pages).
+  `lang="ko"`, `word-break:keep-all` with `overflow-wrap:anywhere`,
+  `line-break:strict` and Hangul fonts first, so lines break between words
+  instead of mid-word (the same rule as the `/ko/` pages). The Chinese edition
+  gets `line-break:strict` too.
 - **Missing translation.** No fresh Korean recap for the edition → the Korean
   send is held: nothing goes to the Korean list, its cursor stays put, and the
   run exits 1 (`email_send_held=true ... reason=no_fresh_translation`). Once

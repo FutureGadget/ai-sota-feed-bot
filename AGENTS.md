@@ -335,7 +335,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   follower when followed storylines move; runs after the daily digest;
   cursor `follows.sent_through`; the same email carries watchlist alerts for
   readers with `watched_topics`, cursor `follows.watch_sent_through`), `backfill_reader_ids.py` (one-off
-  `reader_id` backfill for existing Resend contacts)
+  `reader_id` backfill for existing Resend contacts). Both publishers share
+  `email_design.py` (theme and type from `config/email_theme.json`, inline
+  styles, dark mode, document shell, header, button, feedback pills, footer,
+  plain-text part) and `email_copy.py` (`_t`, the `config/email/<code>.json`
+  dictionaries). Layout and how to add a string or a language:
+  `docs/product-specs/email-digest.md`
 - `api/` — request handlers imported by the Cloudflare Worker
   (`worker/src/index.js`): `feed.js`, `rss.js`, `share.js` (`/s`), `daily.js`,
   `weekly.js`, `storylines.js`, `topics.js`, `foundations.js`, `playbook.js`,
@@ -443,6 +448,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   is untouched). Mascot-style defensive; HTML list below stays as fallback.
   Spec: `docs/product-specs/knowledge-universe.md`.
 - `config/` — runtime knobs:
+  - `email/<code>.json` - every reader-facing email string, one file per
+    language with the same keys (`tests/test_email_copy.py`); read by
+    `publish/email_copy.py` and, for the welcome email, `lib/email-copy.js`.
+    `email_theme.json` - the emails' colour roles (light, dark) and type
+    scale, read by `publish/email_design.py` and `api/subscribe.js`
   - `ranking.yaml` — canonical ranking config; `preset:` key deep-merges
     `config/presets/<name>.yaml` under local overrides
   - `sources/fetched.yaml` (sources the collector fetches in the GitHub Action)
