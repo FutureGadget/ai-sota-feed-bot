@@ -2,104 +2,122 @@
 
 Focus: AI Platform Engineering
 
-## 1. omni-reason: Omni-Reason: one video model, 300+ computer vision tasks
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/hokindeng/omni-reason
-- Score: 4.205 | Reliability: 1.0
+## 1. Show HN: Pi-tva-toolbox Session-tree tools for the Pi coding agent
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/asakin/pi-tva-toolbox
+- Score: 3.746 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. google-trends-for-agent: Open-source (MIT) pytrends alternative for AI agents, CLI & MCP — calibrated daily search volume via 59 Google Ads anchors
+## 2. gameautoresearch: Game Autoresearch Bench measures how well AI agents train game-playing policies under a compute budget
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/meka-im/google-trends-for-agent
-- Score: 3.771 | Reliability: 1.0
+- URL: https://github.com/gameautoresearch/gameautoresearch.github.io
+- Score: 3.58 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. You'd be surprised how often popular AI benchmarks don't use a proper harness, resulting in flawed scores.
+## 3. Ablagent: Evidence-first, architecture-aware DWM research runtime and DWMIP protocol — extending abliteration/refusal-direction research
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/Blackfrost-AI/Ablagent
+- Score: 3.58 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 4. Measuring LLM judge errors with edited RAG answers
+- Type: news | Source: hackernews_ai
+- URL: https://internals.laxmena.com/p/should-you-trust-your-llm-judge-not
+- Score: 3.416 | Reliability: 1.0
+- Why it matters: 
+
+## 5. You'd be surprised how often popular AI benchmarks don't use a proper harness, resulting in flawed scores.
 - Type: opinion | Source: x_hamelhusain
 - URL: https://x.com/HamelHusain/status/2128926308830748793
-- Score: 3.407 | Reliability: 1.0
+- Score: 3.303 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness.
 
-## 4. TraceWitness: Evidence-Grounded Evaluation of Chain-of-Thought Reconstructions
+## 6. Verified LLM-Based Query Rewriting for Microsoft SQL Server
+- Type: news | Source: hackernews_ai
+- URL: https://al.radbox.org/doi/10.14778/3827998.3828074
+- Score: 3.072 | Reliability: 1.0
+- Why it matters: 
+
+## 7. MiniMax's new model got a great score on the SWE-bench Multimodal leaderboard, curious to see if that matches…
+- Type: opinion | Source: x_ofirpress
+- URL: https://x.com/OfirPress/status/2129005615586456044
+- Score: 2.963 | Reliability: 1.0
+- Why it matters: 
+
+## 8. Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.05074v1
-- Score: 3.349 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, evaluation.
+- URL: http://arxiv.org/abs/2612.04118v1
+- Score: 2.85 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
 
-## 5. Containing AI agents with honeytokens
-- Type: research | Source: anthropic_research
-- URL: https://www.anthropic.com/research/honeytokens
-- Score: 3.208 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 9. It's incredibly silly that anthropic models trigger safety checks if they encounter things that look a bit too much…
+- Type: opinion | Source: x_mitsuhiko
+- URL: https://x.com/mitsuhiko/status/2129007549181526030
+- Score: 2.628 | Reliability: 1.0
+- Why it matters: 
 
-## 6. in which @vaibcode says "stop tracking skills and steering" - rather than trying to constrain and steer the model…
-- Type: opinion | Source: x_dexhorthy
-- URL: https://x.com/dexhorthy/status/2128957514918015130
-- Score: 2.921 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 7. Security in GitHub Agentic Workflows | Landon Cox, GitHub Next
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/hM-xZk3Wv0I
-- Score: 2.704 | Reliability: 0.821
-- Why it matters: Matches feed focus: agentic.
-
-## 8. Add a knowledge and context layer to Gemini with the Neo4j Agent
+## 10. Add a knowledge and context layer to Gemini with the Neo4j Agent
 - Type: news | Source: google_cloud_blog
 - URL: https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/
-- Score: 2.631 | Reliability: 1.0
+- Score: 2.517 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic.
 
-## 9. Lebrel Launches AI Hub for Chat, Images and Video, and Partners With Phala on Confidential GPUs
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMi3gFBVV95cUxPQWNRY1FuZjlTV0pUQlAtd3U4dVhoa2xub2xPV3FfYUdEREs1aURFdlhlSGFsb3dTOTFha0VUbmlhUzVoY1F4VC1iS2FGRF9mMjIyWDVVU2FPNlljaWZiSDlwcDRNdE1HdGlqWnRJZy1vNi1TWFA3UXR1UmxkQWhES2JXUXBaR1lzTV91N3AyRFJVMnpVUWdNOWJBX2tDVzRCQ0hNNm56bXpGbjRqNFlQd1JjVF9reTJEYWpmVlZnUXlRbHBVVjh0aUdyR3lQRmdiWGNabWtFWFBHYVAyNXc?oc=5
-- Score: 2.62 | Reliability: 1.0
-- Why it matters: 
+## 11. Fine-tuning an open model on our docs agent's traces
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces
+- Score: 2.478 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 10. claude-code v2.1.337
+## 12. claude-code v2.1.337
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.337
-- Score: 2.475 | Reliability: 1.0
+- Score: 2.373 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval, claude code.
 
-## 11. Harness Engineering Through Configuration: What VAKRA Taught CUGA
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra
-- Score: 2.46 | Reliability: 1.0
-- Why it matters: Matches feed focus: harness.
-
-## 12. codex rust-v0.176.0-alpha.14
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.14
-- Score: 2.246 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 13. Toward goal-oriented agent improvement with LangSmith Engine
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
-- Score: 2.214 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 14. Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding
-- Score: 2.058 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 15. claude-agent-sdk-python v0.2.190
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190
-- Score: 1.839 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 16. Accurate scientific data curation and citation verification with Google Antigravity
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
-- Score: 1.806 | Reliability: 1.0
+## 13. Measuring model capabilities for pacing the frontier
+- Type: research | Source: anthropic_research
+- URL: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+- Score: 2.314 | Reliability: 1.0
 - Why it matters: 
 
-## 17. langgraph-cli==0.4.45
+## 14. Toward goal-oriented agent improvement with LangSmith Engine
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
+- Score: 2.203 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 15. codex rust-v0.176.0-alpha.14
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.14
+- Score: 2.14 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 16. Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models
+- Score: 2.119 | Reliability: 1.0
+- Why it matters: 
+
+## 17. claude-agent-sdk-python v0.2.190
+- Type: release | Source: claude_agent_sdk_python_releases
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190
+- Score: 1.742 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 18. Accurate scientific data curation and citation verification with Google Antigravity
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
+- Score: 1.496 | Reliability: 1.0
+- Why it matters: 
+
+## 19. langgraph-cli==0.4.45
 - Type: release | Source: langgraph_releases
 - URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45
-- Score: 1.04 | Reliability: 1.0
+- Score: 1.033 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
+
+## 20. tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B released on Hugging Face
+- Type: release | Source: hf_tencent_hunyuan_releases
+- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B
+- Score: 0.92 | Reliability: 1.0
+- Why it matters:
