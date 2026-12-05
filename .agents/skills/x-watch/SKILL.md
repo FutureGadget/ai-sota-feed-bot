@@ -199,8 +199,8 @@ For each account in the plan:
    Links in post text are saved as full URLs, not as X's shortened display
    text. A quote card has no link and is cut off on every page, so the
    snippet reads the quoted post's URL and full text from the card's page
-   data; if that data is missing, it keeps the visible text with `url:
-   null`.
+   data; if that data is missing, it keeps the visible text with
+   `url: null`.
 3. If `stop` is false, scroll down with `computer` (`scroll`, down), wait 2
    seconds, and rerun the same snippet. It remembers what it read until the
    next `navigate`. Stop after 5 scrolls.
