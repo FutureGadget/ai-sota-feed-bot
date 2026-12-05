@@ -4,12 +4,19 @@
 # data/quality/pool/<day>.json. This config decides which of those stories are
 # admitted to the reader-facing 24-hour Brief and writes the durable result to
 # data/brief/<day>.json. Admission is append-only within a day: a later build
-# can add a story but never removes or re-ranks an admitted one.
+# can add a story but never removes an admitted one.
 #
-# The ledger is a quality gate plus flood control, not a per-day ceiling. Caps
-# are generous enough to keep everything worth reading, and the homepage folds
-# the over-cap pool under "More from ...". See
-# docs/product-specs/live-feed.md and the 2026-10-31 decision-log entry.
+# Every card carries a utility and a utility_basis:
+#   reader          a non-release story with clean reader labels: utility is
+#                   its reader_score (config/reader_rank.yaml), computed once
+#                   at admission. A card labelled after admission takes its
+#                   reader_score as utility on that build.
+#   unlabelled      a non-release story without labels: utility 0, admitted
+#                   after the labelled ones in first-sighting order.
+#   release:<tier>  a release: the tier's value under `release` below.
+# Candidates are admitted in utility order. The served Brief orders the cards
+# by reader_score (lib/reader-order.js); other views order them by utility.
+# Every admitted card is served. See docs/product-specs/live-feed.md.
 
 version: brief-ledger-v1
 enabled: true
@@ -55,8 +62,7 @@ min_evidence_chars: 300
 # unless the judge dropped it: verdict drop, or a score under min_admit_score
 # (the judge's drop line, so review-band posts are in). A post is its own
 # whole text, so there is no evidence floor, and an unjudged post fails open.
-# The Opinions tab reads these cards; the Brief ranks them by utility like
-# any story, and the display caps fold the extra ones.
+# The Opinions tab reads these cards; the Brief orders them like any story.
 #
 # per_day is the opinions' own flood guard. Opinions never count against the
 # role or global quotas below, and stories never count against this one, so
@@ -70,14 +76,13 @@ opinion:
   min_admit_score: 0.40
   per_day: 40
 
+# A release's utility. major sits above every story's reader_score (at most
+# 1), so the Releases view leads with it.
 release:
-  major: 0.55
+  major: 1.55
   minor: 0.20
   unknown: 0.30
 
-# Unjudged rows are never scored zero: they take `scale` times the median
-# judged score of their source role, then the window median, then `fallback`.
-#
 # admit_edition_picks: an unjudged row with thin evidence is admitted when the
 # deterministic ranker gave it an edition seat. The judge cannot read
 # openai_blog pages (49 to 178 characters of teaser against a 300 floor), so
@@ -85,48 +90,20 @@ release:
 # over 2026-10-28..11-10 are openai_blog. Other thin rows stay rejected.
 unjudged:
   admit_edition_picks: true
-  scale: 0.9
-  fallback: 0.35
-  platform_relevant: 0.5
-  corporate_marketing: 0.2
 
-# utility = judge_keep * score
-#         + platform_relevant * signals.platform_relevant
-#         + coverage * log1p(source_count - 1)
-#         + source_tune * learned per-source CTR/feedback delta
-#         + in_edition * [appeared in any feed edition]
-#         - corporate_marketing * signals.corporate_marketing
-#         + freshness * freshness_at_admission
-#         + must_cover * [release_tier == major]
+# Admission quotas are flood guards, not per-day ceilings: a busy day admits
+# about 90-120 stories and every admitted card is served. global_per_day, the
+# role caps and opinion.per_day count every card.
 #
-# Freshness is evaluated at admission and then frozen: a story that was fresh
-# when admitted keeps its seat even as the live score decays. That is the
-# difference between admission and presentation.
-weights:
-  judge_keep: 1.0
-  platform_relevant: 0.3
-  coverage: 0.25
-  source_tune: 0.5
-  in_edition: 0.05
-  corporate_marketing: 0.3
-  freshness: 0.2
-  must_cover: 1.0
-
-freshness:
-  half_life_hours: 36
-  floor: 0.25
-
-# Admission quotas are flood guards, not per-day ceilings. The values are
-# deliberately generous: a busy day admits about 90-120 stories, the default
-# Brief shows the cap-compliant top, and the rest is one click away. A source
-# can contribute at most per_source_per_6h in any six-hour window (checked
-# symmetrically across UTC midnight).
-#
-# per_source_per_6h was 3. hackernews_ai passes about 40 keeps a day, so 3 left
-# stories the daily recap went on to pick with no card at all, not even under
-# the "More from" fold. The display caps already bound the visible top, so
-# this guard only decides what is reachable below it. 8 is worse than 5: the
-# community role cap then fills before noon UTC.
+# per_source_per_6h bounds how many unproven stories one source adds in any
+# six-hour window (checked symmetrically across UTC midnight). It holds and
+# counts releases, unlabelled stories and stories whose reader job is new or
+# noise. A changed or proven story is neither held nor counted. 5 because
+# hackernews_ai passes about 40 keeps a day: 3 left stories the daily recap
+# went on to pick with no card at all, and 8 filled the community role cap
+# before noon UTC. The ledger diagnostics report source_quota_exempted
+# (changed or proven stories the old count-everything rule would have held)
+# and rejected_quota_jobs (each quota's rejections by reader job).
 quotas:
   global_per_day: 120
   per_source_per_6h: 5

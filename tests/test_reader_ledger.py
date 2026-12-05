@@ -1,18 +1,17 @@
-"""Reader labels on their way to a Brief card: the pool row, the ledger stamp, and the served order."""
+"""Reader labels on their way to a Brief card: the pool row, the stamp, the utility and the source guard."""
 from __future__ import annotations
 
 import json
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import brief_ledger as bl  # noqa: E402
-import brief_replay  # noqa: E402
 import judged_pool  # noqa: E402
 import reader_rank  # noqa: E402
 
@@ -144,51 +143,116 @@ class StampTest(LedgerCase):
         self.assertNotIn("stale", card["reader"])
 
 
-class UnchangedTest(LedgerCase):
-    """Labels add two fields to a card and move nothing."""
+class UtilityTest(LedgerCase):
+    """A card's utility is its reader score; a release's is its tier."""
 
-    def rows(self, labelled: bool) -> list[dict]:
-        jobs = ("changed", "proven", "new", "noise")
-        out = []
-        for n in range(1, 9):
-            reader = {**READER, "job": jobs[n % 4], "actionable": n / 10} if labelled and n != 5 else None
-            out.append(row(n, hour=8 + n % 3, score=0.5 + n / 20, **({"reader": reader} if reader else {})))
-        return out
+    def test_a_labelled_cards_utility_is_its_reader_score(self):
+        self.write_pool([row(1, reader=READER)])
+        self.record()
+        card = self.cards()["1"]
+        self.assertEqual(card["utility_basis"], "reader")
+        self.assertEqual(card["utility"], reader_rank.card_fields(LABELS, 0.8, CFG)["reader_score"])
+        self.assertEqual(card["utility"], card["reader_score"])
+        self.assertEqual(card["score_at_first_seen"], card["reader_score"])
+        self.assertNotIn("freshness_at_admission", card)
 
-    def build(self, labelled: bool) -> str:
-        name = "labelled" if labelled else "plain"
-        self.write_pool(self.rows(labelled), name=f"pool-{name}")
-        self.record(name=f"pool-{name}", brief=f"brief-{name}")
-        return f"brief-{name}"
+    def test_unlabelled_rows_are_admitted_after_labelled_ones_at_zero_in_first_sighting_order(self):
+        self.write_pool([row(1, hour=9), row(2, hour=8), row(3, hour=10, reader=READER)])
+        self.record()
+        cards = self.cards()
+        self.assertEqual([cards[n]["utility"] for n in ("1", "2")], [0.0, 0.0])
+        self.assertEqual({cards[n]["utility_basis"] for n in ("1", "2")}, {"unlabelled"})
+        self.assertEqual([cards[n]["admission_rank"] for n in ("3", "2", "1")], [1, 2, 3])
 
-    def test_without_labels_no_card_gains_a_reader_field(self):
-        cards = self.cards(self.build(labelled=False))
-        self.assertEqual(len(cards), 8)
-        self.assertFalse([c for c in cards.values() if "reader" in c or "reader_score" in c])
+    def test_a_card_labelled_after_admission_takes_its_reader_score_as_utility(self):
+        self.write_pool([row(1)])
+        self.record(hour=10)
+        self.assertEqual((self.cards()["1"]["utility"], self.cards()["1"]["utility_basis"]), (0.0, "unlabelled"))
+        self.write_pool([row(1, reader=READER)])
+        self.record(hour=11)
+        card = self.cards()["1"]
+        self.assertEqual(card["utility_basis"], "reader")
+        self.assertEqual(card["utility"], card["reader_score"])
+        self.assertEqual(card["score_at_first_seen"], card["reader_score"])
+        self.assertGreater(card["utility"], 0)
 
-    def test_the_ledger_is_the_same_file_once_the_reader_fields_are_taken_out(self):
-        plain, labelled = self.build(labelled=False), self.build(labelled=True)
-        payload = json.loads(self.ledger_path(labelled).read_text(encoding="utf-8"))
-        self.assertEqual(sum(1 for card in payload["items"].values() if "reader" in card), 7)
-        for card in payload["items"].values():
-            card.pop("reader", None)
-            card.pop("reader_score", None)
+    def test_a_scored_card_keeps_its_utility_when_its_labels_change(self):
+        self.write_pool([row(1, reader=READER)])
+        self.record(hour=10)
+        first = self.cards()["1"]["utility"]
+        self.write_pool([row(1, reader={**READER, "job": "noise"})])
+        self.record(hour=11)
+        self.assertEqual(self.cards()["1"]["utility"], first)
+
+    def test_a_release_is_scored_by_its_tier_and_labels_never_move_it(self):
+        def release(n: int, tier: str | None, **extra) -> dict:
+            return row(n, type="release", source_role="release", release_tier=tier, **extra)
+
+        self.write_pool([release(1, "major"), release(2, "minor"), release(3, None)])
+        self.record(hour=10)
+        cards = self.cards()
         self.assertEqual(
-            json.dumps(payload, ensure_ascii=False, sort_keys=True),
-            json.dumps(json.loads(self.ledger_path(plain).read_text(encoding="utf-8")), ensure_ascii=False, sort_keys=True),
+            [(cards[n]["utility"], cards[n]["utility_basis"]) for n in ("1", "2", "3")],
+            [(1.55, "release:major"), (0.2, "release:minor"), (0.3, "release:unknown")],
         )
+        self.write_pool([release(1, "major", reader=READER), release(2, "minor"), release(3, None)])
+        self.record(hour=11)
+        card = self.cards()["1"]
+        self.assertEqual(card["reader"], READER)
+        self.assertEqual((card["utility"], card["utility_basis"]), (1.55, "release:major"))
 
-    def test_the_feed_handler_serves_the_same_order_with_and_without_labels(self):
-        plain, labelled = self.build(labelled=False), self.build(labelled=True)
-        for brief in (plain, labelled):
-            # The handler serves a window only when the ledgers cover all of it.
-            (self.root / brief / f"{EVE}.json").write_text(json.dumps({"date": EVE, "items": {}}), encoding="utf-8")
-        at = datetime(2026, 11, 27, 18, 0, tzinfo=timezone.utc)
-        a, b = brief_replay.served_orders([(at, self.root / plain), (at, self.root / labelled)])
-        self.assertEqual(len(a), 8)
-        self.assertEqual([(c["url"], c["beyond_cap"]) for c in a], [(c["url"], c["beyond_cap"]) for c in b])
-        scores = [self.cards(labelled)[c["url"].rsplit("/", 1)[-1]].get("reader_score", 0) for c in b]
-        self.assertNotEqual(scores, sorted(scores, reverse=True))
+    def test_admission_does_not_fail_when_the_reader_config_cannot_be_read(self):
+        self.write_pool([row(1, reader=READER), row(2)])
+        with patch.object(reader_rank, "load_config", side_effect=ValueError("broken rubric")):
+            diag = self.record()
+        self.assertTrue(diag["written"])
+        cards = self.cards()
+        self.assertEqual({card["utility_basis"] for card in cards.values()}, {"unlabelled"})
+        self.assertEqual({card["utility"] for card in cards.values()}, {0.0})
+        self.assertNotIn("reader", cards["1"])
+
+
+class SourceQuotaTest(LedgerCase):
+    """The six-hour source guard holds unproven stories only."""
+
+    def hn(self, n: int, job: str | None, hour: int) -> dict:
+        reader = {"reader": {**READER, "job": job}} if job else {}
+        return row(n, hour=hour, source="hackernews_ai", source_role="community", **reader)
+
+    def test_a_proven_story_past_the_fifth_is_admitted_while_a_new_one_is_held(self):
+        first = [self.hn(n, "new", 8) for n in range(1, 6)]
+        self.write_pool(first)
+        self.record(hour=9)
+        self.assertEqual(len(self.cards()), 5)
+        self.write_pool(first + [self.hn(6, "proven", 10), self.hn(7, "new", 10), self.hn(8, None, 10)])
+        diag = self.record(hour=11)
+        cards = self.cards()
+        self.assertIn("6", cards)
+        self.assertNotIn("7", cards)
+        self.assertNotIn("8", cards)
+        self.assertEqual(diag["source_quota_exempted"], 1)
+        self.assertEqual(diag["rejected_quota_jobs"], {"source_quota:new": 1, "source_quota:unlabelled": 1})
+
+    def test_changed_and_proven_cards_do_not_count_toward_a_sources_six_hours(self):
+        first = [self.hn(n, ("changed", "proven")[n % 2], 8) for n in range(1, 7)]
+        self.write_pool(first)
+        self.record(hour=9)
+        self.write_pool(first + [self.hn(7, "new", 10)])
+        diag = self.record(hour=11)
+        self.assertEqual(len(self.cards()), 7)
+        self.assertEqual(diag["rejected_quota_jobs"], {})
+
+    def test_the_days_exempted_count_sums_every_run(self):
+        self.write_pool([self.hn(n, "new", 8) for n in range(1, 6)] + [self.hn(6, "proven", 8)])
+        self.record(hour=9)
+        rows = [self.hn(n, "new", 8) for n in range(1, 6)] + [self.hn(6, "proven", 8), self.hn(7, "changed", 10)]
+        self.write_pool(rows)
+        diag = self.record(hour=11)
+        # The proven story was admitted first on the first run, so only the
+        # changed one met five same-source cards.
+        self.assertEqual(diag["source_quota_exempted"], 1)
+        self.write_pool(rows + [self.hn(8, "proven", 11)])
+        self.assertEqual(self.record(hour=12)["source_quota_exempted"], 2)
 
 
 if __name__ == "__main__":

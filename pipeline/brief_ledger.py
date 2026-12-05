@@ -6,14 +6,23 @@ editor decks, but it is offline and much larger than a reader can finish. This
 module decides which of those stories are admitted to the reader-facing
 24-hour Brief and writes the durable result to ``data/brief/<day>.json``.
 
-Two rules make the served Brief stable:
+Rules:
 
 1. **Admission is once per story.** A story is admitted on the UTC day it first
    appears in the pool. Later builds can add new stories and update coverage,
-   but they never remove or re-rank an admitted one.
-2. **Caps are flood guards, not a per-day ceiling.** Global, per-role and
-   per-source quotas decide admission; the API's display caps only order the
-   top of the admitted pool and fold the rest.
+   but they never remove an admitted one.
+2. **A card's utility is its reader score.** A non-release card with clean
+   reader labels (``pipeline/reader_rank.py``) carries ``reader``,
+   ``reader_score`` and ``utility == reader_score == score_at_first_seen``,
+   computed once from the lag between publication and the pool's first
+   sighting. A card without labels has utility 0 (``utility_basis:
+   unlabelled``) and takes its reader score the first time labels reach it.
+   A release card's utility comes from its tier (``release:<tier>``).
+   Candidates are admitted in utility order, then first sighting.
+3. **Quotas are flood guards.** Global, per-role and opinion quotas count every
+   card. The per-source six-hour guard bounds unproven stories only: it holds
+   and counts releases, unlabelled cards and cards whose reader job is ``new``
+   or ``noise``, never a ``changed`` or ``proven`` one.
 
 The ledger is committed by ``run_full.sh`` and bundled into ``/api/feed`` via
 ``served/brief_ledger.json`` (see scripts/build_served_data.mjs). It is not
@@ -57,6 +66,10 @@ RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 CONFIG_PATH = ROOT / "config" / "brief.yaml"
 SCHEMA_VERSION = 1
+READER_BASIS = "reader"
+UNLABELLED = "unlabelled"
+# Reader jobs the per-source guard neither holds nor counts.
+SOURCE_QUOTA_EXEMPT_JOBS = frozenset({"changed", "proven"})
 
 # Diagnostics that describe the current pool composition. They are the useful
 # signal when nothing new was admitted (all candidates were rejected), so a
@@ -278,43 +291,51 @@ def load_display(day: str, *, processed_dir: Path | None = None, raw_dir: Path |
     return out
 
 
-def freshness_at(
+def load_reader_config() -> dict[str, Any] | None:
+    """The reader rubric, or None when it cannot be read: every story is then unlabelled."""
+    try:
+        return reader_rank.load_config()
+    except Exception:
+        return None
+
+
+def _reader_fields(
+    labels: dict[str, Any],
+    judge_score: Any,
+    reader_cfg: dict[str, Any],
+    seen: datetime | None,
     published: Any,
-    admitted_at: Any,
-    config: dict[str, Any],
-) -> float:
-    cfg = config.get("freshness") or {}
-    half_life = float(cfg.get("half_life_hours", 36) or 36)
-    floor = float(cfg.get("floor", 0.25) or 0.25)
-    pub, admitted = parse_ts(published), parse_ts(admitted_at)
-    if pub is None or admitted is None:
-        return 0.5
-    age_hours = max(0.0, (admitted - pub).total_seconds() / 3600.0)
-    return max(floor, 0.5 ** (age_hours / half_life))
+) -> dict[str, Any]:
+    pub = parse_ts(published)
+    lag_hours = (seen - pub).total_seconds() / 3600 if seen and pub else None
+    return reader_rank.card_fields(labels, judge_score, reader_cfg, lag_hours)
 
 
-def utility_for(
+def admission_score(
     row: dict[str, Any],
     config: dict[str, Any],
-    priors: dict[str, float],
-) -> tuple[float, dict[str, Any], float]:
-    selection_cfg = {
-        "weights": config.get("weights") or {},
-        "release": config.get("release") or {},
-        "unjudged": config.get("unjudged") or {},
-    }
-    total, parts = deck_select.utility(row, selection_cfg, priors)
-    weights = config.get("weights") or {}
-    admitted_at = row.get("first_seen_run") or row.get("admitted_at")
-    fresh = freshness_at(row.get("published"), admitted_at, config)
-    total += float(weights.get("freshness", 0.0) or 0.0) * fresh
-    must = 1.0 if str(row.get("release_tier") or "") == "major" else 0.0
-    total += float(weights.get("must_cover", 0.0) or 0.0) * must
-    parts = dict(parts)
-    parts["freshness"] = round(float(weights.get("freshness", 0.0) or 0.0) * fresh, 4)
-    parts["must_cover"] = round(float(weights.get("must_cover", 0.0) or 0.0) * must, 4)
-    parts["freshness_value"] = round(fresh, 4)
-    return round(total, 4), parts, fresh
+    reader_cfg: dict[str, Any] | None,
+    seen: datetime | None,
+) -> tuple[float, str, dict[str, Any]]:
+    """(utility, utility_basis, reader fields) for a pool row. ``seen`` is its first sighting."""
+    if deck_select.is_release(row):
+        tiers = config.get("release") or {}
+        tier = str(row.get("release_tier") or "unknown")
+        return float(tiers.get(tier, tiers.get("unknown", 0.0)) or 0.0), f"release:{tier}", {}
+    labels = reader_rank.clean_labels(row.get("reader"), reader_cfg) if reader_cfg else None
+    if labels is None:
+        return 0.0, UNLABELLED, {}
+    fields = _reader_fields(labels, row.get("judge_score"), reader_cfg, seen, row.get("published"))
+    return fields["reader_score"], READER_BASIS, fields
+
+
+def quota_job(item: dict[str, Any]) -> str:
+    """What the per-source guard knows about a row or card: ``release``, its reader job, or ``unlabelled``."""
+    if deck_select.is_release(item):
+        return "release"
+    reader = item.get("reader")
+    job = reader.get("job") if isinstance(reader, dict) else None
+    return str(job) if job else UNLABELLED
 
 
 def gate_reason(row: dict[str, Any], config: dict[str, Any]) -> str | None:
@@ -424,35 +445,35 @@ def stamp_reader_fields(
     cards: dict[str, dict[str, Any]],
     pool_rows: dict[str, dict[str, Any]],
     sightings: dict[str, str],
+    reader_cfg: dict[str, Any] | None,
 ) -> int:
     """Give each card that has none its article's reader labels and the score. Returns cards stamped.
 
     A card is scored once, with the lag from ``published`` to the pool's first
     sighting of the story, so its place in the reader order does not move
-    while it is live. A card whose pool row has no usable labels is left
-    exactly as it is.
+    while it is live. A non-release card stamped here was admitted unlabelled,
+    so its utility becomes the new reader score. A card whose pool row has no
+    usable labels is left exactly as it is.
     """
-    todo = [
-        (sid, item, pool_rows.get(normalize_url(item.get("url"))) or {})
-        for sid, item in cards.items()
-        if isinstance(item, dict) and not isinstance(item.get("reader"), dict)
-    ]
-    todo = [(sid, item, row) for sid, item, row in todo if isinstance(row.get("reader"), dict)]
-    if not todo:
-        return 0
-    try:
-        cfg = reader_rank.load_config()
-    except Exception:
+    if reader_cfg is None:
         return 0
     stamped = 0
-    for sid, item, row in todo:
-        labels = reader_rank.clean_labels(row["reader"], cfg)
+    for sid, item in cards.items():
+        if not isinstance(item, dict) or isinstance(item.get("reader"), dict):
+            continue
+        row = pool_rows.get(normalize_url(item.get("url"))) or {}
+        labels = reader_rank.clean_labels(row.get("reader"), reader_cfg)
         if labels is None:
             continue
         seen = _first_sighting(sightings, sid, item.get("url")) or parse_ts(item.get("admitted_at"))
-        published = parse_ts(item.get("published"))
-        lag_hours = (seen - published).total_seconds() / 3600 if seen and published else None
-        item.update(reader_rank.card_fields(labels, item.get("judge_score"), cfg, lag_hours))
+        fields = _reader_fields(labels, item.get("judge_score"), reader_cfg, seen, item.get("published"))
+        item.update(fields)
+        if not deck_select.is_release(item):
+            item.update(
+                utility=fields["reader_score"],
+                score_at_first_seen=fields["reader_score"],
+                utility_basis=READER_BASIS,
+            )
         stamped += 1
     return stamped
 
@@ -472,8 +493,8 @@ def _render_item(
     display: dict[str, Any],
     *,
     utility: float,
-    parts: dict[str, Any],
-    freshness: float,
+    basis: str,
+    reader: dict[str, Any],
     admitted_at: str,
     rank: int,
     editorial_cfg: dict[str, Any],
@@ -519,11 +540,11 @@ def _render_item(
         "last_seen": merged.get("last_seen_run") or admitted_at,
         "seen_count": int(merged.get("runs_seen") or 1),
         "utility": utility,
-        "utility_basis": str(parts.get("basis") or ""),
-        "freshness_at_admission": round(freshness, 4),
+        "utility_basis": basis,
         "admission_rank": rank,
         "score_at_first_seen": utility,
         "rank_at_first_seen": rank,
+        **reader,
     }
     for field in (
         "judge_score",
@@ -606,16 +627,19 @@ def _update_item(item: dict[str, Any], row: dict[str, Any], display: dict[str, A
     return changed
 
 
-def _within_six_hours(items: Iterable[dict[str, Any]], source: str, ts: datetime) -> int:
+def _within_six_hours(items: Iterable[dict[str, Any]], source: str, ts: datetime, *, bound_only: bool) -> int:
     """Same-source admissions within six hours of this candidate's arrival.
 
     Symmetric on purpose: a candidate can be considered after a later one on
     the same day (global utility order), and the cap must still hold.
+    ``bound_only`` leaves out the cards the guard does not count.
     """
     window = timedelta(hours=6)
     count = 0
     for item in items:
         if str(item.get("source") or "") != source:
+            continue
+        if bound_only and quota_job(item) in SOURCE_QUOTA_EXEMPT_JOBS:
             continue
         at = parse_ts(item.get("admitted_at"))
         if at is not None and abs(at - ts) < window:
@@ -625,19 +649,36 @@ def _within_six_hours(items: Iterable[dict[str, Any]], source: str, ts: datetime
 
 def _quota_reason(
     row: dict[str, Any],
+    job: str,
     admitted_at: datetime,
     existing: dict[str, dict[str, Any]],
     new_items: dict[str, dict[str, Any]],
     config: dict[str, Any],
     prior_items: list[dict[str, Any]] | None = None,
-) -> str | None:
+) -> tuple[str | None, bool]:
+    """(the quota that holds the row or None, whether the source guard let it pass only because of its job)."""
     quotas = config.get("quotas") or {}
     source = str(row.get("source") or "")
-    role = str(row.get("source_role") or "default")
     all_items = list(existing.values()) + list(new_items.values()) + list(prior_items or [])
     per_source = int(quotas.get("per_source_per_6h", 0) or 0)
-    if per_source > 0 and _within_six_hours(all_items, source, admitted_at) >= per_source:
-        return "source_quota"
+    exempted = False
+    if per_source > 0:
+        if job not in SOURCE_QUOTA_EXEMPT_JOBS:
+            if _within_six_hours(all_items, source, admitted_at, bound_only=True) >= per_source:
+                return "source_quota", False
+        else:
+            exempted = _within_six_hours(all_items, source, admitted_at, bound_only=False) >= per_source
+    return _shared_quota_reason(row, existing, new_items, config), exempted
+
+
+def _shared_quota_reason(
+    row: dict[str, Any],
+    existing: dict[str, dict[str, Any]],
+    new_items: dict[str, dict[str, Any]],
+    config: dict[str, Any],
+) -> str | None:
+    quotas = config.get("quotas") or {}
+    role = str(row.get("source_role") or "default")
     today = list(existing.values()) + list(new_items.values())
     if is_opinion(row):
         opinion_cap = int((config.get("opinion") or {}).get("per_day", 0) or 0)
@@ -667,8 +708,9 @@ def _admit(
     prior_items: list[dict[str, Any]] | None = None,
     admission_time_mode: str = "run",
     sightings: dict[str, str] | None = None,
+    reader_cfg: dict[str, Any] | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
-    priors = deck_select.score_priors(list(rows.values()), config)
+    sightings = sightings or {}
     diag: dict[str, Any] = {
         "candidates": len(rows),
         "stories": 0,
@@ -682,11 +724,13 @@ def _admit(
         "prior_story": 0,
         "stale_story": 0,
         "duplicate_url": 0,
+        "source_quota_exempted": 0,
+        "rejected_quota_jobs": Counter(),
     }
     # One card per story. The pool is keyed by URL, so two outlets reporting
     # the same event can still be two rows with one story_key; keep the best
     # candidate as the representative and roll the other into also_covered.
-    best: dict[str, tuple[float, datetime, str, dict[str, Any], dict[str, Any], float]] = {}
+    best: dict[str, tuple[float, datetime, str, dict[str, Any], str, dict[str, Any]]] = {}
     for key, row in rows.items():
         verdict = str(row.get("judge_verdict") or "")
         if verdict == "keep":
@@ -707,10 +751,11 @@ def _admit(
         if reason:
             diag["rejected_gate"][reason] += 1
             continue
-        total, parts, fresh = utility_for(row, config, priors)
         sid = story_id(row)
         if not sid:
             continue
+        seen = _first_sighting(sightings, sid, row.get("url")) or first_seen
+        total, basis, reader = admission_score(row, config, reader_cfg, seen)
         prev = best.get(sid)
         if prev is None or (-total, first_seen, key) < (-prev[0], prev[1], prev[2]):
             coverage = _merge_coverage(row.get("also_covered"), prev[3].get("also_covered") if prev else [])
@@ -721,7 +766,7 @@ def _admit(
                     "title": prev[3].get("title"),
                 }])
             row = {**row, "also_covered": coverage}
-            best[sid] = (total, first_seen, key, row, parts, fresh)
+            best[sid] = (total, first_seen, key, row, basis, reader)
         else:
             coverage = _merge_coverage(prev[3].get("also_covered"), row.get("also_covered"))
             coverage = _merge_coverage(coverage, [{
@@ -737,7 +782,6 @@ def _admit(
     prior_stories = prior_stories or {}
     run_time = parse_ts(run_at)
     use_first_seen = str(admission_time_mode) == "first_seen"
-    sightings = sightings or {}
     # A cluster's story_key can change when a later outlet joins it, which
     # would hand an already-admitted article a second card under the new key.
     carded_urls = {
@@ -748,7 +792,7 @@ def _admit(
     carded_urls.discard("")
     admission_cfg = config.get("admission") or {}
     max_wait = float(admission_cfg.get("max_hours_since_first_sighting", 0) or 0)
-    for utility, first_seen, key, row, parts, fresh in scored:
+    for utility, first_seen, key, row, basis, reader in scored:
         sid = story_id(row)
         if sid in existing:
             continue
@@ -775,8 +819,10 @@ def _admit(
         if max_wait > 0 and origin is not None and admitted_time - origin >= timedelta(hours=max_wait):
             diag["stale_story"] += 1
             continue
-        reason = _quota_reason(
+        job = quota_job({**row, "reader": reader.get("reader")})
+        reason, exempted = _quota_reason(
             row_for_quota,
+            job,
             admitted_time,
             existing,
             new_items,
@@ -785,13 +831,14 @@ def _admit(
         )
         if reason:
             diag["rejected_quota"][reason] += 1
+            diag["rejected_quota_jobs"][f"{reason}:{job}"] += 1
             continue
         item = _render_item(
             row_for_quota,
             display.get(normalize_url(row.get("url")), {}),
             utility=utility,
-            parts=parts,
-            freshness=fresh,
+            basis=basis,
+            reader=reader,
             admitted_at=admitted_time.isoformat(),
             rank=len(existing) + len(new_items) + 1,
             editorial_cfg=editorial_cfg,
@@ -800,9 +847,11 @@ def _admit(
             continue
         new_items[sid] = item
         carded_urls.add(normalize_url(item.get("url")))
+        diag["source_quota_exempted"] += int(exempted)
 
     diag["rejected_gate"] = dict(diag["rejected_gate"])
     diag["rejected_quota"] = dict(diag["rejected_quota"])
+    diag["rejected_quota_jobs"] = dict(sorted(diag["rejected_quota_jobs"].items()))
     diag["admitted"] = len(new_items)
     diag["role_counts"] = dict(Counter(str(item.get("source_role") or "default") for item in new_items.values()))
     return new_items, diag
@@ -835,6 +884,7 @@ def admit_run(
     reads and the write; an offline replay calls it once per run of a day.
     Returns (all cards, cards admitted now, admission diagnostics, refreshed count).
     """
+    reader_cfg = load_reader_config()
     prior_stories: dict[str, str] = {}
     prior_items: list[dict[str, Any]] = []
     for ledger in prior_ledgers:
@@ -867,10 +917,10 @@ def admit_run(
         prior_items=prior_items,
         admission_time_mode=admission_time_mode,
         sightings=sightings,
+        reader_cfg=reader_cfg,
     )
     # After the refresh above, so a card judged late is scored with its judge score.
-    updated += stamp_reader_fields(existing, pool_rows, sightings)
-    stamp_reader_fields(new_items, pool_rows, sightings)
+    updated += stamp_reader_fields(existing, pool_rows, sightings, reader_cfg)
     return {**existing, **new_items}, new_items, admit_diag, updated
 
 
@@ -967,6 +1017,8 @@ def record_run(
             admission_time_mode=admission_time_mode,
         )
         previous_diag = existing_payload.get("diagnostics") or {}
+        # Counted per admission, so the day's total sums every run's.
+        admit_diag["source_quota_exempted"] += int(previous_diag.get("source_quota_exempted") or 0)
         diag_changed = any(
             admit_diag.get(key) != previous_diag.get(key)
             for key in STABLE_DIAG_KEYS

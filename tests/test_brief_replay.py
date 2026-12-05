@@ -46,22 +46,22 @@ def write_pool(pool_dir: Path, day: str, rows: list[dict]) -> None:
 
 class VariantConfigTest(unittest.TestCase):
     def test_assignments_parse_yaml_values_on_a_dotted_path(self):
-        self.assertEqual(br.parse_assignment("weights.coverage=0.5"), (["weights", "coverage"], 0.5))
+        self.assertEqual(br.parse_assignment("quotas.per_source_per_6h=8"), (["quotas", "per_source_per_6h"], 8))
         self.assertEqual(br.parse_assignment("unjudged.admit_edition_picks=false")[1], False)
         with self.assertRaises(ValueError):
-            br.parse_assignment("weights.coverage")
+            br.parse_assignment("quotas.per_source_per_6h")
 
     def test_a_variant_changes_only_the_keys_it_names(self):
         production = bl.load_config()
         with tempfile.TemporaryDirectory() as tmp:
             override = Path(tmp) / "variant.yaml"
-            override.write_text("weights:\n  coverage: 0.9\nquotas:\n  roles:\n    community: 3\n", encoding="utf-8")
-            overrides = br.variant_overrides(override, ["weights.freshness=0", "quotas.roles.community=7"])
+            override.write_text("release:\n  minor: 0.9\nquotas:\n  roles:\n    community: 3\n", encoding="utf-8")
+            overrides = br.variant_overrides(override, ["release.unknown=0", "quotas.roles.community=7"])
         config = br.variant_config(overrides)
-        self.assertEqual(config["weights"]["coverage"], 0.9)
-        self.assertEqual(config["weights"]["freshness"], 0)
+        self.assertEqual(config["release"]["minor"], 0.9)
+        self.assertEqual(config["release"]["unknown"], 0)
         self.assertEqual(config["quotas"]["roles"]["community"], 7)
-        self.assertEqual(config["weights"]["judge_keep"], production["weights"]["judge_keep"])
+        self.assertEqual(config["release"]["major"], production["release"]["major"])
         self.assertEqual(config["quotas"]["roles"]["research"], production["quotas"]["roles"]["research"])
         self.assertEqual(br.variant_config({}), production)
         self.assertEqual(bl.load_config(), production)
@@ -100,11 +100,11 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(items["story:https://a/2"]["admitted_at"], f"{DAY}T08:10:00+00:00")
         self.assertEqual(len(items), 4)
 
-    def test_a_weight_changes_the_utility_a_card_is_ordered_by(self):
-        write_pool(self.pool, DAY, [row("https://a/1", hour=1, source_count=3)])
+    def test_a_release_tier_variant_changes_the_utility_a_release_is_admitted_by(self):
+        write_pool(self.pool, DAY, [row("https://a/1", hour=1, type="release", release_tier="minor")])
         base = self.items(self.replay(br.variant_config({})))["story:https://a/1"]["utility"]
-        heavy = self.items(self.replay(br.variant_config({"weights": {"coverage": 1.25}}), "heavy"))
-        self.assertGreater(heavy["story:https://a/1"]["utility"], base + 1.0)
+        heavy = self.items(self.replay(br.variant_config({"release": {"minor": 1.25}}), "heavy"))
+        self.assertEqual((base, heavy["story:https://a/1"]["utility"]), (0.2, 1.25))
 
     def test_each_day_reads_the_replayed_days_before_it_and_reruns_are_identical(self):
         write_pool(self.pool, DAY, [row("https://a/1", hour=1)])
