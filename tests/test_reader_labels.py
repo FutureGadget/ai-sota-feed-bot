@@ -7,6 +7,7 @@ import json
 import re
 import sys
 import tempfile
+import time
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -258,6 +259,27 @@ class FailOpenTest(ReaderPassCase):
         out, diag = self.label(judged, cfg=self.judge_cfg(self.tmp, time_budget_seconds=1e-9))
         self.assertEqual((diag["labelled"], diag["skipped"], diag["reason"]), (0, 4, "time_budget"))
         self.assert_untouched(judged, out)
+
+    def test_slow_requests_do_not_outlast_the_time_budget(self):
+        judged = self.gate([article(n) for n in range(8)])
+        jev = FakeJev(reader_labels.request_config(self.cfg, READER_CFG), self.tmp / "cache", self.sent)
+        answer = jev._post
+
+        def slow_post(payload):
+            time.sleep(0.4)
+            return answer(payload)
+
+        jev._post = slow_post
+        cfg = self.judge_cfg(self.tmp, time_budget_seconds=0.2, max_workers=2)
+        started = time.monotonic()
+        out, diag = reader_labels.apply(judged, cfg, READER_CFG, provider=jev)
+        elapsed = time.monotonic() - started
+        # Eight requests of 0.4s on two workers take 1.6s when the pass waits for all of them.
+        self.assertLess(elapsed, 0.9)
+        self.assertEqual(diag["reason"], "time_budget")
+        self.assertGreaterEqual(diag["skipped"], 6)
+        self.assertEqual(diag["labelled"] + diag["skipped"] + diag["failed"], 8)
+        self.assertEqual(len([item for item in out if "reader" in item]), diag["labelled"])
 
     def test_a_broken_reader_config_does_not_raise(self):
         judged = self.gate([article(1)])
