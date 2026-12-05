@@ -181,6 +181,8 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn("html: frontPageRailHtml()", render)
 
     def test_front_page_lead_has_a_standfirst(self) -> None:
+        css = (ROOT / "web" / "front-page.css").read_text(encoding="utf-8")
+        self.assertNotIn("text-transform:uppercase", css)  # Precision: sentence case
         self.assertIn("function leadExcerpt(it)", self.html)
         # The English excerpt is the fallback standfirst, never under a translated
         # headline, and never for an opinion (tests/test_feed_opinion_card.mjs).

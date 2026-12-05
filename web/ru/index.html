@@ -4132,15 +4132,12 @@
       // Release items without a real excerpt render as compact rows, not
       // full cards; class-only so save/share/hide/swipe handlers keep working.
       const isReleaseRow = type === 'release' && (!summaryRaw || isGenericReleaseNotes(summaryRaw));
-      // mqdefault (320x180) is the 16:9 still every video has. The full-width
-      // lead asks for hq720, which a non-HD upload lacks (settleStill falls
-      // back). The headline is the link a keyboard or screen reader reaches,
-      // so the still is a second link for the pointer only.
+      // mqdefault (320x180) is the 16:9 still every video has. The headline is
+      // the link a keyboard or screen reader reaches, so the still is a second
+      // link for the pointer only. The lead's still is on the first screen, so
+      // it is not lazy.
       const videoId = youtubeVideoId(it.url);
-      const still = (name) => `https://i.ytimg.com/vi/${videoId}/${name}.jpg`;
-      const thumbImg = frontPage === 'lead'
-        ? `<img src="${still('hq720')}" data-fallback-src="${still('hqdefault')}" alt="" width="1280" height="720" decoding="async">`
-        : `<img src="${still('mqdefault')}" alt="" width="320" height="180" loading="lazy" decoding="async">`;
+      const thumbImg = `<img src="https://i.ytimg.com/vi/${videoId}/mqdefault.jpg" alt="" width="320" height="180"${frontPage === 'lead' ? '' : ' loading="lazy"'} decoding="async">`;
       const thumb = videoId
         ? `<a class="card-thumb" href="${href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${thumbImg}</a>`
         : '';
@@ -5419,18 +5416,13 @@
       if (!list) return;
 
       // YouTube answers a missing still with a 404 whose body is a 120x90
-      // placeholder, which the browser loads instead of failing. A lead whose
-      // video has no HD still falls back once; a card whose video is gone
-      // loses the still. Load and error do not bubble, hence the capture phase.
+      // placeholder, which the browser loads instead of failing. A card whose
+      // video is gone loses the still. Load and error do not bubble, hence the
+      // capture phase.
       const settleStill = (e) => {
         const img = e.target;
         if (!(img instanceof HTMLImageElement) || !img.closest('.card-thumb')) return;
         if (e.type === 'load' && img.naturalWidth > 120) return;
-        if (img.dataset.fallbackSrc) {
-          img.src = img.dataset.fallbackSrc;
-          delete img.dataset.fallbackSrc;
-          return;
-        }
         img.closest('article')?.classList.remove('has-thumb');
         img.closest('.card-thumb').remove();
       };

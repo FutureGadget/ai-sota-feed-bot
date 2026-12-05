@@ -171,11 +171,18 @@
   #list > article.has-thumb:not(.fp-lead) .card-text > :not(h3) { grid-column:1 / -1; }
   #list > article.has-thumb:not(.fp-lead) > .card-top { grid-row:auto; order:1; }
 }
-/* The lead runs its still full width above its kicker and headline. */
-#list > article.fp-lead.has-thumb { grid-template-columns:minmax(0,1fr); grid-template-rows:none; }
-#list > article.fp-lead.has-thumb > .card-thumb { --play:3rem; grid-area:1 / 1; margin:.15rem 0 1.1rem; }
-#list > article.fp-lead.has-thumb > .card-main { grid-area:2 / 1; }
-#list > article.fp-lead.has-thumb > .card-top { grid-area:3 / 1; }
+/* The lead keeps its headline first: the still sits beside the headline,
+   under the kicker, and the why line, the brief and the source line run
+   full width. */
+#list > article.fp-lead.has-thumb { --thumb-w:9rem; grid-template-rows:none; }
+#list > article.fp-lead.has-thumb > .card-main,
+#list > article.fp-lead.has-thumb > .card-main > .card-text { display:contents; }
+#list > article.fp-lead.has-thumb .fp-kicker { grid-area:1 / 1 / 2 / -1; }
+#list > article.fp-lead.has-thumb h3 { grid-area:2 / 1; }
+#list > article.fp-lead.has-thumb > .card-thumb { grid-area:2 / 2; margin-top:.3rem; }
+#list > article.fp-lead.has-thumb .card-text > :not(h3):not(.fp-kicker) { grid-column:1 / -1; }
+#list > article.fp-lead.has-thumb > .card-top { grid-area:auto / 1 / auto / -1; order:1; }
+@media (max-width:640px) { #list > article.fp-lead.has-thumb { --thumb-w:6rem; } }
 }
 /* The older dark-theme pills outrank the inline override; keep the storyline
    a red link and "New" plain text, as in the light theme. */
@@ -219,8 +226,8 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
 #list > article.fp-lead { padding-top:.3rem; }
 #list > article.fp-second .rank-no { top:1.65rem; }
 #list > article.fp-lead .rank-no { top:1.1rem; color:var(--accent); font-weight:600; }
-.fp-kicker { margin:0 0 .3rem; font-family:var(--font-mono); font-size:.75rem; font-weight:400;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+.fp-kicker { margin:0 0 .3rem; font-family:var(--font-sans); font-size:.8125rem; font-weight:700;
+  letter-spacing:0; color:var(--accent); }
 #list > article:is(.fp-lead,.fp-second) h3 { font-size:1.25rem; line-height:calc(1.28 + var(--lead, 0));
   text-wrap:balance; }
 #list > article.fp-lead h3 { font-size:calc(2.375rem * var(--display-scale, 1));
@@ -254,8 +261,8 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
 /* The rail beside the five. */
 .fp-rail { min-width:0; }
 .fp-dev { padding:.2rem 0 1.1rem; }
-.fp-dev-h { margin:0 0 .35rem; font-family:var(--font-mono); font-size:.75rem; font-weight:600;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+.fp-dev-h { margin:0 0 .35rem; font-family:var(--font-sans); font-size:.8125rem; font-weight:700;
+  letter-spacing:0; color:var(--accent); }
 .fp-dev-sub { margin:0 0 .5rem; color:var(--muted); font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); }
 .fp-sl { display:block; padding:.9rem 0; border-top:1px solid var(--border); color:inherit; text-decoration:none; }
 .fp-sl-label { display:flex; justify-content:space-between; gap:.75rem; color:var(--fg); font-size:1rem; font-weight:600;

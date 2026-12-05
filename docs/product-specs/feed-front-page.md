@@ -33,7 +33,7 @@ an opinion.
 | Filter chips | Hidden on the default Brief; shown only for a non-default lens or pinned topics |
 | Between the lens row and the front page | Nothing for a first-time reader. A reader who watches at least one entity sees the watchlist module ([watchlist](watchlist.md)); a returning reader with new stories sees Catch me up at the top of the list |
 | Section heading | "Today in 30 seconds" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
-| Ranks 1-5 | The left column, `minmax(0,1.6fr)` of the page, with a 1px rule between it and the rail. Each story: a mono rank (red for 01), the headline, the why line (16px, at most about 36rem wide, in `color-mix(in srgb, var(--fg) 80%, var(--bg))`), then a mono source line with ☆ save and "⋯". **Story 01** adds a red mono uppercase kicker (the judge category) and a 2.375rem display headline, with a 17px why line. Stories 02-05 use 1.25rem headlines |
+| Ranks 1-5 | The left column, `minmax(0,1.6fr)` of the page, with a 1px rule between it and the rail. Each story: a mono rank (red for 01), the headline, the why line (16px, at most about 36rem wide, in `color-mix(in srgb, var(--fg) 80%, var(--bg))`), then a mono source line with ☆ save and "⋯". **Story 01** adds a red sentence-case kicker (the judge category) and a 2.375rem display headline, with a 17px why line. Stories 02-05 use 1.25rem headlines |
 | Rail | The right column, `minmax(0,1fr)`. "Still developing": the three storylines updated most recently (`/api/storylines`, the data the page already loads for its badges), each with its label, "day N · M stories", and the narrative's what's-new line (the latest title when there is no narrative), linking to the storyline page in the reader's language. Then "Read the latest daily recap →", then an email card ("Tomorrow's five, by email") whose button is the in-page signup CTA (`data-subscribe-inline`, placement `feed_rail`). Without storylines the rail has no storyline block and no empty heading. A reader this browser already subscribed sees no email card |
 | Ranks 6-12 | "The rest of the brief" (with its count), as rows: rank, headline (1.125rem) and why line in the text column; on desktop the source name, then age and badges, in the right column aligned with the rail. No brief control |
 | Rank 13+ | Under the collapsed "More from the past 24 hours" fold, with the over-cap pool, as plain rows (no why line) |
@@ -158,17 +158,17 @@ Only video cards show an image; article images stay off the feed.
   the still is 6rem and sits beside the headline only. On a phone the why
   line, the brief and the source line run full width under both, so save and
   "⋯" keep their place.
-- As the front-page lead the still runs full column width above the kicker
-  and the headline. It loads `hq720.jpg` and falls back once to
-  `hqdefault.jpg` when the video has no HD still.
+- As the front-page lead the still is 9rem (6rem on a phone) and sits beside
+  the headline, under the kicker, so the lead statement stays at the top of
+  the page. It loads the same `mqdefault.jpg`, not lazily.
 - A centred play mark sits on every still. The still is a second link to the
   video for the pointer only (`tabindex="-1"`, `aria-hidden`); the headline
   stays the one link a keyboard or screen reader reaches. A click on the still
   is tracked as the same `click` as the headline.
 - YouTube answers a missing still with a 404 whose body is a 120x90 grey
-  placeholder, which browsers display instead of failing. The feed treats a
-  still that loads at 120px wide or less as missing: the lead falls back, and
-  any other card drops the still and renders as a plain card.
+  placeholder, which a browser loads without an error. The page treats a
+  still that loads at 120px wide or less as missing: the card drops the still
+  and renders as a plain card.
 
 Screenshots: `docs/assets/feed-video-thumbs-2026-12-05/`
 (`en-desktop-list-light.jpg`, `en-desktop-lead-light.jpg`,
