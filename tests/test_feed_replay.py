@@ -138,6 +138,31 @@ class RankScorecardTest(Fixture):
         self.assertEqual((stability["pairs"], stability["unexpected_removals"]), (2, 0))
         self.assertEqual(stability["top10_jaccard_mean"], 1.0)
 
+    def test_a_card_promoted_between_runs_moves_the_scored_order_and_the_stability(self):
+        # The 20:00 and 21:00 runs served the fixture's ledgers. Before the
+        # 22:00 run the last card was promoted to the lead.
+        promoted = self.tmp / "after-promotion"
+        for path in self.brief.iterdir():
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if "story:14" in payload["items"]:
+                payload["items"]["story:14"]["utility"] = 30.0
+            write(promoted / path.name, payload)
+        at = [brief_ledger.parse_ts(f"{DAY}T{stamp}:00+00:00") for stamp in ("20:00", "21:30")]
+        report = fr.rank_scorecard(
+            self.brief,
+            brief_ledger.load_config(),
+            warmup=0,
+            pool_dir=self.pool,
+            daily_dir=self.daily,
+            labels_dir=self.labels,
+            processed_dir=self.processed,
+            snapshots=[(at[0], self.brief), (at[1], promoted)],
+        )
+        self.assertEqual(report["days"][0]["top"][0], "story:14")
+        # Run pairs 20:00-21:00 (no change) and 21:00-22:00 (one of ten seats).
+        self.assertEqual(report["stability"]["top10_jaccard_mean"], round((1.0 + 9 / 11) / 2, 4))
+        self.assertEqual(report["stability"]["unexpected_removals"], 0)
+
     def test_the_first_days_of_a_replay_are_warm_up(self):
         days = ["2026-11-24", "2026-11-25", "2026-11-26", DAY]
         for day in days:

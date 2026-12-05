@@ -5,27 +5,32 @@ variant and asks the real feed handler for the order a reader would see.
 Used by ``scripts/feed_replay.py``. No network. Ledgers are written only to
 the directory the caller names, never to ``data/brief``.
 
-Two limits of the replay, both measured in ``docs/how-to/feed-replay.md``:
+Limits of the replay, measured in ``docs/how-to/feed-replay.md``:
 
 - A pool file holds each row as it stood at the end of its day. Production
-  scored a story from the row as it stood at admission, so a replayed utility
-  already knows the day's later coverage and edition seats.
-- The order at a past time is read from the finished ledgers with the
-  handler's ``to`` bound. That is exact while a card's utility is frozen at
-  admission. A variant that changes a card after admission needs one ledger
-  snapshot per run; ``served_orders`` takes a ledger directory per job for
-  that.
+  scored a story from the row as it stood at admission, so the frozen part of
+  a replayed utility already knows the day's later coverage and edition seats.
+- Importance is rebuilt as of each run, from the rows that had reached disk by
+  then. The Hacker News store keeps only its latest read of a story, so a
+  replay either drops reads taken after the run (the default, a lower bound)
+  or keeps them (``hn_latest``, an upper bound).
+
+A card's utility can rise after admission, so the order at a past time is not
+in the finished ledgers. ``replay_ledgers`` writes one ledger snapshot per run
+(``snapshot_dir``) and ``snapshot_at`` picks the one a reader saw.
 """
 
 from __future__ import annotations
 
+import bisect
 import copy
+import functools
 import json
 import re
 import subprocess
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 import yaml
 
@@ -41,6 +46,7 @@ except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
 ROOT = Path(__file__).resolve().parents[1]
 ORDER_SCRIPT = ROOT / "scripts" / "brief_order.mjs"
 UNCOVERED = "ledger_does_not_cover_window"
+SNAPSHOT_INDEX = "index.json"
 DAY_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
@@ -110,12 +116,18 @@ def replay_day(
     editorial_cfg: dict[str, Any],
     display: dict[str, dict[str, Any]],
     sightings: dict[str, str],
+    *,
+    importance_at: Callable[[str], brief_ledger.ImportanceOf | None] | None = None,
+    on_run: Callable[[str, dict[str, dict[str, Any]]], None] | None = None,
 ) -> dict[str, Any]:
     """One day's ledger, admitted run by run the way production appends it.
 
     Each run sees the rows the pool had first seen by then, so a story that
     arrived early keeps its seat when a stronger one arrives after the quota
-    filled. Returns the ledger payload.
+    filled. ``importance_at`` gives a run's importance lookup, which promotes
+    the cards still served, the ``prior_ledgers``' in place. ``on_run`` is
+    called after each run with its time and the day's cards. Returns the
+    ledger payload.
     """
     first_seen = {key: brief_ledger.parse_ts(row.get("first_seen_run")) for key, row in rows.items()}
     items: dict[str, dict[str, Any]] = {}
@@ -125,8 +137,18 @@ def replay_day(
         at = brief_ledger.parse_ts(stamp)
         seen = {key: row for key, row in rows.items() if first_seen[key] is not None and first_seen[key] <= at}
         items, _, diag, _, _ = brief_ledger.admit_run(
-            seen, items, prior_ledgers, stamp, config, editorial_cfg, display, sightings
+            seen,
+            items,
+            prior_ledgers,
+            stamp,
+            config,
+            editorial_cfg,
+            display,
+            sightings,
+            importance_of=importance_at(stamp) if importance_at else None,
         )
+        if on_run:
+            on_run(stamp, items)
     return {
         "schema_version": brief_ledger.SCHEMA_VERSION,
         "date": day,
@@ -145,12 +167,20 @@ def replay_ledgers(
     pool_dir: Path | None = None,
     processed_dir: Path | None = None,
     raw_dir: Path | None = None,
+    importance_root: Path | None = None,
+    hn_latest: bool = False,
+    snapshot_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Write ``<out_dir>/<day>.json`` for each pool day under ``config``.
 
     Days are replayed oldest first so each one reads the replayed ledgers
     before it, as the once-per-story guard does in production. The first
     ``retention_days`` days have no such history; score the days after them.
+
+    ``importance_root`` is the repository root the importance index reads;
+    without it the replay runs with no importance term. The index is rebuilt
+    as of each run, and a failed build raises. ``snapshot_dir`` receives the
+    ledgers as they stood after every run (``load_snapshots``).
     """
     out_dir = Path(out_dir)
     if out_dir.resolve() == brief_ledger.BRIEF_DIR.resolve():
@@ -160,25 +190,68 @@ def replay_ledgers(
         if DAY_RE.fullmatch(stale.stem):
             stale.unlink()
     editorial_cfg = editorial.load_config()
-    ledgers: dict[str, dict[str, dict[str, Any]]] = {}
+    payloads: dict[str, dict[str, Any]] = {}
+    snapshots: list[dict[str, str]] = []
     summaries = []
+
+    def importance_at(stamp: str) -> brief_ledger.ImportanceOf | None:
+        lookup, diag = brief_ledger.importance_lookup(
+            stamp, config, root=importance_root, as_of=brief_ledger.parse_ts(stamp), hn_latest=hn_latest
+        )
+        if diag["status"] == "error":
+            raise RuntimeError(f"importance index failed at {stamp}: {diag['error']}")
+        return lookup
+
+    def snapshot(day: str, yesterday: str, stamp: str, items: dict[str, dict[str, Any]]) -> None:
+        # The handler's 24 hours reach into yesterday's file at most.
+        name = f"{len(snapshots):05d}"
+        files = {day: {"date": day, "updated_at": stamp, "items": items}}
+        if yesterday in payloads:
+            files[yesterday] = payloads[yesterday]
+        for file_day, payload in files.items():
+            _write_ledger(Path(snapshot_dir) / name / f"{file_day}.json", payload, indent=None)
+        snapshots.append({"at": stamp, "dir": name})
+
     for day in sorted(days or pool_days(pool_dir)):
         rows = judged_pool.load_pool_days([day], pool_dir=pool_dir)
+        prior_days = brief_ledger.prior_ledger_days(day, config)
         payload = replay_day(
             day,
             rows,
-            [ledgers.get(prior, {}) for prior in brief_ledger.prior_ledger_days(day, config)],
+            [payloads[prior]["items"] if prior in payloads else {} for prior in prior_days],
             config,
             editorial_cfg,
             brief_ledger.load_display(day, processed_dir=processed_dir, raw_dir=raw_dir),
             brief_ledger.first_sightings(day, config, pool_dir=pool_dir),
+            importance_at=importance_at if importance_root is not None else None,
+            on_run=functools.partial(snapshot, day, prior_days[0]) if snapshot_dir is not None else None,
         )
-        ledgers[day] = payload["items"]
-        (out_dir / f"{day}.json").write_text(
-            json.dumps(payload, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
-        )
+        payloads[day] = payload
+        # The day's runs promoted yesterday's cards that were still served.
+        for written in (day, prior_days[0]):
+            if written in payloads:
+                _write_ledger(out_dir / f"{written}.json", payloads[written], indent=1)
         summaries.append({"date": day, "candidates": len(rows), **payload["diagnostics"]})
+    if snapshot_dir is not None:
+        (Path(snapshot_dir) / SNAPSHOT_INDEX).write_text(json.dumps(snapshots) + "\n", encoding="utf-8")
     return summaries
+
+
+def _write_ledger(path: Path, payload: dict[str, Any], *, indent: int | None) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=indent, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def load_snapshots(snapshot_dir: Path) -> list[tuple[datetime, Path]]:
+    """(run time, ledger directory as it stood after that run), oldest first."""
+    entries = json.loads((Path(snapshot_dir) / SNAPSHOT_INDEX).read_text(encoding="utf-8"))
+    return sorted((brief_ledger.parse_ts(entry["at"]), Path(snapshot_dir) / entry["dir"]) for entry in entries)
+
+
+def snapshot_at(snapshots: list[tuple[datetime, Path]], at: datetime) -> Path | None:
+    """The ledgers a reader saw at ``at``: the last run's at or before it."""
+    index = bisect.bisect_right([run_at for run_at, _ in snapshots], at)
+    return snapshots[index - 1][1] if index else None
 
 
 def served_orders(jobs: Iterable[tuple[datetime, Path]]) -> list[list[dict[str, Any]] | None]:
