@@ -109,7 +109,7 @@ EMAIL_COPY = {
         "tldr": "In 30 seconds",
         "video_daily": "Watch the 2-minute explainer",
         "video_weekly": "Watch the weekly explainer",
-        "theme": "Theme {idx} · {n} {items}",
+        "theme": "Theme {idx} of {total} · {n} {items}",
         "item": "item",
         "items": "items",
         "threads_daily": "Storylines that moved today",
@@ -159,7 +159,7 @@ EMAIL_COPY = {
         "tldr": "30초 요약",
         "video_daily": "2분 설명 영상 보기",
         "video_weekly": "주간 설명 영상 보기",
-        "theme": "테마 {idx} · {n}건",
+        "theme": "테마 {idx}/{total} · {n}건",
         "item": "건",
         "items": "건",
         "threads_daily": "오늘 움직인 스토리",
@@ -207,7 +207,7 @@ EMAIL_COPY = {
         "tldr": "За 30 секунд",
         "video_daily": "Смотреть 2-минутный разбор",
         "video_weekly": "Смотреть разбор недели",
-        "theme": "Тема {idx} · материалов: {n}",
+        "theme": "Тема {idx} из {total} · материалов: {n}",
         "item": "материал",
         "items": "материалов",
         "threads_daily": "Сюжеты, получившие развитие сегодня",
@@ -255,7 +255,7 @@ EMAIL_COPY = {
         "tldr": "30 秒摘要",
         "video_daily": "觀看 2 分鐘解說影片",
         "video_weekly": "觀看每週解說影片",
-        "theme": "主題 {idx} · {n} 則",
+        "theme": "主題 {idx}/{total} · {n} 則",
         "item": "則",
         "items": "則",
         "threads_daily": "今天有新進展的故事線",
@@ -913,7 +913,7 @@ def styles(locale: str = "en") -> dict[str, str]:
     return {
         "title": "margin:10px 0 4px;" + text(t["title"], "text", 700, title_lead),
         "section": "margin:36px 0 4px;" + text(t["section"], "text", 700, title_lead),
-        "theme": "margin-top:4px;" + text(t["section"], "text", 700, title_lead),
+        "theme": text(t["section"], "text", 700, title_lead),
         "item": text(t["item"], "text", 700, title_lead),
         "headline": text(t["headline"], "text", 600, title_lead),
         "headlink": f"color:{c['text']};text-decoration:none",
@@ -1101,7 +1101,7 @@ def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") ->
         url = storyline_url(cfg, t["slug"], locale if t.get("localized") else "en") + "&utm_content=storylines"
         rows.append(
             f'<tr><td style="padding:14px 0;{st["rule"]}">'
-            f'<div style="{st["headline"]}"><a href="{html.escape(url)}" style="{st["headlink"]}">{html.escape(head)}&nbsp;→</a></div>'
+            f'<h3 style="margin:0;{st["headline"]}"><a href="{html.escape(url)}" style="{st["headlink"]}">{html.escape(head)}&nbsp;→</a></h3>'
             + (f'<div style="margin-top:4px;{st["body"]}">{html.escape(body)}</div>' if body else "")
             + f'<div style="margin-top:4px;{st["meta"]}">{html.escape(meta)}</div></td></tr>'
         )
@@ -1166,7 +1166,7 @@ def render_daily(
                 asum = html.escape(clamp_sentences(brief or a.get("summary", ""), brief_chars))
                 arts.append(
                     f'<tr><td style="padding:16px 0;{st["rule"]}">'
-                    f'<div style="{st["item"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></div>'
+                    f'<h3 style="margin:0;{st["item"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
                     + (f'<div style="margin-top:6px;{st["body"]}">{asum}</div>' if asum else "")
                     + _source_line(st, src, feedback_links(cfg, url, locale, large=True))
                     + "</td></tr>"
@@ -1176,7 +1176,7 @@ def render_daily(
                 arts.append(f'<tr><td style="padding:20px 0 0;{st["kicker"]}">{_t(locale, "more_in_theme")}</td></tr>')
             arts.append(
                 f'<tr><td style="padding:12px 0;{st["rule"]}">'
-                f'<div style="{st["headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></div>'
+                f'<h3 style="margin:0;{st["headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
                 + _source_line(st, src, feedback_links(cfg, url, locale))
                 + "</td></tr>"
             )
@@ -1185,8 +1185,8 @@ def render_daily(
         cat_html.append(
             _table(
                 f'<tr><td style="padding:14px 16px;{st["card"]}">'
-                f'<div style="{st["kicker"]}">{_t(locale, "theme", idx=idx, n=article_count, items=item_label)}</div>'
-                f'<div style="{st["theme"]}">{name}</div>'
+                f'<div style="{st["kicker"]}">{_t(locale, "theme", idx=idx, total=len(cats), n=article_count, items=item_label)}</div>'
+                f'<h2 style="margin:4px 0 0;{st["theme"]}">{name}</h2>'
                 + (f'<div style="margin-top:6px;{st["body"]}">{csum}</div>' if csum else "")
                 + "</td></tr>",
                 "margin:32px 0 0",
@@ -1269,7 +1269,7 @@ def render_community_email(cfg: dict, kind: str, edition: str, locale: str = "en
         quote_html = (
             f'<div style="margin-top:8px;{st["body"]}">'
             f'<strong style="{st["strong"]}">{html.escape(clean(str(top.get("author") or ""), 40))}</strong> '
-            f"{html.escape(clamp_sentences(first, 200))}</div>"
+            f"{html.escape(clamp_sentences(first.replace(chr(96), ''), 200))}</div>"
         )
     period = _t(locale, "period_daily" if kind == "daily" else "period_weekly")
     return (
@@ -1374,7 +1374,7 @@ def render_weekly(
                 f'<div style="margin-top:2px;{st["meta"]}">{src}</div></li>'
             )
         cat_html.append(
-            f'<div style="margin:24px 0 0"><div style="{st["item"]}">{html.escape(c.get("name", ""))}</div>'
+            f'<div style="margin:24px 0 0"><h3 style="margin:0;{st["item"]}">{html.escape(c.get("name", ""))}</h3>'
             f'<div style="margin-top:4px;{st["body"]}">{html.escape(clamp_sentences(c.get("summary", ""), 220))}</div>'
             f'<ul style="margin:4px 0 0;padding-left:20px">{"".join(arts)}</ul></div>'
         )

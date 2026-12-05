@@ -166,7 +166,7 @@ const WELCOME = {
   },
 };
 
-const WELCOME_FONTS = "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const WELCOME_FONTS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 // The digest's palette (publish/publish_email.py THEME, light then dark);
 // tests/test_email_readability.py keeps the two in step.
 const WELCOME_THEME = {

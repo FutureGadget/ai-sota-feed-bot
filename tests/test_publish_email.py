@@ -60,11 +60,11 @@ class DailyEmailRenderingTest(unittest.TestCase):
         _, document = email.render_daily(self.cfg, self.recap, [])
         body = document[document.index("<body"):]
 
-        self.assertIn("Theme 1 · 2 items", body)
+        self.assertIn("Theme 1 of 2 · 2 items", body)
         self.assertIn("Hardening agents", body)
         self.assertIn("Identity and isolation work moved forward.", body)
         self.assertLess(body.index("Hardening agents"), body.index("Agent identity access model"))
-        self.assertIn("Theme 2 · 1 item", body)
+        self.assertIn("Theme 2 of 2 · 1 item", body)
         self.assertLess(body.index("Coding-agent toolchain"), body.index("Declare agent config once"))
 
     def test_lead_stories_carry_their_brief_in_the_edition_language(self) -> None:
@@ -96,10 +96,10 @@ class DailyEmailRenderingTest(unittest.TestCase):
         _, body = email.render_daily(self.cfg, self.recap, [])
         text = email.html_to_text(body)
 
-        self.assertIn("Theme 1 · 2 items", text)
+        self.assertIn("Theme 1 of 2 · 2 items", text)
         self.assertIn("Hardening agents", text)
         self.assertLess(text.index("Hardening agents"), text.index("Agent identity access model"))
-        self.assertIn("Theme 2 · 1 item", text)
+        self.assertIn("Theme 2 of 2 · 1 item", text)
         self.assertLess(text.index("Coding-agent toolchain"), text.index("Declare agent config once"))
 
     def test_daily_email_does_not_add_skill_lab_promotion(self) -> None:
