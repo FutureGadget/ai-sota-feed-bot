@@ -1,32 +1,33 @@
 {
  "date": "2026-12-05",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 392,
-  "duplicate_url": 11,
-  "items": 68,
-  "keeps": 187,
-  "new": 0,
-  "off_topic": 56,
-  "prior_story": 47,
+  "admitted": 1,
+  "candidates": 417,
+  "duplicate_url": 10,
+  "items": 69,
+  "keeps": 194,
+  "new": 1,
+  "off_topic": 66,
+  "prior_story": 49,
   "rejected_gate": {
-   "insufficient_evidence": 16,
+   "insufficient_evidence": 23,
    "judge_drop": 33,
-   "off_topic": 56,
-   "score_low": 81
+   "off_topic": 66,
+   "score_low": 82
   },
   "rejected_quota": {
-   "role_quota": 58,
-   "source_quota": 8
+   "role_quota": 71
   },
   "releases": 22,
-  "reviews": 103,
-  "role_counts": {},
+  "reviews": 109,
+  "role_counts": {
+   "community": 1
+  },
   "run_candidates": 140,
   "stale_story": 23,
-  "stories": 206,
-  "unjudged": 16,
-  "updated": 7,
+  "stories": 213,
+  "unjudged": 23,
+  "updated": 4,
   "written": true
  },
  "items": {
@@ -1077,7 +1078,7 @@
     "release_lane": 0.96
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-05T18:08:59.358436+00:00",
+   "last_seen": "2026-12-05T19:09:39.508568+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.193,
@@ -1093,7 +1094,7 @@
    "reader_score": 0.2025,
    "release_tier": "minor",
    "score_at_first_seen": 0.5892,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "infra_runtime_releases",
    "source": "vllm_releases",
    "source_count": 1,
@@ -1601,7 +1602,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-05T09:07:29.763147+00:00",
+   "last_seen": "2026-12-05T19:09:39.508568+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agentic",
@@ -1610,9 +1611,17 @@
    "prefilter_score": 1.589,
    "published": "2026-12-03T12:09:39Z",
    "rank_at_first_seen": 42,
+   "reader": {
+    "actionable": 0.16,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.73,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.289,
    "release_tier": null,
    "score_at_first_seen": 1.3511,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
    "source_count": 1,
@@ -3016,7 +3025,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-05T18:08:59.358436+00:00",
+   "last_seen": "2026-12-05T19:09:39.508568+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.725,
@@ -3032,7 +3041,7 @@
    "reader_score": 0.0493,
    "release_tier": null,
    "score_at_first_seen": 0.8251,
-   "seen_count": 11,
+   "seen_count": 12,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
    "source_count": 1,
@@ -3465,6 +3474,66 @@
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|variant:small|title:gojent a small typed agent runtime for go": {
+   "admission_rank": 69,
+   "admitted_at": "2026-12-05T19:09:39.508568+00:00",
+   "also_covered": [],
+   "content_excerpt": "Gojent is a small, strongly typed agent runtime for Go built around one streaming-first execution loop, typed tools with pre-handler JSON Schema validation, provider-neutral messages, and fail-closed policies with zero third-party dependencies in the root module. providers/mockllm ships inside the root module so you can execute and test the streaming runtime loop locally with zero network calls or credentials. An agent.Agent is an immutable Go value, a run is a method call, and composition is ordinary Go code—no YAML graphs or runtime magic. The root go.mod declares only go 1.25.5 . Every package under core/* , tools/* , and providers/mockllm depends exclusively on the Go standard library. Once an agent.Policy is attached, DecisionUnknown resolves to Deny , and agent.Ask without an Approver is denied inside the runner—never exposed as a spoofable model tool. There is no sequential, parallel, or loop DSL in the core. Expose any subagent as a typed tool with AsTool() and coordinate workflows with goroutines, errgroup , and ordinary Go control flow. session.Store has two operations. The runner persists an assistant tool-call message and all of its tool results in one atomic Append call so crashes cannot leave unanswered tool calls. The execution loop itself is private; Generate and Stream are public adapters over it. Middleware such as tracing, caching, or redaction belongs in wrappers around these four contracts. Provider-neutral generation contract with mandatory static capability reporting via Info(). Typed executable capability with build-time JSON Schema generation and pre-handler validation. Minimal two-operation transcript persistence scoped by conversation ID and tenant ResourceID. Fail-closed runtime gate controlling model requests and tool execution before side effects run. Provider SDKs, database drivers, the MCP client, and the codjent sample coding agent live in separate Go modules. Import only the dependencies your binary ships.",
+   "first_seen": "2026-12-05T19:09:39.508568+00:00",
+   "freshness_at_admission": 0.9992,
+   "id": "c0ddf19ad394b2d4",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.9,
+   "judge_evidence_chars": 1973,
+   "judge_judged_at": "2026-12-05T16:07:56.590055+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.91,
+   "judge_signals": {
+    "corporate_marketing": 0.07,
+    "keep": 0.91,
+    "platform_relevant": 0.98,
+    "release_lane": 0.09
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-05T19:09:39.508568+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "harness"
+   ],
+   "prefilter_score": 1.746,
+   "published": "Sat, 05 Dec 2026 16:05:51 +0000",
+   "rank_at_first_seen": 69,
+   "reader": {
+    "actionable": 0.55,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.02,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2265,
+   "release_tier": null,
+   "score_at_first_seen": 1.4928,
+   "seen_count": 2,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.12,
+   "story_cluster_id": "d85211a31b196251",
+   "story_key": "story|variant:small|title:gojent a small typed agent runtime for go",
+   "summary_1line": "I love Go, there wasn't a lightweight agent runtime or adk for it, so I built one. Most of the AI ecosystem exists in Python and TypeScript, but they are slow and pretty heavy for a hardware. On the other hand, Go run...",
+   "time_decay_factor": 0.957,
+   "title": "Show HN: Gojent – A small typed agent runtime for Go",
+   "type": "news",
+   "url": "https://gojent.com/",
+   "utility": 1.4928,
+   "utility_basis": "judge",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent, harness."
+  },
   "story|variant:video|title:lebrel launches ai hub for chat images and video and partners with phala on conf": {
    "admission_rank": 16,
    "admitted_at": "2026-12-05T01:08:01.276559+00:00",
@@ -3633,5 +3702,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-05T18:08:59.358436+00:00"
+ "updated_at": "2026-12-05T19:09:39.508568+00:00"
 }
