@@ -50,9 +50,8 @@ routine (intro, highlights, themed categories); the email renderer in
 2. **Editorial lead** — the recap's `intro` paragraphs and an **"In 30 seconds"**
    TL;DR built from `highlights` (the same lead the `/daily` page shows).
 3. **Themed categories** — each recap category (name + summary) with its
-   articles: title → `/story/<sid>` permalink, source, the one-line recap
-   summary, and one-tap "Useful" / "Not relevant" feedback links (feed the
-   auto-tune loop).
+   articles: title → `/story/<sid>` permalink, source, and the one-line recap
+   summary.
 4. **Continuing threads** (1–3): storylines that **moved since the last send**
    (see "Change detection") — each shows the narrative `whats_new` line and a
    `/storyline/<slug>` link. Change-driven, so it never repeats a quiet thread.
@@ -333,11 +332,11 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   limit is cut, at a word, with "…". Sentences end at ". ", "! ", "? " and at
   。！？; a period inside a number ("7.6%", "K3.1") or after an abbreviation
   ("U.S.", "e.g.", "Dec.") does not end one (`sentences`, `clamp_sentences`).
-- **Feedback:** "Useful" and "Not relevant" in words, as bordered pill links
-  after each item's source name. The two pills move as one group and wrap
-  under the source on a narrow screen. Each pill is 44px tall on items with a
-  brief and 32px tall on headline rows, 10px apart, so a tap lands on the vote
-  the reader meant. They are dropped from the plain-text part.
+- **Feedback:** none in the email (removed 2026-12-05). A vote link has to
+  open the site in a browser, which pulls the reader out of a brief meant to
+  be finished in the inbox, and the 42 links were 57% of a daily's links for
+  29 feedback clicks a month across every surface. Readers vote on the site.
+  The site still honours `?fb=` links in emails already delivered.
 - **Theme:** one file, `config/email_theme.json` (`colors`), holds every
   colour the emails use as a [light, dark] pair per role: bg, wash,
   border, line, text, body, muted, accent. The values are the site's Precision

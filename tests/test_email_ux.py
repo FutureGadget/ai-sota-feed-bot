@@ -61,14 +61,6 @@ class EmailUxTest(unittest.TestCase):
                     self.assertNotIn(email.html.escape(email.clamp_sentences(a["summary"], limit)), body)
         self.assertEqual(body.count("Also in this theme"), sum(len(c["articles"]) > per for c in source["categories"]))
 
-    def test_feedback_rides_the_source_line_for_every_item(self):
-        source, (_, body) = self.daily()
-        n = sum(len(c["articles"]) for c in source["categories"])
-        self.assertEqual(body.count('class="ld-fb'), n)
-        self.assertEqual(body.count("fb=useful"), n)
-        self.assertNotIn("ld-fb", design.html_to_text(body))
-        self.assertNotIn("fb=useful", design.html_to_text(body))
-
     def test_dark_mode_is_declared_and_every_colour_has_a_class(self):
         for _, (_, body) in (self.daily(), self.daily("ko"), self.weekly(), self.weekly("ko")):
             self.assertTrue(body.startswith("<!DOCTYPE html>"))
@@ -106,8 +98,6 @@ class EmailUxTest(unittest.TestCase):
     def test_reading_time_counts_only_what_the_email_shows(self):
         self.assertEqual(email.reading_minutes("<p>" + "word " * 460 + "</p>"), 2)
         self.assertEqual(email.reading_minutes("<p>" + "word " * 1150 + "</p>"), 5)
-        fb = design.feedback_links(self.cfg, "https://example.com/a", large=True) * 500
-        self.assertEqual(email.reading_minutes(fb), 2)
         _, (en_subject, en) = self.daily()
         _, (ko_subject, _) = self.daily("ko")
         en_min = int(re.search(r"~(\d+) min", en_subject).group(1))

@@ -133,37 +133,18 @@ class EmailReadabilityTest(unittest.TestCase):
         for name, _, body in self.rendered:
             self.assertLess(len(body.encode("utf-8")), 90_000, name)
 
-    def test_headings_labels_and_feedback_use_words_not_emoji(self):
+    def test_headings_and_labels_use_words_not_emoji(self):
         for path in sorted((ROOT / "config" / "email").glob("*.json")):
             self.assertEqual(EMOJI.findall(path.read_text(encoding="utf-8")), [], path.name)
         for name, _, body in self.rendered:
             for heading in re.findall(r"<h[12][^>]*>(.*?)</h[12]>", body, re.S):
                 self.assertIsNone(EMOJI.search(heading), f"{name}: {heading}")
-            for group in design.FEEDBACK_SPAN.findall(body):
-                self.assertIsNone(EMOJI.search(group), name)
-                self.assertEqual(len(re.findall(r"<a ", group)), 2, name)
 
-    def test_feedback_pills_are_big_enough_to_tap(self):
-        cfg = email.load_config()
-
-        def heights(group: str) -> list[int]:
-            out = []
-            for style in re.findall(r'<a [^>]*style="([^"]*)"', group):
-                pad = int(re.search(r"padding:(\d+)px", style).group(1))
-                line = int(re.search(r"line-height:(\d+)px", style).group(1))
-                self.assertIn("margin:8px 10px 0 0", style)
-                out.append(line + 2 * pad + 2)
-            return out
-
-        for locale in email.LOCALES:
-            large = design.feedback_links(cfg, "https://example.com/a", locale, large=True)
-            small = design.feedback_links(cfg, "https://example.com/a", locale)
-            self.assertEqual(min(heights(large)), 44, locale)
-            self.assertGreaterEqual(min(heights(small)), 32, locale)
-            self.assertIn(">" + copy._t(locale, "useful") + "<", small)
-            self.assertIn(">" + copy._t(locale, "irrelevant") + "<", small)
-            self.assertIn("fb=useful", small)
-            self.assertIn("fb=irrelevant", small)
+    def test_no_email_carries_a_feedback_link(self):
+        # A vote link opens the site in a browser, which pulls the reader out
+        # of a brief meant to be finished in the inbox (removed 2026-12-05).
+        for name, _, body in self.rendered:
+            self.assertNotIn("fb=", body, name)
 
     def test_footer_links_each_get_their_own_32px_row(self):
         daily = dict((n, b) for n, _, b in self.rendered)["daily-en"]

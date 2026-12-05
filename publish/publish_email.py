@@ -58,12 +58,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import email_editions  # noqa: E402
 from publish.email_copy import _t  # noqa: E402
 from publish.email_design import (  # noqa: E402
-    FEEDBACK_SPAN,
     INK,
     TYPE,
     button_html,
     email_document,
-    feedback_links,
     footer_html,
     header_html,
     html_to_text,
@@ -626,9 +624,8 @@ def reading_minutes(fragment: str, locale: str = "en") -> int:
     Korean eojeol) at the language's ``words_per_minute``, and Han characters,
     which have no spaces between words, at ``HAN_PER_MINUTE``. The per-language
     rates make a translation read in about the time of its English source.
-    Feedback links and the footer are left out."""
-    text = FEEDBACK_SPAN.sub(" ", fragment)
-    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    The footer is left out."""
+    text = html.unescape(re.sub(r"<[^>]+>", " ", fragment))
     han = len(HAN.findall(text))
     words = sum(1 for word in HAN.sub(" ", text).split() if WORD_CHAR.search(word))
     wpm = locales.get(locale).email["words_per_minute"]
@@ -669,8 +666,8 @@ def render_daily(
 
     Mirrors the ``/daily`` page — the same intro, highlights ("In 30 seconds"),
     and themed categories — so the email and the page show one editorial recap,
-    plus the email-only "Continuing threads" storyline deltas, one-tap feedback
-    links, and the "you're caught up" end marker. Returns (subject, html_body).
+    plus the email-only "Continuing threads" storyline deltas and the "you're
+    caught up" end marker. Returns (subject, html_body).
     """
     st = styles(locale)
     articles = daily_articles(recap)
@@ -699,7 +696,7 @@ def render_daily(
     # first `full_items_per_theme` carry the story's archived brief in the
     # edition's language (the recap summary when it has none), cut to whole
     # sentences; the rest are one-line headlines, so the email stays short
-    # enough to finish. Every item ends with its source and feedback pills.
+    # enough to finish. Every item ends with its source.
     full_per_theme = int((cfg.get("daily") or {}).get("full_items_per_theme", 2))
     brief_chars = int(locales.get(locale).email["brief_chars"])
     briefs = brief_archive.load(ROOT, locale)
@@ -722,7 +719,7 @@ def render_daily(
                     f'<tr><td style="padding:16px 0;{st["rule"]}">'
                     f'<h3 style="margin:0;{st["item"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
                     + (f'<div style="margin-top:6px;{st["body"]}">{asum}</div>' if asum else "")
-                    + source_line(st, src, feedback_links(cfg, url, locale, large=True))
+                    + source_line(st, src)
                     + "</td></tr>"
                 )
                 continue
@@ -731,7 +728,7 @@ def render_daily(
             arts.append(
                 f'<tr><td style="padding:12px 0;{st["rule"]}">'
                 f'<h3 style="margin:0;{st["headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
-                + source_line(st, src, feedback_links(cfg, url, locale))
+                + source_line(st, src)
                 + "</td></tr>"
             )
         article_count = len(raw_articles)

@@ -1,6 +1,6 @@
 """The look of every email: theme and type, inline styles, dark mode, and the
 HTML pieces the digest and follow alerts share (document shell, header,
-button, feedback pills, source line, footer) plus the plain-text part.
+button, source line, footer) plus the plain-text part.
 
 Colours and sizes come from ``config/email_theme.json``; ``api/subscribe.js``
 reads the same file for the welcome email.
@@ -14,7 +14,6 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -80,13 +79,6 @@ def styles(locale: str = "en") -> dict[str, str]:
     def text(size: int, colour: str, weight: int = 400, line: float = lead) -> str:
         return f"font-size:{size}px;line-height:{line};font-weight:{weight};color:{c[colour]}"
 
-    def pill(pad: int) -> str:
-        return (
-            f"display:inline-block;margin:8px 10px 0 0;padding:{pad}px 14px;border:1px solid {c['line']};"
-            f"border-radius:999px;font-size:{t['meta']}px;line-height:20px;font-weight:500;"
-            f"color:{c['muted']};text-decoration:none;white-space:nowrap;vertical-align:middle"
-        )
-
     return {
         "title": "margin:10px 0 4px;" + text(t["title"], "text", 700, title_lead),
         "section": "margin:36px 0 4px;" + text(t["section"], "text", 700, title_lead),
@@ -102,8 +94,6 @@ def styles(locale: str = "en") -> dict[str, str]:
         "link": f"color:{c['accent']};text-decoration:underline",
         "card": f"background:{c['wash']};border:1px solid {c['border']};border-radius:8px",
         "rule": f"border-bottom:1px solid {c['border']}",
-        "pill": pill(5),
-        "pill_lg": pill(11),
     }
 
 
@@ -191,13 +181,12 @@ def footer_html(locale: str, links: list[tuple[str, str, str]]) -> str:
 def html_to_text(body: str) -> str:
     """Derive a plain-text alternative from the rendered HTML body (improves
     deliverability and serves text-only clients). Not a full HTML parser — a
-    targeted converter for our own known markup: drops the hidden preheader and
-    the one-tap feedback rows (noise in text), renders links as ``text (url)``,
+    targeted converter for our own known markup: drops the hidden preheader,
+    renders links as ``text (url)``,
     and turns block elements into line breaks.
     """
     s = re.sub(r"<head>.*?</head>", "", body, count=1, flags=re.S | re.I)
     s = re.sub(r'<div style="display:none.*?</div>', "", s, count=1, flags=re.S)
-    s = FEEDBACK_SPAN.sub("", s)
     s = re.sub(r"</a>\s*<(a |div)", r"</a>\n<\1", s)
     s = re.sub(
         r'<a [^>]*href="([^"]*)"[^>]*>(.*?)</a>',
@@ -224,43 +213,10 @@ def table(rows: str, style: str = "") -> str:
     )
 
 
-def source_line(st: dict, src: str, feedback: str) -> str:
-    """An item's source name, then its feedback pills, which wrap under it."""
-    return (
-        f'<div style="{st["meta"]}"><span style="display:inline-block;margin:8px 12px 0 0;vertical-align:middle">'
-        f"{src}</span>{feedback}</div>"
-    )
+def source_line(st: dict, src: str) -> str:
+    return f'<div style="margin-top:8px;{st["meta"]}">{src}</div>'
 
 
 def keep_arrow(label: str) -> str:
     """Escape a link label and keep a trailing "→" on the line of its last word."""
     return html.escape(label).replace(" →", "&nbsp;→")
-
-
-def feedback_url(cfg: dict, url: str, signal: str) -> str:
-    """One-tap feedback deep link: lands on the feed with the item highlighted
-    and ``?fb=<signal>``, which the client records as the same ``item_feedback``
-    event the on-page buttons fire (synced into the auto-tune loop). No new
-    endpoint — it reuses the existing share-landing ``?item=<url>`` path.
-    """
-    base = cfg["site_base"].rstrip("/")
-    return f"{base}/?item={quote(url, safe='')}&fb={signal}&utm_source={cfg['utm_source']}"
-
-
-FEEDBACK_SPAN = re.compile(r'<span class="ld-fb"[^>]*>.*?</span>', re.S)
-
-
-def feedback_links(cfg: dict, url: str, locale: str = "en", large: bool = False) -> str:
-    """One-tap "Useful" / "Not relevant" pills after an item's source name;
-    they wrap under it on a narrow screen. A tap casts a vote, so each pill is
-    a 32px-tall target 10px from the other, 44px on items with a brief. The
-    pills move as one group, and ``FEEDBACK_SPAN`` strips the group from the
-    plain-text part and the reading time."""
-    if not url:
-        return ""
-    pill = styles(locale)["pill_lg" if large else "pill"]
-    links = "".join(
-        f'<a href="{html.escape(feedback_url(cfg, url, signal))}" style="{pill}">{html.escape(_t(locale, signal))}</a>'
-        for signal in ("useful", "irrelevant")
-    )
-    return f'<span class="ld-fb" style="display:inline-block;white-space:nowrap;vertical-align:middle">{links}</span>'
