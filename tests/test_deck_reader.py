@@ -66,6 +66,12 @@ class StampTest(unittest.TestCase):
         expected = reader_rank.card_fields(reader_rank.clean_labels(labels(), READER_CFG), 0.8, READER_CFG)
         self.assertEqual(articles[0]["reader_score"], expected["reader_score"])
 
+    def test_a_labelled_article_takes_the_feed_story_key(self):
+        row = {"url": "https://a/1", "reader": labels(), "story_key": "title:launch"}
+        articles = [article("https://a/1")]
+        deck_reader.stamp(articles, {"https://a/1": row}, READER_CFG)
+        self.assertEqual(articles[0]["story_key"], "title:launch")
+
     def test_missing_or_unusable_labels_leave_the_article_unlabelled(self):
         rows = {"https://a/1": {"url": "https://a/1"}, "https://a/2": {"url": "https://a/2", "reader": {"job": "maybe"}}}
         articles = [article("https://a/1"), article("https://a/2"), article("https://a/3")]
@@ -117,6 +123,16 @@ class MustConsiderTest(unittest.TestCase):
             [p["url"] for p in self.picks(articles)],
             ["kimi-a", "x-1", "x-other", "blog-a", "blog-b"],
         )
+
+    def test_one_entry_per_feed_story_across_urls(self):
+        articles = [
+            labelled("blog/a", 0.9, story_key="model:gemini|title:mid conversation"),
+            labelled("blog/b", 0.9, story_key="model:gemini|title:mid conversation"),
+            labelled("kimi", 0.8, event_group="kimi|3.1", story_key="title:kimi"),
+            labelled("kimi-story", 0.7, story_key="title:kimi"),
+            labelled("other", 0.6, story_key="title:other"),
+        ]
+        self.assertEqual([p["url"] for p in self.picks(articles)], ["blog/a", "kimi", "other"])
 
     def test_the_list_size_comes_from_the_deck(self):
         articles = [labelled(f"u{i}", 0.9 - i / 10) for i in range(5)]

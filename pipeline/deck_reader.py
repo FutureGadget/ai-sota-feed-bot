@@ -13,7 +13,8 @@ each judged story (``pipeline/reader_labels.py``) and ``reader_score``
   unlabelled ones, newest first.
 * ``must_consider`` is the top of that order: labelled, ``job`` not ``noise``,
   judge score at least the composition's ``judge_floor`` or unjudged, one
-  entry per ``event_group`` and one per X account.
+  entry per event (``event_group`` or the feed's ``story_key``) and one per X
+  account.
 
 The numbers are in ``config/decks.yaml`` ``reader_order``. The recap agent
 still chooses the cards; nothing here drops an article.
@@ -51,8 +52,8 @@ def _published(article: dict[str, Any]) -> float:
 def stamp(articles: list[dict[str, Any]], pool_rows: dict[str, dict[str, Any]], reader_cfg: dict[str, Any]) -> int:
     """Set ``reader`` and ``reader_score`` on each article whose pool row carries usable labels.
 
-    An article without a judge score takes its pool row's. Returns the number
-    of articles labelled.
+    A labelled article without a judge score or a ``story_key`` takes its pool
+    row's. Returns the number of articles labelled.
     """
     count = 0
     for article in articles:
@@ -62,6 +63,8 @@ def stamp(articles: list[dict[str, Any]], pool_rows: dict[str, dict[str, Any]], 
             continue
         if article.get("judge_score") is None and row.get("judge_score") is not None:
             article["judge_score"] = row["judge_score"]
+        if row.get("story_key") and not article.get("story_key"):
+            article["story_key"] = row["story_key"]
         seen = deck_candidates.parse_ts(row.get("first_seen_run"))
         published = deck_candidates.parse_ts(article.get("published") or row.get("published"))
         lag_hours = (seen - published).total_seconds() / 3600 if seen and published else None
@@ -93,7 +96,11 @@ def must_consider(
     cfg: dict[str, Any],
     reader_cfg: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """The first eligible articles of ``ordered``, one per event and one per X account."""
+    """The first eligible articles of ``ordered``, one per event and one per X account.
+
+    Two articles are one event when they share an ``event_group`` or a
+    ``story_key``. An article with neither is its own event.
+    """
     spec = cfg["reader_order"]
     limit, reason_at = int(spec["must_consider"][deck]), float(spec["reason_at"])
     floor = float(reader_cfg["composition"]["judge_floor"])
@@ -105,7 +112,8 @@ def must_consider(
         reader, judge = article.get("reader"), article.get("judge_score")
         if "reader_score" not in article or reader.get("job") == "noise" or (judge is not None and judge < floor):
             continue
-        keys = {("event", article.get("event_group") or article.get("url") or "")}
+        keys = {(kind, str(article[kind])) for kind in ("event_group", "story_key") if article.get(kind)}
+        keys = keys or {("url", str(article.get("url") or ""))}
         if sources_config.is_opinion(article):
             keys.add(("account", str(article.get("source") or "")))
         if keys & taken:
