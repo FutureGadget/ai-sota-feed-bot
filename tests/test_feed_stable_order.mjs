@@ -121,6 +121,45 @@ test('a new story cannot evict an admitted one when the editorial cap binds', as
   assert.ok(res.body.items.some((it) => it.id === 'hn-old-4'), 'the oldest admitted story is still present');
 });
 
+test('the front-page band caps one source at three without dropping the fourth story', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-top-band-'));
+  const oldCwd = process.cwd();
+  t.after(() => {
+    process.chdir(oldCwd);
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+  const runsDir = makeRunsDir(tmp);
+
+  const hn = Array.from({ length: 4 }, (_, i) =>
+    item({
+      id: `hn-${i}`,
+      url: `https://news.ycombinator.com/item?id=top-${i}`,
+      title: `HN top story ${i}`,
+      source: 'hackernews_ai',
+      global_score: 5 - i,
+    }),
+  );
+  writeRun(runsDir, 'run.json', '2026-10-24T08:00:00Z', [
+    ...hn,
+    item({ id: 'p1', url: 'https://example.com/p1', title: 'Practitioner story', source: 'simon_willison', global_score: 1.5 }),
+    item({ id: 'f1', url: 'https://example.com/f1', title: 'First-party story', source: 'openai_blog', global_score: 1.4 }),
+  ]);
+  process.chdir(tmp);
+
+  const res = await invoke({
+    from: '2026-10-24T00:00:00Z',
+    to: '2026-10-24T23:59:59.999Z',
+    limit: '20',
+    label: 'brief',
+  });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.items.length, 6, 'the fourth HN story stays in the body');
+  const topFive = res.body.items.slice(0, 5);
+  assert.equal(topFive.filter((it) => it.source === 'hackernews_ai').length, 3);
+  assert.equal(topFive.filter((it) => it.source === 'simon_willison').length, 1);
+  assert.equal(topFive.filter((it) => it.source === 'openai_blog').length, 1);
+});
+
 test('arrival window includes a story published earlier but admitted inside 24h', async (t) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-arrival-window-'));
   const oldCwd = process.cwd();

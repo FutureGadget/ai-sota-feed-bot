@@ -118,12 +118,12 @@ def replay_day(
     Each run sees the rows the pool had first seen by then, so a story that
     arrived early keeps its seat when a stronger one arrives after the quota
     filled. Returns the ledger payload. Its diagnostics are the last run's,
-    except ``source_quota_exempted``, which sums every run's admissions.
+    except the exempted counts, which sum every run's admissions.
     """
     first_seen = {key: brief_ledger.parse_ts(row.get("first_seen_run")) for key, row in rows.items()}
     items: dict[str, dict[str, Any]] = {}
     diag: dict[str, Any] = {}
-    exempted = 0
+    exempted = dict.fromkeys(brief_ledger.EXEMPTED_DIAG_KEYS, 0)
     stamps = run_stamps(rows.values())
     for stamp in stamps:
         at = brief_ledger.parse_ts(stamp)
@@ -131,8 +131,9 @@ def replay_day(
         items, _, diag, _ = brief_ledger.admit_run(
             seen, items, prior_ledgers, stamp, config, editorial_cfg, display, sightings
         )
-        exempted += int(diag.get("source_quota_exempted") or 0)
-    diag = {**diag, "source_quota_exempted": exempted}
+        for key in exempted:
+            exempted[key] += int(diag.get(key) or 0)
+    diag = {**diag, **exempted}
     return {
         "schema_version": brief_ledger.SCHEMA_VERSION,
         "date": day,

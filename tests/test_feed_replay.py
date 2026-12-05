@@ -180,19 +180,26 @@ class RankScorecardTest(Fixture):
             "items": 41,
             "admitted": 3,
             "source_quota_exempted": 6,
-            "rejected_quota_jobs": {"source_quota:new": 7, "role_quota:proven": 2},
+            "role_quota_exempted": 4,
+            "rejected_quota_jobs": {"source_quota:new": 7, "role_quota:new": 2},
         }
         report = {"name": "baseline", "overrides": {}, "admission": [fr.admission_row(summary)], **self.scorecard()}
         self.assertEqual(
             report["admission"],
-            [{"date": DAY, "admitted": 41, "source_quota_exempted": 6, "rejected_quota_jobs": summary["rejected_quota_jobs"]}],
+            [{
+                "date": DAY,
+                "admitted": 41,
+                "source_quota_exempted": 6,
+                "role_quota_exempted": 4,
+                "rejected_quota_jobs": summary["rejected_quota_jobs"],
+            }],
         )
         self.assertIn(
-            f'feed_rank_admission date={DAY} admitted=41 source_quota_exempted=6 '
-            'rejected_quota_jobs={"role_quota:proven": 2, "source_quota:new": 7}',
+            f'feed_rank_admission date={DAY} admitted=41 source_quota_exempted=6 role_quota_exempted=4 '
+            'rejected_quota_jobs={"role_quota:new": 2, "source_quota:new": 7}',
             fr.rank_lines(report),
         )
-        self.assertIn(f"| {DAY} | 41 | 6 | source_quota:new:7, role_quota:proven:2 |", fr.rank_markdown(report))
+        self.assertIn(f"| {DAY} | 41 | 6 | 4 | source_quota:new:7, role_quota:new:2 |", fr.rank_markdown(report))
 
     def test_periods_split_on_the_day_recaps_stopped_being_independent(self):
         self.assertTrue(fr.in_period("2026-12-02", "before_split", "2026-12-03"))

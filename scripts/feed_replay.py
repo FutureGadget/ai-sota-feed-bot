@@ -281,12 +281,15 @@ def rank_markdown(report: dict[str, Any]) -> str:
         lines += [
             "## Admission",
             "",
-            "| day | cards admitted | source guard exempted | quota rejections by reader job |",
-            "|---|---:|---:|---|",
+            "| day | cards admitted | source guard exempted | role caps exempted | quota rejections by reader job |",
+            "|---|---:|---:|---:|---|",
         ]
         for row in report["admission"]:
             jobs = ", ".join(f"{key}:{value}" for key, value in row["rejected_quota_jobs"].items()) or "-"
-            lines.append(f"| {row['date']} | {row['admitted']} | {row['source_quota_exempted']} | {jobs} |")
+            lines.append(
+                f"| {row['date']} | {row['admitted']} | {row['source_quota_exempted']} | "
+                f"{row['role_quota_exempted']} | {jobs} |"
+            )
         lines.append("")
     stability = report["stability"]
     lines += [
@@ -373,18 +376,20 @@ def rank_lines(report: dict[str, Any]) -> list[str]:
             "feed_rank_admission "
             f"date={row['date']} admitted={row['admitted']} "
             f"source_quota_exempted={row['source_quota_exempted']} "
+            f"role_quota_exempted={row['role_quota_exempted']} "
             f"rejected_quota_jobs={json.dumps(row['rejected_quota_jobs'], sort_keys=True)}"
         )
     return lines
 
 
 def admission_row(summary: dict[str, Any]) -> dict[str, Any]:
-    """One replayed day's admission: cards, changed or proven stories the source guard let
-    through, and each quota's rejections by reader job at the day's last run."""
+    """One replayed day's admission: cards, changed or proven stories the source guard and the
+    role caps let through, and each quota's rejections by reader job at the day's last run."""
     return {
         "date": summary["date"],
         "admitted": summary.get("items", 0),
         "source_quota_exempted": summary.get("source_quota_exempted", 0),
+        "role_quota_exempted": summary.get("role_quota_exempted", 0),
         "rejected_quota_jobs": summary.get("rejected_quota_jobs") or {},
     }
 
@@ -580,6 +585,7 @@ def _day_lines(scorecard: dict) -> list[str]:
             f"quota={quota} "
             f"quota_jobs={json.dumps(row.get('rejected_quota_jobs') or {}, sort_keys=True)} "
             f"source_quota_exempted={row.get('source_quota_exempted', 0)} "
+            f"role_quota_exempted={row.get('role_quota_exempted', 0)} "
             f"prior_story={row['prior_story']} "
             f"stale_story={row.get('stale_story', 0)} "
             f"duplicate_url={row.get('duplicate_url', 0)} "
@@ -598,8 +604,8 @@ def _markdown(scorecard: dict) -> str:
         f"- Judge keeps: {scorecard['keeps_total']}",
         f"- Keeps admitted: {scorecard['keeps_admitted']} ({scorecard['keeps_admission_rate']})",
         "",
-        "| day | admitted | keeps | keeps admitted | gate rejects | quota rejects | quota rejects by reader job | source guard exempted | lag median (h) |",
-        "|---|---:|---:|---:|---|---|---|---:|---:|",
+        "| day | admitted | keeps | keeps admitted | gate rejects | quota rejects | quota rejects by reader job | source guard exempted | role caps exempted | lag median (h) |",
+        "|---|---:|---:|---:|---|---|---|---:|---:|---:|",
     ]
     for row in scorecard.get("day_summaries") or []:
         gate = ", ".join(f"{k}:{v}" for k, v in sorted((row.get("rejected_gate") or {}).items())) or "-"
@@ -608,7 +614,7 @@ def _markdown(scorecard: dict) -> str:
         lines.append(
             f"| {row['date']} | {row['admitted']} | {row['keeps_total']} | "
             f"{row['keeps_admitted']} | {gate} | {quota} | {jobs} | {row.get('source_quota_exempted', 0)} | "
-            f"{row['published_lag_median_hours']} |"
+            f"{row.get('role_quota_exempted', 0)} | {row['published_lag_median_hours']} |"
         )
     stability = scorecard.get("stability") or {}
     lines += [

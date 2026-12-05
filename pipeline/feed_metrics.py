@@ -256,6 +256,7 @@ def day_summary(
         "rejected_quota": diagnostics.get("rejected_quota") or {},
         "rejected_quota_jobs": diagnostics.get("rejected_quota_jobs") or {},
         "source_quota_exempted": int(diagnostics.get("source_quota_exempted") or 0),
+        "role_quota_exempted": int(diagnostics.get("role_quota_exempted") or 0),
         "prior_story": int(diagnostics.get("prior_story") or 0),
         "stale_story": int(diagnostics.get("stale_story") or 0),
         "duplicate_url": int(diagnostics.get("duplicate_url") or 0),

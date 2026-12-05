@@ -5,11 +5,14 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
+
+import yaml  # noqa: E402
 
 import brief_ledger as bl  # noqa: E402
 import judged_pool  # noqa: E402
@@ -193,7 +196,7 @@ class UtilityTest(LedgerCase):
         cards = self.cards()
         self.assertEqual(
             [(cards[n]["utility"], cards[n]["utility_basis"]) for n in ("1", "2", "3")],
-            [(1.55, "release:major"), (0.2, "release:minor"), (0.3, "release:unknown")],
+            [(1.55, "release:major"), (0.02, "release:minor"), (0.03, "release:unknown")],
         )
         self.write_pool([release(1, "major", reader=READER), release(2, "minor"), release(3, None)])
         self.record(hour=11)
@@ -253,6 +256,67 @@ class SourceQuotaTest(LedgerCase):
         self.assertEqual(diag["source_quota_exempted"], 1)
         self.write_pool(rows + [self.hn(8, "proven", 11)])
         self.assertEqual(self.record(hour=12)["source_quota_exempted"], 2)
+
+
+class RoleCapTest(LedgerCase):
+    """The role caps hold unproven stories only, like the source guard."""
+
+    def config(self, cap: int) -> Path:
+        cfg = bl.load_config()
+        cfg["quotas"]["roles"]["practitioner"] = cap
+        path = self.root / "brief.yaml"
+        path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+        return path
+
+    def record_capped(self, cap: int, hour: int = 12) -> dict:
+        return bl.record_run(
+            None, None, run_at=f"{DAY}T{hour:02d}:00:00+00:00", brief_dir=self.root / "brief",
+            pool_dir=self.root / "pool", config_path=self.config(cap),
+        )
+
+    def story(self, n: int, job: str | None) -> dict:
+        return row(n, **({"reader": {**READER, "job": job}} if job else {}))
+
+    def test_a_proven_story_passes_a_full_role_cap_and_a_new_one_is_held(self):
+        self.write_pool([self.story(1, "new"), self.story(2, "new"), self.story(3, "proven"), self.story(4, "new"), self.story(5, None)])
+        diag = self.record_capped(2)
+        self.assertEqual(sorted(self.cards()), ["1", "2", "3"])
+        self.assertEqual(diag["rejected_quota_jobs"], {"role_quota:new": 1, "role_quota:unlabelled": 1})
+
+    def test_changed_and_proven_cards_do_not_fill_a_role_cap(self):
+        self.write_pool([self.story(1, "changed"), self.story(2, "proven"), self.story(3, "proven"), self.story(4, "new"), self.story(5, "new")])
+        diag = self.record_capped(2)
+        self.assertEqual(len(self.cards()), 5)
+        self.assertEqual(diag["rejected_quota_jobs"], {})
+        # The third changed or proven story met a cap that counting every card would have closed.
+        self.assertEqual(diag["role_quota_exempted"], 1)
+
+
+class LateLabelTest(LedgerCase):
+    def hn(self, n: int, job: str | None, hour: int) -> dict:
+        reader = {"reader": {**READER, "job": job}} if job else {}
+        return row(n, hour=hour, source="hackernews_ai", source_role="community", **reader)
+
+    def test_cards_that_just_became_proven_free_their_source_in_the_same_run(self):
+        first = [self.hn(n, None, 8) for n in range(1, 6)]
+        self.write_pool(first)
+        self.record(hour=9)
+        self.write_pool([self.hn(n, "proven", 8) for n in range(1, 6)] + [self.hn(6, None, 10)])
+        self.record(hour=11)
+        self.assertIn("6", self.cards())
+
+    def test_a_card_admitted_before_midnight_takes_labels_that_arrive_after_it(self):
+        self.write_pool([row(1)])
+        self.record(hour=23)
+        self.assertEqual(self.cards()["1"]["utility_basis"], "unlabelled")
+        next_day = (date.fromisoformat(DAY) + timedelta(days=1)).isoformat()
+        late = {**row(1, reader=READER), "first_seen_run": f"{next_day}T00:10:00+00:00", "last_seen_run": f"{next_day}T00:10:00+00:00"}
+        self.write_pool([late], day=next_day)
+        diag = bl.record_run(None, None, run_at=f"{next_day}T00:20:00+00:00", brief_dir=self.root / "brief", pool_dir=self.root / "pool")
+        self.assertEqual(diag["stamped_previous_day"], 1)
+        card = self.cards()["1"]
+        self.assertEqual(card["reader"]["job"], READER["job"])
+        self.assertEqual((card["utility"], card["utility_basis"]), (card["reader_score"], "reader"))
 
 
 if __name__ == "__main__":

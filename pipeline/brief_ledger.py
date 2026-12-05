@@ -19,10 +19,11 @@ Rules:
    unlabelled``) and takes its reader score the first time labels reach it.
    A release card's utility comes from its tier (``release:<tier>``).
    Candidates are admitted in utility order, then first sighting.
-3. **Quotas are flood guards.** Global, per-role and opinion quotas count every
-   card. The per-source six-hour guard bounds unproven stories only: it holds
-   and counts releases, unlabelled cards and cards whose reader job is ``new``
-   or ``noise``, never a ``changed`` or ``proven`` one.
+3. **Quotas are flood guards.** The global and opinion quotas count every
+   card. The per-source six-hour guard and the role caps bound unproven
+   stories only: they hold and count releases, unlabelled cards and cards
+   whose reader job is ``new`` or ``noise``, never a ``changed`` or ``proven``
+   one.
 
 The ledger is committed by ``run_full.sh`` and bundled into ``/api/feed`` via
 ``served/brief_ledger.json`` (see scripts/build_served_data.mjs). It is not
@@ -68,8 +69,10 @@ CONFIG_PATH = ROOT / "config" / "brief.yaml"
 SCHEMA_VERSION = 1
 READER_BASIS = "reader"
 UNLABELLED = "unlabelled"
-# Reader jobs the per-source guard neither holds nor counts.
-SOURCE_QUOTA_EXEMPT_JOBS = frozenset({"changed", "proven"})
+# Reader jobs the per-source guard and the role caps neither hold nor count.
+FLOOD_EXEMPT_JOBS = frozenset({"changed", "proven"})
+# Counted per admission, so a day's total sums every run's.
+EXEMPTED_DIAG_KEYS = ("source_quota_exempted", "role_quota_exempted")
 
 # Diagnostics that describe the current pool composition. They are the useful
 # signal when nothing new was admitted (all candidates were rejected), so a
@@ -639,7 +642,7 @@ def _within_six_hours(items: Iterable[dict[str, Any]], source: str, ts: datetime
     for item in items:
         if str(item.get("source") or "") != source:
             continue
-        if bound_only and quota_job(item) in SOURCE_QUOTA_EXEMPT_JOBS:
+        if bound_only and quota_job(item) in FLOOD_EXEMPT_JOBS:
             continue
         at = parse_ts(item.get("admitted_at"))
         if at is not None and abs(at - ts) < window:
@@ -655,46 +658,48 @@ def _quota_reason(
     new_items: dict[str, dict[str, Any]],
     config: dict[str, Any],
     prior_items: list[dict[str, Any]] | None = None,
-) -> tuple[str | None, bool]:
-    """(the quota that holds the row or None, whether the source guard let it pass only because of its job)."""
+) -> tuple[str | None, list[str]]:
+    """(the quota that holds the row or None, the guards that let it pass only because of its job).
+
+    The second value names ``source_quota`` or ``role_quota`` when a changed
+    or proven row met a guard that the count-everything rule would have
+    closed.
+    """
     quotas = config.get("quotas") or {}
     source = str(row.get("source") or "")
-    all_items = list(existing.values()) + list(new_items.values()) + list(prior_items or [])
-    per_source = int(quotas.get("per_source_per_6h", 0) or 0)
-    exempted = False
-    if per_source > 0:
-        if job not in SOURCE_QUOTA_EXEMPT_JOBS:
-            if _within_six_hours(all_items, source, admitted_at, bound_only=True) >= per_source:
-                return "source_quota", False
-        else:
-            exempted = _within_six_hours(all_items, source, admitted_at, bound_only=False) >= per_source
-    return _shared_quota_reason(row, existing, new_items, config), exempted
-
-
-def _shared_quota_reason(
-    row: dict[str, Any],
-    existing: dict[str, dict[str, Any]],
-    new_items: dict[str, dict[str, Any]],
-    config: dict[str, Any],
-) -> str | None:
-    quotas = config.get("quotas") or {}
     role = str(row.get("source_role") or "default")
+    exempt = job in FLOOD_EXEMPT_JOBS
+    passed: list[str] = []
     today = list(existing.values()) + list(new_items.values())
+
+    per_source = int(quotas.get("per_source_per_6h", 0) or 0)
+    if per_source > 0:
+        all_items = today + list(prior_items or [])
+        if _within_six_hours(all_items, source, admitted_at, bound_only=not exempt) >= per_source:
+            if not exempt:
+                return "source_quota", []
+            passed.append("source_quota")
+
     if is_opinion(row):
         opinion_cap = int((config.get("opinion") or {}).get("per_day", 0) or 0)
         if opinion_cap > 0 and sum(1 for item in today if is_opinion(item)) >= opinion_cap:
-            return "opinion_quota"
-        return None
+            return "opinion_quota", []
+        return None, passed
+
     stories = [item for item in today if not is_opinion(item)]
     roles = quotas.get("roles") or {}
     role_cap = int(roles.get(role, roles.get("default", 0)) or 0)
-    role_count = sum(1 for item in stories if str(item.get("source_role") or "") == role)
-    if role_cap > 0 and role_count >= role_cap:
-        return "role_quota"
+    if role_cap > 0:
+        in_role = [item for item in stories if str(item.get("source_role") or "") == role]
+        if exempt:
+            if len(in_role) >= role_cap:
+                passed.append("role_quota")
+        elif sum(1 for item in in_role if quota_job(item) not in FLOOD_EXEMPT_JOBS) >= role_cap:
+            return "role_quota", []
     global_cap = int(quotas.get("global_per_day", 0) or 0)
     if global_cap > 0 and len(stories) >= global_cap:
-        return "global_quota"
-    return None
+        return "global_quota", []
+    return None, passed
 
 
 def _admit(
@@ -724,7 +729,7 @@ def _admit(
         "prior_story": 0,
         "stale_story": 0,
         "duplicate_url": 0,
-        "source_quota_exempted": 0,
+        **{key: 0 for key in EXEMPTED_DIAG_KEYS},
         "rejected_quota_jobs": Counter(),
     }
     # One card per story. The pool is keyed by URL, so two outlets reporting
@@ -820,7 +825,7 @@ def _admit(
             diag["stale_story"] += 1
             continue
         job = quota_job({**row, "reader": reader.get("reader")})
-        reason, exempted = _quota_reason(
+        reason, passed = _quota_reason(
             row_for_quota,
             job,
             admitted_time,
@@ -847,7 +852,8 @@ def _admit(
             continue
         new_items[sid] = item
         carded_urls.add(normalize_url(item.get("url")))
-        diag["source_quota_exempted"] += int(exempted)
+        for guard in passed:
+            diag[f"{guard}_exempted"] += 1
 
     diag["rejected_gate"] = dict(diag["rejected_gate"])
     diag["rejected_quota"] = dict(diag["rejected_quota"])
@@ -905,6 +911,10 @@ def admit_run(
         for row in pool_by_story.get(key, []):
             if _update_item(item, row, display.get(normalize_url(row.get("url")), {})):
                 updated += 1
+    # After the refresh above, so a card judged late is scored with its judge
+    # score. Before admission, so a card that just became changed or proven
+    # no longer counts against its source or role.
+    updated += stamp_reader_fields(existing, pool_rows, sightings, reader_cfg)
 
     new_items, admit_diag = _admit(
         pool_rows,
@@ -919,9 +929,30 @@ def admit_run(
         sightings=sightings,
         reader_cfg=reader_cfg,
     )
-    # After the refresh above, so a card judged late is scored with its judge score.
-    updated += stamp_reader_fields(existing, pool_rows, sightings, reader_cfg)
     return {**existing, **new_items}, new_items, admit_diag, updated
+
+
+def stamp_previous_day(
+    day: str,
+    pool_rows: dict[str, dict[str, Any]],
+    sightings: dict[str, str],
+    *,
+    brief_dir: Path | None = None,
+) -> int:
+    """Give yesterday's unlabelled cards the labels that reached the pool after midnight.
+
+    A card admitted late in the day is served for 24 hours from yesterday's
+    file, which the day's own run no longer touches. Returns cards stamped.
+    """
+    reader_cfg = load_reader_config()
+    previous = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    return edit_items(
+        previous,
+        lambda cards: stamp_reader_fields(
+            {story_id(card): card for card in cards}, pool_rows, sightings, reader_cfg
+        ),
+        brief_dir=brief_dir,
+    )
 
 
 def edit_items(
@@ -1002,6 +1033,9 @@ def record_run(
 
         existing_payload = {} if rebuild else _read(path, {})
         existing = dict(existing_payload.get("items") or {})
+        sightings = first_sightings(day, config, pool_dir=pool_dir)
+        if not rebuild:
+            diag["stamped_previous_day"] = stamp_previous_day(day, pool_rows, sightings, brief_dir=directory)
         items, new_items, admit_diag, updated = admit_run(
             pool_rows,
             existing,
@@ -1013,12 +1047,12 @@ def record_run(
             config,
             editorial.load_config(),
             display,
-            first_sightings(day, config, pool_dir=pool_dir),
+            sightings,
             admission_time_mode=admission_time_mode,
         )
         previous_diag = existing_payload.get("diagnostics") or {}
-        # Counted per admission, so the day's total sums every run's.
-        admit_diag["source_quota_exempted"] += int(previous_diag.get("source_quota_exempted") or 0)
+        for key in EXEMPTED_DIAG_KEYS:
+            admit_diag[key] += int(previous_diag.get(key) or 0)
         diag_changed = any(
             admit_diag.get(key) != previous_diag.get(key)
             for key in STABLE_DIAG_KEYS

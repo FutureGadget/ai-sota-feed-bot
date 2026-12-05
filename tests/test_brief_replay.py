@@ -104,7 +104,7 @@ class ReplayTest(unittest.TestCase):
         write_pool(self.pool, DAY, [row("https://a/1", hour=1, type="release", release_tier="minor")])
         base = self.items(self.replay(br.variant_config({})))["story:https://a/1"]["utility"]
         heavy = self.items(self.replay(br.variant_config({"release": {"minor": 1.25}}), "heavy"))
-        self.assertEqual((base, heavy["story:https://a/1"]["utility"]), (0.2, 1.25))
+        self.assertEqual((base, heavy["story:https://a/1"]["utility"]), (0.02, 1.25))
 
     def test_the_days_source_guard_exemptions_sum_every_run(self):
         def labelled(url: str, job: str, hour: int) -> dict:

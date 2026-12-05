@@ -76,12 +76,15 @@ opinion:
   min_admit_score: 0.40
   per_day: 40
 
-# A release's utility. major sits above every story's reader_score (at most
-# 1), so the Releases view leads with it.
+# A release's utility. It orders the Releases view, and places releases among
+# stories in the All view: major sits above every story's reader_score (at
+# most 1), unknown and minor sit with the noise stories (a new, far story
+# scores about 0.02). At the old 0.30 and 0.20 they outranked 47 and 26 of the
+# 71 labelled cards of 2026-12-05.
 release:
   major: 1.55
-  minor: 0.20
-  unknown: 0.30
+  minor: 0.02
+  unknown: 0.03
 
 # admit_edition_picks: an unjudged row with thin evidence is admitted when the
 # deterministic ranker gave it an edition seat. The judge cannot read
@@ -92,18 +95,24 @@ unjudged:
   admit_edition_picks: true
 
 # Admission quotas are flood guards, not per-day ceilings: a busy day admits
-# about 90-120 stories and every admitted card is served. global_per_day, the
-# role caps and opinion.per_day count every card.
+# about 90-120 stories and every admitted card is served. global_per_day and
+# opinion.per_day count every card.
 #
-# per_source_per_6h bounds how many unproven stories one source adds in any
-# six-hour window (checked symmetrically across UTC midnight). It holds and
-# counts releases, unlabelled stories and stories whose reader job is new or
-# noise. A changed or proven story is neither held nor counted. 5 because
-# hackernews_ai passes about 40 keeps a day: 3 left stories the daily recap
-# went on to pick with no card at all, and 8 filled the community role cap
-# before noon UTC. The ledger diagnostics report source_quota_exempted
-# (changed or proven stories the old count-everything rule would have held)
-# and rejected_quota_jobs (each quota's rejections by reader job).
+# per_source_per_6h and the role caps bound how many unproven stories a source
+# or a role adds: per source in any six-hour window (checked symmetrically
+# across UTC midnight), per role in the UTC day. They hold and count releases,
+# unlabelled stories and stories whose reader job is new or noise. A changed
+# or proven story is neither held nor counted by either. A replay of
+# 2026-12-03 and 12-04 with Jev labels had the role caps holding 13 and 18
+# changed or proven stories a day while they counted every card, 8 and 9 of
+# them proven Hacker News stories under the community cap.
+#
+# per_source_per_6h is 5 because hackernews_ai passes about 40 keeps a day: 3
+# left stories the daily recap went on to pick with no card at all, and 8
+# filled the community role cap before noon UTC. The ledger diagnostics report
+# source_quota_exempted and role_quota_exempted (changed or proven stories the
+# count-everything rule would have held) and rejected_quota_jobs (each quota's
+# rejections by reader job).
 quotas:
   global_per_day: 120
   per_source_per_6h: 5
