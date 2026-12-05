@@ -174,8 +174,8 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         render = _extract_js_function(self.html, "renderFeedList")
         self.assertIn("briefLayout(visible, !q && activeSection() === 'brief')", render)
         self.assertIn("frontPage: frontPage && i < overflowStart ? frontPageRole(i) : ''", render)
-        # Companions never split the five, the rail or the heading under them.
-        self.assertIn("const companionAfter = Math.min(overflowStart, FRONT_PAGE_STORIES + 3);", render)
+        # Companions never split the brief.
+        self.assertIn("const companionAfter = overflowStart;", render)
         self.assertIn("insert.after = Math.max(Number(insert.after) || 0, companionAfter);", render)
         self.assertIn("html: frontPageRuleHtml(restOfBrief)", render)
         self.assertIn("html: frontPageRailHtml()", render)

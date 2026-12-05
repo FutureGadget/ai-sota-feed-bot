@@ -170,8 +170,8 @@ the split (`FRONT_PAGE_STORIES = 5`, `FRONT_PAGE_MIN_STORIES = 4`,
 Saved, Platform/Research/Releases/News/Opinions/All, and search views never use
 the front page; they use the same rows. Feed companions that would land inside
 the brief (first-visit prompt, subscribe nudge, Editor's Desk notes) move to
-after story 8, so nothing interrupts the five, the rail or the heading under
-them. The finish line closes the Brief.
+after its last story, so nothing interrupts the 12. The finish line closes the
+Brief.
 
 ## Interaction contract
 

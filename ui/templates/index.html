@@ -4483,10 +4483,9 @@
             feedInserts.push(insert);
           }
           if (frontPage) {
-            // Nothing interrupts the front page or the heading under it:
-            // companions move a few stories into the rest of the brief, but
-            // never past a short cap-compliant prefix into the hidden pool.
-            const companionAfter = Math.min(overflowStart, FRONT_PAGE_STORIES + 3);
+            // Nothing interrupts the brief: companions follow its last
+            // story, and never land in the hidden pool below it.
+            const companionAfter = overflowStart;
             for (const insert of feedInserts) {
               insert.after = Math.max(Number(insert.after) || 0, companionAfter);
             }
