@@ -21,8 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
+sys.path.insert(0, str(ROOT / "tests"))
 
 import collect_skills as cs  # noqa: E402
+import function_tests  # noqa: E402
 
 NOW = datetime(2026, 11, 1, 12, 0, 0, tzinfo=timezone.utc)
 
@@ -806,15 +808,7 @@ def test_launch_retention_prunes_old_entries_but_outlives_the_age_window():
     assert "a/b" in payload["launches"], "pruning inside the age window would let it be flagged again"
 
 
-def load_tests(loader, tests, pattern):
-    """Run the plain-function tests under `unittest discover` (the CI runner)."""
-    suite = unittest.TestSuite()
-    suite.addTest(loader.loadTestsFromTestCase(BoardTest))
-    suite.addTest(loader.loadTestsFromTestCase(LaunchCollectTest))
-    for name, obj in sorted(globals().items()):
-        if name.startswith("test_") and callable(obj) and not isinstance(obj, type):
-            suite.addTest(unittest.FunctionTestCase(obj, description=name))
-    return suite
+load_tests = function_tests.load_tests_for(__name__)
 
 
 if __name__ == "__main__":
