@@ -8,12 +8,13 @@
 | 1 | Log item-level impressions with positions | PR #683 |
 | 2 | Turn the click-rate part of source tuning off | PR #682 |
 | 3 | Brief rank scorecard and an owner grading packet | PR #684 |
-| 4 | Run the setwise comparison against owner grades | workflow in PR #681, run it from `main` after merge |
-| 5 | Importance in the Brief, updated while a card is live | in progress, stacked on PR #684, lands with weight 0 |
-| 6 | Source prior from recap keeps | planned, after phase 5 is decided |
+| 4 | Run the setwise comparison against owner grades | measured 2026-12-05, not adopted. PR #681 reruns it through the API |
+| 5 | Importance in the Brief, updated while a card is live | measured in PR #685, not shipping as a ranking term |
+| 6 | Source prior from recap keeps | measured 2026-12-05, stopped: no signal beyond source role |
 | 6b | Reserved seat for a rarely shown source | deferred until click learning returns |
 | 7 | One ranker for the edition and the Brief | not started, gated on production cycles |
-| 8 | Show the reason for a card's rank in the UI | not started, after phase 5 |
+| 8 | Show the reason for a card's rank in the UI | not started, nothing to show yet |
+| 9 | Owner grades for the retained window | packet in PR #687, retention fix in PR #686 |
 
 Update this table and the results log at the end as each phase lands.
 
@@ -138,6 +139,54 @@ A variant that fails is recorded in the results log and does not ship. Until
 gate 1 can be read, a new term lands with weight 0, so the served order does
 not change.
 
+## What the three candidates showed (2026-12-05)
+
+All three new terms were measured the same day. None can be told apart from
+noise with the labels that exist.
+
+- **Importance (PR #685).** Of 862 Brief cards, 83% score 0, 14% score 1 from
+  the flat first-party bonus, and 3.7% have two or more publishers on their
+  event. The four variants moved 0.5 to 1.5 top-12 seats a day and top-12
+  recall from 0.308 to at most 0.319, inside the random band. The seats it
+  alone promoted were mostly first-party blog posts. The site's sources rarely
+  cover the same event, so publisher agreement has little to count here.
+- **Setwise comparison.** Four Sonnet subagents ranked the 44 groups the
+  evaluator builds from the 70 owner grades, with the evaluator's own prompt.
+  Pooled AUC is 0.531 against the judge's 0.539. A random score lands between
+  0.35 and 0.64 on these labels (12 negatives of 70), so neither number is
+  evidence. The ranker saw only a title for 42 of the 70 stories. This was not
+  the API path: PR #681 reruns it there.
+- **Source prior.** Stopped before any production code. Its pooled AUC of 0.86
+  for "the recap kept this story" came entirely from arXiv: daily bundles
+  include only `news` items, so a paper can never be kept. With research
+  removed it scores 0.530, inside the shuffle band, and the same as a prior on
+  source role alone.
+
+Two facts about the labels came out of this:
+
+- **Recap picks cannot credit a paper.** A research card in the top 12 can
+  never be a silver hit. Silver under-credits any order that shows papers.
+- **Recap picks are not independent of the judge.** The bundle shows the recap
+  agent each story's judge score. The judge's AUC against recap keeps on
+  non-research stories (0.695) is flattered by that.
+
+So the statement "the judge ranks at chance past its gate" rests on 70 grades
+that cannot detect anything short of a strong effect. It is unproven, not
+shown. Owner grades are the only independent label, and there are too few.
+
+### What follows
+
+1. **Grade.** The packet in PR #687 holds 84 stories from the retained window.
+   About 150 graded stories with a real share of grade 0 are needed before a
+   comparison means something.
+2. **Give the comparison real evidence.** Rerun setwise with the content
+   excerpt the judge reads, not the title. That needs label files that carry
+   the excerpt.
+3. **Look at the quota before the score.** 19 of 91 recap-carried stories
+   never got a card because of the per-source quota. Which stories take the
+   quota is a larger lever than how admitted cards are ordered.
+4. **Keep the Brief's score as it is.** No measured change beats it.
+
 ## Phases
 
 ### 1. Log item-level impressions
@@ -235,4 +284,7 @@ Each utility term is a reason a card can show: "covered by 6 publishers",
 |---|---|---|---|---|---|
 | 2026-12-05 | Edition top-band judge floor | Stored runs where a below-floor post was promoted | 0 of 500 | 0 of 500 | Fixed in PR #679 as a latent defect |
 | 2026-12-05 | Brief baseline against recap picks | Top-12 recall, 8 days before 2026-12-03 | random order 0.297 (0.253 to 0.341) | production 0.308 | The current order is at chance on this label. Gates tightened to require owner grades |
+| 2026-12-05 | Importance in the Brief, 4 variants | Top-12 recall, 8 days before 2026-12-03 | 0.308 | 0.308 to 0.319 | Inside the random band (0.253 to 0.341). Not shipping as a ranking term. PR #685 stays a draft |
+| 2026-12-05 | Setwise comparison, Sonnet subagents, title-level evidence | Pooled AUC on 70 owner grades | judge 0.539 | setwise 0.531 | Random band 0.35 to 0.64. Not adopted. Rerun with excerpts |
+| 2026-12-05 | Source prior, walk-forward | AUC for recap keeps, research removed | judge 0.695 | prior 0.530 | Shuffle band 0.459 to 0.542. Stopped at the predictor test |
 | 2026-12-05 | Click-rate tuning off | Sources adjusted, on the committed inputs | 32 | 3 | PR #682. `openai_blog` -0.15 to -0.02, `databricks_blog` +0.15 to none, reader-boosted badge 4 sources to 1 |
