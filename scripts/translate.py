@@ -453,11 +453,15 @@ def translate_candidates(
     report.candidates = len(items)
     version = translator.field_version("static")
 
+    def stored(path: Path) -> dict[str, Any] | None:
+        # --include-fresh asks for a new translation, so nothing is reused.
+        return None if include_fresh else _old_artifact(path)
+
     if dry_run:
         print("DRY RUN - would translate:\n")
         for it in items:
             entries = _candidate_entries(it)
-            plan = plan_page(_old_artifact(ROOT / it["artifact_path"]), entries, version)
+            plan = plan_page(stored(ROOT / it["artifact_path"]), entries, version)
             sent_chars = sum(len(entries[i][1]) for i in plan.queued)
             print(
                 f"  [{it['status']:>7}] {it['surface']:>12} / {it['id']}  "
@@ -515,7 +519,7 @@ def translate_candidates(
 
         artifact_path = ROOT / candidate["artifact_path"]
         entries = _candidate_entries(candidate)
-        plan = plan_page(_old_artifact(artifact_path), entries, version)
+        plan = plan_page(stored(artifact_path), entries, version)
         page_log = (
             f"translate_static_page locale={locale} surface={surface} id={ident} status={status} "
             f"fields={len(entries)} reused={len(plan.reused)} sent={len(plan.queued)}"
@@ -627,7 +631,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--include-fresh", action="store_true",
-        help="Re-translate already fresh artifacts",
+        help="Also translate fresh pages, and send every field instead of reusing stored translations",
     )
     parser.add_argument(
         "--dry-run", action="store_true",

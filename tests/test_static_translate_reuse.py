@@ -108,11 +108,11 @@ class ReuseRunTests(unittest.TestCase):
             stack.start()
             self.addCleanup(stack.stop)
 
-    def run_translate(self, items, client, **options) -> int:
+    def run_translate(self, items, client, *, include_fresh=False) -> int:
         with patch.object(static_translate.exporter, "build_export", return_value={"items": copy.deepcopy(items)}):
             return static_translate.translate_candidates(
-                locale=items[0]["locale"] if items else "ko", surfaces=None, target_id=None, limit=10,
-                dry_run=False, include_fresh=False, client=client, **options,
+                locale=items[0]["locale"], surfaces=None, target_id=None, limit=10,
+                dry_run=False, include_fresh=include_fresh, client=client,
             ).exit_code
 
     def artifact(self, candidate) -> dict:
@@ -204,6 +204,15 @@ class ReuseRunTests(unittest.TestCase):
 
         self.assertEqual(self.sent(client), english(page))
         self.assertEqual(self.artifact(page)[static_translate.FIELD_RECORD_KEY]["version"], 2)
+
+    def test_include_fresh_sends_every_field_again(self):
+        page = topic([entry(1), entry(2)])
+        self.first_translation(page)
+        client = EchoClient()
+
+        self.assertEqual(self.run_translate([page], client, include_fresh=True), 0)
+
+        self.assertEqual(self.sent(client), english(page))
 
     def test_an_artifact_written_before_the_record_is_translated_whole_once(self):
         page = topic([entry(1), entry(2)])
