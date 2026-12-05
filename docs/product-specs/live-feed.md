@@ -199,6 +199,112 @@ surface `summary` in `config/translation.json`).
   run, failed static recovery), cached summaries still apply, nothing new is
   bought, and the build publishes as usual.
 
+## Reader labels
+
+A Brief card can carry four labels that say what the story is to one reader,
+and a score built from them. They are a shadow ranking. The served order, the
+admission gate and the quotas do not read them. The feed API passes both
+fields through on every card, so a side-by-side page can show the reader order
+next to the served one. The served order changes only after the owner prefers
+the reader order on that page over several days
+(`docs/exec-plans/active/2026-12-05-feed-value-score.md`, phase 10).
+
+The reader is an engineer who uses AI agent tools every day (coding agents,
+agent SDKs, MCP servers, model APIs) or builds such tools.
+
+- **Card fields.** `reader` holds the labels and the rubric version, and
+  `reader_score` is a number from 0 to 1:
+
+  ```json
+  "reader": {"job": "proven", "distance": "core", "measured": 0.96, "actionable": 0.41, "rubric": "reader-v1"},
+  "reader_score": 0.5512
+  ```
+
+  A card that was not labelled has neither field.
+- **Labels.** `job` is `changed` (the item announces one specific change the
+  reader can use now), `proven` (someone ran or measured something that exists
+  and reports what happened), `new` (something not yet proven by use) or
+  `noise` (a roundup, marketing, industry narrative, an item with no detail).
+  `distance` is `core` (agents, tool use, evals, agent security and memory,
+  the model APIs and models agents run on), `adjacent` (serving, hardware,
+  training, data platforms, retrieval) or `far`. `measured` is the probability
+  that the item reports measured results from running something. `actionable`
+  is the probability that the reader would change something this week because
+  of it. The exact questions are in `config/reader_rank.yaml`.
+- **Who labels.** Jev, the quality judge. After the gate, the build asks Jev
+  these four questions for every item the gate scored, in a request of its own
+  (`pipeline/reader_labels.py`). The request holds the same title, source and
+  evidence the gate read. An item the gate left unjudged (thin evidence, no
+  key, a failed call) is not asked. A post from X is asked at any length, as
+  the gate does. Every item type gets the same four questions.
+- **The gate does not move.** The reader request is separate from the gate's
+  request. The gate's score, signals, category, cache entries and
+  `data/processed/judgments.json` are the same with the pass on or off
+  (`tests/test_reader_labels.py`, `GateUnchangedTest`).
+- **Store.** `data/processed/reader_labels.json` keeps the answers, keyed like
+  a gate judgment: item, model, rubric version, question wording and evidence
+  bucket. An item is asked once. It is asked again when its evidence moves to
+  another bucket, when the wording changes, or after 14 days.
+- **Score.**
+  `reader_score = JOB * DISTANCE * M * A * J * STALE`.
+  `JOB` is 1.0 for changed, 0.9 for proven, 0.6 for new and 0.05 for noise.
+  `DISTANCE` is 1.0 for core, 0.55 for adjacent and 0.2 for far.
+  `M` is `0.5 + 0.5 * measured`, and 1.0 for a `changed` story, because a
+  change is judged by what changed and not by measurements.
+  `A` is `0.5 + 0.5 * actionable`. `J` is `0.5 + 0.5 * judge_score`, with 0.5
+  for a card that has no judge score. The weights are in
+  `config/reader_rank.yaml` and can change without asking Jev again.
+- **Stale on arrival.** `STALE` is 1.0 while the lag is within the job's grace
+  period. After that it is `max(0.25, 0.5 ** ((lag - grace) / half_life))`.
+  The lag is the hours from `published` to the feed's first sighting of the
+  story, the same sighting the admission bound uses. Grace is 48 hours for
+  changed and noise, 96 for new and 168 for proven. The half-life is 24 hours
+  for changed and noise, 72 for new and 168 for proven. A card with no usable
+  `published` time gets 1.0. When the factor is under 1.0 the card records it
+  as `reader.stale`. The lag ends at the first sighting and not at the current
+  time, so the score is fixed when the card is stamped and the reader order
+  does not move during the day. A plain decay by publish age was rejected. In
+  the 2026-12-05 Brief, publish ages ran from 7 to 63 hours and 27 of 71 cards
+  reached the feed more than a day after publication (arXiv 36 to 46 hours
+  late, X posts up to 60). A 24-hour half-life on changed stories moved the
+  Gemini API change from 1st to 7th and Qwen4 on vLLM from 5th to 12th. That
+  penalised the day's most useful stories for the feed's own ingestion delay.
+  The grace period keeps a change from yesterday at the top and still demotes
+  a weeks-old post that arrives as if it were news.
+- **Stamped once.** The Brief ledger computes the two fields when it admits a
+  card whose pool row has labels (`brief_ledger.stamp_reader_fields`). A card
+  admitted before its labels existed gets them on a later run, the way a late
+  judgment arrives. A stamped card is never rescored.
+- **Composed order.** The reader order is built from a list at request time,
+  like the display caps, by the feed API. `lib/reader-order.js` (PR #690)
+  owns the rule and nothing in the pipeline repeats it. A tool that needs the order asks the
+  feed handler, the way `scripts/brief_order.mjs` does for the served order.
+  The rule's numbers are in `config/reader_rank.yaml` `composition`, and each
+  build publishes them as `reader_rank.composition` in
+  `data/processed/editorial.json`, next to `reader_rank.rubric`: `size` (12
+  cards in the top), `changed_seats` (3), `new_seats` (4, a soft limit for new
+  stories whose distance is core), `account_seats` (1 seat per X account),
+  `extra_new_decay` (0.7) and `extra_new_floor` (0.3) for a new story past its
+  seats, and `judge_floor` (0.6). A noise story takes no seat, and no card is
+  dropped.
+- **Failure.** The pass is fail-open. With `reader_labels.enabled: false` in
+  `config/judge.yaml`, no key, a failed request, an answer outside the label
+  words or an exhausted time budget, the item has no labels and the build is
+  what it was. Each build logs one line:
+  `reader_labels labelled=3 cached=137 failed=0 skipped=0 judged=140 store_entries=4210 seconds=1.4 reason=ok`.
+- **Cost.** The 2026-12-05 trial asked Jev about 71 cards for $0.0041, as the
+  API reported: about 1,390 input tokens and 120 output tokens a card. The
+  gate's store holds 4,870 judgments from 14 days, 335 to 630 on each of the
+  last five full days. The pass makes one request for each, so it adds 350 to
+  630 requests and 2 to 4 cents a day.
+- **Trial.** `scripts/reader_label_trial.py` asks live Jev about the
+  2026-12-05 Brief and compares the answers with the labels on record
+  (`docs/how-to/jev-quality-benchmark.md`, "Reader labels").
+- **Time.** The pass stops waiting at `reader_labels.time_budget_seconds` (120). Requests not yet started are
+  cancelled and their items stay unlabelled until the next build (`reason=time_budget`). A request already in
+  flight cannot be stopped, so `request_timeout_seconds` (20) and `request_max_retries` (1) bound what is left:
+  the worst case added to a build is under three minutes (`pipeline/budgeted_pool.py`).
+
 ## Rolling 24-hour window and stable order
 
 The default Brief covers the last 24 hours by feed arrival (`first_seen`), not

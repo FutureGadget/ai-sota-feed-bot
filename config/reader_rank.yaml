@@ -1,0 +1,158 @@
+# Reader-question ranking for the Brief (shadow).
+#
+# The quality judge (Jev) answers four questions about each item it gates,
+# from the point of view of one reader. Those answers are the item's reader
+# labels, and `reader_score` is a deterministic product of them and the judge
+# score. Nothing here changes the served order: the feed API offers a
+# composed reader order as an alternative for a side-by-side comparison.
+#
+# pipeline/reader_rank.py reads this file, pipeline/reader_labels.py asks the
+# questions, and docs/product-specs/live-feed.md ("Reader labels") is the
+# contract. config/judge.yaml `reader_labels` holds the on/off switch and the
+# request budget.
+#
+# `version` is the rubric version on every labelled card. Stored answers are
+# keyed by the question wording as well, so a wording change asks again with
+# or without a new version. Raise the version when the meaning of a label
+# changes. Weights, `score` and `composition` never ask again: the score is
+# recomputed from the stored answers.
+version: reader-v1
+
+# Opens the instructions of every question marked `names_reader`.
+reader: >-
+  The reader is an engineer who uses AI agent tools every day (coding agents,
+  agent SDKs, MCP servers, model APIs) or builds such tools.
+
+# One entry per label, in the order of the card's `reader` object. A `choice`
+# label is one of its `values` (`means` is the option the judge reads,
+# `weight` its factor in the score). A `noul` label is the judge's probability
+# of yes, from 0 to 1.
+labels:
+  job:
+    type: choice
+    names_reader: true
+    asks: >-
+      Which question does this item answer for that reader? Choose the closest
+      option. A newsletter or roundup that lists many separate items is noise.
+    values:
+      changed:
+        weight: 1.0
+        means: >-
+          The item itself announces or directly reports one specific change
+          the reader can use now: a model, API or tool launch, a new
+          capability, pricing or limits, a deprecation, a security advisory,
+          day-0 support for a new model.
+      proven:
+        weight: 0.9
+        means: >-
+          Someone ran or measured something that already exists and reports
+          what happened: production experience, an experiment, a postmortem,
+          an audit, a measured comparison, an account of how a benchmark is
+          built.
+      new:
+        weight: 0.6
+        means: >-
+          It introduces something not yet proven by use: a new tool,
+          repository, paper, method, benchmark or idea, even when it reports
+          its own evaluation.
+      noise:
+        weight: 0.05
+        means: >-
+          None of these for this reader: a newsletter or roundup of many
+          items, marketing, a partnership, industry or policy narrative,
+          opinion with no new fact, or an item with no detail.
+  distance:
+    type: choice
+    names_reader: true
+    asks: >-
+      How close is the item's subject to that reader's work? Choose the
+      closest option.
+    values:
+      core:
+        weight: 1.0
+        means: >-
+          Agents, coding agents, tool use, agent harnesses and skills, evals,
+          agent security, agent memory, the cost of running agents, the
+          correctness and security of code or work that AI agents produce, and
+          the model APIs and frontier or open models that agents run on.
+      adjacent:
+        weight: 0.55
+        means: >-
+          Inference serving and engines, GPUs and hardware, training and
+          fine-tuning, general distributed systems, data and ML platforms,
+          retrieval infrastructure.
+      far:
+        weight: 0.2
+        means: >-
+          Robotics, vision, speech, games, pure ML theory, and anything else.
+  measured:
+    type: noul
+    asks: >-
+      Does the item report measured results from actually running or using
+      something: costs, counts, benchmark figures, error rates or usage
+      figures that came from doing it, not a description of features or a
+      plan?
+  actionable:
+    type: noul
+    names_reader: true
+    asks: >-
+      Would that reader change something in their own agent setup, code or
+      model choice this week because of this item? Answer yes only when the
+      item gives a concrete thing to adopt, upgrade, switch, fix, copy or
+      stop. Answer no for background, general interest, research with no
+      usable artifact, and news about companies.
+
+# reader_score = job * distance * M * A * J * STALE
+#   job, distance  the chosen value's weight
+#   M  measured.base + measured.weight * measured, or 1 for a card that matches
+#      measured.skip_when (a change is judged by what changed, not by
+#      measurements)
+#   A  actionable.base + actionable.weight * actionable
+#   J  judge.base + judge.weight * judge_score (judge.unjudged for a card with
+#      no judge score)
+#   STALE  1 while the lag is within the job's grace period, then
+#      max(floor, 0.5 ** ((lag - grace) / half_life)). The lag is the hours
+#      from `published` to the feed's first sighting of the story, so the
+#      factor is fixed when the card is scored and does not decay through the
+#      day. A card with no usable `published` time gets 1.
+score:
+  stale:
+    floor: 0.25
+    grace_hours: {changed: 48, new: 96, proven: 168, noise: 48}
+    half_life_hours: {changed: 24, new: 72, proven: 168, noise: 24}
+  measured:
+    base: 0.5
+    weight: 0.5
+    skip_when: {job: changed}
+  actionable:
+    base: 0.5
+    weight: 0.5
+  judge:
+    base: 0.5
+    weight: 0.5
+    unjudged: 0.5
+
+# The composed reader order. lib/reader-order.js owns the rule and builds the
+# order at request time, like the display caps. These are its numbers. The
+# feed build copies this block to data/processed/editorial.json
+# (`reader_rank.composition`), where the feed API can read it, so a change
+# here reaches the API on the next build.
+#
+# size             cards in the composed top
+# changed_seats    seats that changed stories take first, by score
+# new_seats        seats that new stories with distance core take next. A soft
+#                  limit: a further one still competes with the proven
+#                  stories, at a score scaled by
+#                  (1 - extra_new_floor) * extra_new_decay ** k + extra_new_floor
+#                  for the k-th extra story
+# account_seats    seats one X account can hold
+# judge_floor      a card with a judge score under this takes no seat (an
+#                  unjudged card can). A noise story never takes one
+composition:
+  size: 12
+  changed_seats: 3
+  new_seats: 4
+  account_seats: 1
+  extra_new_decay: 0.7
+  extra_new_floor: 0.3
+  judge_floor: 0.6

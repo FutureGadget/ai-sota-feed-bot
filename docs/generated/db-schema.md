@@ -113,7 +113,20 @@ available to each function.
   `caps` (per-source caps by role), `role_totals` (cross-source totals),
   `search_quarantine` / `first_party_quarantine` (patterns + rescue keywords),
   `story_clusters.enabled`, `brief_top_band` (top-of-Brief rules for the
-  ledger-served feed), and the pipeline's editorial diagnostics.
+  ledger-served feed), `reader_rank` (from `config/reader_rank.yaml`: `rubric`, the
+  label rubric version, and `composition`, the numbers the feed API composes
+  the reader order with: `size`, `changed_seats`, `new_seats`,
+  `account_seats`, `extra_new_decay`, `extra_new_floor`, `judge_floor`; `{}`
+  when that config cannot be read), and the pipeline's editorial diagnostics.
+- `data/processed/reader_labels.json` - durable store of the judge's answers
+  to the reader questions (`pipeline/reader_labels.py`). `entries` are keyed
+  like `judgments.json` (item identity + model + rubric version + question
+  wording + evidence bucket). Each holds `labels` (`job`, `distance`,
+  `measured`, `actionable`), `rubric`, `model`, `evidence_chars`, the item's
+  `url`, `title` and `source`, and `judge_judged_at` (when it was asked).
+  Pruned to `reader_labels.store.ttl_days` (14) and `max_entries` (6000) in
+  `config/judge.yaml`, and rewritten only when a build adds or prunes an
+  entry. Not in the R2 allowlist and never read by an API.
 - `data/processed/runs/<Y>/<M>/<run_id>.json` + `runs_index.json`
   — per-run history (retention ~45d)
 - `data/quality/benchmark/` — offline Jev/decision-model benchmark:
@@ -146,7 +159,9 @@ available to each function.
   `type`, `published`, `story_key`, `story_cluster_id`), the latest judge fields
   (`judge_score`, `judge_verdict`, `judge_category`,
   `judge_category_confidence`, `judge_signals`, `judge_evidence_chars`,
-  `judge_error`, model/rubric/judged_at), `prefilter_score`, `source_tune`,
+  `judge_error`, model/rubric/judged_at), `reader` when the judge answered the
+  reader questions (`job`, `distance`, `measured`, `actionable`, `rubric`; a
+  later run without labels keeps it), `prefilter_score`, `source_tune`,
   `type` and `release_tier` (derived with the Stage C rules for items outside
   the edition), `summary` (280 chars), `excerpt` (400 chars), `echo_count`/`source_count`
   for clustered stories, `summary_1line`, `why_it_matters`, `llm_category`,
@@ -168,6 +183,12 @@ available to each function.
   published/selector/both, `title`, `url`, `source`, `judge_score`,
   `judge_category`, `summary`, `silver`). Reruns append and never change a
   grade. `runs/<deck>-<stamp>/report.{md,json}` are generated and gitignored.
+- `data/quality/reader_trial/<name>/` - committed results of a live reader
+  label trial (`scripts/reader_label_trial.py`): `round-<n>.json` (the model,
+  the rubric version, the usage totals the API reported and the labels per
+  reference card) and `report.{md,json}` (label distributions, the distance
+  of labels and scores from the reference, stability across rounds). No raw
+  API response is stored. Offline only.
 
 - `data/brief/<YYYY-MM-DD>.json` - the served Brief admission ledger, written
   by `pipeline/brief_ledger.py` after every feed build. Top level:
@@ -181,7 +202,14 @@ available to each function.
   judge fields, the admission fields (`admitted_at`, `first_seen`, `last_seen`,
   `seen_count`, `utility`, `utility_basis`, `freshness_at_admission`,
   `admission_rank`, `score_at_first_seen`, `rank_at_first_seen`), and
-  `release_tier` for releases. `admitted_at` is the run timestamp of the build
+  `release_tier` for releases. A card whose pool row has reader labels also
+  carries `reader` (`job`: changed, proven, new or noise; `distance`: core,
+  adjacent or far; `measured` and `actionable`: probabilities from 0 to 1;
+  `rubric`; and `stale`, the stale-on-arrival factor, only when it is under 1)
+  and `reader_score` (0 to 1). Both are stamped once, at admission or on the
+  first later run that finds labels, and neither affects admission or the
+  served order (`docs/product-specs/live-feed.md`, "Reader labels"). A card
+  that was not labelled has neither. `admitted_at` is the run timestamp of the build
   that admitted the story; a backfilled ledger reconstructs it from the pool
   `first_seen`. The writer never removes an item, skips a story already
   admitted within the previous 24h (including the previous two day files), and
@@ -218,6 +246,10 @@ accumulated ranked pool (calendar ranges):
   The API sorts the served window by these, not by the latest run, so a
   refresh cannot reshuffle an already-visible story. The card's ranked-because
   line displays `score_at_first_seen` for the same reason.
+- `items[].reader` / `items[].reader_score` - the Brief ledger card's reader
+  labels and score, passed through unchanged on the ledger-served window
+  (`tests/test_feed_reader_fields.mjs`). Absent on a card that was not
+  labelled. They do not affect the order of `items`.
 - `items[].also_covered` - up to 4 cross-source coverage entries
   `{source, url, title<=160}` per item, deduped by (source, normalized URL
   sans query/trailing slash), same-source and self-referencing entries

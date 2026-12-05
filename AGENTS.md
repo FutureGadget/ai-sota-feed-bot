@@ -20,6 +20,8 @@ pipeline/source_alerts.py              -> degradation alert artifacts/logs; emai
 pipeline/build_digest.py               -> data/processed/latest.json + data/digest/*.md
    raw -> editorial pre-ranking -> Jev gate/category -> ranking -> edition
    (pipeline/judge.py + pipeline/editorial_judge.py; incremental no-delta skip)
+   after the gate, pipeline/reader_labels.py asks Jev the reader questions
+   (shadow ranking labels; own request and store; fail-open)
    then pipeline/summaries.py: Haiku summary_1line + brief per edition + ledger card
    (cache data/processed/summaries.json; shared USD ledger; fail-open)
 pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission ledger)
@@ -175,6 +177,19 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     the Stage A candidate pool (items below `content_fetch.min_evidence_chars`
     stay `unjudged` and fail open), writes `data/processed/classified.json`
     and the local `data/quality/classified/<date>.json`
+  - `reader_labels.py` - reader pass after the gate: asks Jev the four reader
+    questions (`config/reader_rank.yaml`) for every item the gate scored, in a
+    request of its own with its own store (`data/processed/reader_labels.json`),
+    and attaches `reader` to the item. Fail-open, one `reader_labels ...` log
+    line per build, switch `reader_labels.enabled` in `config/judge.yaml`. The
+    gate's scores, cache keys and store are the same with it on or off
+  - `reader_rank.py` - pure functions for the shadow reader ranking of the
+    Brief: label validation, the judge questions built from the config,
+    `reader_score` (label weights, judge term, stale-on-arrival factor) and
+    the card fields. It does not compose the order: the feed API does, from
+    the numbers `shared_config` publishes as `reader_rank` in
+    `data/processed/editorial.json`. Spec:
+    `docs/product-specs/live-feed.md`, "Reader labels"
   - `deck_quality.py` - joins the committed judge artifacts into the five
     editor-deck input bundles, attaches verdict/category/score, filters known
     drops, and supplies judge category hints. `deck_admits` is the one place
@@ -217,7 +232,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     judged pool, applies the `config/brief.yaml` gate and quotas, and appends
     one card per admitted story to `data/brief/<UTC date>.json`. The default
     24h feed reads this ledger; calendar ranges still read the run pool. Also
-    a CLI: `backfill --days N`, `prune`, `show`.
+    a CLI: `backfill --days N`, `prune`, `show`. `stamp_reader_fields` gives a
+    card its `reader` labels and `reader_score` once, from its pool row; they
+    never affect admission or the served order.
   - `enrich.py`, `content_fetch.py` — mechanical enrichment, page excerpts
     (`build_content_map` is called from the collector for `fetch_content`
     sources; the excerpt feeds keyword gates only, never display).
@@ -521,6 +538,13 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     feed-quality-v3 rubric, `rubrics.opinion` (opinion-quality-v1, the X-post
     question with a filler gate), evidence floor (300 chars, releases
     exempt), thresholds, cache, and context budget
+  - `reader_rank.yaml` - shadow reader ranking of the Brief: the reader
+    sentence, the four judge questions (`job`, `distance`, `measured`,
+    `actionable`) with label weights, the score terms and the stale-on-arrival
+    grace and half-life per job, and `composition`, the numbers the feed API
+    composes the reader order with (size, seats, judge floor).
+    `config/judge.yaml` `reader_labels` holds the switch, the request budget
+    and the store path
   - `skills.yaml` - Skill Radar discovery channels (momentum star bands, topics,
     family sweep stopwords), the capability taxonomy with per-capability audience
     weights (the lens gate), lane weights/caps, fork-ratio cap, and hysteresis
@@ -540,6 +564,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `git_commit_runtime.sh` (data-only commits),
   `git_commit_code.sh` (code/docs commits), `deck_replay.py` (deck selector
   replay against published recaps, label packets, labeled metrics),
+  `reader_label_trial.py` (asks live Jev the reader questions for the
+  2026-12-05 reference Brief and compares the answers with the labels on
+  record; runbook `docs/how-to/jev-quality-benchmark.md`, "Reader labels"),
   `setwise_eval.py` (Claude ranks groups of owner-graded stories; Bradley-Terry
   AUC next to Jev's on the same grades; runbook
   `docs/how-to/deck-selector-benchmark.md`),
@@ -635,16 +662,20 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   sources read the last 3 days of files
 - `data/brief/<YYYY-MM-DD>.json` - the served Brief admission ledger (UTC
   day): `items` keyed by story id, with display/judge fields, `admitted_at`,
-  `first_seen`, `last_seen`, `utility`, and `also_covered`. Append-only within
-  the day; 3-day retention. The default 24h `/api/feed` window reads it; the
+  `first_seen`, `last_seen`, `utility`, and `also_covered`, plus `reader`
+  (four labels and the rubric version) and `reader_score` on a card the judge
+  labelled (shadow ranking, read by nothing that orders the feed). Append-only
+  within the day; 3-day retention. The default 24h `/api/feed` window reads it; the
   editor-deck selector joins it as `in_brief`. Written by
   `pipeline/brief_ledger.py`, committed by `run_full.sh`, and served by the
   feed function.
 - `data/processed/` — `latest.json` (the feed), `classified.json` (compact
   judge verdicts/categories for the editor decks), `judgments.json` (durable
   judge store keyed by identity + rubric + evidence bucket, pruned to 14 days /
-  6000 entries), `editorial.json` (roles/caps
-  and quarantine patterns shared with the APIs), `runs/`, `runs_index.json`.
+  6000 entries), `reader_labels.json` (the judge's answers to the reader
+  questions, keyed and pruned the same way; offline, not in R2),
+  `editorial.json` (roles/caps, quarantine patterns and the `reader_rank`
+  composition numbers shared with the APIs), `runs/`, `runs_index.json`.
   `pipeline/deck_quality.py` joins `classified.json` + `judgments.json` onto
   the five editor-deck input bundles (daily, weekly, playbook, wiki,
   foundations), attaches the judge fields, filters known drops, and uses
@@ -660,7 +691,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   committed); `data/quality/pool/<run-date>.json` is the committed per-day
   judged pool with edition membership (14-day retention) for deck selection;
   `data/quality/deck_benchmark/labels/` holds committed owner grades for the
-  deck selector benchmark (`runs/` reports are gitignored).
+  deck selector benchmark (`runs/` reports are gitignored);
+  `data/quality/reader_trial/<name>/` holds committed results of a live
+  reader-label trial (labels per card and a report, no raw API response).
   Offline only; not in the R2 allowlist and never read by an API
 - `data/digest/<date>.md` — daily digest markdown
 - `data/stories/<YYYY-MM>.json` + `index.json` — durable story store

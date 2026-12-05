@@ -37,8 +37,10 @@ from typing import Any, Iterable
 import yaml
 
 try:
+    import reader_rank
     from sources_config import load_sources
 except ImportError:  # imported as pipeline.<module>
+    from pipeline import reader_rank
     from pipeline.sources_config import load_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -909,6 +911,14 @@ def apply_pre_ranking(
     return final, diag
 
 
+def reader_rank_rules() -> dict[str, Any]:
+    """The reader order's composition rules for the feed API, {} when the config cannot be read."""
+    try:
+        return reader_rank.shared_config(reader_rank.load_config())
+    except Exception:
+        return {}
+
+
 def write_editorial_artifact(diag: dict[str, Any] | None = None, cfg: dict[str, Any] | None = None) -> Path:
     """Write the role/cap map the feed API reads.
 
@@ -939,6 +949,7 @@ def write_editorial_artifact(diag: dict[str, Any] | None = None, cfg: dict[str, 
         },
         "brief_top_band": cfg.get("brief_top_band", {}) or {},
         "source_decay": cfg.get("source_decay", {}) or {},
+        "reader_rank": reader_rank_rules(),
         "diagnostics": diag or {},
     }
     EDITORIAL_ARTIFACT.parent.mkdir(parents=True, exist_ok=True)

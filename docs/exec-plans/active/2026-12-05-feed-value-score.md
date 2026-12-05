@@ -16,6 +16,7 @@
 | 7 | One ranker for the edition and the Brief | not started, gated on production cycles |
 | 8 | Show the reason for a card's rank in the UI | not started, nothing to show yet |
 | 9 | Labels the owner can give | open. A graded packet was tried and withdrawn (PR #687, reverted in #689). Retention for labeled days merged in PR #686 |
+| 10 | Reader-question ranking in shadow | pipeline half in review (PR #691): Jev labels and `reader_score` on Brief cards, served order unchanged. The alternative order in the feed API and the side-by-side page are a second PR |
 
 Update this table and the results log at the end as each phase lands.
 
@@ -285,6 +286,41 @@ Each utility term is a reason a card can show: "covered by 6 publishers",
 "first-party launch", "new source". This follows phase 5 and belongs with
 `docs/exec-plans/active/2026-12-04-ui-simplification.md`.
 
+### 10. Reader-question ranking in shadow
+
+Phases 4 to 6 added terms to the Brief's utility and none could be told from
+noise. This phase starts from the reader instead. The owner asked for a
+ranking from the point of view of an engineer who uses AI agent tools every
+day or builds them, was shown that day's live Brief ordered that way next to
+the served order, and approved the same-day side-by-side on 2026-12-05.
+
+- **Labels.** The quality judge answers four questions about every item it
+  gates: `job` (changed, proven, new, noise), `distance` (core, adjacent,
+  far), `measured` and `actionable` (probabilities). The labels were first
+  planned as a Sonnet call per card. The owner asked for Jev instead, which
+  already reads every candidate and costs about $0.00006 a card.
+- **Score.** `reader_score` is a product of the label weights, the judge
+  score and a stale-on-arrival factor. It is deterministic and its weights are
+  in `config/reader_rank.yaml`.
+- **Order.** The feed API composes the top 12 from the scores
+  (`lib/reader-order.js`): up to 3 changed stories, then new stories close to
+  the reader's work (4 seats, a soft limit), then proven stories, then any
+  eligible card. One X account holds one seat. A noise story or one with a
+  judge score under 0.6 cannot take a seat. Nothing is dropped. The numbers
+  are in `config/reader_rank.yaml` `composition`.
+- **Shadow.** The pipeline writes the labels and the score on every Brief
+  card. The feed API offers the reader order as an alternative and a page
+  shows both orders side by side. The served order, admission, the gates and
+  the quotas do not change.
+- **What decides.** The side-by-side is the label the owner gives while
+  reading, the one "What follows" item 1 asks for. The served order changes
+  only after the owner prefers the reader order on that page over several
+  days. One day's agreement with the owner's own top 12 is why the phase
+  exists. It is not the ship gate.
+
+Contract: `docs/product-specs/live-feed.md`, "Reader labels". Trial script and
+numbers: `docs/how-to/jev-quality-benchmark.md`, "Reader labels".
+
 ## Risks
 
 - **Circular labels.** Recap picks from 2026-12-03 on were chosen from
@@ -312,3 +348,6 @@ Each utility term is a reason a card can show: "covered by 6 publishers",
 | 2026-12-05 | Setwise comparison, Sonnet subagents, title-level evidence | Pooled AUC on 70 owner grades | judge 0.539 | setwise 0.531 | Random band 0.35 to 0.64. Not adopted. Rerun with excerpts |
 | 2026-12-05 | Source prior, walk-forward | AUC for recap keeps, research removed | judge 0.695 | prior 0.530 | Shuffle band 0.459 to 0.542. Stopped at the predictor test |
 | 2026-12-05 | Click-rate tuning off | Sources adjusted, on the committed inputs | 32 | 3 | PR #682. `openai_blog` -0.15 to -0.02, `databricks_blog` +0.15 to none, reader-boosted badge 4 sources to 1 |
+| 2026-12-05 | Reader-question order, Sonnet labels from title and one-line summary | Top-12 stories shared with the owner's own 12, one day, 71 cards | served order 4 | Sonnet 8, Haiku 6 | Approved by the owner as a same-day side-by-side. All six served stories the owner would drop score under 0.17. Haiku and Sonnet agree on job for 62 of 71 cards and on all four labels for 21. Two Haiku runs agree on job for 64 |
+| 2026-12-05 | Reader labels from live Jev, four choice questions | Same measure. Stories the owner would drop that reach the top 12, of 6 | served order 4 shared | 7 shared and 3 dropped present on 59 answered cards. A second run with the X posts answered: 8 shared and 2 present, then 7 and 2 after one rewording | Not used. Jev flattens `use` (apply for 49 of 59, 61 of 71 in the second run) and `evidence` (numbers for 35 of 59) when they are choices |
+| 2026-12-05 | Reader labels from live Jev, production set: job and distance as choices, measured and actionable as yes or no | Same measures | served order 4 shared | 8 shared, 0 of 6 present, under the trial's composition rule (3 changed, 3 new, then proven) | Shipping in shadow. Two runs: job identical for 71 of 71, distance for 69, probabilities within 0.07, same 12 stories. A rerun through the production request gave 8 and 0 in both of its rounds under the same rule. $0.0041 for 71 cards. `actionable` is compressed (10th to 90th percentile 0.14 to 0.63) |

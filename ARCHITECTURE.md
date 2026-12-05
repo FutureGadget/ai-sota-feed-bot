@@ -11,7 +11,11 @@ Sources (RSS/sitemap/arXiv/GitHub releases)
       editorial policy -> Jev gate/category -> ranking via pipeline/ranking.py,
       incremental no-delta skip; then pipeline/summaries.py writes a Haiku
       one-sentence summary_1line for each edition and Brief ledger card,
-      cached in data/processed/summaries.json)
+      cached in data/processed/summaries.json; after the gate,
+      pipeline/reader_labels.py asks Jev the reader questions for the gated
+      items, answers stored in data/processed/reader_labels.json, and the
+      Brief ledger stamps reader + reader_score on its cards: a shadow
+      ranking that the served order does not read)
    -> data/processed/latest.json       (the feed)
    -> data/processed/classified.json   (judge verdicts/categories; joined into the editor-deck input bundles by pipeline/deck_quality.py)
    -> data/quality/pool/<date>.json    (whole post-judge Stage A pool per UTC day with edition membership;

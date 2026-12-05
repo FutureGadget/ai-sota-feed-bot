@@ -124,6 +124,27 @@ judgment_store:
   ttl_days: 14
   max_entries: 6000
 
+# Reader labels (shadow ranking of the Brief). After the gate, the same model
+# answers the reader questions in config/reader_rank.yaml for every item the
+# gate scored, one request per item, separate from the gate's request. The
+# answers are kept in their own store, keyed like the judgments above, so an
+# item is asked once. Fail-open: a failed or skipped request leaves the item
+# without labels and changes nothing else. `enabled: false` turns the pass
+# off; cards already labelled keep their labels.
+reader_labels:
+  enabled: true
+  max_workers: 12
+  # The pass stops waiting at the budget. A request already in flight ends on
+  # its own, so the worst case added to a build is the budget plus one
+  # request: 120 + 20 * (1 + 1 retry) + backoff, under three minutes.
+  time_budget_seconds: 120
+  request_timeout_seconds: 20
+  request_max_retries: 1
+  store:
+    path: data/processed/reader_labels.json
+    ttl_days: 14
+    max_entries: 6000
+
 version: feed-quality-v3
 question_id: is_substantive_platform_content
 type: noul

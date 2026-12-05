@@ -81,6 +81,13 @@ Jev gate + category (pipeline/editorial_judge.py, config/judge.yaml)
     unjudged and the deterministic ranking continues
   - writes data/processed/classified.json (compact, committed) and
     data/quality/classified/<date>.json (full local pool)
+  - reader labels (`pipeline/reader_labels.py`, shadow): the same judge step
+    then asks Jev four reader questions (`config/reader_rank.yaml`) for every
+    item the gate scored, in a separate request with its own store
+    (`data/processed/reader_labels.json`). The answers ride on the item as
+    `reader`. Stage C, the merge and the top band do not read them. The Brief
+    ledger turns them into `reader_score` on its cards
+    (`docs/product-specs/live-feed.md`, "Reader labels")
   - `run_ranking(pool_sink=...)` hands the post-judge pool to the caller;
     after the run snapshot, `pipeline/judged_pool.py` merges it with the
     edition into data/quality/pool/<run-date>.json (committed, 14 days,
