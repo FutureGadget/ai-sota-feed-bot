@@ -776,9 +776,11 @@ Lab protocol and results, nested under Playbook) ·
 `/models` (Model Release Radar: price/capability/community signal per model) ·
 `/skills` / `/skills/<family>` (Skill Radar: agent skills ranked by momentum
 and adoption, static, no API) ·
-`/voices` · `/updates` · `/s?u=<url>` share redirect ·
+`/voices` · `/updates` · `/reader-order` (unlinked, noindex: the Brief as served
+next to the engineer's order, for the owner's daily check) · `/s?u=<url>` share redirect ·
 `/rss.xml` · `/sitemap.xml` · `/llms.txt` ·
-APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
+APIs: `/api/feed` (`order=reader` on the Brief lens returns the engineer's
+order, `lib/reader-order.js`; spec `docs/product-specs/reader-order.md`), `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
 `/api/storylines`, `/api/topics`, `/api/foundations`, `/api/playbook`
 (`?lab=latest|list|<slug>` for the Skill Lab pilot),
 `/api/models`, `/api/client-config`, `/api/updates`
