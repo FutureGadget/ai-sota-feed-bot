@@ -913,7 +913,7 @@ APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
   from runtime-data commits (`scripts/git_commit_code.sh` vs
   `scripts/git_commit_runtime.sh`; see `docs/status/git-hygiene.md`).
 
-## Product Positioning (decided 2026-06-13; audience widened 2026-06-21)
+## Product Positioning (decided 2026-06-13; audience widened 2026-06-21; pitch changed 2026-12-06)
 The target audience is **engineers who build and operate AI systems** —
 **AI platform engineers and agent builders/engineers**. These overlap heavily
 (the person standing up RAG, tool-calling, evals, and inference infra is usually
@@ -933,8 +933,9 @@ We deliberately do NOT compete with SNS/X (freshness), Google News (algorithmic
 personalization), or HN/GeekNews (community). The position is built on the jobs
 those products are structurally bad at:
 
-1. **Finishable** — a ranked, deduped daily brief that *ends* ("read 12 items,
-   you're caught up"), vs. infinite engagement-optimized feeds.
+1. **Stack changes, not news** - tell an engineer what changed in their agent
+   stack (models, prices, breaking releases, tooling, research worth applying)
+   so they can decide what to act on, vs. feeds that rank whatever is new.
 2. **Transparent / anti-hype** — one shared deterministic ranking for everyone,
    🫧 hype flagging, source reliability tracking, and visible reader-tuning
    (Reader-boosted badges). Explicitly not a personalized filter bubble; pinned
@@ -944,12 +945,19 @@ those products are structurally bad at:
    continuity layer is the structural moat: timelines and community threads
    forget; we don't.
 
-Tagline shape: "The finishable AI feed for platform & agent engineers —
-10 minutes a day, with memory."
+Tagline shape: "What changed in your agent stack - models, prices, breaking
+releases."
+
+"Finishable" (a brief that ends, 10 minutes a day) was the first pillar until
+2026-12-06 and is retired as a selling point: keep it out of reader-facing copy.
+The 12-story Brief and its end-of-list markers are unchanged behavior.
+
+English and Korean readers are promoted to together (2026-12-06). A pitch copy
+change ships to every language in `config/ui/` and `config/email/` at once.
 
 Implications for any change in this repo:
 - Site copy, source selection, and ranking tuning (`config/profile.yaml`)
-  optimize for the platform-/agent-engineer lens and the catch-up job — never
+  optimize for the platform-/agent-engineer lens and the what-changed job — never
   for breadth, engagement, or generic AI news. Niche drift erases the advantage.
 - The audience widening is **copy-only for now** (2026-06-21): no ranking or
   source re-tune was made. Adding agent-engineering sources/keywords is a

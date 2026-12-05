@@ -556,7 +556,7 @@
       ["more", tr("nav.group.more", "More"), ["/voices", "/subscribe"]],
     ];
     const descriptions = {
-      "/": tr("nav.desc.home", "Ranked stories, finite reading"),
+      "/": tr("nav.desc.home", "Ranked changes to your agent stack"),
       "/daily": tr("nav.desc.daily", "What changed today"),
       "/weekly": tr("nav.desc.weekly", "What you missed this week"),
       "/community": tr("nav.desc.community", "The recaps, retold as threads by the agent"),

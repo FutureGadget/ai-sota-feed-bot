@@ -153,8 +153,8 @@ export async function GET(request) {
     if (!targetUrl) {
       return new Response(
         sharePage({
-          title: `${SITE_NAME} — AI news feed for platform and agent engineers`,
-          description: 'A low-hype AI news feed: model releases, research, and tooling — ranked for what changed and why it matters.',
+          title: `${SITE_NAME} - what changed in your AI agent stack`,
+          description: 'What changed in your agent stack: new models, price changes, breaking releases, agent tooling and research. Low hype, ranked for platform and agent engineers.',
           canonical: `${SITE_BASE_URL}/`,
           redirect: '/?utm_source=share&utm_medium=social',
         }),
@@ -183,7 +183,7 @@ export async function GET(request) {
       // Aged out of feed retention: generic card, still land on our feed.
       return new Response(
         sharePage({
-          title: `${SITE_NAME} — AI news feed for platform and agent engineers`,
+          title: `${SITE_NAME} - what changed in your AI agent stack`,
           description: 'This story is no longer in the live feed, but the latest AI news is one tap away.',
           canonical,
           redirect,
