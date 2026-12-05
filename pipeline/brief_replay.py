@@ -124,7 +124,7 @@ def replay_day(
     for stamp in stamps:
         at = brief_ledger.parse_ts(stamp)
         seen = {key: row for key, row in rows.items() if first_seen[key] is not None and first_seen[key] <= at}
-        items, _, diag, _ = brief_ledger.admit_run(
+        items, _, diag, _, _ = brief_ledger.admit_run(
             seen, items, prior_ledgers, stamp, config, editorial_cfg, display, sightings
         )
     return {

@@ -98,10 +98,22 @@ unjudged:
 #         - corporate_marketing * signals.corporate_marketing
 #         + freshness * freshness_at_admission
 #         + must_cover * [release_tier == major]
+#         + importance * importance.score      (the only part that moves)
 #
 # Freshness is evaluated at admission and then frozen: a story that was fresh
 # when admitted keeps its seat even as the live score decays. That is the
 # difference between admission and presentation.
+#
+# Every part but importance is frozen at admission and kept on the card as
+# score_at_first_seen. Admission order and the quotas read that frozen sum.
+# On each run, for a card still inside its 24 hours:
+#   utility = max(utility, score_at_first_seen + importance * importance.score)
+# so a card moves up as its event gains publishers or Hacker News points, and
+# never down. importance.score is 0 to about 9 (config/importance.yaml).
+#
+# importance is 0: the term is written to every card and does not change the
+# order. Owner grades on a packet choose the weight
+# (docs/exec-plans/active/2026-12-05-feed-value-score.md, phase 5).
 weights:
   judge_keep: 1.0
   platform_relevant: 0.3
@@ -111,6 +123,14 @@ weights:
   corporate_marketing: 0.3
   freshness: 0.2
   must_cover: 1.0
+  importance: 0
+
+# The importance packet (pipeline/deck_importance.py brief_index) is rebuilt on
+# every ledger run and stored on each served card as `importance`. If the index
+# fails, the run admits and orders as it would without it and build_digest
+# logs `brief_importance status=error`. enabled: false skips the index.
+importance:
+  enabled: true
 
 freshness:
   half_life_hours: 36

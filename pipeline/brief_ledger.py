@@ -10,7 +10,8 @@ Two rules make the served Brief stable:
 
 1. **Admission is once per story.** A story is admitted on the UTC day it first
    appears in the pool. Later builds can add new stories and update coverage,
-   but they never remove or re-rank an admitted one.
+   but they never remove an admitted one or move it down. ``promote`` can move
+   a card up while it is served, as its event gains importance.
 2. **Caps are flood guards, not a per-day ceiling.** Global, per-role and
    per-source quotas decide admission; the API's display caps only order the
    top of the admitted pool and fold the rest.
@@ -26,6 +27,7 @@ import argparse
 import json
 import os
 import tempfile
+import time as clock
 from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
@@ -34,6 +36,7 @@ from typing import Any, Callable, Iterable
 import yaml
 
 try:
+    import deck_importance
     import deck_select
     import editorial
     import judged_pool
@@ -41,9 +44,17 @@ try:
     from content_fetch import strip_leading_code
     from sources_config import OPINION_TYPE, is_opinion
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"deck_select", "editorial", "judged_pool", "story_store", "content_fetch", "sources_config"}:
+    if exc.name not in {
+        "deck_importance",
+        "deck_select",
+        "editorial",
+        "judged_pool",
+        "story_store",
+        "content_fetch",
+        "sources_config",
+    }:
         raise
-    from pipeline import deck_select, editorial, judged_pool, story_store
+    from pipeline import deck_importance, deck_select, editorial, judged_pool, story_store
     from pipeline.content_fetch import strip_leading_code
     from pipeline.sources_config import OPINION_TYPE, is_opinion
 
@@ -54,6 +65,11 @@ RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 CONFIG_PATH = ROOT / "config" / "brief.yaml"
 SCHEMA_VERSION = 1
+# How long the feed serves a card after its admission (the home page's window).
+WINDOW_HOURS = 24
+IMPORTANCE_BASIS = "+importance:"
+
+ImportanceOf = Callable[[dict[str, Any]], "dict[str, Any] | None"]
 
 # Diagnostics that describe the current pool composition. They are the useful
 # signal when nothing new was admitted (all candidates were rejected), so a
@@ -767,6 +783,80 @@ def _admit(
     return new_items, diag
 
 
+def importance_lookup(
+    run_at: str,
+    config: dict[str, Any],
+    *,
+    root: Path | None = None,
+    as_of: datetime | None = None,
+    hn_latest: bool = False,
+) -> tuple[ImportanceOf | None, dict[str, Any]]:
+    """The importance packet of any card at one run, and how the build went.
+
+    The lookup is None when ``importance.enabled`` is off or the index could
+    not be built whole. The run then admits and orders exactly as it would
+    without importance. Never raises.
+    """
+    if not (config.get("importance") or {}).get("enabled", False):
+        return None, {"status": "off"}
+    started = clock.perf_counter()
+    lookup: ImportanceOf | None = None
+    try:
+        at = parse_ts(run_at)
+        if at is None:
+            raise ValueError(f"run time {run_at!r}")
+        index = deck_importance.brief_index(at, root=root or ROOT, as_of=as_of, hn_latest=hn_latest)
+        errors = index.diagnostics.get("errors") or []
+        if errors:
+            raise RuntimeError("; ".join(errors))
+        lookup = lambda card: deck_importance.brief_packet(index, card)  # noqa: E731
+        diag: dict[str, Any] = {"status": "ok", "events": index.diagnostics.get("events", 0)}
+    except Exception as exc:
+        diag = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
+    diag["seconds"] = round(clock.perf_counter() - started, 2)
+    return lookup, diag
+
+
+def promote(
+    cards: Iterable[dict[str, Any]],
+    run_at: str,
+    config: dict[str, Any],
+    importance_of: ImportanceOf,
+) -> tuple[int, int]:
+    """Refresh the importance of every card still served and raise its utility.
+
+    ``utility = max(utility, score_at_first_seen + weights.importance * score)``:
+    the parts frozen at admission plus the importance of the card's event now.
+    A card moves up between runs and never down, and a card past its window is
+    left as it is. Returns (cards changed, cards whose utility rose).
+    """
+    at = parse_ts(run_at)
+    weight = float((config.get("weights") or {}).get("importance", 0.0) or 0.0)
+    window = timedelta(hours=WINDOW_HOURS)
+    changed = raised = 0
+    for card in cards:
+        admitted = parse_ts(card.get("admitted_at"))
+        if at is None or admitted is None or not timedelta(0) <= at - admitted < window:
+            continue
+        packet = importance_of(card)
+        if not packet:
+            continue
+        dirty = card.get("importance") != packet
+        card["importance"] = packet
+        frozen = card.get("score_at_first_seen", card.get("utility"))
+        if frozen is not None:
+            part = round(weight * float(packet.get("score") or 0.0), 4)
+            target = round(float(frozen) + part, 4)
+            if target > float(card.get("utility") or 0.0):
+                card["utility"] = target
+                basis = str(card.get("utility_basis") or "").split(IMPORTANCE_BASIS)[0]
+                card["utility_basis"] = f"{basis}{IMPORTANCE_BASIS}{part:g}"
+                raised += 1
+                dirty = True
+        changed += dirty
+    return changed, raised
+
+
 def prior_ledger_days(day: str, config: dict[str, Any]) -> list[str]:
     """The earlier days whose ledgers guard ``day`` against a second card, newest first."""
     lookback = max(2, int(config.get("retention_days", 3) or 3))
@@ -785,14 +875,21 @@ def admit_run(
     sightings: dict[str, str],
     *,
     admission_time_mode: str = "run",
-) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, Any], int]:
+    importance_of: ImportanceOf | None = None,
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, Any], int, dict[str, Any]]:
     """One build's ledger step, with no file access.
 
     Refreshes the day's admitted cards (``existing``, in place) from the pool,
     then admits new stories. ``prior_ledgers`` holds the ``items`` of the
-    ``prior_ledger_days`` ledgers. ``record_run`` wraps this with the file
-    reads and the write; an offline replay calls it once per run of a day.
-    Returns (all cards, cards admitted now, admission diagnostics, refreshed count).
+    ``prior_ledger_days`` ledgers. With ``importance_of`` it then promotes
+    every card still served, the day's and the earlier ledgers' (in place).
+    ``record_run`` wraps this with the file reads and the writes; an offline
+    replay calls it once per run of a day.
+
+    Returns (all cards, cards admitted now, admission diagnostics, refreshed
+    count, promotion counts). The promotion counts are ``today`` and ``prior``
+    (cards changed, the latter one number per earlier ledger) and ``raised``
+    (utilities that rose).
     """
     prior_stories: dict[str, str] = {}
     prior_items: list[dict[str, Any]] = []
@@ -827,7 +924,16 @@ def admit_run(
         admission_time_mode=admission_time_mode,
         sightings=sightings,
     )
-    return {**existing, **new_items}, new_items, admit_diag, updated
+    items = {**existing, **new_items}
+    promoted: dict[str, Any] = {"today": 0, "prior": [0] * len(prior_ledgers), "raised": 0}
+    if importance_of is not None:
+        counts = [promote(ledger.values(), run_at, config, importance_of) for ledger in (items, *prior_ledgers)]
+        promoted = {
+            "today": counts[0][0],
+            "prior": [changed for changed, _ in counts[1:]],
+            "raised": sum(raised for _, raised in counts),
+        }
+    return items, new_items, admit_diag, updated, promoted
 
 
 def edit_items(
@@ -863,10 +969,12 @@ def record_run(
     config_path: Path | None = None,
     rebuild: bool = False,
     admission_time_mode: str = "run",
+    importance_root: Path | None = None,
 ) -> dict[str, Any]:
     """Append this build's candidates to the day's Brief ledger.
 
     Never raises; the feed build must not fail on ledger bookkeeping.
+    ``importance_root`` is the repository root the importance index reads.
     """
     diag: dict[str, Any] = {"written": False}
     try:
@@ -908,26 +1016,36 @@ def record_run(
 
         existing_payload = {} if rebuild else _read(path, {})
         existing = dict(existing_payload.get("items") or {})
-        items, new_items, admit_diag, updated = admit_run(
+        prior_days = prior_ledger_days(day, config)
+        prior_payloads = [_read(directory / f"{prior_day}.json", {}) for prior_day in prior_days]
+        importance_of, importance_diag = importance_lookup(stamp, config, root=importance_root)
+        items, new_items, admit_diag, updated, promoted = admit_run(
             pool_rows,
             existing,
-            [
-                _read(directory / f"{prior_day}.json", {}).get("items") or {}
-                for prior_day in prior_ledger_days(day, config)
-            ],
+            [payload.get("items") or {} for payload in prior_payloads],
             stamp,
             config,
             editorial.load_config(),
             display,
             first_sightings(day, config, pool_dir=pool_dir),
             admission_time_mode=admission_time_mode,
+            importance_of=importance_of,
         )
+        # A card admitted late yesterday is still served today, in yesterday's file.
+        for prior_day, payload, count in zip(prior_days, prior_payloads, promoted["prior"]):
+            if count:
+                _atomic_write(directory / f"{prior_day}.json", payload)
+        diag["importance"] = {
+            **importance_diag,
+            "cards": promoted["today"] + sum(promoted["prior"]),
+            "raised": promoted["raised"],
+        }
         previous_diag = existing_payload.get("diagnostics") or {}
         diag_changed = any(
             admit_diag.get(key) != previous_diag.get(key)
             for key in STABLE_DIAG_KEYS
         )
-        changed = bool(new_items) or updated > 0 or diag_changed
+        changed = bool(new_items) or updated > 0 or diag_changed or promoted["today"] > 0
         diag.update(admit_diag)
         diag.update(
             {
@@ -949,7 +1067,8 @@ def record_run(
             "timezone": "UTC",
             "updated_at": stamp,
             "items": items,
-            "diagnostics": {key: value for key, value in diag.items() if key not in {"path"}},
+            # `importance` holds a wall time; the file stays a function of its inputs.
+            "diagnostics": {key: value for key, value in diag.items() if key not in {"path", "importance"}},
         }
         _atomic_write(path, payload)
         return diag
