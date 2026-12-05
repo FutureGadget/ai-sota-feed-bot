@@ -7,7 +7,7 @@
 | 0 | Judge floor on the edition's top-band promotion | merged, PR #679 |
 | 1 | Log item-level impressions with positions | PR #683 |
 | 2 | Turn the click-rate part of source tuning off | PR #682 |
-| 3 | Brief rank scorecard and an owner grading packet | planned |
+| 3 | Brief rank scorecard and an owner grading packet | PR #684 |
 | 4 | Run the setwise comparison against owner grades | workflow in PR #681, run it from `main` after merge |
 | 5 | Importance in the Brief, updated while a card is live | planned, gated on phase 3 |
 | 6 | Source prior from recap keeps, and a new-source seat | planned, gated on phase 5 |
@@ -100,17 +100,43 @@ change is replayed offline.
   page shows): recall of labeled stories, nDCG, and the existing stability
   numbers (top-10 Jaccard, unexpected removals).
 
+### What the first baseline showed (2026-12-05, PR #684)
+
+Measured on the 8 retained days before 2026-12-03, 91 recap-carried stories:
+
+- **The Brief's top 12 holds recap stories at the rate of a random order.**
+  Top-12 recall is 0.308. A random order of each day's visible list scores
+  0.297, with a 5th to 95th percentile band of 0.253 to 0.341.
+- **Half of the recap stories cannot reach the top 12 at all.** Only 46 of 91
+  are in the visible list. 21 passed the gate and got no card, 19 of them
+  Hacker News stories stopped by the per-source quota. 15 sit under the cap
+  fold and 8 have a card outside the 24-hour window. The ceiling is 0.505.
+- **Silver labels cannot decide a variant alone.** A random order passes the
+  first two gates below in 27% of 2,000 draws. Silver also rewards recent
+  publication: a probe that only raises the freshness weight passes every gate.
+- The Python copy of the serving order shared 5.4 of the real handler's top 12
+  on average, so the replay now calls `api/feed.js` itself.
+
 ### Ship gates, fixed before any variant is run
 
-A ranking variant ships only when all of these hold against the baseline:
+The gates were tightened after the baseline, before any ranking variant was
+scored. A ranking variant ships only when all of these hold:
 
-1. Pooled top-12 recall of labeled stories is higher.
-2. It is equal or higher on at least two thirds of the replayed days.
+1. **Gold decides.** The owner grades a packet built from the stories that are
+   in the top 12 of exactly one of the two orders
+   (`feed_replay.py packet --against <variant>`). With at least 20 such
+   stories graded, the stories only the variant shows have a higher mean grade
+   than the stories only the baseline shows.
+2. **Silver does not contradict it.** Pooled top-12 recall of recap stories on
+   days before 2026-12-03 is not below the baseline's, and is reported next to
+   the random-order band. Silver above the band counts as support. It is never
+   enough alone.
 3. Unexpected removals stay at 0.
-4. Mean top-10 Jaccard across runs stays at or above 0.80 (it is 0.88 to 0.90
-   today).
+4. Mean top-10 Jaccard across runs stays at or above 0.80 (it is 0.87 today).
 
-A variant that fails is recorded in the results log and does not ship.
+A variant that fails is recorded in the results log and does not ship. Until
+gate 1 can be read, a new term lands with weight 0, so the served order does
+not change.
 
 ## Phases
 
@@ -152,7 +178,8 @@ Add an importance term to the Brief utility from `pipeline/deck_importance.py`
 with recap days excluded, recomputed on each ledger run and applied
 promote-only. Store the reasons on the card so phase 8 can show them. Compare
 three variants on the scorecard: baseline, importance added to the coverage
-term, importance replacing it.
+term, importance replacing it. The term lands with weight 0. The owner's
+grades on the packet choose the weight.
 
 ### 6. Source prior and the new-source seat
 
@@ -183,6 +210,10 @@ Each utility term is a reason a card can show: "covered by 6 publishers",
   Hacker News once.
 - **Order moves inside the day.** Promote-only updates change positions
   between refreshes. Gate 4 bounds it.
+- **The Hacker News quota hides recap stories.** 19 of 91 recap-carried
+  stories passed the gate and lost their seat to the per-source quota. Which
+  Hacker News stories take the quota is an admission question that importance
+  could answer. Not in a phase yet.
 - **Small label sets.** One grader and few negatives. A difference of a few
   points is noise. The gates ask for agreement across days for that reason.
 
@@ -191,4 +222,5 @@ Each utility term is a reason a card can show: "covered by 6 publishers",
 | Date | Change | Measure | Baseline | Variant | Decision |
 |---|---|---|---|---|---|
 | 2026-12-05 | Edition top-band judge floor | Stored runs where a below-floor post was promoted | 0 of 500 | 0 of 500 | Fixed in PR #679 as a latent defect |
+| 2026-12-05 | Brief baseline against recap picks | Top-12 recall, 8 days before 2026-12-03 | random order 0.297 (0.253 to 0.341) | production 0.308 | The current order is at chance on this label. Gates tightened to require owner grades |
 | 2026-12-05 | Click-rate tuning off | Sources adjusted, on the committed inputs | 32 | 3 | PR #682. `openai_blog` -0.15 to -0.02, `databricks_blog` +0.15 to none, reader-boosted badge 4 sources to 1 |
