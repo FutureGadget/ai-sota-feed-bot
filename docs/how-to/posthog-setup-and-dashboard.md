@@ -122,7 +122,9 @@ Create a dashboard with these insights:
    - Interval: day
 
 4. **Approx CTR trend**
-   - Formula: `click / impression_batch` (event-count based approximation)
+   - Formula: `click / sum(impression_batch.count)` (`count` is the number
+     of cards seen in that batch; contract in
+     `docs/product-specs/feedback-loop.md`, "Item impressions")
    - Interval: day
 
 5. **Top sources by clicks**

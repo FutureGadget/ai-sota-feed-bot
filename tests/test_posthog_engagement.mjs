@@ -179,3 +179,18 @@ test('starting tracking again does not add a second report', async () => {
   h.advance(10_000);
   assert.equal(h.engaged().length, 1);
 });
+
+test('onEngaged waits for the engaged visit, and runs at once after it', async () => {
+  const h = await load();
+  const calls = [];
+  h.api.onEngaged(() => calls.push('before'));
+  h.win.dispatch('pointerdown', { isTrusted: false });
+  h.advance(5_000);
+  assert.deepEqual(calls, []);
+
+  h.win.dispatch('wheel');
+  assert.deepEqual(calls, ['before']);
+  h.api.onEngaged(() => calls.push('after'));
+  h.advance(30_000);
+  assert.deepEqual(calls, ['before', 'after']);
+});
