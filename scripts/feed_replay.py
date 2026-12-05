@@ -42,6 +42,7 @@ import brief_replay  # noqa: E402
 import deck_replay  # noqa: E402
 import feed_metrics  # noqa: E402
 import judged_pool  # noqa: E402
+import story_store  # noqa: E402
 
 RUNS_DIR = ROOT / "data" / "quality" / "feed_benchmark" / "runs"
 # Recaps from this day on were written from importance-ordered bundles, so
@@ -492,7 +493,8 @@ def packet_entry(key: str, stratum: str, card: dict[str, Any] | None, story: dic
         "source": source.get("source"),
         "judge_score": (card or {}).get("judge_score"),
         "judge_category": (card or {}).get("judge_category"),
-        "summary": str((card or {}).get("summary_1line") or "")[:280],
+        # A replayed card with no Haiku summary falls back to the feed's HTML.
+        "summary": story_store.strip_html((card or {}).get("summary_1line") or "")[:280],
         "silver": ["recap"] if story is not None else [],
     }
 
