@@ -134,6 +134,13 @@ class MustConsiderTest(unittest.TestCase):
         ]
         self.assertEqual([p["url"] for p in self.picks(articles)], ["blog/a", "kimi", "other"])
 
+    def test_a_quiet_day_lists_only_stories_over_the_minimum_score(self):
+        cfg = {"reader_order": {**CFG["reader_order"], "must_consider_min_score": 0.35}}
+        ordered = [labelled("https://a/1", 0.44), labelled("https://a/2", 0.25), labelled("https://a/3", 0.22)]
+        picks = deck_reader.must_consider(ordered, "daily", cfg, READER_CFG)
+        self.assertEqual([p["url"] for p in picks], ["https://a/1"])
+        self.assertEqual(deck_reader.must_consider(ordered[1:], "daily", cfg, READER_CFG), [])
+
     def test_the_list_size_comes_from_the_deck(self):
         articles = [labelled(f"u{i}", 0.9 - i / 10) for i in range(5)]
         self.assertEqual([p["url"] for p in self.picks(articles, "daily")], ["u0", "u1", "u2"])
