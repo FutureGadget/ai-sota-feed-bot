@@ -6,7 +6,7 @@
 |---|---|---|
 | 0 | Judge floor on the edition's top-band promotion | merged, PR #679 |
 | - | Run the 253 plain test functions CI never collected | merged, PR #688 |
-| 1 | Log item-level impressions with positions | PR #683, merges after an independent browser check |
+| 1 | Log item-level impressions with positions | merged, PR #683, after an independent browser check |
 | 2 | Turn the click-rate part of source tuning off | merged, PR #682 |
 | 3 | Brief rank scorecard | merged, PR #684, after an independent ledger and feed parity check |
 | 4 | Run the setwise comparison against owner grades | measured 2026-12-05, not adopted. Workflow merged in PR #681 for an API rerun |
