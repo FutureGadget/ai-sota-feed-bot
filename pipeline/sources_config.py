@@ -26,6 +26,14 @@ REGISTRY_FILES = {
 }
 BROWSED_DATA_DIR = ROOT / "data" / "browsed"
 
+# The item ``type`` of a post from a watched practitioner account (``x_watch``).
+# The collector stamps it; every other stage reads it through ``is_opinion``.
+OPINION_TYPE = "opinion"
+
+
+def is_opinion(item: dict[str, Any]) -> bool:
+    return str(item.get("type") or "").strip().lower() == OPINION_TYPE
+
 
 def load_sources(kind: str | None = None, root: Path | None = None) -> list[dict[str, Any]]:
     """Return source entries from both registry files (or one ``kind``).

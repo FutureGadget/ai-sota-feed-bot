@@ -8,12 +8,13 @@
   // pages without it; tests/test_ui_dictionary.py pins every fallback to
   // config/ui/en.json.
   function tr(key, fallback, vars) {
-    var text = typeof globalThis.t === 'function' ? globalThis.t(key) : fallback;
+    // t() answers a key it lacks with the key. An older copy of the page lacks
+    // the keys added since it was built, so the English text stands in.
+    var found = typeof globalThis.t === 'function' ? globalThis.t(key) : key;
+    var text = found === key ? fallback : found;
     return vars ? text.replace(/\{(\w+)\}/g, function (match, name) { return name in vars ? vars[name] : match; }) : text;
   }
   var KEY = 'ai_feed_editorial_state_v2';
-  var DISMISS = 'ai_feed_whats_new_dismissed_v1';
-  var EXPAND = 'ai_feed_whats_new_expanded_v1';
   var ROUTE = { '/daily': 'daily', '/weekly': 'weekly', '/storylines': 'storylines',
     '/playbook': 'playbook', '/map': 'map', '/foundations': 'foundations' };
   var LABELS = { daily: tr('nav.daily', 'Daily recap'), weekly: tr('nav.weekly', 'Weekly recap'), storylines: tr('nav.storylines', 'Storylines'),
@@ -21,7 +22,7 @@
   // A localized page links its sections at localized paths (window.UI.links).
   var links = (window.UI && window.UI.links) || {};
   Object.keys(ROUTE).forEach(function (path) { if (links[path]) ROUTE[links[path]] = ROUTE[path]; });
-  var state = { data: null, promise: null, stripSections: [], renderFeed: renderFeed,
+  var state = { data: null, promise: null,
     unread: function (section) { return items().some(function (i) { return i.section === section && fresh(i) && status(i) !== 'seen'; }); },
     fresh: function (section) { return items().some(function (i) { return i.section === section && fresh(i); }); } };
   window.llmDigestUpdates = state;
@@ -121,54 +122,6 @@
     el.appendChild(list(selected, placement));
     el.appendChild(viewAll());
     return el;
-  }
-  function compactFeed() {
-    try { return window.matchMedia('(max-width: 640px)').matches; } catch (e) { return false; }
-  }
-  function renderFeed() {
-    var anchor = document.getElementById('freshUpdates');
-    if (!anchor || !memory) return;
-    var combined = document.querySelector('[data-editorial-catchup]');
-    var target = combined || anchor;
-    var selected = items().filter(function (i) { return fresh(i) && status(i) !== 'seen'; }).slice(0, 3);
-    state.stripSections = [];
-    // Deterministic composition: if catch-up exists, editorial rows belong
-    // inside it, regardless of which API resolved first.
-    anchor.replaceChildren();
-    if (combined) combined.replaceChildren();
-    if (!selected.length || get('sessionStorage', DISMISS) === '1') return;
-    var el = panel(selected, tr('updates.latestFromDesk', 'Latest from the Editor’s Desk'), 'feed');
-    // On phones the full rows push every story below the first screen, so
-    // the feed placement starts as a one-line summary the reader can expand.
-    if (compactFeed() && get('sessionStorage', EXPAND) !== '1') {
-      el.classList.add('editorial-compact');
-      var expand = node('button', 'editorial-expand',
-        selected.length === 1 ? tr('updates.expandOne', '{n} update · Show', { n: 1 }) : tr('updates.expandMany', '{n} updates · Show', { n: selected.length }));
-      expand.type = 'button';
-      expand.setAttribute('aria-expanded', 'false');
-      expand.addEventListener('click', function () {
-        set('sessionStorage', EXPAND, '1');
-        capture('editorial_updates_expand', { placement: 'feed', count: selected.length });
-        renderFeed();
-      });
-      el.querySelector('.editorial-heading').after(expand);
-    }
-    var dismiss = node('button', 'editorial-dismiss', tr('updates.hide', 'Hide'));
-    dismiss.type = 'button';
-    dismiss.setAttribute('aria-label', tr('updates.hideLabel', 'Hide editorial updates for this session'));
-    dismiss.addEventListener('click', function () {
-      set('sessionStorage', DISMISS, '1');
-      capture('editorial_updates_dismiss', { placement: 'feed' });
-      renderFeed();
-    });
-    el.prepend(dismiss);
-    target.appendChild(el);
-    state.stripSections = Array.from(new Set(selected.map(function (i) { return i.section; })));
-    var signature = selected.map(function (i) { return i.id + ':' + i.version; }).join('|');
-    if (!viewed.has(signature)) {
-      viewed.add(signature);
-      capture('editorial_updates_view', { placement: 'feed', ids: selected.map(function (i) { return i.id; }) });
-    }
   }
   function renderDesk() {
     var nav = document.querySelector('.site-nav-fallback');
@@ -277,7 +230,7 @@
   });
   window.addEventListener('storage', function (event) {
     if (event.key !== KEY || !state.data) return;
-    loadMemory(); renderDesk(); renderFeed();
+    loadMemory(); renderDesk();
     if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section');
     var archive = document.getElementById('editorialUpdates');
     if (archive) renderCollection(archive, '', Infinity, 'updates');
@@ -292,7 +245,7 @@
     if (!document.querySelector('link[href^="/editorial-updates.css"]')) {
       var style = node('link');
       style.rel = 'stylesheet';
-      style.href = '/editorial-updates.css?v=20261107-glitch-sweep';
+      style.href = '/editorial-updates.css?v=20261205-glitch';
       document.head.appendChild(style);
     }
     state.promise = Promise.all([
@@ -305,7 +258,7 @@
       state.data = data;
       loadMemory(); currentPage(); readyPaths.forEach(markOpened);
       if (!/^\/[a-z]{2}\//.test(location.pathname)) markOpened(document.documentElement.dataset.editorialOpened);
-      renderDesk(); renderFeed(); renderSections();
+      renderDesk(); renderSections();
     }).catch(function () {
       var archive = document.getElementById('editorialUpdates');
       if (archive) archive.textContent = tr('updates.unavailable', 'Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.');

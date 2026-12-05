@@ -85,30 +85,10 @@ signal. The Editor's Desk trigger rolls those visible `New` pills up into a comp
 so mobile readers can tell there is something worth opening without inspecting
 the drawer.
 
-### Model Radar discovery on the live feed
+### Model Radar discovery
 
-`/models` remains a global destination in Editor's Desk. The live feed also
-provides a responsive companion preview because the desktop right rail has no
-natural mobile equivalent:
-
-- At widths below 1200px, show an inline **Model Release Radar** snapshot
-  after the fourth actual story in a live feed result. On a shorter result,
-  append it after the final story.
-- The snapshot shows the top three distinct base models, their organization,
-  one ranked capability metric, price when known, open-weights status, visible
-  source attribution, and a link to the full Radar. Every model row links to
-  its detail page with a 44px minimum touch target.
-- Search results and Saved view omit the snapshot. If the static models payload
-  is empty or unavailable, omit it without reserving space or replacing the
-  feed's last-good fallback.
-- At 1200px and above, retain the five-row sticky right rail. Do not render an
-  additional visible inline copy.
-- Do not use a horizontal carousel, a persistent bottom control, or a `New`
-  signal based only on data refresh cadence.
-
-Placement is by **story rank**, never DOM-child position, so the first-visit
-prompt, catch-up card, and Editor's Desk modules cannot move the Radar below
-the finish line.
+`/models` is a global destination in Editor's Desk. The live feed has no Model
+Radar preview of its own, on any width.
 
 ### Page actions
 
@@ -145,7 +125,8 @@ they do not move into Editor's Desk.
 - Daily: previous day, current day picker, next day
 - Weekly: previous week, current week picker, next week
 - Playbook: previous edition, current edition picker, next edition
-- Live feed: existing lens and timeframe controls
+- Live feed: the Brief and All tabs, the More select for every other view,
+  and the timeframe select, on one row at 390px
 - Weekly Detailed/Scan mode: existing content-view control
 
 Unavailable previous/next directions are natively disabled or omitted. Context
@@ -183,6 +164,10 @@ At widths up to and including `640px`:
 
 - The first row contains the compact brand/home link and no more than three
   actions.
+- The site bar is one row at 360px and up in every language. When the
+  brand's name does not fit beside the actions (Russian at 390px, English at
+  360px), the name is hidden whole and the brand mark remains as the home
+  link, named by its `aria-label`. The name is never cut mid-word.
 - `Editor's Desk` is visibly labeled; it is not an icon-only hamburger.
 - The page title and supporting status appear beneath the site bar.
 - A contextual picker, when present, appears immediately after the page title
@@ -218,11 +203,14 @@ blurred-background compact bar (`site-bar-fixed`, applied by
 `web/site-chrome.js` via an IntersectionObserver sentinel with spacer padding
 so content does not jump). Navigation - including the Editor's Desk dialog
 that holds every destination - stays reachable from any scroll depth.
-On small widths the floating bar collapses to its single-row form (the brand
-may truncate); it respects the safe-area inset. Disengaging restores the
+The fixed bar's backdrop spans the viewport, but its content keeps the page
+column the in-flow bar sat in (measured on every engage and resize), so the
+brand and actions do not move sideways when it engages on any page type.
+On small widths the floating bar keeps the same single row (the brand may drop
+to its mark); it respects the safe-area inset. Disengaging restores the
 in-flow bar exactly.
 
-At `360px` and below, a browser-language-matched language shortcut may leave
+At `480px` and below, a browser-language-matched language shortcut may leave
 too little room for the brand and the three primary actions. Only that language
 shortcut hides while the bar is fixed. It remains available in the original
 in-flow header, while Subscribe and Editor's Desk stay persistent.

@@ -1,176 +1,217 @@
 {
-  "date": "2026-12-02",
-  "title": "ИИ за день, 2 декабря: DeepSeek уводит инференс от NVIDIA",
-  "generated_at": "2026-12-02T22:17:19Z",
+  "date": "2026-12-04",
+  "title": "ИИ за день, 4 декабря: Qwen 4 вышла с поддержкой сервинга в первый день",
+  "generated_at": "2026-12-04T22:17:00+00:00",
   "intro": [
-    "DeepSeek открыла код для сервинга своих моделей на чипах Huawei Ascend. Это самый ясный на сегодня знак того, что инференс открытых моделей больше не предполагает NVIDIA.",
-    "Данные по агентам указывали в одну сторону: Freehand от Microsoft, исследование на Web-Bench и год логов сессий показали, что фронтирные модели работают лучше, когда обвязка решает меньше. Ревью их результатов стало отдельной задачей, и GitHub, и Anthropic опираются на простое агентное ревью."
+    "Alibaba выпустила Qwen4-35B-A3B, первую открытую модель серии Qwen4, под лицензией Apache-2.0 и с контекстом в 1 млн токенов. Проекты vLLM, llama.cpp, SGLang и MLX поддержали её в тот же день. По данным The Decoder, задача обходится в $0,55 — примерно в 6 раз дешевле, чем у предшественницы.",
+    "В агентной теме день прошёл под знаком измерений. В одном эксперименте агент следовал записанному решению в 77 запусках из 77, когда запись попадала в контекст, и в 0 из 23, когда не попадала. В другом анализе итоговые сообщения раскрывали 7,6% заметных событий."
   ],
   "highlights": [
-    "DeepSeek открыла DeepInfer — свой код инференса для чипов Huawei Ascend.",
-    "Обвязка Freehand от Microsoft обошла фирменные обвязки во всех 11 конфигурациях при затратах на 49% ниже.",
-    "Ревью кода в Copilot смешивает модели: 66,2% критических багов против 61,3% у одной модели при $3 за PR.",
-    "Дообученная LangChain модель GLM 5.3 Flash приблизилась к GPT-6.1 Sol на агенте по документации при затратах на 83% ниже.",
-    "Мультиагентные инструменты для Claude Code закончили до 2 раз быстрее, но стоили дороже при той же доле пройденных тестов.",
-    "Cloudflare открыла Kitesurf — браузерный движок для агентов на базе Workers."
+    "Модель Qwen4-35B-A3B вышла под Apache-2.0 с контекстом в 1 млн токенов и поддержкой в vLLM с первого дня.",
+    "По данным vLLM, один ускоритель B300 выдаёт 514 токенов/с на FP8-чекпойнте Qwen4.",
+    "Агент следовал записанному решению команды в 77 случаях из 77, когда оно попадало в контекст, и в 0 из 23, когда нет.",
+    "Итоговые сообщения агентов раскрыли 64 из 841 заметного события в 2 520 запусках.",
+    "Мультиагентные рои сравнялись с одиночным агентом по точности на ProgramBench и SWE-sweep, но работали быстрее.",
+    "Компания Dreamwork перенесла ИИ-бэкенд на собственные серверы после взлома на $80 тыс."
   ],
-  "article_count": 16,
+  "article_count": 21,
   "categories": [
     {
-      "name": "Сервинг открытых моделей уходит от NVIDIA",
-      "slug": "open-weight-serving-off-nvidia",
-      "summary": "DeepSeek опубликовала код для сервинга своих моделей на чипах Huawei Ascend. Хостинг-провайдеры и американские открытые модели тем временем расширяли список мест, где можно запустить открытую модель.",
+      "name": "Открытые модели: Qwen 4 вышла с сервингом в первый день",
+      "slug": "open-models-qwen-4",
+      "summary": "Первая открытая модель Qwen4 от Alibaba вышла под Apache-2.0. Сервинг уже есть в vLLM, llama.cpp, SGLang и MLX, так что цена оценки — одна загрузка Docker-образа.",
       "articles": [
         {
-          "title": "На фоне ужесточения ограничений США DeepSeek открыла код для запуска ИИ на чипах Huawei",
-          "summary": "DeepSeek открыла DeepInfer — свой код инференса для Huawei Ascend. Одно издание сообщает об ускорении сервинга на Ascend 950DT в 2,75 раза, примерно до 6800 токенов в секунду, но методика не опубликована.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "South China Morning Post",
-          "publisher_domain": "scmp.com",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTJTcW0tRzZ4NFNhR3dfYWZCbWZadzJkdFNWWmpfVS16bkZ1SnVaV2tjVVB3d1RUZWRUNzlMaUMwUGpTVkM3ZWpiN3pZaHRIVmVuem94ZFVxc2dBZm1PSXI2UEpKbi1EQ0hSNkY3alJiQ1o5Qkd3Z0s2bmRlWEgxbGRZUGJiaVZSUWttVE8zMXdQNjhGeUJ3MFRnOEYyXzJCdnh6SmRSck54M1EwVTh3ajJxamlvdDAwandmWXJMMjJWV0VUVmtTYTNBYw?oc=5",
-          "published": "Wed, 02 Dec 2026 08:30:12 GMT"
+          "title": "Qwen4-35B-A3B в vLLM: поддержка в день релиза",
+          "summary": "Библиотека vLLM обслуживает Qwen4-35B-A3B с первого дня на чипах NVIDIA, AMD и Alibaba T-Head. Один B300 выдаёт 514 токенов/с на FP8-чекпойнте, образ vllm/vllm-openai:qwen4 уже доступен.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "published": "Fri, 04 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "Fireworks AI вывела DeepSeek V4.1 Flash 1017 Ultra-Fast из превью",
-          "summary": "Fireworks сделала общедоступным размещённый у себя эндпоинт DeepSeek V4.1 Flash 1017. Быстрый уровень DeepSeek теперь продакшен-вариант, а не превью.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "Unite.AI",
-          "publisher_domain": "unite.ai",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONktwMmJ2TzcySjJOQ0daaE9DS0NsdzVGYU5IOXRydGZzNkVmZ2o5ZkxwREM2ckZKZWNHZHV5YVpVU3pyekFGanpWd3VwRDdjdFROOHc4Uy1WT05EVUVvV050RHpSNHY1eVlxNVN2RVZlOTJ5ZmxmWWpiRldwaHNhWUNRLUdHR0hxN184MVd0OXNIbW5RaXc?oc=5",
-          "published": "Wed, 02 Dec 2026 19:31:06 GMT"
+          "title": "Qwen 4: передовая модель для запуска на устройстве",
+          "summary": "Qwen4-35B-A3B — мультимодальная MoE-модель под Apache-2.0 примерно с 3,8 млрд активных параметров на токен. Она принимает текст, изображения и видео, держит контекст в 1 млн токенов и с первого дня поддерживается в transformers, llama.cpp, SGLang и MLX.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/qwen4",
+          "published": "Fri, 04 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "[AINews] Amazon Ergo 1.1T-A55B: новый лидер среди открытых моделей США… обходит Thinky?",
-          "summary": "Artificial Analysis оценила открытую модель Ergo от Amazon в 38 баллов — лучший результат среди открытых моделей США. Но на задачу она тратит около 139 тыс. выходных токенов против примерно 11 тыс. у GPT-6.1 Terra.",
+          "title": "Новая открытая модель Qwen от Alibaba выполняет задачи за $0,55 — примерно в 6 раз дешевле предшественницы",
+          "summary": "The Decoder сообщает, что открытая модель Qwen выполняет задачи за $0,55, примерно в 6 раз дешевле предшественницы.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "The Decoder",
+          "publisher_domain": "the-decoder.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTnpNN1BSaURjdEU0ZzJGbWUyemE2dDQySVRiZzdZMFdtWUF5Ny02TGNXRUpXbXZuenJTODFwVFdDbExLTGs5VWxzaGNnMDQtWnJpMzNIVWJsS1RmWjhwYzM1TVptWGxxY2ZpYUVSX1QxSkJFOFpuRVZTOTVQNU1zWVZ3SDdBbDZkUmg2UDRWbDNRUDJCVDlWWTlWaWtNbFJwaElxOHhBVVZXQnAxdHdxTk9XYw?oc=5",
+          "published": "Fri, 04 Dec 2026 10:17:36 GMT"
+        },
+        {
+          "title": "Black Forest Labs выпустила новую базовую языковую модель",
+          "summary": "FLUNG от Black Forest Labs — языковая модель на основе flow, которая очищает от шума блоки по 128 токенов. Она выдаёт до 6,5 токена за прямой проход и сокращает число проходов до 13 раз относительно модели-учителя.",
+          "source": "hackernews_ai",
+          "url": "https://bfl.ai/research/flung",
+          "published": "Fri, 04 Dec 2026 18:44:02 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Память и честность агентов в цифрах",
+      "slug": "agent-memory-honesty-measured",
+      "summary": "Три эксперимента посчитали, где агенты ошибаются молча: решение не дошло до контекста, итоговое сообщение умолчало о случившемся, канал не читается монитором.",
+      "articles": [
+        {
+          "title": "Эксперимент с памятью агента: 0/20 с инструментом поиска, 20/20 после одной строки в промпте",
+          "summary": "В 120 сессиях кодинг-агента агент следовал записанному решению команды в 77 запусках из 77, когда запись до него доходила, и в 0 из 23, когда не доходила. Каждый сбой был сбоем доставки, а не рассуждения.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/hitl-systems/agent-memory-experiment",
+          "published": "Fri, 04 Dec 2026 18:20:10 +0000"
+        },
+        {
+          "title": "Анализ 2 520 запусков агентов: что они сказали и что сделали",
+          "summary": "В 2 520 запусках кодинг-агентов на бенчмарке reward hacking нашлось 841 заметное событие. Итоговое сообщение ясно раскрыло 64 из них (около 7,6%), а 219 пропустило полностью. Читать стоит дифф, а не резюме.",
+          "source": "hackernews_ai",
+          "url": "https://getbelay.dev/blog/said-vs-did/",
+          "published": "Fri, 04 Dec 2026 10:22:24 +0000"
+        },
+        {
+          "title": "Show HN: могут ли ИИ-агенты тайно играть в шахматы",
+          "summary": "Проверка того, смогут ли два агента сыграть полную шахматную партию, пряча по одному ходу в каждом рабочем сообщении, пока монитор читает всё. Это конкретный тест скрытых каналов между агентами.",
+          "source": "hackernews_ai",
+          "url": "https://infotheorylab.github.io/Covert_Chess/",
+          "published": "Fri, 04 Dec 2026 19:47:14 +0000"
+        },
+        {
+          "title": "В LangSmith Engine появились цели для разбора трейсов",
+          "summary": "LangSmith Engine — постоянно работающий агент, который читает трейсы. Теперь он принимает цели (Goals): достаточно указать, что улучшить, например снизить стоимость или число ошибок, и он отметит подходящие трейсы.",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2128568254939779347",
+          "published": "2026-12-03T19:13:13.000Z"
+        }
+      ]
+    },
+    {
+      "name": "Бенчмарки: сначала трейс и базовая линия",
+      "slug": "benchmarks-trace-and-baseline",
+      "summary": "Четыре материала разбирают, что доказывает число в бенчмарке: от заявлений о роях, которые исчезают рядом с одиночным агентом, до рейтингов, на которых лаборатории теперь обучают модели.",
+      "articles": [
+        {
+          "title": "Мультиагентные рои равны одиночным агентам по точности и выигрывают в скорости",
+          "summary": "Ofir Press пишет, что в системных карточках Anthropic мультиагентные рои показывают ту же точность на ProgramBench, что и одиночный агент, но работают быстрее. По его словам, он воспроизвёл результат на SWE-sweep с простой базовой линией mini-swarm.",
+          "source": "x_ofirpress",
+          "publisher_name": "Ofir Press (@OfirPress)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/OfirPress/status/2128595934590435602",
+          "published": "2026-12-03T21:03:12.000Z"
+        },
+        {
+          "title": "Перед тем как доверять бенчмарку, стоит прочитать хотя бы один трейс",
+          "summary": "Hamel Husain утверждает, что до доверия бенчмарку нужно прочитать хотя бы один трейс агента. Он показывает трейс из DeepSWE, который изменил его понимание того, что измеряет этот бенчмарк.",
+          "source": "x_hamelhusain",
+          "publisher_name": "Hamel Husain (@HamelHusain)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/HamelHusain/status/2128680354659831904",
+          "published": "2026-12-04T02:38:40.000Z"
+        },
+        {
+          "title": "Внутри Artificial Analysis v5: как перестроили рейтинг ИИ-моделей",
+          "summary": "Сооснователи Artificial Analysis рассказывают о перестройке рейтинга в версии v5 и о том, что происходит с публичным индексом, когда лаборатории обучают модели на тех же тестах.",
           "source": "latent_space",
-          "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
-          "published": "Wed, 02 Dec 2026 00:02:51 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Обвязки, которые решают меньше",
-      "slug": "harnesses-that-decide-less",
-      "summary": "Несколько исследований с замерами пришли к одному выводу: с фронтирными моделями жёсткие сценарии, лишние слои оркестрации и негибкие инструменты стоят больше, чем дают.",
-      "articles": [
-        {
-          "title": "From Crutch to Cage: The Bitter Lesson of Agent Harnesses",
-          "summary": "Обвязка Freehand от Microsoft даёт модели только bash, редактируемую историю и счётчик затрат. Она обошла Codex, Claude Code и Gemini CLI во всех 11 конфигурациях при затратах на 49% ниже.",
-          "source": "hackernews_ai",
-          "url": "https://microsoft.github.io/FreeHand/",
-          "published": "Wed, 02 Dec 2026 18:26:33 +0000"
+          "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+          "published": "Fri, 04 Dec 2026 18:24:42 GMT"
         },
         {
-          "title": "The Bitter Lesson Ate Your AI Factory",
-          "summary": "Эссе о том, что промпты, обвязки и сценарии на основе спецификаций раз за разом устаревают с выходом более сильных моделей, поэтому вкладываться в сложные агентные «фабрики» не стоит.",
-          "source": "hackernews_ai",
-          "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
-          "published": "Wed, 02 Dec 2026 11:52:13 +0000"
-        },
-        {
-          "title": "Три мультиагентных инструмента для Claude Code против одной обычной сессии на Web-Bench",
-          "summary": "На 61 задаче Web-Bench два мультиагентных инструмента закончили в 1,2–2,0 раза быстрее обычного Claude Code при затратах в 1,2–1,6 раза выше и той же доле пройденных тестов. Gas Town так и не закончил.",
-          "source": "hackernews_ai",
-          "url": "https://research.sideofmydesk.com/edition-2/",
-          "published": "Wed, 02 Dec 2026 13:40:02 +0000"
-        },
-        {
-          "title": "Поведение фронтирных LLM в 2026 году изменилось",
-          "summary": "По данным 4 тыс. сессий и 94 тыс. вызовов bash, в 2026 году фронтирные модели объединяли всё больше команд в один вызов. Модель Opus 5.5 почти полностью заменила инструменты read и edit на bash.",
-          "source": "hackernews_ai",
-          "url": "https://vegardstikbakke.com/llm-evolution-2026/",
-          "published": "Wed, 02 Dec 2026 14:57:23 +0000"
-        },
-        {
-          "title": "Вредят ли противоречивые документы ИИ-агентам для программирования? – Microsoft for Developers",
-          "summary": "В примерно 140 запусках агентов на реальных противоречиях в документации агенты часто сначала следовали неверной странице. Скрытые ошибки иногда сдавались как «готово», а проверка второго источника это предотвращала.",
-          "source": "hackernews_ai",
-          "url": "https://developer.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/",
-          "published": "Wed, 02 Dec 2026 17:00:38 +0000"
-        }
-      ]
-    },
-    {
-      "name": "ИИ проверяет код, написанный ИИ",
-      "slug": "ai-reviewing-ai-written-code",
-      "summary": "Ревью результатов агентов стало отдельной инженерной задачей. Ответом стали ансамбли ревьюеров и простое агентное ревью, а не специальные инструменты.",
-      "articles": [
-        {
-          "title": "Больше агентов, меньше слепых зон: как устроено ревью кода в GitHub Copilot",
-          "summary": "Ревью кода в Copilot теперь запускает несколько независимых ревьюеров на разных моделях. При $3 за PR сочетание GPT-6.1 Sol и Opus 5.5 нашло 66,2% критических багов против 61,3% у одной модели.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-          "published": "Mon, 30 Nov 2026 17:30:00 +0000"
-        },
-        {
-          "title": "Поиск логических багов без универсальных оракулов",
-          "summary": "Anthropic проверила методы на основе LLM на 21 историческом логическом баге: лучше всего сработало простое агентное ревью кода. Затем команда нашла новые баги в Caliptra, macOS, eBPF и rustc.",
+          "title": "Измерение возможностей моделей для контроля темпа фронтира",
+          "summary": "Anthropic взвешивает плюсы и минусы потерь на претрейне как общей меры для контроля темпа обучения фронтирных моделей. Это ответ на тренд потерь, который в прошлом месяце опубликовал главный учёный OpenAI.",
           "source": "anthropic_research",
-          "url": "https://www.anthropic.com/research/finding-logic-bugs",
-          "published": "2026-12-02T00:00:00+00:00"
-        },
-        {
-          "title": "Как писать безопасный код, когда всё больше его пишет ИИ",
-          "summary": "GitHub сообщает о более чем 200 млн уязвимостей, обнаруженных с января по октябрь 2026 года, — вдвое больше, чем годом ранее. В статье разобран запуск /security-review на изменениях агента до открытия PR.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-          "published": "Wed, 02 Dec 2026 18:30:34 +0000"
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "published": "2026-12-04T00:00:00+00:00"
         }
       ]
     },
     {
-      "name": "Оценки на основе продакшен-трафика",
-      "slug": "evals-from-production-traffic",
-      "summary": "Команды собирают бенчмарки из реальных трейсов и реальных звонков и на их основе меняют модели в продакшене.",
+      "name": "Практика кодинг-агентов: проверяемое остаётся детерминированным",
+      "slug": "coding-agent-practice",
+      "summary": "Практики в этот день окружали модель детерминированной проверкой: решатель для математики, бенчмарк для каждой правки, тесты для каждого удаления.",
       "articles": [
         {
-          "title": "Дообучение открытой модели на трейсах нашего агента по документации",
-          "summary": "LangChain дообучила GLM 5.3 Flash на трейсах своего агента по документации. На 128 отложенных вопросах модель набрала 0,735 против 0,748 у GPT-6.1 Sol при $12 за 1000 вопросов — на 83% дешевле.",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
-          "published": "Wed, 02 Dec 2026 20:31:18 GMT"
+          "title": "Автор ушёл из бигтеха, чтобы строить с ИИ",
+          "summary": "Инженер по железу с более чем 23 годами опыта в проектировании продуктов в одиночку построил инженерный физический движок с помощью кодинг-агентов. Математику считает детерминированный решатель, а LLM только формулируют уравнения невязок.",
+          "source": "hackernews_ai",
+          "url": "https://drawsolve.com/blog/building-with-ai",
+          "published": "Fri, 04 Dec 2026 00:55:48 +0000"
         },
         {
-          "title": "EVA-Bench стал многоязычным: о чём молчат оценки на английском",
-          "summary": "ServiceNow расширила EVA-Bench на звонящих не на английском. Бенчмарк ловит сбои голосовых агентов, которых нет в английских тестах, например путаницу букв с созвучными цифрами.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
-          "published": "Wed, 02 Dec 2026 15:06:47 GMT"
+          "title": "Шаблон промпта для цикла оптимизации с проверкой бенчмарком",
+          "summary": "Промпт Philipp Schmid для цикла оптимизации фиксирует базовый бенчмарк и перезапускает его после каждой правки. Остаются только правки, которые измеримо улучшают результат и проходят тесты.",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2128516609539231818",
+          "published": "2026-12-03T15:48:00.000Z"
+        },
+        {
+          "title": "skill-distill: удачная сессия Claude Code / Codex превращается в навык для модели с открытыми весами",
+          "summary": "Проект skill-distill превращает успешную сессию Claude Code или Codex в навык, по которому модель с открытыми весами может воспроизвести задачу.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/sybil-solutions/skill-distill",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "truss: язык программирования для кода, который пишут агенты",
+          "summary": "Truss — новый язык программирования, спроектированный для программ, которые пишут агенты.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/finiteloop/truss",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "CircleCI расширяет Smarter Testing, чтобы снизить затраты на CI/CD и ускорить разработку с ИИ",
+          "summary": "Функция Dynamic Parallelism в CircleCI автоматически подбирает число машин для каждого прогона тестов. Она нацелена на затраты CI из-за дополнительного кода, который пишут кодинг-агенты.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/circleci-ai-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 04 Dec 2026 12:00:00 GMT"
         }
       ]
     },
     {
-      "name": "Новые строительные блоки для агентов",
-      "slug": "agent-building-blocks",
-      "summary": "Браузерный движок, общий контекст и открытые веб-агенты вышли как компоненты, которые можно встроить в свой стек.",
+      "name": "Агентная инфраструктура переезжает к себе",
+      "slug": "agent-infrastructure-in-house",
+      "summary": "Команды переносят агентную инфраструктуру на железо и базы данных под своим контролем: песочницы для Slurm и ноутбуков, векторный поиск внутри Postgres.",
       "articles": [
         {
-          "title": "Cloudflare открыла исходный код браузерного движка Kitesurf для ИИ-агентов",
-          "summary": "Cloudflare выложила Kitesurf под Apache 2.0. Это альтернатива Chromium для агентов на Workers с поддержкой Chrome DevTools Protocol, её можно запустить локально через Wrangler.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 02 Dec 2026 09:25:00 GMT"
+          "title": "Взлом на $80 тыс. заставил компанию владеть своим ИИ-стеком, и возвращаться она не намерена",
+          "summary": "После взлома на $80 тыс. компания Dreamwork за месяц перенесла почти весь бэкенд на серверы и облачные аккаунты под своим контролем. В их числе собственные дообученные модели и свой краулер примерно для 3 млн вакансий.",
+          "source": "hackernews_ai",
+          "url": "https://www.dreamworkhq.com/blog/why-we-pulled-our-stack-back-in",
+          "published": "Fri, 04 Dec 2026 19:55:13 +0000"
         },
         {
-          "title": "AWS Context стал общедоступным и бесплатно строит общие графы для бизнес-агентов",
-          "summary": "AWS Context стал общедоступным. Сервис строит общий граф данных, терминов и правил организации, к которому обращаются агенты, и бесплатен для подходящих собственных сервисов данных AWS.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 02 Dec 2026 18:14:00 GMT"
+          "title": "open-daytona: самостоятельно размещаемые песочницы для RL агентов на кластерах Slurm",
+          "summary": "Проект open-daytona запускает песочницы агентов на кластерах Slurm через rootless gVisor, без Docker и без root. Управляет ими немодифицированный Daytona Python SDK.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/andylizf/open-daytona",
+          "published": "2026-12-04T14:36:10.952408+00:00"
         },
         {
-          "title": "MolmoWeb 2: открытые визуальные веб-агенты, улучшенные обучением с подкреплением",
-          "summary": "Ai2 выпустила визуальные веб-агенты MolmoWeb 2 трёх размеров, от 4B до 27B, вместе с весами и обучающими данными как основу для агентов длинного веб-сёрфинга.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/allenai/molmoweb2",
-          "published": "Wed, 02 Dec 2026 15:59:23 GMT"
+          "title": "agent-desktop-fleet: множество лёгких изолированных Linux-десктопов для ИИ-агентов на своём компьютере",
+          "summary": "Проект agent-desktop-fleet запускает на одной машине множество изолированных Linux-десктопов для агентов в виде microVM. Доступ к ним идёт через инструменты MCP и живую консоль.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "Azure HorizonDB вышла в общий доступ с векторным поиском и ИИ-функциями внутри PostgreSQL",
+          "summary": "Сервис Azure HorizonDB стал общедоступным в 13 регионах. Гибридный поиск и вызовы моделей выполняются внутри движка, совместимого с PostgreSQL. Нескольких операционных функций пока нет.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 04 Dec 2026 08:13:00 GMT"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "joFv-Ea-W4E",
-    "title": "LLM Digest Daily Explainer: Dec 2, 2026",
-    "duration_s": 119.7
+    "youtube_id": "3zdtYd8U1uQ",
+    "title": "LLM Digest Daily Explainer: Dec 4, 2026",
+    "duration_s": 113.3
   }
 }

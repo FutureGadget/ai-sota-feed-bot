@@ -71,6 +71,9 @@ Jev gate + category (pipeline/editorial_judge.py, config/judge.yaml)
   - hybrid score: `keep` is primary; release/marketing highs and low
     platform relevance clamp it; the category and verdict are joined into the
     editor-deck input bundles by `pipeline/deck_quality.py`
+  - an X post (`type: opinion`) is asked the opinion rubric instead
+    (`rubrics.opinion`): keep, filler, platform_relevant (noul), no
+    category; a high `filler` clamps it to a drop
   - durable judgment store `data/processed/judgments.json`, keyed by item
     identity + model + rubric + prompt fingerprint; only missing or expired
     items call Jev
@@ -181,7 +184,9 @@ This is deterministic bookkeeping, not the LLM ranking layer:
   "More from ..." fold with `beyond_cap: true`, so a refresh never drops an
   admitted story. `community` is 4 in both maps (matching the ranking slot's
   `max_items`), so a community-only window keeps its depth while the top
-  stays mixed.
+  stays mixed. An opinion (`type: opinion`, a watched X account's post) is
+  capped as its own `opinion` role, not as a practitioner blog: one per
+  account and two in all (`lib/editorial.js` `orderWithEditorialCaps`).
 
 The pipeline writes `data/processed/editorial.json` (roles, caps, quarantine
 patterns, diagnostics) so `api/feed.js` and `api/rss.js` apply the same policy
@@ -199,13 +204,19 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   chars of evidence; releases by tier; off-topic rejected. The review band is
   below the keep threshold, so it is not admitted. An unjudged row with thin
   evidence is admitted only when it won an edition seat
-  (`unjudged.admit_edition_picks`); a judged drop never is.
+  (`unjudged.admit_edition_picks`); a judged drop never is. An opinion has its
+  own gate (`opinion` in `config/brief.yaml`): it is admitted unless its
+  verdict is drop or its score is under 0.10 (the opinion rubric asks no
+  category, so the off-topic rule never applies), so review-band
+  posts reach the Opinions view; an unjudged opinion fails open with no
+  evidence floor.
 - **Utility:** `config/brief.yaml` weights (judge, platform relevance, source
   coverage, reader tuning, in-edition) plus freshness at admission and a
   major-release must-cover bonus. The math reuses `deck_select.utility`.
 - **Flood guards:** 5 admissions per source in any six-hour window, per-role
   daily caps, and 120 per UTC day. These are admission limits, not display
-  limits.
+  limits. Opinions count only against `opinion.per_day` (40), and stories
+  never count against it.
 - **Append-only:** a later build adds stories and updates coverage, but never
   removes or re-ranks an admitted story.
 - **Once:** a story gets one card. A story or article URL already in a

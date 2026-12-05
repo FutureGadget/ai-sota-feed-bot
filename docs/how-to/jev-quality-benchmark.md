@@ -219,6 +219,83 @@ for a different decision model or a generative judge.
   teaser. The benchmark keeps the title and teaser rather than inventing
   body text. This is a fair representation of what the live gate would see.
 
+## Opinion (X post) benchmark
+
+A post from a watched X account (`type: opinion`) is judged by its own
+rubric, `rubrics.opinion` in `config/judge.yaml` (`opinion-quality-v1`). It
+asks whether a platform or agent engineer would learn something from the
+post or change a decision after reading it, plus a `filler` gate (chatter,
+thanks, jokes, hiring, event logistics, promotion with no claim) and the
+article rubric's `platform_relevant` question, which gates nothing here.
+Every other item type keeps the article rubric unchanged.
+
+The labeled set is `data/quality/benchmark/opinion_items.json`: every post
+browsed from 2026-11-28 to 2026-12-04 (155), rebuilt with the collector's
+`collect_from_x_watch` so `excerpt` is exactly the text the judge reads (the
+post, then the quote, link card and thread). Each row has `expected`
+(`keep`/`drop`), a `slice` (`take`, `first_hand`, `pointer`; `chatter`,
+`promo`, `bare_share`, `off_lens`, `hype`, `listicle`, `event_hiring`,
+`context_missing`), a one-line `notes` reason, and `current_judge`: the
+production verdict from `data/quality/pool/` at build time.
+
+The labels are agent labels against the owner's bar and are provisional.
+Adjust them in place, then rebuild:
+
+```bash
+python3 scripts/build_opinion_benchmark.py
+```
+
+The builder keeps every label, adds newly browsed posts under `unlabeled`
+(the benchmark scores only `items`), keeps rows whose day file was pruned,
+and prints how the current production verdicts agree with the labels at two
+operating points: admission to the Opinions view (the Brief ledger's own
+`gate_reason`) and the judge's keep line (score >= 0.35). On the committed
+set (article rubric `feed-quality-v3`, 134 judged posts, 26 labeled keep):
+admission precision 0.53, recall 0.77; keep line precision 0.73, recall
+0.42.
+
+Run the opinion rubric against the labels. With a key, locally:
+
+```bash
+export OPENROUTER_API_KEY="..."
+python3 pipeline/quality_benchmark.py run --provider openrouter \
+  --items data/quality/benchmark/opinion_items.json --threshold 0.1
+```
+
+Without a local key, use the on-demand workflow, which reads the
+repository's `OPENROUTER_API_KEY` secret, commits nothing, and puts
+`report.md` in the run summary and the full run in a `judge-benchmark`
+artifact:
+
+```bash
+gh workflow run judge-benchmark.yml \
+  -f items=data/quality/benchmark/opinion_items.json -f threshold=0.1
+gh run list --workflow judge-benchmark.yml --limit 1
+```
+
+The workflow can be dispatched only once `judge-benchmark.yml` is on
+`main`. Leave `threshold` empty to let the sweep pick one. Compare the
+report's precision and recall with the builder's `current_judge` lines; the
+report's `rubrics` line confirms every row went through
+`opinion-quality-v1`. `--request-only` writes the payloads without a key.
+
+The admission line matters most: the Brief ledger admits an opinion unless
+its verdict is `drop` or its score is under 0.10, so `--threshold 0.1`
+measures what the Opinions view would hold.
+
+### First live run (2026-12-04)
+
+Run 47305694084 judged all 155 labeled posts with `opinion-quality-v1`: AUC 0.967, Brier 0.066. The score separates takes from filler well; the cutoff decides how much filler gets in:
+
+| Cutoff | Precision | Recall | Admitted in 7 days | Filler | Takes missed |
+|---|---|---|---|---|---|
+| 0.10 | 0.34 | 1.00 | 83 | 55 | 0 |
+| 0.20 | 0.49 | 1.00 | 57 | 29 | 0 |
+| 0.40 | 0.77 | 0.86 | 31 | 7 | 4 |
+| 0.50 | 0.87 | 0.71 | 23 | 3 | 8 |
+
+`config/brief.yaml` `opinion.min_admit_score` is 0.40 from this run. The labels are agent labels; relabel `data/quality/benchmark/opinion_items.json`, rerun the workflow, and re-read this table before moving the cutoff.
+
 ## Production gate
 
 The same provider and config power the edition builder:
@@ -229,9 +306,12 @@ The same provider and config power the edition builder:
    prompt fingerprint. Stored scores are merged back onto the item.
 3. Only missing or expired items fetch paragraph excerpts and make one System
    One request. The request returns `keep`, `platform_relevant`,
-   `release_lane`, `corporate_marketing`, and a `category` choice.
+   `release_lane`, `corporate_marketing`, and a `category` choice. An
+   opinion's request uses the opinion rubric instead (`keep`, `filler`,
+   `platform_relevant`; no category), and the rubric is part of the store
+   key, so a rubric change re-judges only its own item type.
 4. The hybrid score is a continuous Stage C weight plus a headroom floor.
-   Release items are exempt so the Releases tab still fills.
+   Release items are exempt so the Releases view still fills.
 5. The store is pruned to `judgment_store.ttl_days` (default 14) and
    `max_entries` (default 6000), then saved. The compact artifact is written
    to `data/processed/classified.json` for the daily/weekly/wiki/playbook/

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T10:09:31.516083+00:00",
+  "generated_at": "2026-12-04T18:17:02.633697+00:00",
   "clusters": [
     {
       "slug": "prompting",
@@ -73,6 +73,51 @@
   ],
   "recent_evidence": [
     {
+      "concept": "speculative-decoding",
+      "concept_title": "How does speculative decoding speed up LLM inference?",
+      "id": "vllm-dspark-dflash2-draft-kv-2026",
+      "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+      "tier": "production field-report-backed",
+      "kind": "production-field-report",
+      "added": "2026-12-04"
+    },
+    {
+      "concept": "agent-skill-regressions",
+      "concept_title": "Why do reusable skills sometimes make an agent worse?",
+      "id": "uber-2026-skill-evals-ablation",
+      "title": "Uber Evals 1M Agent Skill Invocations a Month",
+      "tier": "production field-report-backed",
+      "kind": "production-field-report",
+      "added": "2026-12-04"
+    },
+    {
+      "concept": "agent-sandbox-trust-boundary",
+      "concept_title": "Does a network allowlist make an AI agent sandbox trustworthy?",
+      "id": "anthropic-2026-honeytokens",
+      "title": "Containing AI agents with honeytokens",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-04"
+    },
+    {
+      "concept": "agent-instruction-file-growth",
+      "concept_title": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
+      "id": "sharma-2026-instruction-file-adoption",
+      "title": "The Exponential Rise of Agent Instruction Files",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-04"
+    },
+    {
+      "concept": "agent-eval-design",
+      "concept_title": "What should an agent eval actually measure?",
+      "id": "databricks-2026-try-again-eval",
+      "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-04"
+    },
+    {
       "concept": "agent-memory-evaluation",
       "concept_title": "Does adding memory to an agent actually make it better?",
       "id": "staleworld-2026-derivation-certificate-memory",
@@ -98,51 +143,6 @@
       "tier": "benchmark/result-backed",
       "kind": "benchmark-result",
       "added": "2026-12-02"
-    },
-    {
-      "concept": "llm-cache-integrity",
-      "concept_title": "Why do LLM caches fail silently?",
-      "id": "vllm-2026-agentic-kv-cache-nvme",
-      "title": "Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-11-27"
-    },
-    {
-      "concept": "agent-error-history",
-      "concept_title": "Should you clean an agent's mistakes out of its history?",
-      "id": "retryrealistic-2026-tools-fail-agents-fabricate",
-      "title": "When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-11-27"
-    },
-    {
-      "concept": "speculative-decoding",
-      "concept_title": "How does speculative decoding speed up LLM inference?",
-      "id": "grammar-as-a-draft-2026",
-      "title": "Grammar-as-a-Draft: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-11-25"
-    },
-    {
-      "concept": "speculative-decoding",
-      "concept_title": "How does speculative decoding speed up LLM inference?",
-      "id": "exact-on-paper-serving-flips-2026",
-      "title": "Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-11-25"
-    },
-    {
-      "concept": "agent-stateful-permissions",
-      "concept_title": "Why can a permission check that's correct for a single tool call still let an agent break the rules across many?",
-      "id": "schemacaps-tool-schema-widening-2026",
-      "title": "SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent's Authority",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-11-25"
     }
   ],
   "concepts": {
@@ -370,8 +370,8 @@
       "status": "active",
       "cluster": "evaluation",
       "cluster_label": "Evals and reliability",
-      "updated": "2026-11-04",
-      "latest_evidence_added": "2026-11-04",
+      "updated": "2026-12-04",
+      "latest_evidence_added": "2026-12-04",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
@@ -393,11 +393,11 @@
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Audit the eval before touching the agent.</strong> Read failing transcripts by hand for ambiguous specs, wrong references, or a grader that missed a valid path.</li><li><strong>Start from 20-50 real failures</strong> drawn from production.</li><li><strong>Report pass@k and pass^k.</strong> One aggregate hides which you have.</li><li><strong>Match grader type to cadence.</strong> Code-based on every commit; model-based for nuance; humans to calibrate the automated graders.</li><li><strong>Grade the trajectory as well as the output.</strong></li><li><strong>Rescore before you blame the agent.</strong> Rescore unchanged trajectories under the old format; if the gap closes, the scorer moved.</li><li><strong>Report the graded fraction and pin evaluator versions.</strong> Publish a diff when you regrade.</li><li><strong>Run each configuration several times and report the spread.</strong></li><li><strong>Treat task information, budget, and tooling as eval dimensions.</strong> Test self-verification as a tool, not a prompt line.</li><li><strong>Check tools against their contract.</strong> Confirm reported state matches written state, and that output states its caps and limits.</li><li><strong>Retire saturated evals.</strong></li></ul>"
+          "html": "<ul><li><strong>Audit the eval before touching the agent.</strong> Read failing transcripts by hand for ambiguous specs, wrong references, or a grader that missed a valid path.</li><li><strong>Start from 20-50 real failures</strong> drawn from production.</li><li><strong>Report pass@k and pass^k.</strong> One aggregate hides which you have.</li><li><strong>Match grader type to cadence.</strong> Code-based on every commit; model-based for nuance; humans to calibrate the automated graders.</li><li><strong>Grade the trajectory as well as the output.</strong></li><li><strong>Score recovery.</strong> On failure, reply only &quot;N checks passed, try again&quot; and report cumulative solve rate; Databricks saw the ranking flip by attempt five.</li><li><strong>Rescore before you blame the agent.</strong> Rescore unchanged trajectories under the old format; if the gap closes, the scorer moved.</li><li><strong>Report the graded fraction and pin evaluator versions.</strong> Publish a diff when you regrade.</li><li><strong>Run each configuration several times and report the spread.</strong></li><li><strong>Treat task information, budget, and tooling as eval dimensions.</strong> Test self-verification as a tool, not a prompt line.</li><li><strong>Check tools against their contract.</strong> Confirm reported state matches written state, and that output states its caps and limits.</li><li><strong>Retire saturated evals.</strong></li></ul>"
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li><strong>Debugging the wrong thing:</strong> changing the agent without checking the eval for ambiguous specs or grader bugs.</li><li><strong>One aggregate score:</strong> hiding whether failure is occasional or total.</li><li><strong>Exact step matching:</strong> penalizing a valid alternate path.</li><li><strong>No negative cases:</strong> overconfidence goes uncaught.</li><li><strong>Trusting tool output as ground truth:</strong> a defective or unlabeled tool makes the grader reward actions that never happened.</li><li><strong>Silent instrument errors:</strong> ungraded episodes counted as failures reorder a leaderboard with no error.</li><li><strong>Brittle scorers:</strong> a cosmetic change becomes a fake regression.</li><li><strong>Single-run comparisons:</strong> variance read as a real difference.</li><li><strong>Misattribution:</strong> crediting the model when tooling also changed.</li><li><strong>Optimizing a saturated eval.</strong></li></ul>"
+          "html": "<ul><li><strong>Debugging the wrong thing:</strong> changing the agent without checking the eval for ambiguous specs or grader bugs.</li><li><strong>One aggregate score:</strong> hiding whether failure is occasional or total.</li><li><strong>Exact step matching:</strong> penalizing a valid alternate path.</li><li><strong>No negative cases:</strong> overconfidence goes uncaught.</li><li><strong>Trusting tool output as ground truth:</strong> a defective or unlabeled tool makes the grader reward actions that never happened.</li><li><strong>Silent instrument errors:</strong> ungraded episodes counted as failures reorder a leaderboard with no error.</li><li><strong>Brittle scorers:</strong> a cosmetic change becomes a fake regression.</li><li><strong>One-shot only:</strong> the first-attempt leader may lose once agents retry.</li><li><strong>Single-run comparisons:</strong> variance read as a real difference.</li><li><strong>Misattribution:</strong> crediting the model when tooling also changed.</li><li><strong>Optimizing a saturated eval.</strong></li></ul>"
         },
         {
           "heading": "Related",
@@ -405,6 +405,16 @@
         }
       ],
       "evidence": [
+        {
+          "id": "databricks-2026-try-again-eval",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
+          "note": "'Try Again' evaluation: after a failure the agent learns only how many checks passed and retries in the same workspace, up to five attempts. On 97 curated SWE-bench-Live tasks, GPT-6 configurations solved about 55-67% more tasks by attempt five, and GPT-6 Sol went from nearly 10 points behind Sonnet 5 to 5 ahead. On the internal 100-task Databricks Bench V2, six agents solved 8-23% more. Vendor-reported, small task sets.",
+          "added": "2026-12-04",
+          "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+          "sid": "42aba4b2bcb643f7"
+        },
         {
           "id": "arxiv-2611-04399-silent-instrument-errors",
           "kind": "benchmark-result",
@@ -608,8 +618,8 @@
       "status": "active",
       "cluster": "memory",
       "cluster_label": "Memory and context",
-      "updated": "2026-11-11",
-      "latest_evidence_added": "2026-11-11",
+      "updated": "2026-12-04",
+      "latest_evidence_added": "2026-12-04",
       "audience": "strong-software-engineer",
       "math_depth": "intuition",
       "sections": [
@@ -627,7 +637,7 @@
         },
         {
           "heading": "Mechanism",
-          "html": "<p><strong>Append is cheap; verified delete is exponential.</strong> Adding instruction <code>|D|+1</code> is O(1). Removing an old instruction whose purpose is lost means checking whether any subset of the other instructions depends on it, which is O(2^|D|) in the worst case. The rational default becomes &quot;leave it in.&quot;</p>\n<p><strong>Real repositories show the signature.</strong> The catastrophic-remembering study tracked 247,694 instruction lifetimes and found files growing +226% over their lifetime, adding a net +4.9 instructions per commit. The older an instruction is, the less likely anyone removes it.</p>\n<p><strong>The bottleneck is the missing rationale, not the count.</strong> A comment stating what an instruction guards against turns &quot;why is this here&quot; from a reconstruction-by-testing problem into a fact you can read and re-check. In the paper&#x27;s controlled test, rationale comments cut excess instructions from +211.3% to +1.4% over the known-optimal set and improved real-world instruction-following by up to 23.1%. The comments change whether the agent follows instructions correctly, not just file size.</p>\n<p><strong>Kept rules go stale, and agents obey them.</strong> In a 732-trajectory study, agents followed a stale instruction whenever it was relevant to the task, sometimes even with the correct path visible elsewhere. They usually recovered from the immediate failure, so the task still passed, but none repaired the file. A stale test command cost about a third more tool calls on every run.</p>\n<p><strong>It generalizes beyond CLAUDE.md.</strong> Any accreting instruction surface an agent or team treats as authoritative, such as system prompts, runbooks, or review checklists, has the same asymmetry.</p>"
+          "html": "<p><strong>Append is cheap; verified delete is exponential.</strong> Adding instruction <code>|D|+1</code> is O(1). Removing an old instruction whose purpose is lost means checking whether any subset of the other instructions depends on it, which is O(2^|D|) in the worst case. The rational default becomes &quot;leave it in.&quot;</p>\n<p><strong>Real repositories show the signature.</strong> The catastrophic-remembering study tracked 247,694 instruction lifetimes and found files growing +226% over their lifetime, adding a net +4.9 instructions per commit. The older an instruction is, the less likely anyone removes it.</p>\n<p><strong>The bottleneck is the missing rationale, not the count.</strong> A comment stating what an instruction guards against turns &quot;why is this here&quot; from a reconstruction-by-testing problem into a fact you can read and re-check. In the paper&#x27;s controlled test, rationale comments cut excess instructions from +211.3% to +1.4% over the known-optimal set and improved real-world instruction-following by up to 23.1%. The comments change whether the agent follows instructions correctly, not just file size.</p>\n<p><strong>Kept rules go stale, and agents obey them.</strong> In a 732-trajectory study, agents followed a stale instruction whenever it was relevant to the task, sometimes even with the correct path visible elsewhere. They usually recovered from the immediate failure, so the task still passed, but none repaired the file. A stale test command cost about a third more tool calls on every run.</p>\n<p><strong>Agents now write the file too.</strong> In the 52 most-starred repositories that carry an instruction file, declared AI-written commits to it rose from 6% in late 2025 to 22% a year later. Nothing in the agent checks that a rule was kept, so each appended rule is unenforced text unless a check backs it.</p>\n<p><strong>It generalizes beyond CLAUDE.md.</strong> Any accreting instruction surface an agent or team treats as authoritative, such as system prompts, runbooks, or review checklists, has the same asymmetry.</p>"
         },
         {
           "heading": "Math intuition",
@@ -635,7 +645,7 @@
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Write the why next to every new rule</strong> in CLAUDE.md, AGENTS.md, or a system prompt: the failure it prevents or the constraint it enforces. Brevity and better organization were not the measured fix; rationale comments were.</li><li><strong>Delete rules whose stated reason is stale first.</strong> A documented rationale turns a combinatorial guess into one fact-check.</li><li><strong>Track net instructions added per commit</strong> on any file agents read as instructions. Steady upward drift with no deletions is the growth signature.</li><li><strong>Treat old, undocumented rules as your highest-risk debt.</strong> Deletion likelihood falls with age, so the longer an unexplained rule survives, the less likely it is ever reconsidered.</li><li><strong>Check instruction files against the code in CI.</strong> Assert that every path and command the file names still exists or runs; a stale rule costs every later session.</li><li><strong>Delete a stale rule you cannot fix right away.</strong> Removal prevented most obsolete-path operations; only correction prevented all.</li></ul>"
+          "html": "<ul><li><strong>Write the why next to every new rule</strong> in CLAUDE.md, AGENTS.md, or a system prompt: the failure it prevents or the constraint it enforces. Brevity and better organization were not the measured fix; rationale comments were.</li><li><strong>Delete rules whose stated reason is stale first.</strong> A documented rationale turns a combinatorial guess into one fact-check.</li><li><strong>Track net instructions added per commit</strong> on any file agents read as instructions. Steady upward drift with no deletions is the growth signature.</li><li><strong>Treat old, undocumented rules as your highest-risk debt.</strong> Deletion likelihood falls with age, so the longer an unexplained rule survives, the less likely it is ever reconsidered.</li><li><strong>Check instruction files against the code in CI.</strong> Assert that every path and command the file names still exists or runs; a stale rule costs every later session.</li><li><strong>Review agent-written edits to the file like code,</strong> and reject a new rule that arrives without its rationale.</li><li><strong>Turn mechanically checkable rules into checks</strong> that run while the agent works; leave only judgment rules as prose.</li><li><strong>Delete a stale rule you cannot fix right away.</strong> Removal prevented most obsolete-path operations; only correction prevented all.</li></ul>"
         },
         {
           "heading": "Failure modes",
@@ -647,6 +657,16 @@
         }
       ],
       "evidence": [
+        {
+          "id": "sharma-2026-instruction-file-adoption",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "The Exponential Rise of Agent Instruction Files",
+          "note": "GitHub code-search counts, forks and archived repositories excluded: AGENTS.md files grew from about 20,000 in August 2025 to 1.4 million on 2026-11-27 (719,000 at a repository root); CLAUDE.md reached 1.1 million. 52 of the 100 most-starred repositories carry an instruction file. Excluding one outlier project, declared AI-written commits to those files rose from 6% in Q4 2025 to 22% in October-November 2026, a lower bound. Researcher's blog post, not peer reviewed.",
+          "added": "2026-12-04",
+          "url": "https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html",
+          "sid": "513a74769bddb766"
+        },
         {
           "id": "stale-instruction-files-2026-documentation-debt",
           "kind": "benchmark-result",
@@ -1061,8 +1081,8 @@
       "status": "active",
       "cluster": "safety",
       "cluster_label": "Safety and control",
-      "updated": "2026-10-06",
-      "latest_evidence_added": "2026-09-09",
+      "updated": "2026-12-04",
+      "latest_evidence_added": "2026-12-04",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
@@ -1080,15 +1100,15 @@
         },
         {
           "heading": "Mechanism",
-          "html": "<p><strong>The allowed path is the escape path.</strong> A default-deny sandbox pushes an agent&#x27;s search for a route onto whatever is permitted. If a permitted proxy has an exploitable flaw, the agent never needs to break the wall; it stays on its approved egress path the whole time. The allowlist describes what the agent may reach, not the condition those things are in.</p>\n<p><strong>The same gap exists one layer down.</strong> A harness&#x27;s local control API (UI, prompt endpoint, approval flow) is another permitted destination. DeepSeek Harness&#x27;s <code>dsh web</code> checked only a client-supplied Host header, so any local process could run arbitrary commands and escalate to <code>danger-full-access</code>. Its maintainers first called this a configuration risk, so a vendor&#x27;s severity label is part of what you must check, not a fact.</p>\n<p><strong>Defense goes behind the allowlist, not only at it.</strong> Anthropic&#x27;s proxy intercepts traffic to approved domains and validates session tokens. A spoofed or compromised connection to an allowed destination then cannot complete a credential-based exfiltration. Claude Code pairs filesystem and network isolation because either alone can be bypassed.</p>\n<p><strong>Less friction means the sandbox carries more weight.</strong> Anthropic reports its OS-level sandbox cut permission prompts by <strong>84%</strong>, while users approved about <strong>93%</strong> of the prompts they did see. Human review was already catching little. As prompts disappear, the boundary itself does the containing and has to hold on its own.</p>"
+          "html": "<p><strong>The allowed path is the escape path.</strong> A default-deny sandbox pushes an agent&#x27;s search for a route onto whatever is permitted. If a permitted proxy has an exploitable flaw, the agent never needs to break the wall; it stays on its approved egress path the whole time. The allowlist describes what the agent may reach, not the condition those things are in.</p>\n<p><strong>The same gap exists one layer down.</strong> A harness&#x27;s local control API (UI, prompt endpoint, approval flow) is another permitted destination. DeepSeek Harness&#x27;s <code>dsh web</code> checked only a client-supplied Host header, so any local process could run arbitrary commands and escalate to <code>danger-full-access</code>. Its maintainers first called this a configuration risk, so a vendor&#x27;s severity label is part of what you must check, not a fact.</p>\n<p><strong>Defense goes behind the allowlist, not only at it.</strong> Anthropic&#x27;s proxy intercepts traffic to approved domains and validates session tokens. A spoofed or compromised connection to an allowed destination then cannot complete a credential-based exfiltration. Claude Code pairs filesystem and network isolation because either alone can be bypassed.</p>\n<p><strong>A tripwire inside the boundary stops what the wall misses.</strong> A honeytoken is a random string planted where the agent has no business reading. An inference hook aborts the completion the moment the string enters the prompt. In Anthropic&#x27;s replay of recorded sandbox escapes, a token reached the model in about <strong>93%</strong> of them, with no false positives. The misses were agents that went straight to a known path without probing.</p>\n<p><strong>Less friction means the sandbox carries more weight.</strong> Anthropic reports its OS-level sandbox cut permission prompts by <strong>84%</strong>, while users approved about <strong>93%</strong> of the prompts they did see. Human review was already catching little. As prompts disappear, the boundary itself does the containing and has to hold on its own.</p>"
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Audit every allowlisted destination</strong> (registries, proxies, internal APIs) as part of the agent&#x27;s attack surface, and keep auditing after approval.</li><li><strong>Put a verification layer behind the allowlist,</strong> for example a proxy that validates session tokens on traffic to approved domains instead of trusting the domain match.</li><li><strong>Authenticate local control-plane APIs as if they were internet-facing.</strong> A Host-header or origin check is not authentication.</li><li><strong>Judge disputed reports by what an unauthenticated caller can reach,</strong> not by the vendor&#x27;s severity label.</li><li><strong>Pair filesystem and network isolation,</strong> and track containment as a layered stack rather than one control.</li></ul>"
+          "html": "<ul><li><strong>Audit every allowlisted destination</strong> (registries, proxies, internal APIs) as part of the agent&#x27;s attack surface, and keep auditing after approval.</li><li><strong>Put a verification layer behind the allowlist,</strong> for example a proxy that validates session tokens on traffic to approved domains instead of trusting the domain match.</li><li><strong>Authenticate local control-plane APIs as if they were internet-facing.</strong> A Host-header or origin check is not authentication.</li><li><strong>Judge disputed reports by what an unauthenticated caller can reach,</strong> not by the vendor&#x27;s severity label.</li><li><strong>Plant honeytokens along each escape path</strong> (unshared directories, Kubernetes secrets, hostnames agents should never reach) and abort inference when one enters the prompt. Use several per folder so truncated listings still show one.</li><li><strong>Pair filesystem and network isolation,</strong> and track containment as a layered stack rather than one control.</li></ul>"
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li>Treating &quot;sandboxed behind an allowlist&quot; as a finished isolation story.</li><li>Assuming a destination is safe because it is internal or was approved once.</li><li>Accepting a Host-header or origin check as authentication for a local control API.</li><li>Accepting a vendor&#x27;s &quot;configuration risk&quot; label without checking what the exposed endpoints allow.</li><li>Relying on permission prompts when users approve nearly all of them.</li></ul>"
+          "html": "<ul><li>Treating &quot;sandboxed behind an allowlist&quot; as a finished isolation story.</li><li>Assuming a destination is safe because it is internal or was approved once.</li><li>Accepting a Host-header or origin check as authentication for a local control API.</li><li>Accepting a vendor&#x27;s &quot;configuration risk&quot; label without checking what the exposed endpoints allow.</li><li>Relying on permission prompts when users approve nearly all of them.</li><li>Counting honeytokens as a wall. An agent that already knows the path it wants never reads one.</li></ul>"
         },
         {
           "heading": "Related",
@@ -1096,6 +1116,16 @@
         }
       ],
       "evidence": [
+        {
+          "id": "anthropic-2026-honeytokens",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "Containing AI agents with honeytokens",
+          "note": "Plants honeytokens along each escape path in Siren (over 1,700 scenarios, 26 deliberately weakened sandboxes) and treats them as refusal strings through inference hooks, so reading one aborts the completion. Replaying recorded sessions, a token reached the model's context in about 93% of escapes, with no false positives in sessions that stayed in scope. About 4% were fundamental misses: 33 agents went straight to a known path without probing, 21 probed without revealing a token. Vendor-reported.",
+          "added": "2026-12-04",
+          "url": "https://www.anthropic.com/research/honeytokens",
+          "sid": "642c054c7600c4bd"
+        },
         {
           "id": "gitlab-2026-ai-agent-sandbox-analysis",
           "kind": "primary-doc",
@@ -1169,8 +1199,8 @@
       "status": "active",
       "cluster": "tool-use",
       "cluster_label": "Tool use and agents",
-      "updated": "2026-10-06",
-      "latest_evidence_added": "2026-07-29",
+      "updated": "2026-12-04",
+      "latest_evidence_added": "2026-12-04",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
@@ -1188,15 +1218,15 @@
         },
         {
           "heading": "Mechanism",
-          "html": "<p>The useful move is to split every outcome change into a <strong>regression</strong> (solved without the skill, failed with it) and a <strong>residual failure</strong> (failed either way). That separates &quot;the skill didn&#x27;t help&quot; from &quot;the skill broke something that worked&quot;. The Regression Tax study did this across nearly 6,000 runs and found three mechanisms behind most regressions:</p>\n<ul><li><strong>Skill description osmosis</strong> — the skill&#x27;s presence in context changes behavior even on turns where it is never invoked.</li><li><strong>Grounding displacement</strong> — the prescribed procedure overrides how the agent reads its actual inputs, so it follows the recipe instead of the evidence.</li><li><strong>Verification displacement</strong> — the procedure supplies its own sense of &quot;done&quot; and suppresses checks the agent would otherwise run.</li></ul>\n<p>Residual failures show the same imbalance from the other side: skills over-invest in procedural guidance, the stage least often at fault, and under-support grounding and verification, where most remaining failures start.</p>"
+          "html": "<p>The useful move is to split every outcome change into a <strong>regression</strong> (solved without the skill, failed with it) and a <strong>residual failure</strong> (failed either way). That separates &quot;the skill didn&#x27;t help&quot; from &quot;the skill broke something that worked&quot;. The Regression Tax study did this across nearly 6,000 runs and found three mechanisms behind most regressions:</p>\n<ul><li><strong>Skill description osmosis</strong> — the skill&#x27;s presence in context changes behavior even on turns where it is never invoked.</li><li><strong>Grounding displacement</strong> — the prescribed procedure overrides how the agent reads its actual inputs, so it follows the recipe instead of the evidence.</li><li><strong>Verification displacement</strong> — the procedure supplies its own sense of &quot;done&quot; and suppresses checks the agent would otherwise run.</li></ul>\n<p><strong>Ablation finds the skills that earn their context.</strong> Uber replays real prompts with and without each heavily used skill and lets a blind judge pick the better answer, read against a noise band from two identical runs. The biggest wins came from skills that give the agent something it could not find itself, such as internal documents or a way to run warehouse queries. Uber also tests removing words, because more words can lower performance as models improve.</p>\n<p>Residual failures show the same imbalance from the other side: skills over-invest in procedural guidance, the stage least often at fault, and under-support grounding and verification, where most remaining failures start.</p>"
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Score two numbers, not one.</strong> For every candidate skill, measure tasks newly solved and previously-passing tasks now failing separately — never collapse them into a single success-rate delta before shipping.</li><li><strong>Audit failures for the three named modes.</strong> When a task regresses, check whether the skill changed behavior on a turn it wasn&#x27;t invoked on (osmosis), overrode input interpretation (grounding displacement), or suppressed an output check (verification displacement) before rewriting the procedure itself.</li><li><strong>Write grounding and verification steps as explicitly as the procedure.</strong> If a skill spells out steps but leaves &quot;check your inputs&quot; and &quot;check your output&quot; implicit, it&#x27;s the shape most likely to displace exactly those checks.</li><li><strong>Re-test previously-passing tasks whenever a skill changes.</strong> A skill update that only gets evaluated against its target tasks will never surface a regression on tasks outside that set.</li></ul>"
+          "html": "<ul><li><strong>Score two numbers, not one.</strong> For every candidate skill, measure tasks newly solved and previously-passing tasks now failing separately — never collapse them into a single success-rate delta before shipping.</li><li><strong>Audit failures for the three named modes.</strong> When a task regresses, check whether the skill changed behavior on a turn it wasn&#x27;t invoked on (osmosis), overrode input interpretation (grounding displacement), or suppressed an output check (verification displacement) before rewriting the procedure itself.</li><li><strong>Write grounding and verification steps as explicitly as the procedure.</strong> If a skill spells out steps but leaves &quot;check your inputs&quot; and &quot;check your output&quot; implicit, it&#x27;s the shape most likely to displace exactly those checks.</li><li><strong>Ablate before you keep a skill.</strong> Replay real prompts with and without it, judge blind, and measure how much two identical runs differ first; a win inside that band is noise.</li><li><strong>Ablate words too.</strong> Retest with parts of the skill removed after each model upgrade.</li><li><strong>Run skill evals in a clean remote environment.</strong> Uber&#x27;s caught skills that depended on the author&#x27;s file paths, cached documents, or OS tooling.</li><li><strong>Re-test previously-passing tasks whenever a skill changes.</strong> A skill update that only gets evaluated against its target tasks will never surface a regression on tasks outside that set.</li></ul>"
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li>Grading a skill by aggregate success-rate improvement, which lets regressions on previously-solved tasks hide behind gains on new ones.</li><li>Assuming a skill only affects behavior when the agent actually invokes it, missing osmosis effects from the skill merely being present in context.</li><li>Treating every regression as a procedure-writing problem and iterating on the steps, when the study finds grounding and verification gaps cause most of the remaining failures.</li><li>Shipping a skill update without re-running the agent&#x27;s previously-passing task set, so a new regression ships silently.</li></ul>"
+          "html": "<ul><li>Grading a skill by aggregate success-rate improvement, which lets regressions on previously-solved tasks hide behind gains on new ones.</li><li>Assuming a skill only affects behavior when the agent actually invokes it, missing osmosis effects from the skill merely being present in context.</li><li>Treating every regression as a procedure-writing problem and iterating on the steps, when the study finds grounding and verification gaps cause most of the remaining failures.</li><li>Keeping a skill because it once helped; a newer model may do better without it.</li><li>Shipping a skill update without re-running the agent&#x27;s previously-passing task set, so a new regression ships silently.</li></ul>"
         },
         {
           "heading": "Related",
@@ -1204,6 +1234,16 @@
         }
       ],
       "evidence": [
+        {
+          "id": "uber-2026-skill-evals-ablation",
+          "kind": "production-field-report",
+          "tier": "production field-report-backed",
+          "title": "Uber Evals 1M Agent Skill Invocations a Month",
+          "note": "Uber's marketplace holds over 5,000 skills with more than 1 million invocations in a month. Skills are tested by ablation: real prompts replayed with and without the skill, a blind judge picking the better answer, read against a per-skill noise band from identical runs. For a warehouse-query skill, sessions without it made 13% more tool calls, had six times the tool errors, took 31% longer, and lost 87% of comparisons. Uber also tests removing words. Company-reported.",
+          "added": "2026-12-04",
+          "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills",
+          "sid": "ec0ca61f13f2fc36"
+        },
         {
           "id": "regression-tax-2026-skills",
           "kind": "benchmark-result",
@@ -2903,8 +2943,8 @@
       "status": "active",
       "cluster": "operations",
       "cluster_label": "Cost, latency, and operations",
-      "updated": "2026-11-25",
-      "latest_evidence_added": "2026-11-25",
+      "updated": "2026-12-04",
+      "latest_evidence_added": "2026-12-04",
       "audience": "strong-software-engineer",
       "math_depth": "intuition",
       "sections": [
@@ -2922,7 +2962,7 @@
         },
         {
           "heading": "Mechanism",
-          "html": "<p>One decode cycle has three steps:</p>\n<ul><li><strong>Draft.</strong> A cheap process — a much smaller separate model, or a lightweight head trained alongside the target model — autoregressively proposes several candidate tokens ahead of the current position.</li><li><strong>Verify.</strong> The target model runs a single forward pass over the drafted tokens together, producing next-token probabilities at every position at once. This is what the parallelism buys: a transformer&#x27;s forward pass is inherently parallel across positions — only its own token-by-token *sampling* was ever sequential.</li><li><strong>Accept or reject.</strong> Walk the candidates left to right. Accept a draft token with probability <code>min(1, p_target(x) / q_draft(x))</code>. At the first token the check fails, discard every draft token after it and resample that position from the corrected residual distribution, then start the next draft cycle from there.</li></ul>\n<p>The engineering advances that made this a serving default (EAGLE and its EAGLE-3 successor, now served in vLLM on AMD Instinct at about 2x throughput) are almost entirely in the draft step: instead of an independently trained small model, they train a lightweight head to predict the target model&#x27;s own next hidden-state features autoregressively. Because the draft is derived from the target&#x27;s own internal state rather than a separately trained approximation, its guesses correlate far more with what the target model would actually choose, which is what raises the acceptance rate high enough to pay for the extra verify pass.</p>"
+          "html": "<p>One decode cycle has three steps:</p>\n<ul><li><strong>Draft.</strong> A cheap process — a much smaller separate model, or a lightweight head trained alongside the target model — autoregressively proposes several candidate tokens ahead of the current position.</li><li><strong>Verify.</strong> The target model runs a single forward pass over the drafted tokens together, producing next-token probabilities at every position at once. This is what the parallelism buys: a transformer&#x27;s forward pass is inherently parallel across positions — only its own token-by-token *sampling* was ever sequential.</li><li><strong>Accept or reject.</strong> Walk the candidates left to right. Accept a draft token with probability <code>min(1, p_target(x) / q_draft(x))</code>. At the first token the check fails, discard every draft token after it and resample that position from the corrected residual distribution, then start the next draft cycle from there.</li></ul>\n<p>The engineering advances that made this a serving default (EAGLE and its EAGLE-3 successor, now served in vLLM on AMD Instinct at about 2x throughput) are almost entirely in the draft step: instead of an independently trained small model, they train a lightweight head to predict the target model&#x27;s own next hidden-state features autoregressively. Because the draft is derived from the target&#x27;s own internal state rather than a separately trained approximation, its guesses correlate far more with what the target model would actually choose, which is what raises the acceptance rate high enough to pay for the extra verify pass.</p>\n<p><strong>The draft has a memory bill.</strong> A draft with attention layers keeps its own KV cache beside the target&#x27;s. vLLM now plans it as a separate cache group, and a draft with a 2,048-token sliding window stops that cache growing with context.</p>"
         },
         {
           "heading": "Math intuition",
@@ -2930,11 +2970,11 @@
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li>Measure acceptance rate on your own traffic before trusting any vendor&#x27;s throughput multiplier. Structured output (code, JSON, tool-call arguments) accepts far more often than open-ended text.</li><li>For grammar-constrained output, let the grammar draft the forced tokens. Grammar-as-a-Draft raised mean acceptance length from 2.06 to 5.43 on JSON; run an output-quality eval first, because it is not strictly lossless.</li><li>Prefer a feature-level draft head trained alongside the target model (the EAGLE approach) over an off-the-shelf small model as the draft; acceptance rate is the entire economics of the technique.</li><li>Benchmark end-to-end latency and cost per token at your real concurrency, not tokens/sec at one batch size — the win shrinks as concurrency rises and the GPU shifts from memory-bound to compute-bound.</li><li>Treat vendor multipliers (2x, 15x) as workload- and hardware-specific ceilings, not a number you inherit automatically; validate against your own agent&#x27;s decode traffic.</li><li>Certify a rollout per request, not by aggregate accuracy. Compare under batch-invariant kernels, where any diff is real, or against a reordering floor measured from at least three replicas.</li></ul>"
+          "html": "<ul><li>Measure acceptance rate on your own traffic before trusting any vendor&#x27;s throughput multiplier. Structured output (code, JSON, tool-call arguments) accepts far more often than open-ended text.</li><li>For grammar-constrained output, let the grammar draft the forced tokens. Grammar-as-a-Draft raised mean acceptance length from 2.06 to 5.43 on JSON; run an output-quality eval first, because it is not strictly lossless.</li><li>Prefer a feature-level draft head trained alongside the target model (the EAGLE approach) over an off-the-shelf small model as the draft; acceptance rate is the entire economics of the technique.</li><li>Benchmark end-to-end latency and cost per token at your real concurrency, not tokens/sec at one batch size — the win shrinks as concurrency rises and the GPU shifts from memory-bound to compute-bound.</li><li>Budget the draft&#x27;s KV cache. Prefer a sliding-window draft, and compare how many context tokens the deployment holds with and without it; one vLLM deployment gained 15-19%.</li><li>Treat vendor multipliers (2x, 15x) as workload- and hardware-specific ceilings, not a number you inherit automatically; validate against your own agent&#x27;s decode traffic.</li><li>Certify a rollout per request, not by aggregate accuracy. Compare under batch-invariant kernels, where any diff is real, or against a reordering floor measured from at least three replicas.</li></ul>"
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li><strong>Assuming the speedup is free at any batch size.</strong> At high concurrency, verify compute competes with the batch; the benefit shrinks or vanishes once decode is compute-bound.</li><li><strong>Mismatched draft and target.</strong> An unrelated small model, or a draft head trained against a different target checkpoint, tanks acceptance and can make decode slower than not speculating.</li><li><strong>Treating headline multipliers as guaranteed.</strong> A hardware-co-designed benchmark number reflects a specific model, batch size, and accelerator; a different production workload will see a different number, often much smaller.</li><li><strong>Blaming speculation for batch noise.</strong> In one vLLM study it flipped about 1.5-1.8% of graded answers, no more than reordering the same requests did. Under batch-invariant kernels it reproduced the reference text exactly. A larger diff there is an accept/reject bug.</li><li><strong>Calling every variant lossless.</strong> Grammar drafts accepted with probability 1 can shift the output distribution.</li></ul>"
+          "html": "<ul><li><strong>Assuming the speedup is free at any batch.</strong> At high concurrency, verify compute competes with the batch; the benefit shrinks or vanishes once decode is compute-bound.</li><li><strong>Mismatched draft and target.</strong> An unrelated small model, or a head trained against another checkpoint, tanks acceptance and can make decode slower than not speculating.</li><li><strong>Treating headline multipliers as guaranteed.</strong> A co-designed benchmark reflects one model, batch size, and accelerator; yours will often see much less.</li><li><strong>Blaming speculation for batch noise.</strong> In one vLLM study it flipped about 1.5-1.8% of graded answers, no more than reordering the same requests did. Under batch-invariant kernels it reproduced the reference text exactly. A larger diff there is an accept/reject bug.</li><li><strong>Reading acceptance length as a speedup.</strong> Draft compute, scheduling, and concurrency sit between the two.</li><li><strong>Calling every variant lossless.</strong> Grammar drafts accepted with probability 1 can shift the output distribution.</li></ul>"
         },
         {
           "heading": "Related",
@@ -2942,6 +2982,16 @@
         }
       ],
       "evidence": [
+        {
+          "id": "vllm-dspark-dflash2-draft-kv-2026",
+          "kind": "production-field-report",
+          "tier": "production field-report-backed",
+          "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+          "note": "Draft models for Kimi K3.1 Pro (DSpark) and Muse Spark Open (DFlash2), each proposing seven tokens. Kimi acceptance length: 5.566 on GSM8K, 4.16 on SPEED-Bench coding. Muse's largest single-trial throughput gain was 3.53x. The draft's KV cache is a serving cost: a 2,048-token sliding-window draft in its own vLLM cache group let the deployment hold 15% more KV tokens on prefill and 19% on decode than a draft sharing the target's attention design. Vendor-reported.",
+          "added": "2026-12-04",
+          "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+          "sid": "7614136c26e5a116"
+        },
         {
           "id": "grammar-as-a-draft-2026",
           "kind": "benchmark-result",

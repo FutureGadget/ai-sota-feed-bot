@@ -357,7 +357,7 @@ def _github(repository: str, suffix: str, *, binary: bool = False) -> Any:
     request = urllib.request.Request(
         f"https://api.github.com/repos/{repository}/{suffix}",
         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-                 "X-GitHub-Api-Version": "2022-11-28"},
+                 "X-GitHub-Api-Version": "2026-03-10"},
     )
     # Artifact archives redirect to signed storage URLs. Never forward the
     # GitHub credential to the storage host.

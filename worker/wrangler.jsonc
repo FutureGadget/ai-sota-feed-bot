@@ -25,6 +25,12 @@
     { "binding": "DATA", "bucket_name": "llm-digest-data" }
   ],
 
+  // POST /api/push (api/push.js): 20 subscription writes per minute per IP,
+  // per Cloudflare location. namespace_id only has to be unique in the account.
+  "ratelimits": [
+    { "name": "PUSH_LIMITER", "namespace_id": "1101", "simple": { "limit": 20, "period": 60 } }
+  ],
+
   // Custom-domain cutover: uncomment once llm-digest.com DNS is on Cloudflare
   // (the zone already is, via the PostHog proxy worker) and you're ready to
   // take traffic off Vercel. See MIGRATION.md step 6.
@@ -39,7 +45,10 @@
     "LOCALIZED_FEED_ENABLED": "1",
     // Sender of the signup welcome email (api/subscribe.js); same as the
     // digest's EMAIL_FROM repository variable.
-    "EMAIL_FROM": "LLM Digest <digest@llm-digest.com>"
+    "EMAIL_FROM": "LLM Digest <digest@llm-digest.com>",
+    // Web Push application server key, public half (docs/how-to/push-notifications-setup.md).
+    // Empty keeps push off: /api/push answers 503 and no page offers notifications.
+    "VAPID_PUBLIC_KEY": "BAsoojNO8hXoTP0RlJwV-3IJWwFfKipVgUaajkNL88Z756nMLydiQhj1ULFgdX42Pm_44zenjBt0sszQl5UNiUQ"
     // Non-secret PostHog overrides can go here too (POSTHOG_HOST etc.).
     // Secrets (EMAIL_API_KEY, EMAIL_TOPIC_ID_DAILY, EMAIL_TOPIC_ID_WEEKLY,
     // EMAIL_SEGMENT_ID, EMAIL_SEGMENT_ID_KO, EMAIL_SEGMENT_ID_FOLLOWERS, POSTHOG_PROJECT_API_KEY,

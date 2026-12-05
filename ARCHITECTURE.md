@@ -48,7 +48,7 @@ Reader feedback loop (daily):
 
 ## Runtime
 - Scheduler: GitHub Actions —
-  - `feed-full-publish` (every two hours): runs `skills/ai-feed-digest-local/scripts/run_full.sh`
+  - `feed-full-publish` (every hour): runs `skills/ai-feed-digest-local/scripts/run_full.sh`
     end-to-end (collect -> single edition build -> stories/storylines/static
     pages -> prune -> commit/push)
   - `feed-ops-summary` (daily): operational health snapshot
@@ -81,8 +81,8 @@ published recap/Playbook indexes and their edition records, served storylines
 (including editorial overlays), compiled wiki/Foundations pages, and validated
 Skill Lab records. `/api/updates` returns this catalog alongside its legacy
 section signals. Its explicit R2 key allowlist is part of the producer
-contract. The browser renders it in the feed, Editor's Desk, section roots and
-`/updates`, and stores opened item versions locally.
+contract. The browser renders it in the Editor's Desk, in-feed desk inserts, section
+roots and `/updates`, and stores opened item versions locally.
 
 No producer writes a second shared manifest. Independently scheduled skill
 publications reach discovery through their existing commits and deployment;

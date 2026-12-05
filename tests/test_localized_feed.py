@@ -104,7 +104,7 @@ class FeedParamsTest(unittest.TestCase):
     def test_fetch_hands_the_params_to_the_feed_handler_and_parses_its_json(self) -> None:
         completed = subprocess.CompletedProcess([], 0, stdout='{"items": []}', stderr="")
         with patch.object(localized.subprocess, "run", return_value=completed) as run:
-            feed = localized._fetch_english_feed({"label": "brief", "limit": "5"})
+            feed = localized.fetch_english_feed({"label": "brief", "limit": "5"})
 
         self.assertEqual(feed, {"items": []})
         env = run.call_args.kwargs["env"]
@@ -140,6 +140,17 @@ class ItemJobTest(unittest.TestCase):
         job = localized.item_job(_mk_item(2, why_it_matters="  ", summary="Fallback summary"))
         self.assertEqual(job.context, "Fallback summary")
         self.assertNotIn("why_it_matters", job.fields)
+
+    def test_mechanical_why_is_never_sent_for_translation(self) -> None:
+        for why in ("Matches feed focus: agent, eval.", "Potential relevance to AI platform engineering; verify practical impact."):
+            with self.subTest(why=why):
+                self.assertNotIn("why_it_matters", localized.item_job(_mk_item(3, why_it_matters=why)).fields)
+
+    def test_a_mechanical_why_is_stored_in_english(self) -> None:
+        item = _mk_item(3, why_it_matters="Matches feed focus: agent.")
+        result = translator.Result(item["url"], {"title": "한국어 제목"}, 0.0)
+        entry = localized._card_entry(item, result, "m", datetime.now(timezone.utc))
+        self.assertEqual(entry["why_it_matters"], "Matches feed focus: agent.")
 
     def test_entry_keeps_hash_model_and_also_covered_urls(self) -> None:
         item = _mk_item(1, also_covered=[{"url": "https://other.example/story", "title": "Other coverage"}])
@@ -220,7 +231,7 @@ class BuildLocalizedFeedTest(unittest.TestCase):
             return {"items": items if params["label"] == "brief" else releases or [], "runs": []}
 
         with patch.object(sys, "argv", ["build_localized_feed.py", "--locale", "ko"]), \
-             patch.object(localized, "_fetch_english_feed", side_effect=fetch):
+             patch.object(localized, "fetch_english_feed", side_effect=fetch):
             localized.main(client=client or self.client)
 
     def _store(self) -> dict:
@@ -454,7 +465,7 @@ class BuildLocalizedFeedTest(unittest.TestCase):
 
     def test_dry_run_calls_nothing_and_writes_nothing(self) -> None:
         with patch.object(sys, "argv", ["build_localized_feed.py", "--dry-run"]), \
-             patch.object(localized, "_fetch_english_feed", return_value={"items": [_mk_item(0)]}):
+             patch.object(localized, "fetch_english_feed", return_value={"items": [_mk_item(0)]}):
             localized.main(client=self.client)
         self.assertEqual(self.client.calls, [])
         self.assertFalse(self.store_path.exists())

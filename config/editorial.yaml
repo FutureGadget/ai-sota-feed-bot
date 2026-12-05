@@ -57,6 +57,14 @@ source_roles:
     - paperswithcode_latest
   community:
     - hackernews_ai
+  # New agent-skill repositories Skill Radar flagged (config/skills.yaml
+  # `launches`). Their own role, like opinions have their own caps: as
+  # community they shared Hacker News's daily quota, which HN alone fills
+  # (16 of 16 on 2026-12-03), and the weekly bundle excludes community pool
+  # rows. A first-party post on the same repository still wins the story
+  # cluster.
+  launch:
+    - skill_radar_launches
   search:
     - search_agent_engineering_news
     - search_llm_ops_news
@@ -90,6 +98,12 @@ caps:
   practitioner: 3
   release: 4
   research: 4
+  # Posts from watched practitioner X accounts (type: opinion). The API caps
+  # them as their own lane, not as practitioner blogs: one per account here,
+  # two in all (role_totals), and the rest under the fold and in the
+  # Opinions tab.
+  opinion: 1
+  launch: 2
   default: 3
 
 # Cross-source totals for the API's accumulated pool. Per-source caps alone
@@ -106,6 +120,9 @@ role_totals:
   practitioner: 6
   release: 6
   research: 6
+  opinion: 2
+  # The skill_launches ranking lane's max_items.
+  launch: 2
 
 # Spread repeated sources through the served Brief. Within the cap-compliant
 # cards, the k-th card already placed from one source ranks at
@@ -406,9 +423,10 @@ story_clusters:
 
 seen:
   enabled: true
-  # How many recent processed editions to inspect. 24 runs at a 2-hour
-  # cadence is about two days of history; enough to catch repetition without
-  # loading the whole archive.
+  # How many recent processed editions to inspect. 24 runs at the hourly
+  # cadence is about one day of history; enough to catch repetition without
+  # loading the whole archive. The caps below count editions, so at one run
+  # an hour a cap of 12 retires a story after about 12 hours of showing.
   lookback_runs: 24
   # Maximum number of prior editions a story may appear in before it is
   # retired from the candidate pool. First-party engineering gets a longer
@@ -423,6 +441,7 @@ seen:
     search: 3
     release: 8
     research: 8
+    launch: 6
     default: 6
   # Corporate newsroom posts are first-party but not engineering. Give them a
   # short run so one policy/partnership item cannot hold a seat for days.

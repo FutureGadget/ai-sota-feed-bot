@@ -10,6 +10,7 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="Agent Skill Lab" />
@@ -19,11 +20,11 @@
   <meta name="twitter:image" content="https://www.llm-digest.com/og-default.png?v=ef31c609" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261119-readable" />
-  <script defer src="/posthog-client.js?v=20261128-recap-links"></script>
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-glitch" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
       var t = '';
@@ -32,17 +33,17 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261119-readable"></script>
+  <script defer src="/site-chrome.js?v=20261205-glitch"></script>
   <style>
     html { font-size:16px; -webkit-text-size-adjust:100%; text-size-adjust:100%; overflow-x:clip; }
     *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; line-height:1.5; overflow-x:clip; background:var(--bg); color:var(--fg);
+    body { margin:0; line-height:calc(1.5 + var(--lead, 0)); overflow-x:clip; background:var(--bg); color:var(--fg);
       font-family:var(--font-sans); }
     a { color:var(--accent); }
     button, select { color:inherit; background-color:var(--card); border-color:var(--border); }
     main { width:100%; max-width:980px; margin:1rem auto; padding:0 1.35rem 3rem; overflow-x:clip; }
     #meta { margin:.35rem 0 0; color:var(--muted); font-family:var(--font-mono);
-      font-size:.8rem; letter-spacing:.04em; }
+      font-size:.8125rem; letter-spacing:.04em; }
     /* display:block overrides the [role="alert"] flex default, so Retry sits
        centred under the message as the <br> intends. */
     .state { display:block; margin:2rem 0; padding:2.2rem 1rem; border:1px solid var(--border);
@@ -51,14 +52,14 @@
       color:var(--accent); cursor:pointer; }
     .lab-hero { margin:2.2rem 0 1.5rem; }
     .lab-kicker, .lab-label { font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; }
     .lab-kicker { margin:0 0 .6rem; color:var(--accent); }
     .lab-title { max-width:50rem; margin:0; font-family:var(--font-display);
-      font-size:clamp(2.6rem,7vw,4.8rem); line-height:.92; letter-spacing:-.045em; }
-    .lab-question { max-width:47rem; margin:1rem 0 0; font-size:1.08rem; line-height:1.58; font-weight:600; }
-    .lab-summary { max-width:47rem; margin:.7rem 0 0; color:var(--muted); font-size:.95rem; line-height:1.62; }
+      font-size:calc(clamp(2.6rem,7vw,4.8rem) * var(--display-scale, 1)); line-height:max(.92, var(--lead-floor, 0)); letter-spacing:calc(-.045em * var(--tight, 1)); }
+    .lab-question { max-width:47rem; margin:1rem 0 0; font-size:1.08rem; line-height:calc(1.58 + var(--lead, 0)); font-weight:600; }
+    .lab-summary { max-width:47rem; margin:.7rem 0 0; color:var(--muted); font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
     .lab-progress { display:flex; gap:.8rem; align-items:center; margin:1.1rem 0 0;
-      font-family:var(--font-mono); font-size:.68rem; color:var(--muted); }
+      font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
     .lab-progress-track { display:grid; grid-template-columns:repeat(3,2rem); gap:4px; }
     .lab-progress-track i { height:6px; border:1px solid var(--border); background:transparent; }
     .lab-progress-track i.on { border-color:var(--accent); background:var(--accent); }
@@ -67,89 +68,89 @@
       border-bottom:1px solid var(--border); border: 1px solid var(--border);
       background:var(--lab-wash); border-radius: 12px; }
     .lab-verdict .lab-label { display:block; margin:0 0 .35rem; color:var(--signal); }
-    .lab-verdict p { max-width:48rem; margin:0; font-size:1.15rem; line-height:1.5; font-weight:600; }
+    .lab-verdict p { max-width:48rem; margin:0; font-size:1.15rem; line-height:calc(1.5 + var(--lead, 0)); font-weight:600; }
     .lab-verdict .lab-recommendation { margin:.75rem 0 0; padding-top:.75rem; border-top:1px solid var(--border);
-      color:var(--muted); font-size:.9rem; font-weight:400; }
+      color:var(--muted); font-size:.9375rem; font-weight:400; }
     .lab-section { margin:2rem 0; padding-top:1rem; border-top:1px solid var(--border); }
     .lab-section > h2 { margin:0 0 .85rem; font-family:var(--font-display);
-      font-size:1.65rem; line-height:1; letter-spacing:-.02em; }
-    .lab-section-lead { max-width:48rem; margin:-.35rem 0 1rem; color:var(--muted); font-size:.88rem; }
+      font-size:1.65rem; line-height:1; letter-spacing:calc(-.02em * var(--tight, 1)); }
+    .lab-section-lead { max-width:48rem; margin:-.35rem 0 1rem; color:var(--muted); font-size:.9375rem; }
     .lab-conditions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--border); }
     .lab-condition { min-width:0; padding:1rem; border-right:1px solid var(--border); }
     .lab-condition:last-child { border-right:0; }
     .lab-condition .lab-label { display:block; color:var(--accent); }
     .lab-condition h3 { margin:.4rem 0 .55rem; font-family:var(--font-display);
       font-size:1.25rem; line-height:1; }
-    .lab-condition p { margin:0; color:var(--muted); font-size:.84rem; line-height:1.55; }
+    .lab-condition p { margin:0; color:var(--muted); font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); }
     .lab-table-wrap { overflow-x:auto; border:1px solid var(--border); }
-    .lab-table-title { margin:1.1rem 0 .45rem; font-size:.95rem; }
+    .lab-table-title { margin:1.1rem 0 .45rem; font-size:1rem; }
     .lab-table-title:first-child { margin-top:0; }
     .lab-results { width:100%; min-width:680px; border-collapse:collapse; }
     .lab-results th, .lab-results td { padding:.75rem .8rem; border-bottom:1px solid var(--border);
       text-align:left; vertical-align:top; }
     .lab-results thead th { color:var(--muted); font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
-    .lab-results tbody th { font-size:.86rem; }
-    .lab-results td { font-family:var(--font-mono); font-size:.75rem; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; }
+    .lab-results tbody th { font-size:.875rem; }
+    .lab-results td { font-family:var(--font-mono); font-size:.8125rem; }
     .lab-results tbody tr:last-child th, .lab-results tbody tr:last-child td { border-bottom:0; }
     .lab-finding { margin:.8rem 0 0; padding:.75rem 0 0; border-top:1px solid var(--border); }
     .lab-finding:first-of-type { border-top:0; }
     .lab-finding h3 { margin:0 0 .3rem; font-size:1rem; }
-    .lab-finding p { margin:0; color:var(--muted); font-size:.88rem; }
+    .lab-finding p { margin:0; color:var(--muted); font-size:.9375rem; }
     .lab-run-receipts { margin:1.3rem 0 0; }
     .lab-run-receipts > h3 { margin:0; font-size:1rem; }
-    .lab-run-receipts > p { margin:.25rem 0 .65rem; color:var(--muted); font-size:.82rem; }
+    .lab-run-receipts > p { margin:.25rem 0 .65rem; color:var(--muted); font-size:.875rem; }
     .lab-run-group { border-top:1px solid var(--border); }
     .lab-run-group:last-child { border-bottom:1px solid var(--border); }
     .lab-run-group summary { min-height:44px; display:flex; align-items:center; justify-content:space-between;
-      gap:.8rem; cursor:pointer; font-size:.86rem; font-weight:700; }
+      gap:.8rem; cursor:pointer; font-size:.875rem; font-weight:700; }
     .lab-run-group summary span:last-child { color:var(--muted); font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:400; text-transform: none; letter-spacing: 0; }
+      font-size: .8125rem; font-weight:400; text-transform: none; letter-spacing: 0; }
     .lab-run-list { margin:0 0 .85rem; padding:0; list-style:none; display:grid; gap:.65rem; }
     .lab-run { padding:.8rem; border:1px solid var(--border); background:var(--card); }
     .lab-run-head { display:flex; align-items:center; justify-content:space-between; gap:.8rem; }
-    .lab-run-head strong { font-family:var(--font-mono); font-size:.72rem; }
-    .lab-run-status { color:var(--muted); font-size:.76rem; }
+    .lab-run-head strong { font-family:var(--font-mono); font-size:.75rem; }
+    .lab-run-status { color:var(--muted); font-size:.8125rem; }
     .lab-run-status.pass { color:var(--signal); font-weight:700; }
     .lab-run-metrics { display:flex; flex-wrap:wrap; gap:.55rem 1rem; margin:.7rem 0 0; }
     .lab-run-metrics div { min-width:7rem; }
     .lab-run-metrics dt { color:var(--muted); font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
-    .lab-run-metrics dd { margin:.1rem 0 0; font-family:var(--font-mono); font-size:.7rem; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; }
+    .lab-run-metrics dd { margin:.1rem 0 0; font-family:var(--font-mono); font-size:.75rem; }
     .lab-run-trajectory { margin:.7rem 0 0; padding-top:.65rem; border-top:1px solid var(--border);
-      color:var(--muted); font-size:.82rem; line-height:1.5; }
+      color:var(--muted); font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); }
     .lab-run-trajectory .lab-label { display:block; margin-bottom:.2rem; color:var(--fg); }
     .lab-setup { display:grid; grid-template-columns:minmax(10rem,.65fr) minmax(0,1.35fr); gap:.6rem 1.5rem; }
     .lab-setup dt { color:var(--muted); font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
-    .lab-setup dd { margin:0; font-size:.88rem; }
-    .lab-setup code { font-size:.76rem; overflow-wrap:anywhere; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; }
+    .lab-setup dd { margin:0; font-size:.9375rem; }
+    .lab-setup code { font-size:.8125rem; overflow-wrap:anywhere; }
     .lab-list { margin:.4rem 0 0; padding-left:1.15rem; }
-    .lab-list li { margin:.35rem 0; font-size:.88rem; line-height:1.5; }
+    .lab-list li { margin:.35rem 0; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
     .lab-artifacts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
     .lab-artifact { min-width:0; padding:.6rem .75rem; border:1px solid var(--border); }
     .lab-artifact a { min-height:44px; display:flex; align-items:center; text-decoration:none;
-      font-family:var(--font-mono); font-size:.7rem; overflow-wrap:anywhere; }
+      font-family:var(--font-mono); font-size:.75rem; overflow-wrap:anywhere; }
     .lab-artifact:hover { border-color:var(--accent); }
-    .lab-artifact code { display:block; color:var(--muted); font-size:.62rem; overflow-wrap:anywhere; }
+    .lab-artifact code { display:block; color:var(--muted); font-size:.75rem; overflow-wrap:anywhere; }
     .lab-cta { margin:2rem 0 1rem; padding:1.1rem 1.2rem; border: 1px solid var(--border);
       background:var(--lab-wash); border-radius: 12px; }
     .lab-cta h2 { margin:0; font-family:var(--font-display); font-size:1.45rem; }
-    .lab-cta p { margin:.4rem 0 .8rem; color:var(--muted); font-size:.88rem; }
+    .lab-cta p { margin:.4rem 0 .8rem; color:var(--muted); font-size:.9375rem; }
     .lab-cta a { min-height:44px; display:inline-flex; align-items:center; padding:0 .9rem;
-      color:#fff; background:var(--accent); text-decoration:none; font-family:var(--font-mono);
-      font-size:.72rem; font-weight:700; }
+      color:var(--on-accent); background:var(--accent); text-decoration:none; font-family:var(--font-mono);
+      font-size:.75rem; font-weight:700; }
     .lab-end { display:flex; align-items:center; gap:.8rem; margin:2.2rem 0 .5rem;
       color:var(--signal); font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; }
     .lab-end::before, .lab-end::after { content:""; height:1px; flex:1; background:var(--border); }
     footer { margin-top:2.2rem; padding-top:.9rem; border-top:1px solid var(--border);
-      color:var(--muted); font-size:.82rem; }
+      color:var(--muted); font-size:.875rem; }
     button:focus-visible, a:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);
       outline-offset:3px; }
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
-      .lab-title { font-size:2.75rem; }
+      .lab-title { font-size:calc(2.75rem * var(--display-scale, 1)); }
       .lab-conditions { grid-template-columns:1fr; }
       .lab-condition { border-right:0; border-bottom:1px solid var(--border); }
       .lab-condition:last-child { border-bottom:0; }
@@ -164,7 +165,7 @@
   <main>
     <header class="site-chrome" data-site-section="/playbook">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
           <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
@@ -191,7 +192,7 @@
       <div class="site-actions-fallback" aria-label="Page actions">
         <a href="/playbook">Back to Playbook</a>
         <a id="jsonLink" href="/api/playbook?lab=protocol">View record as JSON</a>
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
     </header>
 
@@ -222,7 +223,6 @@
       try { localStorage.setItem('theme', theme); } catch {}
       const button = document.getElementById('themeToggle');
       if (!button) return;
-      button.textContent = theme === 'dark' ? '☀️' : '🌙';
       button.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
       button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     }
@@ -609,6 +609,6 @@
       'requestIdleCallback' in window ? requestIdleCallback(go, { timeout:5000 }) : setTimeout(go, 2500);
     }
   </script>
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
 </body>
 </html>

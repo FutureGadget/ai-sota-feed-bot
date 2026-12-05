@@ -1,7 +1,7 @@
 ---
 title: "Stanford's DeLM cuts multi-agent task cost ~50% by removing the central orchestrator"
 date: 2026-06-19
-theme: when-it-pays
+theme: topology-and-roles
 evidence: [19e4caf222bfb0d9]
 also: [agent-orchestration]
 ---

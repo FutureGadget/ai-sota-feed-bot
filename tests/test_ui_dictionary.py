@@ -23,7 +23,7 @@ TEMPLATES = {
     f"ui/templates/{spec[0]}": render_home.template_path(page).read_text(encoding="utf-8")
     for page, spec in render_home.PAGES.items()
 }
-EXTERNAL_SCRIPTS = ("site-chrome", "nav-updates", "subscribe-inline", "watchlist", "skills-strip")
+EXTERNAL_SCRIPTS = ("site-chrome", "nav-updates", "subscribe-inline", "watchlist", "reader-transfer", "install", "push")
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
 # Template text that is not translated on purpose: a product name and a file
@@ -175,7 +175,9 @@ class KeyUsageTest(unittest.TestCase):
             named |= literal_keys(text) | tokens(text)
         python_side = (ROOT / "pipeline" / "render_static_pages.py").read_text(encoding="utf-8")
         named |= set(re.findall(r"""ui\[['"]([\w.]+)['"]\]""", python_side))
-        dead = sorted(set(locales.ui(DEFAULT)) - named)
+        # Notification text the push sender writes in each reader's language.
+        named |= literal_keys((ROOT / "pipeline" / "push_notify.py").read_text(encoding="utf-8"))
+        dead =sorted(set(locales.ui(DEFAULT)) - named)
         self.assertEqual(dead, [], "remove keys nothing uses from config/ui/*.json")
 
     def test_external_script_fallbacks_match_the_default_dictionary(self) -> None:

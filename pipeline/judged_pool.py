@@ -42,6 +42,7 @@ ITEM_FIELDS = (
     "url",
     "source",
     "source_role",
+    "publisher_name",
     "type",
     "published",
     "story_key",

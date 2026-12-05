@@ -39,11 +39,13 @@ try:
     import judged_pool
     import story_store
     from content_fetch import strip_leading_code
+    from sources_config import OPINION_TYPE, is_opinion
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"deck_select", "editorial", "judged_pool", "story_store", "content_fetch"}:
+    if exc.name not in {"deck_select", "editorial", "judged_pool", "story_store", "content_fetch", "sources_config"}:
         raise
     from pipeline import deck_select, editorial, judged_pool, story_store
     from pipeline.content_fetch import strip_leading_code
+    from pipeline.sources_config import OPINION_TYPE, is_opinion
 
 ROOT = Path(__file__).resolve().parents[1]
 BRIEF_DIR = ROOT / "data" / "brief"
@@ -86,6 +88,7 @@ DISPLAY_FIELDS = (
     "time_decay_factor",
     "slot",
     "also_covered",
+    "publisher_name",
 )
 
 EMPTY = (None, "", [], {})
@@ -315,6 +318,8 @@ def gate_reason(row: dict[str, Any], config: dict[str, Any]) -> str | None:
     category = str(row.get("judge_category") or "").strip()
     if category in {str(v) for v in (config.get("exclude_categories") or [])}:
         return "off_topic"
+    if is_opinion(row):
+        return _opinion_gate_reason(row, config)
     if deck_select.is_release(row):
         return None
 
@@ -352,6 +357,19 @@ def gate_reason(row: dict[str, Any], config: dict[str, Any]) -> str | None:
         except (TypeError, ValueError):
             pass
     return None
+
+
+def _opinion_gate_reason(row: dict[str, Any], config: dict[str, Any]) -> str | None:
+    """An opinion is in unless the judge dropped it. A post is its own whole
+    text, so there is no evidence floor, and an unjudged post fails open."""
+    if str(row.get("judge_verdict") or "") == "drop":
+        return "judge_drop"
+    floor = float((config.get("opinion") or {}).get("min_admit_score", 0.10) or 0.0)
+    try:
+        score = float(row["judge_score"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return "score_low" if score < floor else None
 
 
 def first_sightings(
@@ -474,6 +492,7 @@ def _render_item(
         "judge_judged_at",
         "prefilter_score",
         "story_cluster_id",
+        "publisher_name",
     ):
         if merged.get(field) not in EMPTY:
             item[field] = merged[field]
@@ -511,10 +530,14 @@ def _update_item(item: dict[str, Any], row: dict[str, Any], display: dict[str, A
         item["source_count"] = len(sources) or 1
         changed = True
 
-    for field in ("summary_1line", "why_it_matters", "content_excerpt", "llm_category", "release_tier", "image_url"):
+    for field in ("summary_1line", "why_it_matters", "content_excerpt", "llm_category", "release_tier", "image_url", "publisher_name"):
         if item.get(field) in EMPTY and merged.get(field) not in EMPTY:
             item[field] = merged.get(field)
             changed = True
+    # Cards admitted before X posts were typed opinions said "news".
+    if is_opinion(merged) and not is_opinion(item):
+        item["type"] = OPINION_TYPE
+        changed = True
 
     # A story admitted while unjudged can gain a real judgment later; the
     # admission decision and seat do not change.
@@ -569,14 +592,20 @@ def _quota_reason(
     per_source = int(quotas.get("per_source_per_6h", 0) or 0)
     if per_source > 0 and _within_six_hours(all_items, source, admitted_at) >= per_source:
         return "source_quota"
+    today = list(existing.values()) + list(new_items.values())
+    if is_opinion(row):
+        opinion_cap = int((config.get("opinion") or {}).get("per_day", 0) or 0)
+        if opinion_cap > 0 and sum(1 for item in today if is_opinion(item)) >= opinion_cap:
+            return "opinion_quota"
+        return None
+    stories = [item for item in today if not is_opinion(item)]
     roles = quotas.get("roles") or {}
     role_cap = int(roles.get(role, roles.get("default", 0)) or 0)
-    role_count = sum(1 for item in existing.values() if str(item.get("source_role") or "") == role)
-    role_count += sum(1 for item in new_items.values() if str(item.get("source_role") or "") == role)
+    role_count = sum(1 for item in stories if str(item.get("source_role") or "") == role)
     if role_cap > 0 and role_count >= role_cap:
         return "role_quota"
     global_cap = int(quotas.get("global_per_day", 0) or 0)
-    if global_cap > 0 and len(existing) + len(new_items) >= global_cap:
+    if global_cap > 0 and len(stories) >= global_cap:
         return "global_quota"
     return None
 

@@ -29,6 +29,34 @@ class FrozenBenchmarkTest(unittest.TestCase):
         self.assertEqual(set(scores), {item["id"] for item in items})
 
 
+class OpinionBenchmarkTest(unittest.TestCase):
+    ITEMS = qb.DEFAULT_ITEMS.parent / "opinion_items.json"
+
+    def test_every_labeled_post_has_a_label_a_reason_and_the_post_text(self) -> None:
+        items = qb.load_items(self.ITEMS)
+        self.assertEqual(len({item["id"] for item in items}), len(items))
+        for item in items:
+            self.assertIn(item["expected"], {"keep", "drop"}, item["id"])
+            self.assertTrue(item["notes"].strip(), item["id"])
+            self.assertTrue(item["excerpt"].strip(), item["id"])
+            self.assertEqual(item["type"], "opinion", item["id"])
+        self.assertGreater(sum(1 for item in items if item["expected"] == "keep"), 0)
+        self.assertGreater(sum(1 for item in items if item["expected"] == "drop"), 0)
+
+    def test_the_benchmark_asks_every_post_the_opinion_question(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            args = Namespace(
+                provider="openrouter", items=str(self.ITEMS), config=str(qb.DEFAULT_CONFIG), scores=None,
+                out=tmp, threshold=None, limit=3, request_only=True,
+            )
+            self.assertEqual(qb.run(args), 0)
+            payloads = [json.loads(path.read_text()) for path in (Path(tmp) / "requests").glob("*.json")]
+        self.assertEqual(len(payloads), 3)
+        for payload in payloads:
+            self.assertIn("filler", payload["questions"])
+            self.assertNotIn("category", payload["questions"])
+
+
 class ExtractScoreTest(unittest.TestCase):
     def test_direct_and_nested_shapes(self) -> None:
         self.assertEqual(qb.extract_score(0.72), 0.72)

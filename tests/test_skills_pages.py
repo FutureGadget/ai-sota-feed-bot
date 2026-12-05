@@ -170,36 +170,14 @@ class SkillsPagesTest(unittest.TestCase):
         self.assertNotIn("still being reviewed", body)
         self.assertNotIn("provisional", body.lower())
 
-    def test_static_payloads_are_lean_and_ordered(self) -> None:
+    def test_static_payload_is_lean(self) -> None:
         with _web_dir() as tmp:
-            full_size, top_size = rsp.write_skills_static_json(self.artifact)
-            self.assertGreater(full_size, 0)
-            self.assertGreater(top_size, 0)
-
+            self.assertGreater(rsp.write_skills_static_json(self.artifact), 0)
             full = json.loads((tmp / "skills-data.json").read_text())
             self.assertNotIn(
                 "members", full["lanes"]["shelf"][0], "audit lists stay out of the client payload"
             )
             self.assertEqual(full["counts"]["shelf"], 1)
-
-            top = json.loads((tmp / "skills-top.json").read_text())
-            self.assertEqual(top["rising"][0]["id"], "new-rising")
-            self.assertEqual(
-                set(top["rising"][0]),
-                {
-                    "id", "lead", "practitioner", "stars", "unique_skills",
-                    "fork_ratio", "velocity_7d", "ports", "reason", "capability_label",
-                },
-            )
-
-    def test_feed_shell_hosts_the_strip(self) -> None:
-        shell = (ROOT / "web" / "index.html").read_text()
-        self.assertIn('id="skillsStrip"', shell)
-        self.assertIn("/skills-strip.css", shell)
-        self.assertIn("/skills-strip.js", shell)
-        self.assertIn('href="/skills"', shell)
-        # The band must start hidden: a missing artifact should cost no empty box.
-        self.assertIn('aria-label="Skill Radar" hidden', shell)
 
     def test_skills_routes_exist_in_the_worker_table(self) -> None:
         """An unmatched path has no asset fallback, so a missing route 404s silently."""

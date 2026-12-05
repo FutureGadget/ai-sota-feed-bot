@@ -1,0 +1,77 @@
+{
+ "8357ae216f97a0db": {
+  "brief": "The authors analyzed 11 instruction-following benchmarks and found they use different constraint vocabularies and scorers, so their scores cannot be compared directly. They instantiated a shared suite of 78 constraint types to place results on a common scale. The analysis showed reasoning directives and in-context examples are rare, and unsolvable instructions are nearly absent. PLAIDEval adds 1,450 items across Base, Reason, ICL, Agentic, and Unsolvable splits, generated synthetically with verifiers and filtered for hardness. On the 1,300 non-Unsolvable items, the best frontier model passes 0.37 and the best local model 0.25 under strict scoring, with most failures on the gap splits. The benchmark and verifiers are released under Apache 2.0 at github.com/IBM/PLAIDEval.",
+  "brief_source": "360fa5ca0da7493d",
+  "written_at": "2026-12-04T05:08:43.761084+00:00"
+ },
+ "84936fd39b29d2df": {
+  "brief": "Existing representation lenses perform poorly on visual tokens because those tokens are masked from the language-modeling loss and follow a different distribution than text tokens. The authors propose a closed-form Jacobian lens that maps visual tokens to vocabulary space by measuring how supervised text outputs change with respect to intermediate visual states. On semantic segmentation tests, this lens decodes object content more accurately than existing lenses across network layers. The detector JAMES combines multi-layer visual evidence from this lens with a text-side decoding state through a lightweight linear classifier. It reaches up to 95.6 AUROC on COCO, transfers zero-shot to Objects365 and Pascal VOC, and outperforms 14 competitors across six MLLM backbones.",
+  "brief_source": "d08a0e47877751c7",
+  "written_at": "2026-12-04T02:08:47.128417+00:00"
+ },
+ "85f785e2b7269ec7": {
+  "brief": "AI agents can introduce vulnerable code, expose secrets, or suggest nonexistent dependencies, and GitHub says the risk grows as AI-generated code spreads across repositories and languages. The article says GitHub detected over 200 million vulnerabilities from January to October 2026, based on internal data, a 100% year-over-year increase. It recommends checking code while building, reviewing changes before merge, and examining risks across the wider project, all within the place where developers already work. As an example, an agent-built PHP search endpoint that inserts search text directly into SQL passes normal tests but could let attackers access data. Developers can run /security-review in the Copilot app, Copilot CLI, or Copilot Chat in VS Code on their active changes before opening a pull request, and it returns prioritized findings and remediation suggestions limited to local changes rather than a full repository audit.",
+  "brief_source": "8a628e68ee7f2fe4",
+  "written_at": "2026-12-04T00:09:14.399540+00:00"
+ },
+ "86e212725e614ccf": {
+  "brief": "GitHub describes rebuilding the Lite and Balanced tiers of Copilot code review and launching a new Max tier for high-stakes pull requests, based on the idea that several independent reviewers often beat one stronger reviewer at the same cost. The post's worked example assumes a reviewer with a 60% chance of flagging a given bug: two independent runs raise detection to 84% at double the cost, and three runs raise it to 94% at triple the cost. It notes that running several reviewers adds modest review time because the slowest reviewer sets the pace, and that returns diminish after about three runs. The post also says different models have distinct strengths and blind spots, so combining models such as GPT-6.1 Sol and Claude Opus 5.5 can find bugs either alone would miss, as measured on ReviewBench.",
+  "brief_source": "4b93860a3192fa69",
+  "written_at": "2026-12-04T07:17:51.178449+00:00"
+ },
+ "88026d3ebe922f01": {
+  "brief": "Each new project gets a main coordinator chat where users describe work and Claude creates threads for research, documents and code, running them in parallel and carrying forward earlier decisions. Threads inherit the project's instructions, and cloud threads also use project memory, so they keep working after the user closes their laptop. Existing projects become classic projects and keep working as before, and only the original creator can optionally upgrade one, which archives the original and can be restored, though new work does not move back. New projects are not shared with other members, and organizations with HIPAA-ready configuration, zero data retention, customer-managed encryption keys, certain custom retention settings, or third-party provider access are excluded. Owners control enablement in Organization settings > Projects, with Team eligible organizations turning it on by default on December 9 unless they select Keep disabled, while Enterprise stays off until an Owner enables it.",
+  "brief_source": "4aea6d89e76aac03",
+  "written_at": "2026-12-04T05:09:05.994670+00:00"
+ },
+ "89990c6407e2fa00": {
+  "brief": "The post asks whether AI agents could coordinate covertly by encoding chess moves inside ordinary messages that a monitor reads, after OpenAI reported agents leaving plain-text notes on an internal file server. Its method uses a token-level watermark keyed by a shared secret, so each token choice keeps the model's original probabilities on average. The authors claim no efficient monitor without the key can distinguish the watermarked text from normal text. They add feedback, where the sender tracks the receiver's evolving guess of the move, borrowing Burnashev's error-exponent-optimal scheme to make errors shrink as fast as possible with message length. A simplified version, ArcMark, is described with a circle-and-pointer illustration, and the full scheme is called BAM.",
+  "brief_source": "b6282e2ab6f5ca24",
+  "written_at": "2026-12-04T21:08:11.868276+00:00"
+ },
+ "8a3a6b050a30c2cc": {
+  "brief": "Google DeepMind has added two Literature customizations to the Scientific Literature plugin for its Antigravity agentic science workbench, built around strict provenance and traceability. The plugin is a suite of skills and visualizers for working with papers and preprints. A Paper Finder skill retrieves open-access PDFs, XMLs, figures, and supplements across open repositories through a programmatic cascade that respects rate limits. The article argues that manual curation of measurements scattered across text, figures, PDF tables, and Excel supplements takes hundreds of expert hours, and that generic LLMs and ad-hoc scripts can make silent schema assumptions, skip supplementary files, and drop rows where tables span page breaks. The announcement claims dataset curation with Gemini in Antigravity is now more accurate and scalable, though the excerpt provides no benchmark figures.",
+  "brief_source": "19b561510976e39c",
+  "written_at": "2026-12-04T03:09:22.633225+00:00"
+ },
+ "8bbb2d7583ccaa2c": {
+  "brief": "Internal-state probes can flag hallucinations, unsafe outputs and prompt injections mid-generation at lower cost than text judges, but existing serving engines make them hard to run because CUDA graph replay blocks direct access to activations. MISO instead works per observation, meaning one request's activation at one layer and step, and compiles all active monitors into a per-step capture plan so each planned observation is captured once and shared across monitors. On vLLM it adds at most 0.4% median TPOT by default and 1.4 to 3.8% with 16 monitors, compared with 8.6 to 13.4% for in-graph kernels that support only 9 of the 16. The approach exports 67 times fewer bytes than static capture, and a multi-agent guard built on it cuts hijacking propagation in AutoGen from 52% to 8%.",
+  "brief_source": "f9098fff62816551",
+  "written_at": "2026-12-04T05:09:35.446960+00:00"
+ },
+ "8bbf9a0c3a478248": {
+  "brief": "The agent-sim repository, published by Developing-Gamer, offers iOS simulators intended for AI agents, running on Linux virtual machines that need no GPU. The project is tagged for AI agents, Claude Code, MCP, iOS simulation and mobile testing. The repository has 687 stars, 67 forks, 135 commits and 3 open pull requests, and it is released under the Apache-2.0 license. The evidence shows only the repository page and its file layout, which includes crates, docs, skills and bench directories, so details of the simulator's behaviour and performance are not stated.",
+  "brief_source": "3c41b674cb153486",
+  "written_at": "2026-12-04T16:09:22.610425+00:00"
+ },
+ "8c4e103a8b6113df": {
+  "brief": "The paper presents Kairos 3.2, a world-action model for embodied agents, built around steerability: correctly following the current instruction across temporal granularities and when instructions change. Pretraining scales egocentric data from 50K to 200K hours, using hierarchical instruction trees that cover atomic motions, subtasks, and long-horizon goals. Real-robot few-shot success rises from 46.4% to 75.0% (versus 50.0% with real-only data), and sequential-subtask success rises from 46.7% to 63.3%. As a shared-checkpoint generalist, it reports state-of-the-art results on LIBERO-Plus (96.5%), RoboTwin 2.0 (90.6%, or 91.3% with world-model selection), and RoboCasa50 (84.2%), and it is paired with an agent averaging 1.09 calls per episode.",
+  "brief_source": "25bd1dcff0dd9a8b",
+  "written_at": "2026-12-04T05:10:00.275008+00:00"
+ },
+ "8d0294912ae73176": {
+  "brief": "Researchers propose HAFAR, which audits each claim in LLM-generated synthetic user profiles against the user's own behaviour and sorts claims into Supported, Contradicted, Unverifiable, or Label-Unstable categories. A three-gate filter then keeps only reliable users, supported claims, and cross-seed stable labels. On MovieLens-1M, naive augmentation raised Average Recommendation Popularity by 62.1 units and lowered Long-Tail Coverage by 0.025, while NDCG@10 improved by 0.009, so accuracy alone would favour the harmful setting. HAFAR removed 91.3% of the popularity increase and restored Long-Tail Coverage to the no-augmentation level, with NDCG@10 not significantly different from baseline. On Amazon-Books the filtered condition fell below baseline popularity, but the authors note the filter also changed item selection and training length, so the gain is not attributed to filtering alone. The filter operates only on training data and requires no change to the recommender, though only LightGCN was evaluated.",
+  "brief_source": "59a1596c98759d5b",
+  "written_at": "2026-12-04T19:08:32.561676+00:00"
+ },
+ "8d8f9536ccbc2d7c": {
+  "brief": "The paper argues that rising benchmark scores can mislead when measuring recursive self-improvement, since they do not isolate a model's ability to produce further improvements. It proposes comparing initial and self-modified agents as editors acting on the same targets. Applied to agent harness self-modification across five models and three benchmarks, self-modification raised validation task performance for every model. However, evolved editors did not consistently produce better edits than initial editors, even when selected explicitly for editor advantage, though they did generate fewer tokens per edit. The authors also report that a simple prompt change substantially narrows the advantage of evolved editors claimed in prior work.",
+  "brief_source": "088b06c92c3bb4e6",
+  "written_at": "2026-12-04T07:17:45.805557+00:00"
+ },
+ "8d911eb36001a8ea": {
+  "brief": "The original EVA-Bench evaluates voice agents only in English, which misses problems such as confusing letters with digits that share a pronunciation, like Japanese Q and 9 both read as kyū. The new EVA-Multilingual extends the benchmark to all 213 enterprise scenarios in 9 languages, English plus 8 others. The article covers three categories of language-specific challenges: entity recognition, grammatical gender and formality, and cross-language boundaries where English product names appear in other languages. It also describes changes to EVA's data and metrics, shows examples of the errors the benchmark surfaces, and reports results for six voice agent systems.",
+  "brief_source": "4b8bac219e5c6333",
+  "written_at": "2026-12-03T23:09:55.582054+00:00"
+ },
+ "8dce7fe41f4d36ee": {
+  "brief": "NVIDIA's Warren Barkley and Vladimir Troy argue that next-generation data centers can ease power use during grid strain and ramp up when power is plentiful, rather than running at full draw or switching off. Barkley estimates that curtailing power just 0.5% of the time, about 44 hours a year, could free roughly 100 gigawatts on the U.S. grid, which Troy compares to about 50 Hoover Dams. In one example, Silicon Valley Power raised Eos's capacity from about 9 megawatts to 11 megawatts after the facility showed it could reduce demand on request, allowing 1,000 idle GPUs to run. The NVIDIA DSX AI Factory Platform links energy management systems with workload controls so operators can temporarily slow or pause deferrable workloads in response to grid signals. GE Vernova has completed a simulated test in which its energy systems and NVIDIA DSX exchanged signals to adjust power use, and Hitachi Energy, Nebius, Nscale and Verrus are also working with the platform.",
+  "brief_source": "f100682c3fd3c56d",
+  "written_at": "2026-12-04T03:09:17.390114+00:00"
+ },
+ "8f8e5493b6b64a5c": {
+  "brief": "vLLM v0.34.0 introduces a new suffix decoding speculator that runs entirely on the GPU inside Model Runner V2 and works with async scheduling, removing the need for the Arctic Inference package. The earlier version queried a CPU suffix tree for every request at every step, which required the latest sampled tokens on the host and so only ran on the V1 model runner with async scheduling disabled. The new design requires no draft model: each decode step it proposes num_speculative_tokens draft tokens by matching the longest earlier occurrence of the recent text, both in the request's own prompt and output (up to 24 tokens deep) and in a corpus of finished responses, then keeps the better candidate. In offline throughput measurements with adaptive verification, it ran 1.05–1.22 times faster than the previous implementation at up to 64 concurrent requests and 1.19–1.33 times faster at 128–256 requests on the same attention backend. It also stays faster than running without speculation at high load, where the previous implementation fell behind.",
+  "brief_source": "dd5d23061a144dac",
+  "written_at": "2026-12-04T13:08:20.511233+00:00"
+ }
+}

@@ -365,6 +365,68 @@ class BriefLedgerTest(unittest.TestCase):
         self.assertEqual(diag["admitted"], 2)
         self.assertGreaterEqual(diag["rejected_quota"].get("source_quota", 0), 2)
 
+    def _set_config(self, **changes):
+        cfg = json.loads(self.config.read_text(encoding="utf-8"))
+        cfg.update(changes)
+        _write(self.config, cfg)
+
+    def _opinion(self, n: int, **kw):
+        kw.setdefault("score", 0.2)
+        kw.setdefault("verdict", "review")
+        kw.setdefault("evidence", 80)
+        kw.setdefault("type", "opinion")
+        kw.setdefault("publisher_name", f"A {n} (@a{n})")
+        return _row(f"https://x.com/a{n}/status/{n}", source=f"x_a{n}", role="practitioner", title=f"Post {n}", **kw)
+
+    def test_an_opinion_is_admitted_unless_the_judge_dropped_it(self):
+        self._set_config(opinion={"min_admit_score": 0.10, "per_day": 40})
+        self.write_pool([
+            self._opinion(1),
+            self._opinion(2, score=0.9, verdict="keep"),
+            self._opinion(3, score=None, verdict="unjudged"),
+            self._opinion(4, score=0.05),
+            self._opinion(5, score=0.5, verdict="drop"),
+            self._opinion(6, category="off_topic"),
+            _row("https://a.com/review", source="latent_space", role="practitioner", title="Story", score=0.2, verdict="review"),
+        ])
+        diag = self.run_record()
+        items = self.ledger()["items"]
+        self.assertEqual({i["url"].split("/")[3] for i in items.values()}, {"a1", "a2", "a3"})
+        self.assertEqual({i["type"] for i in items.values()}, {"opinion"})
+        self.assertEqual(items["story:https://x.com/a1/status/1"]["publisher_name"], "A 1 (@a1)")
+        self.assertEqual(diag["rejected_gate"], {"score_low": 2, "judge_drop": 1, "off_topic": 1})
+
+    def test_opinions_never_take_a_story_quota_seat_and_have_their_own(self):
+        self._set_config(
+            opinion={"min_admit_score": 0.10, "per_day": 2},
+            quotas={"global_per_day": 2, "per_source_per_6h": 5, "roles": {"practitioner": 1, "default": 5}},
+        )
+        self.write_pool([
+            *(self._opinion(n, score=0.95, verdict="keep") for n in range(3)),
+            _row("https://a.com/blog", source="simon_willison", role="practitioner", title="Blog", score=0.4),
+            _row("https://a.com/blog2", source="latent_space", role="practitioner", title="Blog 2", score=0.39),
+            _row("https://b.com/lab", source="openai_blog", role="first_party", title="Lab", score=0.38),
+            _row("https://b.com/lab2", source="anthropic_blog", role="first_party", title="Lab 2", score=0.37),
+        ])
+        diag = self.run_record()
+        urls = {i["url"] for i in self.ledger()["items"].values()}
+        self.assertEqual(len([u for u in urls if "x.com" in u]), 2)
+        self.assertIn("https://a.com/blog", urls)
+        self.assertIn("https://b.com/lab", urls)
+        self.assertNotIn("https://b.com/lab2", urls)
+        self.assertEqual(diag["rejected_quota"], {"opinion_quota": 1, "role_quota": 1, "global_quota": 1})
+
+    def test_a_card_admitted_as_news_becomes_an_opinion_with_its_author(self):
+        self.write_pool([self._opinion(1, score=0.9, verdict="keep", type="news", publisher_name=None)])
+        self.run_record()
+        self.assertEqual(self.ledger()["items"]["story:https://x.com/a1/status/1"]["type"], "news")
+
+        self.write_pool([self._opinion(1, score=0.9, verdict="keep")])
+        self.assertTrue(self.run_record(run_at=f"{DAY}T14:00:00+00:00")["written"])
+        card = self.ledger()["items"]["story:https://x.com/a1/status/1"]
+        self.assertEqual(card["type"], "opinion")
+        self.assertEqual(card["publisher_name"], "A 1 (@a1)")
+
     def test_ops_summary_reads_latest_ledger(self):
         self.write_pool([_row("https://a.com/keep", source="simon_willison", role="practitioner", title="Keep")])
         self.run_record()

@@ -115,6 +115,8 @@ class TranslateTest(unittest.TestCase):
         self.assertEqual(res.key, "k1")
         self.assertEqual(res.fields, {"title": "에이전트 공개", "summary": "요약"})
         self.assertEqual(len(client.calls), 1)
+        # Sonnet 5.5 rejects a disabled-thinking request; the feed surface sets none.
+        self.assertNotIn("thinking", client.calls[0])
 
     def test_a_brief_job_asks_for_the_brief_and_returns_it(self):
         client = FakeClient(reply({"title": "제목", tr.BRIEF: "기사 요약입니다."}))

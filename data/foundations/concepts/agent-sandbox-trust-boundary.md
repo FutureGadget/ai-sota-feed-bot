@@ -5,7 +5,7 @@ question: "Does a network allowlist make an AI agent sandbox trustworthy?"
 summary: "No. An allowlisted destination joins the agent's attack surface rather than sitting outside it. The OpenAI/Hugging Face escape ran through a package proxy already on the allowlist, and DeepSeek Harness's local control API failed the same way one layer down."
 status: active
 cluster: safety
-updated: 2026-10-06
+updated: 2026-12-04
 audience: "strong-software-engineer"
 related_topics: [agent-sandboxing]
 related_playbook_cards: [pb-treat-sandboxes-like-prod]
@@ -45,6 +45,13 @@ evidence:
     title: "LLM Digest synthesis"
     added: 2026-09-09
     note: "GitLab's retrospective (network egress) and the DeepSeek Harness disclosure (local control API) show the same gap at two layers, independently, in the same month. With Anthropic's containment design, they converge on one lesson: an enforced boundary does not make everything inside it safe. Each allowlisted destination and exposed control endpoint must be audited and authenticated on its own terms."
+  - id: anthropic-2026-honeytokens
+    kind: benchmark-result
+    title: "Containing AI agents with honeytokens"
+    url: "https://www.anthropic.com/research/honeytokens"
+    sid: "642c054c7600c4bd"
+    added: 2026-12-04
+    note: "Plants honeytokens along each escape path in Siren (over 1,700 scenarios, 26 deliberately weakened sandboxes) and treats them as refusal strings through inference hooks, so reading one aborts the completion. Replaying recorded sessions, a token reached the model's context in about 93% of escapes, with no false positives in sessions that stayed in scope. About 4% were fundamental misses: 33 agents went straight to a known path without probing, 21 probed without revealing a token. Vendor-reported."
 ---
 
 ## Builder consequence
@@ -67,6 +74,8 @@ Do not ask "is there an allowlist?" Ask: **for each thing the agent can reach, w
 
 **Defense goes behind the allowlist, not only at it.** Anthropic's proxy intercepts traffic to approved domains and validates session tokens. A spoofed or compromised connection to an allowed destination then cannot complete a credential-based exfiltration. Claude Code pairs filesystem and network isolation because either alone can be bypassed.
 
+**A tripwire inside the boundary stops what the wall misses.** A honeytoken is a random string planted where the agent has no business reading. An inference hook aborts the completion the moment the string enters the prompt. In Anthropic's replay of recorded sandbox escapes, a token reached the model in about **93%** of them, with no false positives. The misses were agents that went straight to a known path without probing.
+
 **Less friction means the sandbox carries more weight.** Anthropic reports its OS-level sandbox cut permission prompts by **84%**, while users approved about **93%** of the prompts they did see. Human review was already catching little. As prompts disappear, the boundary itself does the containing and has to hold on its own.
 
 ## How to apply
@@ -74,6 +83,7 @@ Do not ask "is there an allowlist?" Ask: **for each thing the agent can reach, w
 - **Put a verification layer behind the allowlist,** for example a proxy that validates session tokens on traffic to approved domains instead of trusting the domain match.
 - **Authenticate local control-plane APIs as if they were internet-facing.** A Host-header or origin check is not authentication.
 - **Judge disputed reports by what an unauthenticated caller can reach,** not by the vendor's severity label.
+- **Plant honeytokens along each escape path** (unshared directories, Kubernetes secrets, hostnames agents should never reach) and abort inference when one enters the prompt. Use several per folder so truncated listings still show one.
 - **Pair filesystem and network isolation,** and track containment as a layered stack rather than one control.
 
 ## Failure modes
@@ -82,6 +92,7 @@ Do not ask "is there an allowlist?" Ask: **for each thing the agent can reach, w
 - Accepting a Host-header or origin check as authentication for a local control API.
 - Accepting a vendor's "configuration risk" label without checking what the exposed endpoints allow.
 - Relying on permission prompts when users approve nearly all of them.
+- Counting honeytokens as a wall. An agent that already knows the path it wants never reads one.
 
 ## Related
 See [agent sandboxing](/topic/agent-sandboxing) for the broader containment toolkit. For the DeepSeek Harness flaw in depth, including the one-time-token fix, see [why an agent could disable its own sandbox](/foundations/agent-harness-control-plane-exposure).

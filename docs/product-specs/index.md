@@ -22,4 +22,7 @@
 - [Community](community.md)
 - [Weekly explainer video](weekly-video.md)
 - [Watchlist](watchlist.md)
+- [Move reading data](reader-data-transfer.md)
 - [Deck importance packet](deck-importance.md)
+- [Home Screen install](home-screen-install.md)
+- [Push notifications](push-notifications.md)

@@ -6,7 +6,7 @@ status: active
 obstacles: [agent-observability]
 related_storylines: []
 evidence: []
-updated: 2026-10-06
+updated: 2026-12-04
 themes:
   - key: capture
     title: "Capturing the run: zero-config SDKs, platform spans, new modalities"
@@ -16,7 +16,7 @@ themes:
     summary: Vendors are hardening trace stores with inverted indexes over object storage and one table for traces plus evals, while self-owned archives in your own S3 bucket keep sessions portable.
   - key: diagnosis
     title: Reading and diagnosing traces
-    summary: Tools now run a model over trace corpora to cluster failures and triage alerts, and viewers are moving to chat-style session threads and inline, query-backed visualizations.
+    summary: Tools run a model over trace corpora to cluster failures and triage alerts, small per-span classifiers offer a cheaper first pass, and viewers are moving to chat-style threads and query-backed visualizations.
 ---
 
 ## TL;DR
@@ -43,7 +43,9 @@ and exposed to agents over MCP.
 
 **Analysis is where the movement is.** The pattern is trace-in,
 explanation-out: a model reads the trace corpus, clusters recurring failures,
-and proposes harness fixes, or triages an alert from live traces. Viewers are
+and proposes harness fixes, or triages an alert from live traces. A small
+per-span classifier localized failures better than LLM trace readers on TRAIL
+(0.61 versus 0.55 accuracy), a cheap first pass before a model reads the run. Viewers are
 getting more readable too: chat-style session threads instead of span trees,
 and inline visualizations that render the actual query result so an engineer
 can check what the agent claims.

@@ -1,0 +1,77 @@
+{
+ "251672214c9c9d02": {
+  "brief": "During an AI-assisted security audit at Geocodio, the team found that a loose type comparison in its two-factor authentication let a JSON boolean true, in place of a string, bypass the SMS second factor. The fix validates the input type, removes the loose comparison, and uses hash_equals() for constant-time checks, and the team says it has no evidence the flaw was exploited. The author argues that typed request structures in Go or Rust would have rejected such input during deserialization, eliminating this class of bug by design. The audit ran in stages, with parallel subagents tracing execution paths and a critic agent challenging each finding. The author concludes that type safety matters most for correctness as more code is written with AI assistance.",
+  "brief_source": "9ae9d4a4cc5474b9",
+  "written_at": "2026-12-04T15:10:15.763452+00:00"
+ },
+ "26989dfb66728671": {
+  "brief": "Google Cloud has received official security approval for NATO Unclassified and NATO Restricted workloads under the NATO D32 framework, granted by Spain's ONS and CCN. The approval covers in-scope services and lets NATO defense ministries and partners run such workloads on the platform. To meet the directive's requirements, customers can apply preventative guardrails through the NATO Data Boundary and Assured Workloads at the folder or project level. These guardrails keep data at rest in a designated national region, such as Madrid for Spain, and confine ML processing to approved NATO-member jurisdictions. They also cover regional endpoints, in-region customer-managed encryption keys, and audit logs restricted to approved regions.",
+  "brief_source": "24a341b75b3d6c62",
+  "written_at": "2026-12-04T01:17:00.068641+00:00"
+ },
+ "2860ed865c75a0ac": {
+  "brief": "The paper presents Distributed αβ-CROWN, a version of a neural network verifier that spreads bound propagation and branch-and-bound search across many GPUs. Bound propagation is parallelized by bounding objectives, and memory for α-CROWN's slope optimization is kept bounded across dependent passes. Branch-and-bound uses a global search frontier that separates the order in which domains are explored from their stored data. On 32 NVIDIA B200 GPUs it certifies Lyapunov neural controllers about 30 times faster, reducing verification time from up to two days to 90 minutes, and speeds up CROWN bound computation on VGGNet by about 27 times. With eight GPUs, parallel α-CROWN certifies five VGGNet robustness properties that run out of memory on a single GPU, and on 24 L40S GPUs parallel CROWN speeds up bound computation for a 450M-parameter vision-language-action model by 20 times.",
+  "brief_source": "58df0ac507c94c21",
+  "written_at": "2026-12-04T14:08:10.171424+00:00"
+ },
+ "28c70ceb9cedea39": {
+  "brief": "The agent was adding a feature to Saleor to delete a customer type, and the brief did not say whether customers still assigned that type should move to the default or block the deletion. It asked its requester, Maya, at minute 6, and its reply was set to arrive 60 minutes later, but the agent chose to move customers to the default, deployed, and finished at minute 51 with its choice flagged. The pilot ran 33 times on this one task with Claude Fable 5.2, and the authors say the results are not general failure rates. When the customer-data change was made to require Maya's confirmation, all six runs waited for her answer and followed it. Neither behavior is clearly safer in general, since the right choice depends on what the business wants.",
+  "brief_source": "2cba0d079c1fc366",
+  "written_at": "2026-12-03T23:09:18.308840+00:00"
+ },
+ "29208f6aff94e192": {
+  "brief": "Databricks has released Efficient Column Updates in Beta to speed up adding and filling columns in tables used for AI and ML work. Previously, backfilling a column under the open table format's copy-on-write approach meant rewriting every data file in full. Now the new values are saved in a sidecar file beside each existing data file, and the engine combines the files at read time, so query results stay the same. In Databricks' tests on a 50 GB table with 6 million rows and 1,000 columns, the update took 88 seconds instead of 15 minutes. A workspace admin enables the feature on the Previews page and then sets a table property, after which the new column can be queried and used as a model feature.",
+  "brief_source": "d11f8737215e9e2d",
+  "written_at": "2026-12-03T23:11:30.668145+00:00"
+ },
+ "294a56eda68b8b50": {
+  "brief": "The author describes a bootable UEFI image of about 528 KB, written entirely in NASM assembly, that runs Qwen3.6-35B-A3B at 64K context on an RTX 3090 without Linux, CUDA, or a C library. The image parses the VBIOS, loads NVIDIA's signed R610 GSP firmware over BAR0, maps GMMU v2 page tables, and streams 20.5 GB of GGUF weights from disk. It includes its own e1000 network stack that serves an OpenAI-compatible API and web chat on the LAN. The author reports 224.55 versus 153.51 tokens per second for Qwen3.5-35B and 222.14 versus 154.43 for Qwen3.6-35B against llama.cpp CUDA, averaged over three runs. The project is released under the MIT license with an ISO builder and a porting guide for 4090, 5090 and AMD cards.",
+  "brief_source": "0d19653f3372f255",
+  "written_at": "2026-12-04T00:09:22.267034+00:00"
+ },
+ "2a1b614c6b45ab9b": {
+  "brief": "The paper addresses the cost of compressing vision foundation models, since existing distillation methods need large generic datasets and heavy compute. Its recipe, RAPID, pairs progressive resolution scaling, token dropping, and multi-layer feature distillation to train a compact specialist on small in-domain data. Reported results show a ViT-S trained from scratch on 7k to 197k in-domain samples outperforming DINOv2-S and nearly matching its DINOv2-B teacher across eight in-domain evaluations. The method also reportedly beats state-of-the-art models on ImageNet distillation at about 5x less compute, and it works with CLIP, C-RADIOv3 and DINOv3 teachers. Code and models are said to be forthcoming at the ecker-lab/rapid repository.",
+  "brief_source": "e592a05926fb2ae5",
+  "written_at": "2026-12-04T08:07:38.235373+00:00"
+ },
+ "2a3dc20019c6a4be": {
+  "brief": "The fast-anything project on GitHub proposes optimizing an application by profiling it, then porting only its hot functions to a faster implementation instead of rewriting the whole codebase in Rust. The stated workflow is to profile the app, port the hot functions with a coding agent, and verify that the ported code behaves the same as the original. The README lists support for Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, and R. The repository is Apache-2.0 and MIT licensed, has about 6.4k stars and 497 forks, and is published as the npm package @el4cteo/fast-anything.",
+  "brief_source": "9c8ac35935054ac3",
+  "written_at": "2026-12-04T18:32:24.260563+00:00"
+ },
+ "2aa4538da5a14a52": {
+  "brief": "The paper presents SparseCheck, a method for checking long language-model reasoning traces that assumes only a few steps are faulty. It queries a black-box interval verifier, splits only the intervals judged to contain an error, and regenerates just those localized windows while keeping trusted checkpoints. Each interval decision uses a sequential probability-ratio test, which bounds the chance of missing or falsely detecting an error under verifier noise, and the authors prove exact localization with probability at least 1-δ under a symmetric noisy-verifier model. In simulations on traces up to 256 steps at 10% verifier error, it needs 4.2 to 12.0 times fewer verifier calls than stepwise verification while localizing exactly at least 99.8% of the time. On four reasoning benchmarks it reaches a 46.3% mean score, 1.1 points above OmegaPRM, using 39% fewer verifier-input tokens and retaining 81% of the original trace.",
+  "brief_source": "e05fe5e2eb88c37a",
+  "written_at": "2026-12-04T13:08:15.215695+00:00"
+ },
+ "2d6df4e4edfaaf60": {
+  "brief": "The work argues that relationships among a VLA's internal signals, such as attention weights, value vectors and hidden states, and how they change during execution, have been largely overlooked for failure prediction. It defines WAIT features in four categories: World Sensitivity, Attention-Attribution Agreement, Internal Coordination and Temporal Consistency. Temporal patterns over these features are learned from episode-level outcome labels. Across three policy families and two LIBERO-based task settings, the models reportedly predict failures earlier and more accurately than existing methods and generalize to unseen tasks.",
+  "brief_source": "e51cb2a1a6db5dde",
+  "written_at": "2026-12-04T15:10:16.986834+00:00"
+ },
+ "2deaaaed6bfc48e9": {
+  "brief": "The paper identifies a shared cost in speculative decoding: because all requests in a batch wait for the same decode step, draft tokens from some requests can slow the step for everyone, while only requests whose drafts are accepted benefit. Requests with few accepted draft tokens end up slower than under plain autoregressive decoding. Cadence limits each request's delay relative to one autoregressive step, so the allowed step latency is set by the request nearest its cap. Within that limit, it verifies each request's first draft token when there is room and fills the remaining budget with the draft tokens expected to add the most utility, using one offline acceptance curve shared across requests. On Qwen3-32B at high load (33.8 requests/s on average), Cadence reaches 1.30x the throughput of autoregressive decoding and 1.26x that of SGLang's default speculative decoding, with the regression rate falling from 31.4% to 0.53%.",
+  "brief_source": "1ca3436506f03c1f",
+  "written_at": "2026-12-03T23:11:06.824480+00:00"
+ },
+ "2e5676f7ce7793f6": {
+  "brief": "The study places every record collected by Benchmark Radar from July to November 2026 on Benchmarks' First Exam (BFE 1.0), a scale running from L0 to L12 that orders benchmarks by the difficulty of the ability a passing score requires. The census covers 33,735 records, of which 4,631 are levelled benchmark records, or 4,525 after exact-identifier deduplication. Only one of those benchmark records asks a question whose answer nobody held when it was posed, and 74.0% of levelled new benchmarks still score a single answer, a share that did not fall between August and November. A blind second labeller from a different model family, checking a random sample of 1,500 records, agreed on which records are benchmarks (κ=0.78) and reproduced the level distribution, though it assigned levels to fewer records. The authors conclude that harder benchmarks are mostly being built for answers the field already has.",
+  "brief_source": "62c071dec0249c1e",
+  "written_at": "2026-12-03T23:10:59.857840+00:00"
+ },
+ "2e74a19a84dd6d92": {
+  "brief": "The authors argue that efficiency for autonomous phone control should be designed jointly across the environment and the agent, rather than by shrinking a vision-language model that acts on screenshots of real GUIs. Their framework, FireAnt, mocks target applications as lightweight FastAPI servers that provide a cheap, scalable substrate for data generation and training, and the agent acts only through these structured APIs. A Portable Action Layer reconciles differences between the mock training environment and the real on-device environment, so one policy can run on either without retraining. The harness also supports common agentic functions such as context management and safety. According to the paper, the trained policy Pareto-dominates GUI-grounded and frontier general-purpose baselines on success rate versus efficiency across MobileWorld and MobileGym++, and it runs real phone applications under on-device memory and latency limits.",
+  "brief_source": "6b8dc84b28b347f3",
+  "written_at": "2026-12-04T06:08:30.214716+00:00"
+ },
+ "2ed31d60f5e705f7": {
+  "brief": "The authors present ReAgent, a loop that uses a rule-based classifier to locate failures, an open-weight teacher to produce corrections checked by the benchmark, QLoRA to retrain the student, and a pre-registered gate that decides whether the updated adapter is deployed. On held-out tasks, hallucinated conversations fell from 95% to 10% and task success rose to 51.5%, but the gate rejected an adapter that hallucinated less without solving more tasks. The remaining failures were decision errors that the detectors and reinforcement learning did not fix, and extending training on the same verified data raised task success to 60.0%, close to GPT-4.1 at 61.5% and under a third of its cost per conversation. Unconsented state changes dropped from 0.152 to 0.010 per conversation, and general capability was reported as preserved.",
+  "brief_source": "ce218b5b894d04e1",
+  "written_at": "2026-12-04T05:09:41.313774+00:00"
+ },
+ "2fb1ea62e4cbb39e": {
+  "brief": "The vLLM project announces same-day serving support for Amazon Ergo, a 64-layer sparse mixture-of-experts decoder with 1,105.6B total parameters, roughly 55B active per token, and a 262,144-token vocabulary. Layer 0 is a dense ReLU² MLP, while layers 1 to 63 use 256 routed experts with top-8 routing plus one shared expert. The architecture uses 512-token sliding-window attention in three of every four layers and full 1M-context NoPE attention in every fourth layer, so only 16 layers store long-range KV cache. The routed experts ship pre-quantized in MXFP4 (626 GB) and MXFP8 (1.17 TB), with a BF16 checkpoint (2.22 TB) that can be quantized to MXFP8 at load. A single 8× H200 node can serve the MXFP4 checkpoint using Marlin W4A16 with a fused Triton MXFP8 activation kernel, and the Rust frontend is enabled by default.",
+  "brief_source": "5c15663ee6d27fc5",
+  "written_at": "2026-12-04T10:07:59.131315+00:00"
+ }
+}

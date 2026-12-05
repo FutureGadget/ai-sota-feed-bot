@@ -15,7 +15,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="/site-ru.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="LLM Digest — лента новостей ИИ для платформенных инженеров и разработчиков агентов" />
@@ -30,10 +31,10 @@
   <link rel="alternate" type="application/rss+xml" title="Лента LLM Digest" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261119-readable" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-glitch" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -43,36 +44,37 @@
       "locale": "ru",
       "defaultLocale": "en",
       "strings": {
+        "badge.opinion": "Мнение",
         "badge.paper": "Статья",
         "badge.release": "Релиз",
         "badge.research": "Исследование",
         "badge.video": "Видео",
         "card.alsoCovered": "Также пишут",
-        "card.boostBadge": "👍 Поднято читателями",
+        "card.boostBadge": "Поднято читателями",
         "card.boostTitle": "Клики и отзывы читателей подняли {source} в ранжировании",
-        "card.briefToggle": "Читать кратко",
+        "card.briefOriginal": "Читать оригинал",
         "card.climbingLabel": ". Поднялась с {prev}-го на {last}-е место между запусками",
         "card.climbingTitle": "Поднялась с #{prev} на #{last} между запусками",
         "card.englishTag": "English",
         "card.englishTitle": "Ещё не переведено, показано на английском",
-        "card.fresh": "⚡ Свежее",
-        "card.hideButton": "✕ Скрыть",
+        "card.fresh": "Свежее",
+        "card.hideButton": "Скрыть",
         "card.hideLabel": "Скрыть эту новость из ленты",
         "card.hideTitle": "Скрыть из ленты",
         "card.moreLabel": "Ещё по этой новости",
         "card.moreTitle": "Ещё",
         "card.new": "Новое",
         "card.rank": "Место {rank}",
-        "card.restoreButton": "↩︎ Вернуть",
+        "card.restoreButton": "Вернуть",
         "card.restoreLabel": "Вернуть эту новость в ленту",
         "card.restoreTitle": "Вернуть в ленту",
         "card.save": "Сохранить на потом",
-        "card.shareButton": "📤 Поделиться",
+        "card.shareButton": "Поделиться",
         "card.shareLabel": "Поделиться этой новостью",
         "card.shareTitle": "Поделиться",
-        "card.storylineBadge": "📈 Развивается · день {day}",
+        "card.storylineBadge": "Развивается · день {day}",
         "card.storylineTitle": "День {day} развивающегося сюжета: {label}. Материалов: {items}, источников: {sources}. Нажмите, чтобы увидеть весь сюжет.",
-        "card.trendBadge": "🔥 Источников: {n}",
+        "card.trendBadge": "Источников: {n}",
         "card.trendTitle": "Пишут источники: {n}",
         "card.unsave": "Убрать из сохранённого",
         "card.untitled": "Без названия",
@@ -86,7 +88,7 @@
         "catchup.showLabel": "Показать пропущенные новости",
         "catchup.sub": "С прошлого визита ({when}): {count}",
         "catchup.subTopics": "С прошлого визита ({when}) в ваших темах: {count}",
-        "catchup.title": "⚡ Что я пропустил",
+        "catchup.title": "Что я пропустил",
         "category.agent_engineering": "Инженерия агентов",
         "category.business_policy": "Бизнес и регулирование",
         "category.evaluation_reliability": "Оценка и надёжность",
@@ -124,7 +126,7 @@
         "desk.storylineMovedMore": "В сюжете, за которым вы следите, есть новости (и ещё в {n})",
         "desk.updatedAgo": "обновлено {when}",
         "digest.desc": "Ежедневная сводка и недельный обзор на почту",
-        "digest.label": "✉️ Email-рассылка",
+        "digest.label": "Email-рассылка",
         "end.adviceDefault": "Остальное ранжировано ниже этой сводки. Воспользуйтесь поиском, чтобы найти что-то конкретное, или прочитайте дневной обзор.",
         "end.adviceWide": "Остальное старше или ниже по рангу, чем эта сводка. Переключите период на «24 ч», чтобы дойти до настоящего конца, или воспользуйтесь поиском.",
         "end.caughtAll": "Вы всё прочитали",
@@ -136,23 +138,25 @@
         "end.range3": "последние 3 дня",
         "end.range30": "последние 30 дней",
         "end.range7": "последние 7 дней",
-        "end.subNone": "Заметки о релизах — во вкладке «Релизы», когда понадобятся.",
-        "end.subOverflow": "{note} Заметки о релизах — во вкладке «Релизы».",
-        "end.subRange": "Это всё, что стоит прочитать за {range}, — заметки о релизах во вкладке «Релизы».",
+        "end.subNone": "Заметки о релизах - в разделе «Релизы» в меню «Ещё», когда понадобятся.",
+        "end.subOverflow": "{note} Заметки о релизах - в разделе «Релизы» в меню «Ещё».",
+        "end.subRange": "Это всё, что стоит прочитать за {range}. Заметки о релизах - в разделе «Релизы» в меню «Ещё».",
         "end.thisWindow": "этот период",
         "end.truncatedTitle": "Топ-{shown} из {total} новостей за этот период",
         "feed.couldNotLoad": "Сейчас не удалось загрузить ленту.",
         "feed.failedJustNow": "Живая лента только что не загрузилась.",
         "feed.failedShowingLast": "Живая лента не загрузилась. Показана последняя успешная сводка.",
+        "feed.resumeNew": "Появились новые материалы",
+        "feed.resumeShow": "Показать",
         "feed.retry": "Повторить",
         "feed.sharedAgedOut": "Новость по ссылке уже выпала из живой ленты — вот что нового вместо неё.",
         "feed.showingLastGood": "Показана последняя успешная сводка",
         "feed.unavailable": "Лента недоступна",
         "feed.unavailableStatus": "Лента недоступна. Сейчас не удалось её загрузить.",
         "feedback.hype": "🫧 Хайп",
-        "feedback.irrelevant": "👎 Не по теме",
+        "feedback.irrelevant": "Не по теме",
         "feedback.thanks": "Спасибо — ваш отзыв настроит завтрашнее ранжирование.",
-        "feedback.useful": "👍 Полезно",
+        "feedback.useful": "Полезно",
         "form.emailAddress": "Адрес email",
         "form.emailMe": "Сообщить на email",
         "form.followDone": "✓ Вы получите письмо, когда по этой новости появится продолжение.",
@@ -180,11 +184,30 @@
         "fp.moreOne": "Ещё новостей: {n}",
         "fp.rest": "Остальное в сводке",
         "fp.title": "Первая полоса",
-        "hidden.barMany": "🙈 Скрыто новостей за этот период: {n}",
-        "hidden.barOne": "🙈 Скрыто новостей за этот период: {n}",
+        "hidden.barMany": "Скрыто новостей за этот период: {n}",
+        "hidden.barOne": "Скрыто новостей за этот период: {n}",
         "hidden.hideAgain": "Снова скрыть",
         "hidden.restoreAll": "Вернуть все",
         "hidden.show": "Показать скрытые",
+        "install.button": "Установить приложение",
+        "install.buttonIos": "На экран «Домой»",
+        "install.cardBody": "Добавьте LLM Digest на экран «Домой». Он откроется как приложение.",
+        "install.cardLabel": "Установить LLM Digest",
+        "install.cardLead": "Сегодняшний выпуск в одно касание",
+        "install.cardSkip": "Не сейчас",
+        "install.glyphMenu": "Кнопка меню",
+        "install.glyphMore": "Кнопка «Ещё»",
+        "install.hint": "Открывайте LLM Digest с экрана «Домой» как приложение",
+        "install.loadFailed": "Не удалось открыть. Проверьте подключение и попробуйте снова.",
+        "install.stepAdd": "Нажмите {add} «На экран «Домой»», затем «Добавить».",
+        "install.stepAddWebApp": "Нажмите {add} «На экран «Домой»», оставьте включённым «Открывать как веб-приложение» и нажмите «Добавить».",
+        "install.stepMenu": "Нажмите {menu} слева от адресной строки. Если строка уменьшилась, сначала нажмите на адрес.",
+        "install.stepShareChromium": "Нажмите {share} «Поделиться» в адресной строке.",
+        "install.stepShareCompact": "Нажмите {share} «Поделиться». Если рядом с адресом видна только {more}, сначала нажмите её.",
+        "install.stepShareSafari": "Нажмите {share} «Поделиться».",
+        "install.stepShareViewMore": "Нажмите {share} «Поделиться», затем {viewMore} «Ещё».",
+        "install.stepViewMoreAdd": "Нажмите {viewMore} «Ещё», затем {add} «На экран «Домой»». Оставьте включённым «Открывать как веб-приложение» и нажмите «Добавить».",
+        "install.title": "Добавьте LLM Digest на экран «Домой»",
         "meta.filtered": "{n} из {total} новостей",
         "meta.hidden": "скрыто: {n}",
         "meta.newSince": "новых с прошлого визита: {n}",
@@ -221,51 +244,58 @@
         "nav.weekly": "Обзор недели",
         "nudge.body": "Получайте завтрашние новости, не заходя на сайт.",
         "nudge.label": "Подписаться на ленту",
-        "nudge.lead": "🔔 Рады видеть вас снова.",
+        "nudge.lead": "Рады видеть вас снова.",
         "nudge.skip": "Не сейчас",
         "onboard.body": "Выберите темы — они станут вашим видом по умолчанию.",
         "onboard.label": "Настройте ленту",
-        "onboard.lead": "👋 Нравится?",
+        "onboard.lead": "Нравится?",
         "onboard.save": "Сохранить темы",
         "onboard.skip": "Пропустить",
         "pin.applyTitle": "Применить закреплённые метки",
-        "pin.myTopics": "📌 Мои темы: {labels}",
-        "pin.pin": "📌 Закрепить по умолчанию",
+        "pin.myTopics": "Мои темы: {labels}",
+        "pin.pin": "Закрепить по умолчанию",
         "pin.pinTitle": "Закрепить: применять эти метки при каждом визите",
-        "pin.pinned": "📌 Закреплено ✓",
+        "pin.pinned": "Закреплено ✓",
         "pin.unpinTitle": "Открепить: больше не применять эти метки по умолчанию",
         "pool.hideMany": "Скрыть ещё {n} за {range}",
         "pool.hideOne": "Скрыть ещё {n} за {range}",
         "pool.moreFrom": "Ещё за {range}",
         "pool.showMany": "Показать ещё {n} за {range}",
         "pool.showOne": "Показать ещё {n} за {range}",
-        "radar.creditElo": "Coding Elo — {source}.",
-        "radar.creditIndex": "Индекс интеллекта AA — {source}.",
-        "radar.creditPrices": "Цены: {source}.",
-        "radar.cta": "Весь радар →",
-        "radar.elo": "coding Elo",
-        "radar.heading": "На какую модель направлять запросы",
-        "radar.indexLong": "Индекс интеллекта AA",
-        "radar.indexShort": "Индекс AA",
-        "radar.label": "Радар релизов моделей",
-        "radar.lede": "Лучшие модели для кода по показателю «{metric}» — одна строка на модель, варианты с разным уровнем рассуждений объединены.",
-        "radar.metricElo": "Elo по голосам сообщества",
-        "radar.metricIndex": "индекс интеллекта Artificial Analysis",
-        "radar.openWeights": "Открытые веса",
-        "radar.priceInput": "{price}/1M входных",
-        "radar.unknownModel": "Неизвестная модель",
+        "push.blocked": "Уведомления LLM Digest заблокированы. Разрешите их в настройках и попробуйте снова.",
+        "push.cardBody": "По одному уведомлению за раз, тишина с 22:00 до 7:00. Изменить можно в любой момент в редакции.",
+        "push.cardTitle": "Получайте уведомления о первой полосе и списке отслеживания",
+        "push.failed": "Не удалось включить уведомления. Проверьте подключение и попробуйте снова.",
+        "push.front": "Первая полоса",
+        "push.frontHint": "Новость попала в первую пятёрку",
+        "push.hint": "Новости с первой полосы, из списка отслеживания и сюжетов, на которые вы подписаны. Несколько новостей сразу приходят одним уведомлением, а с 22:00 до 7:00 ничего не приходит.",
+        "push.master": "Уведомления на этом устройстве",
+        "push.needsApp": "На iPhone уведомления работают только в приложении с экрана «Домой». Добавьте LLM Digest на экран «Домой», откройте его оттуда и включите уведомления в редакции.",
+        "push.pause": "Приостановить уведомления",
+        "push.pauseHint": "Настройки сохранятся, но ничего не придёт, пока вы это не выключите",
+        "push.recaps": "Обзоры дня и недели",
+        "push.recapsHint": "Вышел новый обзор",
+        "push.saveFailed": "Не удалось сохранить изменение. Проверьте подключение и попробуйте снова.",
+        "push.storylines": "Сюжеты, на которые вы подписаны",
+        "push.storylinesHint": "В сюжете появился новый материал",
+        "push.title": "Уведомления",
+        "push.turnOn": "Включить",
+        "push.turnedOn": "Уведомления включены. Изменить их можно в любой момент в редакции.",
+        "push.watch": "Список отслеживания",
+        "push.watchEmpty": "Отслеживайте тему из любой новости, чтобы получать их",
+        "push.watchHint": "Новые материалы по отслеживаемым темам",
         "ranked.fresh": "свежесть {value}",
         "ranked.prefix": "Ранжирование: {parts}",
         "ranked.score": "оценка {value}",
         "ranked.topics": "совпадение: {topics}",
         "saved.copied": "Сохранённые новости скопированы в буфер обмена",
-        "saved.copyButton": "📋 Копировать Markdown",
+        "saved.copyButton": "Копировать Markdown",
         "saved.copyFailed": "Не удалось скопировать в буфер обмена.",
         "saved.copyTitle": "Скопировать сохранённые новости в буфер обмена как Markdown",
         "saved.countFiltered": "{n} из {total} сохранённых",
         "saved.countMany": "сохранено: {n}",
         "saved.countOne": "сохранено: {n}",
-        "saved.empty": "Пока ничего не сохранено — нажмите ☆ на любой новости, чтобы она оказалась здесь.",
+        "saved.empty": "Пока ничего не сохранено. Нажмите на звёздочку у любой новости, чтобы она оказалась здесь.",
         "saved.exportButton": "⬇ Экспорт в Markdown",
         "saved.exportTitle": "Скачать сохранённые новости файлом Markdown",
         "saved.mdTitle": "# Сохранённые новости — AI Feed (llm-digest.com)",
@@ -281,21 +311,20 @@
         "share.copyFailed": "Не удалось скопировать ссылку. Удерживайте ссылку на новость, чтобы поделиться.",
         "share.copyFailedTitle": "Ошибка копирования — удерживайте ссылку на новость, чтобы поделиться",
         "share.via": "через llm-digest.com",
-        "skills.countMany": "навыков: {n}",
-        "skills.countOne": "навыков: {n}",
-        "skills.portMany": "портов: {n}",
-        "skills.portOne": "портов: {n}",
-        "skills.stars": "★ {n}",
         "slot.agent_tooling_releases": "релиз инструментов для агентов",
         "slot.cloud_platform_updates": "обновление облачной платформы",
         "slot.community_signal": "сигнал сообщества",
+        "slot.frontier_corporate": "новости компании",
         "slot.frontier_official": "ведущая лаборатория",
         "slot.infra_runtime_releases": "релиз инфраструктуры/рантайма",
         "slot.open_weight_releases": "релиз открытых весов",
         "slot.overflow": "длинный хвост",
         "slot.practitioner_analysis": "разбор от практика",
+        "slot.practitioner_posts": "мнение практика",
         "slot.research_watch": "за исследованиями",
+        "slot.skill_launches": "запуск навыка",
         "slot.vendor_general_updates": "обновление вендора",
+        "slot.video_watch": "видео",
         "snack.hidden": "Скрыто из ленты",
         "snack.removedFromSaved": "Новость убрана из сохранённого",
         "snack.undo": "Отменить",
@@ -306,15 +335,22 @@
         "state.noTopic": "По темам {topics} за этот период ничего нет.",
         "status.showing": "Показано: {tab}",
         "status.showingAll": "Показаны все новости",
-        "swipe.hide": "🙈 Скрыть",
-        "swipe.release": "🙈 Отпустите, чтобы скрыть",
+        "swipe.hide": "Скрыть",
+        "swipe.release": "Отпустите, чтобы скрыть",
+        "tabs.all": "Всё",
+        "tabs.allTitle": "Весь поток, включая заметки о релизах",
         "tabs.brief": "Сводка",
+        "tabs.briefTitle": "Ежедневное чтение, которое можно закончить: всё, кроме заметок о релизах",
+        "tabs.more": "Ещё",
         "tabs.news": "Новости",
+        "tabs.opinion": "Мнения",
+        "tabs.opinionTitle": "Посты практиков, за которыми мы следим в X",
         "tabs.platform": "Платформы",
         "tabs.release": "Релизы",
-        "tabs.research": "Исследования",
-        "tabs.saved": "⭐ Сохранённое",
-        "tabs.savedCount": "⭐ Сохранённое ({n})",
+        "tabs.research": "Наука",
+        "tabs.researchTitle": "Статьи и разборы исследований",
+        "tabs.saved": "Избранное",
+        "tabs.withCount": "{label} ({n})",
         "theme.toDark": "Включить тёмную тему",
         "theme.toLight": "Включить светлую тему",
         "time.daysAgo": "{n} дн. назад",
@@ -325,6 +361,43 @@
         "time.watchHourMin": "{h} ч {m} мин просмотра",
         "time.watchMin": "{n} мин просмотра",
         "time.yesterday": "вчера",
+        "transfer.added": "Добавлено: {what}. Перезагрузка.",
+        "transfer.addedOther": "Данные чтения добавлены. Перезагрузка.",
+        "transfer.cardBody": "Нажмите «Вставить», чтобы добавить то, что вы скопировали в Safari.",
+        "transfer.cardTitle": "Перенесите сохранённое и список отслеживания из Safari",
+        "transfer.copied": "Скопировано. Теперь вставьте в другом браузере или в приложении.",
+        "transfer.copiedForApp": "Мы скопировали {what}. Вставьте их в приложении.",
+        "transfer.copy": "Скопировать данные чтения",
+        "transfer.copyByHand": "Ваши данные чтения",
+        "transfer.copyFailed": "Браузер заблокировал копирование. Выделите текст ниже и скопируйте его.",
+        "transfer.copyFirst": "Сначала скопируйте сохранённое и список отслеживания, затем вставьте их в приложении.",
+        "transfer.countFollowsMany": "сюжетов в подписке {n}",
+        "transfer.countFollowsOne": "сюжетов в подписке {n}",
+        "transfer.countSavedMany": "сохранённых материалов {n}",
+        "transfer.countSavedOne": "сохранённых материалов {n}",
+        "transfer.countWatchMany": "тем в отслеживании {n}",
+        "transfer.countWatchOne": "тем в отслеживании {n}",
+        "transfer.empty": "Пока нечего копировать. Сначала сохраните материал или добавьте тему в отслеживание.",
+        "transfer.errorDamaged": "Скопированное повреждено или обрезано. Скопируйте заново.",
+        "transfer.errorNewer": "Это скопировано из более новой версии сайта. Обновите страницу и попробуйте снова.",
+        "transfer.errorStorage": "Браузер не сохранил данные. Проверьте, что сайту разрешено хранить данные.",
+        "transfer.errorTooLarge": "Это слишком много, чтобы добавить.",
+        "transfer.hintApp": "Скопируйте сохранённое, список отслеживания и подписки в Safari, затем вставьте их сюда.",
+        "transfer.hintBrowser": "Сохранённое, список отслеживания и подписки хранятся только в этом браузере. Скопируйте их здесь и вставьте в другом.",
+        "transfer.import": "Добавить",
+        "transfer.loadFailed": "Не удалось открыть. Проверьте подключение и попробуйте снова.",
+        "transfer.noCode": "Пока нечего вставить. В другом браузере откройте «Редакция», нажмите «Скопировать данные чтения» и вернитесь.",
+        "transfer.noCodeApp": "В Safari откройте «Редакция», нажмите «Скопировать данные чтения» и вернитесь.",
+        "transfer.notNow": "Не сейчас",
+        "transfer.nothingNew": "Нечего добавлять. Всё это уже здесь.",
+        "transfer.partFollows": "подписки на сюжеты",
+        "transfer.partSaved": "сохранённые материалы",
+        "transfer.partWatch": "список отслеживания",
+        "transfer.paste": "Вставить",
+        "transfer.pasteAction": "Вставить данные чтения",
+        "transfer.pasteBlocked": "Браузер не дал странице прочитать буфер обмена. Вставьте ниже и нажмите «Добавить».",
+        "transfer.pasteLabel": "Вставьте сюда данные чтения",
+        "transfer.title": "Перенести данные чтения",
         "tuning.boostedMany": "поднято источников: {n}",
         "tuning.boostedOne": "поднято источников: {n}",
         "tuning.boostedTitle": "Подняты: {names}",
@@ -332,22 +405,17 @@
         "tuning.dismiss": "Скрыть баннер",
         "tuning.downTitle": "Понижены: {names}",
         "tuning.downweighted": "понижено: {n}",
-        "tuning.lead": "👍 Отзывы читателей настраивают эту ленту",
+        "tuning.lead": "Отзывы читателей настраивают эту ленту",
         "tuning.updated": ", обновлено {date}",
         "updates.allSections": "Все разделы",
         "updates.countLatest": "обновлений: {n}",
         "updates.countUnread": "неоткрытых: {n}",
         "updates.emptyLatest": "Опубликованных обновлений пока нет.",
         "updates.emptyUnread": "Здесь всё прочитано. Откройте «Последние», чтобы вернуться к статье.",
-        "updates.expandMany": "Обновлений: {n} · Показать",
-        "updates.expandOne": "Обновлений: {n} · Показать",
         "updates.filterLatest": "Последние",
         "updates.filterShow": "Показать",
         "updates.filterUnread": "Непрочитанные",
-        "updates.hide": "Скрыть",
-        "updates.hideLabel": "Скрыть обновления редакции на эту сессию",
         "updates.latest": "Последние обновления",
-        "updates.latestFromDesk": "Последнее от редакции",
         "updates.latestIn": "Последнее в разделе «{section}»",
         "updates.lessThanHour": "меньше часа назад",
         "updates.opened": "Открыто",
@@ -358,7 +426,6 @@
         "updates.updated": "Обновлено",
         "updates.updatedOn": "Обновлено {date}",
         "updates.viewAll": "Все обновления →",
-        "watch.allCount": "Все {n} →",
         "watch.boxCopy": "Следите за темой, чтобы при следующем визите увидеть, что по ней изменилось.",
         "watch.boxHint": "Отслеживается в этом браузере. Новые материалы появляются вверху — {link}.",
         "watch.done": "Готово",
@@ -370,10 +437,6 @@
         "watch.formKicker": "Email-оповещение · только то, за чем вы следите",
         "watch.formLabel": "Адрес email для оповещений по списку отслеживания",
         "watch.formNote": "Не больше одного письма в день и только при изменениях · отписка в любом письме",
-        "watch.hide": "Скрыть",
-        "watch.introCopy": "Выберите инструменты и модели, которыми пользуетесь. Эта страница покажет, что по ним изменилось с прошлого визита.",
-        "watch.introHideLabel": "Скрыть подсказку об отслеживании",
-        "watch.introTitle": "Следите за тем, что используете",
         "watch.kindModel": "Модели",
         "watch.kindTool": "Инструменты",
         "watch.kindTopic": "Темы",
@@ -383,7 +446,6 @@
         "watch.newCount": "новых: {n}",
         "watch.quiet": "Ничего нового в отслеживаемых ({n})",
         "watch.saved": "✓ Мы напишем в те дни, когда что-то из отслеживаемого изменится.",
-        "watch.showFewer": "Свернуть",
         "watch.unavailable": "Email-оповещения временно недоступны. Попробуйте чуть позже.",
         "watch.update": "Обновить",
         "watch.watch": "Следить"
@@ -392,6 +454,7 @@
         "/": "/ru/",
         "/subscribe": "/ru/subscribe",
         "/daily": "/ru/daily",
+        "/weekly": "/ru/weekly",
         "/community": "/ru/community"
       }
     };
@@ -422,7 +485,7 @@
       return window.UI.locale === window.UI.defaultLocale ? '' : `${separator}locale=${encodeURIComponent(window.UI.locale)}`;
     }
   </script>
-  <script defer src="/posthog-client.js?v=20261128-recap-links"></script>
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
       var stored = null;
@@ -433,8 +496,8 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261119-readable"></script>
-  <script defer src="/subscribe-inline.js?v=20261119-readable"></script>
+  <script defer src="/site-chrome.js?v=20261205-glitch"></script>
+  <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
       font-size: 16px;
@@ -446,7 +509,7 @@
        identity layer); it fully defines the light/dark vars. */
     body {
       margin: 0;
-      line-height: 1.5;
+      line-height: calc(1.5 + var(--lead, 0));
       overflow-x: clip;
       background: var(--bg);
       color: var(--fg);
@@ -486,11 +549,11 @@
     .topbar h1 {
       margin: 0;
       font-size: 1.5rem;
-      line-height: 1.2;
+      line-height: calc(1.2 + var(--lead, 0));
       overflow-wrap: anywhere;
     }
     .h1-sub {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 400;
       color: var(--muted);
     }
@@ -502,7 +565,7 @@
     }
     .topbar-actions button,
     .topbar-actions select {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.3rem 0.5rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -511,7 +574,7 @@
     }
     #meta {
       margin: 0.35rem 0 0;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .controls-bar {
@@ -528,14 +591,8 @@
       min-width: 0;
       display: flex;
       flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
       gap: 0.4rem;
       padding-bottom: 0.5rem;
-    }
-    .sections::-webkit-scrollbar {
-      display: none;
     }
     .sections button {
       white-space: nowrap;
@@ -545,7 +602,7 @@
       display: inline-block;
       flex-shrink: 0;
       width: auto;
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.3rem 0.5rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -557,7 +614,7 @@
       margin-top: 2rem;
       padding-top: 0.9rem;
       border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
       text-align: center;
     }
@@ -583,8 +640,38 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 10px;
       background: color-mix(in srgb, var(--accent) 9%, var(--card));
-      font-size: 0.9rem;
-      line-height: 1.45;
+      font-size: .9375rem;
+      line-height: calc(1.45 + var(--lead, 0));
+    }
+    .resume-pill {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      max-width: calc(100vw - 1.5rem);
+      padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 9%, var(--card));
+      color: var(--fg);
+      font-size: .9375rem;
+      line-height: calc(1.3 + var(--lead, 0));
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .resume-pill button {
+      min-height: 44px;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--on-accent);
+      font: inherit;
+      cursor: pointer;
     }
     .trust-banner-content {
       flex: 1;
@@ -616,7 +703,7 @@
       color: var(--fg);
     }
     .sections button {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       padding: 0.35rem 0.7rem;
       border: 1px solid var(--border, #e5e5e5);
       border-radius: 999px;
@@ -628,16 +715,16 @@
       border-color: var(--accent, #2563eb);
     }
     .sections button.active {
-      background: var(--accent, #2563eb);
-      border-color: var(--accent, #2563eb);
-      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
       font-weight: 600;
     }
     /* Per-tab story counts (body.label_counts). Muted so labels stay primary;
        stays readable on the active pill via the inherit override below. */
     .sections button .tab-count {
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: .8125rem;
     }
     .sections button.active .tab-count {
       color: inherit;
@@ -688,7 +775,7 @@
       padding-bottom: 0.55rem;
     }
     article.release-row h3 {
-      font-size: 0.92rem;
+      font-size: .9375rem;
       margin-bottom: 0.15rem;
     }
     article.release-row .why {
@@ -703,7 +790,7 @@
     article.release-row .card-meta,
     article.release-row .card-meta .src,
     article.release-row .card-meta .badge {
-      font-size: 0.78rem;
+      font-size: .8125rem;
     }
     .card-main {
       display: flex;
@@ -717,7 +804,7 @@
     article h3 {
       margin: 0 0 0.3rem;
       font-size: 1.08rem;
-      line-height: 1.35;
+      line-height: calc(1.35 + var(--lead, 0));
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -749,7 +836,7 @@
     }
     /* gap must be >= 2x the ::after halo inset on .save-btn/.share-btn/.hide-btn
        below, or the invisible hit areas overlap and the later sibling steals
-       taps aimed at the earlier one (a tap on ☆ firing ✕ hides the story). */
+       taps aimed at the earlier one (a tap on save firing hide hides the story). */
     .card-actions {
       display: flex;
       align-items: center;
@@ -757,12 +844,12 @@
       flex-shrink: 0;
     }
     .card-top .src {
-      font-size: 0.84rem;
+      font-size: .875rem;
       font-weight: 600;
       overflow-wrap: anywhere;
     }
     .card-top .badge {
-      font-size: 0.75rem;
+      font-size: .8125rem;
       padding: 0.08rem 0.45rem;
     }
     .badge {
@@ -771,7 +858,7 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 999px;
       padding: 0.18rem 0.55rem;
-      font-size: 0.86rem;
+      font-size: .875rem;
       font-weight: 500;
       color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card));
@@ -822,31 +909,6 @@
       color: var(--muted);
       background: transparent;
     }
-    /* Reset the site's boxed disclosure: a text toggle that opens a quiet panel. */
-    .card-brief { margin-top: 8px; border: 0; border-radius: 0; overflow: visible; }
-    .card-brief > summary {
-      display: inline-flex;
-      justify-content: flex-start;
-      gap: 4px;
-      padding: 2px 0;
-      border: 0;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .card-brief > summary:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
-    .card-brief[open] > summary { border-bottom: 0; }
-    .card-brief > summary::after { width: 0.85em; height: 0.85em; }
-    .card-brief > p {
-      margin: 8px 0 0;
-      padding: 10px 14px;
-      border-left: 2px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      background: color-mix(in srgb, var(--fg) 4%, transparent);
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--fg);
-    }
     a.badge-storyline {
       text-decoration: none;
       cursor: pointer;
@@ -876,7 +938,7 @@
     }
     .save-btn:hover,
     .save-btn[aria-pressed="true"] {
-      color: #f59e0b;
+      color: var(--accent);
     }
     .share-btn {
       font-size: 1rem;
@@ -951,7 +1013,7 @@
       overflow: hidden;
       background: color-mix(in srgb, var(--accent) 15%, var(--bg));
       color: var(--accent);
-      font-size: 0.92rem;
+      font-size: .9375rem;
       font-weight: 600;
       pointer-events: none;
     }
@@ -964,7 +1026,7 @@
     /* Past the hide threshold: solid accent + "release to hide" copy. */
     .swipe-hint.armed {
       background: var(--accent);
-      color: var(--card, #fff);
+      color: var(--on-accent);
     }
     #list > article.card-removing {
       transition: transform 0.22s ease, opacity 0.22s ease;
@@ -988,7 +1050,7 @@
       padding: 0.5rem 0.7rem;
       border: 1px dashed var(--border);
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
       background: color-mix(in srgb, var(--muted) 6%, var(--card));
     }
@@ -997,7 +1059,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--fg);
-      font-size: 0.82rem;
+      font-size: .875rem;
       padding: 0.12rem 0.6rem;
       cursor: pointer;
     }
@@ -1025,7 +1087,7 @@
       background: var(--fg);
       color: var(--bg);
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-      font-size: 0.88rem;
+      font-size: .9375rem;
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
@@ -1042,7 +1104,7 @@
       font-weight: 700;
       text-decoration: underline;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: .9375rem;
       padding: 0.1rem 0.2rem;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1059,7 +1121,7 @@
       margin-top: 0.6rem;
     }
     .fb-label {
-      font-size: 0.82rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .fb-label:empty {
@@ -1076,7 +1138,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: .875rem;
       padding: 0.18rem 0.6rem;
       cursor: pointer;
       opacity: 0.65;
@@ -1108,7 +1170,7 @@
     .why {
       margin: 0.35rem 0 0;
       font-size: 1rem;
-      line-height: 1.55;
+      line-height: calc(1.55 + var(--lead, 0));
       overflow-wrap: anywhere;
       word-break: break-word;
       /* Publisher summaries can run 5-6 lines on mobile; clamp so the first
@@ -1120,8 +1182,8 @@
     }
     .matters {
       margin: 0.45rem 0 0;
-      font-size: 0.95rem;
-      line-height: 1.5;
+      font-size: 1rem;
+      line-height: calc(1.5 + var(--lead, 0));
       color: var(--muted);
       border-left: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
       padding-left: 0.55rem;
@@ -1130,15 +1192,15 @@
     }
     .ranked-why {
       margin: 0.45rem 0 0;
-      font-size: 0.78rem;
-      line-height: 1.45;
+      font-size: .8125rem;
+      line-height: calc(1.45 + var(--lead, 0));
       color: var(--muted);
       font-family: var(--font-mono);
       overflow-wrap: anywhere;
     }
     .also {
       margin: 0.35rem 0 0;
-      font-size: 0.86rem;
+      font-size: .875rem;
       color: var(--muted);
     }
     .also a {
@@ -1148,7 +1210,7 @@
     .when {
       align-self: center;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: .875rem;
       white-space: nowrap;
     }
     .saved-tools {
@@ -1158,7 +1220,7 @@
       flex-wrap: wrap;
     }
     .saved-tools button {
-      font-size: 0.86rem;
+      font-size: .875rem;
       padding: 0.3rem 0.6rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -1182,7 +1244,7 @@
       gap: 0.45rem;
     }
     .catchup-sub {
-      font-size: 0.88rem;
+      font-size: .9375rem;
       color: var(--muted);
     }
     .catchup-toggle {
@@ -1190,7 +1252,7 @@
       background: transparent;
       color: var(--accent);
       font: inherit;
-      font-size: 0.82rem;
+      font-size: .875rem;
       border-radius: 999px;
       padding: 0.08rem 0.55rem;
       cursor: pointer;
@@ -1203,7 +1265,7 @@
       background: transparent;
       color: var(--accent);
       font: inherit;
-      font-size: 0.82rem;
+      font-size: .875rem;
       border-radius: 999px;
       padding: 0.08rem 0.55rem;
       cursor: pointer;
@@ -1236,7 +1298,7 @@
     }
     .catchup li {
       margin-top: 0.3rem;
-      font-size: 0.95rem;
+      font-size: 1rem;
       overflow-wrap: anywhere;
     }
     .catchup li a {
@@ -1250,13 +1312,13 @@
       color: var(--muted);
     }
     .catchup li .badge {
-      font-size: 0.75rem;
+      font-size: .8125rem;
       padding: 0.05rem 0.4rem;
       vertical-align: 0.08em;
     }
     .catchup-more {
       margin: 0.55rem 0 0;
-      font-size: 0.88rem;
+      font-size: .9375rem;
     }
     .catchup-more a {
       text-decoration: none;
@@ -1280,7 +1342,7 @@
     .editor-desk-kicker {
       color: var(--accent);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: .8125rem;
       font-weight: 700;
       letter-spacing: 0;
       text-transform: none;
@@ -1291,8 +1353,8 @@
     .editor-desk-copy {
       margin: 0.4rem 0 0;
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.48;
+      font-size: .9375rem;
+      line-height: calc(1.48 + var(--lead, 0));
     }
     .editor-desk-actions {
       display: flex;
@@ -1311,7 +1373,7 @@
       border-radius: 999px;
       background: transparent;
       color: inherit;
-      font-size: 0.86rem;
+      font-size: .875rem;
       text-decoration: none;
       cursor: pointer;
     }
@@ -1341,7 +1403,7 @@
       padding: 0.65rem 0.9rem;
     }
     .onboard-head {
-      font-size: 0.92rem;
+      font-size: .9375rem;
     }
     .onboard-head span {
       color: var(--muted);
@@ -1355,7 +1417,7 @@
     }
     .onboard-chips button,
     .onboard-chips a[role="button"] {
-      font-size: 0.88rem;
+      font-size: .9375rem;
       padding: 0.28rem 0.65rem;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -1375,7 +1437,7 @@
     .onboard-chips button[aria-pressed="true"] {
       background: var(--accent);
       border-color: var(--accent);
-      color: var(--bg);
+      color: var(--on-accent);
       font-weight: 600;
     }
     .onboard-chips button[data-onboard-save]:not([disabled]) {
@@ -1409,7 +1471,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--fg);
-      font-size: 0.82rem;
+      font-size: .875rem;
       cursor: pointer;
     }
     .state button:hover {
@@ -1444,7 +1506,7 @@
       border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       border-radius: 999px;
       color: var(--accent);
-      font-size: 0.88rem;
+      font-size: .9375rem;
       font-weight: 600;
       text-decoration: none;
     }
@@ -1467,10 +1529,10 @@
       border-radius: 10px;
       background: var(--card);
     }
-    .seed-item h3 { margin: 0.15rem 0 0.35rem; font-size: 1rem; line-height: 1.35; }
-    .seed-item p { margin: 0; font-size: 0.9rem; }
-    .seed-item .seed-meta { margin: 0 0 0.1rem; font-size: 0.78rem; color: var(--muted); }
-    .seed-more { font-size: 0.9rem; }
+    .seed-item h3 { margin: 0.15rem 0 0.35rem; font-size: 1rem; line-height: calc(1.35 + var(--lead, 0)); }
+    .seed-item p { margin: 0; font-size: .9375rem; }
+    .seed-item .seed-meta { margin: 0 0 0.1rem; font-size: .8125rem; color: var(--muted); }
+    .seed-more { font-size: .9375rem; }
     input, button, a[role="button"] {
       font-size: 16px;
     }
@@ -1495,104 +1557,54 @@
     body { font-family:var(--font-sans); }
     main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
     .topbar h1 { font-family:var(--font-display);
-      font-size:1.7rem; letter-spacing:-.025em; }
+      font-size:1.7rem; letter-spacing:calc(-.025em * var(--tight, 1)); }
     .topbar-actions button, .topbar-actions select {
       border-radius:3px; background:transparent; min-height:40px; }
     .feed-hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(15rem,.65fr);
       gap:1.5rem 2.5rem; align-items:end; margin:2rem 0 1.45rem; }
     .feed-title { margin:0; font-family:var(--font-display);
-      font-size:clamp(2.8rem,7vw,4.7rem); font-weight:700; letter-spacing:-.048em; line-height:.92; }
+      font-size:calc(clamp(2.8rem,7vw,4.7rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.048em * var(--tight, 1)); line-height:max(.92, var(--lead-floor, 0)); }
     #meta { margin:.75rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:1.55; }
-    .controls-bar { display: flex; align-items: center; justify-content: space-between;
+      font-size:.8125rem; line-height:calc(1.55 + var(--lead, 0)); }
+    /* On a screen too narrow for one row, the range picker and search wrap
+       together under the views instead of overlapping them. */
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 0;
       width: 100%; min-width: 0; }
-    .sections { flex: 1; min-width: 0; gap: 0; margin-top: 0; padding: 0; border: 0; }
+    .controls-end { display: flex; align-items: center; margin-left: auto; }
+    .sections { flex: 1 0 auto; gap: 0; margin-top: 0; padding: 0; border: 0; }
     .sections button { min-height:44px; padding:.55rem .8rem; border:0;
       border-bottom:2px solid transparent; border-radius: var(--radius-control); color:var(--muted);
-      font-size:.82rem; }
+      font-size:.875rem; }
     .sections button:hover { color:var(--accent); border-color:transparent; }
     .sections button.active { background:transparent; border-bottom-color:var(--accent);
       color:var(--fg); font-weight:700; }
-    .controls-bar select { display: inline-block; flex-shrink: 0; width: auto; border: 0; border-radius: var(--radius-control); background: transparent; font-size: 0.82rem;
-      color: var(--muted); min-height: 44px; padding: 0 0.8rem; margin: 0; cursor: pointer; }
+    .sections select.active { color:var(--fg); font-weight:700; }
+    /* The tabs' vertical box (padding and transparent underline), so the
+       selects' labels share the tabs' baseline. */
+    .controls-bar select { display: inline-block; flex-shrink: 0; width: auto; border: 0; border-bottom: 2px solid transparent;
+      border-radius: var(--radius-control); background: transparent; font-size: .875rem;
+      color: var(--muted); min-height: 44px; padding: .55rem 0.8rem; margin: 0; cursor: pointer; }
+    /* A native select is as wide as its longest option ("30 дней" left
+       "24 ч" a wide gap). Size it to the option it shows from the first paint;
+       fitSelectToChoice does the same where field-sizing is unsupported. */
+    .controls-bar select { field-sizing: content; }
     /* Search lives with the filters it acts on; the input it reveals sits
        directly below this bar. */
     .controls-bar #searchToggle { flex-shrink: 0; min-height: 44px; min-width: 44px;
       padding: 0 0.55rem; border: 0; border-left: 1px solid var(--border); border-radius: var(--radius-control);
-      background: transparent; color: var(--muted); font-size: 0.9rem; line-height: 1; cursor: pointer; }
+      background: transparent; color: var(--muted); font-size: .9375rem; line-height: 1; cursor: pointer; }
     .controls-bar #searchToggle:hover { color: var(--accent); }
     .controls-bar #searchToggle[aria-expanded="true"] { background: var(--feed-wash); }
     .searchbar { margin-top:.8rem; border-radius:3px; background:transparent; }
     .selected-labels { padding:.55rem 0; margin:0; border-bottom:1px solid var(--border); }
     .selected-labels .badge { border:0; border-radius: var(--radius-control); padding:.2rem .45rem;
       background:var(--feed-wash); font-family:var(--font-mono);
-      font-size:.75rem; }
+      font-size:.8125rem; }
     .trust-banner { margin:.75rem 0 0; padding:.65rem 0; border:0;
       border-bottom:1px solid var(--border); border-radius: var(--radius-control); background:transparent; }
     .trust-banner[hidden] { display:none !important; }
-    /* Model Release Radar sidebar teaser: a right rail on wide viewports (see
-       the @media (min-width:1200px) block below for the layout switch),
-       a stacked compact card everywhere else. `order` (not DOM position)
-       controls stacked placement so it renders above #list without the rail
-       markup having to sit before the feed-seed region in source order. Fully
-       optional - see the deferred fetch script near the end of body, which
-       removes this element outright on any failure or empty response, so
-       [hidden] (no layout, no space) is always the safe default state. */
-    .feed-layout { display:flex; flex-direction:column; }
-    /* Editorial updates share the feed's reading column. Keeping this wrapper
-       inside the layout prevents a fresh-updates strip from becoming a third
-       flex item alongside the feed and Model Release Radar on wide screens. */
-    .feed-column { display:grid; gap:.75rem; min-width:0; }
-    /* Keep the editorial rows inside the reading-column grid at narrow widths. */
-    .fresh-updates { min-width:0; }
-    .fresh-updates:empty { display:none; }
-    /* The desktop rail remains outside the reading column. Narrow viewports
-       use .model-radar-inline, rendered after a semantic story rank inside
-       #list, so the companion is discoverable without becoming the lede. */
-    .model-radar-rail { margin:1.2rem 0 0; padding:.9rem 0;
-      border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-    .model-radar-rail[hidden] { display:none !important; }
-    .model-radar-inline { display:none; margin:0; padding:.9rem 0;
-      border-bottom:1px solid var(--border); }
-    .mr-rail-kicker { margin:0 0 .3rem; font-family:var(--font-mono);
-      font-size:.75rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
-    .mr-rail-heading { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.15rem; font-weight:700; letter-spacing:-.01em; line-height:1.1; }
-    .mr-rail-lede { margin:0 0 .8rem; font-size:.78rem; line-height:1.5; color:var(--muted); }
-    .mr-rail-list { list-style:none; margin:0 0 .8rem; padding:0; border-top:1px solid var(--border); }
-    .mr-rail-row { padding:.5rem 0; border-bottom:1px solid var(--border); }
-    .mr-rail-link { display:block; min-height:44px; color:inherit; text-decoration:none; }
-    .mr-rail-name { display:block; font-size:.85rem; font-weight:650; line-height:1.3; }
-    .mr-rail-link:hover .mr-rail-name, .mr-rail-link:focus-visible .mr-rail-name { color:var(--accent); text-decoration:underline; }
-    .mr-rail-org { display:block; margin-top:.15rem; font-size:.75rem; line-height:1.35;
-      color:var(--muted); }
-    .mr-rail-meta { display:block; margin-top:.1rem; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .mr-rail-badge { display:inline-flex; align-items:center; margin-left:.4rem; font-size:.75rem;
-      font-weight:700; padding:.04rem .38rem; border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
-      border-radius:999px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--card)); }
-    .mr-rail-variant { margin-left:.35rem; font-family:var(--font-mono);
-      font-size:.75rem; font-weight:600; color:var(--muted); }
-    .mr-rail-sources { margin:0 0 .8rem; font-size:.75rem; line-height:1.5; color:var(--muted); }
-    .mr-rail-sources a { color:var(--muted); }
-    .mr-rail-sources a:hover { color:var(--accent); }
-    .mr-rail-cta { display:inline-block; font-family:var(--font-mono);
-      font-size:.75rem; font-weight:700; letter-spacing:.02em; color:var(--accent); }
-    .mr-rail-cta:hover { text-decoration:underline; }
-    /* Narrow viewports: the right rail is invisible rather than merely moved
-       after the finish line. Its three-row inline counterpart is interleaved
-       after the fourth story by renderFeedList(), preserving the feed as the
-       opening path while making the model-picking surface findable. */
-    @media (max-width:1199.98px) {
-      .model-radar-rail { display:none !important; }
-      .model-radar-inline { display:block; }
-      .model-radar-inline .mr-rail-lede { display:none; }
-      .model-radar-inline .mr-rail-list { margin-bottom:.6rem; }
-      .model-radar-inline .mr-rail-heading { font-size:1.05rem; }
-    }
     #list { gap:0; margin-top:1.05rem; }
-    .feed-column:has(.fresh-updates:not(:empty)) #list { margin-top:0; }
     #list > article { position:relative; padding:1.05rem 0 1.1rem 3.35rem;
       border:0; border-bottom:1px solid var(--border); border-radius: var(--radius-control);
       background:transparent; box-shadow:none; }
@@ -1606,7 +1618,7 @@
     #list > article:first-of-type { border-top:1px solid var(--border); }
     #list > article.big-story { border-left:0; }
     #list > article.big-story::after { content:"multi-source"; position:absolute; right:0; top:1.12rem;
-      font-family:var(--font-mono); font-size: 0.78rem;
+      font-family:var(--font-mono); font-size: .8125rem;
       letter-spacing: 0; text-transform: none; color:var(--alert); }
     .rank-no { position:absolute; left:0; top:1rem; width:2.25rem;
       font-family:var(--font-display); font-size:1.65rem;
@@ -1614,12 +1626,11 @@
     .card-top { margin:0 0 .4rem; padding-right:5.5rem; gap:.5rem; }
     .card-meta { gap:.45rem .7rem; }
     .card-top .src, .when { font-family:var(--font-mono);
-      font-size:.75rem; font-weight:500; color:var(--muted); }
+      font-size:.8125rem; font-weight:500; color:var(--muted); }
     .card-top .src { color:var(--fg); font-weight:700; letter-spacing:.04em; }
     .card-top .badge, .badge { border:0; border-radius: var(--radius-control); padding:.05rem 0;
       background:transparent; font-family:var(--font-mono);
-      font-size:.75rem; }
-    .card-top .badge::before { content:"· "; color:var(--border); }
+      font-size:.8125rem; }
     /* Storyline badge is the one tappable control inside .card-meta: give it
        a real 44px-tall hit box (WCAG 2.5.8 AAA / iOS HIG), not a halo, so the
        whole pill - including its meta-row line height - is the target. */
@@ -1627,18 +1638,18 @@
       display:inline-flex; align-items:center; min-height:44px; }
     .card-main { gap:1rem; }
     article h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.28rem; line-height:1.22; }
+      font-size:1.28rem; line-height:calc(1.22 + var(--lead, 0)); }
     article h3 a { font-weight:650; }
-    .why { max-width:45rem; margin:.3rem 0 0; font-size:.93rem; line-height:1.56; }
+    .why { max-width:45rem; margin:.3rem 0 0; font-size:.9375rem; line-height:calc(1.56 + var(--lead, 0)); }
     .matters { max-width:45rem; margin:.7rem 0 0; padding:.65rem .8rem;
       border: 1px solid var(--border); background:var(--feed-wash);
-      color:var(--feed-ink); font-size:.84rem; line-height:1.5; border-radius: 12px; }
-    .ranked-why { max-width:45rem; margin:.3rem 0 0; font-size:.78rem; }
-    .also { font-family:var(--font-mono); font-size:.75rem; }
+      color:var(--feed-ink); font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); border-radius: 12px; }
+    .ranked-why { max-width:45rem; margin:.3rem 0 0; font-size:.8125rem; }
+    .also { font-family:var(--font-mono); font-size:.8125rem; }
     .fb-row { margin-top:.7rem; padding-top:.6rem; border-top:1px solid color-mix(in srgb,var(--border) 65%,transparent); }
-    .fb-label { font-size:.75rem; }
+    .fb-label { font-size:.8125rem; }
     .fb-btn { border:0; border-bottom:1px solid var(--border); border-radius: var(--radius-control);
-      padding:.15rem .35rem; font-size:.75rem; }
+      padding:.15rem .35rem; font-size:.8125rem; }
     .catchup, .onboard { border:0; border: 1px solid var(--border); border-radius: 12px;
       background:var(--feed-wash); color:var(--feed-ink); }
     .catchup { margin-bottom:.8rem; padding:.75rem .9rem; }
@@ -1659,12 +1670,8 @@
       main { padding-left:1rem; padding-right:1rem; }
       .topbar { align-items:center; }
       .topbar-actions { flex-wrap:nowrap; justify-content:flex-end; }
-      /* Timeframe sits inline at the right of the section tabs (one control row)
-         rather than on its own line below them. */
-      /* A hairline separates the timeframe from the scrolling tabs, so a tab
-         fading out under the edge reads as "scroll for more", not clipped. */
-      .controls-bar #rangeSelect { display: inline-block !important; flex-shrink: 0;
-        font-size: 0.78rem; padding: 0 1.7rem 0 0.65rem; margin-left: 0.25rem;
+      .controls-bar #rangeSelect { font-size: .8125rem; padding-left: 0.55rem; padding-right: 1.5rem;
+        background-position: right 0.35rem center;
         border-left: 1px solid var(--border); border-radius: 0; }
       /* On mobile the brand promise IS the masthead: the "Live feed" h1 goes
          screen-reader-only and "The daily paper for AI engineers." becomes the single
@@ -1673,15 +1680,11 @@
       .site-page-heading h1 { position:absolute; width:1px; height:1px; margin:-1px;
         overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
       .feed-hero { grid-template-columns:1fr; gap:0.15rem; margin:0.45rem 0 0.35rem; }
-      .feed-title { font-size:1.9rem; line-height:1.05; letter-spacing:-.035em; }
+      .feed-title { font-size:calc(1.9rem * var(--display-scale, 1)); line-height:max(1.05, var(--lead-floor, 0)); letter-spacing:calc(-.035em * var(--tight, 1)); }
       #meta { margin-top:0.4rem; }
-      .sections {
-        overflow-x: auto;
-        border-bottom: 0;
-        padding-bottom: 0.25rem;
-        -webkit-mask-image: linear-gradient(to right, black 72%, transparent 100%);
-        mask-image: linear-gradient(to right, black 72%, transparent 100%);
-      }
+      .sections { border-bottom: 0; padding-bottom: 0.25rem; }
+      .sections button { padding-left: 0.5rem; padding-right: 0.5rem; gap: 0.3rem; }
+      .controls-bar #viewSelect { padding-left: 0.5rem; padding-inline-end: 1.5rem; background-position: right 0.3rem center; }
       #list > article { padding-left:1.75rem; }
       .rank-no { width:1.2rem; font-size:1.35rem; }
       .card-top { padding-right:0; }
@@ -1692,7 +1695,7 @@
         padding: 0.2rem 0.5rem;
         display: inline-flex;
         align-items: center;
-        font-size: 0.75rem;
+        font-size: .8125rem;
       }
       .fb-row {
         gap: 0.35rem;
@@ -1710,39 +1713,6 @@
       }
       .end-marker { display:block; text-align:left; }
       .end-marker::before { display:block; margin-bottom:.6rem; }
-    }
-    /* Model Release Radar rail, wide viewports only. 1200px is chosen so the
-       breakpoint IS the widened main width (main{max-width:1200px} here
-       equals the activation threshold): once the media query is live, main
-       is immediately at its full wide width with no in-between zone where
-       it has grown past 980px but not yet reached 1200px - that gap would
-       otherwise squeeze #list narrower than today's reading width for a
-       stretch of viewports, which is the one thing this layout must never
-       do. The arithmetic: main content box at 1200px minus its unchanged
-       1.35rem side padding leaves 1156.8px; #list keeps its exact current
-       980px-main content width (936.8px, same calc as the base `main` rule)
-       via max-width below; the 1.25rem gap plus a 200px rail fill the rest
-       (936.8 + 20 + 200 = 1156.8) with nothing left over to round away.
-       1200px sits at the upper edge of the usual "give a rail its own
-       space" range - low enough to cover the common 1280/1366/1440/1920
-       desktop widths, high enough to skip 1024/1112-class laptop and
-       split-view widths, which keep today's single-column layout untouched. */
-    @media (min-width:1200px) {
-      main { max-width:1200px; }
-      .feed-layout { flex-direction:row; align-items:flex-start; gap:1.25rem; }
-      .feed-column { flex:1 1 auto; min-width:0; max-width:calc(980px - 2.7rem); }
-      .model-radar-inline { display:none !important; }
-      .model-radar-rail { order:0; flex:0 0 200px; width:200px; margin:0; padding:0;
-        border-top:0; border-bottom:0; position:sticky; top:calc(4rem + env(safe-area-inset-top, 0px)); }
-    }
-    /* Wider screens: give the rail real room instead of leaving it cramped
-       at 200px while the page margins go unused. The article column is
-       deliberately untouched - only the rail grows, and the arithmetic stays
-       exact so no rounding slop reappears: 1280 - 2*1.35rem padding = 1236.8
-       = 936.8 list + 20 gap + 280 rail. */
-    @media (min-width:1440px) {
-      main { max-width:1280px; }
-      .model-radar-rail { flex:0 0 280px; width:280px; }
     }
 
 
@@ -1769,7 +1739,7 @@
       color: var(--fg);
       padding: .6rem 1rem;
       border: 1px solid var(--accent);
-      font-size: .85rem;
+      font-size: .875rem;
     }
     /* :focus as well as :focus-visible - a skip link is reached by ways
        that do not always set the focus-visible heuristic (screen-reader
@@ -1813,7 +1783,7 @@
       min-height: 40px;
       padding: 0 0.9rem;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: .875rem;
     }
     .about-close:hover {
       border-color: var(--accent);
@@ -1821,8 +1791,8 @@
     }
     .about-panel p {
       margin: 0.55rem 0;
-      font-size: 0.9rem;
-      line-height: 1.6;
+      font-size: .9375rem;
+      line-height: calc(1.6 + var(--lead, 0));
     }
     .shortcuts-list {
       display: grid;
@@ -1836,14 +1806,14 @@
       gap: 1rem;
       padding: 0.4rem 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: .9375rem;
     }
     .shortcut-row:last-child {
       border-bottom: 0;
     }
     .shortcut-row kbd {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: .8125rem;
       padding: 0.15rem 0.45rem;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -1856,24 +1826,39 @@
       align-items: center;
       gap: 0.25rem;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: .8125rem;
       color: var(--muted);
     }
     /* Korean breaks between words (eojeol), never inside one. Card rules above
        set word-break: break-word, which would split Hangul syllables; this
        restores keep-all inside the page. overflow-wrap still breaks long URLs. */
     html[lang="ko"] main * { word-break: keep-all; }
+    /* Touch: compact controls grow to 40px hit boxes. Equal padding and
+       negative margin keep the layout where it was; the halos above give
+       way to the real box so neighbours never overlap. */
+    @media (pointer: coarse) {
+      .save-btn { padding: 11px calc(0.2rem + 8px); margin: -11px -8px; }
+      .save-btn::after { inset: 0; }
+      .catchup-dismiss,
+      .trust-banner-dismiss { min-width: 40px; min-height: 40px; margin-block: -10px; margin-right: -10px; }
+      .catchup-dismiss::after,
+      .trust-banner-dismiss::after { inset: 0; }
+      .sitefooter button { min-width: 40px; padding-block: 10px; margin-block: -10px; }
+      .pool-toggle,
+      .catchup-toggle { position: relative; min-height: 32px; margin-block: -4px; }
+      .pool-toggle::after,
+      .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
+    }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261119-readable" />
-  <link rel="stylesheet" href="/skills-strip.css?v=20261102-radar" />
-  <link rel="stylesheet" href="/watchlist.css?v=20261110-watch" />
+  <link rel="stylesheet" href="/front-page.css?v=20261205-glitch" />
+  <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
   <a class="skip-link" href="#list">Перейти к новостям</a>
   <main>
     <header class="site-chrome" data-site-section="/" role="banner">
       <div class="site-bar">
-        <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
           <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
@@ -1886,7 +1871,7 @@
       <nav class="site-nav-fallback" aria-label="LLM Digest">
         <a href="/ru/" data-site-destination="/" aria-current="page">Живая лента</a>
         <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
-        <a href="/weekly" data-site-destination="/weekly">Обзор недели</a>
+        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
         <a href="/ru/community" data-site-destination="/community">Сообщество</a>
         <a href="/storylines" data-site-destination="/storylines">Сюжеты</a>
         <a href="/playbook" data-site-destination="/playbook">Playbook</a>
@@ -1898,53 +1883,36 @@
         <a href="/ru/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse">Email-рассылка</a>
       </nav>
       <div class="site-actions-fallback" aria-label="Действия со страницей">
-        <a class="site-language-action" href="/" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span aria-hidden="true">🌐</span><span>EN</span></a>
-        <a class="site-language-action" href="/ko/" data-language-link data-language-locale="ko" hidden aria-label="Read this page in Korean" title="Read in Korean"><span aria-hidden="true">🌐</span><span>KO</span></a>
-        <a class="site-language-action" href="/zh-tw/" data-language-link data-language-locale="zh-tw" hidden aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span aria-hidden="true">🌐</span><span>ZH-TW</span></a>
-        <button id="themeToggle" type="button" aria-label="Сменить тему" title="Сменить тему">🌙</button>
+        <a class="site-language-action" href="/" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a>
+        <a class="site-language-action" href="/ko/" data-language-link data-language-locale="ko" hidden aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a>
+        <a class="site-language-action" href="/zh-tw/" data-language-link data-language-locale="zh-tw" hidden aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="Сменить тему" title="Сменить тему"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
       <section class="feed-hero">
         <h2 class="feed-title">Ежедневная газета для ИИ-инженеров.</h2>
-        <p id="meta">Ранжированная сводка · обновляется каждые 2 часа</p>
+        <p id="meta">Ранжированная сводка · обновляется каждый час</p>
       </section>
 
       <div class="controls-bar">
-        <nav class="sections" id="sections" aria-label="Разделы">
-          <button type="button" data-section="brief" class="active" aria-pressed="true" title="Ежедневное чтение, которое можно закончить, — всё, кроме заметок о релизах">Сводка</button>
-          <button type="button" data-section="platform" aria-pressed="false">Платформы</button>
-          <button type="button" data-section="research" aria-pressed="false" title="Статьи и разборы исследований">Исследования</button>
-          <button type="button" data-section="release" aria-pressed="false">Релизы</button>
-          <button type="button" data-section="news" aria-pressed="false">Новости</button>
-          <button type="button" data-section="" aria-pressed="false" title="Весь поток, включая заметки о релизах">Всё</button>
-          <button type="button" id="savedTab" aria-pressed="false">⭐ Сохранённое</button>
-        </nav>
-        <select id="rangeSelect" aria-label="Период">
-          <option value="1" selected>24 ч</option>
-          <option value="3">3 дня</option>
-          <option value="7">7 дней</option>
-          <option value="30">30 дней</option>
-          <option value="all">Всё</option>
-        </select>
-        <button id="searchToggle" type="button" aria-label="Поиск по ленте" title="Поиск по ленте" aria-expanded="false">🔍</button>
+        <nav class="sections" id="sections" aria-label="Разделы"></nav>
+        <div class="controls-end">
+          <select id="rangeSelect" aria-label="Период">
+            <option value="1" selected>24 ч</option>
+            <option value="3">3 дня</option>
+            <option value="7">7 дней</option>
+            <option value="30">30 дней</option>
+            <option value="all">Всё</option>
+          </select>
+          <button id="searchToggle" type="button" aria-label="Поиск по ленте" title="Поиск по ленте" aria-expanded="false"><span class="ico ico-search" aria-hidden="true"></span></button>
+        </div>
       </div>
 
       <input type="search" id="searchBox" class="searchbar" placeholder="Поиск по ленте…" aria-label="Поиск по ленте" hidden />
       <div id="selectedLabels" class="selected-labels"></div>
     </header>
 
-    <section class="skills-strip" id="skillsStrip" aria-label="Радар навыков" hidden>
-      <div class="skills-strip-head">
-        <p class="skills-strip-kicker">Радар навыков · растут на этой неделе</p>
-        <a class="skills-strip-more" href="/skills">Все отслеживаемые наборы →</a>
-      </div>
-      <div class="skills-strip-cards" id="skillsStripCards"></div>
-    </section>
-
-    <div class="feed-layout">
-    <div class="feed-column">
     <section id="watchHome" class="watch-home" aria-label="Ваш список отслеживания" hidden></section>
-    <div id="freshUpdates" class="fresh-updates" aria-live="polite"></div>
     <p id="feedStatus" class="visually-hidden" role="status"></p>
     <section id="list" tabindex="-1" aria-label="Ранжированные новости">
       <!-- feed-seed:start -->
@@ -1954,18 +1922,20 @@
            the feed JS replaces this region on boot. Do not hand-edit between
            these markers. -->
       <div class="feed-seed">
-        <h2>Главные сигналы · 2 дек. 2026 г. · Обновлено 3 дек., 05:06 UTC</h2>
-        <article class="seed-item"><p class="seed-meta">arxiv.org · 2026-12-02 · Ранжирование: совпадение: agent + harness · за исследованиями · свежесть 0.94 · оценка 3.44</p><h3><a href="http://arxiv.org/abs/2612.04338v1" rel="noopener" lang="en">SpatialDarwin: Harness Evolution for Spatial Reasoning</a></h3><p><span lang="en">Introduces SpatialDarwin, where a VLM coding agent autonomously evolves a spatial reasoning harness around a frozen model, reaching 69.3% mean on MMSI-Bench, close to an expert-designed harness&#x27;s 70.6%, with over 12x fewer tokens per…</span> <a href="/story/a1c0596273ab0851">Контекст и связанные материалы →</a></p></article>
-        <article class="seed-item"><p class="seed-meta">arxiv.org · 2026-12-02 · Ранжирование: совпадение: agentic + eval · за исследованиями · свежесть 0.93 · оценка 3.30</p><h3><a href="http://arxiv.org/abs/2612.04118v1" rel="noopener" lang="en">Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems</a></h3><p><span lang="en">Describes comparison analytics in IBM AgMentor that contrasts a failed agent run with a successful run of the same task to locate the earliest divergence, recovering about 40% of AppWorld performance lost in a backbone swap.</span> <a href="/story/9fc9bd2c60e28efd">Контекст и связанные материалы →</a></p></article>
-        <article class="seed-item"><p class="seed-meta">arxiv.org · 2026-12-02 · Ранжирование: совпадение: eval · за исследованиями · свежесть 0.93 · оценка 3.16</p><h3><a href="http://arxiv.org/abs/2612.04123v1" rel="noopener" lang="en">Variable-size Discovery and Representation of Atomic Propositions</a></h3><p><span lang="en">Introduces Atomic Proposition Embeddings (APE), a model that encodes sentences as variable-size bags of vectors, one per atomic proposition, and reports it matches or beats sentence encoders up to 15x larger on PAWS-Wiki and SNLI.</span> <a href="/story/9a27cdc0da3cecba">Контекст и связанные материалы →</a></p></article>
-        <article class="seed-item"><p class="seed-meta">arxiv.org · 2026-12-02 · Ранжирование: совпадение: eval · за исследованиями · свежесть 0.93 · оценка 3.06</p><h3><a href="http://arxiv.org/abs/2612.04174v1" rel="noopener" lang="en">Fast and Adaptive Visual Memory for Video and World Models</a></h3><p><span lang="en">CodecMem is a motion-compensated tubelet codec for video and world models that stores memory only where frame warping fails, reportedly ranking first among 12 compressed-memory baselines with 18× fewer inference FLOPs than dense attention.</span> <a href="/story/09e99fdd696d02a4">Контекст и связанные материалы →</a></p></article>
-        <article class="seed-item"><p class="seed-meta">arxiv.org · 2026-12-02 · Ранжирование: совпадение: agent + eval · за исследованиями · свежесть 0.93 · оценка 3.02</p><h3><a href="http://arxiv.org/abs/2612.04258v1" rel="noopener" lang="en">Superlog Photon 1.0: Matching Frontier LLM Accuracy in Log Anomaly Detection at 65,000x Lower Latency on CPU</a></h3><p><span lang="en">Superlog Photon 1.0 is a CPU-first log anomaly detection model that uses a 33.4M-parameter encoder and online adaptation from investigator feedback, tested on four unseen log systems with no offline warm-up.</span> <a href="/story/b410c85428b993c7">Контекст и связанные материалы →</a></p></article>
-        <article class="seed-item"><p class="seed-meta">langchain.com · 2026-12-02 · Ранжирование: совпадение: agent · разбор от практика · свежесть 0.92 · оценка 2.63</p><h3><a href="https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces" rel="noopener" lang="en">Fine-tuning an open model on our docs agent&#x27;s traces</a></h3><p><span lang="en">LangChain reports fine-tuning open GLM 5.3 Flash on Chat LangChain&#x27;s production traces, scoring 0.735 on a 128-question benchmark versus 0.748 for GPT-6.1 Sol and 0.679 for the base model, at 83% lower cost.</span> <a href="/story/53540c31dd948603">Контекст и связанные материалы →</a></p></article>
-        <article class="seed-item"><p class="seed-meta">claude.com · 2026-12-02 · Ранжирование: совпадение: agent · company news · свежесть 0.79 · оценка 2.51</p><h3><a href="https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws" rel="noopener" lang="en">New ways to build with Claude on AWS</a></h3><p><span lang="en">Anthropic and AWS announce two new ways to use Claude on AWS: Claude Managed Agents for Amazon Bedrock, in public preview, for long-running agents operated by AWS, and Claude via AWS AI Factories, which runs Claude models in customers&#x27;…</span> <a href="/story/486c3b4a4df1226c">Контекст и связанные материалы →</a></p></article>
-        <article class="seed-item"><p class="seed-meta">cloud.google.com · 2026-12-02 · Ранжирование: совпадение: agentic · обновление облачной платформы · свежесть 0.84 · оценка 2.28</p><h3><a href="https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud/" rel="noopener" lang="en">Announcing Conversational Analytics for Bigtable and Firestore</a></h3><p><span lang="en">Google Cloud is extending its Conversational Analytics interface and API to Bigtable and Firestore in preview, letting users query operational data in natural language, with SQL-based and MongoDB-compatible query generation.</span> <a href="/story/e804543731ede7a9">Контекст и связанные материалы →</a></p></article>
+        <h2>Главные сигналы · 4 дек. 2026 г. · Обновлено 4 дек., 23:08 UTC</h2>
+        <article class="seed-item"><p class="seed-meta">github.com · 2026-12-04 · Ранжирование: совпадение: agent · сигнал сообщества · свежесть 0.99 · оценка 3.41</p><h3><a href="https://github.com/erkamyaman/rust-anything" rel="noopener" lang="en">Port your codebase to Rust with AI coding agents</a></h3><p><span lang="en">Rust Anything is a free, open-source tool that uses coding agents to port code to Rust and gates each port by replaying recorded behavior from the original code.</span> <a href="/story/52586a3c1da9dd72">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">Hamel Husain (@HamelHusain) · 2026-12-04 · Ранжирование: совпадение: agent + harness · мнение практика · свежесть 0.94 · оценка 3.26</p><h3><a href="https://x.com/HamelHusain/status/2128926308830748793" rel="noopener" lang="en">You&#x27;d be surprised how often popular AI benchmarks don&#x27;t use a proper harness, resulting in flawed scores.</a></h3><p><span lang="en">Hamel Husain says popular AI benchmarks often lack a proper harness, producing flawed scores, and points to @xeophon&#x27;s auditing of benchmarks, including a fix to AutomationBench that caused it to saturate.</span> <a href="/story/b6b41b60593c0bb6">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">github.com · 2026-12-04 · Ранжирование: совпадение: agent + codex · запуск навыка · свежесть 0.89 · оценка 3.18</p><h3><a href="https://github.com/w01fb0ss/PiBot" rel="noopener" lang="en">PiBot: Tell Pi what you need: a local-first AI agent team works on your own computer (macOS, Windows, Linux) and asks before anything risky, even...</a></h3><p><span lang="en">PiBot is an open-source, local-first AI agent team that runs on macOS, Windows and Linux, asks before risky actions, and can be directed from a phone.</span> <a href="/story/b82d511c0259b1c9">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">github.com · 2026-12-04 · Ранжирование: совпадение: agent · сигнал сообщества · свежесть 0.99 · оценка 3.18</p><h3><a href="https://github.com/arsentev-ai/arsguard" rel="noopener" lang="en">Show HN: ArsGuard – open-source prompt-injection detector for AI agents</a></h3><p><span lang="en">ArsGuard is an MIT-licensed, locally run neural network that flags prompt injections in English, Spanish and Russian text before AI agents read it, reporting 98.8% English recall on an independent test.</span> <a href="/story/b3c61b738a070ddb">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">github.com · 2026-12-04 · Ранжирование: совпадение: agent · запуск навыка · свежесть 0.89 · оценка 3.14</p><h3><a href="https://github.com/wespreadjam/openaeo" rel="noopener" lang="en">openaeo: 1 new agent skill on GitHub</a></h3><p><span lang="en">The openaeo repository on GitHub, from wespreadjam, is an MIT-licensed open-source AEO toolkit with a coding-agent skill for auditing a product&#x27;s visibility in AI assistant answers.</span> <a href="/story/906d4fe21010a4a4">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">databricks.com · 2026-12-04 · Ранжирование: обновление облачной платформы · свежесть 0.97 · оценка 3.13</p><h3><a href="https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems" rel="noopener" lang="en">Fair and adaptive admission control for multi-tenant systems</a></h3><p><span lang="en">Databricks describes Adaptive Admission Control, a zero-configuration RPC safeguard that adjusts local concurrency to process health and preserves tenant fairness under overload, now on by default for JVM services.</span> <a href="/story/e55a1a5ba1665b28">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">abundanceai.com · 2026-12-04 · Ранжирование: совпадение: agent · сигнал сообщества · свежесть 0.99 · оценка 3.08</p><h3><a href="https://www.abundanceai.com/insights/agent-knowledge-in-markdown-and-git/" rel="noopener" lang="en">We Store Our Agent&#x27;s Knowledge in Markdown and Git on Purpose</a></h3><p><span lang="en">The author explains why their Kafka copilot stores knowledge as markdown files in git rather than in Postgres, MongoDB, or a graph database, citing git&#x27;s existing governance properties.</span> <a href="/story/f24a872bd16d2802">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">dex (@dexhorthy) · 2026-12-04 · Ранжирование: совпадение: agent · мнение практика · свежесть 0.97 · оценка 2.77</p><h3><a href="https://x.com/dexhorthy/status/2128957514918015130" rel="noopener" lang="en">in which @vaibcode says &quot;stop tracking skills and steering&quot; - rather than trying to constrain and steer the model…</a></h3><p><span lang="en">dex (@dexhorthy) relays @vaibcode&#x27;s advice to stop steering models and adapt to what works for the agent, and reports that most of his skills are output templates for communication.</span> <a href="/story/f1f81b55c8799862">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">cloud.google.com · 2026-12-04 · Ранжирование: совпадение: agentic · обновление облачной платформы · свежесть 0.92 · оценка 2.49</p><h3><a href="https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/" rel="noopener" lang="en">Add a knowledge and context layer to Gemini with the Neo4j Agent</a></h3><p><span lang="en">Google Cloud describes adding the Neo4j Agent from Google Cloud Marketplace to Gemini to supply a knowledge graph and context layer that helps multi-agent workflows resolve cross-system entity relationships.</span> <a href="/story/0a1e204eba1eefb0">Контекст и связанные материалы →</a></p></article>
+        <article class="seed-item"><p class="seed-meta">anthropic.com · 2026-12-04 · Ранжирование: за исследованиями · свежесть 0.87 · оценка 2.14</p><h3><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" rel="noopener" lang="en">Measuring model capabilities for pacing the frontier</a></h3><p><span lang="en">Anthropic&#x27;s article argues that pretraining loss, or perplexity, could serve as a metric for pacing frontier AI development, while noting its drawbacks as a limit basis.</span> <a href="/story/a01aee818330be8c">Контекст и связанные материалы →</a></p></article>
         <div class="end-marker" role="status">
           <div class="end-marker-title">✓ Вы всё прочитали</div>
-          <div class="end-marker-sub">Топ-8 новостей этого снимка · свежая сводка каждые 2 часа</div>
+          <div class="end-marker-sub">Топ-10 новостей этого снимка · свежая сводка каждый час</div>
         </div>
 
         <p class="seed-more"><a href="/ru/daily">Нужна выжимка? Читайте обзор дня →</a></p>
@@ -1978,7 +1948,7 @@
         </p>
         <ul>
           <li><a href="/ru/daily">Обзор дня</a> — что изменилось в ИИ сегодня, за 10 минут.</li>
-          <li><a href="/weekly">Обзор недели</a> — что вы пропустили за неделю.</li>
+          <li><a href="/ru/weekly">Обзор недели</a> — что вы пропустили за неделю.</li>
           <li><a href="/storylines">Сюжеты</a> — следите за развитием сюжета день за днём.</li>
           <li><a href="/playbook">Playbook</a> — практические карточки: проблема, что применить, ожидаемый результат.</li>
           <li><a href="/map">Агенты: ноу-хау</a> — главное о production-агентах: что ломается и как это чинят.</li>
@@ -1988,17 +1958,11 @@
         </ul>
       </noscript>
     </section>
-    </div>
-    <!-- Model Release Radar teaser: optional right rail / stacked card, see
-         the deferred fetch script near the end of body. Starts hidden so a
-         slow or failed models fetch never shifts layout or shows a trace. -->
-    <aside id="modelRadarRail" class="model-radar-rail" aria-label="Радар релизов моделей" data-model-radar-placement="desktop_rail" hidden></aside>
-    </div>
 
     <aside id="readerTuningBanner" class="trust-banner" aria-label="Ранжирование, настроенное читателями" hidden></aside>
 
     <footer class="sitefooter" role="contentinfo">
-      <button type="button" id="aboutToggle" aria-haspopup="dialog" aria-expanded="false">О проекте</button> · <button type="button" id="shortcutsToggle" aria-haspopup="dialog" aria-expanded="false">Горячие клавиши</button> · <a href="/ru/daily">Обзор дня</a> · <a href="/weekly">Обзор недели</a> · <a href="/storylines">Сюжеты</a> · <a href="/models">Радар моделей</a> · <a href="/rss.xml">RSS</a> · <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a> · <a href="/api/feed?locale=ru">JSON-лента</a>
+      <button type="button" id="aboutToggle" aria-haspopup="dialog" aria-expanded="false">О проекте</button> · <button type="button" id="shortcutsToggle" aria-haspopup="dialog" aria-expanded="false">Горячие клавиши</button> · <a href="/ru/daily">Обзор дня</a> · <a href="/ru/weekly">Обзор недели</a> · <a href="/storylines">Сюжеты</a> · <a href="/models">Радар моделей</a> · <a href="/rss.xml">RSS</a> · <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a> · <a href="/api/feed?locale=ru">JSON-лента</a>
     </footer>
   </main>
 
@@ -2008,7 +1972,6 @@
       localStorage.setItem('theme', theme);
       const btn = document.getElementById('themeToggle');
       if (btn) {
-        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
         btn.setAttribute('title', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
         btn.setAttribute('aria-label', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
       }
@@ -2143,7 +2106,7 @@
       return local.toISOString().slice(0, 10);
     }
 
-    // Search stays collapsed behind the 🔍 toggle until needed, so the first
+    // Search stays collapsed behind the search toggle until needed, so the first
     // screen shows stories instead of an empty input.
     function setSearchVisible(visible, { focus = false } = {}) {
       const box = document.getElementById('searchBox');
@@ -2174,7 +2137,9 @@
     function syncRangeSelect() {
       const sel = document.getElementById('rangeSelect');
       const v = ['1', '3', '7', '30', 'all'].includes(presetDaysState) ? presetDaysState : '1';
-      if (sel) sel.value = v;
+      if (!sel) return;
+      sel.value = v;
+      fitSelectToChoice(sel);
     }
 
     // 'feed' renders the API feed; 'saved' renders locally saved items.
@@ -2264,6 +2229,7 @@
         title: it.title || '',
         url: it.url || '',
         source: it.source || '',
+        publisher_name: it.publisher_name || '',
         type: it.type || 'news',
         summary_1line: it.summary_1line || '',
         why_it_matters: it.why_it_matters || '',
@@ -2291,10 +2257,10 @@
     }
 
     // Reader-hidden items (spec: docs/product-specs/feed-hide.md). Purely a
-    // personal "I'm done with this one" control — swipe a card away, tap ✕, or
-    // tap 👎 Not relevant. Stored LOCALLY ONLY and NEVER synced to the ranking:
+    // personal "I'm done with this one" control — swipe a card away, tap Hide, or
+    // tap Not relevant. Stored LOCALLY ONLY and NEVER synced to the ranking:
     // hiding lets a reader clear out read stories so the feed shows what's new,
-    // and that is deliberately NOT a relevance vote. The 👎 Not relevant button
+    // and that is deliberately NOT a relevance vote. The Not relevant button
     // still fires its own `item_feedback` signal (that part tunes ranking), but
     // the hide it triggers is independent — see the decoupling note in the
     // `irrelevant` branch of the feedback click handler. `item_hide` analytics
@@ -2404,7 +2370,7 @@
     // hides the card; small or vertical movement falls through as a normal
     // tap/scroll. Ignores swipes that start on a link/button so controls keep
     // working, and skips already-hidden (dimmed) cards in the manage view.
-    // As the card slides it uncovers a stationary "🙈 Hide" hint behind it
+    // As the card slides it uncovers a stationary "Hide" hint behind it
     // (iOS/Gmail reveal pattern) so the gesture reads as a real action, not
     // empty space.
     function initSwipeToHide() {
@@ -2421,7 +2387,7 @@
           hint = document.createElement('div');
           hint.className = 'swipe-hint';
           hint.setAttribute('aria-hidden', 'true');
-          hint.innerHTML = '<span class="swipe-hint-label"></span><span class="swipe-hint-label"></span>';
+          hint.innerHTML = '<span class="swipe-hint-label"><span class="ico ico-eye-off" aria-hidden="true"></span><span></span></span><span class="swipe-hint-label"><span class="ico ico-eye-off" aria-hidden="true"></span><span></span></span>';
         }
         if (hint.parentNode !== list) list.appendChild(hint);
         return hint;
@@ -2442,7 +2408,7 @@
         if (!hint) return;
         hint.classList.toggle('armed', on);
         const txt = on ? t('swipe.release') : t('swipe.hide');
-        hint.querySelectorAll('.swipe-hint-label').forEach((s) => { s.textContent = txt; });
+        hint.querySelectorAll('.swipe-hint-label > span:last-child').forEach((s) => { s.textContent = txt; });
       }
       function hideHint() {
         if (hint) hint.style.display = 'none';
@@ -2506,6 +2472,9 @@
     }
 
     let selectedItemKey = null;
+    // Front-page briefs the reader has opened, by item key. Cards render their
+    // open state from this, so a feed refresh or lens round trip keeps them open.
+    const openBriefKeys = new Set();
 
     function getVisibleCards() {
       const list = document.getElementById('list');
@@ -2594,12 +2563,16 @@
           moveCardSelection(-1);
         } else if (e.key === 'o' || e.key === 'Enter') {
           if (!selectedItemKey) return;
+          // Enter on a focused control is that control's own action (a
+          // front-page headline opens its brief); `o` always opens the article.
+          if (e.key === 'Enter' && target?.closest?.('a[href], button, summary')) return;
           const cards = getVisibleCards();
           const current = cards.find((c) => c.dataset.itemKey === selectedItemKey);
-          const link = current?.querySelector('a[data-track="item-link"]');
+          const link = current?.querySelector('h3 a[data-track="item-link"]');
           if (link) {
             e.preventDefault();
-            link.click();
+            trackItemLink(link, 'click');
+            window.open(link.href, '_blank', 'noopener');
           }
         } else if (e.key === 's') {
           if (!selectedItemKey) return;
@@ -2646,9 +2619,9 @@
     const FEEDBACK_KEY = 'ai_feed_feedback_v1';
     const FEEDBACK_THANKS = t('feedback.thanks');
     const FEEDBACK_SIGNALS = [
-      { signal: 'useful', label: t('feedback.useful') },
-      { signal: 'irrelevant', label: t('feedback.irrelevant') },
-      { signal: 'hype', label: t('feedback.hype') },
+      { signal: 'useful', label: '<span class="ico ico-thumbs-up" aria-hidden="true"></span> ' + esc(t('feedback.useful')) },
+      { signal: 'irrelevant', label: '<span class="ico ico-thumbs-down" aria-hidden="true"></span> ' + esc(t('feedback.irrelevant')) },
+      { signal: 'hype', label: esc(t('feedback.hype')) },
     ];
 
     function loadFeedbackState() {
@@ -2729,20 +2702,18 @@
       }
       try {
         await navigator.clipboard.writeText(`${text}\n${url}`);
-        const orig = btn.textContent;
-        btn.textContent = '✓';
+        btn.querySelector('.ico')?.classList.replace('ico-share', 'ico-check');
         btn.title = t('share.copied');
         setTimeout(() => {
-          btn.textContent = orig;
+          btn.querySelector('.ico')?.classList.replace('ico-check', 'ico-share');
           btn.title = t('card.shareTitle');
         }, 1200);
       } catch {
-        const orig = btn.textContent;
-        btn.textContent = '✕';
+        btn.querySelector('.ico')?.classList.replace('ico-share', 'ico-x');
         btn.title = t('share.copyFailedTitle');
         setFeedStatus(t('share.copyFailed'));
         setTimeout(() => {
-          btn.textContent = orig;
+          btn.querySelector('.ico')?.classList.replace('ico-x', 'ico-share');
           btn.title = t('card.shareTitle');
         }, 2000);
       }
@@ -2755,7 +2726,7 @@
     let landingUtmSource = '';
     let sharedItemRetried = false;
     // Email one-tap feedback deep link (?fb=<signal> alongside ?item=<url>): the
-    // daily brief carries 👍/👎 links that land here and record the same
+    // daily brief carries useful / not relevant links that land here and record the same
     // item_feedback signal the on-page buttons fire. Applied once the shared
     // item resolves (see maybeHighlightSharedItem).
     let pendingFeedbackSignal = '';
@@ -2838,12 +2809,12 @@
       });
       const label = row?.querySelector('.fb-label');
       if (label) label.textContent = FEEDBACK_THANKS;
-      // Feedback lives in the card's "⋯" panel; open it so the vote is visible.
+      // Feedback lives in the card's more panel; open it so the vote is visible.
       const more = card?.querySelector('details.card-more');
       if (more) more.open = true;
     }
 
-    // Each card keeps share, hide, feedback and its ranking reason in a "⋯"
+    // Each card keeps share, hide, feedback and its ranking reason in a more
     // panel. One panel is open at a time; a click elsewhere or Escape closes it.
     function initCardMorePanels() {
       document.addEventListener('toggle', (e) => {
@@ -2863,15 +2834,6 @@
         open.open = false;
         open.querySelector('summary')?.focus();
       });
-    }
-
-    function updateSavedTab() {
-      const btn = document.getElementById('savedTab');
-      if (!btn) return;
-      const n = Object.keys(savedItemsState).length;
-      btn.textContent = n > 0 ? t('tabs.savedCount', { n }) : t('tabs.saved');
-      btn.classList.toggle('active', viewState === 'saved');
-      btn.setAttribute('aria-pressed', viewState === 'saved' ? 'true' : 'false');
     }
 
     function readFiltersFromUrl() {
@@ -2961,12 +2923,24 @@
       return a.length === b.length && [...a].sort().join(',') === [...b].sort().join(',');
     }
 
-    // Section tabs are a quick-select over the existing label filter. Each maps
-    // to a single label value: 'platform'/'research'/'release'/'news' are real
-    // llm_category/type labels; 'brief' is a synthetic lens the feed API expands
-    // to "everything except releases" (the finishable default). Papers are folded
-    // into Research (every paper carries llm_category=research).
-    const SECTION_VALUES = new Set(['brief', 'platform', 'release', 'research', 'news']);
+    // Every feed view, defined once. `section` is the label the view filters
+    // on: '' for All, null for Saved, which reads local storage instead.
+    // 'brief' is a synthetic lens the feed API expands to "everything except
+    // releases" (the finishable default). Papers fold into Research (every
+    // paper carries llm_category=research). `place` puts a view in the tab
+    // row or behind the More select.
+    const FEED_VIEWS = [
+      { key: 'brief', section: 'brief', place: 'tab', label: 'tabs.brief', title: 'tabs.briefTitle' },
+      { key: 'all', section: '', place: 'tab', label: 'tabs.all', title: 'tabs.allTitle' },
+      { key: 'platform', section: 'platform', place: 'more', label: 'tabs.platform' },
+      { key: 'research', section: 'research', place: 'more', label: 'tabs.research', title: 'tabs.researchTitle' },
+      { key: 'release', section: 'release', place: 'more', label: 'tabs.release' },
+      { key: 'news', section: 'news', place: 'more', label: 'tabs.news' },
+      { key: 'opinion', section: 'opinion', place: 'more', label: 'tabs.opinion', title: 'tabs.opinionTitle' },
+      { key: 'saved', section: null, place: 'more', label: 'tabs.saved' },
+    ];
+    const LABEL_VIEWS = FEED_VIEWS.filter((v) => v.section);
+    const SECTION_VALUES = new Set(LABEL_VIEWS.map((v) => v.section));
 
     // The homepage default when the reader hasn't pinned their own topics.
     const DEFAULT_SECTION_LABELS = ['brief'];
@@ -2976,7 +2950,16 @@
     // so it reads as a proper label rather than a lowercase token.
     const TYPE_BADGE_LABELS = {
       paper: t('badge.paper'), release: t('badge.release'), research: t('badge.research'), video: t('badge.video'),
+      opinion: t('badge.opinion'),
     };
+
+    // View names for the section labels, where a raw label value would
+    // otherwise reach the reader ("Nothing under opinion").
+    const SECTION_NAMES = Object.fromEntries(LABEL_VIEWS.map((v) => [v.section, t(v.label)]));
+
+    function labelDisplayName(label) {
+      return SECTION_NAMES[label] || label;
+    }
 
     function activeSection() {
       const labels = getSelectedLabels();
@@ -2985,31 +2968,100 @@
       return null; // advanced/multi-label selection: no single section is active
     }
 
-    function syncSectionTabs() {
-      const current = viewState === 'saved' ? null : activeSection();
-      // Per-tab story counts from the feed API (body.label_counts): what each
-      // section holds in the current date window only - never search, saved
-      // state, or the reader's selected labels. All/Saved keep their own
-      // signals (All is obvious; Saved has its live counter).
-      const counts = feedCache.labelCounts || {};
-      document.querySelectorAll('#sections button[data-section]').forEach((b) => {
-        const matches = current !== null && (b.dataset.section || '') === current;
-        b.classList.toggle('active', matches);
-        b.setAttribute('aria-pressed', matches ? 'true' : 'false');
-        const section = b.dataset.section || '';
-        let span = b.querySelector('.tab-count');
-        if (!span) {
-          span = document.createElement('span');
-          span.className = 'tab-count';
-          b.appendChild(span);
-        }
-        const n = Number(counts[section]);
-        // Appending a sibling span (not rewriting button text) keeps the title
-        // tooltips on Brief/Research intact across re-renders.
-        const show = SECTION_VALUES.has(section) && Number.isFinite(n) && n > 0;
-        span.textContent = show ? ` ${n}` : '';
-      });
-      updateSavedTab();
+    // The view on screen, or null for a multi-label selection no view matches.
+    function currentViewKey() {
+      if (viewState === 'saved') return 'saved';
+      const section = activeSection();
+      if (section === null) return null;
+      return FEED_VIEWS.find((v) => v.section === section)?.key ?? null;
+    }
+
+    // What the view controls show for a given view. Counts come from the feed
+    // API (body.label_counts) for the current date window only, never search
+    // or the selected labels; Saved counts local saves; All shows none. The
+    // chosen More option drops its count: the closed select shows that text,
+    // it must fit a phone row, and the status line already gives the count.
+    function viewControlsModel(currentKey, labelCounts, savedCount) {
+      const countOf = (v) => {
+        const n = Number(v.section === null ? savedCount : labelCounts?.[v.section]);
+        return v.section !== '' && Number.isFinite(n) && n > 0 ? n : 0;
+      };
+      const current = FEED_VIEWS.find((v) => v.key === currentKey);
+      return {
+        tabs: FEED_VIEWS.filter((v) => v.place === 'tab')
+          .map((v) => ({ key: v.key, count: countOf(v), pressed: v.key === currentKey })),
+        options: FEED_VIEWS.filter((v) => v.place === 'more').map((v) => {
+          const n = v.key === currentKey ? 0 : countOf(v);
+          return { key: v.key, text: n ? t('tabs.withCount', { label: t(v.label), n }) : t(v.label) };
+        }),
+        moreValue: current?.place === 'more' ? current.key : '',
+      };
+    }
+
+    function renderViewControls() {
+      const nav = document.getElementById('sections');
+      if (!nav) return;
+      const titleAttr = (v) => (v.title ? ` title="${esc(t(v.title))}"` : '');
+      const tabs = FEED_VIEWS.filter((v) => v.place === 'tab').map((v) =>
+        `<button type="button" data-view="${v.key}" aria-pressed="false"${titleAttr(v)}>${esc(t(v.label))}<span class="tab-count"></span></button>`);
+      const options = FEED_VIEWS.filter((v) => v.place === 'more').map((v) =>
+        `<option value="${v.key}"${titleAttr(v)}>${esc(t(v.label))}</option>`);
+      nav.innerHTML = `${tabs.join('')}<select id="viewSelect" aria-label="${esc(t('tabs.more'))}"><option value="" disabled>${esc(t('tabs.more'))}</option>${options.join('')}</select>`;
+    }
+
+    // A native select is as wide as its longest option. Size the bar's selects
+    // to the option they show, so the whole bar fits one phone row. CSS
+    // field-sizing does it before any script runs where the browser has it.
+    let selectMeasure;
+    const SELECTS_SIZE_TO_CONTENT = typeof CSS !== 'undefined' && CSS.supports?.('field-sizing', 'content');
+    function fitSelectToChoice(select) {
+      if (SELECTS_SIZE_TO_CONTENT) return;
+      const style = getComputedStyle(select);
+      selectMeasure = selectMeasure || document.createElement('canvas').getContext('2d');
+      selectMeasure.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const text = select.options[select.selectedIndex]?.textContent || '';
+      const chrome = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+        .reduce((sum, prop) => sum + (parseFloat(style[prop]) || 0), 0);
+      select.style.width = `${Math.ceil(selectMeasure.measureText(text).width + chrome) + 1}px`;
+    }
+
+    function syncViewControls() {
+      const model = viewControlsModel(currentViewKey(), feedCache.labelCounts, Object.keys(savedItemsState).length);
+      for (const tab of model.tabs) {
+        const btn = document.querySelector(`#sections button[data-view="${tab.key}"]`);
+        if (!btn) continue;
+        btn.classList.toggle('active', tab.pressed);
+        btn.setAttribute('aria-pressed', tab.pressed ? 'true' : 'false');
+        btn.querySelector('.tab-count').textContent = tab.count ? ` ${tab.count}` : '';
+      }
+      const select = document.getElementById('viewSelect');
+      if (!select) return;
+      for (const option of model.options) {
+        const el = select.querySelector(`option[value="${option.key}"]`);
+        if (el && el.textContent !== option.text) el.textContent = option.text;
+      }
+      select.value = model.moreValue;
+      select.classList.toggle('active', model.moreValue !== '');
+      fitSelectToChoice(select);
+    }
+
+    // The control that names the current view: focus falls back to it when a
+    // view switch rewrites the list.
+    function activeViewControl() {
+      return document.querySelector('#sections button[aria-pressed="true"]') || document.getElementById('viewSelect');
+    }
+
+    function selectView(key) {
+      const view = FEED_VIEWS.find((v) => v.key === key);
+      if (!view) return;
+      if (view.section === null) {
+        viewState = 'saved';
+        refreshFeed();
+        return;
+      }
+      setSelectedLabels(view.section ? [view.section] : []);
+      setFeedStatus(view.section ? t('status.showing', { tab: t(view.label) }) : t('status.showingAll'));
+      refreshFeed({ exitSaved: true });
     }
 
     function normalizeLabel(v) {
@@ -3031,12 +3083,12 @@
           .filter(Boolean)
       );
       renderSelectedLabelsChips();
-      syncSectionTabs();
+      syncViewControls();
     }
 
     function pinApplyButtonHtml() {
       const labels = pinnedLabelsState.map((l) => `#${l}`).join(' ');
-      return `<button type="button" class="badge" data-pin-apply="1" title="${esc(t('pin.applyTitle'))}">${esc(t('pin.myTopics', { labels }))}</button>`;
+      return `<button type="button" class="badge" data-pin-apply="1" title="${esc(t('pin.applyTitle'))}"><span class="ico ico-pin" aria-hidden="true"></span> ${esc(t('pin.myTopics', { labels }))}</button>`;
     }
 
     function renderSelectedLabelsChips() {
@@ -3051,11 +3103,11 @@
           : '';
         return;
       }
-      const chips = labels.map((l) => `<button type="button" class="badge" data-chip-remove="${esc(l)}">#${esc(l)} ×</button>`);
+      const chips = labels.map((l) => `<button type="button" class="badge" data-chip-remove="${esc(l)}">#${esc(labelDisplayName(l))} <span class="ico ico-x" aria-hidden="true"></span></button>`);
 
       if (labels.length) {
         const isPinned = sameLabels(labels, pinnedLabelsState);
-        chips.push(`<button type="button" class="badge" data-pin-toggle="1" aria-pressed="${isPinned ? 'true' : 'false'}" title="${esc(isPinned ? t('pin.unpinTitle') : t('pin.pinTitle'))}">${esc(isPinned ? t('pin.pinned') : t('pin.pin'))}</button>`);
+        chips.push(`<button type="button" class="badge" data-pin-toggle="1" aria-pressed="${isPinned ? 'true' : 'false'}" title="${esc(isPinned ? t('pin.unpinTitle') : t('pin.pinTitle'))}"><span class="ico ico-pin" aria-hidden="true"></span> ${esc(isPinned ? t('pin.pinned') : t('pin.pin'))}</button>`);
       } else if (pinnedLabelsState.length) {
         chips.push(pinApplyButtonHtml());
       }
@@ -3136,7 +3188,7 @@
 
     function subscribeChannels() {
       const channels = [
-        { channel: 'email', href: localHref('/subscribe'), label: t('digest.label'), desc: t('digest.desc') },
+        { channel: 'email', href: localHref('/subscribe'), label: '<span class="ico ico-mail" aria-hidden="true"></span> ' + esc(t('digest.label')), desc: t('digest.desc') },
       ];
       return channels;
     }
@@ -3188,7 +3240,7 @@
       dismissBtn.type = 'button';
       dismissBtn.className = 'trust-banner-dismiss';
       dismissBtn.setAttribute('aria-label', t('tuning.dismiss'));
-      dismissBtn.textContent = '×';
+      dismissBtn.innerHTML = '<span class="ico ico-x" aria-hidden="true"></span>';
       dismissBtn.addEventListener('click', () => {
         localStorage.setItem('ai_feed_tuning_banner_dismissed', '1');
         banner.hidden = true;
@@ -3216,8 +3268,10 @@
         });
       } else {
         for (const ev of events) {
-          if (ev.event_type !== 'click') continue;
-          posthogCapture('click', {
+          // `click` alone feeds auto_tune.py's per-source CTR; opening a
+          // brief in place is not a visit to the source.
+          if (ev.event_type !== 'click' && ev.event_type !== 'brief_open') continue;
+          posthogCapture(ev.event_type, {
             item_id: ev.item_id || null,
             source: ev.source || null,
             rank_position: ev.rank_position || null,
@@ -3228,39 +3282,110 @@
       }
     }
 
-    // Human display names for source slugs (config/sources.yaml). Raw ids
-    // like "infoq_ai_ml" in the byline read as scraper output, not curation.
+    function trackItemLink(a, eventType) {
+      captureEvents([{
+        event_type: eventType,
+        item_id: a.dataset.itemId || null,
+        title: a.dataset.title || null,
+        url: a.getAttribute('href') || null,
+        source: a.dataset.source || null,
+        rank_position: Number(a.dataset.rank || 0) || null,
+        run_id: a.dataset.runId || null,
+        ts: new Date().toISOString(),
+      }]);
+    }
+
+    // Returns whether the brief is now open.
+    function toggleBrief(link) {
+      const key = link.closest('article[data-item-key]')?.dataset.itemKey;
+      const panel = document.getElementById(link.getAttribute('aria-controls') || '');
+      if (!key || !panel) return false;
+      const open = link.getAttribute('aria-expanded') !== 'true';
+      if (open) openBriefKeys.add(key);
+      else openBriefKeys.delete(key);
+      link.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+      return open;
+    }
+
+    // Source slug -> display_name from config/sources/*.yaml, embedded by
+    // pipeline/render_home.py (the same names the static pages and email use).
     const SOURCE_NAMES = {
-      arxiv_cs_ai: 'arXiv cs.AI',
-      arxiv_cs_lg: 'arXiv cs.LG',
-      arxiv_cs_cl: 'arXiv cs.CL',
-      paperswithcode_latest: 'Papers with Code',
-      openai_blog: 'OpenAI Blog',
-      anthropic_newsroom: 'Anthropic Newsroom',
-      anthropic_engineering: 'Anthropic Engineering',
-      anthropic_research: 'Anthropic Research',
-      huggingface_blog: 'Hugging Face Blog',
-      nvidia_blog: 'NVIDIA Blog',
-      google_ai_blog: 'Google AI Blog',
-      aws_ml_blog: 'AWS ML Blog',
-      vllm_releases: 'vLLM Releases',
-      triton_releases: 'Triton Releases',
-      llamaindex_releases: 'LlamaIndex Releases',
-      langgraph_releases: 'LangGraph Releases',
-      openai_codex_releases: 'OpenAI Codex Releases',
-      claude_code_releases: 'Claude Code Releases',
-      claude_agent_sdk_python_releases: 'Claude Agent SDK Releases',
-      claude_blog: 'Claude Blog',
-      hackernews_ai: 'Hacker News AI',
-      infoq_ai_ml: 'InfoQ AI/ML',
-      simon_willison: 'Simon Willison',
-      latent_space: 'Latent Space',
-      ai_native_dev: 'AI Native Dev',
-      lennys_podcast: "Lenny's Podcast",
-      langchain_blog: 'LangChain Blog',
-      search_agent_engineering_news: 'Agent Engineering News',
-      search_llm_ops_news: 'LLM Ops News',
-      search_cn_open_weight_labs: 'CN Open-Weight Lab coverage',
+      "addyosmani_blog": "Addy Osmani",
+      "ai_native_dev": "AI Native Dev",
+      "anthropic_engineering": "Anthropic Engineering",
+      "anthropic_newsroom": "Anthropic Newsroom",
+      "anthropic_research": "Anthropic Research",
+      "archer_hume": "Archer Hume",
+      "armin_ronacher": "Armin Ronacher",
+      "arxiv_agent_systems_research": "arXiv Agent Systems",
+      "arxiv_cn_open_weight_reports": "arXiv CN Open-Weight Reports",
+      "arxiv_cs_ai": "arXiv cs.AI",
+      "arxiv_cs_cl": "arXiv cs.CL",
+      "arxiv_cs_lg": "arXiv cs.LG",
+      "arxiv_llm_reliability": "arXiv LLM Reliability",
+      "aws_ml_blog": "AWS ML Blog",
+      "claude_agent_sdk_python_releases": "Claude Agent SDK Releases",
+      "claude_blog": "Claude Blog",
+      "claude_code_releases": "Claude Code Releases",
+      "claude_dev_blog": "Claude Developer Blog",
+      "cloudflare_blog": "Cloudflare Blog",
+      "databricks_blog": "Databricks Blog",
+      "eugene_yan": "Eugene Yan",
+      "felix_rieseberg": "Felix Rieseberg",
+      "github_blog_ai_ml": "GitHub Blog",
+      "google_ai_blog": "Google AI Blog",
+      "google_cloud_blog": "Google Cloud Blog",
+      "google_deepmind_blog": "Google DeepMind Blog",
+      "hackernews_ai": "Hacker News AI",
+      "hamel_husain": "Hamel Husain",
+      "hf_minimax_releases": "MiniMax on Hugging Face",
+      "hf_moonshotai_releases": "Moonshot AI on Hugging Face",
+      "hf_qwen_releases": "Qwen on Hugging Face",
+      "hf_tencent_hunyuan_releases": "Tencent Hunyuan on Hugging Face",
+      "hf_zai_glm_releases": "Z.ai GLM on Hugging Face",
+      "huggingface_blog": "Hugging Face Blog",
+      "infoq_ai_ml": "InfoQ AI/ML",
+      "interconnects": "Interconnects",
+      "kun_chen": "Kun Chen",
+      "langchain_blog": "LangChain Blog",
+      "langgraph_releases": "LangGraph Releases",
+      "latent_space": "Latent Space",
+      "lennys_podcast": "Lenny's Podcast",
+      "lilian_weng": "Lilian Weng",
+      "llamaindex_releases": "LlamaIndex Releases",
+      "modal_blog": "Modal Blog",
+      "nvidia_blog": "NVIDIA Blog",
+      "openai_blog": "OpenAI Blog",
+      "openai_codex_releases": "OpenAI Codex Releases",
+      "openreview_iclr_accepted": "OpenReview ICLR",
+      "paperswithcode_latest": "Papers with Code",
+      "philschmid": "Philipp Schmid",
+      "search_agent_engineering_news": "Agent Engineering News",
+      "search_cn_open_weight_labs": "CN Open-Weight Lab coverage",
+      "search_llm_ops_news": "LLM Ops News",
+      "sebastian_raschka": "Sebastian Raschka",
+      "semianalysis": "SemiAnalysis",
+      "simon_willison": "Simon Willison",
+      "skill_radar_launches": "Skill Radar launches",
+      "triton_releases": "Triton Releases",
+      "vllm_blog": "vLLM Blog",
+      "vllm_releases": "vLLM Releases",
+      "x__philschmid": "Philipp Schmid",
+      "x_addyosmani": "Addy Osmani",
+      "x_badlogicgames": "Mario Zechner",
+      "x_bcherny": "Boris Cherny",
+      "x_dexhorthy": "Dex Horthy",
+      "x_hamelhusain": "Hamel Husain",
+      "x_hwchase17": "Harrison Chase",
+      "x_karpathy": "Andrej Karpathy",
+      "x_kzdagoof": "Kevin Zhang",
+      "x_mitsuhiko": "Armin Ronacher",
+      "x_ofirpress": "Ofir Press",
+      "x_poteto": "lauren",
+      "x_swyx": "swyx",
+      "x_thorstenball": "Thorsten Ball",
+      "x_trq212": "Thariq Shihipar"
     };
     const SOURCE_ACRONYMS = new Set(['ai', 'ml', 'llm', 'aws', 'api', 'sdk', 'gpu']);
 
@@ -3350,7 +3475,7 @@
           <div class="editor-desk-head">
             <span class="editor-desk-kicker">${esc(t('chrome.desk'))}</span>
             <span class="editor-desk-title">${esc(headline)}</span>
-            <button type="button" class="catchup-dismiss" data-storyline-notice-dismiss="1" aria-label="${esc(t('desk.markSeenLabel'))}" title="${esc(t('desk.markSeen'))}">×</button>
+            <button type="button" class="catchup-dismiss" data-storyline-notice-dismiss="1" aria-label="${esc(t('desk.markSeenLabel'))}" title="${esc(t('desk.markSeen'))}"><span class="ico ico-x" aria-hidden="true"></span></button>
           </div>
           <p class="editor-desk-copy">${esc(first.latest_title || first.label || first.slug)}${first.last_updated ? ` · ${esc(t('desk.updatedAgo', { when: fmtRelTime(first.last_updated) }))}` : ''}</p>
           <div class="editor-desk-actions">
@@ -3521,7 +3646,7 @@
           <div class="editor-desk-head">
             <span class="editor-desk-kicker">${esc(t('chrome.desk'))}</span>
             <span class="editor-desk-title">${esc(title)}</span>
-            <button type="button" class="catchup-dismiss" data-editor-desk-dismiss="${esc(id)}"${skillLabId ? ` data-skill-lab-promo="${esc(skillLabId)}"` : ''} aria-label="${esc(t('desk.dismissLabel'))}" title="${esc(t('common.dismiss'))}">×</button>
+            <button type="button" class="catchup-dismiss" data-editor-desk-dismiss="${esc(id)}"${skillLabId ? ` data-skill-lab-promo="${esc(skillLabId)}"` : ''} aria-label="${esc(t('desk.dismissLabel'))}" title="${esc(t('common.dismiss'))}"><span class="ico ico-x" aria-hidden="true"></span></button>
           </div>
           ${copy ? `<p class="editor-desk-copy">${esc(copy)}</p>` : ''}
           <div class="editor-desk-actions">
@@ -3576,10 +3701,8 @@
         genericInsertUsed = true;
       }
 
-      // Avoid repeating a daily recap already present in the editorial rows.
       const upd = window.llmDigestUpdates;
-      const dailyOnStrip = Boolean(upd && upd.stripSections && upd.stripSections.indexOf('daily') >= 0);
-      if (!genericInsertUsed && upd && upd.unread('daily') && upd.fresh('daily') && !dailyOnStrip && !isEditorDeskDismissed('daily')) {
+      if (!genericInsertUsed && upd && upd.unread('daily') && upd.fresh('daily') && !isEditorDeskDismissed('daily')) {
         inserts.push({
           after: 12,
           html: editorDeskCardHtml({
@@ -3609,7 +3732,7 @@
       const s = String(slug || '').trim();
       if (!s) return t('source.unknown');
       if (SOURCE_NAMES[s]) return SOURCE_NAMES[s];
-      // Unknown slug: best-effort prettify so new sources degrade gracefully.
+      // A slug no longer in the registry (a removed source in old data).
       return s.split(/[_\s]+/)
         .filter(Boolean)
         .map((w) => SOURCE_ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1))
@@ -3695,38 +3818,56 @@
       return t;
     }
 
-    // Card byline: Google News items should name the real outlet, not the
-    // aggregator or the raw feed slug. New items carry captured publisher
-    // fields; older ones degrade to the friendly search-feed label.
-    function cardSourceLabel(it) {
-      const pub = String(it?.publisher_name || '').trim() || String(it?.publisher_domain || '').trim();
-      if (pub) return pub;
-      if (isNewsGoogleHost(itemUrlHost(it?.url))) {
-        const slug = String(it?.source || '');
-        return SOURCE_NAMES[slug] || sourceDisplayName(slug);
-      }
-      return sourceDisplayName(it?.source);
+    function isOpinionItem(it) {
+      return String(it?.type || '').toLowerCase() === 'opinion';
     }
 
-    // Older run snapshots still carry the generic heuristic placeholder;
-    // newer pipeline output is either LLM-written or an honest
-    // matched-topics line, both worth showing.
-    const LEGACY_PLACEHOLDER_WHY = 'Potential relevance to AI platform engineering; verify practical impact.';
+    // An opinion's publisher_name reads "Thorsten Ball (@thorstenball)": the
+    // byline shows the name and keeps the handle for its tooltip.
+    function opinionAuthor(it) {
+      const pub = cleanText(it?.publisher_name);
+      const named = /^(.+?)\s*\((@[^()\s]+)\)$/.exec(pub);
+      if (named) return { name: named[1], handle: named[2] };
+      if (pub) return { name: pub, handle: '' };
+      const fromUrl = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w{1,15})\//i.exec(String(it?.url || ''));
+      return { name: fromUrl ? `@${fromUrl[1]}` : sourceDisplayName(it?.source), handle: '' };
+    }
+
+    // Card byline: Google News items should name the real outlet, not the
+    // aggregator or the raw feed slug. New items carry captured publisher
+    // fields; older ones degrade to the search feed's display name.
+    function cardSourceLabel(it) {
+      if (isOpinionItem(it)) return opinionAuthor(it).name;
+      const pub = String(it?.publisher_name || '').trim() || String(it?.publisher_domain || '').trim();
+      return pub || sourceDisplayName(it?.source);
+    }
+
+    // Ranking diagnostics a card's why_it_matters can hold (config/mechanical_why.json);
+    // such a card shows rankedBecauseText instead.
+    const MECHANICAL_WHY = {"topic_prefix": "Matches feed focus:", "placeholders": ["Potential relevance to AI platform engineering; verify practical impact."]};
+
+    function isMechanicalWhy(why) {
+      return MECHANICAL_WHY.placeholders.includes(why) || why.startsWith(MECHANICAL_WHY.topic_prefix);
+    }
 
     function whyItMattersText(it) {
       const why = cleanText(it.why_it_matters);
-      if (why === LEGACY_PLACEHOLDER_WHY || /^Matches feed focus:/i.test(why)) return '';
-      return why;
+      return isMechanicalWhy(why) ? '' : why;
     }
 
+    // One literal per slot in config/ranking.yaml; a test keeps the keys equal.
     const SLOT_LABELS = {
       frontier_official: t('slot.frontier_official'),
+      frontier_corporate: t('slot.frontier_corporate'),
       agent_tooling_releases: t('slot.agent_tooling_releases'),
       infra_runtime_releases: t('slot.infra_runtime_releases'),
       open_weight_releases: t('slot.open_weight_releases'),
       vendor_general_updates: t('slot.vendor_general_updates'),
       cloud_platform_updates: t('slot.cloud_platform_updates'),
       practitioner_analysis: t('slot.practitioner_analysis'),
+      video_watch: t('slot.video_watch'),
+      practitioner_posts: t('slot.practitioner_posts'),
+      skill_launches: t('slot.skill_launches'),
       community_signal: t('slot.community_signal'),
       research_watch: t('slot.research_watch'),
       overflow: t('slot.overflow'),
@@ -3754,14 +3895,14 @@
     function rankedBecauseText(it) {
       if (!it || typeof it !== 'object') return '';
       const why = cleanText(it.why_it_matters);
-      if (why && why !== LEGACY_PLACEHOLDER_WHY && !/^Matches feed focus:/i.test(why)) return '';
+      if (why && !isMechanicalWhy(why)) return '';
       const parts = [];
       const topics = (Array.isArray(it.matched_topics) ? it.matched_topics : [])
         .filter((t) => String(t || '').trim())
         .slice(0, 2)
         .join(' + ');
       if (topics) parts.push(t('ranked.topics', { topics }));
-      if (it.slot) parts.push(SLOT_LABELS[it.slot] || String(it.slot).replace(/_/g, ' '));
+      if (SLOT_LABELS[it.slot]) parts.push(SLOT_LABELS[it.slot]);
       if (it.time_decay_factor != null && String(it.time_decay_factor).trim() !== '') {
         const decay = Number(it.time_decay_factor);
         if (Number.isFinite(decay)) parts.push(t('ranked.fresh', { value: decay.toFixed(2) }));
@@ -3849,6 +3990,20 @@
       };
     }
 
+    // The chevron shares an unbreakable run with the headline's last word, so
+    // it never wraps onto a line by itself. A word joiner does not hold an
+    // inline-block in Chrome. Titles without spaces (Chinese) glue only their
+    // last two characters, which keeps the rest of the headline wrappable.
+    function titleWithChevronHtml(plainTitle) {
+      const text = String(plainTitle).trim();
+      const cut = text.search(/\S+$/);
+      let tail = cut >= 0 ? text.slice(cut) : '';
+      const chars = Array.from(tail);
+      if (chars.length > 12) tail = chars.slice(-2).join('');
+      const head = text.slice(0, text.length - tail.length);
+      return `${esc(head)}<span class="brief-tail">${esc(tail)}<span class="brief-chev" aria-hidden="true"></span></span>`;
+    }
+
     function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '' } = {}) {
       const key = itemKey(it);
       const rawTitle = String(it.title || t('card.untitled'));
@@ -3856,6 +4011,8 @@
       const source = esc(cardSourceLabel(it));
       const sourceSlug = esc(it.source || 'unknown');
       const rawType = String(it.type || 'news').toLowerCase();
+      const isOpinion = isOpinionItem(it);
+      const authorHandle = isOpinion ? opinionAuthor(it).handle : '';
       const type = esc(rawType);
       const typeLabel = TYPE_BADGE_LABELS[type] || (type.charAt(0).toUpperCase() + type.slice(1));
       const summaryRaw0 = cleanText(it.summary_1line);
@@ -3882,8 +4039,11 @@
       if (echoesTitle(it.title, summaryRaw0)) summaryRaw = '';
       // The excerpt is the article's own English text: never put it under a
       // translated headline.
-      if (!summaryRaw && frontPage === 'lead' && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
+      if (!summaryRaw && frontPage === 'lead' && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
       const summary = esc(summaryRaw);
+      // Only the lead carries a standfirst, except that an opinion always shows
+      // its summary: the headline is the post's first words and needs context.
+      const summaryClass = frontPage === 'lead' ? 'why' : isOpinion ? 'opinion-summary' : '';
       const published = fmtCardDate(it.published || it.first_seen || it.last_seen);
       const watchDuration = fmtWatchDuration(it.duration_s);
       const whyRaw = whyItMattersText(it);
@@ -3916,7 +4076,7 @@
       const isNew = rank !== null && !isFresh && isNewSinceLastVisit(it);
       const storyline = storylineForItem(it);
       const storylineBadge = storyline
-        ? `<a class="badge badge-storyline" href="${esc(localHref('/storyline/' + storyline.slug))}" data-storyline-badge="${esc(storyline.slug)}" title="${esc(t('card.storylineTitle', { day: storylineDayNum(storyline, it), label: storyline.label || '', items: storyline.item_count, sources: storyline.source_count }))}">${esc(t('card.storylineBadge', { day: storylineDayNum(storyline, it) }))}</a>`
+        ? `<a class="badge badge-storyline" href="${esc(localHref('/storyline/' + storyline.slug))}" data-storyline-badge="${esc(storyline.slug)}" title="${esc(t('card.storylineTitle', { day: storylineDayNum(storyline, it), label: storyline.label || '', items: storyline.item_count, sources: storyline.source_count }))}"><span class="ico ico-trending-up" aria-hidden="true"></span> ${esc(t('card.storylineBadge', { day: storylineDayNum(storyline, it) }))}</a>`
         : '';
       const saved = isItemSaved(key);
       const hidden = isItemHidden(key);
@@ -3928,8 +4088,15 @@
       // Release items without a real excerpt render as compact rows, not
       // full cards; class-only so save/share/hide/swipe handlers keep working.
       const isReleaseRow = type === 'release' && (!summaryRaw || isGenericReleaseNotes(summaryRaw));
+      // Only the front page carries a brief: there the headline opens it in
+      // place, and everywhere else the headline is a plain article link.
+      const brief = frontPage && rank !== null && !isOpinion ? String(it.brief || '').trim() : '';
+      const briefId = brief ? `fp-brief-${rank}` : '';
+      const briefOpen = !!brief && openBriefKeys.has(key);
       const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', it.beyond_cap ? 'beyond-cap-card' : '', frontPage ? `fp-${frontPage}` : ''].filter(Boolean).join(' ');
-      const kicker = frontPage
+      // An opinion lead's kicker already reads "Opinion"; a second badge would repeat it.
+      const showTypeBadge = type !== 'news' && !(isOpinion && frontPage === 'lead');
+      const kicker = isOpinion ? typeLabel : frontPage
         ? (FRONT_PAGE_CATEGORY_LABELS[String(it.judge_category || '').toLowerCase()]
           || SLOT_LABELS[it.slot]
           || (type !== 'news' ? typeLabel : t('tabs.news')))
@@ -3940,28 +4107,27 @@
           ${frontPage !== 'lead' && rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
-              <span class="src">${source}</span>
-              ${published ? `<span class="when">${esc(published)}</span>` : ''}
+              <span class="card-byline"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
               ${watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : ''}
-              ${type !== 'news' ? `<span class="badge">${typeLabel}</span>` : ''}
+              ${showTypeBadge ? `<span class="badge">${typeLabel}</span>` : ''}
               ${languageTag}
               ${isNew ? `<span class="badge badge-new">${esc(t('card.new'))}</span>` : ''}
               ${storylineBadge}
             </div>
             <div class="card-actions">
-              <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}">${saved ? '★' : '☆'}</button>
+              <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}"><span class="ico ico-star" aria-hidden="true"></span></button>
               <details class="card-more">
-                <summary aria-label="${esc(t('card.moreLabel'))}" title="${esc(t('card.moreTitle'))}">⋯</summary>
+                <summary aria-label="${esc(t('card.moreLabel'))}" title="${esc(t('card.moreTitle'))}"><span class="ico ico-ellipsis" aria-hidden="true"></span></summary>
                 <div class="card-more-panel">
                   <div class="card-more-actions">
-                    <button type="button" class="share-btn" data-share-id="${itemId}" aria-label="${esc(t('card.shareLabel'))}" title="${esc(t('card.shareTitle'))}">${esc(t('card.shareButton'))}</button>
-                    ${hideable ? `<button type="button" class="hide-btn" data-hide-id="${itemId}" aria-pressed="${hidden ? 'true' : 'false'}" aria-label="${esc(hidden ? t('card.restoreLabel') : t('card.hideLabel'))}" title="${esc(hidden ? t('card.restoreTitle') : t('card.hideTitle'))}">${esc(hidden ? t('card.restoreButton') : t('card.hideButton'))}</button>` : ''}
+                    <button type="button" class="share-btn" data-share-id="${itemId}" aria-label="${esc(t('card.shareLabel'))}" title="${esc(t('card.shareTitle'))}"><span class="ico ico-share" aria-hidden="true"></span> ${esc(t('card.shareButton'))}</button>
+                    ${hideable ? `<button type="button" class="hide-btn" data-hide-id="${itemId}" aria-pressed="${hidden ? 'true' : 'false'}" aria-label="${esc(hidden ? t('card.restoreLabel') : t('card.hideLabel'))}" title="${esc(hidden ? t('card.restoreTitle') : t('card.hideTitle'))}">${hidden ? '<span class="ico ico-eye" aria-hidden="true"></span>' : '<span class="ico ico-eye-off" aria-hidden="true"></span>'} ${esc(hidden ? t('card.restoreButton') : t('card.hideButton'))}</button>` : ''}
                   </div>
                   ${why && why !== summaryRaw ? `<p class="${whyRaw ? 'matters' : 'matters ranked-why'}"${whyRaw ? enAttr : ''}>${esc(why)}</p>` : ''}
                   ${isFresh || sourceCount >= 2 || isReaderBoosted ? `<p class="card-signals">
-                    ${isFresh ? `<span class="badge badge-fresh">${esc(t('card.fresh'))}</span>` : ''}
-                    ${sourceCount >= 2 ? `<span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sourceCount }))}">${esc(t('card.trendBadge', { n: sourceCount }))}</span>` : ''}
-                    ${isReaderBoosted ? `<span class="badge badge-boost" title="${esc(t('card.boostTitle', { source: cardSourceLabel(it) }))}">${esc(t('card.boostBadge'))}</span>` : ''}
+                    ${isFresh ? `<span class="badge badge-fresh"><span class="ico ico-zap" aria-hidden="true"></span> ${esc(t('card.fresh'))}</span>` : ''}
+                    ${sourceCount >= 2 ? `<span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sourceCount }))}"><span class="ico ico-flame" aria-hidden="true"></span> ${esc(t('card.trendBadge', { n: sourceCount }))}</span>` : ''}
+                    ${isReaderBoosted ? `<span class="badge badge-boost" title="${esc(t('card.boostTitle', { source: cardSourceLabel(it) }))}"><span class="ico ico-thumbs-up" aria-hidden="true"></span> ${esc(t('card.boostBadge'))}</span>` : ''}
                   </p>` : ''}
                   ${alsoHtml ? `<p class="also">${esc(t('card.alsoCovered'))} ${alsoHtml}</p>` : ''}
                   <div class="watch-card-chips" data-watch-title="${title}" data-watch-source="${esc(it.source || '')}" hidden></div>
@@ -3972,9 +4138,12 @@
           </div>
           <div class="card-main">
             <div class="card-text">
-              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${title}</a></h3>
-              ${summary && frontPage === 'lead' ? `<p class="why"${enAttr}>${summary}</p>` : ''}
-              ${it.brief ? `<details class="card-brief"><summary>${esc(t('card.briefToggle'))}</summary><p>${esc(it.brief)}</p></details>` : ''}
+              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url)) : title}</a></h3>
+              ${summary && summaryClass ? `<p class="${summaryClass}"${enAttr}>${summary}</p>` : ''}
+              ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
+                <p>${esc(brief)}</p>
+                <a href="${href}" target="_blank" rel="noopener" data-track="item-link" data-brief-source data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${esc(t('card.briefOriginal'))}<span aria-hidden="true">&nbsp;↗</span></a>
+              </div>` : ''}
             </div>
           </div>
         </article>`;
@@ -3982,7 +4151,7 @@
 
     function matchesQuery(it, q) {
       if (!q) return true;
-      const hay = `${it.title || ''} ${it.summary_1line || ''} ${it.why_it_matters || ''} ${it.source || ''}`.toLowerCase();
+      const hay = `${it.title || ''} ${it.summary_1line || ''} ${it.why_it_matters || ''} ${it.source || ''} ${it.publisher_name || ''}`.toLowerCase();
       return q.split(/\s+/).every((w) => hay.includes(w));
     }
 
@@ -3996,12 +4165,33 @@
       if (el && el.textContent !== text) el.textContent = text;
     }
 
+    // The masthead status joins its parts with " · ". Each separator is a
+    // space with its dot painted as the background, so where the line wraps
+    // the browser drops that space, dot and all, instead of ending a line
+    // with a stray "·". The line wraps only there: each part stays whole.
+    function setMetaLine(text) {
+      const meta = document.getElementById('meta');
+      meta.replaceChildren();
+      text.split(' · ').forEach((part, i) => {
+        if (i) {
+          const sep = document.createElement('span');
+          sep.className = 'meta-sep';
+          sep.textContent = ' ';
+          meta.append(sep);
+        }
+        const item = document.createElement('span');
+        item.className = 'meta-part';
+        item.textContent = part;
+        meta.append(item);
+      });
+    }
+
     const LIST_FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
     function listFocusableControls(root) {
       if (!root) return [];
       return Array.from(root.querySelectorAll(LIST_FOCUSABLE_SELECTOR))
-        .filter((control) => !control.hidden && control.getAttribute('aria-hidden') !== 'true');
+        .filter((control) => !control.closest('[hidden]') && control.getAttribute('aria-hidden') !== 'true');
     }
 
     function focusSelectorForControl(control) {
@@ -4011,7 +4201,8 @@
       for (const name of ['data-save-id', 'data-share-id', 'data-hide-id']) {
         if (control.hasAttribute(name)) return `[${name}]`;
       }
-      if (control.matches('a[data-track="item-link"]')) return 'a[data-track="item-link"]';
+      if (control.matches('a[data-brief-source]')) return 'a[data-brief-source]';
+      if (control.matches('h3 a[data-track="item-link"]')) return 'h3 a[data-track="item-link"]';
       for (const name of ['data-export-saved', 'data-copy-saved', 'data-clear-filters', 'data-toggle-hidden', 'data-clear-hidden', 'data-search-action']) {
         if (control.hasAttribute(name)) return `[${name}]`;
       }
@@ -4110,30 +4301,26 @@
         : t(all.length === 1 ? 'saved.countOne' : 'saved.countMany', { n: all.length });
       document.getElementById('meta').textContent = countText;
       setFeedStatus(countText);
-      syncSectionTabs();
+      syncViewControls();
       if (!saved.length) {
         list.innerHTML = q
           ? `<div class="state">${esc(t('saved.noMatch', { q }))}</div>`
           : `<div class="state">${esc(t('saved.empty'))}</div>`;
-        restoreListFocus(list, focusSnapshot, document.getElementById('savedTab'));
+        restoreListFocus(list, focusSnapshot, activeViewControl());
         restoreCardSelection();
         return;
       }
-      const tools = `<div class="saved-tools"><button type="button" data-copy-saved="1" title="${esc(t('saved.copyTitle'))}">${esc(t('saved.copyButton'))}</button><button type="button" data-export-saved="1" title="${esc(t('saved.exportTitle'))}">${esc(t('saved.exportButton'))}</button></div>`;
+      const tools = `<div class="saved-tools"><button type="button" data-copy-saved="1" title="${esc(t('saved.copyTitle'))}"><span class="ico ico-clipboard" aria-hidden="true"></span> ${esc(t('saved.copyButton'))}</button><button type="button" data-export-saved="1" title="${esc(t('saved.exportTitle'))}">${esc(t('saved.exportButton'))}</button></div>`;
       list.innerHTML = tools + saved.map((it) => cardHtml(it, { hideable: false })).join('');
-      restoreListFocus(list, focusSnapshot, document.getElementById('savedTab'));
+      restoreListFocus(list, focusSnapshot, activeViewControl());
       restoreCardSelection();
     }
 
     // First-visit onboarding: one-time topic picker that feeds the existing
     // pinned-labels ("my topics") default, which is otherwise hard to discover.
     const ONBOARDING_DONE_KEY = 'ai_feed_onboarding_done_v1';
-    const ONBOARD_TOPICS = [
-      { value: 'platform', label: t('tabs.platform') },
-      { value: 'research', label: t('tabs.research') },
-      { value: 'release', label: t('tabs.release') },
-      { value: 'news', label: t('tabs.news') },
-    ];
+    const ONBOARD_TOPICS = LABEL_VIEWS.filter((v) => v.place === 'more')
+      .map((v) => ({ value: v.section, label: t(v.label) }));
     let onboardSelection = new Set();
 
     function isOnboardingDone() {
@@ -4219,6 +4406,39 @@
         </section>`;
     }
 
+    // Home Screen install card: window.aiFeedInstall (site-chrome.js) owns the
+    // state and the eligibility rule; this only draws it. Third in line after
+    // the onboarding and subscribe prompts, so at most one promo shows.
+    function installCardHtml() {
+      const install = window.aiFeedInstall;
+      if (!install?.showCard()) return '';
+      install.shown('card');
+      const label = install.state() === 'ios' ? t('install.buttonIos') : t('install.button');
+      return `
+        <section class="onboard" aria-label="${esc(t('install.cardLabel'))}">
+          <div class="onboard-head"><strong>${esc(t('install.cardLead'))}</strong> <span>${esc(t('install.cardBody'))}</span></div>
+          <div class="onboard-chips">
+            <button type="button" data-install-start="1">${esc(label)}</button>
+            <button type="button" data-install-skip="1">${esc(t('install.cardSkip'))}</button>
+          </div>
+        </section>`;
+    }
+
+    // The prompt can arrive after the first render; redraw only when the card
+    // would appear or go away.
+    {
+      let installCardShown = false;
+      const syncInstallCard = () => {
+        const next = Boolean(window.aiFeedInstall?.showCard());
+        if (next === installCardShown) return;
+        installCardShown = next;
+        if (viewState === 'feed' && feedCache.items.length) renderFeedList();
+      };
+      const watchInstall = () => window.aiFeedInstall?.onChange(syncInstallCard);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchInstall);
+      else watchInstall();
+    }
+
     // "Catch me up": a dismissable brief of the most important stories that
     // arrived since the reader's previous visit. Importance = cross-source
     // coverage first, then the feed's own ranking.
@@ -4298,9 +4518,11 @@
         const summaryFallback = looksLikeKeywordList(summaryRaw0) || echoesTitle(it.title, summaryRaw0)
           ? ''
           : cleanReleaseSummary(summaryRaw0, it.type);
-        const lineRaw = whyRaw || rankedBecauseText(it) || summaryFallback;
+        const lineRaw = isOpinionItem(it)
+          ? summaryFallback
+          : (whyRaw || rankedBecauseText(it) || summaryFallback);
         const short = lineRaw.length > 110 ? `${lineRaw.slice(0, 110).trimEnd()}…` : lineRaw;
-        const flames = sources >= 2 ? ` <span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sources }))}">${esc(t('card.trendBadge', { n: sources }))}</span>` : '';
+        const flames = sources >= 2 ? ` <span class="badge badge-trend" title="${esc(t('card.trendTitle', { n: sources }))}"><span class="ico ico-flame" aria-hidden="true"></span> ${esc(t('card.trendBadge', { n: sources }))}</span>` : '';
         return `<li><a href="${safeUrl(it.url)}" target="_blank" rel="noopener" data-track="item-link" data-item-id="${esc(itemKey(it))}" data-source="${esc(it.source || '')}" data-title="${esc(it.title || '')}">${esc(trimTitleSuffix(it.title || t('card.untitled'), it.source, it.url))}</a>${flames}${short ? ` <span class="catchup-summary">— ${esc(short)}</span>` : ''}</li>`;
       }).join('');
 
@@ -4323,11 +4545,10 @@
             <strong>${esc(t('catchup.title'))}</strong>
             <span class="catchup-sub">${esc(subText)}</span>
             <button type="button" class="catchup-toggle" data-catchup-toggle="1" aria-expanded="${open ? 'true' : 'false'}" aria-controls="catchup-new-list" aria-label="${esc(open ? t('catchup.hideLabel') : t('catchup.showLabel'))}">${esc(open ? t('common.hide') : t('common.show'))}</button>
-            <button type="button" class="catchup-dismiss" data-catchup-dismiss="1" aria-label="${esc(t('catchup.dismissLabel'))}" title="${esc(t('common.dismiss'))}">×</button>
+            <button type="button" class="catchup-dismiss" data-catchup-dismiss="1" aria-label="${esc(t('catchup.dismissLabel'))}" title="${esc(t('common.dismiss'))}"><span class="ico ico-x" aria-hidden="true"></span></button>
           </div>
           <ul id="catchup-new-list"${open ? '' : ' hidden'}>${bullets}</ul>
           <p class="catchup-more"><a href="${esc(localHref('/daily'))}">${esc(t('catchup.more'))}</a></p>
-          <div data-editorial-catchup></div>
         </section>`;
     }
 
@@ -4336,7 +4557,7 @@
       for (const it of items) {
         const title = String(it.title || t('card.untitled')).replace(/[\[\]]/g, '');
         const date = fmtCompactDate(it.published || it.saved_at);
-        lines.push(`- [${title}](${it.url || ''})${it.source ? ` — ${sourceDisplayName(it.source)}` : ''}${date ? `, ${date}` : ''}`);
+        lines.push(`- [${title}](${it.url || ''})${it.source ? ` — ${cardSourceLabel(it)}` : ''}${date ? `, ${date}` : ''}`);
         const summary = cleanText(it.summary_1line);
         if (summary) lines.push(`  ${summary}`);
       }
@@ -4397,12 +4618,6 @@
 
     // Last fetched feed payload; search re-renders from here without refetching.
     let feedCache = { items: [], runs: [], freshAdded: 0, runId: null, totalItems: 0, hasMore: false, labelCounts: null };
-    // Filled by the deferred static models fetch. It is deliberately markup,
-    // rather than a DOM node, because #list is safely rebuilt for every feed
-    // filter and refresh. The desktop rail keeps its own stable DOM node.
-    let modelRadarInlineHtml = '';
-    let modelRadarInlineImpressionRecorded = false;
-    let modelRadarInlineObserver = null;
     // Render bookkeeping. lastRenderedListHtml mirrors what we last wrote to
     // #list so identical re-renders (decoration pass, retried runs) skip the
     // DOM write; lastGoodListHtml holds the newest markup that contained real
@@ -4456,20 +4671,20 @@
     }
 
     // Reader's hidden-items manager. Shows how many stories are hidden in the
-    // current window and a toggle to reveal/restore them (dimmed, with the ↩︎
+    // current window and a toggle to reveal/restore them (dimmed, with the Restore
     // restore control on each card).
     function hiddenBarHtml(n) {
       return `
         <div class="feed-hidden-bar">
-          <span>${esc(t(n === 1 ? 'hidden.barOne' : 'hidden.barMany', { n }))}</span>
+          <span><span class="ico ico-eye-off" aria-hidden="true"></span> ${esc(t(n === 1 ? 'hidden.barOne' : 'hidden.barMany', { n }))}</span>
           <button type="button" data-toggle-hidden="1" aria-pressed="${showHiddenState ? 'true' : 'false'}">${esc(showHiddenState ? t('hidden.hideAgain') : t('hidden.show'))}</button>
           ${showHiddenState ? `<button type="button" data-clear-hidden="1">${esc(t('hidden.restoreAll'))}</button>` : ''}
         </div>`;
     }
 
     // Feed companions must follow story rank, never the number of rendered
-    // blocks. Otherwise a catch-up card, first-visit prompt, or editorial note
-    // can silently move the Radar below the finish line. Insertions beyond a
+    // blocks. Otherwise a catch-up card or first-visit prompt can silently
+    // move a companion below the finish line. Insertions beyond a
     // short feed append after its final story, which keeps the companion
     // available without manufacturing an empty placeholder.
     function interleaveFeedCards(storyCards, inserts) {
@@ -4493,25 +4708,6 @@
         if (storyIndex < count) cards.push(storyCards[storyIndex]);
       }
       return cards;
-    }
-
-    function observeMobileModelRadarImpression() {
-      if (modelRadarInlineImpressionRecorded || !('IntersectionObserver' in window)) return;
-      const inline = document.querySelector('.model-radar-inline');
-      if (!inline) return;
-      modelRadarInlineObserver?.disconnect();
-      modelRadarInlineObserver = new IntersectionObserver((entries) => {
-        const entry = entries[0];
-        if (!entry?.isIntersecting || entry.intersectionRatio < 0.5) return;
-        modelRadarInlineImpressionRecorded = true;
-        modelRadarInlineObserver?.disconnect();
-        modelRadarInlineObserver = null;
-        posthogCapture('model_radar_impression', {
-          placement: 'mobile_inline',
-          model_count: inline.querySelectorAll('.mr-rail-row').length,
-        });
-      }, { threshold: 0.5 });
-      modelRadarInlineObserver.observe(inline);
     }
 
     // Front page: the Brief's first stories are set as a lead plus a column
@@ -4616,7 +4812,7 @@
       const selectedLabels = getSelectedLabels();
       // "brief" is the default lens, not a reader-chosen topic — keep it out of
       // the "topics:" note so the default view doesn't claim a topic filter.
-      const noteTopics = selectedLabels.filter((l) => l !== 'brief');
+      const noteTopics = selectedLabels.filter((l) => l !== 'brief').map(labelDisplayName);
       const labelNote = noteTopics.length ? ` · ${t('meta.topics', { labels: noteTopics.join(', ') })}` : '';
       // "159 stories" alone reads as homework; naming the window frames it
       // as coverage ("everything from the last 7 days") instead of a backlog.
@@ -4630,9 +4826,9 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      document.getElementById('meta').textContent = `${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`;
+      setMetaLine(`${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`);
       setFeedStatus(countText);
-      syncSectionTabs();
+      syncViewControls();
 
       let html;
       if (!visible.length) {
@@ -4643,13 +4839,9 @@
             + `<div class="state">${esc(t('state.allHidden', { action: t('hidden.show') }))}</div>`;
         } else if (q) {
           const currentTab = activeSection();
-          const sectionNames = {
-            brief: t('tabs.brief'), platform: t('tabs.platform'), research: t('tabs.research'),
-            release: t('tabs.release'), news: t('tabs.news'),
-          };
           const tabName = currentTab === ''
             ? t('search.allStories')
-            : (sectionNames[currentTab] || t('search.selectedTopics'));
+            : (SECTION_NAMES[currentTab] || t('search.selectedTopics'));
           const hasSectionFilter = currentTab !== '';
           const hasNarrowRange = presetDaysState !== '30' && presetDaysState !== 'all';
           const scopeLabel = rangeLabel ? t('search.scope', { tab: tabName, range: rangeLabel }) : tabName;
@@ -4690,14 +4882,10 @@
         }));
         if (!q) {
           // Promos and editorial companion surfaces use story ranks, not the
-          // rendered-card index. That keeps the Radar directly after story 4
-          // even when the first-visit prompt follows story 3.
+          // rendered-card index.
           const feedInserts = [];
-          const promo = onboardingHtml() || subscribeNudgeHtml();
+          const promo = onboardingHtml() || subscribeNudgeHtml() || installCardHtml();
           if (promo) feedInserts.push({ after: 3, html: promo });
-          if (modelRadarInlineHtml && viewState === 'feed') {
-            feedInserts.push({ after: 4, html: modelRadarInlineHtml });
-          }
           const editorInserts = editorDeskInserts(visible);
           for (const insert of editorInserts) {
             feedInserts.push(insert);
@@ -4754,17 +4942,13 @@
         list.innerHTML = html;
         list.classList.remove('feed-updating');
         if (visible.length) lastGoodListHtml = html;
-        const activeTab = document.querySelector('#sections button[aria-pressed="true"]')
-          || document.getElementById('savedTab');
-        restoreListFocus(list, focusSnapshot, activeTab);
+        restoreListFocus(list, focusSnapshot, activeViewControl());
         restoreCardSelection();
-        observeMobileModelRadarImpression();
         observeSkillLabFeedPromo();
       } else {
         list.classList.remove('feed-updating');
         restoreCardSelection();
       }
-      window.llmDigestUpdates?.renderFeed?.();
     }
 
     // True once either decoration source has actual data — guards the
@@ -4869,6 +5053,8 @@
         labelCounts: (data.label_counts && typeof data.label_counts === 'object') ? data.label_counts : null,
       };
       itemsByKey = new Map(items.map((it) => [itemKey(it), it]));
+      feedFetchedAt = Date.now();
+      removeResumePill();
       renderFeedList();
       renderReaderTuningNote(data.reader_tuning);
       maybeHighlightSharedItem();
@@ -4903,6 +5089,78 @@
           renderFeedList();
         }).catch(() => {});
       }
+    }
+
+    // Resume refresh. An iOS Home Screen app has no reload button, so a page
+    // that comes back after RESUME_REFRESH_MS re-fetches the feed. Near the top
+    // it re-renders in place; further down it only offers a pill, so the
+    // reader's place is never yanked away.
+    const RESUME_REFRESH_MS = 10 * 60 * 1000;
+    const RESUME_TOP_PX = 200;
+    let feedFetchedAt = 0;
+    let resumeProbing = false;
+
+    function resumeDecision({ viewState: view, dialogOpen, now, fetchedAt, scrollY }) {
+      if (view !== 'feed' || dialogOpen) return 'none';
+      if (!fetchedAt || now - fetchedAt < RESUME_REFRESH_MS) return 'none';
+      return scrollY < RESUME_TOP_PX ? 'refresh' : 'probe';
+    }
+
+    function removeResumePill() {
+      document.querySelector('[data-resume-pill]')?.remove();
+    }
+
+    function showResumePill() {
+      if (document.querySelector('[data-resume-pill]')) return;
+      const pill = document.createElement('div');
+      pill.className = 'resume-pill';
+      pill.setAttribute('role', 'status');
+      pill.dataset.resumePill = '1';
+      const text = document.createElement('span');
+      text.textContent = t('feed.resumeNew');
+      const show = document.createElement('button');
+      show.type = 'button';
+      show.textContent = t('feed.resumeShow');
+      show.addEventListener('click', () => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        removeResumePill();
+        refreshFeed({ exitSaved: true });
+      });
+      pill.append(text, show);
+      // The site bar is fixed and its height varies; sit just under it.
+      const bar = document.querySelector('.site-bar-fixed');
+      if (bar) pill.style.top = `${Math.round(bar.getBoundingClientRect().bottom) + 8}px`;
+      document.body.append(pill);
+    }
+
+    async function probeFeedForNewRun() {
+      if (resumeProbing || runInFlight) return;
+      resumeProbing = true;
+      try {
+        const { response, data } = await fetchJsonWithTimeout(buildFeedUrl());
+        if (!response.ok || !data || Array.isArray(data)) return;
+        feedFetchedAt = Date.now();
+        // Say "new stories" only when the reply holds a story the page lacks;
+        // a new run can reorder the same stories.
+        const items = Array.isArray(data.items) ? data.items : [];
+        if (items.some((it) => !itemsByKey.has(itemKey(it)))) showResumePill();
+      } catch (_) {
+      } finally {
+        resumeProbing = false;
+      }
+    }
+
+    function onPageResume() {
+      const action = resumeDecision({
+        viewState,
+        dialogOpen: Boolean(document.querySelector('dialog[open]')),
+        now: Date.now(),
+        fetchedAt: feedFetchedAt,
+        scrollY: window.scrollY,
+      });
+      if (action === 'refresh') refreshFeed();
+      else if (action === 'probe') probeFeedForNewRun();
     }
 
     // exitSaved: filter interactions leave the saved view and go back to the feed.
@@ -4958,7 +5216,7 @@
           const action = searchActionBtn.dataset.searchAction;
           if (action === 'all') {
             setSelectedLabels([]);
-            syncSectionTabs();
+            syncViewControls();
             refreshFeed();
           } else if (action === '30d') {
             setDateRangeDays(30);
@@ -5066,6 +5324,18 @@
           return;
         }
 
+        if (e.target.closest('button[data-install-skip]')) {
+          window.aiFeedInstall?.dismissCard();
+          posthogCapture('install_card_dismiss', {});
+          renderFeedList();
+          return;
+        }
+
+        if (e.target.closest('button[data-install-start]')) {
+          window.aiFeedInstall?.start('card')?.catch(() => {});
+          return;
+        }
+
         if (e.target.closest('button[data-storyline-notice-dismiss]')) {
           for (const sl of followedStorylinesWithUpdates()) {
             storylineFollowsState[sl.slug].seen_updated = sl.last_updated || '';
@@ -5113,7 +5383,7 @@
             rank: Number(fbBtn.dataset.rank || 0) || null,
             runId: fbBtn.dataset.runId || null,
           });
-          // 👎 Not relevant also clears the story from the feed — but only as a
+          // Not relevant also clears the story from the feed — but only as a
           // LOCAL hide. The relevance vote above is the part that tunes ranking;
           // the hide is the reader's view bookkeeping and is never synced as a
           // signal. (Retracting the vote does not auto-unhide; use Undo/Restore.)
@@ -5155,17 +5425,16 @@
                 savedItemsState[key] = previousSnapshot;
                 persistSavedItems();
                 renderSavedView();
-                updateSavedTab();
+                syncViewControls();
               });
             }
           } else {
             const nowSaved = toggleSaved(key);
-            saveBtn.textContent = nowSaved ? '★' : '☆';
             saveBtn.setAttribute('aria-pressed', nowSaved ? 'true' : 'false');
             const label = nowSaved ? t('card.unsave') : t('card.save');
             saveBtn.setAttribute('aria-label', label);
             saveBtn.title = label;
-            updateSavedTab();
+            syncViewControls();
           }
           return;
         }
@@ -5197,25 +5466,31 @@
           return;
         }
 
+        const a = e.target.closest('a[data-track="item-link"]');
+        // A plain click on a front-page headline opens its brief instead of
+        // the article; cmd/ctrl/shift/alt and middle clicks still open the link.
+        // The open brief is the feedback, so the card is not also selected.
+        const plainClick = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+        if (plainClick && a?.hasAttribute('data-brief-toggle')) {
+          e.preventDefault();
+          if (toggleBrief(a)) trackItemLink(a, 'brief_open');
+          return;
+        }
+
         const clickedCard = e.target.closest('#list > article[data-item-key]');
         if (clickedCard) {
           selectCard(clickedCard, { scroll: false });
         }
+        if (a) trackItemLink(a, 'click');
+      });
 
-        const a = e.target.closest('a[data-track="item-link"]');
+      // Space activates a button but not a link; the brief headline is both.
+      list.addEventListener('keydown', (e) => {
+        if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey) return;
+        const a = e.target.closest?.('a[data-brief-toggle]');
         if (!a) return;
-
-        const event = {
-          event_type: 'click',
-          item_id: a.dataset.itemId || null,
-          title: a.dataset.title || null,
-          url: a.getAttribute('href') || null,
-          source: a.dataset.source || null,
-          rank_position: Number(a.dataset.rank || 0) || null,
-          run_id: a.dataset.runId || null,
-          ts: new Date().toISOString(),
-        };
-        captureEvents([event]);
+        e.preventDefault();
+        if (toggleBrief(a)) trackItemLink(a, 'brief_open');
       });
 
       initSwipeToHide();
@@ -5272,20 +5547,18 @@
         refreshFeed({ exitSaved: true });
       });
 
-      document.getElementById('savedTab')?.addEventListener('click', () => {
-        viewState = viewState === 'saved' ? 'feed' : 'saved';
-        refreshFeed();
+      const views = document.getElementById('sections');
+      views?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-view]');
+        if (btn) selectView(btn.dataset.view);
       });
-
-      document.getElementById('sections')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-section]');
-        if (!btn) return;
-        const section = btn.dataset.section || '';
-        // "All" clears the filter; any other tab selects exactly that section.
-        setSelectedLabels(section ? [section] : []);
-        const tabLabel = (btn.childNodes[0]?.textContent || btn.textContent || '').trim();
-        setFeedStatus(section ? t('status.showing', { tab: tabLabel }) : t('status.showingAll'));
-        refreshFeed({ exitSaved: true });
+      views?.addEventListener('change', (e) => {
+        if (e.target.id === 'viewSelect') selectView(e.target.value);
+      });
+      // The selects are measured in the page font, which can load after them.
+      document.fonts?.ready.then(() => {
+        syncViewControls();
+        syncRangeSelect();
       });
 
       document.getElementById('selectedLabels')?.addEventListener('click', (e) => {
@@ -5335,17 +5608,6 @@
       if (a.dataset.subscribePlacement === 'nudge') markSubscribeNudgeDone();
     });
 
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[data-model-radar-target]');
-      if (!a) return;
-      const surface = a.closest('[data-model-radar-placement]');
-      posthogCapture('model_radar_open', {
-        placement: surface?.dataset.modelRadarPlacement || null,
-        target: a.dataset.modelRadarTarget || null,
-        model_slug: a.dataset.modelRadarModel || null,
-      });
-    });
-
     initThemeToggle();
     initCardMorePanels();
     if (document.readyState === 'loading') {
@@ -5358,9 +5620,16 @@
       initShortcutsDialog();
     }
     initKeyboardNavigation();
+    renderViewControls();
     readFiltersFromUrl();
     initFilters();
     initClickTracking();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') onPageResume();
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) onPageResume();
+    });
     window.addEventListener('pageshow', (event) => {
       if (!event.persisted) return;
       const promo = document.querySelector('[data-skill-lab-promo]');
@@ -5387,277 +5656,8 @@
   </script>
   <!-- Published-item discovery and opened-version tracking; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
-  <script src="/skills-strip.js?v=20261102-radar" defer></script>
-  <script src="/watchlist.js?v=20261110-watch" defer></script>
-
-  <!-- Model Release Radar sidebar teaser: optional, deferred, fails silently
-       - same philosophy as nav-updates.js above. Waits for window 'load' (the
-       feed's own fetch/render is long done by then) and an idle tick before
-       fetching, so it never competes with the feed for the critical path.
-       the payload is a static asset, so it works identically in production
-       and under a plain static server. Any failure, timeout, or empty result removes the element with
-       zero visual trace - it starts [hidden] (no layout reserved) and is
-       only ever unhidden once real content is ready to show. -->
-  <script>
-  (function () {
-    // "mr" prefix throughout (matching the mr- CSS classes and models.html's
-    // own naming) keeps every helper here distinct from the main feed
-    // script's same-named esc/safeUrl above, and keeps each function
-    // self-contained (no outer-scope vars) so tests can extract and run them
-    // individually the same way the /ko/ shell's functions are tested.
-
-    function mrEsc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    }
-
-    function mrSafeUrl(u) {
-      if (!u) return '';
-      try {
-        var url = new URL(u, window.location.origin);
-        return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';
-      } catch (e) { return ''; }
-    }
-
-    function mrIsLocal() {
-      return /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-    }
-
-    // Same preference as /models' displayName(): the clean base display_name
-    // (pipeline/collect_models.py's derive_display_name) over the raw `name`
-    // field, which mixes AA verbose variant strings and LMArena
-    // lowercase-dashed slugs in one list - see
-    // docs/design-docs/decision-log.md, 2026-08-06. In this 200px rail a
-    // long mixed-convention string also wraps to two lines; display_name
-    // fixes both problems at once. Falls back to `name` for an older
-    // cached artifact without the field.
-    function mrDisplayName(m) {
-      return (m && m.display_name) || (m && m.name) || t('radar.unknownModel');
-    }
-
-    // Real value only - no "undisclosed" filler in a compact teaser. AA
-    // pricing is null across the board today (not yet connected); this
-    // simply renders nothing for price until that changes.
-    function mrFmtPrice(v) {
-      var n = Number(v);
-      if (v === null || v === undefined || !isFinite(n)) return '';
-      return t('radar.priceInput', { price: '$' + (n < 10 ? n.toFixed(2) : n.toFixed(2).replace(/\.00$/, '')) });
-    }
-
-    // Picks which capability field ranks the rail: the objective AA
-    // intelligence index once Artificial Analysis data is flowing (so a
-    // brand-new model LMArena hasn't rated yet can still surface), Arena
-    // coding Elo otherwise - same default ordering as the /models ranked
-    // list itself (see web/models.html's SORT_OPTIONS). A rail sorted by
-    // Elo alone structurally can't show a release LMArena hasn't voted on
-    // yet, which is a real flaw in something called a Release Radar.
-    function mrCapabilityField(models) {
-      return models.some(function (m) { return m && m.aa_intelligence_index !== null && m.aa_intelligence_index !== undefined; })
-        ? 'aa_intelligence_index'
-        : 'arena_elo_coding';
-    }
-
-    // Collapse reasoning-effort variant spam to one row per base_slug - same
-    // rule as /models' collapseVariants(): highest capability on capField
-    // wins, ties broken toward the variant carrying real LMArena Elo. Without
-    // this, a single heavily-variant-published lab (e.g. many Claude Opus 5
-    // effort levels at once) can fill the whole 5-row teaser by itself.
-    function mrCollapseVariants(models, capField) {
-      var groups = {};
-      var order = [];
-      models.forEach(function (m) {
-        if (!m) return;
-        var key = m.base_slug || m.slug || m.name;
-        if (!groups[key]) { groups[key] = []; order.push(key); }
-        groups[key].push(m);
-      });
-      return order.map(function (key) {
-        var group = groups[key].slice().sort(function (a, b) {
-          var av = a[capField], bv = b[capField];
-          var aKnown = av !== null && av !== undefined;
-          var bKnown = bv !== null && bv !== undefined;
-          if (aKnown !== bKnown) return aKnown ? -1 : 1;
-          if (aKnown && bKnown && av !== bv) return bv - av;
-          var aElo = a.arena_elo_coding !== null && a.arena_elo_coding !== undefined;
-          var bElo = b.arena_elo_coding !== null && b.arena_elo_coding !== undefined;
-          if (aElo !== bElo) return aElo ? -1 : 1;
-          return 0;
-        });
-        var rep = group[0];
-        if (group.length > 1) {
-          rep = Object.assign({}, rep, { variantCount: group.length });
-        }
-        return rep;
-      });
-    }
-
-    // Credit only the sources whose data is actually on screen: LMArena for
-    // Elo, Artificial Analysis for intelligence, OpenRouter for token prices.
-    // Source credit stays mandatory, but the LINK TEXT should be the source's
-    // name, not its whole attribution sentence: config carries
-    // "Artificial Analysis (https://artificialanalysis.ai/) - independent
-    // benchmarking", which rendered the raw URL inside the anchor and ate
-    // three lines of a 200px rail. Keep the full sentence as the title so
-    // nothing is lost, and link to the source either way.
-    function mrSourceLabel(attribution, fallback) {
-      var text = String(attribution || '').trim();
-      if (!text) return fallback;
-      text = text.replace(/\s*\((?:https?:)?\/\/[^)]*\)/i, '');  // inline URL
-      text = text.split(/\s+[-\u2013]\s+/)[0];                      // trailing descriptor
-      return text.trim() || fallback;
-    }
-
-    function mrSourcesLine(sources, capField, showPrice) {
-      sources = sources || {};
-      var lmarena = sources.lmarena || {};
-      var lmUrl = mrSafeUrl(lmarena.url);
-      var lmFull = lmarena.attribution || 'LMArena';
-      var lmLabel = mrSourceLabel(lmFull, 'LMArena');
-      var lmLink = lmUrl
-        ? '<a href="' + lmUrl + '" target="_blank" rel="noopener" title="' + mrEsc(lmFull) + '">' + mrEsc(lmLabel) + '</a>'
-        : mrEsc(lmLabel);
-      var aa = sources.artificial_analysis || {};
-      var aaUrl = mrSafeUrl(aa.url);
-      var aaFull = aa.attribution || 'Artificial Analysis';
-      var aaLabel = mrSourceLabel(aaFull, 'Artificial Analysis');
-      var aaLink = aaUrl
-        ? '<a href="' + aaUrl + '" target="_blank" rel="noopener" title="' + mrEsc(aaFull) + '">' + mrEsc(aaLabel) + '</a>'
-        : mrEsc(aaLabel);
-      var credit = capField === 'aa_intelligence_index'
-        ? tHtml('radar.creditIndex', { source: aaLink }) : tHtml('radar.creditElo', { source: lmLink });
-      if (showPrice) credit += ' ' + tHtml('radar.creditPrices', { source: '<a href="https://openrouter.ai/docs/guides/overview/models">OpenRouter</a>' });
-      return credit;
-    }
-
-    // Every model row is a keyboard-accessible link to its
-    // /models/<url_slug> detail page, matching /models' own
-    // row-links-to-detail-page restructure. Falls back to base_slug/slug for
-    // an older cached artifact predating url_slug, never a dead href.
-    function mrDetailUrl(m) {
-      var slug = m && (m.url_slug || m.base_slug || m.slug);
-      return slug ? '/models/' + encodeURIComponent(slug) : '/models';
-    }
-
-    function mrRowHtml(m, capField) {
-      var capValue = m[capField];
-      if (capValue === null || capValue === undefined) return '';
-      var org = m.organization ? mrEsc(m.organization) : '';
-      var capIsIndex = capField === 'aa_intelligence_index';
-      var capDisplay = capIsIndex ? (Math.round(capValue * 10) / 10) : Math.round(capValue);
-      var capLabel = capIsIndex ? t('radar.indexLong') : t('radar.elo');
-      var price = mrFmtPrice(m.price_input_per_1m);
-      var modelSlug = m && (m.url_slug || m.base_slug || m.slug) || '';
-      var badge = m.open_weights === true ? ' <span class="mr-rail-badge">' + mrEsc(t('radar.openWeights')) + '</span>' : '';
-      var variants = m.variantCount > 1 ? ' <span class="mr-rail-variant">+' + mrEsc(String(m.variantCount - 1)) + '</span>' : '';
-      // Two short lines beat one run-on: at 200px the single meta line
-      // ("anthropic - 63.1 AA intelligence index - $10/1M blended") wrapped to
-      // three ragged lines. The metric label is shortened here because the
-      // credit line below the list already names it in full.
-      var shortLabel = capIsIndex ? t('radar.indexShort') : t('radar.elo');
-      // Keep the input qualifier visible so this cannot read as a blended rate.
-      var shortPrice = price;
-      var metric = capDisplay + ' ' + shortLabel + (shortPrice ? ' &middot; ' + mrEsc(shortPrice) : '');
-      return (
-        '<li class="mr-rail-row">' +
-          '<a class="mr-rail-link" href="' + mrDetailUrl(m) + '" data-model-radar-target="detail" data-model-radar-model="' + mrEsc(modelSlug) + '">' +
-            '<span class="mr-rail-name">' + mrEsc(mrDisplayName(m)) + badge + variants + '</span>' +
-            (org ? '<span class="mr-rail-org">' + org + '</span>' : '') +
-            '<span class="mr-rail-meta" title="' + mrEsc(capDisplay + ' ' + capLabel +
-              (price ? ' \u00b7 ' + price : '')) + '">' + metric + '</span>' +
-          '</a>' +
-        '</li>'
-      );
-    }
-
-    // The two responsive placements share one payload and ranking policy. This
-    // pure renderer returns inner markup so the desktop rail can use five rows
-    // while the mobile feed snapshot uses three without duplicating the model
-    // choice, attribution, or safety logic.
-    function mrSurfaceHtml(data, limit) {
-      var models = Array.isArray(data && data.models) ? data.models : [];
-      var capField = mrCapabilityField(models);
-      var distinct = mrCollapseVariants(models, capField);
-      var ranked = distinct
-        .filter(function (m) { return m && m[capField] !== null && m[capField] !== undefined; })
-        .sort(function (a, b) { return b[capField] - a[capField]; })
-        .slice(0, limit || 5);
-      var rows = ranked.map(function (m) { return mrRowHtml(m, capField); }).join('');
-      if (!rows) return '';
-
-      var hasPrice = ranked.some(function (m) { return m.price_input_per_1m !== null && m.price_input_per_1m !== undefined; });
-      var capLabelForLede = capField === 'aa_intelligence_index' ? t('radar.metricIndex') : t('radar.metricElo');
-
-      return (
-        '<p class="mr-rail-kicker">' + mrEsc(t('radar.label')) + '</p>' +
-        '<h2 class="mr-rail-heading">' + mrEsc(t('radar.heading')) + '</h2>' +
-        '<p class="mr-rail-lede">' + mrEsc(t('radar.lede', { metric: capLabelForLede })) + '</p>' +
-        '<ol class="mr-rail-list">' + rows + '</ol>' +
-        '<p class="mr-rail-sources">' + mrSourcesLine(data.sources, capField, hasPrice) + '</p>' +
-        '<a class="mr-rail-cta" href="/models" data-model-radar-target="full">' + mrEsc(t('radar.cta')) + '</a>'
-      );
-    }
-
-    // limit defaults to 5 for the desktop rail. A standalone function keeps
-    // the testable data-to-markup contract separate from the rail's DOM state.
-    function mrRender(rail, data, limit) {
-      var markup = mrSurfaceHtml(data, limit);
-      if (!markup) return false;
-      rail.innerHTML = markup;
-      rail.hidden = false;
-      return true;
-    }
-
-    function mrRun() {
-      var rail = document.getElementById('modelRadarRail');
-      if (!rail) return;
-      // A generous, unsorted slice (not a server-side arena_elo_coding sort)
-      // A pre-built static slice (pipeline/render_static_pages.py's
-      // write_models_static_json), already ordered by the metric this rail
-      // ranks by, so a top model can never fall outside the window - and only
-      // ~14 KB, versus ~300 KB for the whole catalog, because the feed page
-      // must not pay for a teaser. No serverless function is involved: the
-      // Hobby plan caps a deployment at 12 and the project was already there.
-      fetch('/models-top.json')
-        .then(function (res) {
-          if (res.status === 404 && mrIsLocal()) return fetch('/data/models/latest.json', { cache: 'no-store' });
-          return res;
-        })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error('models_http_' + (res && res.status));
-          return res.json();
-        })
-        .then(function (data) {
-          var mobileMarkup = mrSurfaceHtml(data, 3);
-          if (!mobileMarkup || !mrRender(rail, data)) {
-            modelRadarInlineHtml = '';
-            rail.remove();
-            return;
-          }
-          modelRadarInlineHtml =
-            '<aside class="model-radar-inline" aria-label="' + mrEsc(t('radar.label')) + '" data-model-radar-placement="mobile_inline">' +
-            mobileMarkup +
-            '</aside>';
-          // The static models payload arrives after the first feed render. A
-          // content-only rerender places the snapshot below story 4 without a
-          // feed refetch or an empty placeholder.
-          if (feedCache.items.length && typeof renderFeedList === 'function') renderFeedList();
-        })
-        .catch(function () {
-          modelRadarInlineHtml = '';
-          rail.remove();
-        });
-    }
-
-    function mrSchedule() {
-      'requestIdleCallback' in window ? requestIdleCallback(mrRun, { timeout: 4000 }) : setTimeout(mrRun, 300);
-    }
-
-    if (document.readyState === 'complete') mrSchedule();
-    else window.addEventListener('load', mrSchedule);
-  })();
-  </script>
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
+  <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
     <div class="about-panel">

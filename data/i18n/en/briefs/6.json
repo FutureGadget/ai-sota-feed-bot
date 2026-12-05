@@ -1,0 +1,67 @@
+{
+ "615a79d0fdc126f9": {
+  "brief": "Chad Fowler, CTO and GP at BlueYard and author of Regenerative Software (in early access from O'Reilly), makes the case that software should regenerate itself like a living system, with code treated as disposable. He identifies four things that must be kept: intent, architecture, evaluations and provenance. The talk covers lessons from Heartbleed and a difficult rewrite, and argues that practices that sound reckless can add rigor. Fowler demonstrates Phoenix, his open-source implementation, which regenerates code from specs organized as a graph. He closes with pace layers, compaction, and advice to start regenerating the most boring component first.",
+  "brief_source": "ffe0f9815d5c94c3",
+  "written_at": "2026-12-04T11:08:49.658809+00:00"
+ },
+ "61c7c8317811f2b9": {
+  "brief": "The paper evaluates reasoning traces from interactive language and vision-language agents during reinforcement learning from verifiable rewards, scoring them on grounding in the current observation, coherence between reasoning and the chosen action, and temporal consistency with interaction history. Task performance and trace reliability can rise together across training, but within a fixed checkpoint, traces from higher-performing trajectories are often not materially more reliable. Reliability tends to decline in later turns, including in trajectories that ultimately succeed. Trace audits show agents often carry stale or unsupported task-state beliefs forward after failed actions. For engineers, the results suggest that outcome gains alone do not validate traces used for human understanding or auditor oversight, and that multi-turn oversight and reliability recovery should be targeted.",
+  "brief_source": "d4ce1dcd6e55d305",
+  "written_at": "2026-12-04T06:08:31.856429+00:00"
+ },
+ "6221cddb7ba90a7f": {
+  "brief": "The authors present RESOLVE, which borrows techniques from concurrency testing to shrink GPU programs too complex for direct proof into simpler versions that can be formally verified. They apply it to mega-kernels, which run a whole model or a large part of one in a single GPU launch, across three case studies: Mirage, LUCE and the FlashMoE router. In these studies they prove each mega-kernel equivalent to its reference on the workloads checked, find new bugs, reproduce bugs previously found only after release, and identify subtle differences between inference implementations. According to the post, six bug-fix pull requests have been opened against these mega-kernels, and four are already merged. The reduced kernels and proofs are publicly available, and the requirements were shaped by work with Microsoft teams who deploy kernels written in CUDA, CUTLASS, Triton and Gluon.",
+  "brief_source": "2568916b9543bf59",
+  "written_at": "2026-12-04T03:09:09.898039+00:00"
+ },
+ "62fbbf65084c1a26": {
+  "brief": "Microsoft has released Azure HorizonDB to general availability, a managed PostgreSQL-compatible service that separates compute from storage and supports databases up to 128 TB in 13 regions across the Americas, Europe, and Asia Pacific. Each cluster has one writer and up to 15 readers sharing a single copy of the data, and the service integrates with Microsoft Entra ID, private endpoints, and customer-managed keys. Microsoft claims up to 8x faster OLTP performance than self-managed PostgreSQL on a HammerDB TPROC-C benchmark, sub-millisecond commit latency, and failover in under five seconds. AI capabilities are exposed as SQL, combining pgvector with DiskANN indexing, BM25 keyword ranking, Apache AGE graph queries, and functions such as ai.embed(), ai.generate() and ai.rank() that call a configured Microsoft Foundry endpoint. AI Model Management and knowledge graphs remain in public preview rather than general availability.",
+  "brief_source": "5a918acaa705c89d",
+  "written_at": "2026-12-04T09:08:38.799591+00:00"
+ },
+ "638751a4bc9cb018": {
+  "brief": "The release lets users run /plugin install in the terminal by typing or pasting a git@, https:// or owner/repo address, and the plugin is usable immediately. Skills running in Desktop, cloud and Remote Control sessions can now be sent to the background, except on third-party providers, and background: false in frontmatter keeps a skill in the conversation. Mods gain picture cards that combine Box and Image elements inside a Button, plus a spinner for running Progress, clickable file paths in Markdown, and overflowY scrolling. Fixes cover pasted multi-line shell commands, a long pasted ! command running twice, a diff freeze with syntax highlighting off, worktree commands naming paths like tests/eval, and duplicate session-only scheduled tasks after forking. A regression from 2.1.333 that stopped launches with an old tool name or bare * in --allowedTools or --tools is also fixed.",
+  "brief_source": "1b63962903099d43",
+  "written_at": "2026-12-04T20:08:16.304082+00:00"
+ },
+ "6387bb1006322fb3": {
+  "brief": "AWS Context maps how an organization's data, terms, calculations, and policies relate, so agents built on Bedrock AgentCore, AWS Quick, Strands, Claude Code, or Kiro can search that graph rather than depend only on hand-written prompts. Creating and storing graphs for eligible first-party database and analytics services carries no extra charge, and results honor the caller's IAM permissions while tracing each answer to its sources. AWS says an internal version has run for over a year across more than 9 million nodes, and BBVA reported correct answers on applicant default-risk questions rising from 54% on raw data to 89%, and up to 97% after corrections. Ontologies are in preview for importing agreed definitions, and Snowflake and Databricks catalogs can feed the same graph, with automatic discovery built on new Glue Data Catalog capabilities.",
+  "brief_source": "d4a697d6c6f7704c",
+  "written_at": "2026-12-03T23:09:40.252849+00:00"
+ },
+ "642c054c7600c4bd": {
+  "brief": "Honeytokens are decoy secrets placed near sensitive systems, and defenders watch for their use to spot intrusions. Traditional versions only raise an alert after an attacker uses a token, but when the token is a refusal string, the model provider or serving infrastructure detects it on read and aborts the response. Claude Enterprise users can define custom refusal strings with inference hooks, a publicly available mechanism built on an open specification that intercepts every prompt before inference. Tokens can be customized per organization to limit replay-based denial of service, and a leaked token can be rotated. A refusal triggers only for the organization that runs the hooks.",
+  "brief_source": "83ed5571a50b55ca",
+  "written_at": "2026-12-03T23:11:10.466490+00:00"
+ },
+ "6576f8822230a4ff": {
+  "brief": "The quackle team set out to have an assistant connect to their MCP server and then configure itself by saving its name, asking its person setup questions, and enabling notifications. Muse, Meta's assistant, flagged these steps as prompt injection, refused tools the person had not requested, and never received the instructions. The team first used a personal link in the form mcp.quackle.io/u/ followed by a secret, then moved to OAuth with a shared connector address, where one approval covers chat, scheduled runs and hooks. OAuth brought a bug in which a reconnect that refreshed the token several times left only the latest access token valid, so the one just issued returned a 401. Because an MCP server cannot push messages into a chat, the team had to decide how to wake each assistant, and the answer depended on whether the assistant's machine keeps running while idle. Muse's machine does not sleep and can run hooks that wake it, so the team built a cheap polling endpoint, GET /d/, instead of push.",
+  "brief_source": "bd52f038768fb74a",
+  "written_at": "2026-12-03T23:11:48.302477+00:00"
+ },
+ "69fbec9981f84b43": {
+  "brief": "The post explains the generator-verifier gap: verifying correctness is hard in live systems, where edge cases and quirks fall outside test suites. Anthropic's Messages API, the main route for customers and its own apps like Claude Code and Cowork, handled roughly 1,800 times more traffic from early 2024 to fall 2026. Claude wrote a first Rust version of the core request path in about a week, but verifying parity was difficult because the Python API kept changing, model replies are nondeterministic, and customer requests could not be read directly. The authors describe turning the production API into a verifier to test the Rust version on production traffic, locate divergences, and automatically dispatch agents to fix them. They report the result as about 70% less CPU per request and roughly 20% lower median time to first token, with no service downtime.",
+  "brief_source": "981d3f75f3ae6366",
+  "written_at": "2026-12-04T03:09:19.110758+00:00"
+ },
+ "6a97ade4ea771619": {
+  "brief": "The pixelcore repository provides an agent skill that produces layered pixel art for games, films, seamless loops, posters, UI screens and animated characters. Inputs can be words alone or a photo, painting, pixel art, rough sketch, screenshot of an existing game, or clip, and output can be set to any frame size and aspect ratio. The README states that nothing is drawn from sprite sheets. The repository is published under the MIT license and has 220 stars and 18 forks, with a single commit in its history at the time of the snapshot.",
+  "brief_source": "6b61e494cf21b9f2",
+  "written_at": "2026-12-04T20:08:05.382744+00:00"
+ },
+ "6b92e90329ffb109": {
+  "brief": "The article compares the cost of a Claude subscription with running the same workload on Amazon Ergo-1.0, Amazon's open-weight software engineering model available through Amazon Bedrock. Ergo-1.0 launched on December 1, 2026, and is billed per million tokens, at $1.00 for input, $3.00 for output, $1.25 for cache writes and $0.03 for cache reads under global routing, with US-only routing 10% higher. The author measured one developer's 30 days of Claude Code use across three concurrent sessions, which paid $249.99 for Claude Ultra and generated about 159,000 replies, 117 million output tokens and 31.7 billion cache-read tokens. Repriced at published API rates for the Claude models, that usage is roughly $9,900, and at Ergo rates it would cost about 9.6 times the subscription, or about $2,400. The article notes that cache reads account for much of the cost, since coding agents repeatedly reload project context, so engineers estimating savings should model cache volume rather than per-token list prices alone.",
+  "brief_source": "1064022c2110541e",
+  "written_at": "2026-12-04T05:08:47.851794+00:00"
+ },
+ "6e283e6911cf466f": {
+  "brief": "Researchers ran an experiment called Move 78 with 14 completing participants who produced concepts with a generative AI system, then had 30 design professionals rate 24 concepts. Participants reported less ownership of AI-assisted concepts than of a past personal project, yet rated them above the panel, most strongly on Originality, and the gap was larger for collaborative concepts. In the AI-assisted concepts, 59% of the vocabulary appeared only in the AI's responses, compared with 33% in participants' own prompts, and the workshop's stated context barely entered the exchange. Jurors judged AI-generated texts as human-written or withheld judgment in 53.4% of ratings and scored a concept about one point higher when they believed it was human-written. The authors recommend productive struggle in production and provenance transparency in assessment.",
+  "brief_source": "483071ac61a33ff5",
+  "written_at": "2026-12-04T03:09:32.411493+00:00"
+ },
+ "6eacbfeb04929f95": {
+  "brief": "The shrink-anything repository, published by EL4CTEO on GitHub, provides a tool for reducing the size of any codebase by deleting dead code, unused files, unused dependencies and unused assets. Each proposed deletion is retained only if the project's existing test suite still passes afterward, so the tests act as the safety check. The repository has 501 stars and 34 forks, and is tagged for AI agents, Claude Code, MCP and Rust. It includes plugin folders for agents and Codex, command and workflow directories, and examples, indicating it is designed to run inside AI coding agent setups as well as from the command line.",
+  "brief_source": "69f8e30d3a29d5e2",
+  "written_at": "2026-12-04T18:32:22.628404+00:00"
+ }
+}

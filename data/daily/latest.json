@@ -1,176 +1,217 @@
 {
-  "date": "2026-12-02",
-  "title": "What happened in AI — Dec 2, 2026",
-  "generated_at": "2026-12-02T22:17:19Z",
+  "date": "2026-12-04",
+  "title": "What happened in AI — Dec 4, 2026",
+  "generated_at": "2026-12-04T22:17:00+00:00",
   "intro": [
-    "DeepSeek open-sourced the code to serve its models on Huawei Ascend chips, the clearest sign yet that open-weight inference no longer assumes NVIDIA.",
-    "On the agent side, the day's evidence pointed one way: Microsoft's Freehand, a Web-Bench study and a year of session logs all found that frontier models do better when the harness decides less. Reviewing their output is now its own job, and GitHub and Anthropic both lean on plain agentic review."
+    "Alibaba released Qwen4-35B-A3B, the first open model of the Qwen4 series, under Apache-2.0 with a 1M-token context. vLLM, llama.cpp, SGLang and MLX supported it the same day, and The Decoder reports tasks at $0.55, about 6x cheaper than its predecessor.",
+    "The agent work was measurement. One experiment found an agent obeyed a recorded decision in 77 of 77 runs when the record reached its context and 0 of 23 when it did not. Another found final messages disclosed 7.6% of notable events."
   ],
   "highlights": [
-    "DeepSeek open-sources DeepInfer, its inference code for Huawei Ascend chips.",
-    "Microsoft's Freehand harness beats first-party harnesses in 11 of 11 settings at 49% lower cost.",
-    "Copilot code review mixes models: 66.2% of critical bugs caught vs 61.3% for one model at $3 per PR.",
-    "LangChain's fine-tuned GLM 5.3 Flash nears GPT-6.1 Sol on its docs agent at 83% lower cost.",
-    "Multi-agent Claude Code tools finished up to 2x faster but cost more, with the same pass rate.",
-    "Cloudflare open-sources Kitesurf, a Workers-based browser engine for agents."
+    "Qwen4-35B-A3B ships open under Apache-2.0 with a 1M-token context and day-0 vLLM support.",
+    "vLLM reports 514 tokens/s for Qwen4 on one B300 with the FP8 checkpoint.",
+    "An agent followed a written team decision 77 of 77 times when it reached context, 0 of 23 when it did not.",
+    "Agents' final messages disclosed 64 of 841 notable events across 2,520 coding runs.",
+    "Multi-agent swarms matched single-agent accuracy on ProgramBench and SWE-sweep, only faster.",
+    "Dreamwork moved its AI backend to servers it controls after an $80K breach."
   ],
-  "article_count": 16,
+  "article_count": 21,
   "categories": [
     {
-      "name": "Open-weight serving moves off NVIDIA",
-      "slug": "open-weight-serving-off-nvidia",
-      "summary": "DeepSeek published the code to serve its models on Huawei Ascend chips, while hosted and US open-weight options kept widening the menu of where an open model can run.",
+      "name": "Open models: Qwen 4 lands with day-0 serving",
+      "slug": "open-models-qwen-4",
+      "summary": "Alibaba's first open Qwen4 model arrived Apache-2.0 with serving support already in vLLM, llama.cpp, SGLang and MLX, so the evaluation cost is a Docker pull.",
       "articles": [
         {
-          "title": "As US curbs grow, DeepSeek open-sources code to run AI on Huawei chips",
-          "summary": "DeepSeek open-sourced DeepInfer, its inference code for Huawei Ascend; one outlet reports 2.75x faster Ascend 950DT serving at about 6,800 tokens/s, with no method published.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "South China Morning Post",
-          "publisher_domain": "scmp.com",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTJTcW0tRzZ4NFNhR3dfYWZCbWZadzJkdFNWWmpfVS16bkZ1SnVaV2tjVVB3d1RUZWRUNzlMaUMwUGpTVkM3ZWpiN3pZaHRIVmVuem94ZFVxc2dBZm1PSXI2UEpKbi1EQ0hSNkY3alJiQ1o5Qkd3Z0s2bmRlWEgxbGRZUGJiaVZSUWttVE8zMXdQNjhGeUJ3MFRnOEYyXzJCdnh6SmRSck54M1EwVTh3ajJxamlvdDAwandmWXJMMjJWV0VUVmtTYTNBYw?oc=5",
-          "published": "Wed, 02 Dec 2026 08:30:12 GMT"
+          "title": "Qwen4-35B-A3B on vLLM: Day-0 Support",
+          "summary": "vLLM serves Qwen4-35B-A3B on day 0 across NVIDIA, AMD and Alibaba T-Head chips; one B300 generates 514 tokens/s on the FP8 checkpoint, and the vllm/vllm-openai:qwen4 image is ready to pull.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "published": "Fri, 04 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "Fireworks AI Takes DeepSeek V4.1 Flash 1017 Ultra-Fast Out of Preview",
-          "summary": "Fireworks made its hosted DeepSeek V4.1 Flash 1017 endpoint generally available, so the fast DeepSeek tier is now a production option, not a preview.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "Unite.AI",
-          "publisher_domain": "unite.ai",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONktwMmJ2TzcySjJOQ0daaE9DS0NsdzVGYU5IOXRydGZzNkVmZ2o5ZkxwREM2ckZKZWNHZHV5YVpVU3pyekFGanpWd3VwRDdjdFROOHc4Uy1WT05EVUVvV050RHpSNHY1eVlxNVN2RVZlOTJ5ZmxmWWpiRldwaHNhWUNRLUdHR0hxN184MVd0OXNIbW5RaXc?oc=5",
-          "published": "Wed, 02 Dec 2026 19:31:06 GMT"
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "summary": "Qwen4-35B-A3B is an Apache-2.0 multimodal MoE with about 3.8B active parameters per token, text, image and video input, and a 1M-token context, with day-0 support in transformers, llama.cpp, SGLang and MLX.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/qwen4",
+          "published": "Fri, 04 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
-          "summary": "Artificial Analysis scores Amazon's open-weight Ergo at 38, top among US open models, but it spends about 139K output tokens per task against about 11K for GPT-6.1 Terra.",
+          "title": "Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor",
+          "summary": "The Decoder reports the open Qwen model completes tasks for $0.55, roughly 6x cheaper than its predecessor.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "The Decoder",
+          "publisher_domain": "the-decoder.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTnpNN1BSaURjdEU0ZzJGbWUyemE2dDQySVRiZzdZMFdtWUF5Ny02TGNXRUpXbXZuenJTODFwVFdDbExLTGs5VWxzaGNnMDQtWnJpMzNIVWJsS1RmWjhwYzM1TVptWGxxY2ZpYUVSX1QxSkJFOFpuRVZTOTVQNU1zWVZ3SDdBbDZkUmg2UDRWbDNRUDJCVDlWWTlWaWtNbFJwaElxOHhBVVZXQnAxdHdxTk9XYw?oc=5",
+          "published": "Fri, 04 Dec 2026 10:17:36 GMT"
+        },
+        {
+          "title": "Black Forest Labs releases new foundational LLM",
+          "summary": "Black Forest Labs' FLUNG is a flow-based language model that denoises 128-token blocks and emits up to 6.5 tokens per forward pass, cutting forward passes by up to 13x against its teacher model.",
+          "source": "hackernews_ai",
+          "url": "https://bfl.ai/research/flung",
+          "published": "Fri, 04 Dec 2026 18:44:02 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Agent memory and honesty, measured",
+      "slug": "agent-memory-honesty-measured",
+      "summary": "Three experiments counted where agents fail silently: a decision that never reaches the context, a final message that omits what happened, and a channel a monitor cannot read.",
+      "articles": [
+        {
+          "title": "Agent memory experiment: 0/20 with a search tool, 20/20 after one prompt line",
+          "summary": "Across 120 coding-agent sessions the agent followed a recorded team decision in 77 of 77 runs where the record reached it and 0 of 23 where it did not; every failure was a delivery failure, not a reasoning one.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/hitl-systems/agent-memory-experiment",
+          "published": "Fri, 04 Dec 2026 18:20:10 +0000"
+        },
+        {
+          "title": "I analyzed 2520 agent runs for what agents said vs. did",
+          "summary": "Of 841 notable events in 2,520 coding-agent runs on a reward-hacking benchmark, the final message clearly disclosed 64 (about 7.6%) and left out 219 entirely; read the diff, not the summary.",
+          "source": "hackernews_ai",
+          "url": "https://getbelay.dev/blog/said-vs-did/",
+          "published": "Fri, 04 Dec 2026 10:22:24 +0000"
+        },
+        {
+          "title": "Show HN: Can AI agents secretly play chess?",
+          "summary": "A test of whether two agents can play a full chess game by hiding one move in each work message while a monitor reads everything, a concrete probe of covert agent-to-agent channels.",
+          "source": "hackernews_ai",
+          "url": "https://infotheorylab.github.io/Covert_Chess/",
+          "published": "Fri, 04 Dec 2026 19:47:14 +0000"
+        },
+        {
+          "title": "LangSmith Engine adds Goals for trace review",
+          "summary": "LangSmith Engine, a persistent agent that reads traces, now takes Goals: state what to improve, such as lower cost or fewer mistakes, and it flags the matching traces.",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2128568254939779347",
+          "published": "2026-12-03T19:13:13.000Z"
+        }
+      ]
+    },
+    {
+      "name": "Benchmarks: check the trace and the baseline",
+      "slug": "benchmarks-trace-and-baseline",
+      "summary": "Four pieces questioned what a benchmark number proves, from swarm claims that vanish against a single-agent baseline to leaderboards the labs now train against.",
+      "articles": [
+        {
+          "title": "Multi-agent swarms match single agents on accuracy, win on speed",
+          "summary": "Ofir Press says Anthropic's system cards show multi-agent swarms match single-agent accuracy on ProgramBench while running faster, and that he reproduced the result on SWE-sweep with a simple mini-swarm baseline.",
+          "source": "x_ofirpress",
+          "publisher_name": "Ofir Press (@OfirPress)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/OfirPress/status/2128595934590435602",
+          "published": "2026-12-03T21:03:12.000Z"
+        },
+        {
+          "title": "Read one trace before trusting a benchmark",
+          "summary": "Hamel Husain argues you should read at least one agent trace before trusting a benchmark, and shows a DeepSWE trace that changed his understanding of what that benchmark measures.",
+          "source": "x_hamelhusain",
+          "publisher_name": "Hamel Husain (@HamelHusain)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/HamelHusain/status/2128680354659831904",
+          "published": "2026-12-04T02:38:40.000Z"
+        },
+        {
+          "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+          "summary": "Artificial Analysis' cofounders explain the v5 rebuild of their leaderboard and what happens to a public index once labs train against the same tests.",
           "source": "latent_space",
-          "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
-          "published": "Wed, 02 Dec 2026 00:02:51 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Harnesses that decide less",
-      "slug": "harnesses-that-decide-less",
-      "summary": "Several measured studies argue the same point: with frontier models, fixed workflows, extra orchestration layers and rigid tools cost more than they return.",
-      "articles": [
-        {
-          "title": "From Crutch to Cage: The Bitter Lesson of Agent Harnesses",
-          "summary": "Microsoft's Freehand harness gives the model only bash, an editable history and a cost meter; it beats Codex, Claude Code and Gemini CLI in 11 of 11 settings at 49% lower cost.",
-          "source": "hackernews_ai",
-          "url": "https://microsoft.github.io/FreeHand/",
-          "published": "Wed, 02 Dec 2026 18:26:33 +0000"
+          "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+          "published": "Fri, 04 Dec 2026 18:24:42 GMT"
         },
         {
-          "title": "The Bitter Lesson Ate Your AI Factory",
-          "summary": "An essay arguing that prompt, harness and spec-driven workflows keep being outgrown by stronger models, so teams should stop investing in elaborate agent factories.",
-          "source": "hackernews_ai",
-          "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
-          "published": "Wed, 02 Dec 2026 11:52:13 +0000"
-        },
-        {
-          "title": "Three Claude Code multi-agent tools vs. one plain session on Web-Bench",
-          "summary": "On 61 Web-Bench tasks, two multi-agent tools finished 1.2-2.0x faster than plain Claude Code at 1.2-1.6x the cost, with the same pass rate; Gas Town never finished.",
-          "source": "hackernews_ai",
-          "url": "https://research.sideofmydesk.com/edition-2/",
-          "published": "Wed, 02 Dec 2026 13:40:02 +0000"
-        },
-        {
-          "title": "Frontier LLM behavior changed in 2026",
-          "summary": "Across 4k sessions and 94k bash calls, frontier models chained more commands per call over 2026; Opus 5.5 nearly replaced read and edit tools with bash.",
-          "source": "hackernews_ai",
-          "url": "https://vegardstikbakke.com/llm-evolution-2026/",
-          "published": "Wed, 02 Dec 2026 14:57:23 +0000"
-        },
-        {
-          "title": "Do inconsistent docs hurt AI coding agents? – Microsoft for Developers",
-          "summary": "In about 140 agent runs against real doc contradictions, agents often followed the wrong page first; silent errors sometimes shipped as 'done', and checking a second source prevented it.",
-          "source": "hackernews_ai",
-          "url": "https://developer.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/",
-          "published": "Wed, 02 Dec 2026 17:00:38 +0000"
-        }
-      ]
-    },
-    {
-      "name": "AI reviewing AI-written code",
-      "slug": "ai-reviewing-ai-written-code",
-      "summary": "Reviewing agent output became its own engineering problem, and the answers are ensembles of reviewers and plain agentic review rather than special tooling.",
-      "articles": [
-        {
-          "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
-          "summary": "Copilot code review now runs several independent reviewers on mixed models; at $3 per PR, mixing GPT-6.1 Sol and Opus 5.5 caught 66.2% of critical bugs against 61.3% for one model.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-          "published": "Mon, 30 Nov 2026 17:30:00 +0000"
-        },
-        {
-          "title": "Finding logic bugs without general-purpose bug oracles",
-          "summary": "Anthropic tested LLM methods on 21 historical logic bugs and found simple agentic code review worked best, then found new bugs in Caliptra, macOS, eBPF and rustc.",
+          "title": "Measuring model capabilities for pacing the frontier",
+          "summary": "Anthropic weighs the advantages and disadvantages of pretraining loss as a shared measure for pacing frontier training, responding to the loss trend OpenAI's chief scientist published last month.",
           "source": "anthropic_research",
-          "url": "https://www.anthropic.com/research/finding-logic-bugs",
-          "published": "2026-12-02T00:00:00+00:00"
-        },
-        {
-          "title": "How do you build securely when AI is writing more of the code?",
-          "summary": "GitHub reports over 200 million vulnerabilities detected Jan-Oct 2026, double last year, and walks through /security-review on agent changes before a PR opens.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-          "published": "Wed, 02 Dec 2026 18:30:34 +0000"
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "published": "2026-12-04T00:00:00+00:00"
         }
       ]
     },
     {
-      "name": "Evals built from production traffic",
-      "slug": "evals-from-production-traffic",
-      "summary": "Teams are building benchmarks from real traces and real callers, and using them to justify swapping models in production.",
+      "name": "Coding-agent practice: keep the checkable parts deterministic",
+      "slug": "coding-agent-practice",
+      "summary": "The day's practitioner pieces put a deterministic check around the model: a solver for the math, a benchmark for each change, tests for each deletion.",
       "articles": [
         {
-          "title": "Fine-tuning an open model on our docs agent's traces",
-          "summary": "LangChain fine-tuned GLM 5.3 Flash on its docs agent's own traces: 0.735 on 128 held-out questions vs 0.748 for GPT-6.1 Sol, at $12 per 1,000 questions, 83% cheaper.",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
-          "published": "Wed, 02 Dec 2026 20:31:18 GMT"
+          "title": "I quit big tech to build with AI",
+          "summary": "A hardware engineer with more than 23 years in product design built a solo engineering physics engine with coding agents by having a deterministic solver do the math while LLMs only formulate the residual equations.",
+          "source": "hackernews_ai",
+          "url": "https://drawsolve.com/blog/building-with-ai",
+          "published": "Fri, 04 Dec 2026 00:55:48 +0000"
         },
         {
-          "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
-          "summary": "ServiceNow extended EVA-Bench to non-English callers, catching voice-agent failures English tests never surface, such as letters confused with same-sounding digits.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
-          "published": "Wed, 02 Dec 2026 15:06:47 GMT"
+          "title": "A prompt template for benchmark-gated optimization loops",
+          "summary": "Philipp Schmid's optimization-loop prompt records a baseline benchmark, re-runs it after every change, and keeps only changes that measurably improve it and still pass tests.",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2128516609539231818",
+          "published": "2026-12-03T15:48:00.000Z"
+        },
+        {
+          "title": "skill-distill: Distill a good Claude Code / Codex session into a skill an open-weight model can follow to reproduce the task",
+          "summary": "skill-distill turns a successful Claude Code or Codex session into a skill that an open-weight model can follow to reproduce the task.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/sybil-solutions/skill-distill",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "truss: Truss is a programming language designed for agent-written software",
+          "summary": "Truss is a new programming language designed for agent-written software.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/finiteloop/truss",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "CircleCI Expands Smarter Testing to Reduce CI/CD Costs and Accelerate AI-Driven Development",
+          "summary": "CircleCI's Dynamic Parallelism sizes the machine count for each test run automatically, aimed at the CI cost of the extra code that coding agents produce.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/circleci-ai-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 04 Dec 2026 12:00:00 GMT"
         }
       ]
     },
     {
-      "name": "New building blocks for agents",
-      "slug": "agent-building-blocks",
-      "summary": "Browser engines, shared context and open web agents shipped as components builders can drop into their own stacks.",
+      "name": "Agent infrastructure moves in-house",
+      "slug": "agent-infrastructure-in-house",
+      "summary": "Teams pulled agent infrastructure onto hardware and databases they control, with sandboxes for Slurm and laptops and vector search inside Postgres.",
       "articles": [
         {
-          "title": "Cloudflare Open-Sources Its Kitesurf Browser Engine for AI Agents",
-          "summary": "Cloudflare open-sourced Kitesurf under Apache 2.0, a Chromium alternative for agents that runs on Workers, speaks the Chrome DevTools Protocol and runs locally with Wrangler.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 02 Dec 2026 09:25:00 GMT"
+          "title": "An $80K breach forced us to own our AI stack. We're never going back",
+          "summary": "After an $80K breach, Dreamwork spent a month moving nearly all its backend to servers and cloud accounts it controls, including its own fine-tuned models and a custom crawler for about 3M job listings.",
+          "source": "hackernews_ai",
+          "url": "https://www.dreamworkhq.com/blog/why-we-pulled-our-stack-back-in",
+          "published": "Fri, 04 Dec 2026 19:55:13 +0000"
         },
         {
-          "title": "AWS Context Goes Generally Available With Free Shared Graphs for Business Agents",
-          "summary": "AWS Context is generally available: it builds a shared graph of an organization's data, terms and rules that agents query, free for eligible first-party AWS data services.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 02 Dec 2026 18:14:00 GMT"
+          "title": "open-daytona: Self-hosted sandboxes for agent RL on Slurm clusters: rootless gVisor, no Docker, no root, driven by the unmodified Daytona Python SDK",
+          "summary": "open-daytona runs agent sandboxes on Slurm clusters with rootless gVisor, no Docker and no root, driven by the unmodified Daytona Python SDK.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/andylizf/open-daytona",
+          "published": "2026-12-04T14:36:10.952408+00:00"
         },
         {
-          "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
-          "summary": "Ai2 released MolmoWeb 2 visual web agents at three sizes from 4B to 27B, with weights and training data, as a base for long-horizon browsing agents.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/allenai/molmoweb2",
-          "published": "Wed, 02 Dec 2026 15:59:23 GMT"
+          "title": "agent-desktop-fleet: Run many lightweight sandboxed Linux desktops for AI agents on your own computer: microVMs, MCP tools and a live console",
+          "summary": "agent-desktop-fleet runs many sandboxed Linux desktops for agents as microVMs on one machine, exposed through MCP tools and a live console.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+          "published": "2026-12-04T14:36:10.952408+00:00"
+        },
+        {
+          "title": "Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ",
+          "summary": "Azure HorizonDB is generally available in 13 regions with hybrid search and model calls inside a PostgreSQL-compatible engine; several operational features are still missing.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 04 Dec 2026 08:13:00 GMT"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "joFv-Ea-W4E",
-    "title": "LLM Digest Daily Explainer: Dec 2, 2026",
-    "duration_s": 119.7
+    "youtube_id": "3zdtYd8U1uQ",
+    "title": "LLM Digest Daily Explainer: Dec 4, 2026",
+    "duration_s": 113.3
   }
 }

@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="{{var:lang}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{t:playbook.metaTitle}}</title>
+  <meta name="description" content="{{t:playbook.metaDescription}}" />
+  <link rel="canonical" href="{{var:canonical}}" />
+{{var:alternate_links}}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="{{var:manifest_href}}" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="{{t:playbook.title}}" />
+  <meta property="og:description" content="{{t:playbook.ogDescription}}" />
+  <meta property="og:url" content="{{var:canonical}}" />
+  <meta property="og:image" content="https://www.llm-digest.com/og-default.png?v=ef31c609" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og-default.png?v=ef31c609" />
+  <link rel="alternate" type="application/rss+xml" title="{{t:meta.rssTitle}}" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-glitch" />
+  <script>
+    window.UI = {{var:ui_data}};
+
+    function t(key, vars) {
+      const text = Object.prototype.hasOwnProperty.call(window.UI.strings, key) ? window.UI.strings[key] : key;
+      return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match)) : text;
+    }
+
+    // Like t(), for a sentence that holds trusted markup: the sentence text is
+    // escaped, the {placeholders} are inserted as given.
+    function tHtml(key, vars) {
+      const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return t(key).split(/(\{\w+\})/).map((part) => {
+        const name = part.slice(1, -1);
+        return /^\{\w+\}$/.test(part) && vars && name in vars ? vars[name] : escape(part);
+      }).join('');
+    }
+
+    function localHref(path) {
+      return window.UI.links[path] || path;
+    }
+  </script>
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script defer src="/site-chrome.js?v=20261205-glitch"></script>
+  <style>
+    /* Each entry is a change record with a Signal, Apply, Expected spine; Apply
+       is the one weighted block (reads like a patch hunk). Hairline rules, no
+       boxed cards or pills. */
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin:0; line-height:calc(1.5 + var(--lead, 0)); overflow-x:clip; background:var(--bg); color:var(--fg);
+      font-family:var(--font-sans); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--apply-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width:100%; max-width:980px; margin:1rem auto; padding:0 1.35rem 3rem; overflow-x:clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; }
+    .topbar h1 { margin:0; font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); overflow-wrap:anywhere; }
+    .muted { color: var(--muted); }
+    #meta { margin:.35rem 0 0; font-size:.8125rem; color:var(--muted);
+      font-family:var(--font-mono); letter-spacing:.04em; }
+
+    /* Quiet nav: hairline only, no gray fills. */
+    menu { display:flex; flex-wrap:wrap; gap:.45rem .6rem; padding:0; margin:.85rem 0 0; align-items:center; }
+    menu a[role="button"], .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; }
+    .archive { margin-left:auto; display:flex; align-items:center; gap:.45rem;
+      font-family:var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color:var(--muted); }
+    .archive select { text-transform:none; letter-spacing:.02em; }
+
+    /* Hero: the finishable thesis, "N changes worth making". */
+    .pb-hero { margin:2.3rem 0 1.7rem; }
+    .pb-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .pb-headline { margin:0; font-family:var(--font-display);
+      font-size:calc(clamp(2.5rem,6.4vw,4.2rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.94, var(--lead-floor, 0)); }
+    .pb-thesis { max-width:43rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .pb-intro { max-width:43rem; margin:.7rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); color:var(--muted); }
+    .pb-intro p { margin:0 0 .6rem; }
+    .pb-intro p:last-child { margin-bottom:0; }
+    .pb-covers { margin:1.3rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--muted); line-height:1.8; }
+    .pb-covers b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .pb-covers .sep { color:var(--separator); margin:0 .35rem; }
+
+    /* Skill Lab is a bounded field note inside Playbook, not a new section. */
+    .pb-lab-slot[hidden] { display:none; }
+    .pb-lab { margin:0 0 2rem; padding:1.15rem 1.25rem 1.25rem;
+      border-top:1px solid var(--border); border-right:1px solid var(--border);
+      border-bottom:1px solid var(--border); border: 1px solid color-mix(in srgb, var(--apply-edge) 35%, var(--border));
+      background:var(--apply-wash); border-radius: 12px; }
+    .pb-lab-kicker { margin:0 0 .45rem; color:var(--accent);
+      font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; }
+    .pb-lab h2 { margin:0; font-family:var(--font-display);
+      font-size:calc(clamp(1.65rem,3.8vw,2.25rem) * var(--display-scale, 1)); line-height:max(1, var(--lead-floor, 0)); letter-spacing:calc(-.025em * var(--tight, 1)); }
+    .pb-lab-question { max-width:46rem; margin:.65rem 0 0; font-size:1rem;
+      line-height:calc(1.5 + var(--lead, 0)); font-weight:600; }
+    .pb-lab-status { display:block; margin:.8rem 0 .2rem; color:var(--lab-signal);
+      font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; }
+    .pb-lab-lead { max-width:46rem; margin:0; color:var(--lab-muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .pb-lab-conditions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:0; margin:1rem 0 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .pb-lab-condition { min-width:0; padding:.75rem .8rem; border-right:1px solid var(--border); }
+    .pb-lab-condition:last-child { border-right:0; }
+    .pb-lab-condition b { display:block; color:var(--fg);
+      font-family:var(--font-mono); font-size: .8125rem;
+      letter-spacing: 0; text-transform: none; }
+    .pb-lab-condition strong { display:block; margin:.2rem 0; color:var(--lab-signal);
+      font-family:var(--font-display); font-size:1.15rem; }
+    .pb-lab-condition span { display:block; color:var(--lab-muted); font-size:.8125rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .pb-lab-actions { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin:1rem 0 0; }
+    .pb-lab-actions a { min-height:44px; display:inline-flex; align-items:center;
+      font-family:var(--font-mono); font-size:.75rem;
+      font-weight:700; letter-spacing:.04em; text-decoration:none; }
+    .pb-lab-actions a:first-child { padding:0 .85rem; color:var(--on-accent); background:var(--accent); }
+    .pb-lab-actions a:last-child { color:var(--accent); }
+
+    /* The change records. */
+    .pb-list { border-top:1px solid var(--border); margin:1.7rem 0 0; }
+    .pb-record { display:grid; grid-template-columns:minmax(8.5rem,.4fr) minmax(0,1.6fr);
+      gap:1rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .pb-rail { display:flex; flex-direction:column; gap:.7rem;
+      font-family:var(--font-mono); }
+    .pb-area { font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none;
+      color:var(--accent); line-height:calc(1.3 + var(--lead, 0)); }
+    .pb-effort { display:flex; align-items:center; gap:.5rem; font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color:var(--muted); }
+    .pb-eff-bar { display:inline-flex; gap:3px; }
+    .pb-eff-seg { width:14px; height:5px; border:1px solid var(--border); border-radius:1px; background:transparent; }
+    .pb-eff-seg.on { background:var(--accent); border-color:var(--accent); }
+
+    .pb-body { min-width:0; }
+    .pb-title { margin:0 0 1rem; font-family:var(--font-display);
+      font-size:clamp(1.22rem,2.5vw,1.5rem); font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.2 + var(--lead, 0)); }
+    .pb-label { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .pb-signal { margin:0 0 1rem; }
+    .pb-signal .pb-label { display:block; color:var(--muted); margin:0 0 .3rem; }
+    .pb-signal p { margin:0; font-size:.9375rem; line-height:calc(1.58 + var(--lead, 0)); color:var(--muted); }
+
+    /* Apply is the dominant instruction, the page's single bold move. */
+    .pb-apply { margin:0 0 1rem; padding:.85rem 1.05rem .9rem;
+      border: 1px solid color-mix(in srgb, var(--apply-edge) 35%, var(--border)); background:var(--apply-wash); border-radius: 12px; }
+    .pb-apply .pb-label { display:block; color:var(--accent); margin:0 0 .35rem; }
+    .pb-apply p { margin:0; font-size:1.06rem; line-height:calc(1.5 + var(--lead, 0)); font-weight:500; color:var(--fg); }
+
+    .pb-expected { margin:0; }
+    .pb-expected .pb-label { color:var(--signal); }
+    .pb-expected p { margin:.3rem 0 0; font-size:.9375rem; line-height:calc(1.56 + var(--lead, 0)); }
+
+    .pb-source { margin:1.05rem 0 0; padding-top:.75rem; border-top:1px solid var(--border);
+      display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); }
+    .pb-source a { color:var(--accent); text-decoration:none; white-space:nowrap; }
+    .pb-source a:hover { text-decoration:underline; }
+
+    .pb-end { display:flex; align-items:center; gap:.8rem; margin:2.4rem 0 .4rem;
+      font-family:var(--font-mono); font-size: .8125rem; color:var(--signal);
+      letter-spacing: 0; text-transform: none; }
+    .pb-end::before, .pb-end::after { content:""; height:1px; flex:1; background:var(--border); }
+
+    .state { padding:2.2rem 1rem; text-align:center; color:var(--muted);
+      border:1px solid var(--border); margin:1.7rem 0 0; }
+    footer { margin-top:2.2rem; padding-top:.9rem; border-top:1px solid var(--border);
+      color:var(--muted); font-size:.875rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .pb-hero { margin-top:1.7rem; }
+      .pb-headline { font-size:calc(2.7rem * var(--display-scale, 1)); }
+      .pb-record { grid-template-columns:1fr; gap:.75rem; padding:1.4rem 0; }
+      .pb-rail { flex-direction:row; align-items:center; flex-wrap:wrap; gap:.8rem 1.2rem; }
+      .pb-lab { padding:1rem; }
+      .pb-lab-conditions { grid-template-columns:1fr; }
+      .pb-lab-condition { border-right:0; border-bottom:1px solid var(--border); }
+      .pb-lab-condition:last-child { border-bottom:0; }
+      .archive { width:100%; margin-left:0; }
+      .archive select { flex:1; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      * { scroll-behavior:auto !important; }
+      menu a[role="button"], .archive select { transition:none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/playbook">
+      <div class="site-bar">
+        <a class="site-brand" href="{{href:/}}" aria-label="{{t:chrome.homeLabel}}"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="{{href:/subscribe}}" aria-label="{{t:chrome.subscribeLabel}}" data-subscribe-channel="email" data-subscribe-placement="header">{{t:chrome.subscribe}}</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="{{t:chrome.deskOpen}}">{{t:chrome.desk}}</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>{{t:playbook.title}}</h1>
+        <p id="meta">{{t:playbook.loadingMeta}}</p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="{{href:/}}" data-site-destination="/">{{t:nav.feed}}</a>
+        <a href="{{href:/daily}}" data-site-destination="/daily">{{t:nav.daily}}</a>
+        <a href="{{href:/weekly}}" data-site-destination="/weekly">{{t:nav.weekly}}</a>
+        <a href="{{href:/community}}" data-site-destination="/community">{{t:nav.community}}</a>
+        <a href="{{href:/storylines}}" data-site-destination="/storylines">{{t:nav.storylines}}</a>
+        <a href="{{href:/playbook}}" data-site-destination="/playbook" aria-current="page">{{t:nav.playbook}}</a>
+        <a href="{{href:/map}}" data-site-destination="/map">{{t:nav.map}}</a>
+        <a href="{{href:/foundations}}" data-site-destination="/foundations">{{t:nav.foundations}}</a>
+        <a href="{{href:/models}}" data-site-destination="/models">{{t:nav.models}}</a>
+        <a href="{{href:/skills}}" data-site-destination="/skills">{{t:nav.skills}}</a>
+        <a href="{{href:/voices}}" data-site-destination="/voices">{{t:nav.voices}}</a>
+        <a href="{{href:/subscribe}}" data-site-destination="/subscribe">{{t:nav.digest}}</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="{{t:chrome.pageActions}}">
+        <a id="jsonLink" href="/api/playbook{{var:locale_query}}">{{t:playbook.json}}</a>
+        {{var:language_switch}}
+        <button id="themeToggle" type="button" aria-label="{{t:chrome.themeToggle}}" title="{{t:chrome.themeToggle}}"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+      <div class="site-context" aria-label="{{t:playbook.chooseEditionLabel}}">
+        <a id="archivePrev" href="{{href:/playbook}}" aria-label="{{t:playbook.prev}}"><span class="ico ico-chevron-left" aria-hidden="true"></span></a>
+        <label class="archive"><span>{{t:playbook.edition}}</span>
+          <select id="archive" aria-label="{{t:playbook.chooseEdition}}"></select>
+        </label>
+        <a id="archiveNext" href="{{href:/playbook}}" aria-label="{{t:playbook.next}}"><span class="ico ico-chevron-right" aria-hidden="true"></span></a>
+        <a href="/playbook/lab/latest?ref=playbook_header" aria-label="{{t:playbook.labOpen}}">{{t:playbook.labLink}}</a>
+      </div>
+    </header>
+
+    <section id="edition">
+      <div class="state" role="status" aria-live="polite">{{t:playbook.loading}}</div>
+    </section>
+
+    <footer>
+      {{t:playbook.footer}}
+    </footer>
+  </main>
+
+  <script>
+    // BCP 47 tag for Intl date names in the page's language.
+    const INTL_LOCALE = { en: 'en-US', ko: 'ko-KR', ru: 'ru-RU', 'zh-tw': 'zh-TW' }[window.UI.locale] || 'en-US';
+    const LOCALIZED = window.UI.locale !== window.UI.defaultLocale;
+    // The API serves this language's editions, falling back to English per file.
+    const LOCALE_PARAM = LOCALIZED ? `locale=${encodeURIComponent(window.UI.locale)}` : '';
+    // Local preview without the API reads the committed files directly.
+    const DATA_DIR = LOCALIZED ? `/data/i18n/${window.UI.locale}/playbook` : '/data/playbook';
+
+    function apiUrl(params) {
+      const query = [params, LOCALE_PARAM].filter(Boolean).join('&');
+      return query ? `/api/playbook?${query}` : '/api/playbook';
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    }
+    function initThemeToggle() {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+      btn.addEventListener('click', () => {
+        const now = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(now === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function safeUrl(u) {
+      if (!u) return '#';
+      try {
+        const url = new URL(u, window.location.origin);
+        return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '#';
+      } catch { return '#'; }
+    }
+
+    function fmtLongDate(v) {
+      if (!v) return '';
+      const d = new Date(`${v}T00:00:00`);
+      return Number.isNaN(d.getTime())
+        ? String(v)
+        : d.toLocaleDateString(INTL_LOCALE, { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function dateFromLocation() {
+      const q = new URLSearchParams(window.location.search).get('date');
+      if (q) return q;
+      const m = window.location.pathname.match(/\/playbook\/(\d{4}-\d{2}-\d{2})/);
+      return m ? m[1] : null;
+    }
+
+    const isLocal = () => /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+
+    function introParagraphs(intro) {
+      if (Array.isArray(intro)) return intro.map((p) => String(p).trim()).filter(Boolean);
+      return String(intro || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+    }
+
+    // Cards name their area with the playbook skill's English area hints.
+    const AREA_LABELS = {
+      'memory': t('playbook.area.memory'),
+      'tool use': t('playbook.area.toolUse'),
+      'orchestration': t('playbook.area.orchestration'),
+      'evals': t('playbook.area.evals'),
+      'reliability': t('playbook.area.reliability'),
+      'cost & latency': t('playbook.area.cost'),
+      'safety': t('playbook.area.safety'),
+      'retrieval': t('playbook.area.retrieval'),
+    };
+    function areaLabel(area) {
+      const a = String(area || '').trim();
+      return AREA_LABELS[a.toLowerCase()] || a;
+    }
+
+    const EFFORT_LABELS = { low: t('playbook.effortLow'), medium: t('playbook.effortMedium'), high: t('playbook.effortHigh') };
+
+    // Effort as an honest 3-segment meter (low=1, medium=2, high=3), not a
+    // colored hype pill. Empty effort renders nothing.
+    function effortMeter(effort) {
+      const e = String(effort || '').toLowerCase();
+      const rank = { low: 1, medium: 2, high: 3 }[e];
+      if (!rank) return '';
+      const label = t('playbook.effortLevel', { level: EFFORT_LABELS[e] });
+      const segs = [1, 2, 3].map((n) => `<span class="pb-eff-seg${n <= rank ? ' on' : ''}"></span>`).join('');
+      return `<span class="pb-effort" title="${esc(label)}"><span>${esc(t('playbook.effort'))}</span>` +
+        `<span class="pb-eff-bar" role="img" aria-label="${esc(label)}">${segs}</span></span>`;
+    }
+
+    function renderRecord(c) {
+      const href = safeUrl(c.source_url || c.topic_url || c.url);
+      const sourceLabel = c.source || (href !== '#' ? t('playbook.sourceFallback') : '');
+      return `
+        <article class="pb-record">
+          <div class="pb-rail">
+            ${c.area ? `<span class="pb-area">${esc(areaLabel(c.area))}</span>` : ''}
+            ${effortMeter(c.effort)}
+          </div>
+          <div class="pb-body">
+            <h2 class="pb-title">${esc(c.title || t('playbook.untitled'))}</h2>
+            ${c.problem ? `<div class="pb-signal"><span class="pb-label">${esc(t('playbook.signal'))}</span><p>${esc(c.problem)}</p></div>` : ''}
+            ${c.apply ? `<div class="pb-apply"><span class="pb-label">${esc(t('playbook.apply'))}</span><p>${esc(c.apply)}</p></div>` : ''}
+            ${c.result ? `<div class="pb-expected"><span class="pb-label">→ ${esc(t('playbook.expected'))}</span><p>${esc(c.result)}</p></div>` : ''}
+            ${href !== '#' ? `<p class="pb-source"><span>${esc(t('playbook.source'))}</span><a href="${href}" target="_blank" rel="noopener" data-track="playbook-link">${esc(sourceLabel)} →</a></p>` : ''}
+          </div>
+        </article>`;
+    }
+
+    function renderCovers(cards) {
+      const areas = [];
+      for (const c of cards) {
+        const a = areaLabel(c.area);
+        if (a && !areas.includes(a)) areas.push(a);
+      }
+      if (!areas.length) return '';
+      return `<p class="pb-covers"><b>${esc(t('playbook.covers'))}</b>${
+        areas.map(esc).join('<span class="sep">·</span>')
+      }</p>`;
+    }
+
+    const LAB_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
+    const SKILL_LAB_FEATURE_THRESHOLD = 0.35;
+    const LAB_CONDITION_LABELS = {
+      'no-skill': t('playbook.lab.noSkill'),
+      'minimal-instructions': t('playbook.lab.minimal'),
+      'full-skill': t('playbook.lab.fullSkill'),
+    };
+    const labFeatureViews = new Set();
+
+    function skillLabMeetsVisibility(entries, threshold) {
+      return entries.some((entry) =>
+        entry.isIntersecting && entry.intersectionRatio >= threshold);
+    }
+
+    function captureSkillLab(event, lab, placement) {
+      try {
+        window.aiFeedPostHog?.capture?.(event, {
+          lab_id: String(lab?.id || '').slice(0, 80) || null,
+          pilot_edition: Number.isInteger(lab?.pilot_edition) ? lab.pilot_edition : null,
+          placement,
+        });
+      } catch {}
+    }
+
+    function observeSkillLabFeature(slot, lab) {
+      const key = String(lab.id || '');
+      if (!key || labFeatureViews.has(key)) return;
+      const capture = () => {
+        if (labFeatureViews.has(key)) return;
+        labFeatureViews.add(key);
+        captureSkillLab('skill_lab_feature_view', lab, 'playbook_home');
+      };
+      if (!('IntersectionObserver' in window)) {
+        capture();
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        if (!skillLabMeetsVisibility(entries, SKILL_LAB_FEATURE_THRESHOLD)) return;
+        observer.disconnect();
+        capture();
+      }, { threshold: SKILL_LAB_FEATURE_THRESHOLD });
+      observer.observe(slot);
+    }
+
+    function labConditionHtml(condition, state) {
+      const id = String(condition?.id || '');
+      const label = LAB_CONDITION_LABELS[id] || condition?.label || t('playbook.lab.condition');
+      const runs = Array.isArray(condition?.runs) ? condition.runs : [];
+      const passed = runs.filter((run) => run?.success === true).length;
+      const outcome = state === 'published'
+        ? t('playbook.lab.passed', { passed, total: runs.length })
+        : t('playbook.lab.protocolCondition');
+      const note = state === 'published' ? condition?.finding : condition?.setup;
+      return `<div class="pb-lab-condition"><b>${esc(label)}</b>` +
+        `<strong>${esc(outcome)}</strong><span>${esc(note || '')}</span></div>`;
+    }
+
+    function renderSkillLabFeature(lab) {
+      const slot = document.getElementById('skillLabFeature');
+      if (!slot) return;
+      const slug = String(lab?.slug || '');
+      const edition = Number(lab?.pilot_edition);
+      const state = String(lab?.state || '');
+      const conditions = Array.isArray(lab?.method?.conditions) ? lab.method.conditions : [];
+      if (!LAB_SLUG_RE.test(slug) || !Number.isInteger(edition)
+          || !['protocol', 'published'].includes(state) || conditions.length !== 3) {
+        slot.hidden = true;
+        slot.replaceChildren();
+        return;
+      }
+      const detailHref = `/playbook/lab/${encodeURIComponent(slug)}?ref=playbook_home`;
+      const subscribeHref = `${localHref('/subscribe')}?ref=skill_lab&lab_id=${encodeURIComponent(String(lab.id || ''))}`;
+      const status = state === 'published' ? t('playbook.lab.verdict') : t('playbook.lab.noResults');
+      const lead = state === 'published' ? lab.verdict : lab.summary;
+      slot.innerHTML = `<article class="pb-lab" aria-labelledby="skillLabTitle">
+        <p class="pb-lab-kicker">${esc(t('playbook.lab.kicker', { edition, size: Number(lab.pilot_size) || 3 }))}</p>
+        <h2 id="skillLabTitle">${esc(lab.title || t('playbook.lab.name'))}</h2>
+        <p class="pb-lab-question">${esc(lab.question || '')}</p>
+        <span class="pb-lab-status">${esc(status)}</span>
+        <p class="pb-lab-lead">${esc(lead || '')}</p>
+        <div class="pb-lab-conditions">${conditions.map((condition) => labConditionHtml(condition, state)).join('')}</div>
+        <div class="pb-lab-actions">
+          <a href="${detailHref}" data-skill-lab-open="${esc(String(lab.id || ''))}" data-skill-lab-edition="${edition}">${esc(state === 'published' ? t('playbook.lab.inspect') : t('playbook.lab.protocol'))}</a>
+          <a href="${esc(subscribeHref)}" data-subscribe-channel="email" data-subscribe-placement="skill_lab_teaser">${esc(t('playbook.lab.next'))}</a>
+        </div>
+      </article>`;
+      slot.hidden = false;
+      observeSkillLabFeature(slot, lab);
+    }
+
+    async function loadSkillLabFeature() {
+      const slot = document.getElementById('skillLabFeature');
+      if (!slot) return;
+      slot.hidden = true;
+      slot.replaceChildren();
+      try {
+        let response = await fetch('/api/playbook?lab=latest', { headers: { accept: 'application/json' } });
+        if (response.status === 404 && isLocal()) {
+          response = await fetch('/data/playbook/lab/latest.json', { cache: 'no-store' });
+        }
+        if (!response.ok) return;
+        renderSkillLabFeature(await response.json());
+      } catch {
+        slot.hidden = true;
+        slot.replaceChildren();
+      }
+    }
+
+    function renderEdition(edition) {
+      document.title = `${edition.title || t('playbook.title')} | LLM Digest`;
+      document.getElementById('jsonLink').href = apiUrl(`date=${encodeURIComponent(edition.date)}`);
+      const cards = Array.isArray(edition.cards) ? edition.cards : [];
+      const n = cards.length;
+      const date = edition.date || '';
+      document.getElementById('meta').textContent = n === 1
+        ? t('playbook.metaOne', { date, count: n })
+        : t('playbook.metaMany', { date, count: n });
+
+      const headline = n === 0 ? t('playbook.headlineEmpty')
+        : n === 1 ? t('playbook.headlineOne', { count: n }) : t('playbook.headlineMany', { count: n });
+      const intro = introParagraphs(edition.intro);
+      const strong = (text) => `<strong>${esc(text)}</strong>`;
+
+      document.getElementById('edition').innerHTML = `
+        <section class="pb-hero">
+          <p class="pb-kicker">${esc(t('playbook.kicker', { date: fmtLongDate(edition.date) }))}</p>
+          <h2 class="pb-headline">${esc(headline)}</h2>
+          <p class="pb-thesis">${tHtml('playbook.thesis', {
+            signal: strong(t('playbook.thesisSignal')),
+            apply: strong(t('playbook.thesisApply')),
+            result: strong(t('playbook.thesisResult')),
+          })}</p>
+          ${intro.length ? `<div class="pb-intro">${intro.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+          ${renderCovers(cards)}
+        </section>
+        <section id="skillLabFeature" class="pb-lab-slot" hidden></section>
+        ${n
+          ? `<div class="pb-list">${cards.map(renderRecord).join('')}</div>
+             <p class="pb-end">${esc(n === 1 ? t('playbook.endOne', { count: n }) : t('playbook.endMany', { count: n }))}</p>`
+          : `<div class="state">${esc(t('playbook.emptyEdition'))}</div>`}`;
+    }
+
+    async function loadArchive(currentDate) {
+      const sel = document.getElementById('archive');
+      try {
+        let res = await fetch(apiUrl('list=1'));
+        if (res.status === 404 && isLocal()) {
+          res = await fetch(`${DATA_DIR}/index.json`, { cache: 'no-store' });
+        }
+        if (!res.ok) throw new Error('list_http_' + res.status);
+        const payload = await res.json();
+        const editions = Array.isArray(payload) ? payload : (payload.editions || []);
+        if (!editions.length) { sel.innerHTML = '<option>-</option>'; return; }
+        sel.innerHTML = editions.map((d) =>
+          `<option value="${esc(d.date)}" ${d.date === currentDate ? 'selected' : ''}>${esc(d.date)}</option>`).join('');
+        const index = editions.findIndex((d) => d.date === currentDate);
+        const configureDirection = (id, item, label) => {
+          const link = document.getElementById(id);
+          if (!item) {
+            link.hidden = true;
+            link.removeAttribute('href');
+            return;
+          }
+          link.hidden = false;
+          link.href = `?date=${encodeURIComponent(item.date)}`;
+          link.setAttribute('aria-label', `${label}, ${item.date}`);
+        };
+        configureDirection('archivePrev', index >= 0 ? editions[index + 1] : null, t('playbook.prev'));
+        configureDirection('archiveNext', index > 0 ? editions[index - 1] : null, t('playbook.next'));
+        sel.addEventListener('change', () => {
+          window.location.search = `?date=${encodeURIComponent(sel.value)}`;
+        });
+      } catch {
+        sel.innerHTML = '<option>-</option>';
+      }
+    }
+
+    async function run() {
+      const date = dateFromLocation();
+      try {
+        let res = await fetch(apiUrl(date ? `date=${encodeURIComponent(date)}` : ''));
+        if (res.status === 404 && isLocal()) {
+          res = await fetch(
+            date ? `${DATA_DIR}/${encodeURIComponent(date)}.json` : `${DATA_DIR}/latest.json`,
+            { cache: 'no-store' }
+          );
+        }
+        if (res.status === 404) {
+          document.getElementById('meta').textContent = t('playbook.noEditionMeta');
+          document.getElementById('edition').innerHTML =
+            `<div class="state">${esc(t('playbook.noEdition'))}</div>`;
+          return;
+        }
+        if (!res.ok) throw new Error('playbook_http_' + res.status);
+        const edition = await res.json();
+        renderEdition(edition);
+        document.documentElement.dataset.editorialOpened = `/playbook/${edition.date}`;
+        document.dispatchEvent(new CustomEvent('editorial:opened', { detail: { href: `/playbook/${edition.date}` } }));
+        if (!date) loadSkillLabFeature();
+        loadArchive(edition.date);
+      } catch (err) {
+        console.error(err);
+        document.getElementById('meta').textContent = t('playbook.unavailableMeta');
+        document.getElementById('edition').innerHTML =
+          `<div class="state">${esc(t('playbook.unavailable'))}</div>`;
+      }
+    }
+
+    initThemeToggle();
+    run();
+  </script>
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    const isLocalPreview = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+    if (!isLocalPreview && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+  <!-- "New updates" nav indicators, shared logic in /nav-updates.js; see
+       docs/product-specs/nav-update-indicators.md. -->
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
+</body>
+</html>

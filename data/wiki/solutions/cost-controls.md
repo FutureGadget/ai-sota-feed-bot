@@ -6,7 +6,7 @@ status: active
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-11-28
+updated: 2026-12-03
 themes:
   - key: vendor-spend-controls
     title: Vendor consoles add analytics, entitlements, and spend caps
@@ -43,8 +43,9 @@ the execution path.**
   a managed agent.
 - **Hard caps** are moving inside the agent. Budgets are checked before each
   model call, shared across processes through a common ledger, and extended
-  to what an agent spends on paid APIs. The argument now is for caps that are
-  on by default.
+  to paid APIs and the paid backends an agent picks. Parallel workers need an
+  atomic reservation, not a balance check. The argument now is for caps that
+  are on by default.
 - **Caching** of the stable prompt prefix is becoming a framework default.
   Pre-filtering, so only events that need judgment reach an agent, cuts calls
   at the entry point.

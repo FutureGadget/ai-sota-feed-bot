@@ -10,6 +10,7 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="What happened in AI — Oct 17–23, 2026" />
@@ -28,10 +29,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261119-readable" />
-  <script defer src="/posthog-client.js?v=20261128-recap-links"></script>
-  <script defer src="/site-chrome.js?v=20261119-readable"></script>
-  <script defer src="/subscribe-inline.js?v=20261119-readable"></script>
+  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-card" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/site-chrome.js?v=20261204-push-card"></script>
+  <script defer src="/subscribe-inline.js?v=20261204-push-card"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -275,8 +276,8 @@
     /* Sticky Category/View Mode Navigation Bar */
     .toc {
       position: sticky;
-      top: 0;
-      z-index: 100;
+      top: var(--site-bar-offset, 0px);
+      z-index: 80;
       background: var(--bg-glass, rgba(245, 247, 250, 0.9));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -495,7 +496,7 @@
         <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
       </div>
 
-<div class="site-context" aria-label="Choose week"><a href="/weekly/2026-W42" aria-label="Previous week: 2026-W42 · What happened in AI — Oct 10–16, 2026">‹</a><label class="archive muted"><span>Week</span><select id="archive" aria-label="Choose week"><option value="/weekly/2026-W48">2026-W48 · What happened in AI — Nov 21–27, 2026</option><option value="/weekly/2026-W47">2026-W47 · What happened in AI — Nov 14–20, 2026</option><option value="/weekly/2026-W46">2026-W46 · What happened in AI — Nov 7–13, 2026</option><option value="/weekly/2026-W45">2026-W45 · What happened in AI — Oct 31–Nov 6, 2026</option><option value="/weekly/2026-W44">2026-W44 · What happened in AI — Oct 24–30, 2026</option><option value="/weekly/2026-W43" selected>2026-W43 · What happened in AI — Oct 17–23, 2026</option><option value="/weekly/2026-W42">2026-W42 · What happened in AI — Oct 10–16, 2026</option><option value="/weekly/2026-W41">2026-W41 · What happened in AI — Oct 3–9, 2026</option><option value="/weekly/2026-W40">2026-W40 · What happened in AI — Sep 26 – Oct 2, 2026</option><option value="/weekly/2026-W39">2026-W39 · What happened in AI — Sep 19–25, 2026</option><option value="/weekly/2026-W38">2026-W38 · What happened in AI — Sep 12–18, 2026</option><option value="/weekly/2026-W37">2026-W37 · What happened in AI — Sep 5–11, 2026</option><option value="/weekly/2026-W36">2026-W36 · What happened in AI — Aug 29 – Sep 4, 2026</option><option value="/weekly/2026-W35">2026-W35 · What happened in AI — Aug 22–28, 2026</option><option value="/weekly/2026-W34">2026-W34 · What happened in AI — Aug 15–21, 2026</option><option value="/weekly/2026-W33">2026-W33 · What happened in AI — Aug 8–14, 2026</option><option value="/weekly/2026-W32">2026-W32 · What happened in AI — Aug 1–7, 2026</option><option value="/weekly/2026-W31">2026-W31 · What happened in AI — Jul 25–31, 2026</option><option value="/weekly/2026-W30">2026-W30 · What happened in AI — Jul 18-24, 2026</option><option value="/weekly/2026-W29">2026-W29 · What happened in AI — Jul 11–17, 2026</option><option value="/weekly/2026-W28">2026-W28 · What happened in AI — Jul 4–10, 2026</option><option value="/weekly/2026-W27">2026-W27 · What happened in AI — Jun 27 – Jul 3, 2026</option><option value="/weekly/2026-W26">2026-W26 · What happened in AI — Jun 21–27, 2026</option><option value="/weekly/2026-W25">2026-W25 · What happened in AI — Jun 15–21, 2026</option><option value="/weekly/2026-W24">2026-W24 · What happened in AI — Jun 7–13, 2026</option><option value="/weekly/2026-W23">2026-W23 · What happened in AI — Jun 1–7, 2026</option></select></label><a href="/weekly/2026-W44" aria-label="Next week: 2026-W44 · What happened in AI — Oct 24–30, 2026">›</a></div>
+<div class="site-context" aria-label="Choose week"><a href="/weekly/2026-W42" aria-label="Previous week: 2026-W42 · What happened in AI — Oct 10–16, 2026">‹</a><label class="archive muted"><span>Week</span><select id="archive" aria-label="Choose week"><option value="/weekly/2026-W49">2026-W49 · What happened in AI — Nov 28–Dec 4, 2026</option><option value="/weekly/2026-W48">2026-W48 · What happened in AI — Nov 21–27, 2026</option><option value="/weekly/2026-W47">2026-W47 · What happened in AI — Nov 14–20, 2026</option><option value="/weekly/2026-W46">2026-W46 · What happened in AI — Nov 7–13, 2026</option><option value="/weekly/2026-W45">2026-W45 · What happened in AI — Oct 31–Nov 6, 2026</option><option value="/weekly/2026-W44">2026-W44 · What happened in AI — Oct 24–30, 2026</option><option value="/weekly/2026-W43" selected>2026-W43 · What happened in AI — Oct 17–23, 2026</option><option value="/weekly/2026-W42">2026-W42 · What happened in AI — Oct 10–16, 2026</option><option value="/weekly/2026-W41">2026-W41 · What happened in AI — Oct 3–9, 2026</option><option value="/weekly/2026-W40">2026-W40 · What happened in AI — Sep 26 – Oct 2, 2026</option><option value="/weekly/2026-W39">2026-W39 · What happened in AI — Sep 19–25, 2026</option><option value="/weekly/2026-W38">2026-W38 · What happened in AI — Sep 12–18, 2026</option><option value="/weekly/2026-W37">2026-W37 · What happened in AI — Sep 5–11, 2026</option><option value="/weekly/2026-W36">2026-W36 · What happened in AI — Aug 29 – Sep 4, 2026</option><option value="/weekly/2026-W35">2026-W35 · What happened in AI — Aug 22–28, 2026</option><option value="/weekly/2026-W34">2026-W34 · What happened in AI — Aug 15–21, 2026</option><option value="/weekly/2026-W33">2026-W33 · What happened in AI — Aug 8–14, 2026</option><option value="/weekly/2026-W32">2026-W32 · What happened in AI — Aug 1–7, 2026</option><option value="/weekly/2026-W31">2026-W31 · What happened in AI — Jul 25–31, 2026</option><option value="/weekly/2026-W30">2026-W30 · What happened in AI — Jul 18-24, 2026</option><option value="/weekly/2026-W29">2026-W29 · What happened in AI — Jul 11–17, 2026</option><option value="/weekly/2026-W28">2026-W28 · What happened in AI — Jul 4–10, 2026</option><option value="/weekly/2026-W27">2026-W27 · What happened in AI — Jun 27 – Jul 3, 2026</option><option value="/weekly/2026-W26">2026-W26 · What happened in AI — Jun 21–27, 2026</option><option value="/weekly/2026-W25">2026-W25 · What happened in AI — Jun 15–21, 2026</option><option value="/weekly/2026-W24">2026-W24 · What happened in AI — Jun 7–13, 2026</option><option value="/weekly/2026-W23">2026-W23 · What happened in AI — Jun 1–7, 2026</option></select></label><a href="/weekly/2026-W44" aria-label="Next week: 2026-W44 · What happened in AI — Oct 24–30, 2026">›</a></div>
     </header>
 
     <section id="recap">

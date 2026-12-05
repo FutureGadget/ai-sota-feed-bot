@@ -17,20 +17,16 @@
   font-style: normal;
   font-display: swap;
 }
-/* Korean breaks between words (eojeol), not between syllables: without this
-   a headline, a label or a link can split a word across lines. */
-html[lang="ko"] body {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-html[lang="ko"] :is(h1, h2, h3, h4, p, li, .recap-title) {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-/* Hangul reads best with near-zero tracking and taller lines than Latin
-   display type; pages tune headings with negative tracking for Geist. */
-html[lang="ko"] :is(h1, h2, h3, h4) {
-  letter-spacing: -0.01em;
+/* Numbers inside data labels on Korean and Chinese pages: tabular Geist Mono
+   for digits and numeric punctuation only, so Hangul, Han, Latin words and
+   the spaces between them fall through to the profile's sans face. */
+@font-face {
+  font-family: "Geist Digits";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0024-0025, U+002B-003A;
 }
 /* Fallback faces sized to Geist's metrics (computed from the vendored TTFs
    against Arial/Liberation Sans and Courier New/Liberation Mono), so text
@@ -58,7 +54,12 @@ html[data-theme="light"] {
   --bg: #ffffff;
   --card: #f7f7f8;
   --border: #e4e4e7;
+  /* Inline "·" separators: quieter than --muted text, but visible, unlike a
+     --border hairline colour. */
+  --separator: #9a9aa3;
   --accent: #d0262d;
+  /* Text on an accent fill. */
+  --on-accent: #ffffff;
   --muted: #62626b;
   --fg: #18181b;
   --signal: #18794e;
@@ -85,13 +86,110 @@ html[data-theme="light"] {
   /* Shadcn-style tokens (Oat dialogs and inputs, Basecoat via ui/site.css). */
   --background: #ffffff;
   --foreground: #18181b;
-  --font-display: "Geist", "Geist Fallback", "Inter", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Geist", "Geist Fallback", "Inter", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Geist", "Geist Fallback", "Inter", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", monospace;
   /* Precision chrome: hairlines one step darker than --border, 8px controls. */
   --line-strong: #c9c9cf;
   --radius-control: 8px;
+}
+
+/* Script profiles (docs/FRONTEND.md, "Script profiles"): one set of type
+   tokens per writing system, chosen by the nearest lang attribute, so a
+   language name in the menu renders in its own script's face. The default
+   profile (English, Russian) names no CJK family, so the OS picks a CJK face
+   by the element's own lang. Pages consume the numeric tokens through calc() and
+   max(), and each is the identity on the default profile, so Latin tracking
+   and leading never move.
+     --tight          multiplier on negative letter-spacing
+     --lead           added to unitless body line-heights
+     --lead-floor     minimum line-height for display type
+     --display-scale  multiplier on display font sizes */
+:root,
+[lang] {
+  --font-sans: "Geist", "Geist Fallback", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  /* Data and label type: ranks, scores, prices, dates, kickers. */
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Code stays real Geist Mono in every profile. */
+  --font-code: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --tight: 1;
+  --lead: 0;
+  --lead-floor: 0;
+  --display-scale: 1;
+}
+
+[lang]:lang(ru) {
+  --display-scale: 0.94;
+}
+
+[lang]:lang(ko) {
+  --font-sans: "Geist", "Geist Fallback", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "Geist Digits", var(--font-sans);
+  --tight: 0.3;
+  --lead: 0.2;
+  --lead-floor: 1.25;
+  --display-scale: 0.86;
+}
+
+[lang]:lang(zh) {
+  --font-sans: "Geist", "Geist Fallback", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: "Geist Digits", var(--font-sans);
+  --tight: 0;
+  --lead: 0.2;
+  --lead-floor: 1.25;
+  --display-scale: 0.8;
+}
+
+/* A CJK headline on a phone stays under about 34px: Hangul and Han carry more
+   ink per glyph than Latin at the same size. */
+@media (max-width: 640px) {
+  /* Russian words run long: a recap title at the Latin size takes five lines. */
+  [lang]:lang(ru) {
+    --display-scale: 0.82;
+  }
+  [lang]:lang(ko) {
+    --display-scale: 0.69;
+  }
+  [lang]:lang(zh) {
+    --display-scale: 0.69;
+  }
+}
+
+html {
+  line-height: calc(1.5 + var(--lead, 0));
+}
+
+/* Korean breaks between words (eojeol), not between syllables: without this
+   a headline, a label or a link can split a word across lines. Chinese has
+   no spaces, so it keeps normal breaking; both follow strict CJK line rules. */
+html:lang(ko) body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html:lang(ko) :is(h1, h2, h3, h4, p, li, .recap-title) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html:lang(ko) body,
+html:lang(zh) body {
+  line-break: strict;
+}
+/* Chinese headlines break only at the <wbr> word boundaries site-chrome.js
+   inserts. */
+.cjk-words {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* A long Russian word wraps instead of overflowing a phone. No automatic
+   hyphenation: it splits product names ("Deep-Seek"). */
+html:lang(ru) :is(h1, h2, h3, h4) {
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
 }
 
 html[data-theme="dark"] {
@@ -99,7 +197,10 @@ html[data-theme="dark"] {
   --bg: #0d0e10;
   --card: #16171a;
   --border: #26282c;
+  --separator: #5f6168;
   --accent: #ff6369;
+  /* The dark accent is light: white on it measures 2.9:1, so ink. */
+  --on-accent: #0d0e10;
   --muted: #9898a2;
   --fg: #ededef;
   --signal: #4cc38a;
@@ -138,11 +239,11 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: calc(-0.025em * var(--tight, 1));
 }
 
 code, kbd, samp, pre {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
 }
 
 .site-chrome {
@@ -169,7 +270,8 @@ code, kbd, samp, pre {
   right: 0;
   z-index: 90;
   gap: 0.5rem;
-  padding: calc(0.45rem + env(safe-area-inset-top, 0px)) clamp(1rem, 4vw, 2rem) 0.55rem;
+  padding: calc(0.45rem + env(safe-area-inset-top, 0px)) var(--site-bar-inset-right, clamp(1rem, 4vw, 2rem))
+    0.55rem var(--site-bar-inset-left, clamp(1rem, 4vw, 2rem));
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -194,7 +296,7 @@ code, kbd, samp, pre {
   font-family: var(--font-display);
   font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: calc(-0.02em * var(--tight, 1));
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -216,6 +318,7 @@ code, kbd, samp, pre {
 
 .site-bar-actions > button,
 .site-bar-actions > a,
+.site-bar-actions > .site-language-menu > summary,
 .site-actions-fallback > button,
 .site-actions-fallback > a {
   display: inline-flex;
@@ -229,7 +332,7 @@ code, kbd, samp, pre {
   background: transparent;
   color: var(--fg);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: .75rem;
   letter-spacing: 0.02em;
   line-height: 1;
   text-decoration: none;
@@ -238,6 +341,8 @@ code, kbd, samp, pre {
 
 .site-bar-actions > button:hover,
 .site-bar-actions > a:hover,
+.site-bar-actions > .site-language-menu > summary:hover,
+.site-bar-actions > .site-language-menu[open] > summary,
 .site-actions-fallback > button:hover,
 .site-actions-fallback > a:hover {
   border-color: var(--accent);
@@ -269,52 +374,32 @@ code, kbd, samp, pre {
   letter-spacing: 0;
 }
 
-.site-bar-actions > .site-bar-language-action {
-  gap: 0.3rem;
-  font-weight: 700;
-}
-
-/* The language menu (site-chrome.js): a closed summary that looks like the
-   other bar buttons, and a list of every language below it. */
+/* The language menu (site-chrome.js): a closed summary that is one more bar
+   button, and a list of every language below it. The UI library's boxed
+   <details> defaults (border, clipping, chevron row, inset content) are
+   undone here so the menu matches its sibling buttons. */
 .site-language-menu {
   position: relative;
-  /* Chrome's default styles for <details> clip its content box. */
+  border: 0;
+  border-radius: 0;
   overflow: visible;
 }
 
-.site-language-menu > summary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-height: 44px;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  color: var(--fg);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1;
+.site-bar-actions > .site-language-menu > summary {
+  gap: 0.3rem;
   list-style: none;
-  cursor: pointer;
+  user-select: none;
 }
 
 .site-language-menu > summary::-webkit-details-marker {
   display: none;
 }
 
-.site-language-menu > summary:hover,
-.site-language-menu[open] > summary {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 .site-language-list {
   position: absolute;
   top: calc(100% + 0.35rem);
   right: 0;
+  margin: 0;
   z-index: 60;
   display: grid;
   min-width: 11rem;
@@ -341,9 +426,9 @@ code, kbd, samp, pre {
   border-radius: calc(var(--radius-control) - 2px);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: .9375rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: calc(1.2 + var(--lead, 0));
   text-decoration: none;
   white-space: nowrap;
 }
@@ -419,7 +504,7 @@ code, kbd, samp, pre {
   border-radius: 4px;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent);
-  font-size: 0.58rem;
+  font-size: .75rem;
   font-weight: 700;
   line-height: 1;
 }
@@ -432,9 +517,9 @@ code, kbd, samp, pre {
   margin: 0;
   color: var(--fg);
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 5.8vw, 2.35rem);
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-size: calc(clamp(1.7rem, 5.8vw, 2.35rem) * var(--display-scale, 1));
+  letter-spacing: calc(-0.035em * var(--tight, 1));
+  line-height: max(1, var(--lead-floor, 0));
 }
 
 .site-page-heading > p,
@@ -480,8 +565,8 @@ code, kbd, samp, pre {
   background: transparent;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.25;
+  font-size: .75rem;
+  line-height: calc(1.25 + var(--lead, 0));
   text-decoration: none;
   white-space: normal;
 }
@@ -566,7 +651,7 @@ code, kbd, samp, pre {
   border: 1px solid var(--border);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: .8125rem;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -581,7 +666,7 @@ code, kbd, samp, pre {
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--fg);
-  font-size: 0.72rem;
+  font-size: .75rem;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -641,7 +726,7 @@ code, kbd, samp, pre {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.45rem;
-  letter-spacing: -0.025em;
+  letter-spacing: calc(-0.025em * var(--tight, 1));
 }
 
 .site-dialog-close {
@@ -676,7 +761,7 @@ code, kbd, samp, pre {
   margin: 0 0 0.35rem;
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: .8125rem;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -689,6 +774,7 @@ code, kbd, samp, pre {
 
 .site-desk-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
 }
 
@@ -707,7 +793,7 @@ code, kbd, samp, pre {
   border-bottom: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: transparent;
-  font-size: 0.76rem;
+  font-size: .8125rem;
 }
 
 .site-dialog .site-actions-fallback > button {
@@ -723,8 +809,8 @@ code, kbd, samp, pre {
 .site-nav-desc {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
-  line-height: 1.3;
+  font-size: .8125rem;
+  line-height: calc(1.3 + var(--lead, 0));
 }
 
 .site-dialog .site-nav-fallback a[aria-current="page"] {
@@ -748,13 +834,16 @@ code, kbd, samp, pre {
 .site-brand {
   gap: 0.55rem;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: calc(-0.015em * var(--tight, 1));
 }
 
-/* The 📰 span becomes the Precision mark: a red tile with three ruled lines. */
-.site-brand > span[aria-hidden="true"] {
+/* The Precision mark: a red tile with three ruled lines. Translated pages
+   whose source changed are not re-rendered until re-translated and still
+   carry the older emoji span, so that span is drawn as the mark too. */
+.site-brand > .site-brand-mark,
+.site-brand > span[aria-hidden="true"]:first-child {
   display: inline-block;
   flex: none;
   width: 20px;
@@ -772,6 +861,7 @@ code, kbd, samp, pre {
 
 .site-bar-actions > button,
 .site-bar-actions > a,
+.site-bar-actions > .site-language-menu > summary,
 .site-actions-fallback > button,
 .site-actions-fallback > a,
 .site-context > a,
@@ -781,14 +871,16 @@ code, kbd, samp, pre {
 .site-dialog-close {
   border-radius: var(--radius-control);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: .875rem;
   font-weight: 500;
-  letter-spacing: -0.005em;
+  letter-spacing: calc(-0.005em * var(--tight, 1));
   text-transform: none;
 }
 
 .site-bar-actions > button:hover,
 .site-bar-actions > a:hover,
+.site-bar-actions > .site-language-menu > summary:hover,
+.site-bar-actions > .site-language-menu[open] > summary,
 .site-actions-fallback > button:hover,
 .site-actions-fallback > a:hover,
 .site-context > a:hover,
@@ -815,8 +907,8 @@ code, kbd, samp, pre {
 .site-page-heading h1 {
   font-family: var(--font-display);
   font-weight: 650;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+  letter-spacing: calc(-0.045em * var(--tight, 1));
+  line-height: calc(1.02 + var(--lead, 0));
 }
 
 .site-nav-fallback,
@@ -834,7 +926,7 @@ code, kbd, samp, pre {
   border-right: 0;
   border-radius: 6px;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: .875rem;
   color: var(--muted);
 }
 
@@ -853,14 +945,14 @@ code, kbd, samp, pre {
 }
 
 .site-context .archive {
-  font-size: 0.75rem;
+  font-size: .8125rem;
   letter-spacing: 0;
 }
 
 .site-context .archive select {
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: .875rem;
 }
 
 .site-dialog {
@@ -871,12 +963,12 @@ code, kbd, samp, pre {
 .site-dialog-head h2 {
   font-weight: 650;
   font-size: 1.25rem;
-  letter-spacing: -0.03em;
+  letter-spacing: calc(-0.03em * var(--tight, 1));
 }
 
 .site-nav-group-label {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: .8125rem;
   font-weight: 550;
   letter-spacing: 0;
   text-transform: none;
@@ -888,7 +980,7 @@ code, kbd, samp, pre {
 .site-dialog .site-actions-fallback > button {
   border-radius: var(--radius-control);
   border-bottom: 0;
-  font-size: 0.9rem;
+  font-size: .9375rem;
 }
 
 .site-dialog .site-nav-fallback a:hover,
@@ -909,7 +1001,8 @@ code, kbd, samp, pre {
 /* Pointer devices get compact 36px controls; touch keeps 44px targets. */
 @media (pointer: fine) and (min-width: 641px) {
   .site-bar-actions > button,
-  .site-bar-actions > a {
+  .site-bar-actions > a,
+  .site-bar-actions > .site-language-menu > summary {
     min-height: 36px;
     padding: 0.4rem 0.8rem;
   }
@@ -927,43 +1020,43 @@ code, kbd, samp, pre {
 }
 
 @media (max-width: 640px) {
-  /* Brand + actions share one line on most phones; below 480px the extra
-     language action gets its own controls row so the brand remains visible. */
+  /* One row in every language. The actions never shrink; the brand takes
+     what is left. Its name wraps onto a second line, which the fixed height
+     clips, when it does not fit whole, so the name is shown complete or not
+     at all and the mark (with the link's aria-label) stays. */
   .site-bar {
+    flex-wrap: nowrap;
     margin-left: 0;
     margin-right: 0;
-    flex-wrap: nowrap;
     gap: 0.5rem;
   }
 
   .site-brand {
-    font-size: 1rem;
-    flex-shrink: 1;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    min-width: 44px;
+    height: 44px;
     overflow: hidden;
+    font-size: 1rem;
   }
 
-  .site-brand > span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .site-brand > * {
+    margin-block: 12px;
   }
 
   .site-bar-actions {
-    gap: 0.35rem;
+    flex: none;
     flex-wrap: nowrap;
-    flex-shrink: 0;
-    justify-content: flex-end;
+    gap: 0.35rem;
   }
 
   .site-bar-actions > button,
-  .site-bar-actions > a {
+  .site-bar-actions > a,
+  .site-bar-actions > .site-language-menu > summary {
     padding-right: 0.6rem;
     padding-left: 0.6rem;
-    font-size: 0.8rem;
-  }
-
-  .site-bar-actions > .site-subscribe-action {
-    padding-right: 0.6rem;
-    padding-left: 0.6rem;
+    font-size: .8125rem;
   }
 
   .site-desk-full {
@@ -979,7 +1072,7 @@ code, kbd, samp, pre {
   }
 
   .site-page-heading h1 {
-    font-size: 1.8rem;
+    font-size: calc(1.8rem * var(--display-scale, 1));
   }
 
   .site-nav-fallback,
@@ -1013,115 +1106,53 @@ code, kbd, samp, pre {
   .site-context .archive select {
     border-left: 0;
     padding-left: 0.65rem;
-    font-size: 0.68rem;
+    font-size: .75rem;
   }
 }
 
 @media (max-width: 480px) {
-  .site-bar {
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .site-bar.site-bar-fixed {
-    flex-wrap: nowrap;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .site-bar.site-bar-fixed > .site-brand {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-  }
-
-  .site-bar.site-bar-fixed > .site-brand > span:last-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .site-bar.site-bar-fixed > .site-bar-actions {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    width: auto;
-    max-width: calc(100% - 2rem);
-    justify-content: flex-end;
-  }
-
-  .site-brand {
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .site-brand > span:last-child {
-    overflow: visible;
-    text-overflow: clip;
-  }
-
   .site-bar-actions {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 0.3rem;
+    gap: 0.25rem;
   }
 
   .site-bar-actions > button,
-  .site-bar-actions > a {
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
+  .site-bar-actions > a,
+  .site-bar-actions > .site-language-menu > summary {
+    padding-right: 0.45rem;
+    padding-left: 0.45rem;
   }
 
   .site-bar-actions > .site-theme-toggle {
-    width: 44px;
-    min-width: 44px;
+    width: 40px;
+    min-width: 40px;
   }
 
-  .site-bar-actions > .site-bar-language-action {
-    min-width: 3.65rem;
+  /* The language menu shrinks to its globe; the summary's aria-label still
+     names the current language. */
+  .site-bar-actions > .site-language-menu > summary {
+    width: 40px;
+    padding-right: 0;
+    padding-left: 0;
+    font-size: 1rem;
   }
 
-  .site-chrome-enhanced [data-site-browse-open] {
-    min-width: 5.15rem;
-  }
-}
-
-/* Precision phone bar: brand and actions share one row whenever they fit
-   (no language action, 370px and up). Narrower phones and pages with the
-   extra language action keep the two-row layout above. */
-@media (min-width: 370px) and (max-width: 480px) {
-  .site-bar:not(:has(.site-bar-language-action)) {
-    flex-wrap: nowrap;
-    align-items: center;
+  .site-bar-actions > .site-language-menu > summary > .site-language-code,
+  .site-bar-actions > .site-language-menu > summary::after {
+    display: none;
   }
 
-  .site-bar:not(:has(.site-bar-language-action)) > .site-brand {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-  }
-
-  .site-bar:not(:has(.site-bar-language-action)) > .site-brand > span:last-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .site-bar:not(:has(.site-bar-language-action)) > .site-bar-actions {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    width: auto;
-    justify-content: flex-end;
-  }
-}
-
-@media (max-width: 360px) {
-  /* Keep the brand and primary subscribe action legible in the compact bar.
-     The language action remains available in the in-flow header above. */
+  /* The scrolled bar keeps one row: the language menu stays in the header at
+     the top of the page. */
   .site-bar.site-bar-fixed .site-bar-language-action {
     display: none;
+  }
+}
+
+/* Below 360px the longest labels do not fit beside even the bare mark: the
+   actions take a row of their own rather than overflow. */
+@media (max-width: 359px) {
+  .site-bar {
+    flex-wrap: wrap;
   }
 }
 
@@ -1197,7 +1228,7 @@ a[data-subscribe-inline][hidden] {
 .subscribe-inline-kicker {
   margin: 0 0 0.45rem;
   font-family: var(--inline-mono);
-  font-size: 0.78rem;
+  font-size: .8125rem;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -1239,7 +1270,7 @@ a[data-subscribe-inline][hidden] {
   border: 1px solid var(--accent);
   border-radius: var(--radius-control);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -1269,9 +1300,9 @@ html[data-theme="dark"] .subscribe-inline-row button {
 .subscribe-inline-note {
   margin: 0.5rem 0 0;
   font-family: var(--inline-mono);
-  font-size: 0.68rem;
+  font-size: .75rem;
   letter-spacing: 0.03em;
-  line-height: 1.5;
+  line-height: calc(1.5 + var(--lead, 0));
   color: var(--muted);
 }
 
@@ -1287,7 +1318,7 @@ html[data-theme="dark"] .subscribe-inline-row button {
 
 .subscribe-inline-msg {
   margin: 0.55rem 0 0;
-  font-size: 0.9rem;
+  font-size: .9375rem;
   color: var(--muted);
 }
 
@@ -1330,4 +1361,417 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   background-repeat: no-repeat;
   background-position: right 0.55rem center;
   background-size: 14px;
+}
+
+/* ---- Home Screen install (web/install.js) ------------------------------
+   The sheet reuses .site-dialog. */
+.site-install {
+  padding: 0.9rem 0 0;
+}
+
+.site-install-status {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.site-install-row {
+  padding: 0.8rem 0 0.75rem;
+}
+
+.site-install-row[hidden] {
+  display: none;
+}
+
+.site-install-row > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--feed-wash, var(--brief-wash, transparent));
+  color: var(--fg);
+  font-family: var(--font-sans);
+  text-align: start;
+  /* Site buttons default to nowrap; the hint must wrap on a phone. */
+  white-space: normal;
+  cursor: pointer;
+}
+
+.site-install-row .site-nav-text {
+  font-size: 1rem;
+}
+
+.site-install-row .site-nav-desc {
+  text-wrap: pretty;
+}
+
+.site-install-steps {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  list-style: decimal;
+  color: var(--fg);
+  font-size: 1rem;
+  line-height: calc(1.55 + var(--lead, 0));
+}
+
+.site-install-steps li {
+  display: list-item;
+}
+
+.site-install-glyph {
+  display: inline-block;
+  margin: 0 0.1em;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--fg);
+  vertical-align: -6px;
+  box-sizing: content-box;
+}
+
+/* ---- Move reading data (web/reader-transfer.js) ------------------------
+   The Desk group, the Paste card in the Home Screen app, and the copy line at
+   the top of the install sheet. */
+.site-desk-content > .site-transfer-group {
+  margin-top: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.site-transfer-hint {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: calc(1.45 + var(--lead, 0));
+}
+
+.site-transfer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+}
+
+.site-transfer-actions[hidden] {
+  display: none;
+}
+
+.site-transfer-actions[hidden] + .site-transfer-slot {
+  margin-top: 0;
+}
+
+.site-transfer-primary,
+.site-transfer-quiet {
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: .9375rem;
+  line-height: calc(1.3 + var(--lead, 0));
+  white-space: normal;
+  cursor: pointer;
+}
+
+.site-transfer-primary {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.site-transfer-quiet {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-transfer-primary:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.site-transfer-slot {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.site-transfer-slot:empty {
+  display: none;
+}
+
+.site-transfer-slot label {
+  color: var(--fg);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.site-transfer-slot textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  /* 16px keeps iOS from zooming the page when the box is focused. */
+  font-size: 16px;
+  word-break: break-all;
+}
+
+.site-transfer-slot > .site-transfer-primary {
+  justify-self: start;
+}
+
+.site-transfer-status {
+  margin: 0;
+  color: var(--fg);
+  font-size: .9375rem;
+  line-height: calc(1.45 + var(--lead, 0));
+}
+
+.site-transfer-status:empty {
+  display: none;
+}
+
+.site-transfer-status.is-error {
+  color: var(--err);
+}
+
+.site-transfer-done {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--fg);
+  font-size: .9375rem;
+  font-weight: 550;
+  line-height: calc(1.45 + var(--lead, 0));
+}
+
+.site-transfer-check {
+  flex: none;
+  margin-top: 1px;
+  color: var(--signal);
+}
+
+.site-install-copy {
+  margin: 0 0 1.1rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-control);
+  background: var(--feed-wash, var(--card));
+}
+
+.site-transfer-card {
+  margin: 0 0 1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--card);
+}
+
+.site-transfer-card h2 {
+  margin: 0 0 0.3rem;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: calc(1.3 + var(--lead, 0));
+  letter-spacing: 0;
+}
+
+.site-transfer-card-body {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: calc(1.45 + var(--lead, 0));
+}
+
+/* ---- Notifications (web/push.js) ---------------------------------------
+   The Desk section's switches. The app's opt-in card reuses the Paste card. */
+.site-push-group[hidden],
+.site-push-card .site-transfer-card-body[hidden] {
+  display: none;
+}
+
+.site-push-list {
+  margin-top: 0.15rem;
+  border-top: 1px solid var(--border);
+}
+
+.site-push-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.55rem 0;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.site-push-list > .site-push-row + .site-push-row {
+  border-top: 1px solid var(--border);
+}
+
+.site-push-row.is-master {
+  min-height: 48px;
+  padding-top: 0.2rem;
+}
+
+.site-push-row.is-paused .site-push-text {
+  opacity: 0.5;
+}
+
+.site-push-text {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.site-push-label {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: calc(1.3 + var(--lead, 0));
+}
+
+.site-push-desc {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: calc(1.4 + var(--lead, 0));
+  text-wrap: pretty;
+}
+
+.site-push-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--border);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-push-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  /* White in both themes, as system switches draw it. */
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 0.15s ease;
+}
+
+.site-push-switch:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.site-push-switch:checked::before {
+  transform: translateX(18px);
+}
+
+.site-push-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-push-switch:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-push-switch,
+  .site-push-switch::before {
+    transition: none;
+  }
+}
+
+
+/* ---- Icons -------------------------------------------------------------
+   One icon set for every page: <span class="ico ico-<name>" aria-hidden="true">
+   inside a control that carries its own accessible name. Each icon is a CSS
+   mask painted with currentColor, so it takes the theme's colors and needs no
+   sprite request. Add one per docs/FRONTEND.md ("Icons").
+
+   Icon shapes from Lucide (https://lucide.dev), ISC License,
+   Copyright (c) Lucide Icons and Contributors. Permission to use, copy,
+   modify, and/or distribute this software for any purpose with or without
+   fee is hereby granted, provided that the above copyright notice and this
+   permission notice appear in all copies. */
+.ico {
+  display: inline-block;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+  vertical-align: -0.2em;
+}
+
+/* The theme button carries both icons and shows the one for the other theme. */
+#themeToggle > .ico-sun,
+html[data-theme="dark"] #themeToggle > .ico-moon {
+  display: none;
+}
+
+html[data-theme="dark"] #themeToggle > .ico-sun {
+  display: inline-block;
+}
+
+.ico-moon { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401'/%3E%3C/svg%3E"); }
+.ico-sun { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2'/%3E%3Cpath d='M12 20v2'/%3E%3Cpath d='m4.93 4.93 1.41 1.41'/%3E%3Cpath d='m17.66 17.66 1.41 1.41'/%3E%3Cpath d='M2 12h2'/%3E%3Cpath d='M20 12h2'/%3E%3Cpath d='m6.34 17.66-1.41 1.41'/%3E%3Cpath d='m19.07 4.93-1.41 1.41'/%3E%3C/svg%3E"); }
+.ico-globe { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E"); }
+.ico-search { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E"); }
+.ico-star { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z'/%3E%3C/svg%3E"); }
+.ico-ellipsis { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3Ccircle cx='19' cy='12' r='1'/%3E%3Ccircle cx='5' cy='12' r='1'/%3E%3C/svg%3E"); }
+.ico-x { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E"); }
+.ico-chevron-left { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E"); }
+.ico-chevron-right { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E"); }
+.ico-chevron-down { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.ico-thumbs-up { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88'/%3E%3Cpath d='M7 10v12'/%3E%3C/svg%3E"); }
+.ico-thumbs-down { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88'/%3E%3Cpath d='M17 14V2'/%3E%3C/svg%3E"); }
+.ico-eye { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.ico-eye-off { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E"); }
+.ico-pin { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/%3E%3C/svg%3E"); }
+.ico-share { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v13'/%3E%3Cpath d='m16 6-4-4-4 4'/%3E%3Cpath d='M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8'/%3E%3C/svg%3E"); }
+.ico-mail { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'/%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3C/svg%3E"); }
+.ico-clipboard { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3C/svg%3E"); }
+.ico-zap { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z'/%3E%3C/svg%3E"); }
+.ico-flame { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4'/%3E%3C/svg%3E"); }
+.ico-trending-up { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 7h6v6'/%3E%3Cpath d='m22 7-8.5 8.5-5-5L2 17'/%3E%3C/svg%3E"); }
+.ico-lightbulb { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E"); }
+.ico-check { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+[aria-pressed="true"] > .ico-star { background: var(--accent); --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z'/%3E%3C/svg%3E"); }
+
+@media (forced-colors: active) {
+  .ico,
+  [aria-pressed="true"] > .ico {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
 }

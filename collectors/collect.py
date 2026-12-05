@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -429,13 +430,86 @@ def _load_transcript_map(source: dict) -> dict[str, dict]:
 
 X_TITLE_CHARS = 120
 
+# X's innerText breaks a link around its hidden parts: "https://", the visible
+# text, the hidden rest, then "…" when the link is shortened. A mention or a
+# link also gets a line of its own inside a sentence.
+_X_SPLIT_URL = re.compile(r"(https?://)[ \t]*\n[ \t]*(\S+?)(?:[ \t]*\n[ \t]*([^\s…]+))?[ \t]*\n?[ \t]*…")
+_X_SPLIT_URL_WHOLE = re.compile(r"(https?://)[ \t]*\n[ \t]*(\S+)")
+_X_INLINE_LINE = re.compile(r"@\w{1,15}|#\w+|https?://\S+")
+_X_URL = re.compile(r"https?://\S+")
 
-def _x_post_title(text: str) -> str:
-    first = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")
+
+def normalize_x_text(text: str) -> str:
+    """Post text as written: whole URLs, and mentions and links back inside their sentence."""
+    text = _X_SPLIT_URL.sub(lambda m: m.group(1) + m.group(2) + (m.group(3) or ""), text)
+    text = _X_SPLIT_URL_WHOLE.sub(lambda m: m.group(1) + m.group(2), text)
+    out: list[str] = []
+    join_next = False
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if line and not stripped:  # the space between two mentions, not a paragraph break
+            continue
+        inline = bool(_X_INLINE_LINE.fullmatch(stripped))
+        if stripped and out and out[-1].strip() and (inline or join_next):
+            out[-1] = f"{out[-1].rstrip()} {stripped}"
+        else:
+            out.append(line.rstrip())
+        join_next = inline
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+
+
+def _is_name_decoration(ch: str) -> bool:
+    return unicodedata.category(ch)[0] in "SZ" or unicodedata.category(ch) == "Cf" or ch in "︎️"
+
+
+def _x_author(raw: object) -> str:
+    """The author's X name without the symbols and emoji people pin to it.
+
+    "Armin Ronacher ⇌" and "swyx 🇸🇬" are profile decoration; a byline shows
+    the name.
+    """
+    name = " ".join(str(raw or "").split())
+    start, end = 0, len(name)
+    while start < end and _is_name_decoration(name[start]):
+        start += 1
+    while end > start and _is_name_decoration(name[end - 1]):
+        end -= 1
+    return name[start:end]
+
+
+def _x_post_title(text: str, fallback: str = "") -> str:
+    # A post can open with a bare "." to keep a leading @mention from reading as a reply.
+    lines = (" ".join(_X_URL.sub(" ", ln).split()).lstrip(".,;:·•-– ") for ln in text.splitlines())
+    first = next((ln for ln in lines if ln), "") or " ".join(str(fallback or "").split())
     if len(first) <= X_TITLE_CHARS:
         return first
     cut = first[:X_TITLE_CHARS].rsplit(" ", 1)[0]
     return cut.rstrip(" ,;:-") + "…"
+
+
+def _x_post_evidence(text: str, post: dict) -> str:
+    """The post with the context a reader sees around it: the quote, the link card, the thread."""
+    parts = [text]
+    quoted = post.get("quoted") or {}
+    if quoted.get("text"):
+        handle = str(quoted.get("handle") or "").lstrip("@")
+        author = " ".join(str(quoted.get("author") or "").split())
+        who = f"{author} (@{handle})" if author and handle else (author or (f"@{handle}" if handle else "a post"))
+        line = f"Quoting {who}: {normalize_x_text(str(quoted['text']))}"
+        if quoted.get("url"):
+            line += f" ({quoted['url']})"
+        parts.append(line)
+    link = post.get("link") or {}
+    link_title = " ".join(str(link.get("title") or "").split())
+    link_domain = str(link.get("domain") or "").strip()
+    if link_title and link_domain:
+        parts.append(f"Shared link: {link_title} ({link_domain})")
+    elif link_title or link_domain:
+        parts.append(f"Shared link: {link_title or link_domain}")
+    thread = [normalize_x_text(str(t)) for t in post.get("thread") or [] if str(t).strip()]
+    if thread:
+        parts.append("The thread continues:\n" + "\n".join(thread))
+    return "\n\n".join(parts)
 
 
 def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
@@ -444,6 +518,7 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
     The collector never contacts X. Each day file holds every watched account's
     posts for that run; this returns the ones for ``source["handle"]`` from the
     last ``lookback_days`` files, so a missed day is picked up by the next run.
+    Every post is an opinion (``sources_config.OPINION_TYPE``).
     """
     handle = str(source["handle"]).lstrip("@").lower()
     lookback = int(source.get("lookback_days", 3) or 3)
@@ -460,29 +535,100 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
             if str(post.get("handle") or "").lstrip("@").lower() != handle:
                 continue
             url = str(post.get("url") or "").strip()
-            text = str(post.get("text") or "").strip()
+            text = normalize_x_text(str(post.get("text") or ""))
             if not url or not text or url in seen:
                 continue
             seen.add(url)
-            summary = text
-            quoted = post.get("quoted") or {}
-            if quoted.get("text"):
-                summary += f"\n\nQuoting @{str(quoted.get('handle') or '').lstrip('@')}: {quoted['text']}"
-                if quoted.get("url"):
-                    summary += f" ({quoted['url']})"
-            author = str(post.get("author") or "").strip()
+            author = _x_author(post.get("author"))
+            shown_handle = str(post.get("handle")).lstrip("@")
+            link_title = str((post.get("link") or {}).get("title") or "")
             out.append(
                 {
-                    "title": str(post.get("title") or "").strip() or _x_post_title(text),
+                    "title": str(post.get("title") or "").strip() or _x_post_title(text, link_title),
                     "url": url,
-                    "summary": summary,
+                    "summary": _x_post_evidence(text, post),
                     "published": post.get("published") or now.isoformat(),
-                    "publisher_name": f"{author} (@{handle})" if author else f"@{handle}",
+                    "publisher_name": f"{author} (@{shown_handle})" if author else f"@{shown_handle}",
                     "publisher_domain": "x.com",
+                    "type": sources_config.OPINION_TYPE,
                     "evidence_complete": True,
                 }
             )
     return out
+
+
+SKILL_LAUNCHES_PATH = ROOT / "data" / "skills" / "launches.json"
+_SYMBOL_RE = re.compile(r"[☀-➿\U0001f000-\U0001faff️‍]")
+
+
+def _first_sentence(text: str, limit: int = 140) -> str:
+    text = " ".join(_SYMBOL_RE.sub(" ", text or "").split())
+    sentence = re.split(r"(?<=[.!?。])\s", text, maxsplit=1)[0].rstrip(".。 ")
+    if len(sentence) <= limit:
+        return sentence
+    return sentence[:limit].rsplit(" ", 1)[0].rstrip(",;:- ") + "..."
+
+
+def _skill_launch_name(full_name: str) -> str:
+    owner, _, repo = full_name.partition("/")
+    # An `<owner>.github.io` repo is a Pages site; the owner is the project name.
+    return owner if repo.lower() == f"{owner.lower()}.github.io" else repo
+
+
+def _skill_launch_item(launch: dict) -> dict:
+    full_name = str(launch["full_name"])
+    name = _skill_launch_name(full_name)
+    count = int(launch.get("skill_count") or len(launch.get("skills") or []))
+    noun = "skill" if count == 1 else "skills"
+    sentence = _first_sentence(str(launch.get("description") or ""))
+    title = f"{name}: {sentence}" if sentence else f"{name}: {count} new agent {noun} on GitHub"
+
+    skills = [str(s) for s in launch.get("skills") or []]
+    more = count - len(skills)
+    listed = ", ".join(skills) + (f", and {more} more" if more > 0 else "")
+    created = str(launch.get("created_at") or "")[:10]
+    facts = [
+        f"New agent skill repository on GitHub: {full_name}, created {created}.",
+        f"{int(launch.get('stars') or 0)} stars in {float(launch.get('age_days') or 0):.0f} days "
+        f"({float(launch.get('stars_per_day') or 0):.0f} a day).",
+        f"{count} {noun}: {listed}." if listed else "",
+        f"Capability: {launch['capability']}." if launch.get("capability") else "",
+        f"License: {launch['license']}." if launch.get("license") else "",
+    ]
+    description = " ".join(_SYMBOL_RE.sub(" ", str(launch.get("description") or "")).split())
+    summary = "\n\n".join(part for part in (description, " ".join(f for f in facts if f)) if part)
+    return {
+        "title": title,
+        "url": str(launch.get("url") or f"https://github.com/{full_name}"),
+        "summary": summary,
+        "published": launch.get("detected_at"),
+    }
+
+
+def collect_from_skill_launches(source: dict, now: datetime) -> list[dict]:
+    """Read the launches Skill Radar committed to data/skills/launches.json.
+
+    The collector never calls GitHub: pipeline/collect_skills.py detects
+    launches every 6h. A launch is news from the run that flagged it, so its
+    item is dated ``detected_at`` and stops being emitted after
+    ``lookback_days``.
+
+    Launches flagged in one run share ``detected_at``, so the deterministic
+    ranker scores them alike and keeps input order for the lane's judge
+    reserve; newest run first, then fastest riser first.
+    """
+    if not SKILL_LAUNCHES_PATH.exists():
+        return []
+    payload = json.loads(SKILL_LAUNCHES_PATH.read_text(encoding="utf-8"))
+    cutoff = (now - timedelta(days=int(source.get("lookback_days", 7) or 7))).isoformat()
+    launches = [
+        launch
+        for launch in (payload.get("launches") or {}).values()
+        if launch.get("full_name") and str(launch.get("detected_at") or "") >= cutoff
+    ]
+    launches.sort(key=lambda launch: (str(launch["detected_at"]), float(launch.get("stars_per_day") or 0)),
+                  reverse=True)
+    return [_skill_launch_item(launch) for launch in launches]
 
 
 def collect_from_youtube_channel(source: dict, now: datetime) -> list[dict]:
@@ -526,7 +672,7 @@ def collect_from_youtube_channel(source: dict, now: datetime) -> list[dict]:
     if feed_title.lower() == "videos":
         feed_title = ""
     channel_name = str(
-        source.get("publisher_name")
+        source.get("display_name")
         or getattr(parsed.feed, "author", "")
         or feed_title
         or channel_id
@@ -1497,6 +1643,7 @@ def run():
         src_url = (
             source.get("url")
             or (f"https://x.com/{source.get('handle', '')}" if src_type == "x_watch" else "")
+            or ("skillradar://launches" if src_type == "skill_launches" else "")
             or (", ".join(rss_source_urls(source)) if src_type == "rss" else "")
             or (
                 f"youtube://{source.get('channel_id') or source.get('playlist_id') or 'unknown'}"
@@ -1563,6 +1710,8 @@ def run():
                 entries = collect_from_youtube_channel(source, now)
             elif src_type == "x_watch":
                 entries = collect_from_x_watch(source, now)
+            elif src_type == "skill_launches":
+                entries = collect_from_skill_launches(source, now)
             else:
                 raise ValueError(f"unsupported_source_type:{src_type}")
 

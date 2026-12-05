@@ -6,8 +6,8 @@ ranked, finite brief for platform and agent engineers—not an infinite stream.
 ## Reading hierarchy
 
 1. **Promise and coverage** — the current range, story count, and freshness.
-2. **Lens controls** — Brief is the default; Platform, Research, Releases,
-   News, All, and Saved remain explicit alternatives.
+2. **Lens controls** - Brief is the default. All is the second tab. Platform,
+   Research, Releases, News, Opinions and Saved sit behind one More select.
 3. **Ranked ledger** — each visible story has a rank, source/date evidence,
    headline, concise summary, optional genuine editorial context, and feedback
    controls.
@@ -21,7 +21,10 @@ are source-balanced. Contract: `feed-front-page.md`.
 
 Ranking diagnostics such as `Matches feed focus:` are internal explanations,
 not reader-facing editorial “why it matters” copy. Genuine significance text
-may appear as supporting context.
+may appear as supporting context. `config/mechanical_why.json` defines which
+texts are diagnostics; the ranking, the static pages, the feed API, and the
+feed's script all read it (`pipeline/mechanical_why.py`,
+`lib/mechanical-why.js`).
 
 ### Lens semantics
 
@@ -40,6 +43,76 @@ substantive changelog ranks above a bare version bump); the tier never makes
 an item Brief-eligible. Items from older snapshots without a tier behave the
 same way.
 
+### Opinions
+
+A post from a watched practitioner X account (an `x_watch` source in
+`config/sources/browsed.yaml`) is an opinion. The collector sets its item
+`type` to `opinion` (`pipeline/sources_config.py` `OPINION_TYPE`), and no
+other item has that type. Ranking keeps the type, so a post that mentions a
+release or a version is never typed `release`.
+
+- **Lens.** In every `/api/feed` response an opinion has the `opinion` label
+  and no other (`api/feed.js` `labelsFromItem`, `lib/editorial.js`
+  `isOpinionItem`). `label=opinion` returns only opinions. News and Platform
+  do not include them. The Brief lens includes them, and `label_counts`
+  carries an `opinion` count.
+- **Judge question.** The quality judge asks an opinion its own question
+  (`rubrics.opinion` in `config/judge.yaml`): would an engineer who builds
+  and operates AI systems learn something from this post, or change a
+  decision after reading it? The judge reads the whole post, including the
+  quote, link card and thread, and judges what the author adds: a reaction
+  to a substantive quote is not a take. A `filler` gate turns chatter,
+  thanks, jokes, hiring calls, event logistics and promotion with no claim
+  into a `drop`. The opinion rubric asks no category question, so an opinion
+  never has `judge_category`. Labeled set and how to measure it:
+  `docs/how-to/jev-quality-benchmark.md` ("Opinion (X post) benchmark").
+- **Admission.** The ledger admits an opinion unless the judge dropped it
+  (`opinion` in `config/brief.yaml`): verdict `drop`, or a score under the
+  drop line (0.10). Review-band posts are admitted, so
+  the Opinions view holds every post the judge kept or held for review. There
+  is no evidence floor, because a post is its own whole text, and an unjudged
+  post fails open. Opinions have their own daily quota (40) and never count
+  against the role or global quotas, so admitting one cannot cost a story its
+  card.
+- **Brief top.** The display caps treat opinions as their own role, not as
+  practitioner blogs: one per account and two in all above the fold
+  (`caps.opinion` and `role_totals.opinion` in `config/editorial.yaml`). The
+  rest stay in the Brief under the "More from ..." fold and in the Opinions
+  view.
+- **Card text.** `publisher_name` is the author as "Name (@handle)", with
+  the symbols and emoji people pin to an X name dropped ("Armin Ronacher ⇌"
+  reads "Armin Ronacher"). The one-line summary says what the author argued (see Card summaries). An
+  opinion never has a `brief`.
+
+A card admitted as `news` before the collector set the type becomes an
+opinion on the next build that sees its pool row. Run snapshots written
+before the change keep `type: news`, so a calendar range that reaches back
+before it shows those posts under News.
+
+### Skill launches
+
+A new agent-skill repository that Skill Radar flags as a launch (young, with
+`SKILL.md` files, gaining stars fast; `launches` in `config/skills.yaml`) is a
+feed item from the `skill_radar_launches` source, bylined "Skill Radar
+launches". The collector reads `data/skills/launches.json` and never calls
+GitHub for it.
+
+- **Item.** One per launch, for 7 days after the radar flagged it. The URL is
+  the GitHub repository, the title is the repository name and the first
+  sentence of its description, and the summary carries the description, star
+  facts, skill names, capability and license. The item is dated when the radar
+  flagged it, not when the repository was created.
+- **Type and lane.** Always `news`, never `release`, so the Brief keeps it: the
+  `skill_launches` ranking lane types every item `news` whatever its title
+  says. The lane holds 2, judge-gated, with a `pool_reserve` that covers the
+  whole 7-day lookback.
+- **Judge and admission.** The judge reads the repository page; its README
+  clears the 300-character evidence floor. The source has its own `launch`
+  role (`config/editorial.yaml`): two above the fold (`caps.launch`,
+  `role_totals.launch`), six admissions a day (`quotas.roles.launch` in
+  `config/brief.yaml`), and the daily recap's news deck takes it. It is not
+  `community` because Hacker News alone fills the community quota.
+
 ## Card summaries
 
 The line under a card's headline is `summary_1line`. Collectors often hand the
@@ -49,8 +122,10 @@ plain English sentence written by Claude Haiku (`pipeline/summaries.py`,
 surface `summary` in `config/translation.json`).
 
 - **Scope.** Every card in the edition (`latest.json`, the run snapshot) and
-  every admitted card in the day's Brief ledger, which is what the 24-hour feed
-  serves. The edition pass runs before `latest.json` is written. The ledger pass
+  every admitted card in today's and yesterday's Brief ledgers, which is what
+  the 24-hour feed serves; today's cards go first under the call cap, and a card
+  from yesterday whose call failed is retried. The edition pass runs before
+  `latest.json` is written. The ledger pass
   runs after admission, because the ledger fills a card's text once and never
   overwrites it.
 - **Input.** The title and the best evidence the build already holds, in this
@@ -63,13 +138,50 @@ surface `summary` in `config/translation.json`).
   or does and its key fact, in third person, without hype and without facts
   beyond the evidence. An answer that is empty, over 260 characters, or repeats
   the title is rejected and the old text stays.
+- **Opinions.** An opinion gets its own prompt. The model sees the author
+  (`publisher_name`, never the internal source name) and the post with its
+  context: the quoted post, the shared link's card, and the author's thread.
+  It writes one third-person sentence that names the author and says what
+  they argued, for example "Thorsten Ball backs a call for agents to attach
+  proof of correctness, such as passing tests, to their PRs." An answer that
+  opens with "A post from" or "In a post" is rejected. No brief is asked for,
+  and a card that holds one loses it. The cache entry records
+  `prompt: opinion-v1`. An opinion summarized by the news prompt is
+  summarized once more, after the build's new cards and inside the call cap.
 - **Original text.** The replaced teaser moves to `source_summary_1line`.
-- **Cache.** `data/processed/summaries.json` maps the item URL to its summary and
-  the evidence it came from. A card is summarized once. It is summarized again
-  only when its evidence is at least 20% longer than before (a fetched article
-  after a snippet). Entries unseen for 30 days are dropped. The Korean card
-  translation is keyed by a hash of `summary_1line`, so a new summary
-  retranslates the card.
+- **Brief.** When the evidence holds at least `BRIEF_MIN_CHARS` (400,
+  `pipeline/translator.py`) characters, the same call also writes `brief`: 3 to
+  5 plain sentences on what the article says, in the model's own words, with
+  only facts the evidence states. It gives the specifics (who shipped or found
+  what, names, versions, numbers) without hype and without a "This article"
+  opener. It is written from the same evidence as the summary: the judged page
+  excerpt, the fetched article, or the collector's own text (an arXiv abstract,
+  release notes, a full-text feed). A brief shorter than 150 or longer than
+  1,200 characters, one that repeats the title or the summary, or one copied
+  verbatim from the evidence is dropped, and the summary still applies. A card
+  with no brief, under the floor or dropped, has no `brief` key. The front page
+  shows the brief on its top five cards.
+- **Cache.** `data/processed/summaries.json` maps the item URL to its summary,
+  its brief, and the evidence they came from. A card is summarized once. It is
+  summarized again only when its evidence is at least 20% longer than before (a
+  fetched article after a snippet). An entry written before briefs existed is
+  asked once more for its brief when its evidence clears the floor. That call
+  keeps the entry's existing summary, and these backfills run after the build's
+  new cards inside the same call cap. A rejected brief is not requested again
+  until the evidence grows. Entries unseen for 30 days are dropped. The Korean
+  card translation is keyed by a hash of `summary_1line`, so a new summary
+  retranslates the card. The hash leaves `brief` out, so an English brief never
+  retranslates a card.
+- **Archive.** Each store save also records every brief in
+  `data/i18n/en/briefs/` (`pipeline/brief_archive.py`), which is never pruned.
+  The English recap pages and the English daily email read briefs from there
+  (`docs/product-specs/multilingual-pretranslated-pages.md`, "Recap article
+  briefs").
+- **No thinking.** The summary surface sends `thinking: {"type": "disabled"}`
+  (`config/translation.json` `surfaces.summary.thinking`). Haiku 5.5 thinks by
+  default and its thinking counts against the 800-token output limit, which cut
+  off half the replies on 2026-12-03. The setting sits next to the model
+  because Sonnet 5.5 rejects it.
 - **Limits.** At most `summaries.max_calls_per_run` (80) calls per build. Spend
   goes to the shared USD ledger (`docs/how-to/translation-budget-and-quota.md`).
   At the monthly cap, with no credentials (`summary_skipped
@@ -121,10 +233,12 @@ one card per story when it first passes:
   (the feed must not empty when Jev is down); present-but-thin evidence is
   still rejected, unless the deterministic ranker gave the story an edition
   seat (`unjudged.admit_edition_picks`). That exception is how `openai_blog`
-  reaches the Brief: the judge cannot fetch its pages.
+  reaches the Brief: the judge cannot fetch its pages. Opinions have their
+  own gate (see Opinions).
 - **Flood guards:** at most 5 admissions per source in any six-hour window,
   per-role daily caps (research 28, first-party 28, practitioner 18, community
   16, release 12, search 4, aggregator 4), and 120 admissions per UTC day.
+  Opinions count only against their own 40 a day.
 
 Admission uses the deck selector's utility (judge score, platform relevance,
 coverage, source tune, in-edition) plus freshness evaluated at admission and a
@@ -182,6 +296,21 @@ stories days after their publish date, so keying off `published` silently drops
 items that are genuinely new to the feed. Card display dates, storyline day
 numbering, and Saved snapshots still show `published` first - those answer
 "when was this written", not "is this new to me".
+
+## Refresh on return
+
+A reopened home page must not keep showing a feed it loaded hours ago. An iOS
+Home Screen web app has no reload button and no pull-to-refresh.
+
+- On `visibilitychange` to visible, or `pageshow` from the back-forward cache,
+  the page acts only when the feed view shows, no dialog is open, and the last
+  successful feed fetch is at least 10 minutes old (`RESUME_REFRESH_MS`).
+- Within 200px of the top (`RESUME_TOP_PX`) it refreshes the feed in place.
+- Further down it fetches the feed once. When the reply holds a story the page
+  does not show, one "New stories since you left" pill appears under the site
+  bar; "Show" scrolls to the top and refreshes. A failed fetch shows nothing.
+- `resumeDecision()` holds the rule; `tests/test_home_resume_refresh.mjs`
+  tests it.
 
 ## Behavioral invariants
 

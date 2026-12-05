@@ -34,8 +34,12 @@ def test_targeted_agent_systems_source_is_configured_and_mapped_to_research_watc
         assert SOURCE in cfg["source_bias"], path
 
 
-def test_fresh_agent_optimization_paper_can_reach_the_feed(monkeypatch):
+def test_fresh_agent_optimization_paper_can_reach_the_feed(monkeypatch, tmp_path):
     monkeypatch.setattr(ranking, "_now_utc", lambda: NOW)
+    # Keep the heuristic label pass off the committed data/llm/labels.json.
+    label_module = sys.modules[ranking.label_items.__module__]
+    for name in ("CACHE_FILE", "CACHE_FILE_V2"):
+        monkeypatch.setattr(label_module, name, tmp_path / "labels.json")
     profile = yaml.safe_load((ROOT / "config" / "profile.yaml").read_text(encoding="utf-8"))
     paper = {
         "id": "gepa-fixture",

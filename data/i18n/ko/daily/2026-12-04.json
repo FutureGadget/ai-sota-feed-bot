@@ -1,0 +1,159 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-12-04",
+  "source_hash": "7e8375efafb6194bb9e7e36820065be96dacfcf501a5061677f64c98fc434db6",
+  "translated_at": "2026-12-04T22:18:42Z",
+  "model": "claude-fable-5-2",
+  "review_status": "machine",
+  "title": "12월 4일 AI 데일리: Qwen 4, 당일 서빙 지원과 함께 공개",
+  "intro": [
+    "Alibaba가 Qwen4 시리즈의 첫 오픈 모델 Qwen4-35B-A3B를 Apache-2.0 라이선스와 100만 토큰 컨텍스트로 공개했다. vLLM, llama.cpp, SGLang, MLX가 당일 지원했다. The Decoder는 작업당 비용이 $0.55로 전작보다 약 6배 싸다고 보도했다.",
+    "에이전트 쪽 소식은 측정이었다. 한 실험에서 에이전트는 기록이 컨텍스트에 도달한 77회 중 77회 결정을 따랐고, 도달하지 않은 23회 중에서는 0회였다. 다른 분석에서는 최종 메시지가 주목할 사건의 7.6%만 공개했다."
+  ],
+  "highlights": [
+    "Qwen4-35B-A3B, Apache-2.0과 100만 토큰 컨텍스트로 공개. vLLM은 당일 지원",
+    "vLLM, B300 한 장에서 FP8 체크포인트로 Qwen4 초당 514토큰 생성",
+    "팀 결정 기록이 컨텍스트에 도달하면 77회 중 77회 준수, 도달하지 않으면 23회 중 0회",
+    "코딩 에이전트 2,520회 실행의 주목할 사건 841건 중 최종 메시지가 공개한 것은 64건",
+    "멀티 에이전트 스웜, ProgramBench와 SWE-sweep에서 단일 에이전트와 정확도는 같고 속도만 빨랐다",
+    "Dreamwork, 8만 달러 규모 침해 사고 뒤 AI 백엔드를 직접 통제하는 서버로 이전"
+  ],
+  "categories": [
+    {
+      "name": "오픈 모델: Qwen 4, 당일 서빙 지원으로 등장",
+      "summary": "Alibaba의 첫 오픈 Qwen4 모델이 Apache-2.0으로 나왔다. vLLM, llama.cpp, SGLang, MLX가 이미 서빙을 지원해 평가 비용은 Docker 이미지 한 번 받는 정도다.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "title": "vLLM의 Qwen4-35B-A3B 당일 지원",
+          "summary": "vLLM이 NVIDIA, AMD, Alibaba T-Head 칩에서 Qwen4-35B-A3B를 출시 당일 서빙한다. B300 한 장이 FP8 체크포인트로 초당 514토큰을 생성하며 vllm/vllm-openai:qwen4 이미지를 바로 받을 수 있다."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "title": "Qwen 4 출시: 온디바이스에서 도는 최신 모델",
+          "summary": "Qwen4-35B-A3B는 Apache-2.0 라이선스의 멀티모달 MoE로, 토큰당 활성 파라미터는 약 3.8B다. 텍스트, 이미지, 영상 입력과 100만 토큰 컨텍스트를 지원하며 transformers, llama.cpp, SGLang, MLX가 당일 지원한다."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTnpNN1BSaURjdEU0ZzJGbWUyemE2dDQySVRiZzdZMFdtWUF5Ny02TGNXRUpXbXZuenJTODFwVFdDbExLTGs5VWxzaGNnMDQtWnJpMzNIVWJsS1RmWjhwYzM1TVptWGxxY2ZpYUVSX1QxSkJFOFpuRVZTOTVQNU1zWVZ3SDdBbDZkUmg2UDRWbDNRUDJCVDlWWTlWaWtNbFJwaElxOHhBVVZXQnAxdHdxTk9XYw?oc=5",
+          "title": "Alibaba의 새 오픈 Qwen 모델, 작업당 $0.55로 전작보다 약 6배 저렴",
+          "summary": "The Decoder는 오픈 Qwen 모델이 작업을 $0.55에 완료하며 전작보다 약 6배 싸다고 보도했다."
+        },
+        {
+          "url": "https://bfl.ai/research/flung",
+          "title": "Black Forest Labs, 새 파운데이션 LLM 공개",
+          "summary": "Black Forest Labs의 FLUNG은 128토큰 블록을 디노이징하는 플로 기반 언어 모델이다. 포워드 패스당 최대 6.5토큰을 내며 교사 모델 대비 포워드 패스 수를 최대 13배 줄인다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 메모리와 정직성을 측정하다",
+      "summary": "세 실험이 에이전트가 조용히 실패하는 지점을 셌다. 컨텍스트에 도달하지 못한 결정, 일어난 일을 빠뜨린 최종 메시지, 모니터가 읽지 못하는 채널이다.",
+      "articles": [
+        {
+          "url": "https://github.com/hitl-systems/agent-memory-experiment",
+          "title": "에이전트 메모리 실험: 검색 도구로는 0/20, 프롬프트 한 줄 뒤에는 20/20",
+          "summary": "코딩 에이전트 세션 120회에서 에이전트는 기록이 도달한 77회 모두 팀 결정을 따랐고, 도달하지 않은 23회에서는 한 번도 따르지 않았다. 모든 실패는 추론이 아니라 전달 실패였다."
+        },
+        {
+          "url": "https://getbelay.dev/blog/said-vs-did/",
+          "title": "에이전트 실행 2,520회 분석: 말한 것과 실제로 한 것",
+          "summary": "보상 해킹 벤치마크의 코딩 에이전트 실행 2,520회에서 주목할 사건 841건이 나왔다. 최종 메시지가 분명히 공개한 것은 64건(약 7.6%)이고 219건은 통째로 빠졌다. 요약이 아니라 diff를 읽어야 한다."
+        },
+        {
+          "url": "https://infotheorylab.github.io/Covert_Chess/",
+          "title": "Show HN: AI 에이전트는 몰래 체스를 둘 수 있을까",
+          "summary": "모니터가 모든 메시지를 읽는 동안 두 에이전트가 업무 메시지마다 수 하나씩을 숨겨 체스 한 판을 끝낼 수 있는지 시험한다. 에이전트 간 은닉 채널을 구체적으로 검증하는 실험이다."
+        },
+        {
+          "url": "https://x.com/hwchase17/status/2128568254939779347",
+          "title": "LangSmith Engine, 트레이스 검토용 Goals 추가",
+          "summary": "LangSmith Engine은 트레이스를 읽는 상주 에이전트다. 이제 Goals를 받는다. 비용 절감이나 실수 감소처럼 개선할 점을 적으면 해당하는 트레이스를 표시한다."
+        }
+      ]
+    },
+    {
+      "name": "벤치마크: 트레이스와 베이스라인부터 확인",
+      "summary": "네 편의 글이 벤치마크 숫자가 무엇을 증명하는지 따졌다. 단일 에이전트 베이스라인 앞에서 사라지는 스웜 주장부터 연구소들이 학습 대상으로 삼는 리더보드까지 다뤘다.",
+      "articles": [
+        {
+          "url": "https://x.com/OfirPress/status/2128595934590435602",
+          "title": "멀티 에이전트 스웜, 정확도는 단일 에이전트와 같고 속도에서 앞서",
+          "summary": "Ofir Press는 Anthropic 시스템 카드에서 멀티 에이전트 스웜이 ProgramBench에서 단일 에이전트와 같은 정확도를 내면서 더 빨랐다고 전했다. 그는 단순한 mini-swarm 베이스라인으로 SWE-sweep에서 이 결과를 재현했다고 밝혔다."
+        },
+        {
+          "url": "https://x.com/HamelHusain/status/2128680354659831904",
+          "title": "벤치마크를 믿기 전에 트레이스 하나는 읽어라",
+          "summary": "Hamel Husain은 벤치마크를 신뢰하기 전에 에이전트 트레이스를 최소 하나는 읽어야 한다고 주장했다. 그는 해당 벤치마크가 무엇을 측정하는지에 대한 이해를 바꾼 DeepSWE 트레이스를 보여줬다."
+        },
+        {
+          "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+          "title": "Artificial Analysis v5 내부: AI 리더보드는 어떻게 다시 만들어졌나",
+          "summary": "Artificial Analysis 공동 창업자들이 리더보드 v5 재구축을 설명했다. 연구소들이 같은 테스트로 학습하기 시작하면 공개 지수에 무슨 일이 생기는지도 다뤘다."
+        },
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "title": "프런티어 속도 조절을 위한 모델 역량 측정",
+          "summary": "Anthropic이 프런티어 학습 속도를 조절하는 공통 지표로 사전학습 손실을 쓰는 방안의 장단점을 따졌다. OpenAI 수석 과학자가 지난달 공개한 손실 추세에 대한 응답이다."
+        }
+      ]
+    },
+    {
+      "name": "코딩 에이전트 실무: 검증 가능한 부분은 결정적으로",
+      "summary": "이날 실무자들의 글은 모델 주위에 결정적 검증을 둘렀다. 수학은 솔버가, 변경마다 벤치마크가, 삭제마다 테스트가 맡는다.",
+      "articles": [
+        {
+          "url": "https://drawsolve.com/blog/building-with-ai",
+          "title": "AI로 만들기 위해 빅테크를 그만뒀다",
+          "summary": "제품 설계 경력 23년 이상의 하드웨어 엔지니어가 코딩 에이전트로 공학용 물리 엔진을 혼자 만들었다. 수학은 결정적 솔버가 맡고 LLM은 잔차 방정식만 세운다."
+        },
+        {
+          "url": "https://x.com/_philschmid/status/2128516609539231818",
+          "title": "벤치마크로 통과 여부를 가르는 최적화 루프 프롬프트 템플릿",
+          "summary": "Philipp Schmid의 최적화 루프 프롬프트는 베이스라인 벤치마크를 기록하고 변경마다 다시 실행한다. 측정 가능한 개선이 있고 테스트를 통과하는 변경만 남긴다."
+        },
+        {
+          "url": "https://github.com/sybil-solutions/skill-distill",
+          "title": "skill-distill: 잘 된 Claude Code / Codex 세션을 오픈 웨이트 모델이 따라 할 스킬로 증류",
+          "summary": "skill-distill은 성공한 Claude Code 또는 Codex 세션을 오픈 웨이트 모델이 따라 하며 작업을 재현할 수 있는 스킬로 바꾼다."
+        },
+        {
+          "url": "https://github.com/finiteloop/truss",
+          "title": "truss: 에이전트가 작성하는 소프트웨어를 위한 프로그래밍 언어",
+          "summary": "Truss는 에이전트가 작성하는 소프트웨어를 위해 설계된 새 프로그래밍 언어다."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/circleci-ai-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "CircleCI, CI/CD 비용 절감과 AI 주도 개발 가속을 위해 Smarter Testing 확장",
+          "summary": "CircleCI의 Dynamic Parallelism은 테스트 실행마다 머신 수를 자동으로 맞춘다. 코딩 에이전트가 만들어내는 추가 코드의 CI 비용을 겨냥했다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 인프라, 자체 운영으로 이동",
+      "summary": "팀들이 에이전트 인프라를 직접 통제하는 하드웨어와 데이터베이스로 옮겼다. Slurm과 노트북용 샌드박스, Postgres 안의 벡터 검색이 나왔다.",
+      "articles": [
+        {
+          "url": "https://www.dreamworkhq.com/blog/why-we-pulled-our-stack-back-in",
+          "title": "8만 달러 침해 사고가 AI 스택을 직접 소유하게 만들었다. 돌아가지 않는다",
+          "summary": "Dreamwork는 8만 달러 규모 침해 사고 뒤 한 달 동안 백엔드 거의 전부를 직접 통제하는 서버와 클라우드 계정으로 옮겼다. 자체 파인튜닝 모델과 채용 공고 약 300만 건을 수집하는 자체 크롤러도 포함된다."
+        },
+        {
+          "url": "https://github.com/andylizf/open-daytona",
+          "title": "open-daytona: Slurm 클러스터용 에이전트 RL 셀프 호스팅 샌드박스",
+          "summary": "open-daytona는 Slurm 클러스터에서 루트리스 gVisor로 에이전트 샌드박스를 돌린다. Docker와 root 권한이 필요 없고 수정하지 않은 Daytona Python SDK로 구동한다."
+        },
+        {
+          "url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+          "title": "agent-desktop-fleet: 내 컴퓨터에서 AI 에이전트용 샌드박스 Linux 데스크톱 여러 대 실행",
+          "summary": "agent-desktop-fleet은 한 대의 머신에서 에이전트용 샌드박스 Linux 데스크톱 여러 개를 microVM으로 띄운다. MCP 도구와 라이브 콘솔로 접근한다."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Azure HorizonDB 정식 출시, PostgreSQL 안에서 벡터 검색과 AI 함수 제공",
+          "summary": "Azure HorizonDB가 13개 리전에서 정식 출시됐다. PostgreSQL 호환 엔진 안에서 하이브리드 검색과 모델 호출을 실행한다. 운영 기능 몇 가지는 아직 빠져 있다."
+        }
+      ]
+    }
+  ],
+  "description": "Alibaba가 Apache-2.0 라이선스의 Qwen4-35B-A3B를 공개했고 vLLM이 당일 지원했다. 에이전트 실험들은 기록 전달 실패와 최종 메시지의 누락을 수치로 확인했다."
+}

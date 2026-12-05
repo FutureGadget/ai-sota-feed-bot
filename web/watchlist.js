@@ -20,12 +20,14 @@
   // pages without it; tests/test_ui_dictionary.py pins every fallback to
   // config/ui/en.json.
   const tr = (key, fallback, vars) => {
-    const text = typeof globalThis.t === "function" ? globalThis.t(key) : fallback;
+    // t() answers a key it lacks with the key. An older copy of the page lacks
+    // the keys added since it was built, so the English text stands in.
+    const found = typeof globalThis.t === "function" ? globalThis.t(key) : key;
+    const text = found === key ? fallback : found;
     return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
   };
   const WATCH_KEY = "ai_feed_watchlist_v1";
   const EMAIL_KEY = "ai_feed_watch_email_v1";
-  const INTRO_KEY = "ai_feed_watch_intro_dismissed_v1";
   const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const MAX_WATCHES = 25; // lib/follow.js MAX_FOLLOWS
@@ -291,14 +293,6 @@
       })
       .join("");
 
-  // A first-time reader sees the busiest few entities: tools and model
-  // families first, because "what do you run" is easier to answer than a topic.
-  const introSlugs = () => {
-    const top = (kind, n) =>
-      data.entities.filter((e) => e.kind === kind && e.count > 0).sort((a, b) => b.count - a.count).slice(0, n).map((e) => e.slug);
-    return [...top("tool", 4), ...top("model", 3)];
-  };
-
   const homeRows = () => {
     const state = watches();
     const rows = [];
@@ -316,19 +310,13 @@
     return { rows: rows.slice(0, MAX_ROWS), total };
   };
 
+  // A reader who watches nothing sees no module. The editor stays open after
+  // the last entity is unwatched, until the reader presses Done.
   const renderHome = () => {
     const root = document.getElementById("watchHome");
     if (!root || !data) return;
     const slugs = watchedSlugs();
-    const introDismissed = (() => {
-      try {
-        return localStorage.getItem(INTRO_KEY) === "1";
-      } catch {
-        return false;
-      }
-    })();
-
-    if (!slugs.length && introDismissed && !editorOpen) {
+    if (!slugs.length && !editorOpen) {
       root.hidden = true;
       root.replaceChildren();
       return;
@@ -336,42 +324,28 @@
     root.hidden = false;
     const keepForm = root.querySelector(".watch-email-slot form");
 
-    let html;
-    let viewState;
-    let newCount = 0;
-    if (!slugs.length) {
-      viewState = "intro";
-      html = `
-        <div class="watch-home-head">
-          <h2 class="watch-home-title">${esc(tr("watch.introTitle", "Watch what you run"))}</h2>
-          <button type="button" class="watch-dismiss" data-watch-intro-dismiss aria-label="${esc(tr("watch.introHideLabel", "Hide the watchlist prompt"))}" title="${esc(tr("watch.hide", "Hide"))}">×</button>
-        </div>
-        <p class="watch-home-copy">${esc(tr("watch.introCopy", "Pick the tools and models you use. This page will show what changed for them since your last visit."))}</p>
-        ${editorOpen ? "" : `<div class="watch-chips watch-intro-chips">${introSlugs().map((s) => chipHtml(s, "home_intro")).join("")}<button type="button" class="watch-link" data-watch-edit>${esc(tr("watch.allCount", "All {n} →", { n: data.entities.length }))}</button></div>`}`;
-    } else {
-      const { rows, total } = homeRows();
-      newCount = total;
-      viewState = total ? "new" : "quiet";
-      const list = rows
-        .map(({ ent, item, extra }) => `
-          <li class="watch-row">
-            <span class="watch-row-label">${esc(ent.label)}</span>
-            <a href="/story/${esc(item.sid)}" data-watch-item="${esc(ent.slug)}">${esc(item.title)}</a>
-            <span class="watch-row-when">${esc(relTime(item.first_seen))}${extra > 0 ? ` · ${esc(tr("watch.extraMore", "+{n} more", { n: extra }))}` : ""}</span>
-          </li>`)
-        .join("");
-      html = `
-        <div class="watch-home-head">
-          <h2 class="watch-home-title">${esc(tr("watch.label", "Your watchlist"))}</h2>
-          <span class="watch-home-count">${esc(total ? tr("watch.newCount", "{n} new", { n: total }) : tr("watch.quiet", "Nothing new in {n} watched", { n: slugs.length }))}</span>
-          <span class="watch-home-actions">
-            ${total ? `<button type="button" class="watch-link" data-watch-seen>${esc(tr("watch.markSeen", "Mark seen"))}</button>` : ""}
-            <button type="button" class="watch-link" data-watch-edit aria-expanded="${editorOpen}">${esc(editorOpen ? tr("watch.done", "Done") : tr("watch.edit", "Edit"))}</button>
-          </span>
-        </div>
-        ${list ? `<ul class="watch-rows">${list}</ul>` : ""}`;
-    }
-    html += `${editorOpen ? `<div class="watch-editor">${editorHtml()}${slugs.length ? "" : `<p class="watch-email-status"><button type="button" class="watch-link" data-watch-edit>${esc(tr("watch.showFewer", "Show fewer"))}</button></p>`}</div>` : ""}<div class="watch-email-slot" hidden></div>`;
+    const { rows, total } = homeRows();
+    const viewState = total ? "new" : "quiet";
+    const count = !slugs.length ? "" : total ? tr("watch.newCount", "{n} new", { n: total }) : tr("watch.quiet", "Nothing new in {n} watched", { n: slugs.length });
+    const list = rows
+      .map(({ ent, item, extra }) => `
+        <li class="watch-row">
+          <span class="watch-row-label">${esc(ent.label)}</span>
+          <a href="/story/${esc(item.sid)}" data-watch-item="${esc(ent.slug)}">${esc(item.title)}</a>
+          <span class="watch-row-when">${esc(relTime(item.first_seen))}${extra > 0 ? ` · ${esc(tr("watch.extraMore", "+{n} more", { n: extra }))}` : ""}</span>
+        </li>`)
+      .join("");
+    let html = `
+      <div class="watch-home-head">
+        <h2 class="watch-home-title">${esc(tr("watch.label", "Your watchlist"))}</h2>
+        ${count ? `<span class="watch-home-count">${esc(count)}</span>` : ""}
+        <span class="watch-home-actions">
+          ${total ? `<button type="button" class="watch-link" data-watch-seen>${esc(tr("watch.markSeen", "Mark seen"))}</button>` : ""}
+          <button type="button" class="watch-link" data-watch-edit aria-expanded="${editorOpen}">${esc(editorOpen ? tr("watch.done", "Done") : tr("watch.edit", "Edit"))}</button>
+        </span>
+      </div>
+      ${list ? `<ul class="watch-rows">${list}</ul>` : ""}`;
+    html += `${editorOpen ? `<div class="watch-editor">${editorHtml()}</div>` : ""}<div class="watch-email-slot" hidden></div>`;
     root.innerHTML = html;
     const slot = root.querySelector(".watch-email-slot");
     if (keepForm) {
@@ -382,7 +356,7 @@
     }
     if (!homeViewCaptured) {
       homeViewCaptured = true;
-      capture("watch_home_view", { state: viewState, watched: slugs.length, new_count: newCount });
+      capture("watch_home_view", { state: viewState, watched: slugs.length, new_count: total });
     }
   };
 
@@ -444,15 +418,6 @@
     if (target.closest("[data-watch-seen]")) {
       markAllSeen();
       capture("watch_mark_seen", {});
-      renderHome();
-      return;
-    }
-    if (target.closest("[data-watch-intro-dismiss]")) {
-      try {
-        localStorage.setItem(INTRO_KEY, "1");
-      } catch {}
-      editorOpen = false;
-      capture("watch_intro_dismiss", {});
       renderHome();
       return;
     }

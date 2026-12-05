@@ -1,7 +1,7 @@
 ---
 title: "OpenBench compares coding-agent harnesses against each other on the same tasks"
 date: 2026-07-22
-theme: trusting-the-score
+theme: harness-effects
 evidence: [6db5a9df32bfdf66]
 ---
 **OpenBench** scores different coding-agent harnesses against each other on the same tasks.

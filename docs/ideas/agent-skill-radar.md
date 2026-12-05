@@ -55,9 +55,8 @@ What changed after the first live pass:
   shelf, Practitioners (the practitioner lane only renders when at least two
   entries have real ports). The shelf shows the dominant capability plus a group
   count, lens badges, and an inline port count, and tables stack into labelled
-  rows under 760px. The feed carries a three-card `Skill Radar · rising this
-  week` strip in `web/skills-strip.{css,js}` reading `web/skills-top.json`; it
-  starts hidden and stays hidden if the artifact is missing.
+  rows under 760px. The home page has no Skill Radar strip; `/skills` is
+  reached from the Editor's Desk.
 - **Rising is nearly empty on purpose.** It requires a velocity baseline or new
   port repos, and there is exactly one history snapshot so far. It fills over the
   first week of 6-hourly runs.
@@ -72,8 +71,7 @@ What changed after the first live pass:
   `render_static_pages.py` (`render_skills_page`, `render_skill_pages`) from
   `data/skills/latest.json`. 50 family pages were generated for the families the
   board actually references; the rest stay in the artifact.
-- Served payloads are static: `web/skills-data.json` (66 KB) and
-  `web/skills-top.json` (the 3-card slice the feed strip will use). No API
+- The served payload is static: `web/skills-data.json` (66 KB). No API
   route, no R2 key, no function budget: under the Cloudflare Worker, `public/`
   assets are unmetered and served before the Worker runs.
 - Routes were added to **both** `vercel.json` (`rewrites`) and
@@ -295,6 +293,7 @@ collector unions them and stores provenance per repo (`discovered_via`).
 | Momentum | `created:>date stars:>N`, `pushed:>date` | viral repos with zero topics (`hallmark`) | small tagged ones |
 | Topic | `topic:agent-skills`, `topic:claude-skills` | small-and-tagged (`pstack`) | the biggest repos (0 topics) |
 | Name family | `<name> in:name` for every admitted name | renamed ports (`pstack-claude`, `t3-pstack`) | unrelated concepts |
+| Launch | `created:>today-14d stars:<band>` from 150 stars, every result tree-checked | days-old skill repos before their stars reach the momentum floor | repos under 150 stars (by design) |
 | Co-mention | repo links inside admitted skills' docs | ecosystem neighbours | solo repos |
 | Pointer lists | awesome-list README extraction, then resolve | curated seeds | lists that vendor no code |
 | Feed + HN | `data/stories/`, HN Algolia | already-discussed items | most of this layer |
@@ -308,6 +307,42 @@ Cost is fine: the momentum sweeps are small (1,885 repos for
 `stars:>2000 created:>2026-01-01`), the topic queries are ~60k repos of which only
 ~2,600 clear 20 stars, and enumeration is one conditional request per known repo.
 A 6h run polls known repos plus whatever the sweeps turn up.
+
+### Launches feed the Brief (2026-12-04)
+
+A days-old skill repo has none of what the other channels need: momentum starts
+at 800 stars and a new repo rarely has topics. The Game Agent Skill
+(`gameautoresearch/gameautoresearch.github.io`, a benchmark repo created
+2026-11-22 that added `.agents/skills/game-autoresearch/SKILL.md` on
+2026-12-02) reached 428 stars by 2026-12-04 and was in no sweep.
+
+- **Channel.** `discovery.launch` searches repos created inside
+  `launches.max_age_days` (14) with at least `launches.min_stars` (150), in
+  star bands, and tree-checks every result (1,239 repos on 2026-12-04;
+  `max_candidates`, 1,500, is a runaway guard that keeps the fastest). Ranking
+  by stars a day and checking only the top did not work: the Game Agent Skill
+  repo, at 35 stars a day, ranked below the 600 fastest new repos. The search
+  item is the repo metadata, so a candidate costs one tree request. A candidate
+  without a `SKILL.md` is not stored, and `data/skills/launch_checked.json`
+  records its `pushed_at` so it is not fetched again until it is pushed, which
+  is when a project that ships its skill late gets found. Launch-only
+  candidates have their own budget and do not count against
+  `max_repos_per_run`, so they neither lose their slot to the star-sorted
+  census cut nor evict census repos.
+- **Detection.** `update_launches` runs after the board, so skills carry their
+  capability. A census repo is a launch when it is at most 14 days old, has at
+  least `min_stars` (150) and at least `min_stars_per_day` (20). Velocity is the
+  larger of stars since creation per day and the gain since the oldest census
+  snapshot in the last 7 days. A repo whose capability is off-lens is not
+  flagged, the board's own audience gate; an unclassified one is left to the
+  judge. A flagged repo is never flagged again.
+- **Feed.** `data/skills/launches.json` is read by the collector's
+  `skill_launches` source (`skill_radar_launches`, "Skill Radar launches"): one
+  item per launch for 7 days after `detected_at`, ranked in its own judge-gated
+  `skill_launches` lane with its own `launch` role. The judge reads the
+  repository page, whose README is the evidence. Thresholds are tuned with
+  `scripts/skill_launch_replay.py`, which runs the channel and the detector
+  against live GitHub and writes nothing unless given `--out`.
 
 ## Unit of Record
 
@@ -495,7 +530,7 @@ precision.
 ## Architecture
 
 ```text
-.github/workflows/skills-refresh.yml      every 6h, own workflow/failure domain
+.github/workflows/skills-refresh.yml      every 6h (cron-job.org ticker), own workflow/failure domain
   pipeline/collect_skills.py          ->  data/skills/repos.json
                                           data/skills/families.json
                                           data/skills/skills.json

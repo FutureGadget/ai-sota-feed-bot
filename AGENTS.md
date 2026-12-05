@@ -20,13 +20,13 @@ pipeline/source_alerts.py              -> degradation alert artifacts/logs; emai
 pipeline/build_digest.py               -> data/processed/latest.json + data/digest/*.md
    raw -> editorial pre-ranking -> Jev gate/category -> ranking -> edition
    (pipeline/judge.py + pipeline/editorial_judge.py; incremental no-delta skip)
-   then pipeline/summaries.py: Haiku summary_1line per edition + ledger card
+   then pipeline/summaries.py: Haiku summary_1line + brief per edition + ledger card
    (cache data/processed/summaries.json; shared USD ledger; fail-open)
 pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission ledger)
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
-pipeline/render_home.py                -> web/{index,subscribe}.html + web/<locale>/{index,subscribe}.html (home and subscribe pages, every language, from ui/templates/)
+pipeline/render_home.py                -> web/{index,subscribe,offline,playbook}.html + web/<locale>/{index,subscribe,offline}.html (every language, from ui/templates/; web/<locale>/playbook.html only where data/i18n/<locale>/playbook/ exists) + web/site[-<code>].webmanifest (one web app manifest per language) + web/source-names.json (source display names for the recap shells) + web/ui-text-<code>.js (window.UI and t() for the shared scripts on generated static pages in that language)
 pipeline/build_foundations.py          -> data/foundations/index.json (deterministic concept compiler)
 
 Claude Code storyline routine (every 5h, outside GitHub Actions):
@@ -35,23 +35,25 @@ storyline-scout + storyline-editor      -> links + narratives, validate, rebuild
 ```
 
 Feed production entry point: `skills/ai-feed-digest-local/scripts/run_full.sh`
-(runs the two-hour feed chain above, excluding storyline generation; prunes old
+(runs the hourly feed chain above, excluding storyline generation; prunes old
 snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 
 ## Automation (what actually runs)
 | Workflow (`.github/workflows/`) | Schedule | Does |
 |---|---|---|
-| `feed-full-publish.yml` | cron-job.org external ticker (every 2h) | `run_full.sh` — the production pipeline |
+| `feed-full-publish.yml` | cron-job.org external ticker (every hour) | `run_full.sh` — the production pipeline |
 | `feed-ops-summary.yml` | daily 12:30 UTC | `skills/ops-daily-summary/` health snapshot, including the latest Brief ledger admission/rejection block |
 | `feedback-sync.yml` | daily 12:45 UTC | PostHog → `feedback.py sync-posthog`, `auto_tune.py sync-ctr` + `apply`, `north_star_metric.py sync` + `summary` (the one metric — see below) |
 | `email-digest.yml` | cron-job.org, one job per send time: the original daily 23:00 UTC + weekly Fri 23:00 UTC (→ 08:00 KST; Korean and English readers on that time, incl. everyone from before the choice), and the English US-morning daily 11:30 UTC + weekly Sat 12:00 UTC (`inputs.slot=us`), **paused** until a fourth Resend segment exists for `EMAIL_SEGMENT_ID_EN_US` (the free plan caps segments at 3) | `publish/publish_email.py` — finishable daily brief to the subscriber list, rendered from the **curated `/daily` recap** (`data/daily/latest.json`), NOT the raw feed (secrets-gated; the newsletter provider owns the list). Runs on its OWN schedule after the recap agent routines, NOT the two-hour feed pipeline. Weekly recap is exec-plan v2.2 Phase 4. Daily runs then send storyline follow alerts (`publish/publish_follows.py`, non-blocking step) |
 | `models-refresh.yml` | GitHub `schedule:` every 6h (02/08/14/20 UTC) | `pipeline/collect_models.py collect` - joins LMArena (keyless) + Artificial Analysis (secrets-gated, no-ops without `AA_API_KEY`; paginated v2 Free endpoint) into `data/models/latest.json` for the Model Release Radar (`/models`). Exits 1 on a permanent AA error (401/403/404/410) or when the artifact is >48h old |
 | `model-prices-refresh.yml` | GitHub schedule every 15 minutes | `pipeline/model_pricing.py` - OpenRouter catalog and provider offers into `data/models/pricing.json`; static rendering joins benchmark and pricing snapshots for `/models` and `/models/compare` |
 | `ci.yml` | pushes to `main` and pull requests | Python and JavaScript regression suites on a clean hosted runner |
-| `skills-refresh.yml` | GitHub `schedule:` every 6h (01/07/13/19 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
+| `judge-benchmark.yml` | manual `workflow_dispatch` only | `pipeline/quality_benchmark.py run --provider openrouter` on a labeled set (default the X-post opinion set) with the `OPENROUTER_API_KEY` secret; report in the run summary and an artifact; commits nothing |
+| `skills-refresh.yml` | cron-job.org external ticker every 6h (01:50/07:50/13:50/19:50 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`) and launch detection (`data/skills/launches.json`, read by the feed's `skill_radar_launches` source). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
+| `push-notify.yml` | `workflow_run` after "Deploy to Cloudflare" succeeds; `workflow_dispatch` (dry run by default) | `pipeline/push_notify.py` - Web Push for the installed app: front-page, Watchlist, followed-storyline and recap events, folded to one push per reader per run, quiet hours and a daily cap. Reads subscriptions and keeps its cursor in R2 `push/` (no git commits). No-ops without `VAPID_PRIVATE_KEY` |
 
-Both `feed-full-publish.yml` and `email-digest.yml` have **no GitHub `schedule:`
-trigger** — they are dispatched exclusively by cron-job.org external tickers
+`feed-full-publish.yml`, `email-digest.yml` and `skills-refresh.yml` have **no GitHub `schedule:`
+trigger**: they are dispatched exclusively by cron-job.org external tickers
 hitting their `workflow_dispatch` endpoints (see
 `docs/how-to/hourly-trigger-cron-job-org.md`). `models-refresh.yml` is a
 low-stakes data refresh with no publishing side effects, so it uses a plain
@@ -59,14 +61,14 @@ GitHub `schedule:` instead. Overlapping manual dispatches are
 safe (lock dir + `concurrency` group + edition no-delta skip for the feed;
 cursor-based idempotency guard for email; `concurrency` group for models).
 
-All eight GitHub workflows use GitHub-hosted standard `ubuntu-latest` runners.
+All GitHub workflows use GitHub-hosted standard `ubuntu-latest` runners.
 Because this repository is public, standard hosted runner usage is free and
 unlimited. Each job runs on a fresh x64 VM, so scheduled publishing no longer
 depends on the owner's Mac or Docker Desktop. The full-publish workflow keeps a
 no-push `dry_run` input. The retired Apple-silicon runner definition and
 rollback procedure remain documented in `infra/actions-runner/README.md`.
 
-No GitHub Actions workflow builds storylines. The two-hour feed workflow only
+No GitHub Actions workflow builds storylines. The hourly feed workflow only
 syncs `data/stories/`; the external Claude Code routine owns
 `build_storylines.py`, scout/editor work, validation, and publishing every 5h.
 
@@ -136,7 +138,14 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   for feeds that publish only a teaser, with optional `content_exclude_regex`
   to strip per-page boilerplate such as an author bio). The `x_watch` type
   reads posts the x-watch routine committed under `data/browsed/x/` and never
-  contacts X)
+  contacts X; it stamps them `type: "opinion"`, the one definition being
+  `sources_config.is_opinion()` in Python and `isOpinionItem()` in
+  `lib/editorial.js`. Opinions stay ranked in the Brief (capped to two above
+  the fold), get their own Opinions view, leave the News and Platform views, and
+  every opinion card shows its `summary_1line`. The `skill_launches` type
+  reads Skill Radar's committed `data/skills/launches.json` and never contacts
+  GitHub: one `news` item per launch, ranked in its own judge-gated
+  `skill_launches` lane)
 - `pipeline/` — all processing:
   - `ranking.py` — unified ranking engine (stage A prefilter → slot assignment
     → stage C scoring → global merge → top-band constraints)
@@ -150,9 +159,14 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     every release item.
   - `quality_benchmark.py` — offline Jev/decision-model benchmark: stratified
     labeled sample, fixture/heuristic/Jev providers, precision/recall/F1,
-    Brier/ECE, slice metrics, and an adjudication packet for owner review
+    Brier/ECE, slice metrics, and an adjudication packet for owner review.
+    The X-post set is `data/quality/benchmark/opinion_items.json`
+    (`scripts/build_opinion_benchmark.py`); `judge-benchmark.yml` runs either
+    set against live Jev on demand
   - `judge.py` — shared Jev/OpenRouter System One client, structured rubric,
-    hybrid scoring, cache, and verdict/adjustment policy
+    hybrid scoring, cache, and verdict/adjustment policy. `rubric_config`
+    picks the rubric by item type: `rubrics.<type>` in `config/judge.yaml`
+    overlays the article rubric (today only `opinion`, for X posts)
   - `editorial_judge.py` — production gate: fetches paragraph excerpts, judges
     the Stage A candidate pool (items below `content_fetch.min_evidence_chars`
     stay `unjudged` and fail open), writes `data/processed/classified.json`
@@ -211,8 +225,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `story_store.py`, `build_storylines.py`, `render_static_pages.py` — durable
     stories, threads, static SEO pages (incl. pre-rendered latest `/daily` and
     `/weekly` and the crawler-visible feed seed in each home page)
-  - `render_home.py` builds the home and subscribe pages for every language
-    from `ui/templates/` and `config/ui/<code>.json`
+  - `render_home.py` builds the home, subscribe, offline and Playbook pages
+    for every language from `ui/templates/` and `config/ui/<code>.json` (the
+    Playbook only in languages with translated editions)
     (`docs/how-to/add-ui-text.md`); `render_static_pages.py` calls it
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
@@ -236,11 +251,17 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `build_skill_lab.py` - validates Agent Skill Lab protocol/result records,
     binds sources to index rows with SHA-256, and replaces the derived
     `data/playbook/lab/{index,latest}.json` files after full validation
-  - `summaries.py` - one-sentence English `summary_1line` per feed card, written
+  - `summaries.py` - one-sentence English `summary_1line` per feed card, plus a
+    3-5 sentence `brief` in the same call when the evidence holds 400+ characters
+    (the feed shows briefs only on the five front-page cards, opened from the
+    headline), written
     by Claude Haiku (surface `summary`) from the evidence the build holds; run by
     `build_digest.py` on the edition and the Brief ledger cards; cache
     `data/processed/summaries.json`; calls through `translator.request_json`, so
-    the same ledger and cap (see `docs/product-specs/live-feed.md`, "Card summaries")
+    the same ledger and cap (see `docs/product-specs/live-feed.md`, "Card summaries").
+    Each save also records every brief in `brief_archive.py`
+    (`data/i18n/<locale>/briefs/`, English under `en`, never pruned), which
+    the recap pages in every language and the daily email read
   - `translator.py` - the only module that calls the Anthropic API:
     `request_json` is the one call site; one
     Messages call per `Job`, or one per part of at most `MAX_PART_CHARS` source
@@ -266,6 +287,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `feedback.py`, `auto_tune.py` — reader feedback loop + source weight tuning
   - `north_star_metric.py` — weekly returning readers rollup (the one metric;
     PostHog `page_view` → `data/metrics/weekly_returning_readers.json`)
+  - `push_notify.py` - Web Push sender, run after each deploy by
+    `push-notify.yml`: detects front-page, Watchlist, followed-storyline and
+    recap events from the deployed checkout (the home feed through the real
+    `api/feed.js` handler, `publish_follows.moved_*`), then `step` (pure) folds
+    each reader's events into one localized push under quiet hours and the
+    daily cap. Subscriptions and cursor in R2 `push/`; secrets-gated
   - `telemetry.py` — server-side operational telemetry: captures pipeline
     events to PostHog over the HTTP ingestion API (`collect_run_completed`,
     `collect_source_failed`, `feed_build_completed`, `feed_build_skipped`,
@@ -286,13 +313,17 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     config in `config/models.yaml`
   - `collect_skills.py` - Skill Radar census + ranking (docs/ideas/agent-skill-radar.md).
     Discovery is a union of repo-search channels (momentum band sweep, topics,
-    name-family expansion, seeds), never one query: topic tags anti-correlate with
-    traction. Enumerates `SKILL.md` per repo via the git trees API with exact
+    name-family expansion, seeds, and a `launch` sweep that tree-checks every
+    repo created in the last 14 days with 150+ stars, on its own budget), never
+    one query: topic tags anti-correlate with traction. Enumerates `SKILL.md` per repo via the git trees API with exact
     basename matching, dedupes per-harness vendored copies to `(repo, skill)`,
     clusters name families by skill-name containment plus explicit pointers, and
     ranks two lanes with separate models (`rising` velocity/spread, `shelf`
-    adoption/fork-ratio/durability). `rebuild` replays stored artifacts offline
-    for tuning. Config in `config/skills.yaml`
+    adoption/fork-ratio/durability). After the board, `update_launches` flags
+    young skill repos past the `launches` star and stars-a-day floors, once
+    each, into `data/skills/launches.json` (tune with
+    `scripts/skill_launch_replay.py`, live GitHub, writes nothing). `rebuild`
+    replays stored artifacts offline for tuning. Config in `config/skills.yaml`
 - `publish/` — `publish_email.py` (daily email brief via Buttondown/Resend broadcast,
   in an English edition and a Korean edition sent to `EMAIL_SEGMENT_ID_KO`;
   daily renders the curated `/daily` recap `data/daily/latest.json`, weekly the
@@ -308,7 +339,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `weekly.js`, `storylines.js`, `topics.js`, `foundations.js`, `playbook.js`,
   `client-config.js`, `subscribe.js` (POST → Resend contacts for the email
   digest; reads no `data/`; also serves storyline follow-by-email and signed
-  unfollow links via `lib/follow.js`).
+  unfollow links via `lib/follow.js`), `push.js` (POST → one private R2 object
+  per Web Push subscription under `push/subs/`; parses every field, rate limited
+  by the `PUSH_LIMITER` binding, 503 until `VAPID_PUBLIC_KEY` is set).
   Shared JavaScript lives in the root `lib/` directory (`editorial.js`,
   `editorial-catalog.js`, `follow.js`, `reader-id.js`, `data-source.js`), never
   under `api/`, so the Worker imports plain modules.
@@ -318,7 +351,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `worker/src/index.js`.
 - `web/` — static site. Hand-edited shells: `index.html`, `daily.html`,
   `weekly.html`, `storyline.html` (now only the `/storylines` *index*; individual
-  `/storyline/<slug>` is served from the static page below), `playbook.html`,
+  `/storyline/<slug>` is served from the static page below),
   `playbook-lab.html`, `voices.html`, `subscribe.html`. Shared responsive navigation lives in
   top-level `site-chrome.css` + `site-chrome.js`: semantic fallback links are
   progressively moved into Browse/More dialogs, while date/week/edition
@@ -329,9 +362,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   self-hosted in `web/fonts/`); pages and render templates
   consume those tokens and must not redefine them (`BroadsheetThemeTest`).
   `front-page.css` sets the Brief's first five stories as a newspaper front
-  page for both `index.html` and `ko/index.html`. `nav-updates.js` (shared, deferred) renders
-  published-item discovery in the
-  feed, Desk, and section roots; `editorial-state.js` tracks opened versions.
+  page for both `index.html` and `ko/index.html`. The home page is one 980px
+  column: masthead, the view bar (Brief and All tabs, every other view in a
+  More select), then the list, with only the watchlist module
+  (readers who watch something) between them. `nav-updates.js` (shared,
+  deferred) renders published-item discovery in the Desk and section roots;
+  `editorial-state.js` tracks opened versions.
   `updates.html` is the complete Latest/Unread collection.
   **UI framework:** Tailwind CSS v4 + Basecoat, built from `ui/site.css` into
   the committed `web/ui.css` by `npm run build:css`
@@ -344,22 +380,27 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `subscribe-inline.js` (shared, deferred; loaded by `index.html` and the
   static page template) turns finish-point `a[data-subscribe-inline]` CTAs into
   an in-place email form when in-page signup is enabled.
-  `skills-strip.js` + `skills-strip.css` render the feed's `Skill Radar · rising
-  this week` band from `/skills-top.json`; it starts hidden and stays hidden when
-  the artifact is missing, so a radar outage costs no empty box.
+  `reader-transfer.js` (lazy, imported by `site-chrome.js`) is the
+  "Move reading data" feature: a registry of the localStorage keys that move
+  between browsers and the iPhone Home Screen app, with a merge kind each
+  (`docs/product-specs/reader-data-transfer.md`). The iPhone install tap copies
+  them; the Home Screen app offers a Paste card. A new storage key must join
+  `TRANSFER_KEYS` or `NOT_TRANSFERRED` there; `tests/test_reader_transfer_registry.py`
+  fails otherwise.
   (`docs/product-specs/email-digest.md`). The API derives this
   catalog through `lib/editorial-catalog.js` from every producer's existing
   published outputs; no extra skill step or staging path is required.
   Contract: `docs/product-specs/nav-update-indicators.md`.
   **Generated, do not hand-edit:** `web/daily/`, `web/weekly/`, `web/story/`,
   `web/storyline/`, `web/topic/`, `web/foundations/`, `web/skills/`,
-  `web/skills-data.json`, `web/skills-top.json`, `web/map.html`,
+  `web/skills-data.json`, `web/models-data.json`, `web/map.html`,
   `web/foundations.html`, `sitemap.xml` (from
   `render_static_pages.py`). The bare `/daily` and `/weekly` URLs serve the
   pre-rendered latest edition (`web/daily/index.html`, `web/weekly/index.html`),
   not the client shells, so shares/crawlers see content. `web/index.html` and
   `web/ko/index.html` are generated from `ui/templates/index.html` (and every
-  `web/**/subscribe.html` from `ui/templates/subscribe.html`) by
+  `web/**/subscribe.html` from `ui/templates/subscribe.html`, and
+  `web/playbook.html` and `web/ko/playbook.html` from `ui/templates/playbook.html`) by
   `pipeline/render_home.py`: edit the template and `config/ui/*.json`, never the
   output (`tests/test_home_template.py` fails on a stale page). Each carries a
   generated `<!-- feed-seed:start/end -->` region (crawler/no-JS snapshot of the
@@ -369,6 +410,15 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `web/lab-artifacts/` holds reviewed public evidence referenced by Agent Skill
   Lab result records; the builder proves referenced files exist and the deploy
   build stages the directory at `/lab-artifacts/`.
+  `sw.js` is the offline-fallback service worker: page navigations only, it
+  never caches a page or data, and its four offline pages are generated by
+  `render_home.py` (`offline` entry, from `ui/templates/offline.html`). It also
+  shows Web Push notifications and opens their page on a tap.
+  `push.js` (lazy, imported by `site-chrome.js` through `window.aiFeedPush`)
+  is the notifications client: the installed app's opt-in card (after the
+  reading-data Paste card, never with it), the Editor's Desk Notifications
+  group, and the `/api/push` record kept in step with the Watchlist and follows
+  (`docs/product-specs/push-notifications.md`).
   Brand assets:
   `favicon.svg` (hand-authored rule mark), and `og-default.png`, `logo.png`
   ("LD" monogram), `icon-512/192.png`, `apple-touch-icon.png`,
@@ -396,9 +446,20 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `sources/fetched.yaml` (sources the collector fetches in the GitHub Action)
     and `sources/browsed.yaml` (sources a browsing routine gathers into
     `data/browsed/`; today the `x_watch` X accounts). Every reader loads both
-    through `pipeline/sources_config.py` `load_sources()`.
+    through `pipeline/sources_config.py` `load_sources()`. Each source's
+    required `display_name` is its only reader-facing name: static pages and
+    email read it through `pipeline/source_labels.py`, the feed reads the copy
+    `render_home.py` embeds in each home page, the `web/daily.html` and
+    `web/weekly.html` fallback shells fetch the generated
+    `web/source-names.json` copy, and the YouTube collector uses it
+    as the channel name (`tests/test_source_display_names.py`).
   - `profile.yaml` (relevance keywords),
     `llm.yaml` (**enabled: false**), `user_preferences.yaml`, `config/prompts/`
+  - `mechanical_why.json` - the ranking diagnostics a card's `why_it_matters`
+    can hold (the `Matches feed focus:` line, the legacy placeholder). Readers
+    see the localized "ranked because" line instead and the feed translator
+    never translates them; read by `pipeline/mechanical_why.py`,
+    `lib/mechanical-why.js`, and the home pages (`render_home.py`)
   - `wiki_schema.md` — contract for the agent-engineering wiki (obstacle areas,
     page format, ingest/lint/query ops, `build_wiki.py` invariants)
   - `foundations_schema.md` — contract for Agent Builder Foundations concept
@@ -418,10 +479,14 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `brief.yaml` - served-Brief admission ledger: release/review/unjudged
     gates, utility weights (judge, platform, coverage, source tune, freshness,
     must-cover), and generous daily/per-source quotas
+  - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
+    age, TTL, front-page size, VAPID subject (the English copy names the quiet
+    hours; `tests/test_push_notify.py` keeps them equal)
   - `judge.yaml` - enabled-by-default, fail-open quality judge: OpenRouter System One
     (`/api/v1/systemone`, Jev `noul` probability) or direct TypeSafe Decisions,
-    feed-quality-v3 rubric, evidence floor (300 chars, releases exempt),
-    thresholds, cache, and context budget
+    feed-quality-v3 rubric, `rubrics.opinion` (opinion-quality-v1, the X-post
+    question with a filler gate), evidence floor (300 chars, releases
+    exempt), thresholds, cache, and context budget
   - `skills.yaml` - Skill Radar discovery channels (momentum star bands, topics,
     family sweep stopwords), the capability taxonomy with per-capability audience
     weights (the lens gate), lane weights/caps, fork-ratio cap, and hysteresis
@@ -600,7 +665,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   dictionary per language). It requests `/api/feed?locale=ko`, which returns the
   English home's feed with each card in Korean where
   `data/i18n/<locale>/feed/cards.json` has a current translation, English
-  otherwise. The Editor's Desk strip and panels read `/api/updates?locale=ko`,
+  otherwise. The Editor's Desk panels read `/api/updates?locale=ko`,
   which overlays `data/i18n/<locale>/updates/titles.json` the same way.
   `LOCALIZED_FEED_ENABLED=0` turns both overlays off. The static-page i18n
   renderer intentionally ignores `feed/**` and `updates/**`.
@@ -625,13 +690,18 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   skill inventory), `families.json` (name families and ports), `history/<date>.json`
   (star snapshots for velocity), `latest.json` (the served Rising/Shelf/
   Practitioner board + capability groups), `state.json` (shelf hysteresis memory),
-  `capability_cache.json`. Written by `pipeline/collect_skills.py run` via
+  `capability_cache.json`, `launches.json` (append-only new-skill launches,
+  90-day retention; the collector's `skill_launches` type reads it),
+  `launch_checked.json` (launch candidates with no SKILL.md, by `pushed_at`, so
+  an unchanged one is not re-fetched). Written by
+  `pipeline/collect_skills.py run` via
   `skills-refresh.yml` (6h). Phase 1: no page or API reads `latest.json` yet.
   Schema: `docs/generated/db-schema.md`
 - `data/watch/index.json` + `web/watch-data.json` - watchlist entities
   (`config/watch.yaml`) with their recent matching stories; written by
   `pipeline/watch.py build` in the feed run. The first feeds watchlist email
-  alerts, the second the Watch chips and feed module (`web/watchlist.js`).
+  alerts, the second the Watch chips and the feed's watchlist module, which a
+  reader sees only once they watch something (`web/watchlist.js`).
   Spec: `docs/product-specs/watchlist.md`
 - `data/feedback/` — `events.jsonl`, `ctr_clicks.json`, `source_adjustments.json`
 - `data/metrics/` — `weekly_returning_readers.json`: durable weekly history for
@@ -641,6 +711,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `alerts_state.json`, `ingest_runs.jsonl`
 - `data/email/state.json` — email-digest send cursor (high-water marks for
   daily/storyline/wiki deltas; **no subscriber PII** — the provider owns the list)
+- **Web Push state is not in `data/` or git.** Subscriptions
+  (`push/subs/<sha256(endpoint)>.json`, written by `api/push.js`) and the
+  sender's cursor (`push/state.json`, written by `pipeline/push_notify.py`) live
+  only in the R2 bucket, under `push/`. The R2 data source reads only `data/`
+  keys and `scripts/r2_sync.py` touches only `data/` keys, so no API serves them
+  and no deploy overwrites them. Layout: `docs/generated/db-schema.md`
 - `data/llm/labels.json` (cache), `data/cache/`, `data/diagnostics/`, `data/analysis/`
 - Retention: processed 45d (daily/weekly archive tail). Env-tunable via
   `prune_runtime_data.py`, run automatically in `run_full.sh`. **Heavy runtime
@@ -671,7 +747,9 @@ APIs: `/api/feed`, `/api/rss`, `/api/share`, `/api/daily`, `/api/weekly`,
 (published editorial catalog plus compatible section freshness signals),
 `/api/subscribe` (POST email → Resend global contacts; needs only EMAIL_API_KEY,
 503 when unconfigured; `action: "follow"` follows a storyline by email, and
-`?c=&s=&t=` GET/POST is a signed storyline unfollow link).
+`?c=&s=&t=` GET/POST is a signed storyline unfollow link),
+`/api/push` (POST a Web Push subscription or `unsubscribe`; private R2 write,
+503 until `VAPID_PUBLIC_KEY` is set).
 
 ## Gotchas (cache these, they cost tokens to rediscover)
 - **YouTube items use `youtu.be/<id>`, never `watch?v=<id>`.** Every URL
@@ -857,7 +935,7 @@ When implementing a feature:
 
 ## Release Rhythm
 - `main` always runnable.
-- The two-hour `feed-full-publish` workflow must remain green.
+- The hourly `feed-full-publish` workflow must remain green.
 - New features should include a validation path (local run via
   `skills/ai-feed-digest-local/scripts/run_dev.sh` or a workflow run).
 
@@ -876,5 +954,5 @@ When implementing a feature:
   reads, `scripts/r2_sync.py` publishes the API data allowlist, then
   `wrangler deploy`.
 - Production domain: `https://www.llm-digest.com` (apex redirects to www). The
-  two-hour data commits also trigger deploys, which is how fresh feed data
+  hourly data commits also trigger deploys, which is how fresh feed data
   reaches the site (there is no database). Full setup: `MIGRATION-CLOUDFLARE.md`.

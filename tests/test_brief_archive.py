@@ -1,4 +1,4 @@
-"""The durable brief archive and the localized recap pages that read it."""
+"""The durable brief archive and the recap pages that read it."""
 
 from __future__ import annotations
 
@@ -45,8 +45,9 @@ class BriefArchiveTest(unittest.TestCase):
         self.assertEqual(brief_archive.record(self.root, "ko", {URL: entry("새 요약", "s2")}), 1)
         self.assertEqual(brief_archive.load(self.root, "ko"), {story_sid(URL): "새 요약"})
 
-    def test_localized_recap_articles_show_their_archived_brief(self) -> None:
+    def test_recap_articles_show_the_archived_brief_in_the_page_language(self):
         brief_archive.record(self.root, "ko", {URL: entry("기사 요약입니다.")})
+        brief_archive.record(self.root, "en", {URL: entry("The article in brief.")})
         recap = {"categories": [{"name": "Agents", "articles": [
             {"title": "T", "url": URL, "source": "x"},
             {"title": "U", "url": "https://example.com/none", "source": "x"},
@@ -56,8 +57,10 @@ class BriefArchiveTest(unittest.TestCase):
             en = render_static_pages.render_categories(recap, "daily-link")
         self.assertEqual(ko.count('class="art-brief"'), 1)
         self.assertIn("<summary>요약 읽기</summary><p>기사 요약입니다.</p>", ko)
-        self.assertNotIn("art-brief", en)
-
+        self.assertNotIn("The article in brief.", ko)
+        self.assertEqual(en.count('class="art-brief"'), 1, "the article with no brief gets no toggle")
+        self.assertIn("<summary>Read the brief</summary><p>The article in brief.</p>", en)
+        self.assertNotIn("기사 요약입니다.", en)
 
 if __name__ == "__main__":
     unittest.main()

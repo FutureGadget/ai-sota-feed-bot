@@ -54,6 +54,24 @@ discovery:
                 open, anything, understand, career, taste, claude, codex, plugins, plugin,
                 hub, list, kit, docs, md, ai, app, collection, curated]
 
+  # New-repo sweep for launch detection (`launches` below). Every other channel
+  # needs stars a new repo does not have yet: momentum starts at 800 and topics
+  # are often missing. The search cannot ask for SKILL.md, so every repo created
+  # inside `launches.max_age_days` with `launches.min_stars` is tree-checked:
+  # measured 2026-12-04, the Game Agent Skill repo (35 stars a day) ranked
+  # below the 600 fastest new repos, 43 of which carried a skill. A candidate
+  # without a skill is not stored and is not re-fetched until it is pushed
+  # (data/skills/launch_checked.json). The bands start at launches.min_stars and
+  # keep each query under the 1,000-result cap (1,239 repos on 2026-12-04, at
+  # most 684 in one band). max_candidates is a runaway guard, fastest first.
+  launch:
+    bands:
+      - "stars:150..299"
+      - "stars:300..999"
+      - "stars:>=1000"
+    max_pages_per_band: 10
+    max_candidates: 1500
+
   # Hand-picked seeds. Candidates only, never admissions.
   seed_repos:
     - anthropics/skills
@@ -73,6 +91,24 @@ discovery:
   # star snapshots are pruned past the window velocity and hysteresis need.
   retention_days: 45
   history_retention_days: 90
+
+# Launch detection: data/skills/launches.json, which the feed's
+# skill_radar_launches source reads. A census repo is flagged once, when it is
+# at most max_age_days old and has both min_stars and min_stars_per_day.
+# Velocity is the larger of stars since creation per day and the gain since
+# the oldest census snapshot inside velocity_window_days. A repo whose
+# capability is off-lens (the board's audience gate) is not flagged.
+# 14 days: the Game Agent Skill repo was 11 days old when it shipped its skill.
+# 150 / 20: replayed 2026-12-04 with scripts/skill_launch_replay.py; see the
+# 2026-12-04 decision-log entry for what these floors flag.
+launches:
+  max_age_days: 14
+  min_stars: 150
+  min_stars_per_day: 20
+  velocity_window_days: 7
+  max_skill_names: 12
+  # Longer than max_age_days, so a pruned launch is too old to be flagged again.
+  retention_days: 90
 
 filters:
   exclude_archived: true

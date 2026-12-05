@@ -33,10 +33,12 @@ from pathlib import Path
 
 try:
     from content_fetch import strip_leading_code
+    from mechanical_why import PLACEHOLDERS as LEGACY_WHY
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"content_fetch"}:
+    if exc.name not in {"content_fetch", "mechanical_why"}:
         raise
     from pipeline.content_fetch import strip_leading_code
+    from pipeline.mechanical_why import PLACEHOLDERS as LEGACY_WHY
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_DIR = ROOT / "data" / "processed"
@@ -46,10 +48,6 @@ STORE_DIR = ROOT / "data" / "stories"
 MONTH_FILE_RE = re.compile(r"^\d{4}-\d{2}\.json$")
 SUMMARY_MAX_CHARS = 1500
 TAG_RE = re.compile(r"<[^>]+>")
-
-# Legacy boilerplate that predates "why_it_matters only from real signal";
-# storing it would stamp identical filler on hundreds of story pages.
-GENERIC_WHY = {"Potential relevance to AI platform engineering; verify practical impact."}
 
 # Content fields carried onto the story record. Upserts only overwrite with
 # truthy values so a later run with a blank field can't erase earlier signal.
@@ -155,7 +153,9 @@ def story_record(sid: str, item: dict, run_at: str) -> dict:
             value = strip_leading_code(value)
         if field in ("summary", "content_excerpt") and value:
             value = str(value)[:SUMMARY_MAX_CHARS]
-        if field == "why_it_matters" and str(value or "").strip() in GENERIC_WHY:
+        # Legacy boilerplate that predates "why_it_matters only from real signal";
+        # storing it would stamp identical filler on hundreds of story pages.
+        if field == "why_it_matters" and str(value or "").strip() in LEGACY_WHY:
             value = ""
         if value:
             rec[field] = value

@@ -22,6 +22,7 @@ import { GET as playbookGET } from '../../api/playbook.js';
 import { GET as updatesGET } from '../../api/updates.js';
 import { GET as clientConfigGET } from '../../api/client-config.js';
 import { GET as subscribeGET, POST as subscribePOST } from '../../api/subscribe.js';
+import { GET as pushGET, POST as pushPOST } from '../../api/push.js';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const WEEK_RE = /^\d{4}-W\d{2}$/;
@@ -158,6 +159,8 @@ const STATIC_REWRITES = [
   [/^\/updates\/?$/, '/web/updates.html'],
   [/^\/voices\/?$/, '/web/voices.html'],
   [/^\/subscribe\/?$/, '/web/subscribe.html'],
+  [/^\/offline\/?$/, '/web/offline.html'],
+  [/^\/(ko|ru|zh-tw)\/offline\/?$/, (m) => `/web/${m[1]}/offline.html`],
   [/^\/(ko|ru|zh-tw)\/subscribe\/?$/, (m) => `/web/${m[1]}/subscribe.html`],
   [/^\/storylines\/?$/, '/web/storyline.html'],
   [/^\/storyline\/([a-z0-9-]+)$/, (m) => `/web/storyline/${m[1]}.html`],
@@ -229,6 +232,11 @@ async function handleApi(request, env, ctx) {
     response = request.method === 'POST'
       ? await subscribePOST(request)
       : await subscribeGET(request);
+  } else if (pathname === '/api/push') {
+    // Writes the reader's subscription to R2 under push/, never data/.
+    response = request.method === 'POST'
+      ? await pushPOST(request, { bucket: env.DATA, limiter: env.PUSH_LIMITER })
+      : pushGET();
   } else {
     const handler = await preloadForApi(pathname, url.searchParams);
     if (!handler) return null;

@@ -3,9 +3,10 @@
 Use this when you add or change a label, message, or sentence on the home page,
 or when you add a language to it.
 
-The home page has one source, `ui/templates/index.html`, and the subscribe
-page has one, `ui/templates/subscribe.html` (`PAGES` in
-`pipeline/render_home.py`). The build writes `web/<page>.html` and
+The home page has one source, `ui/templates/index.html`, and so do the
+subscribe, offline and Playbook pages (`PAGES` in `pipeline/render_home.py`).
+The Playbook is written only in languages that have translated editions under
+`data/i18n/<code>/playbook/` (`page_locales`). The build writes `web/<page>.html` and
 `web/<locale>/<page>.html` from each. Every string a reader sees comes from `config/ui/<code>.json`, one file
 per language in `config/locales.json`. A Korean page is the English page with
 Korean text, so a feature added to the template reaches every language at once.
@@ -22,21 +23,42 @@ them, and `tests/test_home_template.py` fails when a committed page is stale.
 | A link to a page that may have a localized version | `{{href:/path}}` |
 | Inline script | `t('key')` or `t('key', { name: value })` |
 | Inline script, a sentence that holds trusted markup | `tHtml('key', { link: html })` |
-| `web/site-chrome.js`, `nav-updates.js`, `subscribe-inline.js`, `watchlist.js`, `skills-strip.js` | `tr('key', 'English text', vars)` |
+| `web/site-chrome.js`, `nav-updates.js`, `subscribe-inline.js`, `watchlist.js`, `reader-transfer.js`, `install.js`, `push.js` | `tr('key', 'English text', vars)` |
 
 The build embeds a `window.UI` dictionary in each page. It holds only the keys
 that page's scripts name in a quoted literal, so write the key out in full. Do
 not build one with `'slot.' + name`. Pick between keys with a ternary or a
 lookup table of literals instead.
 
-The external scripts also run on pages that have no dictionary. `tr()` shows the
-English text you pass when `t()` does not exist, so that text must equal the
-English value in `config/ui/en.json`. A test checks this.
+`reader-transfer.js`, `install.js` and `push.js` are loaded on demand by `site-chrome.js`;
+`LAZY_SCRIPTS` in `pipeline/render_home.py` puts their keys in the page
+dictionary.
+
+The external scripts also run on pages that `pipeline/render_static_pages.py`
+builds (recaps, stories, storylines, topics, community). Those pages have no
+embedded dictionary. In a language other than English they load
+`web/ui-text-<code>.js`, which `render_home.py` writes from the dictionary: the
+same `window.UI` and `t()` the templates embed, holding the keys the shared
+scripts (`SHARED_SCRIPTS`, plus their lazy imports) name. A new `tr()` key
+reaches those pages when you rebuild; commit the regenerated scripts with the
+dictionaries. The static page header reads its labels from the same dictionary
+(`chrome_fragments` in `render_static_pages.py`).
+
+English static pages load no dictionary, so `tr()` shows the English text you
+pass. That text must equal the English value in `config/ui/en.json`. A test
+checks this.
+
+`tr()` shows the same English text when the page's dictionary lacks the key.
+A browser can show an older copy of a page with the current scripts, because
+the server answers every script URL with the current file, whatever `?v=` the
+page asks for. That older page was built before the key existed.
+`tests/test_stale_page_text.mjs` runs each script's `tr()` against a page with
+a key removed. A new script that reads `globalThis.t` must join its list.
 
 Text that comes from data is not UI text. Feed cards and Editor's Desk items
 (titles and summaries from `/api/updates`) are translated per item by the
 pipeline, not through the dictionary. See `docs/product-specs/localized-live-feed.md`.
-The desk's own labels ("Latest from the Editor's Desk", "Show", "Opened") are UI
+The desk's own labels ("Latest updates", "View all updates →", "Opened") are UI
 text and follow the rules here, through `tr()` in `web/nav-updates.js`.
 
 ## Add a string
@@ -83,8 +105,9 @@ template. It returns the localized path only when that page exists, and the
 English path otherwise. A link to a localized page that does not exist is a 404
 with no fallback, because the Worker has no English fallback for `/ko/...`.
 
-The pages that have a localized version are listed in `LOCALIZED_PAGES` in
-`pipeline/render_home.py`, plus every `web/<locale>/storyline/<slug>.html`.
+The pages that have a localized version are the generated pages in `PAGES`
+for each language they are written in, the pages listed in `LOCALIZED_PAGES` in
+`pipeline/render_home.py`, and every `web/<locale>/storyline/<slug>.html`.
 Add a path there only when the file exists and the Worker routes it
 (`STATIC_REWRITES` in `worker/src/index.js`).
 

@@ -4,11 +4,13 @@ import crypto from 'node:crypto';
 
 import {
   collapseStoryClusters,
+  isOpinionItem,
   orderWithEditorialCaps,
   readEditorial,
 } from '../lib/editorial.js';
 import { readDataJson } from '../lib/data-source.js';
 import { isLocalized, localizedFeedEnabled } from '../lib/locales.js';
+import { isMechanicalWhy } from '../lib/mechanical-why.js';
 
 function readJsonSafe(p, fallback) {
   try {
@@ -141,11 +143,15 @@ function overlayCard(item, entry, locale) {
     return { ...item, i18n: { locale, translated: false } };
   }
   const stored = Array.isArray(entry.also_covered) ? entry.also_covered : [];
+  // A translated card shows only its translated brief, never the English one.
+  const { brief: _englishBrief, ...english } = item;
   const overlaid = {
-    ...item,
+    ...english,
     title: entry.title || item.title,
     summary_1line: entry.summary_1line || item.summary_1line,
-    why_it_matters: entry.why_it_matters || item.why_it_matters,
+    // A mechanical why stays English, even where an older entry translated it,
+    // so the client replaces it with its localized ranked line.
+    why_it_matters: isMechanicalWhy(item.why_it_matters) ? item.why_it_matters : entry.why_it_matters || item.why_it_matters,
     ...(entry.brief ? { brief: entry.brief } : {}),
     i18n: { locale, translated: true },
   };
@@ -255,6 +261,9 @@ function filterItemsByPublishWindow(items, fromIso, toIso, windowMode = 'publish
 }
 
 function labelsFromItem(it) {
+  // An opinion is its own lens and no other: not News, and not the category
+  // the judge gave it.
+  if (isOpinionItem(it)) return ['opinion'];
   const labels = new Set();
 
   const add = (v) => {
@@ -289,6 +298,7 @@ function parseLabelFilters(searchParams) {
 }
 
 function isReleaseItem(it) {
+  if (isOpinionItem(it)) return false;
   const cat = String(it?.llm_category || '').trim().toLowerCase();
   const type = String(it?.type || '').trim().toLowerCase();
   const summaryPrefix = String(it?.summary_1line || it?.summary || '')
@@ -411,6 +421,12 @@ function applyTopBandRules(items, primaryCount, rules) {
   return band.concat(remaining, overflow);
 }
 
+const LABEL_COUNT_KEYS = ['brief', 'platform', 'research', 'release', 'news', 'opinion'];
+
+function labelCounts(pool) {
+  return Object.fromEntries(LABEL_COUNT_KEYS.map((s) => [s, applyLabelFilter(pool, [s]).length]));
+}
+
 function summarizeLabels(items, max = 30) {
   const counts = new Map();
   for (const it of items) {
@@ -487,6 +503,7 @@ export function accumulateItems(runs) {
           prev.score_at_last_seen = itemScore(it);
           prev.why_it_matters = it.why_it_matters || prev.why_it_matters;
           prev.summary_1line = it.summary_1line || prev.summary_1line;
+          if (it.brief) prev.brief = it.brief;
           prev.also_covered = it.also_covered || prev.also_covered;
           prev.score = it.score ?? prev.score;
           prev.v2_final_score = it.v2_final_score ?? prev.v2_final_score;
@@ -871,7 +888,7 @@ export async function GET(request) {
           admitted: usableLedger.items.length,
         },
       };
-      body.label_counts = Object.fromEntries(['brief', 'platform', 'research', 'release', 'news'].map((s) => [s, applyLabelFilter(assembled.winPool, [s]).length]));
+      body.label_counts = labelCounts(assembled.winPool);
       // Decorate coverage, then lay per-card translations over the English
       // cards: the pipeline hashed the decorated cards.
       const ledgerCoverage = clusterCoverage(assembled.editorialItems);
@@ -901,7 +918,7 @@ export async function GET(request) {
         available_labels: assembled.availableLabels,
         reader_tuning: readerTuningSummary(readerTuning),
       };
-      body.label_counts = Object.fromEntries(['brief', 'platform', 'research', 'release', 'news'].map((s) => [s, applyLabelFilter(assembled.winPool, [s]).length]));
+      body.label_counts = labelCounts(assembled.winPool);
       // No runs -> the pool-built side map is empty; cluster this fallback's
       // own (small) item list directly.
       const latestCoverage = clusterCoverage(assembled.editorialItems);
@@ -944,7 +961,7 @@ export async function GET(request) {
       available_labels: assembled.availableLabels,
       reader_tuning: readerTuningSummary(readerTuning),
     };
-    body.label_counts = Object.fromEntries(['brief', 'platform', 'research', 'release', 'news'].map((s) => [s, applyLabelFilter(assembled.winPool, [s]).length]));
+    body.label_counts = labelCounts(assembled.winPool);
     // The items here are per-request {...it} copies (labels step above), so
     // assigning a fresh also_covered never touches the cached pool.
     for (const it of body.items) {

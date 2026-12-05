@@ -16,8 +16,8 @@
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: 0.8rem;
-  line-height: 1.2;
+  font-size: .8125rem;
+  line-height: calc(1.2 + var(--lead, 0));
   cursor: pointer;
 }
 .watch-chip:hover {
@@ -29,8 +29,7 @@
   font-weight: 600;
 }
 .watch-chip:focus-visible,
-.watch-link:focus-visible,
-.watch-dismiss:focus-visible {
+.watch-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -40,7 +39,7 @@
   background: none;
   color: var(--accent);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: .8125rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -68,34 +67,19 @@
 .watch-home-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 650;
-  letter-spacing: -0.01em;
+  letter-spacing: calc(-0.01em * var(--tight, 1));
 }
 .watch-home-count {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: .75rem;
   color: var(--muted);
 }
 .watch-home-actions {
   display: inline-flex;
   gap: 0.9rem;
   margin-left: auto;
-}
-.watch-dismiss {
-  margin-left: auto;
-  padding: 0 0.3rem;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font-size: 1.15rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.watch-home-copy {
-  margin: 0.3rem 0 0.65rem;
-  font-size: 0.85rem;
-  color: var(--muted);
 }
 .watch-rows {
   margin: 0.6rem 0 0;
@@ -109,10 +93,10 @@
   gap: 0.75rem;
   padding: 0.45rem 0;
   border-top: 1px solid var(--border);
-  font-size: 0.88rem;
+  font-size: .9375rem;
 }
 .watch-row-label {
-  font-size: 0.78rem;
+  font-size: .8125rem;
   font-weight: 600;
   color: var(--muted);
 }
@@ -126,7 +110,7 @@
 }
 .watch-row-when {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: .75rem;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -140,7 +124,7 @@
 }
 .watch-editor-kind {
   margin: 0 0 0.35rem;
-  font-size: 0.76rem;
+  font-size: .8125rem;
   font-weight: 600;
   color: var(--muted);
 }
@@ -152,14 +136,14 @@
 }
 .watch-email-status {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: .8125rem;
   color: var(--muted);
 }
 .watch-email-slot .subscribe-inline {
   margin-top: 0;
 }
 
-/* Feed cards: chips live in the "⋯" panel, under the actions. */
+/* Feed cards: chips live in the more panel, under the actions. */
 .watch-card-chips {
   display: flex;
   flex-wrap: wrap;
@@ -171,7 +155,7 @@
   display: none;
 }
 .watch-chips-label {
-  font-size: 0.76rem;
+  font-size: .8125rem;
   font-weight: 600;
   color: var(--muted);
 }
@@ -191,17 +175,17 @@
 }
 .watch-box-copy {
   margin: 0.3rem 0 0.7rem;
-  font-size: 0.92rem;
+  font-size: .9375rem;
 }
 .watch-box-hint {
   margin: 0.7rem 0 0;
-  font-size: 0.82rem;
+  font-size: .875rem;
   color: var(--muted);
 }
 .watch-box .watch-chip {
   min-height: 44px;
   padding: 0.5rem 0.85rem;
-  font-size: 0.86rem;
+  font-size: .875rem;
 }
 
 @media (max-width: 640px), (pointer: coarse) {
@@ -214,10 +198,6 @@
   }
 }
 @media (max-width: 640px) {
-  /* Promo budget on a phone: four suggestions, then "All". */
-  .watch-intro-chips .watch-chip:nth-of-type(n + 5) {
-    display: none;
-  }
   .watch-row {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.15rem 0.75rem;

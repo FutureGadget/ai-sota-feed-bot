@@ -10,12 +10,20 @@ available to each function.
 - `data/raw/<YYYY-MM-DD>/items.json` — collector output for the day
 - `data/browsed/x/<YYYY-MM-DD>.json` — X posts saved by the `x-watch` routine
   for that UTC day: `{"posts": [{handle, url, text, published, author?, kind
-  (post|quote|article)?, title? (articles), quoted?: {handle, text, url}}]}`.
+  (post|quote|article)?, title? (articles), quoted?: {handle, text, url,
+  author?}, link?: {title, domain}, thread?: [text, ...]}]}`.
   An X Article stores its title and at most the first 1,500 characters of its
-  body. Validated by
+  body. `link` is the preview card of a link the post shares (at least one of
+  `title` and `domain` is non-empty). `thread` is the author's own posts that
+  continue a self-thread, in order, at most 1,500 characters in total.
+  `quoted.author` is the quoted account's display name. All three are
+  optional; files written before them stay valid. Validated by
   `.agents/skills/x-watch/scripts/x_watch.py check`; read by the collector's
-  `x_watch` sources (last 3 files), which emit items with
-  `publisher_domain: x.com`
+  `x_watch` sources (last 3 files), which emit items with `type: opinion`,
+  `publisher_name` ("Name (@handle)"), `publisher_domain: x.com`, and a
+  `summary` that holds the post text (split links and mentions rejoined) plus
+  the quoted post, the link card and the thread. `type: opinion` marks these
+  posts and nothing else, in every later artifact
   (normalized items: url, title, source, published, summary, …). Google News
   RSS entries may also carry optional `publisher_name` and `publisher_domain`
   values copied from the entry's `<source>` element. These are external display
@@ -75,13 +83,22 @@ available to each function.
   `hn_points`/`hn_comments`. Not served by any API.
 - `data/processed/summaries.json` — durable cache of the Haiku card summaries
   (`pipeline/summaries.py`): `{version, updated_at, entries}` where `entries` is
-  keyed by normalized item URL, each `{summary, evidence_hash, evidence_chars,
-  model, summarized_at, last_seen, title}`. `summary` is `""` when the model's
-  answer was rejected or the item had no evidence; the entry stops a retry until
-  the evidence grows by 20%. Entries unseen for `summaries.prune_days` (30) are
+  keyed by normalized item URL, each `{summary, brief, evidence_hash,
+  evidence_chars, model, summarized_at, last_seen, title, prompt?}`. `prompt`
+  is `opinion-v1` on an opinion's entry (written with the opinion prompt, never
+  with a brief); an opinion entry without it is summarized once more. `summary` is `""`
+  when the model's answer was rejected or the item had no evidence; the entry
+  stops a retry until the evidence grows by 20%. `brief` (3 to 5 sentences) is
+  written in the same call when `evidence_chars` is at least
+  `translator.BRIEF_MIN_CHARS` (400), and is `""` when it was not requested or
+  was rejected. Entries written before briefs have no `brief` key and are asked
+  once for one. Entries unseen for `summaries.prune_days` (30) are
   dropped. Committed so CI reuses summaries. The summary replaces `summary_1line`
-  in `latest.json`, the run snapshots and `data/brief/<date>.json`; the replaced
-  teaser stays in `source_summary_1line`.
+  and a non-empty brief sets `brief` in `latest.json`, the run snapshots and
+  `data/brief/<date>.json`; the replaced teaser stays in
+  `source_summary_1line`. A card with no brief has no `brief` key. Each save
+  also records every brief in `data/i18n/en/briefs/` (below), so a brief
+  outlives its entry.
 - `data/processed/classified.json` — compact, committed judge artifact for
   editor-deck routines: model/rubric version, category and verdict counts, and
   up to 120 top-scored judged items (`story_key`, `url`, `title`, `source`,
@@ -103,6 +120,9 @@ available to each function.
   `items.json` (58 stratified items with title, source, excerpt, expected
   label, rationale), `labels.md` (review table), `video_items.json` (the
   frozen 8-item video slice, built from real YouTube/podcast feeds),
+  `opinion_items.json` (labeled X posts for the opinion rubric, built by
+  `scripts/build_opinion_benchmark.py`; `items` are labeled, `unlabeled`
+  wait for a label, each row carries its `current_judge` verdict),
   `content_cache.json` (fetched excerpts), `fixture_scores.json` (synthetic
   harness validation only), and generated `runs/`. Not read by any API or the
   static build.
@@ -122,8 +142,8 @@ available to each function.
   pool for the editor decks, written by `pipeline/judged_pool.py` after every
   edition build. Top level: `date`, `schema_version`, `runs`, `updated_at`,
   `item_count`, `items` (keyed by normalized URL). Each row carries the item
-  identity (`id`, `title`, `url`, `source`, `source_role`, `type`,
-  `published`, `story_key`, `story_cluster_id`), the latest judge fields
+  identity (`id`, `title`, `url`, `source`, `source_role`, `publisher_name`,
+  `type`, `published`, `story_key`, `story_cluster_id`), the latest judge fields
   (`judge_score`, `judge_verdict`, `judge_category`,
   `judge_category_confidence`, `judge_signals`, `judge_evidence_chars`,
   `judge_error`, model/rubric/judged_at), `prefilter_score`, `source_tune`,
@@ -151,7 +171,9 @@ available to each function.
   story id) and `diagnostics` (gate/quota counters). Each item carries the
   feed card fields (`id`, `title`, `url`, `source`, `source_role`, `type`,
   `published`, `summary_1line`, `why_it_matters`, `content_excerpt`,
-  `llm_category`, `v2_slot`, `slot`, `also_covered`, `source_count`), the
+  `llm_category`, `v2_slot`, `slot`, `also_covered`, `source_count`,
+  `publisher_name` when the collector set one, and `brief` once
+  `pipeline/summaries.py` wrote one; an opinion never has `brief`), the
   judge fields, the admission fields (`admitted_at`, `first_seen`, `last_seen`,
   `seen_count`, `utility`, `utility_basis`, `freshness_at_admission`,
   `admission_rank`, `score_at_first_seen`, `rank_at_first_seen`), and
@@ -354,7 +376,10 @@ accumulated ranked pool (calendar ranges):
 - `data/i18n/<locale>/feed/cards.json` — per-card translations of the English
   home feed, separate from static-page artifacts. Shape: `{locale, updated_at,
   cards: {<translation_key>: {source_hash, model, translated_at, last_seen,
-  title, summary_1line, why_it_matters, also_covered[{url, title}]}}}`.
+  title, summary_1line, why_it_matters, brief, brief_source, also_covered[{url,
+  title}]}}}`. `brief` is the localized 3 to 5 sentence brief (`""` when the
+  card's page text is under `translator.BRIEF_MIN_CHARS`), and `brief_source`
+  hashes the page text it was written from.
   `translation_key` is the card URL without a trailing slash. `/api/feed?locale=`
   overlays an entry onto a live card only while `source_hash` equals the card's
   current English hash; entries unseen for 14 days are pruned. Written by
@@ -362,6 +387,18 @@ accumulated ranked pool (calendar ranges):
   `pipeline/render_static_pages.py` ignores `data/i18n/<locale>/feed/**`.
   `scripts/r2_sync.py` publishes `cards.json` and the Worker preloads it for
   `api/feed.js`.
+- `data/i18n/<locale>/briefs/<x>.json` - durable archive of story briefs in
+  every language, English included (`en`), read by the daily and weekly recap
+  pages and the daily email (`pipeline/brief_archive.py`). Shape: `{<sid>:
+  {brief, brief_source, written_at}}`, keyed by `story_store.story_sid` of the
+  story URL and sharded by the sid's first hex digit `<x>` (`0`..`f`).
+  `brief_source` hashes the text the brief was written from (the English
+  `evidence_hash`, or a translated card's `brief_source`). Upsert only: entries
+  are never pruned, and a shard is rewritten only when one of its briefs
+  changes. English entries are written by `pipeline/summaries.py` on every
+  store save, localized ones by `pipeline/build_localized_feed.py`. Committed
+  by the feed run; not in the R2 allowlist (`pipeline/render_static_pages.py`
+  treats `briefs/**` as a non-page surface).
 - `data/i18n/<locale>/updates/titles.json` — per-item translations of the
   Editor's Desk catalog. Shape: `{locale, updated_at, items: {<catalog item id>:
   {source_hash, translated_at, title, summary, origin{title, summary}}},
@@ -644,7 +681,7 @@ collect`; config in `config/models.yaml`.
   clause still matches - otherwise the whole parenthetical stays in
   `base_slug` and each effort level becomes its own "model" on `/models`.
   Every row keeps its own full identity and is still
-  emitted; `web/models.html` and the feed sidebar use these as grouping keys
+  emitted; `web/models.html` uses these as grouping keys
   to collapse variant-spam rows to one per real model for presentation only.
   `organization` is normalized through `config/models.yaml`'s
   `organization_aliases` so the same real-world lab never splits into two
@@ -665,6 +702,10 @@ collect`; config in `config/models.yaml`.
 - `data/models/history/<YYYY-MM-DD>.json` - one dated snapshot of the same
   shape per collector run, for score-delta tracking.
 
+The pages read one static file, `web/models-data.json` (`{generated_at,
+sources, models}` with pricing applied), written by
+`render_static_pages.write_models_static_json`. No smaller slice is published.
+
 ## Skill Radar (`data/skills/`)
 Census and ranking behind the planned `/skills` page
 (`docs/ideas/agent-skill-radar.md`). Written by `pipeline/collect_skills.py run`
@@ -680,7 +721,7 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
   `skill_files` counts raw `SKILL.md` paths; `unique_skills` counts distinct
   skills after collapsing per-harness vendored copies (one skill was vendored 15
   times, once per harness dir); `discovered_via` records which sweeps found the
-  repo (`seed|momentum|topic|family`); `layouts`/`locales` describe how the repo
+  repo (`seed|momentum|topic|family|launch`); `layouts`/`locales` describe how the repo
   ships them; `first_seen`/`last_seen` drive retention. Each skill is
   `{name, copies}` only: bodies are never fetched, and per-copy paths/shas were
   most of the artifact size with no reader. Capability is assigned in memory at
@@ -703,11 +744,27 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
   at}}}`), so an entry leaves only after its score decays past the margin.
 - `data/skills/capability_cache.json` - `{"<content_hash>": {capability, source,
   at}}`, so the optional LLM assignment pass only pays for changed skills.
+- `data/skills/launches.json` - `{schema_version, generated_at, launches:
+  {"<owner>/<repo>": {full_name, id, url, description, created_at, first_seen,
+  detected_at, stars, forks, age_days, stars_per_day, license, skill_count,
+  skills, capability, lens}}}`. One record per new skill repo the radar flagged
+  as a launch (`config/skills.yaml` `launches`), with the numbers as of
+  `detected_at`. Append-only: a flagged repo, or a repo with a flagged repo's
+  `id`, is never flagged again or rewritten. `skills` holds names only (at most
+  `max_skill_names`), and `capability`/`lens` come from the board's capability
+  pass. Retention: records older than `launches.retention_days` (90, always
+  longer than the 14-day age window) are pruned. Read by the collector's
+  `skill_launches` source (`skill_radar_launches`), never by an API.
+- `data/skills/launch_checked.json` - `{"<owner>/<repo>": "<pushed_at>"}` for
+  this run's launch candidates whose tree had no `SKILL.md`. The next run skips
+  the tree request for a candidate whose `pushed_at` is unchanged. Rewritten
+  each run with only the current candidates, so it never outgrows the 14-day
+  window.
 
-`data/skills/repos.json`, `families.json`, `history/`, `state.json`, and the
-capability cache are not published to R2. The build reads
-`latest.json`; the served files are `web/skills-data.json` (66 KB) and
-`web/skills-top.json`.
+`data/skills/repos.json`, `families.json`, `history/`, `state.json`,
+`launches.json`, `launch_checked.json`, and the capability cache are not
+published to R2. The build reads
+`latest.json`; the one served file is `web/skills-data.json` (66 KB).
 
 ## Feedback loop
 - `data/feedback/events.jsonl` — reader feedback events (PostHog sync + manual)
@@ -773,8 +830,8 @@ Written by `pipeline/watch.py build` in the feed run, after
 - `data/watch/index.json` - `{version, window_days, updated_at, entities}`.
   Each entity: `{slug, label, kind, terms, not, sources, count, last_updated,
   items}`; `items` holds the 12 newest matching stories as `{sid, title,
-  source, url, first_seen}` (UTC). Read by `publish/publish_follows.py`. Not in
-  the R2 allowlist; no API reads it.
+  source, url, first_seen}` (UTC). Read by `publish/publish_follows.py` and
+  `pipeline/push_notify.py`. Not in the R2 allowlist; no API reads it.
 - `web/watch-data.json` - the same entities with 5 items each as `{sid, title,
   first_seen}`. A static asset read by `web/watchlist.js`.
 - `data/email/state.json -> follows.watch_sent_through` - cursor for watchlist
@@ -782,3 +839,27 @@ Written by `pipeline/watch.py build` in the feed run, after
 
 Neither file carries a build timestamp; both change only when a matching story
 enters the store or `config/watch.yaml` changes.
+
+## Web Push (`push/` in R2, never in git)
+
+Private objects in the `llm-digest-data` bucket, beside the `data/` keys the
+deploy publishes. No API route can read them (the R2 data source reads only
+`data/<key>`), and `scripts/r2_sync.py` never writes or removes them. Contract:
+`docs/product-specs/push-notifications.md`.
+
+- `push/subs/<sha256(endpoint)>.json` - one per browser subscription, written by
+  `POST /api/push` (`api/push.js`), deleted by its `unsubscribe` action or by
+  the sender after a 404, a 410 or keys that cannot encrypt. `{v: 1, endpoint, keys: {p256dh, auth},
+  locale, time_zone, prefs: {paused, front, watch, storylines, recaps},
+  watch: [slug], follows: [slug], created_at, updated_at}`.
+- `push/state.json` - the sender's cursor, written only by
+  `pipeline/push_notify.py`: `{v: 1, updated_at, front_seen: {sid: ISO},
+  watch_through, storylines_through, daily, weekly, subs: {<subscription key>:
+  {day, sent, held: [note], told: {id: ISO}}}}`. `day` and `sent` are the
+  reader's local date and pushes sent on it; `held` are localized notes waiting
+  for quiet hours or the daily cap to end (`{id, kind, topic, rank, heading, text, url,
+  at}`); `told` holds what the reader already heard, for 3 days.
+
+In the browser, `localStorage.ai_feed_push_v1` is `{on, prefs, locale, synced}`
+(`synced` is the last record posted) and `ai_feed_push_card_dismissed_v1` is a
+timestamp. Neither moves with Move reading data.

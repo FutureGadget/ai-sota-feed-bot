@@ -1,17 +1,21 @@
 sources:
   - name: arxiv_cs_ai
+    display_name: "arXiv cs.AI"
     type: arxiv_api
     category: cs.AI
     max_results: 40
   - name: arxiv_cs_lg
+    display_name: "arXiv cs.LG"
     type: arxiv_api
     category: cs.LG
     max_results: 40
   - name: arxiv_cs_cl
+    display_name: "arXiv cs.CL"
     type: arxiv_api
     category: cs.CL
     max_results: 30
   - name: arxiv_llm_reliability
+    display_name: "arXiv LLM Reliability"
     type: arxiv_api
     # Topic-targeted recall across CL/AI/LG for the platform-engineer reliability
     # lens (hallucination, factuality, trustworthiness, LLM evaluation). Catches
@@ -20,6 +24,7 @@ sources:
     search_query: '(cat:cs.CL OR cat:cs.AI OR cat:cs.LG) AND (abs:hallucination OR abs:factuality OR abs:trustworthy OR abs:"LLM evaluation")'
     max_results: 30
   - name: arxiv_agent_systems_research
+    display_name: "arXiv Agent Systems"
     type: arxiv_api
     # Focused recall for practical agent-system research that broad category
     # streams can miss before it gains a conference label. arXiv URL dedupe
@@ -27,6 +32,7 @@ sources:
     search_query: '(cat:cs.CL OR cat:cs.AI OR cat:cs.LG) AND (abs:"prompt optimization" OR abs:"prompt evolution" OR abs:"agent optimization" OR abs:"agent systems" OR abs:"tool use" OR abs:"tool-use" OR abs:"agent evaluation")'
     max_results: 40
   - name: openreview_iclr_accepted
+    display_name: "OpenReview ICLR"
     type: openreview_venue
     venue_id: ICLR.cc/2026/Conference
     accepted_only: true
@@ -34,12 +40,15 @@ sources:
     page_size: 100
     poll_interval_minutes: 360
   - name: paperswithcode_latest
+    display_name: "Papers with Code"
     type: rss
     url: "https://paperswithcode.com/rss/latest"
   - name: openai_blog
+    display_name: "OpenAI Blog"
     type: rss
     url: "https://openai.com/news/rss.xml"
   - name: anthropic_newsroom
+    display_name: "Anthropic Newsroom"
     type: sitemap
     url: "https://www.anthropic.com/sitemap.xml"
     include_prefixes:
@@ -54,6 +63,7 @@ sources:
       - "https://www.anthropic.com/news"
     extract_published_from_page: true
   - name: anthropic_engineering
+    display_name: "Anthropic Engineering"
     type: sitemap
     url: "https://www.anthropic.com/sitemap.xml"
     # Since Oct 2026 engineering posts live under /research/ and the sitemap
@@ -67,6 +77,7 @@ sources:
     index_only: true
     extract_published_from_page: true
   - name: anthropic_research
+    display_name: "Anthropic Research"
     type: sitemap
     url: "https://www.anthropic.com/sitemap.xml"
     extract_published_from_page: true
@@ -77,29 +88,36 @@ sources:
     exclude_linked_from:
       - "https://www.anthropic.com/engineering"
   - name: google_deepmind_blog
+    display_name: "Google DeepMind Blog"
     type: rss
     # Google DeepMind's official blog — frontier-lab signal (Gemini/Gemma
     # model launches, research). Treated as a frontier peer of OpenAI/Anthropic,
     # not as a promotional vendor blog like google_ai_blog/google_cloud_blog.
     url: "https://deepmind.google/blog/rss.xml"
   - name: huggingface_blog
+    display_name: "Hugging Face Blog"
     type: rss
     url: "https://huggingface.co/blog/feed.xml"
   - name: nvidia_blog
+    display_name: "NVIDIA Blog"
     type: rss
     url: "https://blogs.nvidia.com/feed/"
   - name: google_ai_blog
+    display_name: "Google AI Blog"
     type: rss
     url: "https://blog.google/technology/ai/rss/"
   - name: aws_ml_blog
+    display_name: "AWS ML Blog"
     type: rss
     url: "https://aws.amazon.com/blogs/machine-learning/feed/"
   - name: google_cloud_blog
+    display_name: "Google Cloud Blog"
     type: rss
     # AI & ML category only — avoids the general Google Cloud blog's
     # database/infra/marketing noise; keeps the platform-engineer lens.
     url: "https://cloudblog.withgoogle.com/products/ai-machine-learning/rss/"
   - name: cloudflare_blog
+    display_name: "Cloudflare Blog"
     type: rss
     # Tag-scoped feeds only. The main blog feed (blog.cloudflare.com/rss/) mixes
     # AI/agent posts with CDN/network/video/billing engineering, so the AI slice
@@ -111,27 +129,35 @@ sources:
       - "https://blog.cloudflare.com/tag/agents/rss/"
       - "https://blog.cloudflare.com/tag/workers-ai/rss/"
   - name: vllm_releases
+    display_name: "vLLM Releases"
     type: rss
     url: "https://github.com/vllm-project/vllm/releases.atom"
   - name: triton_releases
+    display_name: "Triton Releases"
     type: rss
     url: "https://github.com/triton-inference-server/server/releases.atom"
   - name: llamaindex_releases
+    display_name: "LlamaIndex Releases"
     type: rss
     url: "https://github.com/run-llama/llama_index/releases.atom"
   - name: langgraph_releases
+    display_name: "LangGraph Releases"
     type: rss
     url: "https://github.com/langchain-ai/langgraph/releases.atom"
   - name: openai_codex_releases
+    display_name: "OpenAI Codex Releases"
     type: rss
     url: "https://github.com/openai/codex/releases.atom"
   - name: claude_code_releases
+    display_name: "Claude Code Releases"
     type: rss
     url: "https://github.com/anthropics/claude-code/releases.atom"
   - name: claude_agent_sdk_python_releases
+    display_name: "Claude Agent SDK Releases"
     type: rss
     url: "https://github.com/anthropics/claude-agent-sdk-python/releases.atom"
   - name: claude_blog
+    display_name: "Claude Blog"
     type: sitemap
     url: "https://claude.com/sitemap.xml"
     # The Claude blog moved to /resources/articles/ in Oct 2026: /blog/* now
@@ -153,44 +179,55 @@ sources:
     # backfill over a few runs without delaying new posts.
     page_meta_fetch_budget: 75
   - name: claude_dev_blog
+    display_name: "Claude Developer Blog"
     type: rss
     url: "https://claude.dev/rss.xml"
   - name: hackernews_ai
+    display_name: "Hacker News AI"
     type: rss
     url: "https://hnrss.org/newest?q=(AI%20OR%20LLM%20OR%20agent%20OR%20inference)&count=30"
   - name: infoq_ai_ml
+    display_name: "InfoQ AI/ML"
     type: rss
     url: "https://feed.infoq.com/ai-ml-data-eng/"
   - name: simon_willison
+    display_name: "Simon Willison"
     type: rss
     url: "https://simonwillison.net/atom/everything/"
   - name: addyosmani_blog
+    display_name: "Addy Osmani"
     type: rss
     # Addy Osmani — agentic engineering practitioner blog (agent files, skills,
     # code review with AI). Previously ingested at weight 1.2.
     url: "https://addyosmani.com/rss.xml"
   - name: armin_ronacher
+    display_name: "Armin Ronacher"
     type: rss
     # Armin Ronacher (Flask, Earendil/Pi) — essays on agentic coding loops and
     # agent design. The feed also carries Rust/Python posts; the judge and
     # profile keywords keep those out.
     url: "https://lucumr.pocoo.org/feed.atom"
   - name: latent_space
+    display_name: "Latent Space"
     type: rss
     url: "https://www.latent.space/feed"
   - name: langchain_blog
+    display_name: "LangChain Blog"
     type: rss
     url: "https://www.langchain.com/blog/rss.xml"
     # Webflow re-stamps every item's pubDate on each site republish, so old
     # posts resurface as new. Use each page's datePublished instead.
     extract_published_from_page: true
   - name: search_agent_engineering_news
+    display_name: "Agent Engineering News"
     type: rss
     url: "https://news.google.com/rss/search?q=%28agentic+coding+OR+coding+agent+OR+agent+harness+OR+claude+code+OR+openai+codex%29&hl=en-US&gl=US&ceid=US:en"
   - name: search_llm_ops_news
+    display_name: "LLM Ops News"
     type: rss
     url: "https://news.google.com/rss/search?q=%28LLM+inference+optimization+OR+serving+latency+OR+vLLM+OR+Triton%29&hl=en-US&gl=US&ceid=US:en"
   - name: search_cn_open_weight_labs
+    display_name: "CN Open-Weight Lab coverage"
     type: rss
     # Launch/news coverage of the Chinese open-weight labs (Alibaba/Qwen,
     # Moonshot/Kimi, Zhipu/GLM, Tencent/Hunyuan, MiniMax, DeepSeek) via Google
@@ -209,21 +246,38 @@ sources:
   # search_cn_open_weight_labs comment). Quantized/format re-uploads are
   # collapsed onto the canonical repo by the collector.
   - name: hf_moonshotai_releases
+    display_name: "Moonshot AI on Hugging Face"
     type: hf_org_models
     org: moonshotai
   - name: hf_qwen_releases
+    display_name: "Qwen on Hugging Face"
     type: hf_org_models
     org: Qwen
   - name: hf_zai_glm_releases
+    display_name: "Z.ai GLM on Hugging Face"
     type: hf_org_models
     org: zai-org
   - name: hf_tencent_hunyuan_releases
+    display_name: "Tencent Hunyuan on Hugging Face"
     type: hf_org_models
     org: tencent
   - name: hf_minimax_releases
+    display_name: "MiniMax on Hugging Face"
     type: hf_org_models
     org: MiniMaxAI
+  # New agent-skill repositories that Skill Radar flags as launches: young,
+  # with SKILL.md files, and gaining stars fast (config/skills.yaml
+  # `launches`). Reads data/skills/launches.json, which skills-refresh.yml
+  # writes every 6h; the collector never calls GitHub for it. One item per
+  # launch, dated when the radar flagged it. The judge reads the repository
+  # page, whose README clears the evidence floor.
+  - name: skill_radar_launches
+    display_name: "Skill Radar launches"
+    type: skill_launches
+    lookback_days: 7
+    fetch_content: true
   - name: arxiv_cn_open_weight_reports
+    display_name: "arXiv CN Open-Weight Reports"
     type: arxiv_api
     # Primary-source technical reports from the same labs (Kimi K2.5, GLM-5,
     # MiniMax-M2, DeepSeek-V4, Qwen-* reports all ship as arXiv papers) that the
@@ -234,46 +288,55 @@ sources:
     search_query: '(cat:cs.CL OR cat:cs.AI OR cat:cs.LG) AND (ti:Qwen OR ti:Kimi OR ti:Hunyuan OR ti:DeepSeek OR ti:"GLM-4" OR ti:"GLM-5" OR ti:ChatGLM OR ti:"MiniMax-M1" OR ti:"MiniMax-M2" OR ti:"MiniMax-01")'
     max_results: 25
   - name: vllm_blog
+    display_name: "vLLM Blog"
     type: rss
     # vLLM project's own technical blog (deep inference-engineering writeups:
     # speculative decoding, semantic routing, day-0 model support) — distinct
     # from vllm_releases, which is just GitHub changelog entries.
     url: "https://vllm.ai/blog/rss.xml"
   - name: modal_blog
+    display_name: "Modal Blog"
     type: rss
     # Modal (serverless GPU platform) engineering blog — deep inference/serving
     # latency posts (speculative decoding, FlashAttention, sandbox cold starts).
     url: "https://modal.com/blog/atom.xml"
   - name: hamel_husain
+    display_name: "Hamel Husain"
     type: rss
     # Practitioner blog focused on LLM evals — direct match for the eval/
     # observability lens (e.g. "LLM Evals: Everything You Need to Know").
     url: "https://hamel.dev/index.xml"
   - name: eugene_yan
+    display_name: "Eugene Yan"
     type: rss
     # Applied ML practitioner blog (evals, agents, RAG) — low volume, high signal.
     url: "https://eugeneyan.com/rss/"
   - name: github_blog_ai_ml
+    display_name: "GitHub Blog"
     type: rss
     # GitHub Engineering's AI/ML category — agent tooling/harness engineering
     # (Copilot agentic harness evals, context handling, model routing).
     url: "https://github.blog/ai-and-ml/feed/"
   - name: philschmid
+    display_name: "Philipp Schmid"
     type: rss
     # Philipp Schmid (Google DeepMind, ex-Hugging Face) — high-cadence practitioner
     # blog on agent architectures, fine-tuning, and inference/deployment engineering.
     url: "https://www.philschmid.de/rss"
   - name: interconnects
+    display_name: "Interconnects"
     type: rss
     # Nathan Lambert (Allen Institute for AI) — frequent, widely-cited analysis of
     # RLHF/post-training methods and frontier model internals.
     url: "https://www.interconnects.ai/feed"
   - name: sebastian_raschka
+    display_name: "Sebastian Raschka"
     type: rss
     # Sebastian Raschka's "Ahead of AI" — LLM architecture/training analysis from
     # a recognized author (Build a Large Language Model From Scratch).
     url: "https://magazine.sebastianraschka.com/feed"
   - name: databricks_blog
+    display_name: "Databricks Blog"
     type: rss
     # Databricks' engineering/product blog — coding-agent benchmarking on a
     # multi-million-line codebase, agentic-coding cost control, enterprise
@@ -292,12 +355,14 @@ sources:
       # merely pose a question mid-title are kept.
       - "(?i)^what (is|are)\\b"
   - name: lilian_weng
+    display_name: "Lilian Weng"
     type: rss
     # Lilian Weng (ex-OpenAI) — Lil'Log. Extremely low volume (~1-4 posts/year) but
     # foundational, widely-cited agent-engineering essays; same low-cadence
     # tradeoff as hamel_husain/eugene_yan, just sparser.
     url: "https://lilianweng.github.io/index.xml"
   - name: archer_hume
+    display_name: "Archer Hume"
     type: rss
     # Archer Hume — personal essay blog. Long-form black-box reverse-engineering
     # of shipped model/API behaviour (latency-signature probing to infer serving
@@ -309,6 +374,7 @@ sources:
     # Jev with 10,000 API calls" floors a post about transformer architecture.
     fetch_content: true
   - name: kun_chen
+    display_name: "Kun Chen"
     type: rss
     # Kun Chen (ex-Meta/Microsoft/Atlassian) — "Kun's Field Notes" on Substack.
     # Practical agentic-engineering notes (AGENTS.md design, agent configs,
@@ -325,6 +391,7 @@ sources:
     content_exclude_regex:
       - "(?i)[^.]*field notes (about|on) (frontier )?agentic engineering\\.?"
   - name: felix_rieseberg
+    display_name: "Felix Rieseberg"
     type: rss
     # Felix Rieseberg (Electron maintainer, works on Claude at Anthropic) - Ghost
     # blog. Very low volume: 2026 posts are first-hand "how I build with Claude"
@@ -334,6 +401,7 @@ sources:
     # the real publish dates (archive posts carry 2018-2025 dates).
     url: "https://felixrieseberg.com/rss/"
   - name: semianalysis
+    display_name: "SemiAnalysis"
     type: rss
     # SemiAnalysis (Dylan Patel et al.) on Substack. Data-heavy AI infrastructure
     # analysis, ~3 posts/week: inference cost and serving benchmarks
@@ -346,6 +414,7 @@ sources:
     # so relevance_floor can already tell the AI posts from the pure
     # chip/datacenter-power ones on title + teaser alone.
   - name: ai_native_dev
+    display_name: "AI Native Dev"
     type: youtube_channel
     # @tessl-ai resolves to this channel (display name "AI Native Dev"). The
     # long-form playlist (`UULF` + the id after `UC`) excludes Shorts at the
@@ -355,7 +424,6 @@ sources:
     channel_id: UCg3pI4p6OKSFrDVZcwRIx8A
     handle: "@tessl-ai"
     playlist_id: UULFg3pI4p6OKSFrDVZcwRIx8A
-    publisher_name: "AI Native Dev"
     include_shorts: false
     poll_interval_minutes: 60
     # The same show publishes a podcast feed with official `podcast:transcript`
@@ -365,6 +433,7 @@ sources:
     # 2-minute demos) have no match and fall back to the video description.
     transcript_feed: "https://rss.buzzsprout.com/2375985.rss"
   - name: lennys_podcast
+    display_name: "Lenny's Podcast"
     type: youtube_channel
     # @lennyspodcast, display name "Lenny's Podcast: Product | Career | Growth".
     # Owner-requested; see the 2026-11-02 ADR. The show is mostly product,
@@ -379,7 +448,6 @@ sources:
     # The channel feed interleaves Shorts with the weekly episode (11 of the
     # last 15 entries), so read the long-form `UULF` playlist instead.
     playlist_id: UULF6t1O76G0jYXOAoYCm153dA
-    publisher_name: "Lenny's Podcast"
     include_shorts: false
     poll_interval_minutes: 60
     # No `transcript_feed`: the show's Substack audio feed

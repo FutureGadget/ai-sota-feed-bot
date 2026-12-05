@@ -1,7 +1,7 @@
 ---
 title: "Agent groups converge on one stance as they discuss; diversity helps only when influence tracks competence"
 date: 2026-11-30
-theme: when-it-pays
+theme: topology-and-roles
 evidence: [3fefd911a06854d9, 991f9491515e5702]
 ---
 Two arXiv studies test the "many diverse agents" premise:

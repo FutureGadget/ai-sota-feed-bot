@@ -10,6 +10,7 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="AI Voices — people worth reading" />
@@ -21,18 +22,18 @@
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261119-readable" />
-  <script defer src="/posthog-client.js?v=20261128-recap-links"></script>
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-glitch" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261119-readable"></script>
+  <script defer src="/site-chrome.js?v=20261205-glitch"></script>
   <style>
     /* AI Voices — "AI operations instrument" family member. Reader job: decide
        who is worth reading and why. Signature: an annotated reading guide — each
@@ -41,7 +42,7 @@
        line). No boxed cards, no link pills, no ranking numbers — the curated
        order is editorial, not a leaderboard. */
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
-    body { margin:0; line-height:1.5; overflow-x:clip; background:var(--bg); color:var(--fg);
+    body { margin:0; line-height:calc(1.5 + var(--lead, 0)); overflow-x:clip; background:var(--bg); color:var(--fg);
       font-family:var(--font-sans); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
@@ -53,14 +54,14 @@
     main { width:100%; max-width:980px; margin:1rem auto; padding:0 1.35rem 3rem; overflow-x:clip; }
     header { margin-bottom: 1rem; }
     .topbar { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
-    .topbar h1 { margin:0; font-size:1.5rem; line-height:1.2; overflow-wrap:anywhere; }
+    .topbar h1 { margin:0; font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); overflow-wrap:anywhere; }
     #meta { margin:.35rem 0 0; font-family:var(--font-mono);
-      font-size:.78rem; letter-spacing:.03em; color:var(--muted); }
+      font-size:.8125rem; letter-spacing:.03em; color:var(--muted); }
     .muted { color: var(--muted); }
 
     menu { display:flex; flex-wrap:wrap; gap:.45rem .6rem; padding:0; margin:.85rem 0 0; align-items:center; }
     menu a[role="button"] {
-      font-family:var(--font-mono); font-size:.74rem; letter-spacing:.03em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
       padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
       border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
       text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
@@ -69,38 +70,38 @@
 
     .voices-hero { margin:2.3rem 0 1.6rem; }
     .voices-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .voices-headline { margin:0; max-width:20ch; font-family:var(--font-display);
-      font-size:clamp(2.4rem,6vw,4rem); font-weight:700; letter-spacing:-.045em; line-height:.95; }
-    .voices-thesis { max-width:44rem; margin:1rem 0 0; font-size:1rem; line-height:1.62; }
+      font-size:calc(clamp(2.4rem,6vw,4rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.95, var(--lead-floor, 0)); }
+    .voices-thesis { max-width:44rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
 
     .voices-list { border-top:1px solid var(--border); margin:1.7rem 0 0; }
     .voice { display:grid; grid-template-columns:minmax(11rem,.34fr) minmax(0,1.66fr);
       gap:.5rem 2.2rem; padding:1.5rem 0; border-bottom:1px solid var(--border); }
     .voice-who { min-width:0; }
     .voice-name { margin:0 0 .4rem; font-family:var(--font-display);
-      font-size:1.42rem; line-height:1.08; letter-spacing:-.02em; }
+      font-size:1.42rem; line-height:calc(1.08 + var(--lead, 0)); letter-spacing:calc(-.02em * var(--tight, 1)); }
     .voice-name a { color:inherit; text-decoration:none; }
     .voice-name a:hover { color:var(--accent); }
     .voice-role { margin:0; font-family:var(--font-mono);
-      font-size:.68rem; line-height:1.55; letter-spacing:.02em; color:var(--muted); }
+      font-size:.75rem; line-height:calc(1.55 + var(--lead, 0)); letter-spacing:.02em; color:var(--muted); }
     .voice-note { min-width:0; max-width:44rem; }
-    .voice-why { margin:0; font-size:1.05rem; line-height:1.62; }
+    .voice-why { margin:0; font-size:1.05rem; line-height:calc(1.62 + var(--lead, 0)); }
     .voice-read { margin:.75rem 0 0; font-family:var(--font-mono);
-      font-size:.68rem; letter-spacing:.04em; color:var(--muted); }
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
     .voice-read .voice-read-label { font-weight:700; letter-spacing: 0; text-transform: none;
       color:var(--muted); margin-right:.6rem; }
     .voice-read a { text-decoration:none; white-space:nowrap; }
     .voice-read a:hover { text-decoration:underline; }
-    .voice-read .sep { color:var(--border); margin:0 .4rem; }
+    .voice-read .sep { color:var(--separator); margin:0 .4rem; }
 
     footer { margin-top:2.2rem; padding-top:.9rem; border-top:1px solid var(--border);
-      color:var(--muted); font-size:.82rem; }
+      color:var(--muted); font-size:.875rem; }
     button:focus-visible, a:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
-      .voices-headline { font-size:2.6rem; }
+      .voices-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
       .voice { grid-template-columns:1fr; gap:.55rem; }
       .voice-name { font-size:1.32rem; }
     }
@@ -110,7 +111,7 @@
   <main>
     <header class="site-chrome" data-site-section="/voices">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
           <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
@@ -135,7 +136,7 @@
         <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
     </header>
 
@@ -161,7 +162,6 @@
       localStorage.setItem('theme', theme);
       const btn = document.getElementById('themeToggle');
       if (btn) {
-        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
         btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
         btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
       }
@@ -331,7 +331,7 @@
   <!-- "New updates" nav indicators + the feed's "Fresh from the Editor's Desk"
        strip — shared logic in /nav-updates.js; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
 
 </body>
 </html>

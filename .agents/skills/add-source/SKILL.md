@@ -47,9 +47,13 @@ The registry is split by who gathers the source:
 - `config/sources/browsed.yaml`: a scheduled browsing routine gathers it and
   commits files under `data/browsed/`; the collector reads those files. Today
   this is only `x_watch` (X accounts, gathered by the `x-watch` routine). Add an
-  entry `{name: x_<handle lowercase>, type: x_watch, handle: <handle>}`, map it
+  entry `{name: x_<handle lowercase>, display_name: <name as X shows it>, type: x_watch, handle: <handle>}`, map it
   to the `practitioner_posts` slot in step 2, and skip steps 3-4: the source has
   no items until the routine's next run.
+
+Every source needs a `display_name`: the only name readers see for it in
+bylines, on static pages and in email (`tests/test_source_display_names.py`).
+Then run `python3 pipeline/render_home.py` so the home pages carry the new name.
 
 For a fetched source, pick the `type` and required fields:
 
@@ -58,10 +62,11 @@ For a fetched source, pick the `type` and required fields:
 | `rss` | `url`; optional `extract_published_from_page` when the feed's dates are re-stamped (check that old posts carry old pubDates) | RSS/Atom feeds; GitHub releases (`.../releases.atom`); Google News search RSS |
 | `sitemap` | `url`, `include_prefixes`, `extract_published_from_page`, `page_meta_cache_ttl_hours` | sites with no clean RSS (filter URLs by path prefix) |
 | `arxiv_api` | `category`, `max_results` | arXiv categories |
-| `youtube_channel` | `channel_id` (or `playlist_id`), optional `transcript_feed`, `publisher_name`, `include_shorts` | YouTube channels; long-form `UULF` playlist, optional companion podcast transcripts |
+| `youtube_channel` | `channel_id` (or `playlist_id`), optional `transcript_feed`, `include_shorts` (`display_name` is the channel name) | YouTube channels; long-form `UULF` playlist, optional companion podcast transcripts |
 
 ```yaml
   - name: my_new_source        # unique; this name is the key everywhere else
+    display_name: "Example Blog"
     type: rss
     url: "https://example.com/feed.xml"
 ```

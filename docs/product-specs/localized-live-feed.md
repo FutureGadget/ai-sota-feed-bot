@@ -32,7 +32,7 @@ Behavior of a localized page.
   alternates.
 - It requests `/api/feed?locale=ko`, `/api/playbook?locale=ko`, and
   `/api/updates?locale=ko`. The feed is the English home's feed for the same
-  parameters (see "Per-card translations"). The Editor's Desk strip and panels
+  parameters (see "Per-card translations"). The Editor's Desk panels
   read `/api/updates` (see "Per-item translations: the Editor's Desk").
 - A card with no current translation keeps its English text. Its title and
   summary carry `lang="en"` and a muted "영문" tag, so readers and screen readers
@@ -84,7 +84,10 @@ the translation key (the card's URL without a trailing slash):
 
 A card is translated whole or not at all. Its title, summary, why-it-matters
 line, and also-covered titles come from one call, so a card never mixes
-languages. This file is the only localized feed artifact. `scripts/r2_sync.py`
+languages. A mechanical why (the ranking's `Matches feed focus:` line or the
+legacy placeholder, defined once in `config/mechanical_why.json`) is never sent
+for translation and is stored in English: the card shows the localized
+"ranked because" line instead. This file is the only localized feed artifact. `scripts/r2_sync.py`
 publishes it and the Worker preloads it for `/api/feed?locale=<l>`.
 
 ## Overlay contract
@@ -92,12 +95,21 @@ publishes it and the Worker preloads it for `/api/feed?locale=<l>`.
 `/api/feed?locale=ko` returns the normal English response for the same params.
 Each item whose stored `source_hash` equals the hash of the item as served (after
 coverage decoration) gets `title`, `summary_1line`, `why_it_matters`, and
-`also_covered[].title` from the store. Every item carries
+`also_covered[].title` from the store, except that a mechanical English
+`why_it_matters` stays English even when an older entry holds a translation of
+it, so the client still replaces it with its ranked line. Every item carries
 `i18n: {"locale": "ko", "translated": true|false}`. A stale or missing entry
 leaves the English text with `translated: false`. The two hash implementations
 (`_source_hash` in Python, `sourceHash` in `api/feed.js`) are pinned together by
 `tests/test_source_hash_parity.py`. The default locale and unknown locales get no
 overlay and no `i18n` field.
+
+The `brief` follows the headline's language. A translated card carries the
+stored localized `brief` when the entry has one, and no `brief` key otherwise.
+The English brief is never shown under a translated headline. An untranslated
+card (`translated: false`) keeps the English `brief` from
+`pipeline/summaries.py`. Neither hash includes `brief`, so writing or
+rewriting an English brief never makes a card stale.
 
 ## Translation pipeline
 
@@ -107,7 +119,7 @@ English feed is built. Per run:
 1. Fetch the English home's default `/api/feed` request: Brief, rolling 24-hour
    arrival window, limit 200. `home_params` mirrors `buildFeedUrl()` in
    `ui/templates/index.html`, and a test fails when they drift. Then fetch the
-   same request for the Releases tab (`label=release`), because the Brief
+   same request for the Releases view (`label=release`), because the Brief
    leaves releases out. Brief cards come first, so they are translated first.
 2. Skip each card whose stored `source_hash` and `model` still match.
 3. Translate the rest, one call per card, at most `MAX_TRANSLATIONS` (60) per
@@ -124,7 +136,7 @@ localized_feed_budget usd_spent=<n> cap=<n> month=<YYYY-MM>
 
 ## Per-item translations: the Editor's Desk
 
-The "Latest from the Editor's Desk" strip and the updates panels list the
+The Editor's Desk updates panels list the
 editorial catalog (`lib/editorial-catalog.js`, served by `/api/updates`): recap,
 storyline, topic, foundation, and playbook items. Each shows a title and a
 one-line summary. On `/ko/` each item is Korean where a current translation
@@ -249,7 +261,7 @@ pipeline/translator.py             # Claude calls and the USD ledger
 api/feed.js                        # per-card overlay
 lib/update-translations.js         # per-item desk overlay (/api/updates)
 lib/locales.js                     # locales and the kill switch
-web/nav-updates.js                 # the desk strip and panels
+web/nav-updates.js                 # the desk panels
 data/i18n/<locale>/feed/cards.json # the card store
 data/i18n/<locale>/updates/titles.json # the desk store
 ui/templates/index.html            # the one home template
@@ -288,4 +300,4 @@ Never:
   analytics events.
 - Commit translation API keys or provider secrets.
 - Translate other lenses or other languages' feeds without a request: the
-  store covers the home's default request and its Releases tab only.
+  store covers the home's default request and its Releases view only.

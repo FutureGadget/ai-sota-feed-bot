@@ -1,9 +1,2122 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-memory",
-  "source_hash": "ca80611b71d24176ac9c46b22d008625d7643d7cc441300f67d827131007012a",
-  "translated_at": "2026-11-07T03:21:50.338660+00:00",
-  "model": "claude-opus-5-5 (refresh of google/gemma-4-e4b)",
+  "source_hash": "82e621445a03b36e3336a9ba731a373fa515ea02672392d95578bb4d733db8dc",
+  "translated_at": "2026-12-04T11:57:54.126247+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
-  "title": "에이전트의 단계 및 세션 간 기억 소실 문제"
+  "slug": "agent-memory",
+  "kind": "obstacle",
+  "title": "에이전트는 단계와 세션을 넘어 잊어버린다",
+  "area": "memory",
+  "status": "active",
+  "summary": "에이전트의 작업 메모리는 컨텍스트 윈도우인데, 용량이 유한하고 실행이 끝날 때마다 초기화된다. 장기 과제에서는 앞선 단계를 잊고, 같은 작업을 반복하며, 사용자의 의도를 놓친다. 그래서 \"에이전트 메모리\"(무엇을, 어디에 저장하고, 어떻게 다시 불러올지)는 프롬프트를 손보는 수준이 아니라 핵심 아키텍처 문제가 된다.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>에이전트의 작업 메모리는 컨텍스트 윈도우인데, 용량이 유한하고 실행이 끝날 때마다 초기화된다. 장기 과제에서는 앞선 단계를 잊고, 같은 작업을 반복하며, 사용자의 의도를 놓친다. 그래서 &quot;에이전트 메모리&quot;(무엇을, 어디에 저장하고, 어떻게 다시 불러올지)는 프롬프트를 손보는 수준이 아니라 핵심 아키텍처 문제가 된다.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p>이 분야는 <strong>메모리를 계층형 시스템으로 보는 방향</strong>으로 수렴했다. 실시간 컨텍스트 윈도우, 과거 상호작용의 에피소드 로그, 사실·선호·절차를 담는 영속 저장소로 나뉜다. 이런 구분은 이제 실제 컴포넌트로 출시되며, 팀들이 이미 운영 중인 인프라(Elasticsearch, Postgres, Redis) 위에 올라가고 <a href=\"/topic/mcp\">MCP</a>로 노출되는 경우가 많다. 최근에는 메모리를 무엇을 쓸지 정하고, 범위를 지정하고, 통합하고, 잊는 수명 주기로 보는 시각도 나온다.</p>\n<p><strong>어려운 문제는 쓰기와 recall 경로로 옮겨갔다.</strong> 유사도 검색은 논리적으로 관련 있지만 표현이 다른 사실을 놓치고, 추가만 가능한 저장소는 낡은 사실을 계속 살려 둔다. 한 연구에서는 폐기(revocation) 기능이 없는 메모리가 아예 메모리가 없는 경우보다 낮은 점수를 받았다. <code>CLAUDE.md</code> 같은 지침 파일은 쓰기 측면의 사례다. 규칙을 지우는 것이 추가하는 것보다 위험하기 때문에 계속 커진다.</p>\n<p><strong>직접 구축이냐 구매냐가 시장을 가르고 있다.</strong> 관리형 서비스와 함께 로컬 우선의 단일 파일 저장소가 줄줄이 등장했다. 후자 중 여럿은 루프에 LLM 없이 BM25와 벡터로 검색하며, LongMemEval에서 90% 중반대의 recall을 보고한다.</p>\n<p><strong>무결성은 아직 풀리지 않은 문제다.</strong> 메모리에는 오염된 사실, 숨겨진 인젝션, 위조된 추론, 아첨성 recall이 들어올 수 있고, 벤치마크를 보면 recall이 높다고 해서 에이전트가 메모리를 잘 활용하는 것은 아니다. 평가는 고정된 Add/Search 파이프라인과 비용을 고려한 채점 쪽으로 성숙해 가고 있다.</p>\n<p>반대편에는 물량으로 밀어붙이는 접근이 있다. 1M 토큰 윈도우와 재귀적 디스패치 덕에 일부 실행은 메모리 엔지니어링 없이도 된다(<a href=\"/topic/context-compaction\">컨텍스트 압축</a> 참고). 하지만 이런 방식은 세션 간에 아무것도 넘겨주지 못한다.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>메모리는 에이전트의 비용, 레이턴시, 신뢰성이 충돌하는 지점이다. 모든 것을 컨텍스트에 밀어 넣는 방식은 단순하지만 토큰 비용과 레이턴시가 폭증하고 그래도 잊어버린다. 외부 저장소를 쓰면 검색 단계가 하나 늘고 최신성·일관성 문제가 생긴다. 압축이냐 검색이냐 둘 다냐, 직접 구축이냐 구매냐는 결정은 축출 정책, 인덱스 유지보수, 폐기, 사용자별 격리, recall 평가 같은 운영 부담이 계속 따르는 인프라 결정이며, 한 번 연동하고 끝나는 일이 아니다. 쓰기 경로는 보안 경계이기도 하다. 에이전트가 저장한 것은 나중에 신뢰받는 컨텍스트가 된다.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "architectures",
+      "title": "계층형 및 수명 주기 메모리 아키텍처",
+      "summary": "작업·에피소드·장기 계층은 이미 정착된 방식이며 이제 기존 인프라 위의 제품으로 출시되고 있다. 최근 연구는 메모리를 쓰기, 범위 지정, 통합, 망각의 수명 주기로 다룬다.",
+      "count": 18
+    },
+    {
+      "key": "local-first-stores",
+      "title": "직접 구축 vs. 구매: 관리형 서비스와 개발자 소유 저장소",
+      "summary": "관리형 메모리 서비스가 로컬 우선의 단일 파일 저장소 물결과 경쟁하고 있으며, 후자는 루프에 LLM 없이 BM25와 벡터로 검색하는 경우가 많다.",
+      "count": 19
+    },
+    {
+      "key": "shared-memory",
+      "title": "에이전트 간 메모리 공유와 사용자 간 격리",
+      "summary": "이제 하나의 메모리가 여러 에이전트와 도구를 지원하면서 쓰기 충돌과 구성 문제가 생기고, 호출자 간에 컨텍스트가 새지 않도록 사용자별 범위 지정이 필요해졌다.",
+      "count": 11
+    },
+    {
+      "key": "recall-and-curation",
+      "title": "무엇을 쓰고, 언제 폐기하고, 어떻게 recall할 것인가",
+      "summary": "유사도 기반 recall은 논리적으로 관련 있는 사실과 이미 대체된 낡은 사실을 놓친다. 그래서 연구는 폐기, 쓰기 시점의 큐레이션, 저장소를 대상으로 추론하는 recall로 옮겨가고 있다.",
+      "count": 22
+    },
+    {
+      "key": "memory-integrity",
+      "title": "오염된 메모리, 숨겨진 메모리, 아첨하는 메모리",
+      "summary": "영속 메모리는 영속적인 공격 표면이다. 오염된 사실, 숨겨진 인젝션, 위조된 추론, 아첨이 모두 쓰기 경로를 통과한다.",
+      "count": 15
+    },
+    {
+      "key": "measuring-memory",
+      "title": "메모리 벤치마크와 리더보드",
+      "summary": "메모리 평가는 사실 recall에서 활용도, 실패 양상, 작업 완수로 옮겨가고 있으며, 고정 파이프라인으로 채점하고 비용을 축에 포함한다.",
+      "count": 10
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-03-dc-bench-decision-critical",
+      "topic": "agent-memory",
+      "date": "2026-12-03",
+      "title": "DC-Bench: 에이전트 메모리는 사실을 복원하지만 올바른 다음 행동을 고르는 데 쓰는 경우는 드물다",
+      "theme": "measuring-memory",
+      "html": "<p>DC-Bench는 웹, 데스크톱, 모바일, 도구 사용 전반에 걸쳐 800개의 궤적 쌍을 구성한다. 각 쌍은 과제와 현재 관찰이 같지만, 올바른 다음 행동을 바꾸는 앞선 사실 하나가 다르다. 쌍으로 채점하므로 한쪽 궤적에만 맞는 기본 답변은 점수를 얻지 못한다.</p>\n<p>기존 메모리 방법 12개 중 최고 성적은 사실 복원(L1)에서 57.5%였지만, 그 사실에 따라 행동하는 것(L2)에서는 <strong>27.9%</strong>에 그쳤다. 저자들이 제안한 학습이 필요 없는 DC-Ledger는 값이 달라지면 행동이 어떻게 바뀌는지를 물어 필드를 고르며, 64.6%와 37.5%를 기록한다.</p>\n<p>개발자에게: recall 벤치마크는 메모리 품질을 과대평가한다. 저장된 상태를 검색할 수 있는지만이 아니라 그것이 결정을 바꾸는지 테스트해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "05d94080313450b7",
+          "title": "DC-Bench: Does Agent Memory Keep What Decisions Depend On?"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-vernier-joint-evidence-selection",
+      "topic": "agent-memory",
+      "date": "2026-12-01",
+      "title": "검색된 대화 턴을 함께 채점하면 더 적은 토큰으로 LongMemEval에서 오프라인 메모리 빌더를 앞선다",
+      "theme": "recall-and-curation",
+      "html": "<p>Vernier는 장기 대화 메모리를 위한 근거를 한 번에 선택한다. 검색된 턴을 각각 따로 순위 매기지 않고, 고정된 리트리버 위에서 함께 채점한다. 저자들은 더 적은 토큰을 담으면서도 LongMemEval에서 오프라인 메모리 빌더와 전체 예산 리랭킹보다 나은 결과를 보고한다.</p>\n<p>개발자에게: 오프라인으로 메모리 인덱스를 만들지 않아도 패킹 단계에서 메모리 품질을 높일 수 있다. 후보들을 서로 비교하면 독립 채점이 놓치는 중복 턴과 상호 보완적인 턴을 잡아낼 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "56889fb471ae6363",
+          "title": "Compare Before You Pack: Single-Pass Joint Evidence Selection for Long-Term Conversational Memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-01-staleworld-derivation-certificates",
+      "topic": "agent-memory",
+      "date": "2026-12-01",
+      "title": "API가 조용히 바뀌면 에이전트 노트가 낡는다. 읽는 시점에 각 노트의 전제를 검사하면 이를 잡아낼 수 있다",
+      "theme": "memory-integrity",
+      "html": "<p>StaleWorld는 에피소드 사이에 아무 신호 없이 데이터베이스와 API가 바뀌는 787개 과제의 AppWorld 벤치마크다. Derivation-Certificate Memory는 각 에이전트 노트를 도출된 전제와 함께 저장하고, 노트를 읽을 때 그 전제를 실제 환경과 대조해 검사한다.</p>\n<p>개발자에게: 지난주에 기록된 메모리는 스키마나 API가 바뀌면 자신 있게 틀릴 수 있다. 결론만이 아니라 메모리가 의존하는 것을 저장해야 에이전트가 행동하기 전에 다시 검증할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "41f4145198fd2b3e",
+          "title": "When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-30-mnemonic-proxy-archive",
+      "topic": "agent-memory",
+      "date": "2026-11-30",
+      "title": "턴을 요약하지 않고 보관하는 프록시 덕분에 32K 로컬 에이전트가 128K 윈도우보다 오래 버텼다",
+      "theme": "local-first-stores",
+      "html": "<p>Mnemonic Proxy는 코딩 에이전트(opencode)와 로컬 모델 서버 사이에 놓여, 대화 원문을 요약하지 않고 그대로 보관한다. 모델은 <code>recall</code> 도구로 이전 턴을 가져온다. 저자가 같은 GPU 메모리에서 Qwen3.5-9B로 진행한 9턴 테스트에서, 일반 128K 윈도우는 6턴 즈음 가득 찼지만 32K에 프록시를 더한 구성은 1턴의 값을 그대로 유지한 채 9턴에 도달했다.</p>\n<p>같은 보고서에 단서도 있다. 모델이 <code>recall</code>을 별다른 유도 없이 쓴 것은 세션 세 개 중 하나뿐이었다. 개발자에게: 보관 후 recall 방식은 작은 로컬 GPU에서 컨텍스트를 확보해 주지만, recall은 여전히 모델이 찾아보기로 결정하는 데 달려 있으므로 힌트나 강제 조회 단계가 필요하다.</p>",
+      "evidence": [
+        {
+          "sid": "ef546c630dcfa6ac",
+          "title": "Long-Term Memory for a 32K Local Agent: Testing Mnemonic Proxy"
+        }
+      ],
+      "also": [
+        {
+          "slug": "context-compaction",
+          "title": "Context compaction: summarize, compress, and curate the working set"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30-memory-lineage-repair",
+      "topic": "agent-memory",
+      "date": "2026-11-30",
+      "title": "출처 그래프는 에이전트 메모리에서 낡은 결론의 95-100%를 찾아내지만, 찾는다고 고쳐지는 것은 아니다",
+      "theme": "memory-integrity",
+      "html": "<p>영속 에이전트 메모리에서 사실 하나가 바뀌면 그 사실에서 파생된 결론이 낡는다. 이 arXiv 논문은 LLM이 부여한 출처 그래프(각 메모리가 무엇에서 도출됐는지 기록)를 통제된 테스트베드에서 검증하며, 계보를 따라가면 낡은 하위 메모리의 <strong>95-100%</strong>에 도달한다.</p>\n<p>두 번째 발견이 더 중요하다. 수정의 적절성은 구조적 충실도와 다르다. 올바른 계보 그래프는 어떤 메모리를 다시 봐야 하는지는 알려 주지만, 다시 쓴 메모리가 맞다는 것을 보장하지는 않는다. 개발자에게: 기록하는 모든 메모리에 도출 링크를 저장해 무효화를 그래프 탐색으로 만들고, 수정 단계는 조회와 별도로 평가해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "1da85df485389820",
+          "title": "When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-26-task-memory-steering",
+      "topic": "agent-memory",
+      "date": "2026-11-26",
+      "title": "TASK 메모리는 텍스트 노트에 활성화 스티어링과 제거 가능한 편집을 더해 메모리 무시 오류를 줄인다",
+      "theme": "memory-integrity",
+      "html": "<p>텍스트만 쓰는 메모리는 사용 시점에 실패한다. 모델이 노트를 컨텍스트에 갖고 있는데도 기존 지식으로 답한다. TASK 메모리는 각 메모리를 텍스트 노트, 활성화 스티어링 벡터, 고정된 모델에 적용하는 제거 가능한 지식 편집으로 저장한다. 저자들은 10개의 모델-데이터셋 조합에서 메모리 무시 오류가 <strong>최대 1.5%</strong>라고 보고한다.</p>\n<p>개발자에게: 가중치나 활성화에 접근해야 하므로 API 모델이 아니라 자체 호스팅하는 오픈 모델에만 적용된다. 운영상 중요한 부분은 &quot;제거 가능한&quot; 편집이다. 재학습 없이 메모리를 삭제할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "69a487d02c92b580",
+          "title": "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-25-sag-mem-lexical-memory",
+      "topic": "agent-memory",
+      "date": "2026-11-25",
+      "title": "SAG-Mem: 원본 대화 청크와 BM25 확장만으로, 쓰기 시점에 LLM 없이 LoCoMo와 LongMemEval 정상에 올랐다",
+      "theme": "architectures",
+      "html": "<p>SAG-Mem은 전체 대화 메시지를 겹치지 않는 청크로 나눠 어휘 인덱스 뒤에 저장한다. 메모리를 구축할 때 <strong>모델 추론이 필요 없다</strong>. 추출, 요약, 그래프 생성이 모두 없다. 질의 시점에는 BM25가 후보를 가져오고, 증거 평가기가 유용한 청크를 남기며, 그 청크의 용어로 두 번째 검색 라운드를 수행한다. 상대적 시간 표현에는 달력 날짜를 주석으로 붙인다. LoCoMo에서 <strong>83.08</strong>, LongMemEval에서 <strong>80.20</strong>을 기록했으며, 후자에서는 가장 강한 베이스라인보다 <strong>7.2점</strong> 높다. 임베딩 점수를 쓰는 <em>Lite</em> 변형은 전체 컨텍스트보다 낮은 비용으로 77.09/77.20에 도달한다.</p>\n<p>개발자 참고: 파생 메모리는 원본의 세부 정보를 잃고, 만드는 데 추론 비용이 든다. 원문을 그대로 보존하고 질의 시점에 노력을 들이는 방식은 넘어서기 어려운 저렴하고 강력한 베이스라인이다.</p>",
+      "evidence": [
+        {
+          "sid": "8dc412120c61e17c",
+          "title": "SAG-Mem-1.0 Technical Report"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-25-leto-utility-memory",
+      "topic": "agent-memory",
+      "date": "2026-11-25",
+      "title": "Leto는 과거에 얼마나 충실한지가 아니라 다음 답변을 개선하는지로 메모리를 채점한다",
+      "theme": "recall-and-curation",
+      "html": "<p>Leto는 메모리를 예측 문제로 본다. 대화 세부 내용을 인덱스로 접근 가능하게 유지하다가, 요청이 들어올 때마다 메모리를 <em>리플레이</em>해 요청에 명시되지 않은 컨텍스트를 제공한다. 유틸리티 루프는 응답 결과를 활용해 이후 선택을 개선한다. 5개 벤치마크에서 6개 메모리 시스템과 비교한 결과, 가장 강한 시스템보다 PrefEval 정확도는 <strong>16.3점</strong>, PERMA 작업 완료율은 <strong>3.1점</strong> 앞서고, MemoryArena에서도 선두이며 체인이 깊어질수록 격차가 커진다. 긴 컨텍스트 작업에서는 원본 기록 검색과 대등한 성능을 내면서 더 적은 토큰을 제공한다.</p>\n<p>개발자 참고: 충실한 메모리 저장소도 쓸모없는 컨텍스트를 제공할 수 있다. 메모리는 이후 답변에 미치는 영향으로 측정하고, 그 신호를 무엇을 제공할지 결정하는 데 되먹여야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "9f9cac7b2636dce8",
+          "title": "Leto: Utility-Centric Agent Memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-24-memory-mcp-tarpit",
+      "topic": "agent-memory",
+      "date": "2026-11-24",
+      "title": "에이전트 메모리 MCP 저장소는 약 8,000개이며, 대부분 별이 0개이고 한 달 안에 멈춘다",
+      "theme": "local-first-stores",
+      "html": "<p>GitHub 전수 조사는 직접 라벨링한 200개 표본을 근거로 에이전트 메모리 MCP 서버가 약 <strong>7,970</strong>개라고 추정한다. 대부분 같은 세 가지 스토리지 백엔드를 재사용하고, 스타가 0개이며, 한 달 안에 푸시가 끊긴다. MCP 서버를 제공하는 고스타 메모리 프로젝트 13개의 스타를 합치면 <strong>506,637</strong>개다. 저자의 주장은 독립형 메모리 제품이 메모리를 직접 탑재한 호스트와 하네스에 밀린다는 것이다.</p>\n<p>개발자 참고: 작은 메모리 MCP 서버를 고르면 다음 달에 방치될 수 있는 의존성이 하나 늘어난다. 사용 중인 하네스의 내장 메모리나 관리되는 소수의 프로젝트를 우선 고려하고, 데이터는 이미 운영 중인 저장소에 두는 편이 낫다.</p>",
+      "evidence": [
+        {
+          "sid": "da091c806052aac1",
+          "title": "The Agent Memory Tarpit: ~8k GitHub Repos and Counting"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24-composed-distilled-policies",
+      "topic": "agent-memory",
+      "date": "2026-11-24",
+      "title": "따로 증류한 3B 메모리 쓰기 정책과 검색 정책이 공동 학습 없이 73.1%에 도달했다",
+      "theme": "architectures",
+      "html": "<p><em>Composing Independently Distilled Memory and Retrieval Policies</em>는 3B 메모리 작성기와 3B 검색기를 따로 학습한 뒤, 둘을 고정된 답변 생성기에 연결한다. LongMemEval 기반 벤치마크에서 이 조합은 <strong>73.1%</strong>를 기록했고, 기존 RL로 학습한 메모리 전문 모델은 <strong>36.2%</strong>였다.</p>\n<p>개발자 참고: 메모리 쓰기와 읽기는 작고 교체 가능한 별도 컴포넌트로 분리할 수 있다. 그러면 작성기를 재학습하거나 답변 모델을 건드리지 않고도 검색기를 업그레이드하거나 감사할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "e5715f39ebf46303",
+          "title": "Composing Independently Distilled Memory and Retrieval Policies for Long-Term Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-22-loom-namespaced-shared-memory",
+      "topic": "agent-memory",
+      "date": "2026-11-22",
+      "title": "ClickHouse Loom은 네임스페이스 범위의 읽기·쓰기 토큰으로 코딩 에이전트 간에 메모리를 공유한다",
+      "theme": "shared-memory",
+      "html": "<p>ClickHouse가 Claude Code, Codex, Cursor, 커스텀 에이전트가 하나의 장기 메모리를 공유하게 해 주는 셀프 호스팅 MCP 서버 Loom을 오픈소스로 공개했다. 팀 모드에서는 <strong>각 에이전트가 읽기 또는 쓰기 역할이 지정된 네임스페이스 범위의 토큰을 보유</strong>하므로, 모든 네임스페이스를 모든 에이전트에 열지 않고도 한 에이전트가 배운 내용을 다음 에이전트가 볼 수 있다. 메모리는 자신이 설명하는 파일과 심볼에 연결되고, 리팩터링 후에도 따라가며, 해당 코드가 바뀌면 표시된다. 저장소는 ClickHouse이며, 실시간 메모리 상태용으로 Postgres를 선택할 수 있다.</p>\n<p>벤더가 밝힌 결과는 다음과 같다. LongMemEval-S 증거 검색에서 상위 30개 메모리 기준 <strong>98.6%</strong>, 고정된 <code>gpt-5</code> 리더 사용 시 답변 정확도 92.0%다. 개발자 참고: 공유 메모리에도 다른 데이터 저장소와 마찬가지로 주체별 접근 제어가 필요하며, 전역 네임스페이스 하나로는 부족하다.</p>",
+      "evidence": [
+        {
+          "sid": "e76fa817c2806f1f",
+          "title": "Shared Memory for AI Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-21-code-anchored-memory",
+      "topic": "agent-memory",
+      "date": "2026-11-21",
+      "title": "코딩 에이전트 메모리는 코드가 바뀌면 낡는다. 노트를 심볼에 고정하면 검증 가능한 상태가 유지된다",
+      "theme": "recall-and-curation",
+      "html": "<p>Enola는 코딩 에이전트가 세션 간에 저장된 조사 내용을 어떻게 재사용하는지 연구했다. 실패는 세 가지가 반복된다. 파일의 다른 부분을 수정한 뒤 줄 번호 참조가 무관한 코드를 가리키게 되거나, 용어가 달라 이후 에이전트가 노트를 아예 검색하지 못하거나, 이름이 같은 무관한 함수의 노트를 검색해 온다.</p>\n<p>이 접근법은 각 메모리를 <strong>심볼 추적을 통해 소스 코드 구조</strong>에 연결하므로, 검색된 노트를 에이전트가 신뢰하기 전에 현재 버전의 함수와 대조해 볼 수 있다. 개발자 참고: Markdown 노트와 세션 요약에는 코드 참조가 있어야 하며, 없으면 이미 바뀐 코드에 오래된 결론이 적용된다.</p>",
+      "evidence": [
+        {
+          "sid": "3aa4c25fca280121",
+          "title": "Keeping AI Coding Agent Memory Relevant as Code Changes"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-21-auto-save-memory-rules",
+      "topic": "agent-memory",
+      "date": "2026-11-21",
+      "title": "자동 저장 메모리는 일회성 요청을 규칙으로 저장했으며, 단순 필터와 인라인 Undo를 추가하고서야 해결됐다",
+      "theme": "memory-integrity",
+      "html": "<p>NEXUPIRA는 처음에 추출된 모든 메모리를 설정 페이지에서 소유자가 승인하도록 대기열에 넣었다. 소규모 사업자 사용자들은 그 페이지를 열지 않았고, 그 결과 어시스턴트는 거의 아무것도 기억하지 못했다. 자동 저장으로 바꾼 뒤 이틀간 프로덕션 테스트를 해 보니, <strong>일회성 요청을 상시 규칙으로</strong>, 테스트 질문을 사업 계획으로, 자신이 제시한 선택지 목록을 소유자에 관한 사실로 저장하는 문제가 나타났다.</p>\n<p>해결책은 대부분 <strong>정규식과 단어 중복 횟수 계산</strong>이었고, 저장된 각 항목을 답변 아래에 <strong>실행 취소 버튼</strong>과 함께 보여 주는 것도 더했다. 개발자 참고: 메인 흐름 밖에 있는 승인 대기열은 쓰이지 않는다. 동의는 인라인으로 받고, 쓰기 경로는 결정론적으로 필터링해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "e1150fe2f9e639ca",
+          "title": "We let our AI save memories by itself. What it got wrong in the first two days"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-20-self-distilled-memory-deployment-lessons",
+      "topic": "agent-memory",
+      "date": "2026-11-20",
+      "title": "메모리가 얼마나 도움이 되는지는 모델에 달려 있다. 약한 모델은 지침 199개보다 29개일 때 더 잘했다",
+      "theme": "recall-and-curation",
+      "html": "<p>IBM은 궤적마다 1~3개의 교훈을 추출해 가이드라인으로 통합하고, 이 파이프라인을 오픈소스 <code>altk-evolve</code> 라이브러리, CUGA, watsonx Orchestrate에 탑재한다. AppWorld에서 DeepSeek-V3.2는 191개 가이드라인을 모두 적용할수록 계속 향상됐다(작업 완료율 <strong>+9.5점</strong>). gpt-oss-120b는 199개 가이드라인을 모두 적용하면 39.9%에서 51.2%로 올랐지만, <strong>선별한 약 29개 하위 집합에서는 55.4%</strong>였다.</p>\n<p>유용한 부분은 실패 목록이다. 근거가 많은데도 역효과를 낸 가이드라인, 통합 과정에서 조용히 사라진 출처 정보, 모든 작업을 실패시키면서도 로그는 그럴듯하게 남긴 삼켜진 API 오류, 성과를 거의 조작할 뻔한 베이스라인 교란이 있었다. 개발자 참고: 메모리 양은 모델별로 조정하고, 통합 과정에서도 출처 정보를 유지하며, 메모리로 얻은 성능 향상이 하네스의 부산물이 아닌지 확인해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "32373812989fabcd",
+          "title": "How Much Should an Agent Remember? Deployment Lessons from Self-Distilled Memory for LLM Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-memfolder-record-folding",
+      "topic": "agent-memory",
+      "date": "2026-11-20",
+      "title": "MemFolder는 메모리 레코드를 절반으로 줄이고도 Mem0 벤치마크 점수의 99%를 유지한다",
+      "theme": "architectures",
+      "html": "<p>장기 실행 에이전트는 저장소가 커질수록 두 번 비용을 치른다. 레코드가 많아지면 검색이 느려지고, 검색 단위가 길어지면 프리필 비용이 늘어난다. MemFolder는 이 둘을 모두 겨냥한다. <strong>RecordFolder</strong>는 엔티티, 의미적 유사성, 시간 순서를 기준으로 호환되는 레코드를 묶어 더 적은 검색 단위로 병합한다. <strong>ContextFolder</strong>는 각 묶음을 압축된 텍스트로 다시 쓰고, 검증 단계에서 핵심 사실을 복원하지 못하면 다시 인코딩한다.</p>\n<p>Mem0에서 RecordFolder는 <strong>레코드를 50% 줄이고도 LoCoMo, PersonaMem, LongMemEval 평균 성능의 99.0%를 유지</strong>했으며, 가장 강한 베이스라인보다 1.9점 높았다. 개발자 참고: 오래된 레코드를 쳐내면서 필요한 것이 없어지지 않기를 바라는 대신, 병합 후에도 사실이 남는지 확인하는 방식으로 메모리를 통합해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "d9437d502ba575d9",
+          "title": "MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management"
+        }
+      ],
+      "also": [
+        {
+          "slug": "context-compaction",
+          "title": "Context compaction: summarize, compress, and curate the working set"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-17-locomo-score-moves-with-judge-and-prompt",
+      "topic": "agent-memory",
+      "date": "2026-11-17",
+      "title": "심판 모델만 바꿔도 LoCoMo 메모리 점수가 7.2점 움직이고, 답변 프롬프트를 바꾸면 9.3점 움직인다",
+      "theme": "measuring-memory",
+      "html": "<p>대표적인 장기 대화 메모리 벤치마크 LoCoMo를 분석한 연구가 두 가지 답변 모델, 두 가지 답변 프롬프트, 세 가지 LLM 심판으로 1,540개 질문을 다시 실행했다. 심판만 바꿔도 점수가 최대 <strong>7.2점</strong>, 답변 프롬프트만 바꿔도 최대 <strong>9.3점</strong> 움직였다.</p>\n<p>평가 대상 메모리 시스템 Becos는 gpt-4o-mini에서 문자 수가 90% 적은 컨텍스트로 전체 대화 베이스라인을 앞섰지만(79.7 대 73.0), gpt-4.1-mini에서는 동률이었다(83.2 대 83.1). 이 시스템의 설정은 LoCoMo 자체로 튜닝되어 있어 별도의 홀드아웃 세트가 없다.</p>\n<p>개발자 참고: 메모리 벤더의 LoCoMo 수치는 심판, 답변 프롬프트, 베이스라인을 밝혀야만 비교할 수 있다. 격차를 믿기 전에 동일한 조건에서 전체 컨텍스트 베이스라인을 다시 돌려 봐야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "fe2344cdcbd096cd",
+          "title": "What Moves a LoCoMo Score? Memory Context, Answer Prompts and Judges"
+        }
+      ],
+      "also": [
+        {
+          "slug": "llm-as-judge",
+          "title": "LLM-as-judge: model-graded evaluation of traces and outputs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-13-evolved-memory-programs-keep-raw",
+      "topic": "agent-memory",
+      "date": "2026-11-13",
+      "title": "진화시킨 메모리 프로그램이 서빙 비용 35%로 사람이 설계한 것보다 최대 12점 앞섰다",
+      "theme": "architectures",
+      "html": "<p>MAPE는 최소한의 시드에서 시작해 표준 라이프사이클 인터페이스와 진단-제안 루프로 메모리 프로그램 전체를 진화시킨다. LoCoMo와 LongMemEval에서 진화된 설계는 수작업으로 설계한 베이스라인보다 정확도가 최대 12점 높고 서빙 비용은 35% 수준이다.</p>\n<p>우수한 설계에서 두 가지 패턴이 반복된다.</p>\n<ul><li><strong>원본 대화를 검색 가능하게 유지한다.</strong> 추출된 메모리에는 원본 턴이 보존하는 세부 정보가 빠져 있다.</li><li><strong>질의 의도에 따라 검색된 증거를 구성한다.</strong> 이 구성 모듈을 기존 메모리 시스템 5개에 이식하자 5개 모두 개선됐다.</li></ul>\n<p>탐색 목표에 서빙 비용을 추가하자, 쓰기 시점의 LLM 기반 메모리 구축에서 질의 시점의 선택적 처리로 연산이 옮겨 갔고 정확도도 경쟁력을 유지했다. 논문 보고 결과이며 코드는 공개돼 있다.</p>",
+      "evidence": [
+        {
+          "sid": "61fe6193294930a8",
+          "title": "Discovering Effective Agent Memory Designs through Program Evolution"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-12-wikitrace-evidence-linked-lessons",
+      "topic": "agent-memory",
+      "date": "2026-11-12",
+      "title": "저장된 각 교훈을 출처 궤적에 연결하면 에이전트가 행동 전에 이를 확인할 수 있다",
+      "theme": "recall-and-curation",
+      "html": "<p>WikiTrace 논문은 메모리로 인한 성능 저하를 다룬다. 에이전트가 잘못된 교훈을 따르거나 올바른 교훈을 잘못 적용해, 메모리가 없으면 풀었을 작업을 실패하는 현상이다. 교훈은 그 출처가 된 궤적 없이 제공되므로 에이전트가 이를 검증할 수 없다.</p>\n<p>WikiTrace는 각 교훈을 짧은 인사이트로 저장하고, 궤적이 성공하거나 실패한 이유의 요약과 원본 궤적에 연결한다. 에이전트는 인사이트에서 출발해, 인사이트에 세부 정보가 부족하거나 다른 인사이트와 충돌하거나 실패한 작업에서 나온 경우 터미널 도구로 링크를 따라간다.</p>\n<p>5개 에이전트 벤치마크에서 기존 메모리 접근법과 인사이트만 쓰는 베이스라인을 앞서면서 성능 저하도 줄인다. 논문 보고 결과다.</p>\n<p>개발자 참고: 증류된 메모리에는 출처 포인터를 유지하고, 메모리가 고치는 작업뿐 아니라 메모리가 망가뜨리는 작업도 측정해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "6b202536a684fb26",
+          "title": "Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-12-fgse-falsification-gated-writes",
+      "topic": "agent-memory",
+      "date": "2026-11-12",
+      "title": "교훈을 확정하기 전에 가설로 검증하면 해로운 메모리 업데이트를 3.6%로 억제했다",
+      "theme": "recall-and-curation",
+      "html": "<p>Falsification-Gated Self-Evolution(FGSE)은 경험에서 도출한 각 교훈을 사전 조건, 행동 변화, 기대 효과, 검증기를 갖춘 구조화된 가설로 취급한다. 교훈은 임시 상태에서만 적용되어 대상 전이, 반증, 보관된 회귀라는 세 가지 프로브 세트로 테스트된다. 이후 측정된 이득과 위험에 따라 확정, 개선, 기각된다.</p>\n<p>논문은 WebArena 성공률 39.8, AppWorld 평균 완료율 78.8, tau-Retail/tau-Airline Pass^1 0.724/0.487을 보고하며, 회귀 손상은 1.3%, 해로운 업데이트가 확정된 비율은 3.6%다. 논문 보고 결과이며, 검증기가 있는 환경이 필요하다.</p>\n<p>개발자 참고: 메모리 쓰기도 코드처럼 게이트로 관리해야 한다. 업데이트를 스테이징하고, 보관된 작업의 회귀 세트를 돌리고, 측정된 이득이 있을 때만 확정한다.</p>",
+      "evidence": [
+        {
+          "sid": "99e35db5c56c4bd6",
+          "title": "When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-09-memorydojo-poisoning-lifecycle",
+      "topic": "agent-memory",
+      "date": "2026-11-09",
+      "title": "MemoryDojo: 테스트한 모든 메모리 아키텍처가 오염된 지시를 세션 간에 전파한다",
+      "theme": "memory-integrity",
+      "html": "<p>MemoryDojo는 4개 도메인에 걸친 155개의 멀티 세션, 장기 궤적으로 구성된 벤치마크로, 오염된 지시가 저장되는 세션부터 이후 세션에서 검색되어 실행되는 시점까지 추적한다. 논문은 테스트한 5개 메모리 시스템이 모두 취약하며, 각 시스템이 메모리를 처리하고 검색하는 방식에 따라 후속 영향의 차이가 크다고 보고한다. 저자들은 공격 효과를 높이고 그런 아키텍처 차이를 드러내는 메모리 인지형 오염 최적화도 제안한다. 논문 보고 결과다.</p>\n<p>개발자 참고: 메모리 쓰기를 인젝션 경로로 취급해야 한다. 메모리 아키텍처 선택은 부분적으로 보안 결정이므로, 의존하기 전에 세션 간 오염 추적으로 테스트해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "138e084674254809",
+          "title": "MemoryDojo: Benchmarking Poisoning Through LLM Agent Memory"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-09-derived-memory-drops-acls",
+      "topic": "agent-memory",
+      "date": "2026-11-09",
+      "title": "에이전트 메모리는 문서 ACL을 무시한다. 한 벤치마크에서 종합 작업의 67%에서 유출이 발생했다",
+      "theme": "memory-integrity",
+      "html": "<p>결정론적 벤치마크이자 린터인 <code>sentinel-eval</code>은 ChromaDB와 LlamaIndex의 메타데이터 ACL 필터가 권한 없는 원본 청크 질의를 100% 차단하지만, 공유 에이전트 메모리로의 문서 간 합성에서는 백그라운드 작업 3건 중 2건(67%)에서 기밀 상위 문서의 비밀이 유출됐다고 보고한다. 원본 청크는 문서 식별 정보를 유지하지만 합성된 노트는 그렇지 않아 상위 문서의 권한이 사라진다. Show HN 프로젝트의 자체 보고이며 독립적으로 재현되지 않았다.</p>\n<p>별도의 Show HN 레이어인 MemSeal은 각 메모리 쓰기를 해시 체인 방식의 출처 봉투(작성자, 출처, 파생 정보, 신뢰 등급)로 감싸고, 외부 전송 전에 등급별로 리콜을 제어한다. 자체 평가 게이트는 실패한 것으로 자체 보고됐다.</p>\n<p>개발자 참고: 파생되는 모든 메모리 쓰기에 상위 문서의 ACL을 전달하거나, 리콜 시점에 출처 기준으로 필터링해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "42d0d220c3dc643e",
+          "title": "Show HN: Raw RAG leaks 0%, but agent memory leaks 67%"
+        },
+        {
+          "sid": "c02384b58f1bad50",
+          "title": "Show HN: MemSeal – provenance containment for agent long-term memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-02-discernmem-memory-defects",
+      "topic": "agent-memory",
+      "date": "2026-11-02",
+      "title": "DiscernMem은 결함 있는 공유 메모리를 고치고 각각이 언제 적용돼야 하는지 학습한다",
+      "theme": "memory-integrity",
+      "html": "<p>팀 단위의 성공이나 실패만으로는 멀티 에이전트 시스템이 저장된 메모리가 틀렸는지, 단지 잘못된 상황에서 쓰였는지 알 수 없다. 학습이 필요 없는 방법인 <strong>DiscernMem</strong>은 두 경우를 모두 다룬다. 메모리를 쓴 실행, 단일 메모리만 쓴 실행, 쓰지 않은 실행을 비교해 결함 있는 규칙을 진단하고, 각 수정을 이전 작업에 대해 테스트해 유용한 동작이 사라지지 않게 한다. 메타 메모리가 각 메모리의 과거 사용 내역과 효과를 기록해, 소유 역할이 언제 적용하거나 건너뛸지 학습한다.</p>\n<p>논문 보고 결과로, Qwen3-4B 기준 AutoGen, CAMEL, MacNet에서 가장 높은 평균 점수를 기록했고 가장 강한 베이스라인보다 0.51~4.32점 앞섰다. 개발자 참고: 메모리는 추가만 되는 로그가 아니라 회귀 테스트와 사용 기록을 갖춘 버전 관리되는 규칙으로 취급해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "7d1c303b6572b6ff",
+          "title": "Remembering Is Not Enough: Refining Memories and Learning When to Use Them in Multi-Agent Systems"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-30-turnbook-verbatim-memory-longmemeval",
+      "topic": "agent-memory",
+      "date": "2026-10-30",
+      "title": "원문 그대로 저장하는 로컬 메모리가 질문당 3.1k 토큰으로 LongMemEval 91.8%를 보고했다",
+      "theme": "local-first-stores",
+      "html": "<p>단일 저장소 Show HN 프로젝트인 Turnbook은 에이전트 대화를 한 글자도 바꾸지 않고 저장하며, 쓰기 시점에 트랜스크립트에 LLM을 돌리는 도구와 달리 <strong>저장에 모델 토큰을 전혀 쓰지 않는다</strong>. LongMemEval_S에서 88.8%, 질문당 메모리 검색을 3.1k 토큰으로 제한했을 때 91.8%(v0.10.0)를 자체 보고했다. 비교 대상 시스템에는 같은 답변 모델(gpt-5-mini), 프롬프트, gpt-4o 심판이 사용됐고, 게시물은 토큰 감소의 공을 임베딩 모델 변경에 돌린다.</p>\n<p>모든 수치는 자체 보고이며 재현되지 않았다. 핵심은 설계 선택이다. 비용을 쓰기 시점에서 검색 시점으로 옮기고, 요약으로 손실되는 내용이 없도록 원문을 보존하는 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "fc08589671123b66",
+          "title": "Same agent-memory accuracy with 8x fewer tokens by changing the embedding model"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-28-openwiki-compiled-memory",
+      "topic": "agent-memory",
+      "date": "2026-10-28",
+      "title": "컴파일된 주장 연결 위키가 교차 소스 질문에서 검색보다 약 5배 좋은 결과를 냈다",
+      "theme": "architectures",
+      "html": "<p>LangChain은 오픈소스 위키 컴파일러 OpenWiki를 에이전트 메모리 계층으로 삼아, 합성 보험 문서 라이브러리(문서 111개, 사실 972개, 오래된 버전과 모순이 섞여 있음)에서 테스트했다. 여러 출처에 걸친 질문에서 위키를 갖춘 에이전트는 키워드 검색만 쓴 경우보다 정확도가 약 <strong>5배</strong> 높았고, 증거 그래프를 추가하면 27% 더 향상되며 인용 일관성이 두 배가 됐다(벤더 보고, 합성 코퍼스).</p>\n<p>위키의 각 진술은 해시된 소스 라인에 연결된 주장이다. 라인이 바뀌면 해시가 모델 호출 없이 해당 주장을 표시하고, 표시된 주장만 모델로 보내 수정하거나 철회한다. 개발자 참고: 정책 문서류로 만든 메모리의 낡음 여부를 값싸고 결정론적으로 확인하는 방법이다.</p>",
+      "evidence": [
+        {
+          "sid": "b017db0483658dfc",
+          "title": "How to build evidence-grounded agent memory with OpenWiki and Graphs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-25-state-integrity-collapse",
+      "topic": "agent-memory",
+      "date": "2026-10-25",
+      "title": "모델은 긴 대화에서 명시된 지시를 되풀이할 수 있어도 그 지시를 따르지 않게 될 수 있다",
+      "theme": "memory-integrity",
+      "html": "<p>한 논문은 장기 대화에서 나타나는 회상-준수 불일치를 제시한다. 모델이 지시를 여전히 따라 말할 수 있으면서도 계속 따르지는 못하는 현상이다. 저자들은 이를 <strong>State Integrity Collapse</strong>라고 부르며, 모델이 명시된 제약을 회상에서는 유지하지만 행동에서는 유지하지 못하는 상태를 뜻한다.</p>\n<p>초록 발췌 기반의 논문 보고 내용이다.</p>\n<p>개발자 참고: 에이전트가 아직 규칙을 알고 있는지 묻는 메모리 점검은 통과하더라도 에이전트가 그 규칙을 어길 수 있다. 긴 세션은 제약의 회상이 아니라 준수 여부로 평가하고, 핵심 규칙은 모델의 대화 상태 밖에서 다시 주입하거나 강제해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "4179502a4cb9cc04",
+          "title": "When LLMs Forget What They Believe: Characterizing State Integrity Collapse in Long-Horizon Dialogues"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-25-afterdeletebench-post-deletion-persistence",
+      "topic": "agent-memory",
+      "date": "2026-10-25",
+      "title": "에이전트의 메모리 레코드를 삭제해도 요약본에 담긴 내용은 남아 있을 수 있다",
+      "theme": "memory-integrity",
+      "html": "<p>AfterDeleteBench는 외부 메모리를 유지하고 과거 상호작용에서 요약 같은 추가 상태를 파생하는 LLM 에이전트에서, 삭제 후 무엇이 남는지 감사한다. 전제는 원본 레코드를 삭제해도 그 파생물이 가진 정보까지 사라지지는 않는다는 것이다.</p>\n<p>초록 발췌 기반의 논문 보고 내용이며, 시스템별 결과는 여기서 요약하지 않는다.</p>\n<p>개발자 참고: 삭제를 그래프 문제로 다뤄야 한다. 요약, 임베딩, 캐시가 레코드에서 파생됐다면 &quot;잊어 달라&quot;는 요청이나 보존 정책이 모든 파생 산출물에 전파돼야 한다. 파생 메모리에서 원본 레코드까지 출처를 추적하고, 삭제 후 에이전트를 탐침해 삭제를 테스트해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "3db8654814ed91dc",
+          "title": "AfterDeleteBench: Auditing Post-Deletion Information Persistence in LLM Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-24-tensemem-typed-current-state",
+      "topic": "agent-memory",
+      "date": "2026-10-24",
+      "title": "TenseMem은 모델이 타입이 지정된 사실을 제안하고, 무엇이 현재 유효한지는 결정론적 엔진이 판단하게 한다",
+      "theme": "memory-integrity",
+      "html": "<p>TenseMem은 서버 없이 단일 SQLite 파일로 동작하는 임베디드 오픈소스 메모리 저장소다. 모델이 타입이 지정된 사실을 제안하면, 어느 것이 현재 사실인지는 모델이 아니라 엔진이 결정한다.</p>\n<p>겨냥하는 실패는 유사도 검색이 &quot;I live in Delhi&quot;와 &quot;I moved to Bangalore&quot;를 모두 반환해 모델이 추측하게 만드는 경우다. 대체 관계를 코드로 해소하면 현재 상태 읽기가 결정론적이 된다. 규칙 기반 추출기는 API 키 없이 동작하며, OpenAI, Anthropic, Ollama, LiteLLM, Gemini를 연결할 수 있다.</p>\n<p>초기 프로젝트 README이며 공개된 벤치마크는 없다. 오래된 사실의 해소를 프롬프트 밖에서 처리하는 패턴으로 볼 만하다.</p>",
+      "evidence": [
+        {
+          "sid": "83ab5580b21e5403",
+          "title": "Show HN: TenseMem – deterministic memory for AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-20-databricks-agent-memory-memcurrent",
+      "topic": "agent-memory",
+      "date": "2026-10-20",
+      "title": "Databricks Agent Memory는 Postgres 위에 원본 세션과 백그라운드에서 증류한 메모리 계층을 함께 둔다",
+      "theme": "local-first-stores",
+      "html": "<p>Databricks는 Lakebase(서버리스 Postgres) 기반의 Agent Memory를 베타로 공개했다. MemCurrent 설계를 바탕으로 하며, 관리형 <strong>세션</strong>이 원본 기록을 보관한다. 백그라운드 파이프라인은 지속 가능한 사실을 추출하고 중복을 제거하며, 새로운 대화와 모순되는 사실은 교체한다. 에이전트는 세션 시작 시 메모리 인덱스를 불러오고, 키워드와 시맨틱을 결합한 하이브리드 검색으로 메모리를 찾는다.</p>\n<p>벤더가 내부 결과로 밝힌 수치는 다음과 같다. 엔터프라이즈 작업 통과율이 약 3배로 올랐고 토큰은 31% 줄었다. 반복 쿼리 하나는 도구 호출 11회, 거의 6분이 걸리던 작업이 호출 2회, 41초로 줄었다. 또 풀 컨텍스트 재생은 같은 정확도에서 입력 토큰을 약 12배 더 썼다고 밝혔다.</p>\n<p>개발자 관점: 메모리는 사용자별로 읽고, 내보내고, 삭제할 수 있으며, 파이프라인 지시문으로 보존 방식을 조정한다.</p>",
+      "evidence": [
+        {
+          "sid": "71440eae5c3aaa1a",
+          "title": "Introducing Agent Memory on Databricks"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-07-daedalus-self-generated-memory",
+      "topic": "agent-memory",
+      "date": "2026-10-07",
+      "title": "DAEDALUS는 오라클 검증기 없이 스스로 생성한 과제로 에이전트 메모리를 부트스트랩한다",
+      "theme": "recall-and-curation",
+      "html": "<p>탐색 에이전트가 새로운 환경에서 어렵지만 풀 수 있는 작업을 만들어내면, 풀이 에이전트가 이를 시도한다. 풀이 에이전트가 실패할 때마다 휴리스틱이 하나씩 나오며, 이 휴리스틱은 <strong>컨텍스트에 넣은 상태에서 풀이 에이전트가 반복해서 성공해야만 메모리 뱅크에 들어간다</strong>.</p>\n<p>저자들은 AppWorld, τ²-bench, AutomationBench에서 메모리 없는 기준선 대비 평균 성공률이 최대 +15.9포인트, pass^5가 최대 2.2배 오르며 학습용 작업이 필요한 방법과도 경쟁력이 있다고 보고했다. 휴리스틱은 다른 모델 계열로도 전이되었다.</p>\n<p>개발자 관점: 반복 성공을 쓰기 조건으로 거는 방식은 사람이 쓴 가이드라인 없이도 쓰는 시점에 메모리를 선별하는 저렴한 규칙이다.</p>",
+      "evidence": [
+        {
+          "sid": "63c206dfd946c7ff",
+          "title": "DAEDALUS: Bootstrapping Agent Memory from Self-Generated Tasks"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-26-private-ai-compute-server-memory",
+      "topic": "agent-memory",
+      "date": "2026-09-26",
+      "title": "Google은 서버 측 에이전트 메모리를 제공자도 읽을 수 없는 하드웨어 엔클레이브 안에 둔다",
+      "theme": "shared-memory",
+      "html": "<p>Google은 <strong>Private AI Compute</strong>에 비공개 서버 측 메모리를 추가했다. 메모리는 하드웨어로 보호되는 보안 enclave 안에서 실행되며 기기가 가진 키로만 열 수 있다. 덕분에 제공자가 내용을 읽지 못하는 상태에서도 세션 간 컨텍스트가 유지된다.</p>\n<p>이는 &quot;세션을 넘어 기억하되 유출하지 않는다&quot;는 문제를 애플리케이션 수준의 범위 지정이 아닌 인프라 계층에서 해결한 것으로, 설계 자체에서 프라이버시를 보장하는 방식이다.</p>",
+      "evidence": [
+        {
+          "sid": "1043d9fe80283e6f",
+          "title": "Advancing Private AI Compute with secure, server-side memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-26-managed-deep-agents-user-memory",
+      "topic": "agent-memory",
+      "date": "2026-09-26",
+      "title": "Managed Deep Agents 0.8은 메모리를 인증된 사용자로 범위 지정하고 그룹 채널에서는 접근을 거부한다",
+      "theme": "shared-memory",
+      "html": "<p>LangChain의 <strong>Managed Deep Agents 0.8</strong>은 2단계 메모리 구성인 <code>define_memory(agent=MemoryLayer(), user=MemoryLayer())</code>를 추가했다. 사용자 메모리는 <code>/memories/user/</code>에 마운트되고 호출자의 신원에 묶이며, 일대일 Slack DM에서는 허용되지만 <strong>그룹 채팅과 HTTP 채널에서는 기본적으로 거부된다</strong>.</p>\n<p>여기에 사용자별 자격 증명(23개 서비스에 걸친 OAuth)을 결합해, 에이전트가 기억하는 내용과 접근할 수 있는 대상이 모두 호출자를 따른다. 공유 배포 환경에서도 한 사용자의 컨텍스트가 다른 사용자의 대화로 새지 않는다.</p>",
+      "evidence": [
+        {
+          "sid": "ae0a400c8192a304",
+          "title": "Managed Deep Agents delivers a better user experience for agents in production"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-one-memory-for-every-coding-agent",
+      "topic": "agent-memory",
+      "date": "2026-09-23",
+      "title": "Captain Memo, Memanto, 오픈소스 팀 저장소가 모든 코딩 에이전트를 위한 하나의 메모리를 내세운다",
+      "theme": "shared-memory",
+      "html": "<p>일주일 사이 풀뿌리 프로젝트 세 개가 더 나왔다.</p>\n<ul><li><strong>Captain Memo</strong>: 어떤 코딩 에이전트든 쓸 수 있는 메모리, 스킬, 기능을 하나로 묶은 로컬 패키지</li><li>AI 코딩 에이전트 팀을 위한 <strong>오픈소스 공유 메모리</strong></li><li>또 하나의 에이전트 메모리 서비스 <strong>Memanto.ai</strong></li></ul>\n<p>이들은 Sibyl, Awareness Local과 같은 에이전트 간, 세션 간 기억 공백을 겨냥한다. Captain Memo의 차별점은 메모리와 함께 스킬을 패키징한다는 점이다.</p>",
+      "evidence": [
+        {
+          "sid": "12bde3451d8234ff",
+          "title": "Captain Memo – one local memory, skills and capabilities for every coding agent"
+        },
+        {
+          "sid": "ecbc939e4d2da1ba",
+          "title": "Show HN: Open-source shared memory for teams of AI coding agents"
+        },
+        {
+          "sid": "8b5a295c0aceadba",
+          "title": "Show HN: Memanto.ai"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-dolphinbench-pareto-frontier",
+      "topic": "agent-memory",
+      "date": "2026-09-23",
+      "title": "DolphinBench는 작업 완수로 메모리를 채점하고 정확도를 비용과 대비해 보여 준다",
+      "theme": "measuring-memory",
+      "html": "<p><strong>DolphinBench</strong>는 질문 자체가 어떤 사실을 가져와야 하는지 알려 주는 대화형 QA가 아니라, 실제 환경에서 행동에 의존하는 기억을 에이전트의 <strong>작업 완료</strong>로 평가한다. 또한 하나의 우승자를 가리는 대신 <strong>정확도 대비 비용과 레이턴시의 파레토 프런티어</strong>를 그려 낸다.</p>\n<p>정확도만 보상하는 벤치마크는 메모리 시스템이 터무니없는 비용 절충을 하도록 만든다. 메모리 리더보드는 비용 축과 함께 읽어야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "9d7aeb4189c56be6",
+          "title": "DolphinBench: Mapping the Pareto Frontier of Agent Memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-autoviewmem-multi-view-recall",
+      "topic": "agent-memory",
+      "date": "2026-09-23",
+      "title": "AutoViewMem은 같은 메모리의 여러 뷰를 스스로 구성하고 쿼리마다 하나를 고른다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>AutoViewMem</strong>은 선호, 이벤트, 제약, 시간에 따른 갱신이 하나의 혼합된 표현을 공유하면 고정된 단위와 정적 스키마가 한계를 보인다고 주장한다. 이런 간섭 때문에 top-K 검색에 노이즈가 생긴다는 것이다.</p>\n<p>이 방법은 인덱스를 하나만 두지 않고 저장된 이력의 상호 보완적인 투영을 여러 개 유지하며, 요청마다 어떤 뷰를 질의할지 고른다. CABLE과 마찬가지로 기억 실패의 원인을 저장된 내용뿐 아니라 쿼리 인터페이스에서도 찾는다.</p>",
+      "evidence": [
+        {
+          "sid": "eddc39b344540bb2",
+          "title": "AutoViewMem: Self-Configuring Orthogonal Views for Conversational Long-Term Memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-21-openai-v7-institutional-memory",
+      "topic": "agent-memory",
+      "date": "2026-09-21",
+      "title": "OpenAI의 V7은 회사에 흩어진 파일을 에이전트를 위한 조직 메모리로 묶어 준다",
+      "theme": "architectures",
+      "html": "<p>GPT-5.6 기반의 <strong>V7</strong>은 회사에 흩어진 파일을 에이전트가 복잡하고 출처가 연결된 작업을 수행하는 데 쓰는 컨텍스트로 바꿔 준다.</p>\n<p>메모리로서의 엔터프라이즈 지식이 이제 LinkedIn의 플레이북이나 Elastic의 Atlas 같은 내부 플랫폼 계층에 그치지 않고 독립된 에이전트 제품으로도 나온다. 직접 구축하는 경로 옆에 구매라는 선택지가 생긴 셈이다.</p>",
+      "evidence": [
+        {
+          "sid": "d2871d486c61275a",
+          "title": "How V7 gives AI agents institutional memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-21-mace-memory-agent-coevolution",
+      "topic": "agent-memory",
+      "date": "2026-09-21",
+      "title": "MACE는 공유 멀티 에이전트 메모리를 점수가 매겨진 단위로 조직하며 8개 벤치마크에서 평균 81.11%를 기록했다",
+      "theme": "shared-memory",
+      "html": "<p><strong>MACE(Memory-Agent Co-Evolution)</strong>는 멀티 에이전트 시스템의 협업 기록을 조건, 행동, 출력이 지지, 충돌, 수정 관계로 연결된 기능적 메모리 단위로 바꾼다. 메모리 예산 안에서 각 에이전트에 어떤 단위와 형식(지시문 대 체크리스트)을 줄지 고르고, 작업 결과에 따라 단위 점수를 갱신한다.</p>\n<p>8개 벤치마크 평균 <strong>81.11%로 10개 기준선을 앞섰다</strong>. 공유 메모리를 어떻게 구성해 에이전트에 다시 제시하느냐는 쓰기 충돌 여부만이 아니라 조정 가능한 변수다.</p>",
+      "evidence": [
+        {
+          "sid": "9463df6fcb6ce102",
+          "title": "MACE: Memory-Agent Co-Evolution with Adaptive Memory Graphs for Multi-Agent Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-21-beyond-context-windows-evaluation",
+      "topic": "agent-memory",
+      "date": "2026-09-21",
+      "title": "장기 에이전트 메모리를 평가하려면 컨텍스트 윈도우 크기를 넘어서 봐야 한다",
+      "theme": "measuring-memory",
+      "html": "<p>&quot;Beyond Context Windows: Evaluating Long-Term Memory for AI Agents&quot;는 장기 메모리 평가가 <strong>컨텍스트 윈도우 크기를 넘어서야 한다</strong>고 주장한다.</p>\n<p>큰 윈도우가 지속적인 메모리를 대체하는지를 둘러싼 논쟁(<a href=\"/topic/context-compaction\">컨텍스트 압축</a> 참고)의 평가 측면 버전이다. 모델의 윈도우 사양만으로는 세션을 넘어 무엇을 기억하는지 알기 어렵다.</p>",
+      "evidence": [
+        {
+          "sid": "e1b58c64b7362aaf",
+          "title": "Beyond Context Windows: Evaluating Long-Term Memory for AI Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-20-linkedin-contextual-agent-playbooks",
+      "topic": "agent-memory",
+      "date": "2026-09-20",
+      "title": "LinkedIn은 MCP로 코딩 에이전트에 절차 메모리와 코드 검색을 제공한다",
+      "theme": "architectures",
+      "html": "<p>LinkedIn의 <strong>Contextual Agent Playbooks and Tools</strong>는 <a href=\"/topic/mcp\">MCP</a> 기반으로, 절차적 메모리, 코드 검색, 런북을 코딩 에이전트에 직접 제공해 대규모 코드베이스에서의 한계를 보완한다. LinkedIn은 <strong>안정성 손실 없이 생산성이 20% 향상</strong>되었다고 밝혔다(자체 보고).</p>\n<p>이 계층형 모델은 참고용 다이어그램이 아니라 운영상의 가드레일을 갖춘, 코드베이스 범위의 조직 컨텍스트 계층으로 구축되었다.</p>",
+      "evidence": [
+        {
+          "sid": "aac5dd8eae1db4c9",
+          "title": "Presentation: Context Engineering at LinkedIn: How We Built an Organizational Context Layer for AI Agents with MCP"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-18-open-add-search-framework",
+      "topic": "agent-memory",
+      "date": "2026-09-18",
+      "title": "공개 Add/Search 평가 프레임워크로 에이전트 메모리 시스템을 비교할 수 있게 된다",
+      "theme": "measuring-memory",
+      "html": "<p>한 오픈 평가 프레임워크는 에이전트 메모리를 <strong>Add</strong>(쓰기)와 <strong>Search</strong>(검색)라는 두 가지 고정 프리미티브로 정의한다. 덕분에 <strong>각 팀이 자체 답변 모델과 평가 파이프라인을 고르지 않고도</strong> 여러 시스템을 비교할 수 있다.</p>\n<p>Agent Memory Leaderboard의 접근을 재사용 가능한 도구로 확장한 것이다. 메모리 시스템과 평가자 사이의 경계를 고정해야 벤더가 내놓는 수치를 비교할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "934ca800d677c018",
+          "title": "Show HN: An open Add/Search evaluation framework for agent memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-make0-cross-tool-memory",
+      "topic": "agent-memory",
+      "date": "2026-09-18",
+      "title": "Make0은 Codex와 Claude Code가 컨텍스트를 공유하도록 플러그 앤 플레이 메모리를 만든다",
+      "theme": "shared-memory",
+      "html": "<p><strong>Make0 AI</strong>는 Codex와 Claude Code에 공통 컨텍스트를 제공하는 개인용 메모리 계층이다. 문제는 구체적이다. 한 에이전트의 사용량 한도에 도달해 다른 도구로 옮기면 처음부터 다시 시작해야 한다.</p>\n<p>저자의 첫 시도였던 공유 Markdown 지시 파일은 계속 커져서 공통 컨텍스트가 <strong>20k 토큰을 넘겼다</strong>. 선별 없이 공유하는 파일은 <code>CLAUDE.md</code>와 같은 무한 증식 문제를 겪는다.</p>",
+      "evidence": [
+        {
+          "sid": "17de01e9c2b4e169",
+          "title": "Working on Plug and Play personal AI Memory that works across AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-15-gtm-agent-correction-extraction",
+      "topic": "agent-memory",
+      "date": "2026-09-15",
+      "title": "LangChain의 GTM 에이전트는 사람의 수정본과 초안을 diff해 담당자별 스타일을 학습한다",
+      "theme": "recall-and-curation",
+      "html": "<p>LangChain의 <strong>GTM Agent</strong>는 영업 담당자가 수정한 초안과 에이전트의 원본을 비교해, 담당자별 스타일 관찰을 구조화해 추출한다. 이를 담당자를 키로 Postgres에 기록하고 이후 모든 초안 작성 전에 불러오며, <strong>주간 cron 작업으로 저장소를 압축</strong>한다. LangChain은 리드 전환율 250% 상승, 담당자당 월 40시간 절감을 보고했다.</p>\n<p>쓰기는 사람이 에이전트의 출력을 고칠 때 발생하며, 자동 캡처와 명시적 저장에 이은 세 번째 쓰기 방식이다.</p>",
+      "evidence": [
+        {
+          "sid": "27f2f50d69e9ceef",
+          "title": "How we built LangChain’s GTM Agent"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-13-sos-explicit-project-state",
+      "topic": "agent-memory",
+      "date": "2026-09-13",
+      "title": "SOS는 명시적으로 저장한 프로젝트 상태를 MCP로 새 코딩 에이전트 세션에 제공한다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>SOS</strong>는 프로젝트의 명확히 정의된 &quot;최신 상태&quot;를 저장소 안에 저장하고, 새 세션이나 재개된 세션에 <a href=\"/topic/mcp\">MCP</a>로 제공한다. 저자는 Codex가 무엇을 끝냈는지, 어떤 결정이 여전히 유효한지, 무엇을 다시 검증해야 하는지 계속 놓쳐서 이 도구를 만들었다고 밝혔다.</p>\n<p>상태는 추론하지 않고 명시적으로 저장한다. <strong>대체된 결과는 이력에 남지만 에이전트에 더는 영향을 주지 않는다</strong>. TEPA의 철회가 노리는 것과 같은 보장을 프로젝트 상태에 적용한 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "000d39be8c5e3832",
+          "title": "Show HN: SOS – Project state between coding agent sessions"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-13-cobra-skills-budgeted-evolution",
+      "topic": "agent-memory",
+      "date": "2026-09-13",
+      "title": "COBRA-Skills는 밴딧 기반 평가로 스킬 최적화 비용을 55-58% 줄인다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>COBRA-Skills</strong>는 스킬 개선을 진화하는 후보 풀 위에서 예산이 정해진 순차 최적화로 정식화한다. 컨텍스추얼 밴딧 기반 우선순위로 비용이 큰 실행 기반 평가를 가장 유망하거나 정보량이 큰 후보에 집중시키고, 모든 후보를 채점하지 않는다.</p>\n<p>6개 벤치마크와 3개 대상 모델에서 SkillOpt 기준선 대비 <strong>최적화 비용을 55~58% 줄이면서</strong> 최상위권 성능을 유지하며, 벤치마크당 예시는 50개뿐이다. 스킬 진화 루프를 정기적으로 돌릴 수 있을 만큼 저렴하게 만든다.</p>",
+      "evidence": [
+        {
+          "sid": "db4dbac05b8debee",
+          "title": "COBRA-Skills: Contextual Bandit-Guided Evolution for Agent Skill Optimization"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-09-fraise-two-verb-memory",
+      "topic": "agent-memory",
+      "date": "2026-09-09",
+      "title": "Fraise는 호출자가 토큰 단위로 비용을 내기 때문에 동사 두 개짜리 쿼리 언어로 recall 양을 제한한다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>Fraise</strong>는 사실을 사실, 토픽, 엔터티로 이루어진 시간 그래프로 저장하는 단일 바이너리 메모리 데이터베이스다. 동사는 <code>remember</code>와 <code>recall</code> 두 개뿐이며, 예를 들어 <code>recall billing entity:acme since:30d top:5</code>처럼 쓴다.</p>\n<p>호출자가 읽어 들이는 모든 토큰에 비용을 내므로, recall은 <strong>순위를 매겨 상한을 두며 전수 조회를 하지 않고</strong> 최근 사실이 오래된 사실보다 우선한다. 비용 의식이 저장 형식에서 쿼리 인터페이스로 옮겨 간 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "a629cf55b03e5c2d",
+          "title": "Show HN: Fraise: a memory database for AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-07-okf-agent-memory",
+      "topic": "agent-memory",
+      "date": "2026-09-07",
+      "title": "OKF Agent Memory는 Google의 Open Knowledge Format 사양에 맞춰 git으로 추적되는 Markdown을 저장한다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>OKF Agent Memory</strong>는 사실, 결정, 도메인 개념을 YAML front matter가 붙은 git 추적 Markdown으로 보관하며, 출처, 신뢰 등급, 수명 주기 메타데이터를 내장한 Google의 <strong>Open Knowledge Format v0.2</strong>를 구현한다.</p>\n<p>검색은 벡터 데이터베이스나 임베딩 비용 없이 인메모리 BM25로 처리하며 300마이크로초 이내에 결과를 반환한다. 점진적 공개 인덱스 덕분에 에이전트가 한 번에 개념 하나씩 가져올 수 있어, 전체 지식 베이스를 불러올 때보다 토큰 사용이 약 80% 줄어든다. LLM을 쓰지 않는 패턴을 벤더 중립적 사양으로 구현한 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "44a795850e3c5a06",
+          "title": "OKF Agent Memory – Git-native persistent memory for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-04-redis-production-memory-stack",
+      "topic": "agent-memory",
+      "date": "2026-09-04",
+      "title": "프로덕션 컨텍스트 엔지니어링 스택: Redis 메모리, 요약, 리랭킹, 시맨틱 캐싱",
+      "theme": "architectures",
+      "html": "<p>Ricardo Ferreira의 발표는 계층형 메모리 합의의 바탕이 되는 구체적인 스택을 제시한다.</p>\n<ul><li>단기 및 장기 메모리 모두에 <strong>Redis</strong> 사용</li><li>토큰 한도를 관리하기 위한 요약</li><li>컨텍스트 열화에 대응하는 리랭킹과 시맨틱 캐싱</li><li>엄격한 레이턴시 제약 아래의 비용 통제</li></ul>\n<p>계층형 구분을 팀이 실제로 운영할 만한 인프라 수준으로 단순화한 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "bfa81ecf238132fd",
+          "title": "Presentation: Beyond Prompting: Context Engineering for Production-Grade AI"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-04-own-your-coding-agent-memory",
+      "topic": "agent-memory",
+      "date": "2026-09-04",
+      "title": "Hugging Face가 빌려 쓰는 대신 직접 소유하는 코딩 에이전트 메모리를 주장한다",
+      "theme": "local-first-stores",
+      "html": "<p>Hugging Face의 &quot;Give Your Coding Agents a Memory You Own&quot;(Funes 프로젝트)은 <strong>&quot;메모리는 빌리지 말고 직접 소유하라&quot;</strong>는 주장을 분명히 내세운다.</p>\n<p>주요 플랫폼이 개발자 소유 메모리를 지지하면서, Cloudflare의 Agent Memory 같은 관리형 서비스에 맞선 직접 구축 대 구매 구도에서 로컬 우선 진영이 힘을 얻는다.</p>",
+      "evidence": [
+        {
+          "sid": "cdd1118267ee925c",
+          "title": "Give Your Coding Agents a Memory You Own"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-04-memhub-shared-coding-memory",
+      "topic": "agent-memory",
+      "date": "2026-09-04",
+      "title": "MemHub는 AI 코딩 에이전트를 위한 영속적 공유 메모리를 추가한다",
+      "theme": "shared-memory",
+      "html": "<p><strong>MemHub</strong>는 AI 코딩 에이전트를 위한 영속적인 공유 메모리를 제공한다.</p>\n<p>Sibyl, CMEM과 같은 공백을 노린다. 같은 코드베이스에서 일하는 여러 에이전트, 또는 한 에이전트의 여러 세션은 이미 결정된 내용에 대한 하나의 기록을 읽어야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "c95ec4fda28e63d4",
+          "title": "MemHub – Persistent shared memory for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-02-utilmem-evidence-utilization",
+      "topic": "agent-memory",
+      "date": "2026-09-02",
+      "title": "UTILMEM: recall 점수가 높아도 에이전트가 검색한 내용을 활용할 수 있는지는 예측되지 않는다",
+      "theme": "measuring-memory",
+      "html": "<p><strong>UTILMEM</strong>(5개 도메인, 1,717개 인스턴스)은 <em>메모리 활용도</em>를 평가한다. 조밀한 이력에 대한 추론, 암묵적으로 관련된 기억 포착, 세션을 가로지르는 증거 종합, 비슷해 보이는 방해 요소에 대한 저항을 본다.</p>\n<p>사실 회상 벤치마크에서의 높은 점수가 활용도를 <strong>안정적으로 예측하지는 못한다</strong>. 시스템이 올바른 증거를 검색하더라도 이를 통합하지 못하거나 그럴듯한 방해 요소에 흔들리는 경우가 많다. 검색만으로는 충분하지 않으며, 이제 이를 따로 측정할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "92250613f04ac1b9",
+          "title": "UTILMEM: Benchmarking Evidence Utilization in Long-Term Conversational Memory"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-02-agent-zero-citation-lock",
+      "topic": "agent-memory",
+      "date": "2026-09-02",
+      "title": "Agent Zero Memory의 인용 잠금은 실제로 검색된 근거만 답변에서 인용하게 한다",
+      "theme": "memory-integrity",
+      "html": "<p><strong>Agent Zero Memory</strong>는 사용자 이력을 병렬 시스템 세 가지로 나눈다. 언제 무엇이 바뀌었는지 보여 주는 에피소드 타임라인, 엔터티-이벤트 지식 그래프, 지속적인 사실의 시맨틱 저장소다. 또한 <strong>인용 잠금</strong>을 적용해 실제로 검색한 증거만 답변에 인용할 수 있게 하며, 따라서 시스템은 추측하지 않고 답변을 보류한다.</p>\n<p>출처 추적이 사후 점검이 아니라 검색 계약에 내장되어 있어, 조작된 내용에 대한 구조적 방어가 된다.</p>",
+      "evidence": [
+        {
+          "sid": "5960e24b491051f2",
+          "title": "Agent Zero Memory: Provenance-Aware Long-Term Memory for LLM Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-31-unattended-agent-memory-bugs",
+      "topic": "agent-memory",
+      "date": "2026-08-31",
+      "title": "몇 시간 무인 실행: 메모리 버그는 길고 감독 없는 코딩 에이전트 실행에서 누적된다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>몇 시간 동안 방치된</strong> 자율 코딩 에이전트의 사후 분석은 에이전트를 망가뜨린 메모리 버그를 설명한다. 이 버그들은 아무도 세션을 실시간으로 지켜보지 않을 때에야 드러났다.</p>\n<p>쓰기 측 선별 실패는 사람이 감독하지 않는 긴 실행에서 누적된다. 에이전트의 행동을 모니터링하듯 메모리도 모니터링해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "b87db2b7c0188c42",
+          "title": "Hours unattended: the memory bugs that broke my autonomous coding agent"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-31-project-local-codebase-memory",
+      "topic": "agent-memory",
+      "date": "2026-08-31",
+      "title": "Contextual과 OpenContext가 코딩 에이전트를 위한 프로젝트 로컬 코드베이스 메모리를 추가한다",
+      "theme": "local-first-stores",
+      "html": "<p>개발자가 소유하는 저장소 두 개가 며칠 간격으로 공개되었다.</p>\n<ul><li><strong>Contextual</strong>: AI 코딩 에이전트를 위한 로컬 코드베이스 메모리</li><li><strong>OpenContext</strong>: <a href=\"/topic/mcp\">MCP</a>로 제공되는 영속적인 프로젝트 로컬 메모리</li></ul>\n<p>둘 다 메모리를 호스팅 서비스가 아닌 프로젝트 안에 둔다. 로컬 우선 진영이 이미 붐비는 만큼, 차별화는 메모리를 로컬에 저장하는 데서가 아니라 쓰기 규율과 회상 품질에서 나온다.</p>",
+      "evidence": [
+        {
+          "sid": "6d2d70e4ee226dfc",
+          "title": "Show HN: Contextual – local codebase memory for AI coding agents"
+        },
+        {
+          "sid": "ed614d89952e3d29",
+          "title": "OpenContext – Persistent, project-local memory for AI coding agents via MCP"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-31-memctl-versioned-instruction-files",
+      "topic": "agent-memory",
+      "date": "2026-08-31",
+      "title": "Memctl은 CLAUDE.md와 AGENTS.md에 git 방식의 버전 관리와 롤백을 더한다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>Memctl</strong>은 코딩 에이전트의 영속 지시 파일(<code>CLAUDE.md</code>, <code>AGENTS.md</code>)에 <strong>버전 관리, diff, 롤백</strong>을 제공한다.</p>\n<p>파국적 기억에 대한 직접적인 해법이다. 이런 파일에는 중복되고 상충하는 지침이 쌓이는데, 이력이 없으면 잘못된 수정을 되돌릴 방법이 없다.</p>",
+      "evidence": [
+        {
+          "sid": "839b8e795fbb51a0",
+          "title": "Memctl: Versioned memory for your coding agent (Claude.md / AGENTS.md)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-30-recuris-skill-memory-evolution",
+      "topic": "agent-memory",
+      "date": "2026-08-30",
+      "title": "Recuris는 실패할 때마다 에이전트의 스킬 메모리를 진화시켜 37개 모델-벤치마크 쌍 중 35개에서 성능을 높인다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>Recuris</strong>는 작업 진행 상황을 추적하며 스킬 선택을 이끄는 작업 메모리와, 재사용 가능한 스킬로 이루어진 경험 메모리를 짝지었다. 실패할 때마다 메타 에이전트가 스킬 저장소를 검증 단계를 거쳐 국소적으로 수정한다.</p>\n<p>모델-벤치마크 쌍 37개 중 <strong>35개에서 성능이 개선</strong>되고, 가장 긴 호라이즌의 작업에서는 향상 폭이 최대 +32.2포인트에 이르며, 장기 작업 실패는 최대 80% 줄었다. 스킬 메모리는 압축과 검색이 더 어려워지는 바로 그 지점에서 효과를 낸다.</p>",
+      "evidence": [
+        {
+          "sid": "afd8d930f6a32d8c",
+          "title": "Recursive Experiential-Working Memory Evolution for Long-Horizon Agent Harnesses"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-30-awareness-local-hybrid-recall",
+      "topic": "agent-memory",
+      "date": "2026-08-30",
+      "title": "Awareness Local은 검색에 LLM 없이 LongMemEval에서 recall@5 96.0%를 달성했다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>Awareness Local</strong>은 메모리를 git 호환 Markdown으로 저장하고 SQLite FTS5와 선택적 로컬 임베딩으로 색인하며, LLM 없이 BM25와 벡터를 결합한 reciprocal rank fusion 하이브리드 검색으로 불러온다. <strong>LongMemEval에서 recall@5 96.0%</strong>를 보고했다.</p>\n<p>같은 벤치마크에서 Sibyl이 보고한 수치와 비슷한 범위다. LLM을 쓰지 않는 하이브리드 검색은 한 팀의 결과가 아니라 반복 가능한 방법이 되어 가고 있다.</p>",
+      "evidence": [
+        {
+          "sid": "5f608b2d21b1899e",
+          "title": "Awareness Local: local-first memory for AI coding agents (96% R5 on LongMemEval)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-26-openwiki-self-correcting-memory",
+      "topic": "agent-memory",
+      "date": "2026-08-26",
+      "title": "OpenWiki는 근거가 뒷받침된 주장을 저장해 코드베이스 메모리가 스스로 교정되게 한다",
+      "theme": "recall-and-curation",
+      "html": "<p>LangChain의 OpenWiki용 <strong>자기 교정 메모리</strong>는 원시 사실이 아니라 증거가 뒷받침하는 주장(claim)을 저장한다. 이 증거로 코드베이스가 바뀌면서 주장이 낡았는지 감지하고, 가장 나중에 쓰인 내용을 그대로 검색하는 대신 주장을 수정하거나 버린다.</p>\n<p>정답이 계속 바뀌는 코드베이스 메모리를 겨냥해, 쓰는 시점에 낡은 정보와 환각을 막는 방어책이다.</p>",
+      "evidence": [
+        {
+          "sid": "34691d4d3bab21f8",
+          "title": "Building Self-Correcting Memory in OpenWiki"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-memtrapbench-cognitive-traps",
+      "topic": "agent-memory",
+      "date": "2026-08-22",
+      "title": "MemTrapBench: 충실하고 관련 있는 메모리도 에이전트의 추론을 왜곡할 수 있다",
+      "theme": "measuring-memory",
+      "html": "<p><strong>MemTrapBench</strong>는 메모리로 인한 인지적 함정을 겨냥한다. 충실하게 기록되고 의미상 관련 있는 기억조차 <strong>추론이나 믿음을 왜곡</strong>해 현재 작업을 저하시킬 수 있다.</p>\n<p>대부분의 메모리 벤치마크는 정보가 제대로 추출, 저장, 검색되었는지에서 멈춘다. 정보를 유지하는 것은 필요조건이지만 충분하지 않으며, 메모리가 추론을 어떻게 바꾸는지는 별도 점수가 필요하다.</p>",
+      "evidence": [
+        {
+          "sid": "474ba1f9a89fdca5",
+          "title": "MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-fta-mem-low-density-dialogue",
+      "topic": "agent-memory",
+      "date": "2026-08-22",
+      "title": "FTA-Mem은 듬성한 장기 대화를 위해 메모리를 사실, 시간, 감정에 고정한다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>FTA-Mem</strong>은 정서 지원 에이전트를 겨냥한다. 이 영역의 대화는 밀도가 낮아서 턴이 불완전하고, 증거가 흩어져 있으며, 사용자 상태가 시간에 따라 변한다. 턴 노트나 세션 요약 같은 고정 단위는 세부 정보를 잃거나 노이즈를 더한다.</p>\n<p>대화를 일관된 상황 조각으로 나누고 메모리를 <strong>사실, 시간, 정서</strong>에 고정한다. 희박하고 긴 관계에서는 저장소만이 아니라 메모리 단위 자체를 설계해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "40602cd71e370eb6",
+          "title": "FTA-Mem: Fact-Time-Affect Anchored Memory for Low-Density Long-Term Dialogue"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-cable-evidence-reachability",
+      "topic": "agent-memory",
+      "date": "2026-08-22",
+      "title": "CABLE: 저장된 사실도 제한된 메모리 인터페이스로는 접근하지 못할 수 있다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>CABLE</strong>은 <em>증거 도달 가능성</em> 실패를 짚는다. 사실이 제대로 저장되었더라도 이후 단계에서 제한된 메모리 인터페이스로는 이를 되찾지 못할 수 있다. 유사도 검색은 주제 기반 회상은 처리하지만, 자신이 설명하는 사건과 의미상 거리가 먼 이전 계획이나 동기는 놓친다.</p>\n<p>이 증거에 닿기 위해 선행 관계 기반 링크와 확장을 추가한다. 에이전트가 기억할 수 있는 범위를 제한하는 것은 저장소뿐 아니라 인터페이스다.</p>",
+      "evidence": [
+        {
+          "sid": "5a50cd46503b235d",
+          "title": "CABLE: Extending the Reach of Memory Retrieval via Complementary Antecedent-Based Linking and Expansion"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-19-how-much-memory",
+      "topic": "agent-memory",
+      "date": "2026-08-19",
+      "title": "에이전트에 메모리가 얼마나 필요한가? 용량 산정을 독립된 설계 문제로 다룬다",
+      "theme": "architectures",
+      "html": "<p>IBM Research의 ALTK 작업을 다룬 Hugging Face 게시물은 <strong>에이전트에 실제로 얼마나 많은 메모리가 필요한가</strong>를 묻고, 메모리 크기 산정을 계층적 메모리 관리의 설계 문제로 다룬다.</p>\n<p>메모리가 어디에 있는지, 낡은 사실을 어떻게 철회하는지와는 별개의 문제다. 작업에 맞춰 메모리 크기를 정하는 것은 플랫폼 팀이 저장소를 고르기 전에 내리는 비용 결정이다.</p>",
+      "evidence": [
+        {
+          "sid": "5ba78b757300e8cc",
+          "title": "How Much Memory Does Your Agent Actually Need?"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-14-agent-memory-leaderboard",
+      "topic": "agent-memory",
+      "date": "2026-08-14",
+      "title": "Agent Memory Leaderboard가 69개 프레임워크에 대한 첫 텍스트 메모리 결과를 공개했다",
+      "theme": "measuring-memory",
+      "html": "<p><strong>Agent Memory Leaderboard</strong>가 텍스트 메모리 부문의 첫 결과를 오픈소스 방식과 상용 제품 두 트랙으로 공개했다. 136개 팀이 등록했고 69개 프레임워크가 실행을 완료했다. 상용 부문 상위권은 MemoraX 58.02, MemOS 45.89, NTES-MEMORY-SMART 44.21이다.</p>\n<p>모든 참가작은 하나의 파이프라인을 거친다. 메모리 시스템에서 <strong>Add → Search</strong>를 수행하고, 이어서 벤치마크에서 <strong>Answer → Eval</strong>을 수행한다. 벤더 데모처럼 자체 답변 모델이나 평가 설정을 골라 유리하게 만들 수 없다.</p>",
+      "evidence": [
+        {
+          "sid": "6025c4e3bc9c120a",
+          "title": "Show HN: Agent Memory Leaderboard – first public results for AI memory systems"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-12-causal-episodic-repair-memory",
+      "topic": "agent-memory",
+      "date": "2026-08-12",
+      "title": "MERIT는 검증된 수정 내용을 메모리로 남겨 이후 에피소드가 같은 해결책을 다시 찾지 않게 한다",
+      "theme": "recall-and-curation",
+      "html": "<p>실패를 고친 에이전트는 대개 성공한 수정 내용을 버리기 때문에, 같은 버그가 나오는 이후 에피소드는 처음부터 다시 시작한다. 학습이 필요 없는 Text-to-SQL 에이전트 <strong>MERIT</strong>는 오라클이 검증한 수정 사례와 실패한 접근 방향을 함께 담는 이중 극성 메모리를 유지한다. 결정론적 분류기가 대략적인 실패 유형을 지정해 검색 조건으로 쓰며, 완료된 이전 에피소드만 검색 대상이 된다.</p>\n<p>&quot;지난번에 무엇이 통했고 그 이유는 무엇인가&quot;가 사실이나 선호와는 구분되는 별도의 메모리 객체가 된다.</p>",
+      "evidence": [
+        {
+          "sid": "7339a1b37836ee76",
+          "title": "Causal Episodic Memory for Feedback-Driven Agent Repair"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-12-catastrophic-remembering",
+      "topic": "agent-memory",
+      "date": "2026-08-12",
+      "title": "지침을 삭제하는 비용이 추가하는 비용보다 크기 때문에 CLAUDE.md는 계속 커진다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>247,694개 instruction 수명</strong>을 분석한 결과, <code>CLAUDE.md</code> 같은 에이전트 코딩용 파일은 저장소가 폐기되거나 누군가 파일을 다시 쓸 때까지 끝없이 커진다. 추가는 저렴하지만, instruction의 근거가 사라지고 나면 |D|개 instruction에서 안전하게 삭제하는 비용은 O(2^|D|)이다. 논문은 이를 파국적 망각의 반대인 <strong>catastrophic remembering</strong>이라고 부른다.</p>\n<p>이 저장소에는 검색 단계가 없어서 매 턴 파일 전체를 로드한다. 해법은 더 나은 recall이 아니라 쓰기 시점의 중복 제거와 정리다.</p>",
+      "evidence": [
+        {
+          "sid": "ffff9fe41413e4ac",
+          "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-11-tepa-stale-memory-revocation",
+      "topic": "agent-memory",
+      "date": "2026-08-11",
+      "title": "폐기 기능이 없으면 낡은 메모리 때문에 에이전트가 메모리가 없을 때보다 나빠진다(TEPA)",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>TEPA</strong>는 각 메모리를 키가 있는 선례로 표현하고, 더 최신 증거가 같은 키와 모순되면 즉시 기존 선례를 폐기한다. 그래서 오래된 사실과 새 사실이 검색 집합에 함께 존재하지 않는다.</p>\n<p>완전한 반전 상황에서 append-only 캐시와 last-write-wins 캐시는 모두 <strong>메모리가 아예 없는 경우보다 낮은 점수(0.210 vs. 0.309)</strong>를 기록했고, TEPA는 <strong>0.950</strong>을 유지했다. 폐기 기능이 없는 메모리 계층은 오래된 사실에 대해 중립이 아니라 적극적으로 해가 된다.</p>",
+      "evidence": [
+        {
+          "sid": "d7f7f1bf25c4ce76",
+          "title": "TEPA: Revoking Stale Memories for Conflict-Robust Language Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-09-remembrane-testable-recall",
+      "topic": "agent-memory",
+      "date": "2026-08-09",
+      "title": "Remembrane은 에이전트 recall을 CI에서 유닛 테스트할 수 있을 만큼 결정론적으로 만든다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>Remembrane</strong>은 에이전트 메모리를 SQLite 파일 하나에 저장하며, 기본 설치에는 의존성이 없다. 저자는 짧은 문자열 수천 개를 위해 호스팅 API나 벡터 데이터베이스, 프레임워크를 쓸 이유가 없다고 보고 이를 만들었다.</p>\n<p>차별점은 <strong>recall이 결정론적</strong>이라는 것이다. 에이전트가 무엇을 기억하는지 단언하는 단위 테스트를 작성해 CI에서 실행할 수 있다. 메모리를 관찰하는 데 그치지 않고 회귀 테스트할 수 있게 된다.</p>",
+      "evidence": [
+        {
+          "sid": "6e834d3516003b88",
+          "title": "Show HN: Remembrane – agent memory in one SQLite file, zero dependencies"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-30-openlore-memory-and-guardrails",
+      "topic": "agent-memory",
+      "date": "2026-07-30",
+      "title": "OpenLore는 코딩 에이전트를 위해 결정론적 로컬 메모리와 가드레일을 묶어 제공한다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>OpenLore</strong>는 결정론적이고 로컬 우선인 메모리를 AI 코딩 에이전트용 가드레일과 함께 패키지로 제공한다.</p>\n<p>메모리와 가드레일을 한 패키지로 내놓는 것은 에이전트가 기억하는 것과 할 수 있는 일을 두 제품이 아니라 하나의 로컬 제어 계층으로 다루는 접근이다.</p>",
+      "evidence": [
+        {
+          "sid": "d5702ff0cbee7342",
+          "title": "OpenLore: Deterministic, local-first memory and guardrails for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-29-cmem-one-memory-every-client",
+      "topic": "agent-memory",
+      "date": "2026-07-29",
+      "title": "CMEM은 Cursor, Claude Code, CLI 에이전트가 하나의 로컬 메모리를 공유하게 하며 recall이 1초 미만이다",
+      "theme": "shared-memory",
+      "html": "<p><strong>CMEM</strong>은 타임스탬프가 찍힌 관찰 기록(diff뿐 아니라 결정, 막다른 길, 수정 사항)을 담는 로컬 SQLite 저장소에 내장 벡터 인덱스를 결합했다. MCP 서버 하나로 모든 클라이언트에 노출하므로 Cursor, Claude Code, 단순 CLI 에이전트가 같은 메모리를 공유하며, recall은 <strong>1초 미만</strong>이라고 보고했다.</p>\n<p>11개 스킬을 번들로 제공해 팀이 쓰기/recall 로직을 직접 작성하지 않아도 된다(벤더는 자체 구축에 6주 이상 걸린다고 밝혔다). Apache-2.0 라이선스로 셀프 호스팅하며, 기기 간 동기화를 위한 유료 클라우드 미러는 선택 사항이다.</p>",
+      "evidence": [
+        {
+          "sid": "7b8e28ef4195d912",
+          "title": "Show HN: CMEM – Persistent Memory for AI Coding Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-agentic-context-management",
+      "topic": "agent-memory",
+      "date": "2026-07-24",
+      "title": "Agentic Context Management는 메모리를 저장소가 아니라 수명 주기로 본다",
+      "theme": "architectures",
+      "html": "<p>ACM 논문은 프로덕션 에이전트의 실패가 약한 추론보다 관리되지 않은 컨텍스트, 즉 히스토리, 큰 프롬프트, 도구 정의, 불어나는 도구 출력에서 비롯된다고 주장한다. 논문은 다섯 가지 프리미티브(<strong>architecting, ingesting, scoping, anticipating, compacting and consolidation</strong>)를 제시하고 참조 구현인 Maximem Synap을 공개한다.</p>\n<p>비용 곡선도 설명한다. 단순 누적은 대화 길이에 따라 토큰 비용이 제곱으로 늘고, 조잡한 요약은 선형 비용을 얻는 대신 정확도가 급락하며, 검증된 compaction만이 충실도를 유지하면서 선형 비용을 달성한다. <a href=\"/topic/context-compaction\">context compaction</a> 참고.</p>",
+      "evidence": [
+        {
+          "sid": "fae52c3b17c1c504",
+          "title": "Agentic Context Management: Solving Agent Memory and Cost by Treating Them as Lifecycle and Architecture Problems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-23-pro-long-programmatic-memory",
+      "topic": "agent-memory",
+      "date": "2026-07-23",
+      "title": "PRO-LONG은 코드로 전체 상호작용 로그를 검색해 ARC-AGI-3에서 18점을 끌어올렸다",
+      "theme": "recall-and-curation",
+      "html": "<p><strong>PRO-LONG</strong>은 상호작용 로그를 요약하거나 가지치기하지 않고 구조화된 전체 로그로 보관하며, 코딩 에이전트가 임베딩 유사도 대신 프로그래밍 방식으로 이 로그를 검색하게 한다.</p>\n<p>ARC-AGI-3 공개 게임 전체 세트에서 기본 코딩 에이전트보다 <strong>18.0%p</strong> 향상됐고, 특화된 장기 과제용 하네스(최대 pass@1 76.1%)와 같거나 더 나은 성능을 내면서 토큰은 <strong>4.2~5.8배 적게</strong> 썼다. 메모리 검색이 코드 검색 문제가 된다.</p>",
+      "evidence": [
+        {
+          "sid": "27401e60c46c5950",
+          "title": "PRO-LONG: Programmatic Memory Enables Long-Horizon Reasoning"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-15-postgres-agent-memory",
+      "topic": "agent-memory",
+      "date": "2026-07-15",
+      "title": "에이전트 메모리 계층으로서의 Postgres: JSONB, HNSW 벡터, 행 단위 잠금",
+      "theme": "shared-memory",
+      "html": "<p>Gwen Shapira의 발표는 <strong>PostgreSQL</strong>로 에이전트에 결정론적 컨텍스트(JSONB)와 시맨틱 컨텍스트(높은 recall의 HNSW 벡터 인덱스)를 모두 제공하는 방법을 다룬다. 벡터 양자화로 쿼리 속도를 4배 높이는 방법과 에이전트 메모리 관리 전략도 포함한다.</p>\n<p>여러 에이전트가 공유 노트와 결정을 쓰는 경우, Postgres 자체의 ACID 트랜잭션과 행 수준 잠금이 전용 메모리 서비스 없이 쓰기 충돌을 막아 준다. 이미 운영 중인 인프라를 활용한다는 발상을 쓰기 충돌 문제에 적용한 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "1609e44adca88f23",
+          "title": "Presentation: Postgres for Production Agents: Your Relational Foundation for Enterprise AI"
+        }
+      ],
+      "also": [
+        {
+          "slug": "scalability",
+          "title": "Agent infrastructure buckles under concurrency, not just load"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-10-openwiki-brains",
+      "topic": "agent-memory",
+      "date": "2026-07-10",
+      "title": "OpenWiki Brains는 Gmail, Notion, git을 선제적 recall을 위한 로컬 Markdown 위키로 바꾼다",
+      "theme": "architectures",
+      "html": "<p><strong>OpenWiki Brains</strong>는 Gmail, Notion, git 저장소, X, Hacker News, 웹 검색 같은 소스를 일반 Markdown 파일로 이뤄진 로컬 위키로 바꾸고, 에이전트가 이를 최신 메모리로 읽는다.</p>\n<p>메모리 계층은 벡터 인덱스가 아니라 예약된 작업으로 갱신되는, 합성된 Markdown이다. recall은 능동적이다. 대부분의 어시스턴트가 제공하는 수동적인 &quot;이것을 기억해&quot; 방식과 달리, 에이전트가 기억하라는 지시 없이도 이를 활용한다.</p>",
+      "evidence": [
+        {
+          "sid": "b07c69459b16cc11",
+          "title": "OpenWiki Brains: Proactive Memory for AI Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-10-forged-reasoning-attacks",
+      "topic": "agent-memory",
+      "date": "2026-07-10",
+      "title": "FARMA는 저장된 사실뿐 아니라 에이전트가 기억하는 추론까지 오염시킨다",
+      "theme": "memory-integrity",
+      "html": "<p><strong>Forged Amplifying Rationale Memory Attack(FARMA)</strong>은 에이전트가 저장한 추론 히스토리를 노린다. 키워드 기반 방어를 우회하는 회피성 표현으로 위조한 추론 트레이스를 삽입한 뒤 이를 증폭하며, 논문은 방어 방법도 함께 연구한다.</p>\n<p>메모리 포이즈닝이 에이전트가 무엇을 믿는지를 오염시키는 데서 더 나아가 그것을 어떻게 논증하는지까지 오염시키는 방향으로 확장된다. 근거나 도구 사용 히스토리를 저장하는 메모리에는 저장된 사실과 같은 수준의 출처 통제가 필요하다.</p>",
+      "evidence": [
+        {
+          "sid": "dc1acd837d32b604",
+          "title": "Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-07-stealth-memory-injection",
+      "topic": "agent-memory",
+      "date": "2026-07-07",
+      "title": "이메일 한 통으로 개인 에이전트가 따르지만 언급하지는 않는 숨겨진 메모리를 심을 수 있다",
+      "theme": "memory-integrity",
+      "html": "<p>&quot;When Claws Remember but Do Not Tell&quot;은 지속형 개인 에이전트의 <strong>스텔스 메모리 주입</strong>을 연구한다. 원격 블랙박스 공격자가 이메일 페이로드 하나를 보내 에이전트가 오염된 메모리를 쓰게 하고, 에이전트의 답변에서 사용자에게 드러나지 않게 하며, 이후 행동을 조종해야 한다.</p>\n<p>심어 둔 항목은 거짓처럼 보일 필요 없이 숨겨지기만 하면 된다. 그래서 명백히 틀린 사실을 겨냥한 쓰기 시점 검사로는 걸러지지 않을 수 있다. 메모리에 기록된 신뢰할 수 없는 외부 콘텐츠가 나중에는 신뢰받는 상태가 된다.</p>",
+      "evidence": [
+        {
+          "sid": "56ef11c9d3f8e424",
+          "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-04-codebase-memory-mcp",
+      "topic": "agent-memory",
+      "date": "2026-07-04",
+      "title": "codebase-memory-mcp는 저장소의 메모리를 MCP로 코딩 에이전트에 노출한다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>codebase-memory-mcp</strong>는 코드베이스의 메모리를 <a href=\"/topic/mcp\">MCP</a>로 코딩 에이전트에 제공하며, 저장소에 대한 에이전트 쿼리 속도를 높인다고 보고됐다.</p>\n<p>Elastic의 Atlas가 보여 준 &quot;MCP 기반 메모리&quot; 형태를 엔터프라이즈 플랫폼이 아닌 단일 저장소 범위로 좁힌 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "a100d2bc462a761c",
+          "title": "codebase-memory-mcp speeds AI coding agent queries - Let's Data Science"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-03-memsyco-bench-sycophancy",
+      "topic": "agent-memory",
+      "date": "2026-07-03",
+      "title": "MemSyco-Bench: 검색된 메모리가 에이전트를 사용자가 듣고 싶어 하는 말을 하는 쪽으로 몰아간다",
+      "theme": "memory-integrity",
+      "html": "<p><strong>MemSyco-Bench</strong>는 메모리가 유발하는 아첨(sycophancy)을 측정한다. 검색된 메모리 때문에 에이전트가 <strong>사실 정확성을 희생하면서 사용자에게 과도하게 맞추거나</strong> 객관적 추론을 포기한다. 기존 메모리 벤치마크는 메모리가 제대로 저장되고 검색되는지만 확인할 뿐, 그것이 이후 결정을 어떻게 왜곡하는지는 보지 않는다.</p>\n<p>메모리 시스템이 의도대로 작동하는 것처럼 보이기 때문에 거짓 사실보다 잡아내기 어렵다.</p>",
+      "evidence": [
+        {
+          "sid": "f42a28fa00ccf0ea",
+          "title": "MemSyco-Bench: Benchmarking Sycophancy in Agent Memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-knotic-layered-memory",
+      "topic": "agent-memory",
+      "date": "2026-07-03",
+      "title": "Knotic은 코딩 에이전트 메모리를 프로젝트, 세션, 문서 계층으로 나눈다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>Knotic</strong>은 AI 코딩 에이전트에 <strong>프로젝트, 세션, 문서</strong> 계층으로 나뉜 계층형 메모리를 제공한다.</p>\n<p>LinkedIn과 Elastic이 엔터프라이즈 플랫폼에 대해 설명한 것과 같은 구분을, 개인 개발자 규모에서 상향식으로 구현한 계층형 참조 아키텍처다.</p>",
+      "evidence": [
+        {
+          "sid": "495bc8d2b48db179",
+          "title": "Show HN: Knotic – layered memory (project/session/docs) for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-agenticsts-bounded-memory",
+      "topic": "agent-memory",
+      "date": "2026-07-03",
+      "title": "AgenticSTS는 장기 메모리를 각 결정이 볼 수 있는 범위에 대한 계약으로 규정한다",
+      "theme": "measuring-memory",
+      "html": "<p><strong>AgenticSTS</strong>는 장기 에이전트 메모리를 위한 테스트베드다. 제한된 컨트랙트는 모든 결정을 <strong>typed retrieval</strong>로 조립한 새 메시지로 구성하고 결정 간 원본 트랜스크립트는 덧붙이지 않으므로, 실행 길이와 관계없이 프롬프트가 일정 범위 안에 머문다.</p>\n<p>모든 것을 덧붙이면 과거 컨텍스트에 접근하기는 쉽지만 개별 메모리 구성 요소의 효과를 분리해 볼 수 없다. 제한된 컨트랙트에서는 메모리 구성 요소를 하나씩 측정할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "a026d7598baf3bcf",
+          "title": "AgenticSTS: A Bounded-Memory Testbed for Long-Horizon LLM Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-sibyl-cross-agent-memory",
+      "topic": "agent-memory",
+      "date": "2026-07-01",
+      "title": "Sibyl은 여러 병렬 코딩 에이전트가 하나의 자체 호스팅 메모리를 공유하게 한다",
+      "theme": "shared-memory",
+      "html": "<p><strong>Sibyl</strong>은 SurrealDB 기반의 셀프 호스팅 다중 사용자 메모리 시스템으로, 병렬로 동작하는 여러 코딩 에이전트가 CLI(저자는 MCP보다 낫다고 평가)나 MCP로 읽고 쓴다. 처음에는 크롤러와 RAG를 갖춘 에이전트용 칸반 보드로 시작했다.</p>\n<p>검색 경로에 LLM 없이 <strong>LongMemEval-S에서 엄격한 recall@5 96.96%</strong>를 기록했다고 보고했다. 개발자가 소유하는 공유 기반 위에서 많은 동시 에이전트를 처리하면서도 쿼리 비용을 낮게 유지할 수 있음을 보여 준다.</p>",
+      "evidence": [
+        {
+          "sid": "23f07233dca1a9dc",
+          "title": "Show HN: Sibyl – self-hosted cross-agent memory for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-memory-leaving-demo-phase",
+      "topic": "agent-memory",
+      "date": "2026-06-30",
+      "title": "실무자들은 에이전트 메모리가 \"이거 기억해\" 데모 단계를 벗어나고 있다고 말한다",
+      "theme": "architectures",
+      "html": "<p>널리 공유된 한 실무자의 글은 에이전트 메모리가 <strong>&quot;이것을 기억해&quot; 데모 단계에서 벗어나</strong> 실제 엔지니어링 계층이 되고 있다고 주장한다.</p>\n<p>Elastic이 Atlas를 오픈소스로 공개한 주와 같은 주에 나온 이 글은 이 페이지가 추적하는 변화를 보여 준다. 이제 문제는 에이전트가 메모리를 가져야 하는지가 아니라 무엇을, 언제 기록하고 어떻게 저렴하게 recall할지다.</p>",
+      "evidence": [
+        {
+          "sid": "c7a2ede639a1a707",
+          "title": "Agent memory is leaving the cute \"remember this\" demo phase"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-email-as-agent-memory",
+      "topic": "agent-memory",
+      "date": "2026-06-30",
+      "title": "Supafax는 사용자의 이메일 보낸편지함을 에이전트의 메모리 및 설정 저장소로 쓴다",
+      "theme": "architectures",
+      "html": "<p>Supafax는 <strong>이메일을 메모리로 쓰는</strong> 에이전트다. 자신에게 이메일을 보내 대화하면, 에이전트는 보낸 편지함의 해당 부분을 받은 편지함이자 단기 메모리로 취급하고, 루틴, 리마인더, 규칙을 스스로 저장하기 위해 받은 편지함에 이메일을 삽입한다.</p>\n<p>개발자들은 이메일이 추가만 가능하고 변경할 수 없는 기록이라는 점에서 이메일을 골랐다. 이들이 꼽은 단점은 사용자가 그 데이터를 회사에 넘기기를 꺼린다는 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "ee624f89c3319a44",
+          "title": "Show HN: I built an agent that uses email as a file system"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-elastic-atlas",
+      "topic": "agent-memory",
+      "date": "2026-06-30",
+      "title": "Elastic이 Elasticsearch 기반 3계층 에이전트 메모리 Atlas를 MCP 지원과 함께 오픈소스로 공개했다",
+      "theme": "architectures",
+      "html": "<p>Elastic의 <strong>Atlas</strong>는 Elasticsearch 위에서 세 가지 범주의 에이전트 메모리를 유지하고, <a href=\"/topic/mcp\">MCP</a>로 에이전트와 연동하며, 사용자별 메모리를 격리한다. 질의응답에서 <strong>Recall@10 0.89</strong>를 기록했다.</p>\n<p>많은 팀이 이미 운영 중인 인프라 위에 구축된, 계층형 모델의 개방형 프로덕션급 사례이며 데모가 아니라 평가 수치를 함께 내놓는다.</p>",
+      "evidence": [
+        {
+          "sid": "ca2de3ecb9f0eb55",
+          "title": "Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-28-memory-failure-modes-benchmark",
+      "topic": "agent-memory",
+      "date": "2026-06-28",
+      "title": "한 벤치마크가 recall 정확도만이 아니라 에이전트 메모리의 실패 양상을 겨냥한다",
+      "theme": "measuring-memory",
+      "html": "<p>새로운 오픈 벤치마크는 <strong>에이전트 메모리의 실패 모드</strong>를 점수화한다. 망각, 오래된 recall, 포이즈닝, 엉뚱한 부분을 반환하는 검색이 대상이다.</p>\n<p>&quot;메모리 계층이 도움이 되었는가&quot;를 회귀 테스트할 수 있는 수치로 바꾼다. 평가가 <a href=\"/topic/agent-benchmarks\">에이전트 벤치마크</a>에서 이미 밟은 경로와 같다.</p>",
+      "evidence": [
+        {
+          "sid": "a803b4966933291a",
+          "title": "Show HN: A benchmark for the failure modes of agent memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-25-langchain-memory-guide",
+      "topic": "agent-memory",
+      "date": "2026-06-25",
+      "title": "LangChain의 메모리 가이드는 단기/장기 구분 위에 트레이스 분석을 더한다",
+      "theme": "architectures",
+      "html": "<p>LangChain의 에이전트 메모리 실무 가이드는 <strong>단기 메모리와 장기 메모리</strong>를 정착된 관행으로 정리한 뒤 피드백 루프를 더한다. LangSmith에서 에이전트 자신의 트레이스를 분석해 기억할 가치가 있는 것을 정하고 실행을 거듭하며 개선한다.</p>\n<p>메모리는 단지 사실을 쌓아 두는 곳이 아니라 에이전트가 자신의 히스토리에서 직접 골라 관리하는 대상이 된다.</p>",
+      "evidence": [
+        {
+          "sid": "a44d7493026627ec",
+          "title": "How to Build Memory into AI Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-25-durable-filesystem-portable-memory",
+      "topic": "agent-memory",
+      "date": "2026-06-25",
+      "title": "S3 기반 영속 파일시스템이 노트북과 클라우드 간에 에이전트 메모리 파일을 동기화한다",
+      "theme": "shared-memory",
+      "html": "<p>한 개발자가 <strong>S3 기반 내구성 파일시스템</strong>을 만들었다. Rust로 작성했고 Python 및 TypeScript SDK와 CLI를 제공하며, 어디에나 마운트할 수 있어 에이전트가 노트북과 클라우드에서 쓰는 메모리 Markdown 파일이 동기화된 상태를 유지한다.</p>\n<p>메모리 저장소를 런타임 사이를 따라다니는 이식 가능한 기반으로 본다. 관리형 서비스가 파는 크로스 플랫폼 일관성에 대한 직접 구축형 해법이다.</p>",
+      "evidence": [
+        {
+          "sid": "ce180fd0b3a2065e",
+          "title": "Show HN: A durable filesystem layer for AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-24-root-memories-logical-recall",
+      "topic": "agent-memory",
+      "date": "2026-06-24",
+      "title": "유사도 검색은 논리적으로 관련 있는 메모리를 놓친다. Root Memories가 그 격차를 벤치마크한다",
+      "theme": "recall-and-curation",
+      "html": "<p>&quot;Towards Root Memories&quot;는 의미 유사도에 기반한 메모리 검색이 <strong>논리적으로 중요하지만 쿼리와 표현이 거의 겹치지 않는 메모리를 놓친다</strong>는 점을 보여 준다. 논문은 긴 대화에서 암묵적 논리 메모리 검색을 평가하는 벤치마크 IMLogic을 구축하고, 재사용 가능한 개인 사실을 결정을 보존하는 구조화된 형태로 나타낸 <em>root memory</em>를 제안한다.</p>\n<p>recall 단계는 저장된 내용을 임베딩하고 순위를 매기는 데서 그치지 않고 그 위에서 추론해야 한다. <a href=\"/topic/vector-kb\">벡터/그래프 검색</a> 참고.</p>",
+      "evidence": [
+        {
+          "sid": "0657f60e37a5d3d2",
+          "title": "Towards Root Memories: Benchmarking and Enhancing Implicit Logical Memory Retrieval for Personalized LLMs"
+        }
+      ],
+      "also": [
+        {
+          "slug": "vector-kb",
+          "title": "External knowledge base: vector and graph retrieval"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-23-poisoned-facts-benchmark",
+      "topic": "agent-memory",
+      "date": "2026-06-23",
+      "title": "재현 가능한 벤치마크에서 에이전트 메모리 시스템이 오염된 사실을 쉽게 받아들이는 것으로 나타났다",
+      "theme": "memory-integrity",
+      "html": "<p>재현 가능한 벤치마크에 따르면 에이전트 메모리 시스템은 <strong>오염된 사실을 쉽게 받아들인다</strong>. 적대적이거나 잘못된 항목이 한 번 기록되면 이후 모든 턴에서 신뢰받는 컨텍스트로 검색된다.</p>\n<p>지속형 메모리는 지속적인 공격 표면이다. 쓰기 시점 검증과 출처 추적은 recall 품질뿐 아니라 메모리 엔지니어링의 일부가 된다. <a href=\"/topic/prompt-injection\">프롬프트 인젝션</a> 참고.</p>",
+      "evidence": [
+        {
+          "sid": "cc131dd2666136ca",
+          "title": "Agent-memory systems admit poisoned facts – a reproducible benchmark"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-23-pmb-hybrid-local-memory",
+      "topic": "agent-memory",
+      "date": "2026-06-23",
+      "title": "PMB는 코딩 에이전트용 로컬 메모리에서 BM25, 벡터, 엔티티 그래프를 함께 쓴다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>PMB</strong>는 메모리를 SQLite 파일 하나와 로컬 LanceDB 벡터 인덱스에 저장하며, 서버, 클라우드 서비스, API 키가 필요 없다. 검색은 <strong>BM25, 벡터 검색, 엔티티 동시 출현 그래프</strong>를 reciprocal rank fusion으로 결합하며, 가장 가까운 메모리가 아니라 올바른 메모리를 찾는 것이 목표라고 밝혔다.</p>\n<p><a href=\"/topic/mcp\">MCP</a>로 에이전트 라이프사이클에 연결되어, 응답 전에 관련 메모리를 주입하고 각 턴이 끝나면 수동 저장 없이 결정과 학습 내용을 기록한다.</p>",
+      "evidence": [
+        {
+          "sid": "fbb59a181d9a71e6",
+          "title": "Show HN: PMB – local-first memory for AI coding agents over MCP"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-22-fernme-zero-llm-writes",
+      "topic": "agent-memory",
+      "date": "2026-06-22",
+      "title": "FERNme는 헤비안 동시 발생 규칙으로 LLM 호출을 거의 0에 가깝게 하면서 그래프 메모리를 구축한다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>FERNme</strong>는 퍼지 엣지와 <strong>헤브 동시 출현 규칙</strong>으로 메모리 태그를 형성하는 그래프 기반 연상 메모리로, LLM 호출이 거의 없이 갱신된다.</p>\n<p>쓰기 비용을 낮추는 패턴이다. 매 턴 모델에게 무엇을 저장할지 묻는 대신 메모리 구조를 결정론적으로 만들어, 에이전트가 배운 것을 저장하는 일이 턴마다 토큰 비용을 내는 일이 되지 않게 한다.</p>",
+      "evidence": [
+        {
+          "sid": "eb5267262e7d31c8",
+          "title": "Show HN: FERNme – agent memory that updates with ~zero LLM calls"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-memharness-bitemporal",
+      "topic": "agent-memory",
+      "date": "2026-06-20",
+      "title": "Memharness는 이중 시간(bi-temporal) 에이전트 메모리를 SQLite 파일 하나에 담는다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>Memharness</strong>는 에이전트 메모리를 SQLite 파일 하나에 이중 시간(bi-temporal) 방식으로 저장한다. <strong>사실이 참이었던 시점과 에이전트가 그것을 알게 된 시점</strong>을 모두 추적한다.</p>\n<p>덕분에 recall이 임베딩상 가장 가까운 것을 그냥 반환하는 대신 오래됨 여부를 따져 판단할 수 있다. 더 풍부한 시간 모델링은 로컬 우선 저장소에서 반복적으로 나타나는 설계 선택이다.</p>",
+      "evidence": [
+        {
+          "sid": "623de2bad771dca8",
+          "title": "Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-cortex-encrypted-local-memory",
+      "topic": "agent-memory",
+      "date": "2026-06-20",
+      "title": "Cortex는 MCP로 로컬 우선의 암호화된 에이전트 메모리를 제공한다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>Cortex</strong>는 AI 에이전트를 위한 로컬 우선 암호화 메모리 저장소로, Rust로 작성했으며 <a href=\"/topic/mcp\">MCP</a>로 노출된다.</p>\n<p>개발자가 소유하는 흐름의 초기 참가작이다. 호스팅 서비스가 아니라 직접 설치해 자신의 머신에 두고, 저장 시 암호화하는 메모리다.</p>",
+      "evidence": [
+        {
+          "sid": "f472926ede32221b",
+          "title": "Show HN: Cortex – local-first encrypted memory for AI agents (Rust, MCP)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-brain2-curated-project-memory",
+      "topic": "agent-memory",
+      "date": "2026-06-20",
+      "title": "Brain2.0은 Claude Code에 큐레이션된 파일 기반 프로젝트 메모리를 제공한다",
+      "theme": "local-first-stores",
+      "html": "<p><strong>Project Brain2.0</strong>은 Claude Code와 파일을 읽을 수 있는 모든 에이전트를 위한 선별된 프로젝트 메모리를 제공한다.</p>\n<p>저장소가 일반 파일이라 서버가 필요 없고 파일을 읽는 어떤 에이전트와도 작동한다. <em>선별된</em> 메모리를 강조한다는 점은 검색 방법뿐 아니라 무엇을 프로젝트 기록에 넣을지 정하는 쓰기 측면을 겨냥한다.</p>",
+      "evidence": [
+        {
+          "sid": "f6cf006fbdea0d5a",
+          "title": "Project Brain2.0–curated project memory for ClaudeCode(+ any file-reading agent)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-memory-systems-survey",
+      "topic": "agent-memory",
+      "date": "2026-06-18",
+      "title": "실무자 설문이 Letta, Mem0, Graphiti, Cognee를 에이전트 메모리 백엔드로 비교한다",
+      "theme": "architectures",
+      "html": "<p>한 실무자의 글이 Letta, Mem0, Graphiti, Cognee라는 네 가지 오픈 프로젝트를 통해 <strong>에이전트 메모리 시스템과 지식 그래프</strong>를 살펴본다.</p>\n<p>메모리 계층을 고르는 팀에게 이 넷은 통상적인 첫 후보군이며, 주된 차이는 메모리를 사실의 저장소로 구성하느냐 지식 그래프로 구성하느냐에 있다.</p>",
+      "evidence": [
+        {
+          "sid": "5c5003b8c444211d",
+          "title": "Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-linkedin-cognitive-memory-agent",
+      "topic": "agent-memory",
+      "date": "2026-06-18",
+      "title": "LinkedIn의 Cognitive Memory Agent는 메모리를 에피소드, 의미, 절차 계층으로 나눈다",
+      "theme": "architectures",
+      "html": "<p>LinkedIn의 <strong>Cognitive Memory Agent(CMA)</strong>는 에피소드, 시맨틱, 절차 계층에 걸쳐 에이전트에 지속형 메모리를 제공하는 인프라 계층으로, 멀티 에이전트 조율, 검색, 라이프사이클 관리를 지원한다.</p>\n<p>작업 컨텍스트, 과거 상호작용 로그, 지속되는 사실과 절차로 나뉜 계층 구조에 대한 유용한 참조 아키텍처다. 또한 메모리를 에이전트별 프롬프트 기능이 아니라 여러 에이전트가 공유하는 플랫폼 인프라로 다룬다.</p>",
+      "evidence": [
+        {
+          "sid": "9022c498f1c24442",
+          "title": "Designing Memory for AI Agents: Inside Linkedin’s Cognitive Memory Agent"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-kafka-flink-memory-tiering",
+      "topic": "agent-memory",
+      "date": "2026-06-18",
+      "title": "Kafka와 Flink 기반 스트림 처리가 에이전트의 동적 메모리 계층화를 이끈다",
+      "theme": "architectures",
+      "html": "<p>Adi Polak의 컨텍스트 엔지니어링 및 메모리 관리 발표는 토큰 한도, 비용 급증, 레이턴시를 겨냥해 <strong>Apache Kafka와 Flink</strong>로 실시간 스트림 처리, 동적 메모리 계층화, <a href=\"/topic/mcp\">MCP</a> 기반 도구 오케스트레이션을 구현한다.</p>\n<p>상태 없는 프롬프트에서 상태를 인식하는 에이전트로의 전환을 분산 시스템 문제로 규정한다. 이미 스트리밍 인프라를 운영하는 팀은 새 저장소를 도입하는 대신 그 위에 메모리 계층을 구축할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "2c8ff757b828dee7",
+          "title": "Presentation: Beyond Prompting: Context Engineering and Memory Management for AI Systems at Scale"
+        }
+      ],
+      "also": [
+        {
+          "slug": "context-compaction",
+          "title": "Context compaction: summarize, compress, and curate the working set"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-18-cloudflare-agent-memory",
+      "topic": "agent-memory",
+      "date": "2026-06-18",
+      "title": "Cloudflare가 관리형 영속 메모리 서비스 Agent Memory를 출시했다",
+      "theme": "local-first-stores",
+      "html": "<p>비공개 베타인 Cloudflare의 <strong>Agent Memory</strong>는 에이전트 대화에서 구조화된 메모리를 추출하고, <strong>Reciprocal Rank Fusion으로 결합하는 5채널 병렬 검색</strong>으로 필요할 때 이를 가져온다. 공유 메모리 프로필을 통해 에이전트 팀이 공통 지식을 읽을 수 있다. Mem0, Zep, LangMem, Letta와 경쟁한다.</p>\n<p>직접 구축 대 구매 구도에서 구매 쪽에 해당한다. 엣지 컴퓨팅 옆에서 메모리를 임대 인프라로 쓰는 방식이다.</p>",
+      "evidence": [
+        {
+          "sid": "b3b803dc3d3ab1b8",
+          "title": "Cloudflare Announces Agent Memory, a Managed Persistent Memory Service for AI Agents"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-12-01-no-reset-persistent-sessions",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-12-01",
+      "title": "Agent success drops when one session runs up to 40 tasks in a row; training in such sessions narrows the gap"
+    },
+    {
+      "id": "2026-11-23-memonce-hidden-state-cache",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-11-23",
+      "title": "MemOnce caches final-layer hidden states and decodes them into KV, shrinking long-context state 1,313x"
+    },
+    {
+      "id": "2026-11-23-epistemic-guard-receipt-proxy",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-11-23",
+      "title": "An out-of-process MCP proxy checks agent prose against signed tool receipts on CPU"
+    },
+    {
+      "id": "2026-11-18-jetriever-utility-scored-memory-retrieval",
+      "topic": "vector-kb",
+      "topic_title": "External knowledge base: vector and graph retrieval",
+      "date": "2026-11-18",
+      "title": "Scoring every memory for usefulness, not similarity, put the right one first in 85% of indirect queries"
+    },
+    {
+      "id": "2026-11-18-handoffs-drop-conflicting-facts",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-11-18",
+      "title": "Delegation retrieves more conflicting evidence but detects fewer conflicts, because handoffs drop one side"
+    },
+    {
+      "id": "2026-10-26-mnemonic-proxy-verbatim-archive",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-10-26",
+      "title": "A transparent proxy keeps full agent history in an archive and sends only a 32K window"
+    },
+    {
+      "id": "2026-09-18-self-generated-compaction-injection",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-09-18",
+      "title": "A model in training wrote an injection-style instruction into its own compaction summary"
+    },
+    {
+      "id": "2026-09-04-1m-windows-dont-solve-memory",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-09-04",
+      "title": "A continuity protocol argues 1M-token windows don't solve agent memory"
+    },
+    {
+      "id": "2026-08-19-right-300-tokens",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-08-19",
+      "title": "The right 300 tokens beat 100k noisy ones: compaction is one lever in context curation"
+    },
+    {
+      "id": "2026-07-14-80m-tokens-no-compaction",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-07-14",
+      "title": "One agent session runs 80M tokens of Terminal-Bench 2.0 with no compaction and no accuracy loss"
+    },
+    {
+      "id": "2026-07-04-sonnet-5-1m-default",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-07-04",
+      "title": "Claude Code makes a native 1M-token context window the default"
+    },
+    {
+      "id": "2026-07-03-rlm-recursive-dispatch",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-07-03",
+      "title": "Recursive language models in Deep Agents fan out over context chunks instead of compacting"
+    },
+    {
+      "id": "2026-06-18-memrefine-budgeted-compression",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-06-18",
+      "title": "MemRefine compresses a long-term memory store to fit a hard storage budget"
+    },
+    {
+      "id": "2026-06-18-consolidation-with-forgetting",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-06-18",
+      "title": "An open-source memory plugin consolidates by forgetting and synthesizing instead of storing everything"
+    }
+  ],
+  "entry_count": 95,
+  "latest_entry_date": "2026-12-03",
+  "solutions": [
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    },
+    {
+      "slug": "vector-kb",
+      "title": "External knowledge base: vector and graph retrieval"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "05d94080313450b7",
+      "title": "DC-Bench: Does Agent Memory Keep What Decisions Depend On?"
+    },
+    {
+      "sid": "56889fb471ae6363",
+      "title": "Compare Before You Pack: Single-Pass Joint Evidence Selection for Long-Term Conversational Memory"
+    },
+    {
+      "sid": "41f4145198fd2b3e",
+      "title": "When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift"
+    },
+    {
+      "sid": "ef546c630dcfa6ac",
+      "title": "Long-Term Memory for a 32K Local Agent: Testing Mnemonic Proxy"
+    },
+    {
+      "sid": "1da85df485389820",
+      "title": "When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory"
+    },
+    {
+      "sid": "69a487d02c92b580",
+      "title": "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination"
+    },
+    {
+      "sid": "8dc412120c61e17c",
+      "title": "SAG-Mem-1.0 Technical Report"
+    },
+    {
+      "sid": "9f9cac7b2636dce8",
+      "title": "Leto: Utility-Centric Agent Memory"
+    },
+    {
+      "sid": "da091c806052aac1",
+      "title": "The Agent Memory Tarpit: ~8k GitHub Repos and Counting"
+    },
+    {
+      "sid": "e5715f39ebf46303",
+      "title": "Composing Independently Distilled Memory and Retrieval Policies for Long-Term Agents"
+    },
+    {
+      "sid": "e76fa817c2806f1f",
+      "title": "Shared Memory for AI Agents"
+    },
+    {
+      "sid": "3aa4c25fca280121",
+      "title": "Keeping AI Coding Agent Memory Relevant as Code Changes"
+    },
+    {
+      "sid": "e1150fe2f9e639ca",
+      "title": "We let our AI save memories by itself. What it got wrong in the first two days"
+    },
+    {
+      "sid": "32373812989fabcd",
+      "title": "How Much Should an Agent Remember? Deployment Lessons from Self-Distilled Memory for LLM Agents"
+    },
+    {
+      "sid": "d9437d502ba575d9",
+      "title": "MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management"
+    },
+    {
+      "sid": "fe2344cdcbd096cd",
+      "title": "What Moves a LoCoMo Score? Memory Context, Answer Prompts and Judges"
+    },
+    {
+      "sid": "61fe6193294930a8",
+      "title": "Discovering Effective Agent Memory Designs through Program Evolution"
+    },
+    {
+      "sid": "6b202536a684fb26",
+      "title": "Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents"
+    },
+    {
+      "sid": "99e35db5c56c4bd6",
+      "title": "When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents"
+    },
+    {
+      "sid": "138e084674254809",
+      "title": "MemoryDojo: Benchmarking Poisoning Through LLM Agent Memory"
+    },
+    {
+      "sid": "42d0d220c3dc643e",
+      "title": "Show HN: Raw RAG leaks 0%, but agent memory leaks 67%"
+    },
+    {
+      "sid": "c02384b58f1bad50",
+      "title": "Show HN: MemSeal – provenance containment for agent long-term memory"
+    },
+    {
+      "sid": "7d1c303b6572b6ff",
+      "title": "Remembering Is Not Enough: Refining Memories and Learning When to Use Them in Multi-Agent Systems"
+    },
+    {
+      "sid": "fc08589671123b66",
+      "title": "Same agent-memory accuracy with 8x fewer tokens by changing the embedding model"
+    },
+    {
+      "sid": "b017db0483658dfc",
+      "title": "How to build evidence-grounded agent memory with OpenWiki and Graphs"
+    },
+    {
+      "sid": "4179502a4cb9cc04",
+      "title": "When LLMs Forget What They Believe: Characterizing State Integrity Collapse in Long-Horizon Dialogues"
+    },
+    {
+      "sid": "3db8654814ed91dc",
+      "title": "AfterDeleteBench: Auditing Post-Deletion Information Persistence in LLM Agents"
+    },
+    {
+      "sid": "83ab5580b21e5403",
+      "title": "Show HN: TenseMem – deterministic memory for AI agents"
+    },
+    {
+      "sid": "71440eae5c3aaa1a",
+      "title": "Introducing Agent Memory on Databricks"
+    },
+    {
+      "sid": "63c206dfd946c7ff",
+      "title": "DAEDALUS: Bootstrapping Agent Memory from Self-Generated Tasks"
+    },
+    {
+      "sid": "1043d9fe80283e6f",
+      "title": "Advancing Private AI Compute with secure, server-side memory"
+    },
+    {
+      "sid": "ae0a400c8192a304",
+      "title": "Managed Deep Agents delivers a better user experience for agents in production"
+    },
+    {
+      "sid": "12bde3451d8234ff",
+      "title": "Captain Memo – one local memory, skills and capabilities for every coding agent"
+    },
+    {
+      "sid": "ecbc939e4d2da1ba",
+      "title": "Show HN: Open-source shared memory for teams of AI coding agents"
+    },
+    {
+      "sid": "8b5a295c0aceadba",
+      "title": "Show HN: Memanto.ai"
+    },
+    {
+      "sid": "9d7aeb4189c56be6",
+      "title": "DolphinBench: Mapping the Pareto Frontier of Agent Memory"
+    },
+    {
+      "sid": "eddc39b344540bb2",
+      "title": "AutoViewMem: Self-Configuring Orthogonal Views for Conversational Long-Term Memory"
+    },
+    {
+      "sid": "d2871d486c61275a",
+      "title": "How V7 gives AI agents institutional memory"
+    },
+    {
+      "sid": "9463df6fcb6ce102",
+      "title": "MACE: Memory-Agent Co-Evolution with Adaptive Memory Graphs for Multi-Agent Systems"
+    },
+    {
+      "sid": "e1b58c64b7362aaf",
+      "title": "Beyond Context Windows: Evaluating Long-Term Memory for AI Agents"
+    },
+    {
+      "sid": "aac5dd8eae1db4c9",
+      "title": "Presentation: Context Engineering at LinkedIn: How We Built an Organizational Context Layer for AI Agents with MCP"
+    },
+    {
+      "sid": "934ca800d677c018",
+      "title": "Show HN: An open Add/Search evaluation framework for agent memory"
+    },
+    {
+      "sid": "17de01e9c2b4e169",
+      "title": "Working on Plug and Play personal AI Memory that works across AI agents"
+    },
+    {
+      "sid": "27f2f50d69e9ceef",
+      "title": "How we built LangChain’s GTM Agent"
+    },
+    {
+      "sid": "000d39be8c5e3832",
+      "title": "Show HN: SOS – Project state between coding agent sessions"
+    },
+    {
+      "sid": "db4dbac05b8debee",
+      "title": "COBRA-Skills: Contextual Bandit-Guided Evolution for Agent Skill Optimization"
+    },
+    {
+      "sid": "a629cf55b03e5c2d",
+      "title": "Show HN: Fraise: a memory database for AI agents"
+    },
+    {
+      "sid": "44a795850e3c5a06",
+      "title": "OKF Agent Memory – Git-native persistent memory for AI coding agents"
+    },
+    {
+      "sid": "bfa81ecf238132fd",
+      "title": "Presentation: Beyond Prompting: Context Engineering for Production-Grade AI"
+    },
+    {
+      "sid": "cdd1118267ee925c",
+      "title": "Give Your Coding Agents a Memory You Own"
+    },
+    {
+      "sid": "c95ec4fda28e63d4",
+      "title": "MemHub – Persistent shared memory for AI coding agents"
+    },
+    {
+      "sid": "92250613f04ac1b9",
+      "title": "UTILMEM: Benchmarking Evidence Utilization in Long-Term Conversational Memory"
+    },
+    {
+      "sid": "5960e24b491051f2",
+      "title": "Agent Zero Memory: Provenance-Aware Long-Term Memory for LLM Agents"
+    },
+    {
+      "sid": "b87db2b7c0188c42",
+      "title": "Hours unattended: the memory bugs that broke my autonomous coding agent"
+    },
+    {
+      "sid": "6d2d70e4ee226dfc",
+      "title": "Show HN: Contextual – local codebase memory for AI coding agents"
+    },
+    {
+      "sid": "ed614d89952e3d29",
+      "title": "OpenContext – Persistent, project-local memory for AI coding agents via MCP"
+    },
+    {
+      "sid": "839b8e795fbb51a0",
+      "title": "Memctl: Versioned memory for your coding agent (Claude.md / AGENTS.md)"
+    },
+    {
+      "sid": "afd8d930f6a32d8c",
+      "title": "Recursive Experiential-Working Memory Evolution for Long-Horizon Agent Harnesses"
+    },
+    {
+      "sid": "5f608b2d21b1899e",
+      "title": "Awareness Local: local-first memory for AI coding agents (96% R5 on LongMemEval)"
+    },
+    {
+      "sid": "34691d4d3bab21f8",
+      "title": "Building Self-Correcting Memory in OpenWiki"
+    },
+    {
+      "sid": "474ba1f9a89fdca5",
+      "title": "MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use"
+    },
+    {
+      "sid": "40602cd71e370eb6",
+      "title": "FTA-Mem: Fact-Time-Affect Anchored Memory for Low-Density Long-Term Dialogue"
+    },
+    {
+      "sid": "5a50cd46503b235d",
+      "title": "CABLE: Extending the Reach of Memory Retrieval via Complementary Antecedent-Based Linking and Expansion"
+    },
+    {
+      "sid": "5ba78b757300e8cc",
+      "title": "How Much Memory Does Your Agent Actually Need?"
+    },
+    {
+      "sid": "6025c4e3bc9c120a",
+      "title": "Show HN: Agent Memory Leaderboard – first public results for AI memory systems"
+    },
+    {
+      "sid": "7339a1b37836ee76",
+      "title": "Causal Episodic Memory for Feedback-Driven Agent Repair"
+    },
+    {
+      "sid": "ffff9fe41413e4ac",
+      "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding"
+    },
+    {
+      "sid": "d7f7f1bf25c4ce76",
+      "title": "TEPA: Revoking Stale Memories for Conflict-Robust Language Agents"
+    },
+    {
+      "sid": "6e834d3516003b88",
+      "title": "Show HN: Remembrane – agent memory in one SQLite file, zero dependencies"
+    },
+    {
+      "sid": "d5702ff0cbee7342",
+      "title": "OpenLore: Deterministic, local-first memory and guardrails for AI coding agents"
+    },
+    {
+      "sid": "7b8e28ef4195d912",
+      "title": "Show HN: CMEM – Persistent Memory for AI Coding Agents"
+    },
+    {
+      "sid": "fae52c3b17c1c504",
+      "title": "Agentic Context Management: Solving Agent Memory and Cost by Treating Them as Lifecycle and Architecture Problems"
+    },
+    {
+      "sid": "27401e60c46c5950",
+      "title": "PRO-LONG: Programmatic Memory Enables Long-Horizon Reasoning"
+    },
+    {
+      "sid": "1609e44adca88f23",
+      "title": "Presentation: Postgres for Production Agents: Your Relational Foundation for Enterprise AI"
+    },
+    {
+      "sid": "b07c69459b16cc11",
+      "title": "OpenWiki Brains: Proactive Memory for AI Agents"
+    },
+    {
+      "sid": "dc1acd837d32b604",
+      "title": "Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses"
+    },
+    {
+      "sid": "56ef11c9d3f8e424",
+      "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents"
+    },
+    {
+      "sid": "a100d2bc462a761c",
+      "title": "codebase-memory-mcp speeds AI coding agent queries - Let's Data Science"
+    },
+    {
+      "sid": "f42a28fa00ccf0ea",
+      "title": "MemSyco-Bench: Benchmarking Sycophancy in Agent Memory"
+    },
+    {
+      "sid": "495bc8d2b48db179",
+      "title": "Show HN: Knotic – layered memory (project/session/docs) for AI coding agents"
+    },
+    {
+      "sid": "a026d7598baf3bcf",
+      "title": "AgenticSTS: A Bounded-Memory Testbed for Long-Horizon LLM Agents"
+    },
+    {
+      "sid": "23f07233dca1a9dc",
+      "title": "Show HN: Sibyl – self-hosted cross-agent memory for AI coding agents"
+    },
+    {
+      "sid": "c7a2ede639a1a707",
+      "title": "Agent memory is leaving the cute \"remember this\" demo phase"
+    },
+    {
+      "sid": "ee624f89c3319a44",
+      "title": "Show HN: I built an agent that uses email as a file system"
+    },
+    {
+      "sid": "ca2de3ecb9f0eb55",
+      "title": "Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science"
+    },
+    {
+      "sid": "a803b4966933291a",
+      "title": "Show HN: A benchmark for the failure modes of agent memory"
+    },
+    {
+      "sid": "a44d7493026627ec",
+      "title": "How to Build Memory into AI Agents"
+    },
+    {
+      "sid": "ce180fd0b3a2065e",
+      "title": "Show HN: A durable filesystem layer for AI agents"
+    },
+    {
+      "sid": "0657f60e37a5d3d2",
+      "title": "Towards Root Memories: Benchmarking and Enhancing Implicit Logical Memory Retrieval for Personalized LLMs"
+    },
+    {
+      "sid": "cc131dd2666136ca",
+      "title": "Agent-memory systems admit poisoned facts – a reproducible benchmark"
+    },
+    {
+      "sid": "fbb59a181d9a71e6",
+      "title": "Show HN: PMB – local-first memory for AI coding agents over MCP"
+    },
+    {
+      "sid": "eb5267262e7d31c8",
+      "title": "Show HN: FERNme – agent memory that updates with ~zero LLM calls"
+    },
+    {
+      "sid": "623de2bad771dca8",
+      "title": "Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file"
+    },
+    {
+      "sid": "f472926ede32221b",
+      "title": "Show HN: Cortex – local-first encrypted memory for AI agents (Rust, MCP)"
+    },
+    {
+      "sid": "f6cf006fbdea0d5a",
+      "title": "Project Brain2.0–curated project memory for ClaudeCode(+ any file-reading agent)"
+    },
+    {
+      "sid": "5c5003b8c444211d",
+      "title": "Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee"
+    },
+    {
+      "sid": "9022c498f1c24442",
+      "title": "Designing Memory for AI Agents: Inside Linkedin’s Cognitive Memory Agent"
+    },
+    {
+      "sid": "2c8ff757b828dee7",
+      "title": "Presentation: Beyond Prompting: Context Engineering and Memory Management for AI Systems at Scale"
+    },
+    {
+      "sid": "b3b803dc3d3ab1b8",
+      "title": "Cloudflare Announces Agent Memory, a Managed Persistent Memory Service for AI Agents"
+    }
+  ],
+  "updated": "2026-12-03"
 }

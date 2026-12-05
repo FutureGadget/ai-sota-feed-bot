@@ -14,8 +14,8 @@ def _shell_pages() -> list[Path]:
     """Every hand-authored page shell, including the localized ones.
 
     Discovered rather than enumerated: a hard-coded list of ``web/*.html``
-    silently skipped ``web/ko/playbook.html`` (hand-committed, written by no
-    renderer), which kept the zoom lock after the site-wide unlock. Locale
+    once skipped the hand-committed Korean Playbook shell, which kept the zoom
+    lock after the site-wide unlock. Locale
     shells live at ``web/<locale>/*.html``; everything deeper is renderer
     output covered by ``test_generated_pages_allow_pinch_zoom`` instead.
     """

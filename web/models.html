@@ -10,6 +10,7 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="Model Release Radar" />
@@ -24,18 +25,18 @@
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261119-readable" />
-  <script defer src="/posthog-client.js?v=20261128-recap-links"></script>
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-glitch" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261119-readable"></script>
+  <script defer src="/site-chrome.js?v=20261205-glitch"></script>
   <style>
     /* Model Release Radar - "AI operations instrument" family member, same
        shape as /playbook and /foundations: hairline rules, monospace utility
@@ -45,7 +46,7 @@
        /models/<url_slug> detail page. No chart on this page - the
        price/capability frontier visualization lives on the detail pages. */
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
-    body { margin:0; line-height:1.5; overflow-x:clip; background:var(--bg); color:var(--fg);
+    body { margin:0; line-height:calc(1.5 + var(--lead, 0)); overflow-x:clip; background:var(--bg); color:var(--fg);
       font-family:var(--font-sans); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); font-family: inherit; }
@@ -57,29 +58,29 @@
     main { width:100%; max-width:1080px; margin:1rem auto; padding:0 1.35rem 3rem; overflow-x:clip; }
     header { margin-bottom: 1rem; }
     .muted { color: var(--muted); }
-    #meta { margin:.35rem 0 0; font-size:.8rem; color:var(--muted);
+    #meta { margin:.35rem 0 0; font-size:.8125rem; color:var(--muted);
       font-family:var(--font-mono); letter-spacing:.04em; }
 
     /* Hero */
     .mr-hero { margin:2.3rem 0 1.7rem; }
     .mr-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .mr-headline { margin:0; font-family:var(--font-display);
-      font-size:clamp(2.5rem,6.4vw,4.2rem); font-weight:700; letter-spacing:-.045em; line-height:.94; }
-    .mr-thesis { max-width:43rem; margin:1rem 0 0; font-size:1rem; line-height:1.62; }
-    .mr-note { max-width:43rem; margin:.9rem 0 0; padding:.7rem .9rem; font-size:.9rem; line-height:1.55;
+      font-size:calc(clamp(2.5rem,6.4vw,4.2rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.94, var(--lead-floor, 0)); }
+    .mr-thesis { max-width:43rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .mr-note { max-width:43rem; margin:.9rem 0 0; padding:.7rem .9rem; font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0));
       border: 1px solid var(--border); background:var(--apply-wash); color:var(--fg); border-radius: 12px; }
     .mr-note strong { font-weight:650; }
     .mr-release-callout { max-width:43rem; margin:1rem 0 0; padding:.75rem .9rem; border: 1px solid var(--border);
-      background:var(--apply-wash); font-size:.9rem; line-height:1.55; border-radius: 12px; }
+      background:var(--apply-wash); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); border-radius: 12px; }
     .mr-release-callout p { margin:.15rem 0 0; }
     .mr-release-callout a { font-weight:650; }
 
     /* Selection + ordering controls */
     .mr-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin:1.4rem 0 0;
       padding:.7rem 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-    .mr-controls p { margin:0; font-size:.82rem; color:var(--muted); flex:1 1 16rem; }
-    .mr-toggle { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.03em;
+    .mr-controls p { margin:0; font-size:.875rem; color:var(--muted); flex:1 1 16rem; }
+    .mr-toggle { font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
       padding:.5rem .75rem; min-height:38px; display:inline-flex; align-items:center;
       border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
       cursor:pointer; }
@@ -92,10 +93,10 @@
        offered (see SORT_OPTIONS): a search-results page needs a small,
        obvious set, not a full column-sort matrix. */
     .mr-sort-control { display:inline-flex; align-items:center; gap:.5rem; }
-    .mr-sort-control label { font-family:var(--font-mono); font-size: 0.78rem;
+    .mr-sort-control label { font-family:var(--font-mono); font-size: .8125rem;
       font-weight:700; letter-spacing: 0; text-transform: none; color:var(--muted);
       white-space:nowrap; flex-shrink:0; }
-    .mr-sort-select { font-family:var(--font-mono); font-size:.72rem;
+    .mr-sort-select { font-family:var(--font-mono); font-size:.75rem;
       padding:.5rem .6rem; min-height:38px; border:1px solid var(--border); border-radius: var(--radius-control);
       background-color:var(--card); color:var(--fg); cursor:pointer; max-width:16rem; }
     .mr-sort-select:hover { border-color:var(--accent); }
@@ -103,6 +104,9 @@
 
     /* Ranked list */
     .mr-list-section { margin:1.6rem 0 0; }
+    /* The controls bar ends in a rule; the list starts right under it. */
+    .mr-controls + .mr-list-section { margin-top:0; }
+    .mr-controls + .mr-list-section > .mr-list { border-top:0; }
     .mr-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--border); }
     .mr-row { border-bottom:1px solid var(--border); }
     .mr-row-link { display:flex; align-items:center; gap:1rem; padding:.85rem .3rem;
@@ -113,39 +117,39 @@
       font-size:1.3rem; font-weight:700; line-height:1; text-align:right;
       color:color-mix(in srgb, var(--muted) 55%, transparent); font-variant-numeric:tabular-nums; }
     .mr-row-main { flex:1 1 auto; min-width:0; }
-    .mr-row-name { display:block; font-size:1rem; font-weight:650; line-height:1.3; }
-    .mr-row-org { display:block; margin-top:.15rem; font-size:.78rem; color:var(--muted); }
+    .mr-row-name { display:block; font-size:1rem; font-weight:650; line-height:calc(1.3 + var(--lead, 0)); }
+    .mr-row-org { display:block; margin-top:.15rem; font-size:.8125rem; color:var(--muted); }
     .mr-row-stats { display:flex; align-items:center; gap:1.15rem; flex:0 0 auto;
       flex-wrap:wrap; justify-content:flex-end; }
     .mr-stat { display:flex; flex-direction:column; align-items:flex-end; min-width:3.4rem; }
-    .mr-stat-label { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
+    .mr-stat-label { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
       letter-spacing: 0; text-transform: none; color:var(--muted); }
-    .mr-stat-value { margin-top:.1rem; font-variant-numeric:tabular-nums; font-size:.92rem; font-weight:600;
+    .mr-stat-value { margin-top:.1rem; font-variant-numeric:tabular-nums; font-size:.9375rem; font-weight:600;
       white-space:nowrap; }
     .mr-stat-qualifier { margin-left:.3rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none;
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none;
       color:var(--muted); }
     .mr-row-chevron { flex:0 0 auto; font-size:1.15rem; color:var(--muted); }
 
     .mr-frontier-tag { display:inline-flex; align-items:center; gap:.3rem; margin-left:.4rem;
-      font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
       letter-spacing: 0; text-transform: none; color:var(--signal); }
     .mr-variant-badge { display:inline-flex; align-items:center; margin-left:.4rem;
-      font-family:var(--font-mono); font-size:.62rem; font-weight:600;
+      font-family:var(--font-mono); font-size:.75rem; font-weight:600;
       letter-spacing:.02em; color:var(--muted); white-space:nowrap; cursor:help; }
-    .mr-badge { display:inline-flex; align-items:center; font-size:.68rem; padding:.08rem .45rem; font-weight:600;
+    .mr-badge { display:inline-flex; align-items:center; font-size:.75rem; padding:.08rem .45rem; font-weight:600;
       border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius:999px; color:var(--accent);
-      background:color-mix(in srgb, var(--accent) 12%, var(--card)); white-space:nowrap; }
+      background:var(--card); white-space:nowrap; }
     .mr-badge.mr-badge-closed { border-color:var(--border); color:var(--muted); background:transparent; }
     .mr-undisclosed { color:var(--muted); font-style:italic; }
 
     /* Sources / attribution - required wherever LMArena / Artificial
        Analysis data appears on the page. */
     .mr-sources { margin:2rem 0 0; padding:.9rem 1rem; border:1px solid var(--border); background:var(--card); }
-    .mr-sources h2 { margin:0 0 .5rem; font-size:.9rem; font-family:var(--font-mono);
+    .mr-sources h2 { margin:0 0 .5rem; font-size:.9375rem; font-family:var(--font-mono);
       letter-spacing: 0; text-transform: none; color:var(--muted); }
     .mr-sources ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
-    .mr-sources li { font-size:.86rem; line-height:1.5; }
+    .mr-sources li { font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); }
     .mr-sources a { text-decoration:none; font-weight:600; }
     .mr-sources a:hover { text-decoration:underline; }
     .mr-sources .mr-source-status { color:var(--muted); }
@@ -153,7 +157,7 @@
     .state { padding:2.2rem 1rem; text-align:center; color:var(--muted);
       border:1px solid var(--border); margin:1.7rem 0 0; }
     footer { margin-top:2.2rem; padding-top:.9rem; border-top:1px solid var(--border);
-      color:var(--muted); font-size:.82rem; }
+      color:var(--muted); font-size:.875rem; }
 
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
@@ -161,7 +165,7 @@
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .mr-hero { margin-top:1.7rem; }
-      .mr-headline { font-size:2.7rem; }
+      .mr-headline { font-size:calc(2.7rem * var(--display-scale, 1)); }
       /* .mr-controls p's `flex: 1 1 16rem` sets a WIDTH basis for the
          default row layout; once flex-direction switches to column here,
          the same basis is read on the CROSS-turned-main (vertical) axis and
@@ -190,7 +194,7 @@
   <main>
     <header class="site-chrome" data-site-section="/models">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
           <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
@@ -216,7 +220,7 @@
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <a id="jsonLink" href="/models-data.json">View as JSON</a>
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
     </header>
 
@@ -239,7 +243,6 @@
       localStorage.setItem('theme', theme);
       const btn = document.getElementById('themeToggle');
       if (btn) {
-        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
         btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
         btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
       }
@@ -722,6 +725,6 @@
   <!-- "New updates" nav indicators; shared logic in /nav-updates.js - see
        docs/product-specs/nav-update-indicators.md. Section not yet part of
        its known set, so this no-ops harmlessly for /models. -->
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
 </body>
 </html>

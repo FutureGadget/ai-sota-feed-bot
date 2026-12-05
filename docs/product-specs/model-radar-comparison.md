@@ -77,7 +77,7 @@ name within the same organization, with reviewed alias exceptions in
 `config/models.yaml`. Ambiguous matches remain unknown. Recently added catalog
 models without scores are included as pending; no release date or score is
 inferred. Existing score/effort pairs remain intact. The merged artifact feeds
-`web/models-data.json`, the smaller feed teaser, and static detail pages. The
+`web/models-data.json` and static detail pages. The
 legacy input/output/blended fields in the raw benchmark snapshot are replaced
 before serving; token frontier annotations are recomputed from OpenRouter rates.
 
@@ -119,7 +119,7 @@ with one-hour writes. An uncached workload costs $4.50.
 
 ## Presentation and frontier
 
-The ranked list and feed teaser label input rates explicitly. The old $4 Sonnet
+The ranked list labels input rates explicitly. The old $4 Sonnet
 value was a 3:1 input/output blend; it is retained only where explicitly labeled
 as a blended rate. Each detail page shows the five separate rates, provider,
 check time, and source link. Existing DeepSWE charts remain separate from token

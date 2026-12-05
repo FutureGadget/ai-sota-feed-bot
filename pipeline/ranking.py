@@ -22,6 +22,16 @@ try:
 except Exception:
     from pipeline.release_policy import classify_release_tier
 
+try:
+    from sources_config import OPINION_TYPE, is_opinion
+except Exception:
+    from pipeline.sources_config import OPINION_TYPE, is_opinion
+
+try:
+    import mechanical_why
+except Exception:
+    from pipeline import mechanical_why
+
 ROOT = Path(__file__).resolve().parents[1]
 RANKING_CFG_FILE = ROOT / "config" / "ranking.yaml"
 PRESETS_DIR = ROOT / "config" / "presets"
@@ -431,10 +441,12 @@ def _summary_has_eval_tone(s: str) -> bool:
 
 
 def _infer_item_type(item: dict[str, Any], slot: str) -> str:
-    # The collector sets this before the judge because the judge needs the
-    # medium, and the card/UI needs it before ranking. Do not overwrite it.
+    # The collector sets these before the judge because the judge needs the
+    # medium, and the card/UI needs it before ranking. Do not overwrite them.
     if str(item.get("type") or item.get("content_kind") or "").lower() == "video":
         return "video"
+    if is_opinion(item):
+        return OPINION_TYPE
     src = str(item.get("source", "")).lower()
     title = str(item.get("title", "")).lower()
     url = str(item.get("url", "")).lower()
@@ -445,6 +457,10 @@ def _infer_item_type(item: dict[str, Any], slot: str) -> str:
         return "release"
     if slot == "research_watch":
         return "paper" if (src.startswith("arxiv_") or "paperswithcode" in src or "arxiv.org" in url) else "research"
+    # A launch title is the repo's own description; the word "version" in it
+    # must not type a new repository a release note the Brief excludes.
+    if slot == "skill_launches":
+        return "news"
 
     if "release" in src or src.endswith("_releases"):
         return "release"
@@ -604,7 +620,7 @@ def stage_c_score_and_select(slotted: dict[str, list[dict[str, Any]]], cfg: dict
             if item["llm_why_1line"]:
                 item["why_it_matters"] = item["llm_why_1line"]
             elif matched:
-                item["why_it_matters"] = "Matches feed focus: " + ", ".join(matched[:3]) + "."
+                item["why_it_matters"] = mechanical_why.topic_line(matched[:3])
             scored.append(item)
 
         scored.sort(key=lambda x: x.get("final_score", 0), reverse=True)

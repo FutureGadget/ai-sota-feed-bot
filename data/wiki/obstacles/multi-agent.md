@@ -8,11 +8,14 @@ solutions: [agent-orchestration, agent-benchmarks, agent-tracing]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-12-02
+updated: 2026-12-04
 themes:
   - key: when-it-pays
-    title: "When coordination helps: topology, roles, and allocation"
-    summary: Against compute-matched baselines most multi-agent gains vanish; extra agents pay only with partitioned evidence, external verification, or diverse models, and topology and role allocation decide the rest.
+    title: When extra agents beat one agent
+    summary: Against compute-matched baselines most multi-agent gains vanish; extra agents pay with partitioned evidence, an external verifier, or cleanly independent work, and swarms buy speed more than accuracy.
+  - key: topology-and-roles
+    title: Topology, role allocation, and message flow
+    summary: Communication structure matters more than agent count; which role gets the strong model, how tasks are allocated, when a message or debate round can be skipped, and whether reviewers differ decide the outcome.
   - key: production-evidence
     title: Production deployments and what they report
     summary: Named deployments in security ops, trading, sales, code review, healthcare, and internal platform work report real gains from role specialization plus human checkpoints; the numbers are self-reported by the teams or vendors.

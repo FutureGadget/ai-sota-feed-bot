@@ -8,12 +8,10 @@ import { uiRuntime } from './ui_runtime.mjs';
 // rankedBecauseText exists twice - here in the feed shell and as _ranked_because
 // in pipeline/render_static_pages.py for the crawler seed. Both are pinned to
 // the same fixture so the two implementations cannot drift apart silently.
-const source = fs.readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
-const samples = JSON.parse(
-  fs.readFileSync(new URL('./fixtures/ranked_because_samples.json', import.meta.url), 'utf8'),
-);
+const readJson = (rel) => JSON.parse(fs.readFileSync(new URL(rel, import.meta.url), 'utf8'));
+const samples = readJson('./fixtures/ranked_because_samples.json');
 
-function extractBlock(header) {
+function extractBlock(source, header) {
   const start = source.indexOf(header);
   assert.notEqual(start, -1, `missing ${header}`);
   const brace = source.indexOf('{', start);
@@ -26,15 +24,19 @@ function extractBlock(header) {
   throw new Error(`unterminated ${header}`);
 }
 
-const context = vm.createContext({});
-vm.runInContext(uiRuntime(source), context);
-vm.runInContext(extractBlock('function cleanText('), context);
-vm.runInContext(
-  source.match(/const LEGACY_PLACEHOLDER_WHY = '[^']*';/)[0],
-  context,
-);
-vm.runInContext(extractBlock('const SLOT_LABELS'), context);
-vm.runInContext(extractBlock('function rankedBecauseText('), context);
+function pageContext(pagePath) {
+  const source = fs.readFileSync(new URL(pagePath, import.meta.url), 'utf8');
+  const ctx = vm.createContext({});
+  vm.runInContext(uiRuntime(source), ctx);
+  vm.runInContext(extractBlock(source, 'function cleanText('), ctx);
+  vm.runInContext(source.match(/const MECHANICAL_WHY = .*;\n/)[0], ctx);
+  vm.runInContext(extractBlock(source, 'function isMechanicalWhy('), ctx);
+  vm.runInContext(extractBlock(source, 'const SLOT_LABELS'), ctx);
+  vm.runInContext(extractBlock(source, 'function rankedBecauseText('), ctx);
+  return ctx;
+}
+
+const context = pageContext('../web/index.html');
 
 test('ranking rationale matches the shared fixture', () => {
   for (const { item, expected } of samples) {
@@ -53,3 +55,22 @@ test('non-finite scores and decay are skipped', () => {
     '',
   );
 });
+
+// tests/test_slot_labels.py keeps SLOT_LABELS equal to the slots in
+// config/ranking.yaml; this checks each edition names them in its language.
+for (const { code, path_prefix: prefix } of readJson('../config/locales.json').locales) {
+  test(`${code} names every slot from its dictionary`, () => {
+    const ctx = pageContext(`../web${prefix}/index.html`);
+    const ui = readJson(`../config/ui/${code}.json`);
+    const slots = vm.runInContext('Object.keys(SLOT_LABELS)', ctx);
+    assert.ok(slots.length > 0);
+    for (const slot of slots) {
+      assert.ok(ui[`slot.${slot}`], `config/ui/${code}.json has slot.${slot}`);
+      assert.equal(
+        ctx.rankedBecauseText({ slot }),
+        ui['ranked.prefix'].replace('{parts}', ui[`slot.${slot}`]),
+        `${code} ${slot}`,
+      );
+    }
+  });
+}

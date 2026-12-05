@@ -6,12 +6,321 @@
   // pages without it; tests/test_ui_dictionary.py pins every fallback to
   // config/ui/en.json.
   const tr = (key, fallback, vars) => {
-    const text = typeof globalThis.t === "function" ? globalThis.t(key) : fallback;
+    // t() answers a key it lacks with the key. An older copy of the page lacks
+    // the keys added since it was built, so the English text stands in.
+    const found = typeof globalThis.t === "function" ? globalThis.t(key) : key;
+    const text = found === key ? fallback : found;
     return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
   };
 
   const root = document.documentElement;
   if (root.classList.contains("site-chrome-enhanced")) return;
+
+  // ------------------------------------------------------------------ install
+  // One owner of "can this reader put the site on the Home Screen". Every
+  // surface (Editor's Desk, the home feed card, the iPhone sheet) reads
+  // window.aiFeedInstall instead of detecting again.
+  //
+  //   installed  running as an installed app (display-mode standalone or
+  //              fullscreen, or navigator.standalone)
+  //   prompt     a beforeinstallprompt event is stashed (Chromium)
+  //   ios        iPhone/iPad Safari, or Chrome/Edge on iOS: install is the
+  //              Share sheet's Add to Home Screen, which a page cannot open
+  //   none       everything else, including in-app browsers and Firefox on iOS
+  const IN_APP_BROWSER = /KAKAOTALK|NAVER|FBAN|FBAV|Instagram|\bLine\/|\bGSA\/|LinkedInApp|Snapchat/i;
+  const IOS_CHROMIUM = /CriOS|EdgiOS/;
+  const INSTALL_CARD_MIN_DAYS = 3;
+  const INSTALL_CARD_QUIET_MS = 90 * 24 * 60 * 60 * 1000;
+  const INSTALL_CARD_MAX_WIDTH = 768;
+  const VISIT_DAYS_KEY = "ai_feed_visit_days_v1";
+  const VISIT_DAYS_KEPT = 5;
+  const CARD_DISMISSED_KEY = "ai_feed_install_card_dismissed_v1";
+  const LAUNCHED_KEY = "ai_feed_install_launched_v1";
+
+  const detectInstallState = ({ userAgent = "", maxTouchPoints = 0, standalone = false, displayModeStandalone = false, hasPrompt = false } = {}) => {
+    if (standalone === true || displayModeStandalone) return "installed";
+    if (IN_APP_BROWSER.test(userAgent)) return "none";
+    if (hasPrompt) return "prompt";
+    // iPadOS asks for the desktop site and reports a Mac.
+    const ios = /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+    if (!ios) return "none";
+    // Safari names its version; Chrome and Edge name themselves. Firefox and
+    // other WebKit shells do neither, and iOS gives them no Add to Home Screen.
+    return IOS_CHROMIUM.test(userAgent) || (/Version\//.test(userAgent) && /Safari\//.test(userAgent)) ? "ios" : "none";
+  };
+
+  // The home feed card: only where install works, on a phone, for a reader who
+  // has shown they stay, and not again for 90 days after "Not now".
+  const installCardEligible = ({ state, coarse, width, visitDays = 0, hasSaves = false, hasWatch = false, dismissedAt = 0, now = Date.now() } = {}) =>
+    (state === "prompt" || state === "ios") &&
+    Boolean(coarse) &&
+    width < INSTALL_CARD_MAX_WIDTH &&
+    (visitDays >= INSTALL_CARD_MIN_DAYS || hasSaves || hasWatch) &&
+    !(dismissedAt > 0 && now - dismissedAt < INSTALL_CARD_QUIET_MS);
+
+  const installCapture = (event, props) => {
+    try {
+      globalThis.aiFeedPostHog?.capture?.(event, props);
+    } catch {}
+  };
+  const storedJson = (key) => {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value && typeof value === "object" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+  // ------------------------------------------------------------ reading data
+  // web/reader-transfer.js moves saved stories, the Watchlist and follows to
+  // another browser or the iPhone Home Screen app. It loads lazily, but WebKit
+  // refuses a clipboard call that starts after an await, so a tap starts the
+  // call here and hands the promise to the module.
+  const transferUrl = `/reader-transfer.js${document.currentScript?.src ? new URL(document.currentScript.src).search : ""}`;
+  const loadTransfer = () => import(transferUrl);
+  // TRANSFER_KEYS entries with a label; tests/test_reader_transfer.mjs keeps
+  // the two lists equal.
+  const READING_DATA_KEYS = ["ai_feed_saved_items_v1", "ai_feed_watchlist_v1", "ai_feed_storyline_follows_v1"];
+  const hasReadingData = () => READING_DATA_KEYS.some((key) => Object.keys(storedJson(key) || {}).length > 0);
+  // The clipboard item holds a promise of the code, so the write starts in the
+  // tap and ends once the module has encoded it. The writeText fallback, where
+  // ClipboardItem is missing, can only start after the encode.
+  const copyReadingData = () => {
+    const code = loadTransfer().then((transfer) => transfer.encodeTransfer(transfer.readStore()));
+    const blob = code.then((text) => new Blob([text], { type: "text/plain" }));
+    // A failure surfaces through copied; these only keep it off the console.
+    code.catch(() => {});
+    blob.catch(() => {});
+    let written;
+    try {
+      written =
+        typeof ClipboardItem === "function" && navigator.clipboard?.write
+          ? navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })])
+          : code.then((text) => navigator.clipboard.writeText(text));
+    } catch (error) {
+      written = Promise.reject(error);
+    }
+    return { code, copied: written.then(() => true, () => false) };
+  };
+  const readClipboard = () => {
+    try {
+      return navigator.clipboard.readText();
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  };
+  globalThis.aiFeedTransfer = { hasData: hasReadingData, copy: copyReadingData };
+
+  const localDay = (ms) => {
+    const day = new Date(ms);
+    return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+  };
+  const visitDays = () => {
+    const days = storedJson(VISIT_DAYS_KEY);
+    return Array.isArray(days) ? days.filter((day) => typeof day === "string") : [];
+  };
+  try {
+    const today = localDay(Date.now());
+    const days = visitDays();
+    if (!days.includes(today)) localStorage.setItem(VISIT_DAYS_KEY, JSON.stringify([...days, today].slice(-VISIT_DAYS_KEPT)));
+  } catch {}
+
+  const installListeners = new Set();
+  const installShown = new Set();
+  let installPrompt = null;
+  let justInstalled = false;
+  const installInputs = () => ({
+    userAgent: navigator.userAgent || "",
+    maxTouchPoints: navigator.maxTouchPoints || 0,
+    standalone: navigator.standalone === true,
+    displayModeStandalone:
+      justInstalled || ["standalone", "fullscreen"].some((mode) => Boolean(globalThis.matchMedia?.(`(display-mode: ${mode})`)?.matches)),
+    hasPrompt: installPrompt !== null,
+  });
+  let installState = detectInstallState(installInputs());
+  const refreshInstallState = () => {
+    const next = detectInstallState(installInputs());
+    if (next === installState) return;
+    installState = next;
+    installListeners.forEach((listener) => {
+      try {
+        listener(next);
+      } catch {}
+    });
+  };
+
+  const installUrl = `/install.js${document.currentScript?.src ? new URL(document.currentScript.src).search : ""}`;
+  // beforeInstall runs once the tap has done its part: after the browser's own
+  // dialog is asked for, or after the sheet's module loaded, so a caller can
+  // close its own dialog without losing the tap or hiding a load failure.
+  const startInstall = (surface, beforeInstall) => {
+    const state = installState;
+    installCapture("install_cta_clicked", { surface, state });
+    if (state === "prompt" && installPrompt) {
+      const event = installPrompt;
+      // prompt() has to run inside the tap, and the event works once.
+      let asked;
+      try {
+        asked = Promise.resolve(event.prompt());
+      } catch (error) {
+        asked = Promise.reject(error);
+      }
+      installPrompt = null;
+      refreshInstallState();
+      beforeInstall?.();
+      return Promise.all([asked, event.userChoice]).then(
+        ([, choice]) => {
+          const outcome = choice?.outcome || "unknown";
+          installCapture("install_prompt_result", { surface, outcome });
+          if (surface === "card" && outcome === "dismissed") globalThis.aiFeedInstall?.dismissCard?.();
+        },
+        () => {}
+      );
+    }
+    if (state === "ios") {
+      // The Home Screen app starts with empty storage, so the same tap copies
+      // what the reader would miss there.
+      const copy = hasReadingData() ? copyReadingData() : null;
+      const browser = IOS_CHROMIUM.test(navigator.userAgent || "") ? "chromium" : "safari";
+      return import(installUrl).then(async (sheet) => {
+        await beforeInstall?.();
+        sheet.openInstallSheet({ browser, copy });
+      });
+    }
+    return Promise.resolve();
+  };
+
+  globalThis.addEventListener?.("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    refreshInstallState();
+  });
+  globalThis.addEventListener?.("appinstalled", () => {
+    installPrompt = null;
+    justInstalled = true;
+    installCapture("app_installed", { surface: "browser" });
+    refreshInstallState();
+  });
+
+  globalThis.aiFeedInstall = {
+    state: () => installState,
+    start: startInstall,
+    onChange: (listener) => {
+      installListeners.add(listener);
+      return () => installListeners.delete(listener);
+    },
+    // Counts a CTA once per page and surface.
+    shown: (surface) => {
+      if (installShown.has(surface)) return;
+      installShown.add(surface);
+      installCapture("install_cta_shown", { surface, state: installState });
+    },
+    showCard: () => {
+      try {
+        return installCardEligible({
+          state: installState,
+          coarse: globalThis.matchMedia?.("(pointer: coarse)")?.matches,
+          width: globalThis.innerWidth,
+          visitDays: visitDays().length,
+          hasSaves: Object.keys(storedJson("ai_feed_saved_items_v1") || {}).length > 0,
+          hasWatch: Object.keys(storedJson("ai_feed_watchlist_v1") || {}).length > 0,
+          dismissedAt: Number(localStorage.getItem(CARD_DISMISSED_KEY)) || 0,
+          now: Date.now(),
+        });
+      } catch {
+        return false;
+      }
+    },
+    dismissCard: () => {
+      try {
+        localStorage.setItem(CARD_DISMISSED_KEY, String(Date.now()));
+      } catch {}
+    },
+    detect: detectInstallState,
+    cardEligible: installCardEligible,
+  };
+
+  // iOS sets navigator.standalone only in a Home Screen web app.
+  const inApp = navigator.standalone === true;
+
+  // The iPhone Home Screen app starts with empty storage: offer to paste what
+  // the reader copied in Safari until this app holds reading data of its own.
+  let pasteOffered = false;
+  try {
+    pasteOffered = inApp && !hasReadingData() && localStorage.getItem("ai_feed_transfer_card_dismissed_v1") === null;
+  } catch {}
+  if (pasteOffered) loadTransfer().then((transfer) => transfer.mountPasteCard(), () => {});
+
+  // -------------------------------------------------------------------- push
+  // web/push.js (lazy) owns notifications: the app card, the Desk section and
+  // the subscription record. Here: where push can work, when to load it, and
+  // counting a tapped push.
+  //
+  //   ready      this browser can subscribe (Chromium, Firefox, desktop
+  //              Safari, the iPhone Home Screen app on iOS 16.4 and later)
+  //   needs-app  an iPhone or iPad browser: iOS delivers push only to Home
+  //              Screen apps, whatever the page can see
+  //   none       everything else
+  const detectPushSupport = ({ secure = false, hasWorker = false, hasPush = false, hasNotification = false, install = "none" } = {}) => {
+    if (!secure) return "none";
+    if (install === "ios") return "needs-app";
+    return hasWorker && hasPush && hasNotification ? "ready" : "none";
+  };
+  // The installed app's card comes after the Paste card, never with it, and
+  // only while the reader has not answered the permission prompt.
+  const pushCardEligible = ({ support, install, permission, on = false, dismissed = false, pasteOffered: paste = false } = {}) =>
+    support === "ready" && install === "installed" && permission === "default" && !on && !dismissed && !paste;
+  const pushSupport = detectPushSupport({
+    secure: globalThis.isSecureContext === true,
+    hasWorker: "serviceWorker" in navigator,
+    hasPush: "PushManager" in globalThis,
+    hasNotification: "Notification" in globalThis,
+    install: installState,
+  });
+  const pushModuleUrl = `/push.js${document.currentScript?.src ? new URL(document.currentScript.src).search : ""}`;
+  const loadPush = () => import(pushModuleUrl);
+  globalThis.aiFeedPush = { support: () => pushSupport, detect: detectPushSupport, cardEligible: pushCardEligible };
+  try {
+    // The home page rewrites its query string before this runs, so read the
+    // URL the browser navigated to.
+    const entry = performance.getEntriesByType?.("navigation")?.[0];
+    if (new URL(entry ? entry.name : location.href).searchParams.get("from") === "push") {
+      installCapture("push_open", {});
+      const here = new URL(location.href);
+      if (here.searchParams.has("from")) {
+        here.searchParams.delete("from");
+        history.replaceState(history.state, "", `${here.pathname}${here.search}${here.hash}`);
+      }
+    }
+  } catch {}
+  if (pushSupport === "ready") {
+    try {
+      const on = storedJson("ai_feed_push_v1")?.on === true;
+      if (on) {
+        const sync = () => setTimeout(() => loadPush().then((push) => push.keepInStep(), () => {}), 1);
+        if (document.readyState === "complete") sync();
+        else globalThis.addEventListener("load", sync, { once: true });
+      } else if (
+        pushCardEligible({
+          support: pushSupport,
+          install: installState,
+          permission: globalThis.Notification.permission,
+          dismissed: localStorage.getItem("ai_feed_push_card_dismissed_v1") !== null,
+          pasteOffered,
+        })
+      ) {
+        loadPush().then((push) => push.mountPushCard(), () => {});
+      }
+    } catch {}
+  }
+
+  // The installed app, first launch ever.
+  try {
+    if (installState === "installed" && localStorage.getItem(LAUNCHED_KEY) === null) {
+      localStorage.setItem(LAUNCHED_KEY, "1");
+      installCapture("standalone_first_launch", {});
+    }
+  } catch {}
 
   const chrome = document.querySelector(".site-chrome");
   const nav = chrome?.querySelector(".site-nav-fallback");
@@ -91,7 +400,13 @@
     menu.className = "site-language-menu site-bar-language-action";
     const summary = document.createElement("summary");
     summary.setAttribute("aria-label", `Language: ${nativeName(current)}`);
-    summary.textContent = `🌐 ${current.split("-")[0].toUpperCase()}`;
+    const globe = document.createElement("span");
+    globe.className = "ico ico-globe";
+    globe.setAttribute("aria-hidden", "true");
+    const codeLabel = document.createElement("span");
+    codeLabel.className = "site-language-code";
+    codeLabel.textContent = current.split("-")[0].toUpperCase();
+    summary.append(globe, codeLabel);
     const list = document.createElement("div");
     list.className = "site-language-list";
     const here = document.createElement("span");
@@ -297,27 +612,133 @@
   const deskContent = document.createElement("div");
   deskContent.className = "site-desk-content";
   deskContent.append(nav);
+
+  // Move reading data: one primary action for where the reader is. In the
+  // iPhone Home Screen app that is Paste; in a browser, Copy.
+  const transferSection = document.createElement("section");
+  transferSection.className = "site-nav-group site-transfer-group";
+  const transferHeading = document.createElement("p");
+  transferHeading.className = "site-nav-group-label";
+  transferHeading.textContent = tr("transfer.title", "Move reading data");
+  const transferHint = document.createElement("p");
+  transferHint.className = "site-transfer-hint";
+  transferHint.textContent = inApp
+    ? tr("transfer.hintApp", "Copy your saved stories, Watchlist and follows in Safari, then paste them here.")
+    : tr("transfer.hintBrowser", "Your saved stories, Watchlist and follows stay in this browser. Copy them here, then paste them in the other one.");
+  const transferActions = document.createElement("div");
+  transferActions.className = "site-transfer-actions";
+  const copyButton = document.createElement("button");
+  copyButton.type = "button";
+  copyButton.textContent = tr("transfer.copy", "Copy reading data");
+  const pasteButton = document.createElement("button");
+  pasteButton.type = "button";
+  pasteButton.textContent = tr("transfer.pasteAction", "Paste reading data");
+  copyButton.className = inApp ? "site-transfer-quiet" : "site-transfer-primary";
+  pasteButton.className = inApp ? "site-transfer-primary" : "site-transfer-quiet";
+  transferActions.append(...(inApp ? [pasteButton, copyButton] : [copyButton, pasteButton]));
+  const transferSlot = document.createElement("div");
+  transferSlot.className = "site-transfer-slot";
+  transferSection.append(transferHeading, transferHint, transferActions, transferSlot);
+  deskContent.append(transferSection);
+
+  // Notifications (web/push.js), drawn each time the Desk opens. It stays
+  // hidden where push cannot work and while the server has no push key.
+  const pushSection = document.createElement("section");
+  pushSection.className = "site-nav-group site-transfer-group site-push-group";
+  pushSection.hidden = true;
+  deskContent.append(pushSection);
+
+  const transferStatus = (text, isError) => {
+    const line = document.createElement("p");
+    line.className = isError ? "site-transfer-status is-error" : "site-transfer-status";
+    line.setAttribute("role", "status");
+    line.textContent = text;
+    transferSlot.replaceChildren(line);
+  };
+  const transferLoadFailed = () => transferStatus(tr("transfer.loadFailed", "Couldn't open this. Check your connection and try again."), true);
+  copyButton.addEventListener("click", () => {
+    if (!hasReadingData()) {
+      transferStatus(tr("transfer.empty", "Nothing to copy yet. Save a story or watch a topic first."), false);
+      return;
+    }
+    const copy = copyReadingData();
+    loadTransfer().then((transfer) => transfer.showCopyResult(transferSlot, copy, { surface: "desk" }), transferLoadFailed);
+  });
+  pasteButton.addEventListener("click", () => {
+    const read = readClipboard();
+    loadTransfer().then((transfer) => transfer.pasteInto(transferSlot, read, { inApp, surface: "desk" }), transferLoadFailed);
+  });
   const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
+  // Emptied by the theme-button move above; leftover whitespace text nodes
+  // defeat the CSS :empty guard, so the bordered container would render as
+  // a stray hairline rule.
   if (visibleActions.length) {
-    const section = document.createElement("section");
-    section.className = "site-nav-group site-actions-group";
-    const heading = document.createElement("p");
-    heading.className = "site-nav-group-label";
-    heading.textContent = tr("chrome.settings", "Settings");
-    section.append(heading, actions);
-    deskContent.append(section);
+    const settingsSection = document.createElement("section");
+    settingsSection.className = "site-nav-group site-actions-group";
+    const settingsHeading = document.createElement("p");
+    settingsHeading.className = "site-nav-group-label";
+    settingsHeading.textContent = tr("chrome.settings", "Settings");
+    settingsSection.append(settingsHeading, actions);
+    deskContent.append(settingsSection);
   } else if (actions) {
-    // Emptied by the theme-button move above; leftover whitespace text nodes
-    // defeat the CSS :empty guard, so the bordered container would render as
-    // a stray hairline rule.
     actions.remove();
   }
 
-  createDialog({
+  // Install, from the one controller above, as the first row of the Desk so a
+  // reader finds it without scrolling. Hidden where install cannot work, and it
+  // follows the controller because the prompt can arrive after this runs.
+  const installRow = document.createElement("div");
+  installRow.className = "site-install-row";
+  const installButton = document.createElement("button");
+  installButton.type = "button";
+  const installLabel = document.createElement("span");
+  installLabel.className = "site-nav-text";
+  const installHint = document.createElement("span");
+  installHint.className = "site-nav-desc";
+  installHint.textContent = tr("install.hint", "Open LLM Digest from your Home Screen like an app");
+  installButton.append(installLabel, installHint);
+  installRow.append(installButton);
+  const syncInstallRow = () => {
+    const state = globalThis.aiFeedInstall.state();
+    installRow.hidden = state !== "prompt" && state !== "ios";
+    installLabel.textContent = state === "ios" ? tr("install.buttonIos", "Add to Home Screen") : tr("install.button", "Install app");
+  };
+  syncInstallRow();
+  globalThis.aiFeedInstall.onChange(syncInstallRow);
+  deskContent.prepend(installRow);
+
+  const deskDialog = createDialog({
     className: "site-browse-dialog",
     title: tr("chrome.desk", "Editor's Desk"),
     trigger: browseButton,
     content: deskContent,
+  });
+
+  const closeDesk = () =>
+    new Promise((resolve) => {
+      deskDialog.addEventListener("close", resolve, { once: true });
+      deskDialog.close();
+    });
+  browseButton.addEventListener("click", () => {
+    if (!installRow.hidden) globalThis.aiFeedInstall.shown("desk");
+    if (pushSupport !== "none") {
+      loadPush().then(
+        (push) => push.renderDeskSection(pushSection, { support: pushSupport, startInstall: () => globalThis.aiFeedInstall.start("push", closeDesk) }),
+        () => {}
+      );
+    }
+  });
+  installButton.addEventListener("click", () => {
+    globalThis.aiFeedInstall.start("desk", closeDesk).catch(() => {
+      let status = installRow.querySelector(".site-install-status");
+      if (!status) {
+        status = document.createElement("p");
+        status.className = "site-install-status";
+        status.setAttribute("role", "status");
+        installRow.append(status);
+      }
+      status.textContent = tr("install.loadFailed", "Couldn't open this. Check your connection and try again.");
+    });
   });
 
   const updateDeskCount = () => {
@@ -354,6 +775,23 @@
     // pixels and covered the still-visible page heading.
     bar.after(spacer, sentinel);
     let resizeFrame = 0;
+    // The fixed bar spans the viewport for its backdrop; its content keeps the
+    // in-flow bar's page column, which differs per page, so nothing moves
+    // sideways when it engages. Measured while the bar is in flow.
+    const keepFlowColumn = () => {
+      const rect = bar.getBoundingClientRect();
+      const style = getComputedStyle(bar);
+      bar.style.setProperty("--site-bar-inset-left", `${rect.left + parseFloat(style.paddingLeft)}px`);
+      bar.style.setProperty(
+        "--site-bar-inset-right",
+        `${document.documentElement.clientWidth - rect.right + parseFloat(style.paddingRight)}px`
+      );
+    };
+    // Page-level sticky bars (the weekly category nav) sit below the fixed bar.
+    const publishOffset = () => {
+      const fixed = bar.classList.contains("site-bar-fixed");
+      document.documentElement.style.setProperty("--site-bar-offset", fixed ? `${bar.offsetHeight}px` : "0px");
+    };
     const refreshFixedSpacer = () => {
       if (!bar.classList.contains("site-bar-fixed")) return;
       cancelAnimationFrame(resizeFrame);
@@ -364,8 +802,10 @@
         bar.classList.remove("site-bar-fixed");
         spacer.style.height = "";
         const flowHeight = bar.offsetHeight;
+        keepFlowColumn();
         spacer.style.height = `${flowHeight}px`;
         bar.classList.add("site-bar-fixed");
+        publishOffset();
       });
     };
     window.addEventListener("resize", refreshFixedSpacer, { passive: true });
@@ -378,15 +818,89 @@
         if (bar.classList.contains("site-bar-fixed") === engage) return;
         if (engage) {
           spacer.style.height = `${bar.offsetHeight}px`;
+          keepFlowColumn();
           bar.classList.add("site-bar-fixed");
         } else {
           bar.classList.remove("site-bar-fixed");
           spacer.style.height = "";
         }
+        publishOffset();
       },
       { rootMargin: "0px" }
     ).observe(sentinel);
   }
 
   root.classList.add("site-chrome-enhanced");
+})();
+
+// Chinese has no spaces, so a headline wraps between any two characters and
+// can split a word ("回/顧"). Mark word boundaries with <wbr> and keep words
+// whole (site-chrome.css, .cjk-words).
+(() => {
+  const lang = (document.documentElement.lang || "").toLowerCase();
+  if (!lang.startsWith("zh") || !("Segmenter" in Intl)) return;
+  const segmenter = new Intl.Segmenter(lang, { granularity: "word" });
+  const OPENING = /[「『（(《〈【〔“‘]$/;
+  const done = new WeakMap();
+  const keepWords = (heading) => {
+    if (done.get(heading) === heading.textContent) return;
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (const text of texts) {
+      const parts = Array.from(segmenter.segment(text.data));
+      if (parts.length < 2) continue;
+      const fragment = document.createDocumentFragment();
+      parts.forEach((part, index) => {
+        // Punctuation stays on the line of the word before it.
+        if (index && part.isWordLike && !OPENING.test(parts[index - 1].segment)) {
+          fragment.append(document.createElement("wbr"));
+        }
+        fragment.append(part.segment);
+      });
+      text.replaceWith(fragment);
+    }
+    heading.classList.add("cjk-words");
+    done.set(heading, heading.textContent);
+  };
+  const HEADINGS = "h1, h2, h3";
+  document.querySelectorAll(HEADINGS).forEach(keepWords);
+  // The feed renders its cards after load.
+  new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        const owner = (node.nodeType === 1 ? node : record.target).closest?.(HEADINGS);
+        if (owner) keepWords(owner);
+        if (node.nodeType === 1) node.querySelectorAll(HEADINGS).forEach(keepWords);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+
+// Offline fallback worker (web/sw.js). `?sw=off` is the reader-side kill switch:
+// it skips registration and removes any worker this browser already has.
+(() => {
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  // The home page rewrites its query string before this script runs, so read
+  // the URL the browser navigated to.
+  const entry = performance.getEntriesByType("navigation")[0];
+  let off = false;
+  try {
+    off = new URL(entry ? entry.name : location.href).searchParams.get("sw") === "off";
+  } catch {}
+  const register = () => {
+    try {
+      if (off) {
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((all) => all.forEach((registration) => registration.unregister()))
+          .catch(() => {});
+        return;
+      }
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    } catch {}
+  };
+  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(register) : setTimeout(register, 1));
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
 })();

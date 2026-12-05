@@ -49,6 +49,27 @@ exclude_categories: [off_topic]
 min_admit_score: 0.35
 min_evidence_chars: 300
 
+# Opinions
+# --------
+# A post from a watched practitioner account (type: opinion) is admitted
+# unless the judge dropped it: verdict drop, or a score under min_admit_score
+# (the judge's drop line, so review-band posts are in). A post is its own
+# whole text, so there is no evidence floor, and an unjudged post fails open.
+# The Opinions tab reads these cards; the Brief ranks them by utility like
+# any story, and the display caps fold the extra ones.
+#
+# per_day is the opinions' own flood guard. Opinions never count against the
+# role or global quotas below, and stories never count against this one, so
+# admitting an opinion cannot cost another story its seat. About 25 posts are
+# browsed a day and the judge drops most of them.
+opinion:
+  # 0.40 from the live Jev run of the opinion rubric on 155 labeled posts
+  # (2026-11-28 to 12-04, judge-benchmark run 47305694084): precision 0.77,
+  # recall 0.86, about 4 posts a day. At 0.10 it admitted 55 filler posts to
+  # keep 28 takes (precision 0.34). See docs/how-to/jev-quality-benchmark.md.
+  min_admit_score: 0.40
+  per_day: 40
+
 release:
   major: 0.55
   minor: 0.20
@@ -117,4 +138,7 @@ quotas:
     release: 12
     search: 4
     aggregator: 4
+    # Skill Radar flagged 61 launches in the 14 days to 2026-12-04, about 4 a
+    # day before the judge.
+    launch: 6
     default: 12

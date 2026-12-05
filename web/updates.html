@@ -7,32 +7,32 @@
   <meta name="description" content="Catch up on the latest recaps, developing stories, engineering playbooks, and agent know-how.">
   <link rel="canonical" href="https://www.llm-digest.com/updates">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261119-readable">
-  <link rel="stylesheet" href="/editorial-updates.css?v=20261107-glitch-sweep">
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-glitch">
+  <link rel="stylesheet" href="/editorial-updates.css?v=20261205-glitch">
   <style>
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,sans-serif; }
     main { max-width:850px; margin:auto; padding:1rem; }
     a { color:var(--accent); }
-    h1 { font-size:clamp(1.6rem,5vw,2.3rem); margin:.6rem 0; }
-    .muted { color:var(--muted); line-height:1.6; }
-    footer { margin:2rem 0; font-size:.85rem; }
+    h1 { font-size:calc(clamp(1.6rem,5vw,2.3rem) * var(--display-scale, 1)); margin:.6rem 0; }
+    .muted { color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    footer { margin:2rem 0; font-size:.875rem; }
   </style>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch (e) {}
   </script>
-  <script defer src="/site-chrome.js?v=20261119-readable"></script>
-  <script defer src="/nav-updates.js?v=20261107-glitch-sweep"></script>
+  <script defer src="/site-chrome.js?v=20261205-glitch"></script>
+  <script defer src="/nav-updates.js?v=20261205-glitch"></script>
   <script defer src="/posthog-client.js"></script>
 </head>
 <body>
 <main>
   <header class="site-chrome" data-site-section="">
     <div class="site-bar">
-      <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+      <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
       <div class="site-bar-actions">
         <a class="site-subscribe-action" href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
         <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Editor's Desk</button>
@@ -56,7 +56,7 @@
       <a href="/voices" data-site-destination="/voices">Voices</a>
       <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
     </nav>
-    <div class="site-actions-fallback" aria-label="Page actions"><button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button></div>
+    <div class="site-actions-fallback" aria-label="Page actions"><button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button></div>
   </header>
   <section id="editorialUpdates" class="editorial-panel" aria-label="Editorial updates">
     <p class="muted">Loading updates…</p>
@@ -71,7 +71,6 @@
     // Same icon contract as the other shells: the button shows the theme a
     // click switches to.
     function paint(theme) {
-      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
       var label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
       btn.setAttribute('title', label);
       btn.setAttribute('aria-label', label);
