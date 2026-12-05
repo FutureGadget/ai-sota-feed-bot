@@ -52,6 +52,25 @@ For each account in the plan:
      const clean = h => h.split('?')[0].replace(/\/(analytics|photo|video)\/.*$/, '');
      const re = new RegExp(`^https://x\\.com/${handle}/status/\\d+$`, 'i');
      const xw = window.__xw = window.__xw || {seen: {}, kept: [], more: [], threads: [], diag: [], stop: false};
+     const read = node => {
+       if (!node) return '';
+       let s = node.innerText;
+       node.querySelectorAll('a').forEach(l => {
+         const full = l.textContent.replace(/…$/, '');
+         if (/^https?:\/\//.test(full) && l.innerText) s = s.replace(l.innerText, full);
+       });
+       return s;
+     };
+     const quoted = card => {
+       try {
+         let f = card[Object.keys(card).find(k => k.startsWith('__reactFiber'))];
+         for (let i = 0; f && i < 20; i++, f = f.return) {
+           const p = f.memoizedProps;
+           if (p && p.quotingTweet && p.tweet) return p.tweet;
+         }
+       } catch (e) {}
+       return null;
+     };
      const tryRead = f => { try { return f(); } catch (e) { return null; } };
      const lastWord = s => s.trim().split(/\s+/).pop();
      const isDomain = s => /^([\w-]+\.)+[a-z]{2,}$/i.test(lastWord(s));
@@ -94,7 +113,7 @@ For each account in the plan:
        if (old) return;
        const texts = a.querySelectorAll('[data-testid="tweetText"]');
        const isArticle = !!a.querySelector('[data-testid="article-cover-image"]');
-       const text = texts[0] ? texts[0].innerText : '';
+       const text = read(texts[0]);
        if (!text && !isArticle) return;
        const post = {handle, url, text, published,
          author: (a.querySelector('[data-testid="User-Name"] span') || {}).innerText || '',
@@ -103,9 +122,20 @@ For each account in the plan:
        const inQuote = el => !!quote && quote.contains(el);
        if (texts[1] && quote) {
          const qLink = [...quote.querySelectorAll('a')].find(x => /\/status\/\d+/.test(x.href));
-         const qUrl = qLink ? clean(qLink.href) : null;
+         const qt = quoted(quote);
+         const qUser = qt && qt.user && qt.user.screen_name;
+         let qUrl = qLink ? clean(qLink.href) : null;
+         if (!qUrl && qUser && qt.id_str) qUrl = `https://x.com/${qUser}/status/${qt.id_str}`;
+         let qText = read(texts[1]);
+         const note = qt && qt.note_tweet && qt.note_tweet.text;
+         if (note && note.length > qText.length) {
+           qText = note;
+           (((qt.note_tweet.entity_set || {}).urls) || []).forEach(u => {
+             if (u.url && u.expanded_url) qText = qText.split(u.url).join(u.expanded_url);
+           });
+         }
          post.kind = 'quote';
-         post.quoted = {text: texts[1].innerText, url: qUrl,
+         post.quoted = {text: qText, url: qUrl,
            handle: qUrl ? qUrl.split('/')[3] : ((quote.innerText.match(/@(\w+)/) || [])[1] || '')};
          const qAuthor = tryRead(() => quote.querySelector('[data-testid="User-Name"] span').innerText.trim());
          if (qAuthor) post.quoted.author = qAuthor;
@@ -166,6 +196,11 @@ For each account in the plan:
    another of the account's posts but no thread. A diagnostic holds the
    page's structure (element names, `data-testid` values, counts), never its
    text.
+   Links in post text are saved as full URLs, not as X's shortened display
+   text. A quote card has no link and is cut off on every page, so the
+   snippet reads the quoted post's URL and full text from the card's page
+   data; if that data is missing, it keeps the visible text with
+   `url: null`.
 3. If `stop` is false, scroll down with `computer` (`scroll`, down), wait 2
    seconds, and rerun the same snippet. It remembers what it read until the
    next `navigate`. Stop after 5 scrolls.
@@ -204,7 +239,12 @@ timeline, `navigate` to that `url`, wait 3 seconds, and run this:
   const a = [...document.querySelectorAll('article[data-testid="tweet"]')]
     .find(a => [...a.querySelectorAll('time')].some(t => (t.closest('a') || {}).href?.split('?')[0].endsWith('/status/' + id)));
   const t = a && a.querySelector('[data-testid="tweetText"]');
-  return JSON.stringify({id, text: t ? t.innerText : ''});
+  let text = t ? t.innerText : '';
+  if (t) t.querySelectorAll('a').forEach(l => {
+    const full = l.textContent.replace(/…$/, '');
+    if (/^https?:\/\//.test(full) && l.innerText) text = text.replace(l.innerText, full);
+  });
+  return JSON.stringify({id, text});
 })()
 ```
 
