@@ -450,35 +450,41 @@ def stamp_reader_fields(
     sightings: dict[str, str],
     reader_cfg: dict[str, Any] | None,
 ) -> int:
-    """Give each card that has none its article's reader labels and the score. Returns cards stamped.
+    """Give each card that has none its article's reader labels and the score. Returns cards changed.
 
     A card is scored once, with the lag from ``published`` to the pool's first
     sighting of the story, so its place in the reader order does not move
-    while it is live. A non-release card stamped here was admitted unlabelled,
-    so its utility becomes the new reader score. A card whose pool row has no
-    usable labels is left exactly as it is.
+    while it is live. A non-release card's utility is its reader score: a card
+    admitted unlabelled takes it when it is stamped here, and a card labelled
+    while the labels were a shadow (its utility is still the old weighted one)
+    takes the score it already carries. A card whose pool row has no usable
+    labels is left exactly as it is.
     """
     if reader_cfg is None:
         return 0
-    stamped = 0
+    changed = 0
     for sid, item in cards.items():
-        if not isinstance(item, dict) or isinstance(item.get("reader"), dict):
+        if not isinstance(item, dict):
             continue
-        row = pool_rows.get(normalize_url(item.get("url"))) or {}
-        labels = reader_rank.clean_labels(row.get("reader"), reader_cfg)
-        if labels is None:
+        if not isinstance(item.get("reader"), dict):
+            row = pool_rows.get(normalize_url(item.get("url"))) or {}
+            labels = reader_rank.clean_labels(row.get("reader"), reader_cfg)
+            if labels is None:
+                continue
+            seen = _first_sighting(sightings, sid, item.get("url")) or parse_ts(item.get("admitted_at"))
+            item.update(_reader_fields(labels, item.get("judge_score"), reader_cfg, seen, item.get("published")))
+            changed += 1
+        elif item.get("utility_basis") == READER_BASIS or not isinstance(item.get("reader_score"), (int, float)):
             continue
-        seen = _first_sighting(sightings, sid, item.get("url")) or parse_ts(item.get("admitted_at"))
-        fields = _reader_fields(labels, item.get("judge_score"), reader_cfg, seen, item.get("published"))
-        item.update(fields)
+        elif not deck_select.is_release(item):
+            changed += 1
         if not deck_select.is_release(item):
             item.update(
-                utility=fields["reader_score"],
-                score_at_first_seen=fields["reader_score"],
+                utility=item["reader_score"],
+                score_at_first_seen=item["reader_score"],
                 utility_basis=READER_BASIS,
             )
-        stamped += 1
-    return stamped
+    return changed
 
 
 def _source_role(row: dict[str, Any], editorial_cfg: dict[str, Any]) -> str:

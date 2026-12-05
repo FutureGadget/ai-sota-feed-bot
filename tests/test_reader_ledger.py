@@ -305,6 +305,19 @@ class LateLabelTest(LedgerCase):
         self.record(hour=11)
         self.assertIn("6", self.cards())
 
+    def test_a_card_labelled_under_the_old_utility_takes_its_reader_score(self):
+        self.write_pool([row(1, reader=READER)])
+        self.record(hour=9)
+        path = self.ledger_path()
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        card = next(iter(payload["items"].values()))
+        score = card["reader_score"]
+        card.update(utility=1.42, score_at_first_seen=1.42, utility_basis="judge")
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        self.record(hour=10)
+        card = self.cards()["1"]
+        self.assertEqual((card["utility"], card["score_at_first_seen"], card["utility_basis"]), (score, score, "reader"))
+
     def test_a_card_admitted_before_midnight_takes_labels_that_arrive_after_it(self):
         self.write_pool([row(1)])
         self.record(hour=23)
