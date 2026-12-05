@@ -16,7 +16,7 @@ Usage:
     python scripts/translate.py --locale ko --surface daily --dry-run
 
     # Every non-English language in config/locales.json, one after another:
-    python scripts/translate.py --limit 150 --days 2 --max-minutes 30
+    python scripts/translate.py --limit 400 --days 2 --max-minutes 30
 
 Prerequisites:
     - Anthropic credentials in the environment (workload identity in CI)
@@ -450,6 +450,7 @@ def translate_candidates(
             return report
 
     print(f"\n=== {locale}: {len(items)} candidate(s) ===")
+    report.candidates = len(items)
     version = translator.field_version("static")
 
     if dry_run:
@@ -466,7 +467,6 @@ def translate_candidates(
             report.fields_sent += len(plan.queued)
         return report
 
-    report.candidates = len(items)
     if not items:
         return report
 

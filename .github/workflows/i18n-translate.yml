@@ -16,7 +16,7 @@ on:
         type: string
       limit:
         description: "Max pages per language"
-        default: "150"
+        default: "400"
         type: string
       days:
         description: "Translate dated pages (stories, playbook) within N days (blank = no limit)"
@@ -121,9 +121,9 @@ jobs:
           INPUT_MAX_MINUTES: ${{ inputs.max_minutes }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            limit="${INPUT_LIMIT:-150}" days="$INPUT_DAYS" minutes="$INPUT_MAX_MINUTES"
+            limit="${INPUT_LIMIT:-400}" days="$INPUT_DAYS" minutes="$INPUT_MAX_MINUTES"
           else
-            limit=150 days=2 minutes=30
+            limit=400 days=2 minutes=30
           fi
           args=(--limit "$limit")
           if [ -n "$INPUT_LOCALE" ]; then
