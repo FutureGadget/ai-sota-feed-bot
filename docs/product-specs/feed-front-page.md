@@ -44,6 +44,12 @@ an opinion.
 Below 761px everything is one column: the five, then the rail, then the rest
 of the brief, with the source line under each story's text.
 
+Screenshots: `docs/assets/feed-thirty-seconds-2026-12-05/`
+(`en-desktop-light.jpg`, `ko-desktop-dark.jpg`, `en-phone-dark.jpg`,
+`ko-phone-light.jpg`; the live cue's chip in `live-chip.jpg` and
+`live-chip-phone.jpg`; the language suggestion in
+`language-suggestion-desktop.jpg` and `language-suggestion-phone.jpg`).
+
 ### Story cards
 
 Every card in the list, front page or not, is:
