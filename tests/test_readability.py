@@ -54,18 +54,18 @@ class KoreanChromeLabelsTest(unittest.TestCase):
 
     def test_korean_recap_page_has_no_english_chrome(self) -> None:
         html = (ROOT / "web" / "ko" / "daily" / "2026-11-18.html").read_text(encoding="utf-8")
-        for korean in ("AI 데일리 리캡", "끝이 있는 데일리 브리프", "30초 요약", "위에서 아래로 읽고 끝",
+        for korean in ("AI 데일리 리캡", '<p class="daily-kicker">데일리 브리프</p>', "30초 요약", "위에서 아래로 읽고 끝",
                        "이번 호는 여기까지입니다", "데일리 설명 영상 (영어)", "댓글 13개"):
             with self.subTest(label=korean):
                 self.assertIn(korean, html)
-        for english in ("In 30 seconds", "The finishable daily brief", "read top to bottom",
+        for english in ("In 30 seconds", "The daily brief", "read top to bottom",
                         "You are caught up for this edition", "Prefer to watch?", "Built from the AI SOTA feed"):
             with self.subTest(label=english):
                 self.assertNotIn(english, html)
 
     def test_english_recap_page_keeps_english_chrome(self) -> None:
         html = (ROOT / "web" / "daily" / "2026-11-18.html").read_text(encoding="utf-8")
-        for english in ("In 30 seconds", "The finishable daily brief", "13 comments"):
+        for english in ("In 30 seconds", '<p class="daily-kicker">The daily brief</p>', "13 comments"):
             self.assertIn(english, html)
         self.assertNotIn("30초 요약", html)
 

@@ -4004,3 +4004,29 @@ content artifacts stay valid either way.
   found 0 cards to translate in every language). New cards send one field fewer.
 - **Rollback:** Revert the commit; the overlay serves the stored translations
   again.
+
+## 2026-12-06 - Pitch the site as "what changed in your agent stack"
+
+- **Decision:** Reader-facing copy in every language stops selling the
+  "finishable" brief (a brief that ends, 10 minutes a day) and sells one job:
+  what changed in your agent stack - models, prices, breaking releases. The
+  change covers the home and subscribe pages, page titles and descriptions, the
+  share card, the recap page kicker and signup lines, and the email taglines,
+  preheader and welcome lead. English and Korean are promoted together.
+- **Context:** Weekly returning readers stayed at 4-7 from August to November
+  2026 while new sections shipped, and over eight weeks no visitor with two or
+  more pageviews arrived from Hacker News, GeekNews, Reddit or X. Before the
+  first promotion the owner expected the question "how is this different from
+  Hacker News or GeekNews", and judged that "finishable" no longer answers it.
+- **Rationale:** A ranked list of links reads as another news feed. Naming the
+  reader's own stack and the decision it supports is a job those feeds do not
+  claim. Translation is done by an LLM from the same sources, so a second
+  language adds no product work.
+- **Impact:** Copy only. Ranking, sources, the 12-story Brief and the
+  end-of-list markers ("You're caught up") are unchanged. The default Brief
+  still excludes release items, so "breaking releases" is true of the site (the
+  Releases view and `/models`) and not of the default front page. The default
+  share image changed, so every page's `og:image` version changes on the next
+  render.
+- **Rollback:** Revert the copy commit and re-run `pipeline/render_home.py`,
+  `pipeline/render_static_pages.py` and `scripts/make_og_assets.py`.

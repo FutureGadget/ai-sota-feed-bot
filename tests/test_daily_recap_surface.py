@@ -16,7 +16,7 @@ class DailyRecapSurfaceTest(unittest.TestCase):
         cls.html = (ROOT / "web" / "daily.html").read_text(encoding="utf-8")
 
     def test_shell_uses_finishable_brief_hierarchy(self) -> None:
-        self.assertIn("The finishable daily brief", self.html)
+        self.assertIn('<p class="daily-kicker">The daily brief</p>', self.html)
         self.assertIn("read top to bottom · then stop", self.html)
         self.assertIn("You are caught up for this edition", self.html)
         self.assertIn("class=\"cat-head\"", self.html)

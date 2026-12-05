@@ -44,7 +44,7 @@
 const DEFAULT_THREE_URL = '/mascot/vendor/three.module.min.js';
 
 const DEFAULT_TIPS = [
-  '10 minutes a day ✨', 'All caught up? 🫧', 'I remember that story.',
+  'What changed today? ✨', 'All caught up? 🫧', 'I remember that story.',
   'Low-hype, promise.', 'Read it. You’re done.', 'New storyline brewing…',
   'Fresh digest is up!', 'No doomscroll here.',
 ];
