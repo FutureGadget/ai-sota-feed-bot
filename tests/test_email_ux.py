@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+import publish.email_copy as copy  # noqa: E402
+import publish.email_design as design  # noqa: E402
 import publish.publish_email as email  # noqa: E402
 
 DAILY_ID = "2026-11-18"
@@ -64,8 +66,8 @@ class EmailUxTest(unittest.TestCase):
         n = sum(len(c["articles"]) for c in source["categories"])
         self.assertEqual(body.count('class="ld-fb'), n)
         self.assertEqual(body.count("fb=useful"), n)
-        self.assertNotIn("ld-fb", email.html_to_text(body))
-        self.assertNotIn("fb=useful", email.html_to_text(body))
+        self.assertNotIn("ld-fb", design.html_to_text(body))
+        self.assertNotIn("fb=useful", design.html_to_text(body))
 
     def test_dark_mode_is_declared_and_every_colour_has_a_class(self):
         for _, (_, body) in (self.daily(), self.daily("ko"), self.weekly(), self.weekly("ko")):
@@ -76,11 +78,11 @@ class EmailUxTest(unittest.TestCase):
             self.assertGreater(len(tags), 5)
             for tag in tags:
                 for prop, value in re.findall(r"(color|background|border[a-z-]*):[^;\"]*?(#[0-9a-f]{6})", tag):
-                    role = next(r for r, (light, _) in email.THEME.items() if light == value)
+                    role = next(r for r, (light, _) in design.THEME.items() if light == value)
                     kind = "c" if prop == "color" else "bg" if prop == "background" else "bd"
                     self.assertRegex(tag, rf'class="[^"]*\bld-{kind}-{role}\b', tag[:160])
                     self.assertIn(f".ld-{kind}-{role}{{", body.split("</style>")[0])
-            self.assertNotIn("@media", email.html_to_text(body))
+            self.assertNotIn("@media", design.html_to_text(body))
 
     def test_footer_says_why_and_offers_forward_and_preferences(self):
         _, (_, en) = self.daily()
@@ -104,7 +106,7 @@ class EmailUxTest(unittest.TestCase):
     def test_reading_time_counts_only_what_the_email_shows(self):
         self.assertEqual(email.reading_minutes("<p>" + "word " * 460 + "</p>"), 2)
         self.assertEqual(email.reading_minutes("<p>" + "word " * 1150 + "</p>"), 5)
-        fb = email.feedback_links(self.cfg, "https://example.com/a", large=True) * 500
+        fb = design.feedback_links(self.cfg, "https://example.com/a", large=True) * 500
         self.assertEqual(email.reading_minutes(fb), 2)
         _, (en_subject, en) = self.daily()
         _, (ko_subject, _) = self.daily("ko")
@@ -167,7 +169,7 @@ class EmailUxTest(unittest.TestCase):
         self.assertIn("트레이싱", body)
         self.assertNotIn("Evals in CI", body)
         _, body = email.render_weekly(self.cfg, source, [], [english], None, used)
-        self.assertNotIn(email._t("ko", "wiki"), body)
+        self.assertNotIn(copy._t("ko", "wiki"), body)
         _, en = email.render_weekly(self.cfg, self.week, [], [english], None)
         self.assertIn("Evals in CI", en)
 

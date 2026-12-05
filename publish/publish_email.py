@@ -28,7 +28,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import functools
 import hashlib
 import html
 import json
@@ -58,6 +57,22 @@ from source_labels import source_name  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import email_editions  # noqa: E402
 from publish.email_copy import _t  # noqa: E402
+from publish.email_design import (  # noqa: E402
+    FEEDBACK_SPAN,
+    INK,
+    TYPE,
+    button_html,
+    email_document,
+    feedback_links,
+    footer_html,
+    header_html,
+    html_to_text,
+    keep_arrow,
+    source_line,
+    styles,
+    table,
+    wrapper_attrs,
+)
 import resend_topics  # noqa: E402
 
 STATE_PATH = ROOT / "data" / "email" / "state.json"
@@ -265,16 +280,6 @@ def storyline_url(cfg: dict, slug: str, locale: str = "en") -> str:
     return f"{cfg['site_base'].rstrip('/')}{site_path(locale, f'/storyline/{slug}')}?utm_source={cfg['utm_source']}"
 
 
-def feedback_url(cfg: dict, url: str, signal: str) -> str:
-    """One-tap feedback deep link: lands on the feed with the item highlighted
-    and ``?fb=<signal>``, which the client records as the same ``item_feedback``
-    event the on-page buttons fire (synced into the auto-tune loop). No new
-    endpoint — it reuses the existing share-landing ``?item=<url>`` path.
-    """
-    base = cfg["site_base"].rstrip("/")
-    return f"{base}/?item={quote(url, safe='')}&fb={signal}&utm_source={cfg['utm_source']}"
-
-
 # Per-subscriber reader id (Resend contact property). Email clicks often open in
 # a mail app's in-app browser with a fresh anonymous id, so without this every
 # email visit looks like a new reader. `api/subscribe.js` stores the signup
@@ -350,25 +355,6 @@ def ensure_reader_id_property(api_key: str) -> bool:
     except Exception as e:  # noqa: BLE001 — optional attribution, never fatal
         print(f"email_reader_id_property_unavailable=true error={type(e).__name__}")
         return False
-
-
-FEEDBACK_SPAN = re.compile(r'<span class="ld-fb"[^>]*>.*?</span>', re.S)
-
-
-def feedback_links(cfg: dict, url: str, locale: str = "en", large: bool = False) -> str:
-    """One-tap "Useful" / "Not relevant" pills after an item's source name;
-    they wrap under it on a narrow screen. A tap casts a vote, so each pill is
-    a 32px-tall target 10px from the other, 44px on items with a brief. The
-    pills move as one group, and ``FEEDBACK_SPAN`` strips the group from the
-    plain-text part and the reading time."""
-    if not url:
-        return ""
-    pill = styles(locale)["pill_lg" if large else "pill"]
-    links = "".join(
-        f'<a href="{html.escape(feedback_url(cfg, url, signal))}" style="{pill}">{html.escape(_t(locale, signal))}</a>'
-        for signal in ("useful", "irrelevant")
-    )
-    return f'<span class="ld-fb" style="display:inline-block;white-space:nowrap;vertical-align:middle">{links}</span>'
 
 
 def daily_articles(recap: dict) -> list[dict]:
@@ -607,11 +593,6 @@ def week_range(wk: dict, locale: str = "en") -> str:
     return locales.format_range(locale, "range", a, b)
 
 
-def _keep_arrow(label: str) -> str:
-    """Escape a link label and keep a trailing "→" on the line of its last word."""
-    return html.escape(label).replace(" →", "&nbsp;→")
-
-
 def share_html(cfg: dict, page_url: str, title: str, locale: str = "en") -> str:
     """"Forward it" line: a mailto link that opens a new message with the web
     version and the signup link already filled in."""
@@ -624,201 +605,8 @@ def share_html(cfg: dict, page_url: str, title: str, locale: str = "en") -> str:
     return (
         f'<div style="margin:0;text-align:center;font-size:{TYPE["body"]}px;line-height:{locales.get(locale).email["lead"]}">'
         f'<a href="{html.escape(href)}" style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">'
-        f"{_keep_arrow(_t(locale, 'share'))}</a></div>"
+        f"{keep_arrow(_t(locale, 'share'))}</a></div>"
     )
-
-
-# Colour roles as (light, dark) and the type scale: config/email_theme.json.
-# Light values go inline on every element, so a client that strips <style>
-# still gets the whole light design; dark values reach the rest through the
-# classes ``add_dark_classes`` adds.
-_THEME_FILE = json.loads((ROOT / "config" / "email_theme.json").read_text(encoding="utf-8"))
-THEME = {role: tuple(pair) for role, pair in _THEME_FILE["colors"].items()}
-TYPE = _THEME_FILE["type"]
-INK = {role: light for role, (light, _) in THEME.items()}
-_ROLE_OF = {light: role for role, light in INK.items()}
-_DARK_PROPERTY = {"c": "color", "bg": "background", "bd": "border-color"}
-_DARK_CLASS = re.compile(r"\bld-(c|bg|bd)-([a-z]+)\b")
-
-
-def dark_css(body: str) -> str:
-    """The dark-mode rules for the ``ld-*`` classes ``body`` uses."""
-    used = sorted(set(_DARK_CLASS.findall(body)))
-    rules = "".join(f".ld-{kind}-{role}{{{_DARK_PROPERTY[kind]}:{THEME[role][1]}!important}}" for kind, role in used)
-    return (
-        ":root{color-scheme:light dark;supported-color-schemes:light dark}"
-        f"@media (prefers-color-scheme: dark){{{rules}}}"
-    )
-_STYLED_TAG = re.compile(r'<([a-zA-Z][a-zA-Z0-9]*)((?:\s+[a-zA-Z-]+="[^"]*")*?)\s+style="([^"]*)"([^>]*)>')
-_COLOUR_DECL = re.compile(r"(?:^|;)\s*(color|background(?:-color)?|border(?:-[a-z]+)*)\s*:\s*[^;]*?(#[0-9a-fA-F]{6})\b")
-
-
-def add_dark_classes(body: str) -> str:
-    """Tag each styled element with the dark-mode classes for its colours."""
-
-    def repl(m: re.Match) -> str:
-        tag, before, style, after = m.groups()
-        classes: list[str] = []
-        for prop, value in _COLOUR_DECL.findall(style):
-            role = _ROLE_OF.get(value.lower())
-            if role:
-                kind = "c" if prop == "color" else "bg" if prop.startswith("background") else "bd"
-                classes.append(f"ld-{kind}-{role}")
-        if not classes:
-            return m.group(0)
-        existing = re.search(r'\sclass="([^"]*)"', before + after)
-        if existing:
-            merged = " ".join(dict.fromkeys(existing.group(1).split() + classes))
-            return m.group(0).replace(existing.group(0), f' class="{merged}"', 1)
-        return f'<{tag}{before} style="{style}" class="{" ".join(dict.fromkeys(classes))}"{after}>'
-
-    return _STYLED_TAG.sub(repl, body)
-
-
-@functools.lru_cache(maxsize=None)
-def styles(locale: str = "en") -> dict[str, str]:
-    """Inline style strings for each text role, in ``locale``'s line heights."""
-    e = locales.get(locale).email
-    lead, title_lead = e["lead"], e["title_lead"]
-    t, c = TYPE, INK
-
-    def text(size: int, colour: str, weight: int = 400, line: float = lead) -> str:
-        return f"font-size:{size}px;line-height:{line};font-weight:{weight};color:{c[colour]}"
-
-    def pill(pad: int) -> str:
-        return (
-            f"display:inline-block;margin:8px 10px 0 0;padding:{pad}px 14px;border:1px solid {c['line']};"
-            f"border-radius:999px;font-size:{t['meta']}px;line-height:20px;font-weight:500;"
-            f"color:{c['muted']};text-decoration:none;white-space:nowrap;vertical-align:middle"
-        )
-
-    return {
-        "title": "margin:10px 0 4px;" + text(t["title"], "text", 700, title_lead),
-        "section": "margin:36px 0 4px;" + text(t["section"], "text", 700, title_lead),
-        "theme": text(t["section"], "text", 700, title_lead),
-        "item": text(t["item"], "text", 700, title_lead),
-        "headline": text(t["headline"], "text", 600, title_lead),
-        "headlink": f"color:{c['text']};text-decoration:none",
-        "body": text(t["body"], "body"),
-        "strong": f"color:{c['text']};font-weight:600",
-        "meta": text(t["meta"], "muted"),
-        "kicker": text(t["kicker"], "muted", 600),
-        "kicker_accent": text(t["kicker"], "accent", 600),
-        "link": f"color:{c['accent']};text-decoration:underline",
-        "card": f"background:{c['wash']};border:1px solid {c['border']};border-radius:8px",
-        "rule": f"border-bottom:1px solid {c['border']}",
-        "pill": pill(5),
-        "pill_lg": pill(11),
-    }
-
-
-def wrapper_attrs(locale: str = "en") -> str:
-    """Attributes for the email's outer container: the language, its font
-    stack, body line height and line breaking. Korean breaks lines between
-    words (keep-all) and Korean and Chinese follow strict CJK line rules, as the
-    web pages do."""
-    e = locales.get(locale).email
-    wrap = "word-break:keep-all;overflow-wrap:anywhere" if e["keep_all"] else "overflow-wrap:break-word"
-    if e.get("line_break"):
-        wrap += f";line-break:{e['line_break']}"
-    style = (
-        f"max-width:600px;margin:0 auto;padding:24px 16px;background:{INK['bg']};color:{INK['text']};"
-        f"font-family:{e['font_stack']};font-size:{TYPE['body']}px;line-height:{e['lead']};"
-        f"-webkit-text-size-adjust:100%;text-size-adjust:100%;{wrap}"
-    )
-    return f'lang="{locale}" style="{style}"'
-
-
-def email_document(inner: str, locale: str = "en", title: str = "LLM Digest") -> str:
-    """Wrap a rendered body in a full HTML document that declares light and
-    dark support and carries the dark-mode styles. Outlook for Windows ignores
-    max-width, so it gets a fixed 600px table instead."""
-    body = add_dark_classes(
-        f'<body style="margin:0;padding:0;background:{INK["bg"]};-webkit-text-size-adjust:100%">'
-        '<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->'
-        f"{inner}"
-        "<!--[if mso]></td></tr></table><![endif]--></body>"
-    )
-    return (
-        f'<!DOCTYPE html><html lang="{locale}"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<meta name="color-scheme" content="light dark">'
-        '<meta name="supported-color-schemes" content="light dark">'
-        f"<title>{html.escape(title)}</title>"
-        f"<style>{dark_css(body)}</style></head>{body}</html>"
-    )
-
-
-def logo_img(cfg: dict) -> str:
-    """Small brand mark for the email header (absolute URL — email clients can't
-    resolve site-relative paths). Square logo served from the site root."""
-    src = f"{cfg['site_base'].rstrip('/')}/logo.png"
-    return (
-        f'<img src="{html.escape(src)}" alt="" width="24" height="24" '
-        'style="width:24px;height:24px;vertical-align:middle;margin-right:8px;border:0;border-radius:5px">'
-    )
-
-
-def header_html(cfg: dict, label: str = "", locale: str = "en") -> str:
-    """The logo, the name and the edition label, in the muted meta style."""
-    tail = f" · {html.escape(label)}" if label else ""
-    return f'<div style="{styles(locale)["meta"]}">{logo_img(cfg)}LLM Digest{tail}</div>'
-
-
-def button_html(url: str, label: str) -> str:
-    """A bordered link that reads as a button: a table cell, so Outlook keeps
-    the outline even where it drops a link's padding."""
-    return (
-        '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px">'
-        f'<tr><td style="border:1px solid {INK["line"]};border-radius:8px">'
-        f'<a href="{html.escape(url)}" style="display:inline-block;padding:12px 18px;font-size:{TYPE["body"]}px;'
-        f'line-height:20px;font-weight:600;color:{INK["text"]};text-decoration:none">{html.escape(label)}</a>'
-        "</td></tr></table>"
-    )
-
-
-def footer_html(locale: str, links: list[tuple[str, str, str]]) -> str:
-    """Footer: one link per line, each a 32px-tall target, then why the reader
-    gets this email. ``links`` holds (url, label, lang of the label or "")."""
-    st = styles(locale)
-    rows = "".join(
-        f'<a href="{html.escape(url)}" style="display:block;padding:6px 0;font-size:{TYPE["meta"]}px;line-height:20px;{st["link"]}"'
-        + (f' lang="{lang}"' if lang else "")
-        + f">{html.escape(label)}</a>"
-        for url, label, lang in links
-    )
-    return (
-        f'<div style="margin-top:24px;padding-top:12px;border-top:1px solid {INK["border"]}">{rows}'
-        f'<div style="margin-top:12px;{st["meta"]}">{_t(locale, "why")} {_t(locale, "tagline")}</div></div>'
-    )
-
-
-def html_to_text(body: str) -> str:
-    """Derive a plain-text alternative from the rendered HTML body (improves
-    deliverability and serves text-only clients). Not a full HTML parser — a
-    targeted converter for our own known markup: drops the hidden preheader and
-    the one-tap feedback rows (noise in text), renders links as ``text (url)``,
-    and turns block elements into line breaks.
-    """
-    s = re.sub(r"<head>.*?</head>", "", body, count=1, flags=re.S | re.I)
-    s = re.sub(r'<div style="display:none.*?</div>', "", s, count=1, flags=re.S)
-    s = FEEDBACK_SPAN.sub("", s)
-    s = re.sub(r"</a>\s*<(a |div)", r"</a>\n<\1", s)
-    s = re.sub(
-        r'<a [^>]*href="([^"]*)"[^>]*>(.*?)</a>',
-        lambda m: f"{re.sub('<[^>]+>', '', m.group(2))} ({html.unescape(m.group(1))})",
-        s,
-        flags=re.S,
-    )
-    s = re.sub(r"<li[^>]*>", "- ", s, flags=re.I)
-    s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
-    s = re.sub(r"</(h1|h2|h3|div|tr|li|p|table|ul)>", "\n", s, flags=re.I)
-    s = re.sub(r"<[^>]+>", "", s)
-    s = html.unescape(s)
-    s = re.sub(r"[ \t]+", " ", s)
-    s = re.sub(r"\n[ \t]+", "\n", s)
-    s = re.sub(r"\n{3,}", "\n\n", s)
-    return s.strip()
 
 
 def _in_script(locale: str, text: str) -> bool:
@@ -845,22 +633,6 @@ def reading_minutes(fragment: str, locale: str = "en") -> int:
     words = sum(1 for word in HAN.sub(" ", text).split() if WORD_CHAR.search(word))
     wpm = locales.get(locale).email["words_per_minute"]
     return max(2, round(words / wpm + han / HAN_PER_MINUTE))
-
-
-def _table(rows: str, style: str = "") -> str:
-    return (
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"'
-        + (f' style="{style}"' if style else "")
-        + f">{rows}</table>"
-    )
-
-
-def _source_line(st: dict, src: str, feedback: str) -> str:
-    """An item's source name, then its feedback pills, which wrap under it."""
-    return (
-        f'<div style="{st["meta"]}"><span style="display:inline-block;margin:8px 12px 0 0;vertical-align:middle">'
-        f"{src}</span>{feedback}</div>"
-    )
 
 
 def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") -> str:
@@ -950,7 +722,7 @@ def render_daily(
                     f'<tr><td style="padding:16px 0;{st["rule"]}">'
                     f'<h3 style="margin:0;{st["item"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
                     + (f'<div style="margin-top:6px;{st["body"]}">{asum}</div>' if asum else "")
-                    + _source_line(st, src, feedback_links(cfg, url, locale, large=True))
+                    + source_line(st, src, feedback_links(cfg, url, locale, large=True))
                     + "</td></tr>"
                 )
                 continue
@@ -959,13 +731,13 @@ def render_daily(
             arts.append(
                 f'<tr><td style="padding:12px 0;{st["rule"]}">'
                 f'<h3 style="margin:0;{st["headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
-                + _source_line(st, src, feedback_links(cfg, url, locale))
+                + source_line(st, src, feedback_links(cfg, url, locale))
                 + "</td></tr>"
             )
         article_count = len(raw_articles)
         item_label = _t(locale, "item") if article_count == 1 else _t(locale, "items")
         cat_html.append(
-            _table(
+            table(
                 f'<tr><td style="padding:14px 16px;{st["card"]}">'
                 f'<div style="{st["kicker"]}">{_t(locale, "theme", idx=idx, total=len(cats), n=article_count, items=item_label)}</div>'
                 f'<h2 style="margin:4px 0 0;{st["theme"]}">{name}</h2>'
@@ -973,7 +745,7 @@ def render_daily(
                 + "</td></tr>",
                 "margin:32px 0 0",
             )
-            + _table("".join(arts))
+            + table("".join(arts))
         )
     cats_html = "".join(cat_html)
     mins = reading_minutes(tldr_html + intro_html + cats_html, locale)
@@ -985,7 +757,7 @@ def render_daily(
         thread_html = (
             f'<h2 style="{st["section"]}">{_t(locale, "threads_daily")}</h2>'
             f'<div style="{st["meta"]}">{_t(locale, "threads_daily_dek")}</div>'
-            + _table(rows, "margin-top:4px")
+            + table(rows, "margin-top:4px")
         )
 
     base = cfg["site_base"].rstrip("/")
@@ -1061,7 +833,7 @@ def render_community_email(cfg: dict, kind: str, edition: str, locale: str = "en
         f'<div style="margin-top:4px;{st["meta"]}">{html.escape(_t(locale, "community_meta", period=period, n=n))}</div>'
         f"{quote_html}"
         f'<div style="margin-top:4px;font-size:{TYPE["body"]}px;line-height:1.5"><a href="{url}" '
-        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{_keep_arrow(_t(locale, "read_thread"))}</a></div></div>'
+        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{keep_arrow(_t(locale, "read_thread"))}</a></div></div>'
     )
 
 
@@ -1089,14 +861,14 @@ def render_skill_lab_email(cfg: dict, lab: dict | None) -> str:
     def copy(key: str, **kw) -> str:
         return _t("en", key, group="skill_lab", **kw)
 
-    return _table(
+    return table(
         f'<tr><td style="padding:14px 16px;{st["card"]}">'
         f'<div style="{st["kicker"]}">{html.escape(copy("kicker", edition=edition, size=size))}</div>'
         f'<div style="margin-top:4px;{st["item"]}">{html.escape(clean(str(lab.get("title") or copy("title")), 120))}</div>'
         f'<div style="margin-top:8px;{st["kicker_accent"]}">{html.escape(copy("status_" + state))}</div>'
         f'<div style="margin-top:2px;{st["body"]}">{html.escape(clamp_sentences(str(lead or ""), 240))}</div>'
         f'<div style="margin-top:4px;font-size:{TYPE["body"]}px;line-height:1.5"><a href="{html.escape(detail_url)}" '
-        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{_keep_arrow(copy("cta_" + state))}</a></div>'
+        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{keep_arrow(copy("cta_" + state))}</a></div>'
         "</td></tr>",
         "margin:32px 0 0",
     )
@@ -1167,7 +939,7 @@ def render_weekly(
     thread_html = ""
     rows = render_storyline_rows(cfg, threads, locale)
     if rows:
-        thread_html = f'<h2 style="{st["section"]}">{_t(locale, "threads_weekly")}</h2>' + _table(rows, "margin-top:4px")
+        thread_html = f'<h2 style="{st["section"]}">{_t(locale, "threads_weekly")}</h2>' + table(rows, "margin-top:4px")
 
     # Like storylines, a localized edition shows only Know-How rows that have
     # a translation, so no English section sits inside a Russian email.
@@ -1188,7 +960,7 @@ def render_weekly(
         wiki_html = (
             f'<h2 style="{st["section"]}">{_t(locale, "wiki")}</h2>'
             f'<div style="{st["meta"]}">{_t(locale, "wiki_dek")}</div>'
-            + _table("".join(wr), "margin-top:4px")
+            + table("".join(wr), "margin-top:4px")
         )
 
     feed_url = f"{base}{site_path(locale, '/')}?utm_source={utm}&utm_content=footer"

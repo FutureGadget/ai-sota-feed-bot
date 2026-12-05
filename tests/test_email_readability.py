@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+import publish.email_copy as copy  # noqa: E402
+import publish.email_design as design  # noqa: E402
 import publish.publish_email as email  # noqa: E402
 import publish.publish_follows as follows  # noqa: E402
 
@@ -71,7 +73,7 @@ class EmailReadabilityTest(unittest.TestCase):
     def test_the_theme_file_is_the_only_source_of_colour(self):
         for path in EMAIL_SOURCES:
             self.assertEqual(HEX.findall(path.read_text(encoding="utf-8")), [], path.relative_to(ROOT))
-        allowed = {light for light, _ in email.THEME.values()} | {dark for _, dark in email.THEME.values()}
+        allowed = {light for light, _ in design.THEME.values()} | {dark for _, dark in design.THEME.values()}
         for name, _, body in self.rendered:
             self.assertLessEqual({h.lower() for h in HEX.findall(body)}, allowed, name)
 
@@ -79,7 +81,7 @@ class EmailReadabilityTest(unittest.TestCase):
         for scheme in (0, 1):
             for surface in ("bg", "wash"):
                 for role in ("text", "body", "muted", "accent"):
-                    ratio = contrast(email.THEME[role][scheme], email.THEME[surface][scheme])
+                    ratio = contrast(design.THEME[role][scheme], design.THEME[surface][scheme])
                     self.assertGreaterEqual(ratio, 4.5, f"{role} on {surface} ({'dark' if scheme else 'light'})")
 
     def test_no_text_under_13px_and_no_uppercase_or_tracking(self):
@@ -94,12 +96,12 @@ class EmailReadabilityTest(unittest.TestCase):
         for name, _, body in self.rendered:
             self.assertRegex(body, r"<h1 style=\"[^\"]*font-size:(2[04])px", name)
         daily = dict((n, b) for n, _, b in self.rendered)["daily-en"]
-        self.assertIn(email.styles("en")["body"], daily)
-        self.assertIn("font-size:16px", email.styles("en")["body"])
-        self.assertIn("font-size:14px", email.styles("en")["meta"])
-        self.assertIn("font-size:18px", email.styles("en")["item"])
-        self.assertIn("font-size:20px", email.styles("en")["theme"])
-        self.assertIn("font-size:24px", email.styles("en")["title"])
+        self.assertIn(design.styles("en")["body"], daily)
+        self.assertIn("font-size:16px", design.styles("en")["body"])
+        self.assertIn("font-size:14px", design.styles("en")["meta"])
+        self.assertIn("font-size:18px", design.styles("en")["item"])
+        self.assertIn("font-size:20px", design.styles("en")["theme"])
+        self.assertIn("font-size:24px", design.styles("en")["title"])
 
     def test_line_height_and_wrapping_follow_the_script(self):
         for locale in email.LOCALES:
@@ -107,8 +109,8 @@ class EmailReadabilityTest(unittest.TestCase):
             cjk = locale in ("ko", "zh-tw")
             self.assertEqual(e["lead"], 1.7 if cjk else 1.55, locale)
             self.assertEqual(e["title_lead"], 1.4 if cjk else 1.3, locale)
-            self.assertIn(f"line-height:{e['lead']}", email.styles(locale)["body"])
-            self.assertIn(f"line-height:{e['title_lead']}", email.styles(locale)["item"])
+            self.assertIn(f"line-height:{e['lead']}", design.styles(locale)["body"])
+            self.assertIn(f"line-height:{e['title_lead']}", design.styles(locale)["item"])
         bodies = {n: b for n, _, b in self.rendered}
         self.assertIn("word-break:keep-all;overflow-wrap:anywhere;line-break:strict", bodies["daily-ko"])
         self.assertIn("line-break:strict", bodies["daily-zh-tw"])
@@ -137,7 +139,7 @@ class EmailReadabilityTest(unittest.TestCase):
         for name, _, body in self.rendered:
             for heading in re.findall(r"<h[12][^>]*>(.*?)</h[12]>", body, re.S):
                 self.assertIsNone(EMOJI.search(heading), f"{name}: {heading}")
-            for group in email.FEEDBACK_SPAN.findall(body):
+            for group in design.FEEDBACK_SPAN.findall(body):
                 self.assertIsNone(EMOJI.search(group), name)
                 self.assertEqual(len(re.findall(r"<a ", group)), 2, name)
 
@@ -154,12 +156,12 @@ class EmailReadabilityTest(unittest.TestCase):
             return out
 
         for locale in email.LOCALES:
-            large = email.feedback_links(cfg, "https://example.com/a", locale, large=True)
-            small = email.feedback_links(cfg, "https://example.com/a", locale)
+            large = design.feedback_links(cfg, "https://example.com/a", locale, large=True)
+            small = design.feedback_links(cfg, "https://example.com/a", locale)
             self.assertEqual(min(heights(large)), 44, locale)
             self.assertGreaterEqual(min(heights(small)), 32, locale)
-            self.assertIn(">" + email._t(locale, "useful") + "<", small)
-            self.assertIn(">" + email._t(locale, "irrelevant") + "<", small)
+            self.assertIn(">" + copy._t(locale, "useful") + "<", small)
+            self.assertIn(">" + copy._t(locale, "irrelevant") + "<", small)
             self.assertIn("fb=useful", small)
             self.assertIn("fb=irrelevant", small)
 
@@ -239,10 +241,10 @@ class FollowAlertThemeTest(unittest.TestCase):
         body = follow_alert()
         self.assertTrue(body.startswith("<!DOCTYPE html>"))
         self.assertIn("@media (prefers-color-scheme: dark)", body)
-        self.assertIn(email.styles("en")["item"], body)
-        self.assertIn(email.styles("en")["body"], body)
+        self.assertIn(design.styles("en")["item"], body)
+        self.assertIn(design.styles("en")["body"], body)
         self.assertIn("+2 more on the live feed", body)
-        self.assertIn("See what changed", follows.html_to_text(body))
+        self.assertIn("See what changed", design.html_to_text(body))
 
 
 

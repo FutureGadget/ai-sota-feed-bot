@@ -47,19 +47,21 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from publish.email_copy import _t  # noqa: E402
-from publish.publish_email import (  # noqa: E402
+from publish.email_design import (  # noqa: E402
     TYPE,
-    _keep_arrow,
     email_document,
     header_html,
     html_to_text,
+    keep_arrow,
+    styles,
+    wrapper_attrs,
+)
+from publish.publish_email import (  # noqa: E402
     load_config,
     load_state,
     narrative_copy,
     save_state,
     storyline_url,
-    styles,
-    wrapper_attrs,
 )
 
 API = "https://api.resend.com"
@@ -225,7 +227,7 @@ def render_follow_email(
             f'<div style="padding:16px 0;{st["rule"]}">'
             f'<div style="{st["item"]}"><a href="{html.escape(link)}" style="{st["headlink"]}">{html.escape(label)}</a></div>'
             f'<div style="margin-top:6px;{st["body"]}">{html.escape(copy)}</div>'
-            f'<div style="margin-top:4px">{_action(link, _keep_arrow(_copy("see_changed")), st)}{_action(stop, html.escape(_copy("unfollow_story")), st)}</div></div>'
+            f'<div style="margin-top:4px">{_action(link, keep_arrow(_copy("see_changed")), st)}{_action(stop, html.escape(_copy("unfollow_story")), st)}</div></div>'
         )
     blocks.extend(watch_blocks(cfg, api_key, contact, watched, rid_param))
     stop_all = unfollow_url(cfg, api_key, contact["id"], "*")

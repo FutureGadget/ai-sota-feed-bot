@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from publish import email_design as design
 from publish import publish_email as email
 from tests.test_skill_lab_contract import published_record
 
@@ -94,7 +95,7 @@ class DailyEmailRenderingTest(unittest.TestCase):
 
     def test_daily_email_text_alternative_keeps_category_headers(self) -> None:
         _, body = email.render_daily(self.cfg, self.recap, [])
-        text = email.html_to_text(body)
+        text = design.html_to_text(body)
 
         self.assertIn("Theme 1 of 2 · 2 items", text)
         self.assertIn("Hardening agents", text)
@@ -301,7 +302,7 @@ class ReaderIdLinkTest(unittest.TestCase):
         self.assertTrue(site_links)
         for href in site_links:
             self.assertIn("rid={{{contact.reader_id|none}}}", href)
-        self.assertIn("&rid={{{contact.reader_id|none}}}", email.html_to_text(tagged))
+        self.assertIn("&rid={{{contact.reader_id|none}}}", design.html_to_text(tagged))
 
     def test_video_link_targets_the_video_anchor_and_keeps_the_token(self) -> None:
         base = {"date": "2026-06-24", "intro": ["Lead."], "categories": [{"name": "C", "articles": [
