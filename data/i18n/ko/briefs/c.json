@@ -59,6 +59,11 @@
   "brief_source": "10cc1d6616305eb1",
   "written_at": "2026-12-04T14:08:16.444449+00:00"
  },
+ "ce6bb4e310bbe2a2": {
+  "brief": "Chain-of-thought(CoT) 재구성은 그럴듯해 보여도, 도구를 쓰는 에이전트가 특정 실행에서 행동 전에 무엇을 했고 알고 있었는지를 잘못 나타낼 수 있다. 도구가 없는 비에이전트형 질의응답에서는 재구성 방법 간 점수 차이가 작지만, 멀티턴 도구 사용 에이전트 과제에서는 격차가 크게 벌어지고 의미 유사도와 실행 충실도 사이의 괴리가 드러난다. 이에 연구진은 각 재구성을 지정된 실행과 대조해 평가하는 벤치마크 및 평가 프레임워크 TraceWitness를 제안한다. 네이티브 CoT가 있으면 주석 처리된 추론 단계의 복원율을, 없으면 각 행동 이전에 확인 가능한 증거로 기록된 결정을 설명하는지를 측정하며, 인용문·이벤트 참조·이벤트 순서를 확인하는 결정론적 검증기를 쓴다. 일곱 가지 방법 중 여섯 가지가 평가 가능했고, Web-Bench에서 Trace Inversion은 의미 유사도 71.75/100에도 주석 단계는 평균 16.21%만 복원했다. 데이터셋은 Hugging Face에, 평가기는 GitHub에 공개됐다.",
+  "brief_source": "c80c08f88cb60f12",
+  "written_at": "2026-12-05T01:08:05.223022+00:00"
+ },
  "cff518066e3bcd49": {
   "brief": "subagents-mcp는 로컬에 구독 로그인된 CLI(agy, codex, claude)를 표준 MCP로 노출해, 기존 Gemini·ChatGPT(Codex)·Claude 구독을 Claude Code와 claude.ai에서 선택 가능한 에이전트로 쓰게 해 준다. API 키 없이 구독 로그인만 사용하며 API 과금은 $0이고, 멀티턴 세션 재개를 지원하고 설치되지 않은 CLI는 시작 시 건너뛴다. claude.ai Custom Connector용으로 Dynamic Client Registration, PKCE, 토큰 로테이션, 무차별 대입 잠금을 갖춘 단일 소유자용 OAuth 2.1 서버를 내장했다. 로컬 Claude Code CLI에서는 --proxy 경로로 사용하지 않는 레거시 모델 슬롯을 구독 기반 Gemini나 Codex로 연결할 수 있지만, Claude Code 2.1.331+가 ANTHROPIC_BASE_URL이 api.anthropic.com이 아니면 claude remote-control을 거부하므로 claude.ai 웹·모바일에서는 내장 OAuth MCP 커넥터를 써야 한다. 기본적으로 127.0.0.1:3456에 바인딩되며 /mcp에는 Bearer 토큰이 필요하고, Node 내장 테스트 러너로 환경 정제와 서브프로세스 러너 등을 검증한다.",
   "brief_source": "99f07de02183a572",
