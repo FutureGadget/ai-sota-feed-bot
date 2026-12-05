@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -41,6 +42,7 @@ import brief_replay  # noqa: E402
 import deck_replay  # noqa: E402
 import feed_metrics  # noqa: E402
 import judged_pool  # noqa: E402
+import story_store  # noqa: E402
 
 RUNS_DIR = ROOT / "data" / "quality" / "feed_benchmark" / "runs"
 # Recaps from this day on were written from importance-ordered bundles, so
@@ -51,6 +53,10 @@ LABEL_SETS = ("silver", "gold")
 # A recap can carry a story published up to this many days before its day.
 LABEL_POOL_DAYS = 3
 BRIEF_SIZE = max(feed_metrics.BRIEF_SIZES)
+HN_READS = {
+    False: "only reads taken before each run (a lower bound: the store keeps one read per story)",
+    True: "the store's latest reads (hindsight, an upper bound)",
+}
 
 
 def _read(path: Path, fallback: Any) -> Any:
@@ -76,10 +82,21 @@ def _day_start(day: str) -> datetime:
     return datetime.combine(date.fromisoformat(day), time.min, tzinfo=timezone.utc)
 
 
-def served_snapshots(brief_dir: Path, times: list[datetime]) -> list[tuple[datetime, list[dict[str, Any]]]]:
-    """(time, Brief as served) for each time whose whole window the ledgers hold."""
-    orders = brief_replay.served_orders((at, brief_dir) for at in times)
-    return [(at, order) for at, order in zip(times, orders) if order is not None]
+def served_snapshots(
+    brief_dir: Path,
+    times: list[datetime],
+    snapshots: list[tuple[datetime, Path]] | None = None,
+) -> list[tuple[datetime, list[dict[str, Any]]]]:
+    """(time, Brief as served) for each time whose whole window the ledgers hold.
+
+    With ``snapshots`` (``brief_replay.load_snapshots``) each time reads the
+    ledgers as they stood after the last run before it, so a card promoted
+    later is still where the reader saw it.
+    """
+    jobs = [(at, brief_replay.snapshot_at(snapshots, at) if snapshots else brief_dir) for at in times]
+    jobs = [(at, directory) for at, directory in jobs if directory is not None]
+    orders = brief_replay.served_orders(jobs)
+    return [(at, order) for (at, _), order in zip(jobs, orders) if order is not None]
 
 
 # --- rank scorecard -------------------------------------------------------
@@ -169,8 +186,13 @@ def rank_scorecard(
     daily_dir: Path | None = None,
     labels_dir: Path | None = None,
     processed_dir: Path | None = None,
+    snapshots: list[tuple[datetime, Path]] | None = None,
 ) -> dict[str, Any]:
-    """Rank and stability scorecard for the ledgers in ``brief_dir``."""
+    """Rank and stability scorecard for the ledgers in ``brief_dir``.
+
+    ``snapshots`` are a replay's per-run ledgers. Every order, the scored
+    moment's and each run's, is then read from the run a reader saw.
+    """
     files = feed_metrics.load_ledger_files(brief_dir)
     cards = feed_metrics.flatten_entries(files)
     moments = {
@@ -181,7 +203,7 @@ def rank_scorecard(
     day_at = {at: day for day, at in moments.items()}
     days = [
         score_day(day_at[at], at, order, cards, config, pool_dir=pool_dir, daily_dir=daily_dir, labels_dir=labels_dir)
-        for at, order in served_snapshots(brief_dir, list(moments.values()))
+        for at, order in served_snapshots(brief_dir, list(moments.values()), snapshots)
     ]
     pooled = {
         name: {
@@ -201,7 +223,7 @@ def rank_scorecard(
             )
             if start <= at <= end
         ]
-        stability = feed_metrics.stability(served_snapshots(brief_dir, runs))
+        stability = feed_metrics.stability(served_snapshots(brief_dir, runs, snapshots))
     stability.pop("per_pair", None)
     return {"split": split, "days": days, "pooled": pooled, "stability": stability}
 
@@ -248,6 +270,7 @@ def rank_markdown(report: dict[str, Any]) -> str:
         if report.get("replayed_days")
         else "- Ledgers: as served",
         f"- Silver labels are independent of importance before {report['split']}.",
+        f"- Hacker News points in the importance term: {HN_READS[bool(report.get('hn_hindsight'))]}",
         "",
     ]
     for name in LABEL_SETS:
@@ -374,13 +397,25 @@ def cmd_rank(args: argparse.Namespace) -> None:
     out_dir = Path(args.out) if args.out else RUNS_DIR / f"rank-{name}"
     ledger_dir = out_dir / "ledger"
     warmup = int(config.get("retention_days", 3) or 3)
-    replay = brief_replay.replay_ledgers(config, ledger_dir)
-    report = {
-        "name": name,
-        "overrides": overrides,
-        "replayed_days": [row["date"] for row in replay],
-        **rank_scorecard(ledger_dir, config, warmup=warmup, split=args.split, first=args.first, last=args.last),
-    }
+    with tempfile.TemporaryDirectory(prefix="brief-replay-") as tmp:
+        replay = brief_replay.replay_ledgers(
+            config, ledger_dir, importance_root=ROOT, hn_latest=args.hn_hindsight, snapshot_dir=Path(tmp)
+        )
+        report = {
+            "name": name,
+            "overrides": overrides,
+            "hn_hindsight": bool(args.hn_hindsight),
+            "replayed_days": [row["date"] for row in replay],
+            **rank_scorecard(
+                ledger_dir,
+                config,
+                warmup=warmup,
+                split=args.split,
+                first=args.first,
+                last=args.last,
+                snapshots=brief_replay.load_snapshots(Path(tmp)),
+            ),
+        }
     if not overrides:
         # The committed ledgers were admitted with their own history, so no warm-up.
         served = rank_scorecard(feed_metrics.BRIEF_DIR, config, warmup=0, split=args.split)
@@ -458,7 +493,8 @@ def packet_entry(key: str, stratum: str, card: dict[str, Any] | None, story: dic
         "source": source.get("source"),
         "judge_score": (card or {}).get("judge_score"),
         "judge_category": (card or {}).get("judge_category"),
-        "summary": str((card or {}).get("summary_1line") or "")[:280],
+        # A replayed card with no Haiku summary falls back to the feed's HTML.
+        "summary": story_store.strip_html((card or {}).get("summary_1line") or "")[:280],
         "silver": ["recap"] if story is not None else [],
     }
 
@@ -471,6 +507,7 @@ def write_packet(
     per_day: int,
     labels_dir: Path,
     against: dict[str, Any] | None = None,
+    strata: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Add each day's sample to its label file. Existing entries are never touched."""
     other_days = {row["date"]: row for row in (against or {}).get("days") or []}
@@ -496,6 +533,7 @@ def write_packet(
             if other
             else None,
             skip=stories.keys(),
+            only=strata,
         )
         for key, stratum in picks:
             stories[key] = packet_entry(key, stratum, cards.get(key), silver.get(key))
@@ -526,7 +564,7 @@ def cmd_packet(args: argparse.Namespace) -> None:
     }
     labels_dir = Path(args.labels_dir) if args.labels_dir else deck_replay.LABELS_DIR
     for row in write_packet(
-        report, cards, days=args.days, per_day=args.per_day, labels_dir=labels_dir, against=against
+        report, cards, days=args.days, per_day=args.per_day, labels_dir=labels_dir, against=against, strata=args.strata
     ):
         print(f"feed_packet date={row['date']} added={row['added']} pending={row['pending']} path={row['path']}")
 
@@ -652,6 +690,11 @@ def main() -> None:
     rank.add_argument("--to", dest="last", help="Last day to score (YYYY-MM-DD).")
     rank.add_argument("--split", default=SILVER_SPLIT, help="First day whose recap is not an independent label.")
     rank.add_argument("--out", help="Run directory (default data/quality/feed_benchmark/runs/rank-<name>).")
+    rank.add_argument(
+        "--hn-hindsight",
+        action="store_true",
+        help="Score importance with today's Hacker News points, not only the reads taken before each run.",
+    )
     rank.set_defaults(handler=cmd_rank)
 
     compare = sub.add_parser("compare", help="Print the four ship gates for two rank runs.")
@@ -666,6 +709,12 @@ def main() -> None:
     packet.add_argument("--against", help="A second rank run: stories the two rank differently come first.")
     packet.add_argument("--days", type=int, default=7, help="Most recent scored days to sample.")
     packet.add_argument("--per-day", type=int, default=4, help="Stories per day.")
+    packet.add_argument(
+        "--strata",
+        action="append",
+        choices=brief_labels.STRATA,
+        help="Sample only this stratum; repeatable. `--strata variant` with --against is the ship-gate packet.",
+    )
     packet.add_argument("--labels-dir", help="Label directory (default data/quality/deck_benchmark/labels).")
     packet.set_defaults(handler=cmd_packet)
 

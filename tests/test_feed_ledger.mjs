@@ -120,6 +120,61 @@ test('arrival window serves the admission ledger, not the run pool', async (t) =
   assert.equal(res.body.items[0].first_seen, '2026-10-24T09:00:00Z');
 });
 
+test('a card promoted after admission is served by its raised utility, with its importance', async (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-ledger-promoted-'));
+  const oldCwd = process.cwd();
+  t.after(() => {
+    process.chdir(oldCwd);
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
+
+  const importance = {
+    score: 5,
+    publishers: 3,
+    first_party: true,
+    launch: true,
+    hn_points: null,
+    event_id: 'ev-0123456789',
+    reasons: ['first-party launch', '3 publishers'],
+  };
+  writeJson(path.join(tmp, 'data', 'brief', '2026-10-24.json'), {
+    schema_version: 1,
+    date: '2026-10-24',
+    updated_at: '2026-10-24T10:00:00Z',
+    items: {
+      'story:https://example.com/steady': ledgerItem({
+        url: 'https://example.com/steady',
+        title: 'Admitted higher, never promoted',
+        source: 'simon_willison',
+        source_role: 'practitioner',
+        utility: 2,
+      }),
+      'story:https://example.com/promoted': ledgerItem({
+        url: 'https://example.com/promoted',
+        title: 'Admitted lower, promoted since',
+        utility: 2.5,
+        score_at_first_seen: 1,
+        importance,
+      }),
+    },
+  });
+  process.chdir(tmp);
+
+  const res = await invoke({
+    from: '2026-10-24T00:00:00Z',
+    to: '2026-10-24T12:00:00Z',
+    window: 'arrival',
+    label: 'brief',
+    limit: '20',
+  });
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(
+    res.body.items.map((item) => item.url),
+    ['https://example.com/promoted', 'https://example.com/steady'],
+  );
+  assert.deepEqual(res.body.items[0].importance, importance);
+});
+
 test('calendar ranges still use the run pool and published dates', async (t) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'feed-ledger-calendar-'));
   const oldCwd = process.cwd();

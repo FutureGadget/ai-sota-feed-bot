@@ -104,6 +104,12 @@ python3 scripts/feed_replay.py rank
 python3 scripts/feed_replay.py rank --name coverage-off --set weights.coverage=0
 python3 scripts/feed_replay.py rank --name my-variant --config /path/to/override.yaml
 
+# The importance term (0 in production), with and without the coverage term
+python3 scripts/feed_replay.py rank --name add-0.2 --set weights.importance=0.2
+python3 scripts/feed_replay.py rank --name replace-0.2 --set weights.coverage=0 --set weights.importance=0.2
+# The same with today's Hacker News points (hindsight, an upper bound)
+python3 scripts/feed_replay.py rank --name add-0.2-hn --set weights.importance=0.2 --hn-hindsight
+
 # The four ship gates, variant against baseline
 python3 scripts/feed_replay.py compare baseline coverage-off
 
@@ -123,11 +129,17 @@ report holds no timestamp, so the same inputs give the same files.
    rows the pool had first seen by then, so quotas fill in arrival order as
    they do live. The first three days are warm-up (no earlier ledgers for the
    once-per-story guard) and are not scored.
-2. **It orders the Brief with the real handler.** `scripts/brief_order.mjs`
-   calls `api/feed.js` over the replayed ledgers with the home page's default
-   request, so caps, source spreading and the top-band rules are the served
-   ones.
-3. **It scores each day** on the Brief as served when that day's recap bundle
+2. **It scores importance as of each run.** The importance index is rebuilt
+   for every run from the raw items, runs and pool rows that had reached disk
+   by then, and `promote` raises the cards still served, as production does.
+   Each run leaves a snapshot of the ledgers in a temporary directory.
+3. **It orders the Brief with the real handler.** `scripts/brief_order.mjs`
+   calls `api/feed.js` with the home page's default request, so caps, source
+   spreading and the top-band rules are the served ones. Every order, the
+   scored moment's and each run's for the stability numbers, is read from the
+   snapshot of the last run before it. A card promoted at 09:00 is therefore
+   still in its old seat in the 05:00 order.
+4. **It scores each day** on the Brief as served when that day's recap bundle
    was built (about 22:15 UTC). The Brief then shows the same 24 hours of
    arrivals the recap was written from.
 
@@ -229,11 +241,26 @@ Read these before trusting a pass.
   with what was served. The replay applies today's config to every day, and
   the opinion and skill-launch config changed on 2026-12-04, so part of that
   gap is intended.
-- **A variant that changes a card after admission needs more.** The order at
-  a past run is read from the finished ledgers. That is exact while utility is
-  frozen at admission. A promote-only update has to snapshot the ledger per
-  run and pass each snapshot directory to `brief_replay.served_orders`, or
-  gate 4 will not see the movement.
+- **The frozen part of a replayed utility is hindsight, the importance part
+  is not.** The pool file's end-of-day rows give the baseline's coverage term
+  the day's later coverage at admission. Importance is rebuilt as of each run.
+  So the replay flatters the baseline's coverage term and understates what a
+  live importance term adds over it. All 45,190 raw rows and 8,195 pool rows
+  of the window carry the stamp the as-of filter reads.
+- **Hacker News points are bounded, not replayed.**
+  `data/processed/hn_signal.json` keeps one read per story, the latest. By
+  default a replay drops a read taken after the run, which leaves a card
+  almost no points while it is served (a lower bound). `--hn-hindsight` keeps
+  the latest reads, which are up to three days of votes ahead of the run (an
+  upper bound). Production sits between: the store is re-read before every
+  build. Report both. On 2026-12-05 the honest variants seated 0.5 to 1.5
+  different top-12 stories a day and the hindsight ones 0.75 to 1.75.
+
+A promoted card moves after admission, so the finished ledgers do not hold
+the order at a past run. Reading them made a rising card look as if it had
+always been on top. The per-run snapshots fixed that
+(`tests/test_brief_replay.py`); at the shipped weight of 0 the two readings
+give the same report.
 
 The same measurement replaced a Python approximation of the order
 (`feed_metrics.brief_order`). Against the real handler over 57 runs of the
@@ -247,7 +274,13 @@ between runs is driven by arrivals and stayed at 0.879 either way.
 ```bash
 python3 scripts/feed_replay.py packet                      # 7 days, 4 stories a day
 python3 scripts/feed_replay.py packet --against my-variant # stories the two runs seat differently first
+python3 scripts/feed_replay.py packet --against my-variant --days 10 --per-day 10 --strata variant
 ```
+
+The last form is the ship-gate packet: only the stories in the top 12 of
+exactly one of the two runs, all of them. Gate 1 of the plan needs at least 20
+of those graded, and the default sample takes one a day. An entry does not say
+which run seated the story, so the grades are blind.
 
 `packet` adds stories to `data/quality/deck_benchmark/labels/daily-<date>.json`
 in the format `scripts/deck_replay.py --packet` writes, so one grade serves

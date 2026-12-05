@@ -178,12 +178,24 @@ available to each function.
   `pipeline/summaries.py` wrote one; an opinion never has `brief`), the
   judge fields, the admission fields (`admitted_at`, `first_seen`, `last_seen`,
   `seen_count`, `utility`, `utility_basis`, `freshness_at_admission`,
-  `admission_rank`, `score_at_first_seen`, `rank_at_first_seen`), and
-  `release_tier` for releases. `admitted_at` is the run timestamp of the build
-  that admitted the story; a backfilled ledger reconstructs it from the pool
-  `first_seen`. The writer never removes an item, skips a story already
-  admitted within the previous 24h (including the previous two day files), and
-  updates `last_seen`/coverage in place. Retention 3 days
+  `admission_rank`, `score_at_first_seen`, `rank_at_first_seen`),
+  `importance`, and `release_tier` for releases. `admitted_at` is the run
+  timestamp of the build that admitted the story; a backfilled ledger
+  reconstructs it from the pool `first_seen`. `score_at_first_seen` is the
+  utility frozen at admission, without the importance term. `importance` is
+  the latest packet of the card's event, rewritten on every run while the card
+  is inside its 24 hours: `score`, `publishers`, `first_party`, `launch`,
+  `hn_points` (null without a read), `event_id` and `reasons` (it has no
+  `recap_days`). `utility` is what the feed sorts by:
+  `max(utility, score_at_first_seen + weights.importance * importance.score)`
+  on each run, so it can rise after admission and never falls. With the
+  shipped weight of 0 it equals `score_at_first_seen`. `utility_basis` is the
+  base score's source (`judge`, a prior, a release tier) and ends with
+  `+importance:<part>` once the term has raised the card. The writer never
+  removes an item, skips a story already admitted within the previous 24h
+  (including the previous two day files), and updates `last_seen`/coverage in
+  place. A run also rewrites yesterday's file when it changes the importance
+  of a card admitted there that is still served. Retention 3 days
   (`prune_runtime_data.py --brief-days`). The default `window=arrival`
   `/api/feed` path reads all retained files, keeps the latest admission for a
   story, and applies the same display caps/top-band balance as the run path.

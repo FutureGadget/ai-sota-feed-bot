@@ -49,6 +49,7 @@ NOT_IN_POOL = "not_in_pool"  # no pool row and no card: unjoined
 # Join tiers, strongest first. The last two only look at cards being served,
 # so a model launch is not matched to last week's card about the same model.
 JOIN_TIERS = ("story_id", "url", "also_covered", "story_key", "event", "title")
+STRATA = ("variant", "boundary", "recap_outside", "front")
 
 
 def _read(path: Path, fallback: Any) -> Any:
@@ -280,6 +281,7 @@ def packet_sample(
     rotate: int = 0,
     other_order: list[dict[str, Any]] | None = None,
     skip: Iterable[str] = (),
+    only: Iterable[str] | None = None,
 ) -> list[tuple[str, str]]:
     """Which stories of one day to put in front of the owner: (story key, stratum).
 
@@ -296,6 +298,9 @@ def packet_sample(
 
     One story is taken from each stratum in that order, round and round, until
     ``per_day`` are picked. ``skip`` holds keys already in the label file.
+    ``only`` names the strata to sample; ``["variant"]`` with a high
+    ``per_day`` is every story the two rankings seat differently, the set the
+    plan's first ship gate reads.
     """
     visible = [card_key(card) for card in order if not card.get("beyond_cap")]
     top = visible[:brief_size]
@@ -325,9 +330,10 @@ def packet_sample(
         ("recap_outside", unserved + folded),
         ("front", front[start:] + front[:start]),
     ]
+    wanted = set(STRATA if only is None else only)
     taken = set(skip)
     picks: list[tuple[str, str]] = []
-    queues = [(name, iter(keys)) for name, keys in strata]
+    queues = [(name, iter(keys)) for name, keys in strata if name in wanted]
     while queues and len(picks) < per_day:
         for name, queue in list(queues):
             if len(picks) >= per_day:

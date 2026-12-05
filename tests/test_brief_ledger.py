@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from datetime import date, datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
@@ -777,6 +778,239 @@ class BriefLedgerTest(unittest.TestCase):
         # admitted at the edge of the bound must still be inside them.
         retention = int(bl.load_config().get("retention_days", 3) or 3)
         self.assertLessEqual(wait, retention * 24 - 24)
+
+
+def _packet(score: float) -> dict:
+    return {
+        "score": score,
+        "publishers": 1,
+        "first_party": False,
+        "launch": False,
+        "hn_points": None,
+        "event_id": "ev-test",
+        "reasons": [],
+    }
+
+
+class BriefImportanceTest(unittest.TestCase):
+    """The importance term moves a live card up and never down."""
+
+    URL = "https://a.com/first"
+    KEY = f"story:{URL}"
+
+    def config(self, weight: float) -> dict:
+        config = bl.load_config()
+        return {**config, "weights": {**config["weights"], "importance": weight}}
+
+    def step(self, items: dict, hour: int, *, weight: float, score: float | None, prior: list[dict] | None = None):
+        """One ledger run at ``hour``; ``score`` None runs it without importance."""
+        rows = {self.URL: _row(self.URL, source="simon_willison", role="practitioner", title="First")}
+        return bl.admit_run(
+            rows,
+            items,
+            prior or [],
+            f"{DAY}T{hour:02d}:00:00+00:00",
+            self.config(weight),
+            {},
+            {},
+            {},
+            importance_of=None if score is None else (lambda card: _packet(score)),
+        )[0]
+
+    def test_a_live_card_moves_up_with_its_event_and_never_down(self):
+        plain = self.step({}, 9, weight=0.2, score=None)[self.KEY]["utility"]
+        items: dict = {}
+        seen = []
+        for hour, score in ((9, 1.0), (10, 3.0), (11, 0.0)):
+            items = self.step(items, hour, weight=0.2, score=score)
+            card = items[self.KEY]
+            seen.append((card["utility"], card["importance"]["score"]))
+        self.assertEqual(
+            seen,
+            [(round(plain + 0.2, 4), 1.0), (round(plain + 0.6, 4), 3.0), (round(plain + 0.6, 4), 0.0)],
+        )
+        self.assertEqual(card["score_at_first_seen"], plain)
+        self.assertEqual(card["utility_basis"], "judge+importance:0.6")
+
+    def test_weight_zero_keeps_the_utility_and_still_writes_the_packet(self):
+        plain = self.step({}, 9, weight=0.0, score=None)[self.KEY]
+        items = self.step({}, 9, weight=0.0, score=4.0)
+        items = self.step(items, 10, weight=0.0, score=6.0)
+        card = dict(items[self.KEY])
+        self.assertEqual(card.pop("importance"), _packet(6.0))
+        self.assertEqual(
+            {field: card[field] for field in ("utility", "utility_basis", "score_at_first_seen", "admitted_at")},
+            {field: plain[field] for field in ("utility", "utility_basis", "score_at_first_seen", "admitted_at")},
+        )
+
+    def test_yesterdays_card_is_promoted_only_inside_its_24_hours(self):
+        yesterday = "2026-10-26"
+        prior = {
+            key: {"story_key": key, "url": f"https://b.com/{key}", "admitted_at": admitted, "utility": 1.0, "score_at_first_seen": 1.0, "utility_basis": "judge"}
+            for key, admitted in (("live", f"{yesterday}T13:00:00+00:00"), ("expired", f"{yesterday}T11:00:00+00:00"))
+        }
+        self.step({}, 12, weight=0.5, score=2.0, prior=[prior])
+        self.assertEqual(prior["live"]["utility"], 2.0)
+        self.assertEqual(prior["live"]["importance"]["score"], 2.0)
+        self.assertEqual(prior["expired"]["utility"], 1.0)
+        self.assertNotIn("importance", prior["expired"])
+
+
+class BriefImportanceRunTest(unittest.TestCase):
+    """record_run with the real index over a fixture root."""
+
+    LAUNCH = "https://openai.com/index/gpt-6-2"
+    YESTERDAY = "2026-10-26"
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = Path(self._tmp.name)
+        self.pool = self.root / "pool"
+        published = f"{DAY}T08:00:00+00:00"
+        _write(
+            self.root / "data" / "raw" / DAY / "items.json",
+            {
+                "items": [
+                    {"url": self.LAUNCH, "title": "Introducing GPT-6.2 Astra and Sol", "source": "openai_blog", "published": published},
+                    {
+                        "url": "https://news.google.com/rss/articles/abc",
+                        "title": "OpenAI ships GPT-6.2 Astra with a faster tier",
+                        "source": "search_agent_engineering_news",
+                        "publisher_domain": "theverge.com",
+                        "published": published,
+                    },
+                    {
+                        "url": "https://simonwillison.net/2026/gpt-6-2",
+                        "title": "Notes on GPT-6.2 Astra after a day of use",
+                        "source": "simon_willison",
+                        "published": published,
+                    },
+                ]
+            },
+        )
+        _write(
+            self.pool / f"{DAY}.json",
+            {
+                "date": DAY,
+                "items": {
+                    self.LAUNCH: _row(self.LAUNCH, source="openai_blog", role="first_party", title="Introducing GPT-6.2 Astra and Sol")
+                },
+            },
+        )
+
+    def run_record(self, name: str, *, weight: float = 0.1, enabled: bool = True, run_at: str = RUN_AT) -> tuple[dict, Path]:
+        brief = self.root / name
+        if not (brief / f"{self.YESTERDAY}.json").exists():
+            _write(
+                brief / f"{self.YESTERDAY}.json",
+                {
+                    "date": self.YESTERDAY,
+                    "items": {
+                        key: {
+                            "story_key": key,
+                            "url": "https://simonwillison.net/2026/gpt-6-2" if key == "live" else "https://example.com/old",
+                            "title": "Notes on GPT-6.2 Astra after a day of use",
+                            "source": "simon_willison",
+                            "admitted_at": admitted,
+                            "utility": 1.0,
+                            "score_at_first_seen": 1.0,
+                            "utility_basis": "judge",
+                        }
+                        for key, admitted in (
+                            ("live", f"{self.YESTERDAY}T13:00:00+00:00"),
+                            ("expired", f"{self.YESTERDAY}T11:00:00+00:00"),
+                        )
+                    },
+                },
+            )
+        production = bl.load_config()
+        config = self.root / f"{name}.yaml"
+        _write(
+            config,
+            {
+                **production,
+                "weights": {**production["weights"], "importance": weight},
+                "importance": {"enabled": enabled},
+            },
+        )
+        diag = bl.record_run(
+            None, None, run_at=run_at, brief_dir=brief, pool_dir=self.pool, config_path=config, importance_root=self.root
+        )
+        return diag, brief
+
+    def items(self, brief: Path, day: str = DAY) -> dict:
+        return json.loads((brief / f"{day}.json").read_text(encoding="utf-8"))["items"]
+
+    def test_a_run_scores_the_event_and_raises_yesterdays_live_card_in_its_own_file(self):
+        diag, brief = self.run_record("brief")
+        card = self.items(brief)[f"story:{self.LAUNCH}"]
+        self.assertEqual(card["importance"]["publishers"], 3)
+        self.assertEqual(card["importance"]["reasons"], ["first-party launch", "3 publishers"])
+        self.assertEqual(card["importance"]["score"], 5.0)
+        self.assertEqual(card["utility"], round(card["score_at_first_seen"] + 0.5, 4))
+        yesterday = self.items(brief, self.YESTERDAY)
+        self.assertEqual((yesterday["live"]["utility"], yesterday["live"]["utility_basis"]), (1.2, "judge+importance:0.2"))
+        self.assertEqual(yesterday["expired"], {**yesterday["expired"], "utility": 1.0, "utility_basis": "judge"})
+        self.assertNotIn("importance", yesterday["expired"])
+        self.assertEqual((diag["importance"]["status"], diag["importance"]["cards"], diag["importance"]["raised"]), ("ok", 2, 2))
+
+        before = {path.name: path.read_bytes() for path in brief.iterdir()}
+        again, _ = self.run_record("brief")
+        self.assertFalse(again["written"])
+        self.assertEqual({path.name: path.read_bytes() for path in brief.iterdir()}, before)
+
+    def test_weight_zero_writes_the_packet_and_the_same_utilities_as_no_importance(self):
+        _, with_term = self.run_record("with", weight=0.0)
+        _, without = self.run_record("without", weight=0.0, enabled=False)
+        self.assertEqual(self.items(with_term)[f"story:{self.LAUNCH}"]["importance"]["score"], 5.0)
+        for day in (DAY, self.YESTERDAY):
+            scored = self.items(with_term, day)
+            for card in scored.values():
+                card.pop("importance", None)
+            self.assertEqual(scored, self.items(without, day))
+
+    def test_a_failed_index_leaves_the_ledger_as_it_is_without_importance(self):
+        _, without = self.run_record("without", enabled=False)
+        failures = {
+            "no-index": patch.object(bl.deck_importance, "brief_index", side_effect=RuntimeError("index down")),
+            "half-index": patch.object(
+                bl.deck_importance.ImportanceIndex, "_form_events", side_effect=RuntimeError("index down")
+            ),
+        }
+        for name, failure in failures.items():
+            with failure:
+                diag, broken = self.run_record(name)
+            self.assertEqual(diag["importance"]["status"], "error")
+            self.assertIn("index down", diag["importance"]["error"])
+            self.assertTrue(diag["written"])
+            for day in (DAY, self.YESTERDAY):
+                self.assertEqual((broken / f"{day}.json").read_bytes(), (without / f"{day}.json").read_bytes())
+
+    def test_a_card_whose_packet_fails_keeps_the_runs_admissions(self):
+        with patch.object(bl.deck_importance, "brief_packet", side_effect=RuntimeError("odd card")):
+            diag, brief = self.run_record("odd")
+        card = self.items(brief)[f"story:{self.LAUNCH}"]
+        self.assertNotIn("importance", card)
+        self.assertEqual(card["utility"], card["score_at_first_seen"])
+        self.assertEqual((diag["importance"]["status"], diag["importance"]["card_errors"]), ("ok", 2))
+
+    def test_a_rebuild_of_one_day_leaves_yesterdays_file_alone(self):
+        _, brief = self.run_record("rebuilt", enabled=False)
+        before = (brief / f"{self.YESTERDAY}.json").read_bytes()
+        config = self.root / "rebuilt.yaml"
+        _write(config, {**bl.load_config(), "importance": {"enabled": True}})
+        bl.record_run(
+            None, None, run_at=RUN_AT, brief_dir=brief, pool_dir=self.pool, config_path=config,
+            importance_root=self.root, rebuild=True,
+        )
+        self.assertEqual(self.items(brief)[f"story:{self.LAUNCH}"]["importance"]["publishers"], 3)
+        self.assertEqual((brief / f"{self.YESTERDAY}.json").read_bytes(), before)
+
+    def test_production_ships_the_term_switched_on_at_weight_zero(self):
+        config = bl.load_config()
+        self.assertEqual(config["weights"]["importance"], 0)
+        self.assertIs(config["importance"]["enabled"], True)
 
 
 class BriefLedgerEditTest(unittest.TestCase):

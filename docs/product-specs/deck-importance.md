@@ -1,7 +1,8 @@
 # Deck importance packet
 
 Status: wired into all five desk bundle builders and their `SKILL.md` files
-(2026-12-03).
+(2026-12-03). The served Brief stores the packet on every card and ranks by it
+at weight 0 (2026-12-05, see [The served Brief](#the-served-brief)).
 
 ## Problem
 
@@ -103,6 +104,45 @@ floor (`deck_bundle.floor_hn`, the recap builders' rule: under 10 points, only
 for stories at least 12 hours old, no stored read keeps the story) after
 joining HN reads. Those decks have no entry in `config/decks.yaml`, so they
 read the defaults. The drops are in `deck_filters.hn_floor.dropped`.
+
+## The served Brief
+
+The Brief ledger (`pipeline/brief_ledger.py`) reads the same index on every
+feed run, through two functions:
+
+- `brief_index(run_at)` groups the `brief.window_days` (3) before the run into
+  events. It never attaches recap days: the Brief is upstream of the recaps,
+  and the recaps are the label the Brief's ranking is measured against.
+  `brief` is its own key in `config/importance.yaml`, not a `decks` entry,
+  because it is not a desk and has no must-consider list.
+- `brief_packet(index, card)` is the packet a card stores as `importance`:
+  the fields above without `recap_days`.
+
+The ledger applies it promote-only (`docs/product-specs/live-feed.md`,
+"Importance, the one part that moves"). `as_of` on `ImportanceIndex.build`
+rebuilds the index a past run would have had: raw items collected, runs
+finished and pool rows first seen by that time, and Hacker News reads checked
+by then. `hn_latest` keeps the store's current reads. The offline replay uses
+both (`docs/how-to/feed-replay.md`).
+
+Measured on 2026-12-05 over the 15 replayed ledgers (862 Brief cards, packet
+as of each card's last served run):
+
+- 712 cards (83%) score 0. 124 (14%) score 1, 115 of them from the flat
+  first-party tier. 26 (3%) score 2 or more.
+- 32 cards (3.7%) sit in an event with two or more publishers, 0 to 7 a day.
+- 19 of those are `search_cn_open_weight_labs` results, where a DeepSeek
+  story reached 10 to 27 publisher domains.
+- The `model|version` join merges different stories about one model once it
+  has launched: four unrelated DeepSeek V4.1 headlines became one event with 4
+  publishers, three posts by one X author and a search result became a Gemini 4
+  Neon event with 2, and a Show HN side project that names Qwen4 took the
+  Qwen 4 launch's 4 publishers.
+
+So in the Brief the term is today mostly a first-party bonus plus Hacker News
+points, and the publisher tier is right for a real launch (Qwen 4: lab post,
+vLLM day-0 post, the Hugging Face release) and wrong for follow-up chatter
+about a launched model. The weight stays 0 until owner grades say otherwise.
 
 ## Known limits
 

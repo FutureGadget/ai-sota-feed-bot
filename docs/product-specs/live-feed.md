@@ -252,9 +252,34 @@ one card per story when it first passes:
 
 Admission uses the deck selector's utility (judge score, platform relevance,
 coverage, source tune, in-edition) plus freshness evaluated at admission and a
-major-release must-cover bonus. Once admitted, a story keeps its card and
-position for the window; later builds update coverage and `last_seen`, never
-remove it. A story gets one card: it is not admitted again while a retained
+major-release must-cover bonus. That sum is frozen on the card as
+`score_at_first_seen`. Once admitted, a story keeps its card for the window;
+later builds update coverage and `last_seen`, never remove it and never move
+it down.
+
+**Importance, the one part that moves.** Every ledger run rebuilds the
+importance packet of each served card's event (`pipeline/deck_importance.py`
+`brief_index`: distinct publishers, first-party source, launch, Hacker News
+points; recap days never count, see
+[deck-importance.md](deck-importance.md#the-served-brief)) and stores it on
+the card as `importance`. For a card still inside its 24 hours:
+
+```text
+utility = max(utility, score_at_first_seen + weights.importance * importance.score)
+```
+
+The feed orders by `utility`, so a card can move up between refreshes as its
+event gains publishers or points, and never down. A card admitted late
+yesterday is promoted in yesterday's file. Admission order and the quotas read
+the frozen sum, so the term changes no admission. `utility_basis` gains
+`+importance:<part>` when the term raised a card. `weights.importance` is 0 in
+`config/brief.yaml`: the packet is written and the order is unchanged until
+owner grades choose a weight (phase 5 of
+`docs/exec-plans/active/2026-12-05-feed-value-score.md`). If the index cannot
+be built, the run admits and orders as it would without it and logs
+`brief_importance status=error`.
+
+A story gets one card: it is not admitted again while a retained
 ledger holds it or its article URL, and it cannot be admitted more than 48
 hours after the judged pool first saw it
 (`admission.max_hours_since_first_sighting`). The 48 hours let a story a flood

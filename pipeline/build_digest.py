@@ -913,6 +913,17 @@ def run():
             f"rejected_quota={ledger_diag.get('rejected_quota', {})} "
             f"reason={ledger_diag.get('reason', 'ok')}"
         )
+        importance_diag = ledger_diag.get("importance") or {}
+        print(
+            "brief_importance "
+            f"status={importance_diag.get('status', 'skipped')} "
+            f"seconds={importance_diag.get('seconds', 0)} "
+            f"events={importance_diag.get('events', 0)} "
+            f"cards={importance_diag.get('cards', 0)} "
+            f"raised={importance_diag.get('raised', 0)} "
+            f"card_errors={importance_diag.get('card_errors', 0)} "
+            f"error={json.dumps(importance_diag.get('error', ''))}"
+        )
         if summarizer is not None:
             summaries.finish_build(summarizer, run_at_iso, judged_pool_candidates, ranked_items)
         if telemetry is not None:

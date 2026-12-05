@@ -168,6 +168,61 @@ class RecapDaysTest(unittest.TestCase):
         self.assertEqual(index.of(PRESS, "weekly").recap_days, 1)
 
 
+class BriefIndexTest(unittest.TestCase):
+    """The index a Brief ledger run reads, and the same index rebuilt for a past run."""
+
+    NOON = datetime(2026, 11, 17, 12, 0, tzinfo=timezone.utc)
+
+    def fixture(self) -> Fixture:
+        fx = Fixture(self)
+        hn = hn_post("https://news.ycombinator.com/item?id=111", "OpenAI GPT-6.2 Astra is out", 111)
+        fx.raw(
+            [
+                {**LAUNCH, "collected_at": "2026-11-17T09:05:00+00:00"},
+                {**hn, "collected_at": "2026-11-17T09:30:00+00:00"},
+                {**PRESS, "collected_at": "2026-11-17T10:05:00+00:00"},
+                {**BLOG, "collected_at": "2026-11-17T13:05:00+00:00"},
+            ]
+        )
+        fx.write(
+            "data/processed/hn_signal.json",
+            {"version": 1, "items": {"111": {"url": hn["url"], "points": 240, "checked_at": "2026-11-18T08:00:00+00:00"}}},
+        )
+        fx.daily_recap(DAY, [LAUNCH["url"]])
+        return fx
+
+    def test_the_brief_packet_never_counts_a_recap(self):
+        fx = self.fixture()
+        index = di.brief_index(END, root=fx.root)
+        packet = di.brief_packet(index, LAUNCH)
+        self.assertEqual(
+            set(packet), {"score", "publishers", "first_party", "launch", "hn_points", "event_id", "reasons"}
+        )
+        self.assertEqual(packet["score"], di.ImportanceIndex.build(START, END, root=fx.root).of(LAUNCH, "daily").score)
+        self.assertNotIn("in 1 daily recap", packet["reasons"])
+        self.assertIs(di.load_config()["brief"]["recap_days"], False)
+
+    def test_as_of_counts_only_what_had_been_collected_by_then(self):
+        fx = self.fixture()
+        at_noon = di.brief_packet(di.brief_index(self.NOON, root=fx.root, as_of=self.NOON), LAUNCH)
+        end_of_day = di.brief_packet(di.brief_index(END, root=fx.root), LAUNCH)
+        self.assertEqual((at_noon["publishers"], end_of_day["publishers"]), (3, 4))
+
+    def test_as_of_drops_a_hacker_news_read_taken_later_unless_asked_to_keep_it(self):
+        fx = self.fixture()
+        honest = di.brief_packet(di.brief_index(self.NOON, root=fx.root, as_of=self.NOON), LAUNCH)
+        hindsight = di.brief_packet(di.brief_index(self.NOON, root=fx.root, as_of=self.NOON, hn_latest=True), LAUNCH)
+        self.assertEqual((honest["hn_points"], hindsight["hn_points"]), (None, 240))
+        self.assertGreater(hindsight["score"], honest["score"])
+
+    def test_the_window_reaches_back_the_configured_days(self):
+        fx = self.fixture()
+        cfg = {**di.load_config(), "brief": {"recap_days": False, "window_days": 0.25}}
+        late = datetime(2026, 11, 17, 18, 0, tzinfo=timezone.utc)
+        self.assertEqual(di.brief_packet(di.brief_index(late, root=fx.root, cfg=cfg), BLOG)["publishers"], 1)
+        self.assertEqual(di.brief_packet(di.brief_index(late, root=fx.root), BLOG)["publishers"], 4)
+
+
 class RankAndMustConsiderTest(unittest.TestCase):
     def bundle(self):
         fx = Fixture(self)

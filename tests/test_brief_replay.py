@@ -120,6 +120,73 @@ class ReplayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             br.replay_ledgers(br.variant_config({}), bl.BRIEF_DIR, pool_dir=self.pool)
 
+    def test_each_run_leaves_the_ledgers_as_a_reader_saw_them(self):
+        write_pool(self.pool, "2026-11-26", [row("https://a/yesterday", hour=23, day="2026-11-26")])
+        write_pool(self.pool, DAY, [row("https://a/early", hour=1), row("https://b/late", hour=9, source="lobsters")])
+        shots = self.tmp / "shots"
+        br.replay_ledgers(
+            br.variant_config({}), self.tmp / "ledger", pool_dir=self.pool, processed_dir=self.empty,
+            raw_dir=self.empty, snapshot_dir=shots,
+        )
+        snapshots = br.load_snapshots(shots)
+        self.assertEqual([at.isoformat() for at, _ in snapshots][1:], [f"{DAY}T01:10:00+00:00", f"{DAY}T09:10:00+00:00"])
+
+        def at(hour: int, minute: int = 0) -> datetime:
+            return datetime(2026, 11, 27, hour, minute, tzinfo=timezone.utc)
+
+        self.assertEqual(list(self.items(br.snapshot_at(snapshots, at(5)))), ["story:https://a/early"])
+        self.assertEqual(len(self.items(br.snapshot_at(snapshots, at(9, 10)))), 2)
+        self.assertEqual(list(self.items(br.snapshot_at(snapshots, at(5)), "2026-11-26")), ["story:https://a/yesterday"])
+        self.assertIsNone(br.snapshot_at(snapshots, datetime(2026, 11, 26, 12, 0, tzinfo=timezone.utc)))
+
+    def test_importance_is_scored_as_of_each_run_and_the_promotion_shows_in_the_order_from_then_on(self):
+        steady, rising = "https://a/steady", "https://b/rising"
+        write_pool(self.pool, "2026-11-26", [row("https://a/yesterday", hour=2, day="2026-11-26")])
+        write_pool(
+            self.pool,
+            DAY,
+            [
+                row(steady, hour=1, score=0.9, source="lobsters"),
+                row(rising, hour=1, score=0.5),
+                row("https://c/next-run", hour=9, score=0.4, source="simon_willison"),
+            ],
+        )
+        # Two more publishers pick the rising story up at 08:00.
+        (self.tmp / "data" / "raw" / DAY).mkdir(parents=True)
+        (self.tmp / "data" / "raw" / DAY / "items.json").write_text(
+            json.dumps(
+                {
+                    "items": [
+                        {"url": url, "title": f"Headline {rising}", "source": source, "published": f"{DAY}T00:30:00+00:00", "collected_at": f"{DAY}T{hour:02d}:00:00+00:00"}
+                        for url, source, hour in (
+                            (rising, "hackernews_ai", 1),
+                            ("https://x.example/rising", "simon_willison", 8),
+                            ("https://y.example/rising", "latent_space", 8),
+                        )
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+        shots, out = self.tmp / "shots", self.tmp / "ledger"
+        br.replay_ledgers(
+            br.variant_config({"weights": {"importance": 1.0}}), out, pool_dir=self.pool, processed_dir=self.empty,
+            raw_dir=self.empty, importance_root=self.tmp, snapshot_dir=shots,
+        )
+        card = self.items(out)[f"story:{rising}"]
+        self.assertEqual((card["importance"]["publishers"], card["utility"]), (3, round(card["score_at_first_seen"] + 2.0, 4)))
+
+        snapshots = br.load_snapshots(shots)
+        five, noon = (datetime(2026, 11, 27, hour, 0, tzinfo=timezone.utc) for hour in (5, 12))
+        seen_at_five, seen_at_noon, finished_at_five = br.served_orders(
+            [(five, br.snapshot_at(snapshots, five)), (noon, br.snapshot_at(snapshots, noon)), (five, out)]
+        )
+        self.assertEqual([c["url"] for c in seen_at_five][:2], [steady, rising])
+        self.assertEqual([c["url"] for c in seen_at_noon][:2], [rising, steady])
+        # The finished ledger already holds the 09:10 promotion, so it cannot
+        # say what a reader saw at 05:00.
+        self.assertEqual([c["url"] for c in finished_at_five][:2], [rising, steady])
+
 
 class ServedOrderTest(unittest.TestCase):
     """The order comes from api/feed.js, so these run the real handler through Node."""
