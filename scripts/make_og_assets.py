@@ -52,11 +52,8 @@ WEB = ROOT / "web"
 
 BRAND = "LLM Digest"
 # The feed masthead (web/index.html .feed-hero).
-TITLE = "The daily paper for AI engineers."
-TAGLINE = (
-    "One shared ranking. Scan what changed, save what matters, "
-    "and stop when the finish line appears."
-)
+TITLE = "What changed in your agent stack."
+TAGLINE = "Models, prices and breaking releases, in one shared ranking."
 AUDIENCE = "For platform and agent engineers"
 URL = "llm-digest.com"
 

@@ -1,15 +1,17 @@
 # Email digest (subscribe → daily brief → weekly recap)
 
-A subscribe-by-email channel that pushes the **finishable daily brief** and the
+A subscribe-by-email channel that pushes the **daily brief** and the
 **weekly recap** straight to an AI platform engineer's inbox — the channel where
 this persona actually does morning triage. Website-only discovery does not serve
-the "read this every morning, 10 minutes a day" job; email is the supported
+the "what changed in my agent stack this morning" job; email is the supported
 **retention loop** on top of an already-strong engine.
 
 This serves all three positioning pillars at once:
 
-- **Finishable** — a bounded, ranked brief with a hard "you're caught up" end
-  marker, in the inbox, vs. an infinite feed you must remember to visit.
+- **Stack changes** - the day's model, tooling and research changes as a
+  bounded, ranked brief in the inbox, vs. a feed you must remember to visit.
+  (This pillar was "finishable" until 2026-12-06; that wording is retired from
+  reader-facing copy. The end marker stays.)
 - **Transparent / anti-hype** — the same deterministic ranking, 🫧 hype flags,
   source reliability, and Reader-boosted badges carried into the email; no
   per-recipient personalization (see "What we deliberately do NOT do").
@@ -45,7 +47,7 @@ routine (intro, highlights, themed categories); the email renderer in
 `publish/publish_email.py` mirrors the page's intro → "In 30 seconds" highlights
 → themed categories.
 
-1. **Subject** that sells finishable:
+1. **Subject**:
    `Your AI brief — {N} picks · ~{mins} min · {top headline}`.
 2. **Editorial lead** - an **"In 30 seconds"** TL;DR built from `highlights`
    (the same lead the `/daily` page shows), or the recap's `intro` paragraphs
@@ -56,7 +58,7 @@ routine (intro, highlights, themed categories); the email renderer in
 4. **Continuing threads** (1–3): storylines that **moved since the last send**
    (see "Change detection") — each shows the narrative `whats_new` line and a
    `/storyline/<slug>` link. Change-driven, so it never repeats a quiet thread.
-5. **Hard end marker**: `✓ You're caught up` reinforces *finishable*.
+5. **End marker**: `✓ You're caught up` closes the email.
 6. **Footer** — read on the web (`/daily/<date>`), full feed, this week's
    recap, manage-subscription (provider).
 
