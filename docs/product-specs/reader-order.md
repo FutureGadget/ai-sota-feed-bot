@@ -69,6 +69,7 @@ A ranked card that outscored the last seated card carries `reader_held`, which s
 - `account`: an earlier post from the same X account took the seat.
 - `changed_limit`: a `changed` story past the three changed seats. That limit is hard.
 - `new_limit`: a core `new` story past the four new seats, not clearly better than the last story in. That limit is soft.
+- `paper_limit`: a paper past the three seats papers can hold (`paper_seats`). The owner set this limit for the top of the Brief on 2026-11-10 after papers crowded it, and it carries over: on the evening of 2026-12-05 the twelve would otherwise have held six arXiv papers. A held paper follows the seated cards by score, so when nothing else is eligible it still shows.
 - `judge`: its judge score is under the floor.
 
 With all twelve seats full, any of the four can apply.
@@ -106,7 +107,7 @@ The home page shows no tags or reasons on its cards. It folds by position: the f
 On a Brief card:
 
 - `reader_seat`: `changed`, `new`, `proven` or `fill` for the composed twelve, `ranked` for a labelled card after them, `unlabelled` for a card without labels.
-- `reader_held`: `account`, `changed_limit`, `new_limit` or `judge`, as above.
+- `reader_held`: `account`, `changed_limit`, `new_limit`, `paper_limit` or `judge`, as above.
 - `reader` and `reader_score` when labelled.
 
 A Brief card has no `beyond_cap`, `cap_reason` or `reader_adjustment`. On the Brief response, `reader_labelled` counts the window's labelled cards (all of them, not only the returned page), and `reader_tuning` is null. `reader_tuning` is null on every ledger-served view.

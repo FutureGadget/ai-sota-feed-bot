@@ -217,3 +217,18 @@ test('a labelled card under the seat floor takes no seat, and unlabelled stories
   const allLabelled = readerOrder([weak, strong], { size: 2 });
   assert.deepEqual(allLabelled.map((r) => r.card.id), ['strong', 'weak'], 'with nothing else to show, the weak card still follows');
 });
+
+test('papers hold at most three seats, and a held paper follows the seated cards', () => {
+  const paper = (id, score) => card(id, ['new', 'core', score], { type: 'paper', source: 'arxiv_cs_ai' });
+  const launch = (id, score) => card(id, ['new', 'core', score], { source: 'hackernews_ai' });
+  const cards = [paper('a', 0.9), paper('b', 0.8), paper('c', 0.7), paper('d', 0.6), launch('x', 0.3), launch('y', 0.25)];
+  const order = readerOrder(cards, { size: 5 });
+  const top = order.slice(0, 5).map((r) => r.card.id);
+  assert.deepEqual(top.filter((id) => 'abcd'.includes(id)).sort(), ['a', 'b', 'c'], 'three papers are seated');
+  assert.ok(top.includes('x') && top.includes('y'), 'the launches take the seats the fourth paper would have had');
+  const fourth = order.find((r) => r.card.id === 'd');
+  assert.equal(fourth.seat, 'ranked');
+  assert.equal(fourth.held, 'paper_limit');
+  const onlyPapers = readerOrder([paper('a', 0.9), paper('b', 0.8), paper('c', 0.7), paper('d', 0.6)], { size: 4 });
+  assert.deepEqual(onlyPapers.map((r) => r.card.id).sort(), ['a', 'b', 'c', 'd'], 'with nothing else to show, the fourth paper still follows');
+});
