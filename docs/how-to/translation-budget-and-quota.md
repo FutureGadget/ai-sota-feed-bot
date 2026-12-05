@@ -13,7 +13,7 @@ calls the Anthropic API (`request_json` is its one call site):
 | Caller | Surface in `config/translation.json` | Job |
 |---|---|---|
 | Live `/ko/` feed cards (`pipeline/build_localized_feed.py`, every feed run) | `feed` | one per card |
-| Static pages (`scripts/translate.py`, daily workflow and local script) | `static` | one per page |
+| Static pages (`scripts/translate.py`, daily workflow and local script) | `static` | one per page, holding only the fields whose English changed |
 | English card summaries (`pipeline/summaries.py`, run by `build_digest.py` on every feed run; Claude Haiku) | `summary` | one per new card |
 
 The summaries use the same client, credentials, prompt caching, price table and
@@ -42,11 +42,25 @@ After each call the translator records the real cost from the response usage. A
 retry after an unparseable reply is a second call and is recorded again. A reply
 cut off at its output limit (`stop_reason: max_tokens`) is not retried, because
 the same request stops at the same place; the error reads `reply hit the
-N-token output limit`. A job whose fields total more than
-`translator.MAX_PART_CHARS` (16,000 source characters) is sent in parts of at
-most that size, so a long static page never needs a reply longer than the
-16,000-token limit. Each part is one call in the history, under the page's key.
-The ledger is a record, not a cap: there is no monthly cap in this repository.
+N-token output limit`.
+
+Parts are sized from the reply they expect, not only from the input:
+
+- The translator expects 1 output token per English source character
+  (`translator.OUTPUT_TOKENS_PER_CHAR`), for every target language. Visible
+  Korean replies measured 0.33 to 0.66, but on 2026-12-04 a 15,626-character
+  part of `topic/agent-evaluation` still hit a 15,626-token limit: Sonnet 5.5
+  thinks by default, and thinking counts against `max_tokens`.
+- A request's output limit is twice its expected reply
+  (`translator.OUTPUT_HEADROOM`), within 4,096 and the SDK's non-streaming
+  16,000 tokens.
+- So a part carries at most `translator.MAX_PART_CHARS` (8,000) source
+  characters. A field is never split. A field longer than that can never fit,
+  so its page fails before any call with `field N has M characters; its reply
+  cannot fit`. The largest field in the repository today is 2,442 characters.
+
+Each part is one call in the history, under the page's key. The ledger is a
+record, not a cap: there is no monthly cap in this repository.
 
 ## 2. What limits spend: the Anthropic API key
 
@@ -65,12 +79,94 @@ spend limit, a credit balance, or a quota):
   spend (`STATIC_I18N_RECOVERY_BLOCKED=1`) or has no credentials
   (`summary_skipped reason=not_configured`).
 - **Static pages.** The run stops cleanly with exit code 0 at the first limit
-  refusal. Each finished page is already written and committed (section 5).
+  refusal, and does not start the remaining languages. Each finished page is
+  already written and committed (section 5).
 
 Any other failure (an unparseable reply after the retry, a reply cut off at the
 output limit, another API error) fails that card or page only, without
-discarding finished work; the static run exits 1 after the loop. A page fails
+discarding finished work. The static run goes on to the next page and the next
+language, and exits 1 at the end. An unexpected error in one language
+(`translate_static_locale_failed`) also lets the next language run. A page fails
 whole when any of its parts fails.
+
+## 2a. Static pages reuse what is already translated
+
+English is the source of truth, and a page artifact is stale as soon as any of
+its English changes. The unit of translation is the field, not the page:
+
+- Every artifact written since 2026-12-05 holds `translated_from`:
+  `{"version": 1, "fields": {"entries[3].html": "<hash>", ...}}`. Each key is the
+  address of a translated field; each value is the first 16 hex characters of
+  the SHA-256 of the exact English it was translated from. The translated text
+  stays where the renderer reads it. Schema: `docs/generated/db-schema.md`.
+- For a stale page, `scripts/translate.py` reads the old artifact's value at each
+  recorded address and keys it by hash. A current field whose English hash is
+  there reuses that translation; every other field is sent. Lookup is by hash,
+  never by address, because a new topic entry shifts every later index.
+- A page with no new English (a reorder, a deletion, a change to a field that
+  is not translated such as `evidence`) is rewritten with its new `source_hash`
+  and no call. The ledger does not change.
+- An artifact without `translated_from`, or with another `version`, is
+  translated whole once.
+
+**Force a full re-translation.** After a style guide (`config/translation/<locale>.md`)
+or glossary (`config/glossary.yaml`) change that should reach pages already
+translated, raise `surfaces.static.field_version` in `config/translation.json`.
+Every page is then translated whole once, at the catch-up cost below. The
+version is global: raising it re-translates every language.
+
+The run logs one line per page and one per language, then a total:
+
+```text
+translate_static_page locale=ko surface=topic id=agent-memory status=stale fields=283 reused=281 sent=2 result=written
+translate_static_locale_done locale=ko candidates=12 translated=12 failed=0 skipped=0 not_tried=0 fields_reused=2210 fields_sent=31 stopped=none usd_spent=…
+translate_static_run_done locales=ko,ru,zh-tw candidates=… fields_reused=… fields_sent=… stopped=none
+```
+
+`--dry-run` prints the same reuse plan per page (`reused`, `sent`,
+`sent_chars`) without calling the API.
+
+## 2b. The scheduled run: every language, bounded in time
+
+`i18n-translate.yml` runs daily at 23:30 UTC. It translates every non-English
+language in `config/locales.json` (today `ko`, `ru`, `zh-tw`), one after
+another, under the `feed-pipeline` concurrency group. A manual dispatch can name
+one language with `locale`; blank means all.
+
+| Setting | Scheduled value | Why |
+|---|---|---|
+| `--limit` | 400 pages per language | High enough that the time budget, not the count, bounds a catch-up run, and that a day of new stories (about 140) fits. |
+| `--max-minutes` | 30 per language | Starts no new page after 30 minutes, so the run holds the shared `feed-pipeline` group for at most about 1 hour 45 minutes (3 languages, plus the page in progress) on a catch-up day. |
+| `--days` | 2 | Applies to stories (about 10,000 pages) and the dated playbook, so the backlog of old stories is never translated. Storylines, foundations and topics are durable pages and ignore it. |
+
+The exporter orders candidates by surface (playbook, storyline, foundations,
+topic, story), stale before missing. A new language catches up without a manual
+dispatch. With the 2026-12-05 data and the throughput measured on 2026-12-04
+(about 290 source characters per second on topics, about 3 seconds per
+storyline):
+
+- Durable pages for one new language: 241 storylines (121,000 characters, about
+  12 minutes), 27 foundations (159,000 characters, about 9 minutes) and 25
+  topics (910,000 characters, about 52 minutes). About 75 minutes in all.
+- At 30 minutes a run, that is 3 scheduled runs. Stories start once the
+  durable pages are done.
+
+Estimated cost (an estimate, not a measurement). The 2026-12-04 run spent
+$2.12 on 300,000 source characters, about $7 per million characters; a whole
+50,000-character topic is about $0.40.
+
+- One-time catch-up: about $8.40 for each new language (1,195,000 characters),
+  and about $6.90 for Korean (975,000 characters: 24 topics, 191 storylines, 5
+  foundations, translated whole once because no artifact has `translated_from`
+  yet). About $24 in all.
+- Steady state per language per day: about 10 topic edits of one entry each
+  (650 characters on average, so 6,500 characters), about 10 storyline changes
+  (5,000), and about 140 new stories (550 characters each, 77,000). About
+  90,000 characters, or $0.65; about $2 a day for three languages. New stories
+  are about 85% of it. Pages whose only change is untranslated metadata cost
+  nothing.
+- Assumptions: the per-character price of Korean holds for Russian and
+  Chinese; topic edits stay one entry; story volume stays near 140 a day.
 
 ## 3. Credentials: workload identity, no API key
 
@@ -135,8 +231,11 @@ never discard completed work on a partial failure.
 `scripts/persist_static_i18n.py` owns the static workflow's persistence path:
 
 1. Recover unacknowledged attempts before allowing another translation call.
-2. Refresh main while the checkout is clean, then save the run identity and base
-   commit in `$RUNNER_TEMP/static-i18n/checkpoint.json`.
+2. Refresh main while the checkout is clean, then save the run identity, base
+   commit and the run's languages in `$RUNNER_TEMP/static-i18n/checkpoint.json`.
+   One checkpoint (version 2, `locales`) covers every language of the run, so a
+   language that fails is still checkpointed and published with the others.
+   Version 1 checkpoints (one `locale`) still recover.
 3. After translation, checkpoint the changed translation JSON and the before and
    after versions of `translation_spend.json`. Save this as an Actions artifact
    named `static-i18n-<run-id>-<attempt>`, retained for 90 days, before
@@ -147,7 +246,7 @@ never discard completed work on a partial failure.
    rejected push only when main advanced. No retry calls the translator.
 5. Commit the outputs, the ledger, and a receipt together. The receipt is
    `static_runs["actions-<run-id>-<attempt>"]` in `data/i18n/static_runs.json`.
-   It stores the checkpoint SHA-256, locale, timestamp, usage period and
+   It stores the checkpoint SHA-256, languages, timestamp, usage period and
    dollars, and any acknowledged lost outputs (paths and source hashes, plus
    fingerprints of the translated fields in `lost_payloads`). Replaying the same
    checkpoint is a no-op. Reusing an identity for different content fails.
@@ -223,6 +322,11 @@ dollars.
   without `translator.make_client()`.
 - **`ValueError: no price for model`.** Add the model to `translator.PRICES`.
 - **Static pages stay untranslated.** Candidates must be missing or stale
-  (`pipeline/export_i18n_candidates.py`), inside `--days`, and under `--limit`.
-  Daily and weekly recaps are written by the recap routines and are skipped unless
-  you pass `--surface daily` or `weekly`.
+  (`pipeline/export_i18n_candidates.py`), inside `--days` (stories and recaps
+  only), under `--limit`, and reached before `--max-minutes` runs out
+  (`stopped=time_budget` in `translate_static_locale_done`). Daily and weekly
+  recaps are written by the recap routines and are skipped unless you pass
+  `--surface daily` or `weekly`.
+- **A page keeps sending every field.** Its artifact has no `translated_from`,
+  or one with another `version`. After one whole translation, later runs send
+  only changed fields.
