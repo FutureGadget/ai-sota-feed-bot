@@ -58,7 +58,7 @@
     (visitDays >= INSTALL_CARD_MIN_DAYS || hasSaves || hasWatch) &&
     !(dismissedAt > 0 && now - dismissedAt < INSTALL_CARD_QUIET_MS);
 
-  const installCapture = (event, props) => {
+  const capture = (event, props) => {
     try {
       globalThis.aiFeedPostHog?.capture?.(event, props);
     } catch {}
@@ -155,7 +155,7 @@
   // close its own dialog without losing the tap or hiding a load failure.
   const startInstall = (surface, beforeInstall) => {
     const state = installState;
-    installCapture("install_cta_clicked", { surface, state });
+    capture("install_cta_clicked", { surface, state });
     if (state === "prompt" && installPrompt) {
       const event = installPrompt;
       // prompt() has to run inside the tap, and the event works once.
@@ -171,7 +171,7 @@
       return Promise.all([asked, event.userChoice]).then(
         ([, choice]) => {
           const outcome = choice?.outcome || "unknown";
-          installCapture("install_prompt_result", { surface, outcome });
+          capture("install_prompt_result", { surface, outcome });
           if (surface === "card" && outcome === "dismissed") globalThis.aiFeedInstall?.dismissCard?.();
         },
         () => {}
@@ -198,7 +198,7 @@
   globalThis.addEventListener?.("appinstalled", () => {
     installPrompt = null;
     justInstalled = true;
-    installCapture("app_installed", { surface: "browser" });
+    capture("app_installed", { surface: "browser" });
     refreshInstallState();
   });
 
@@ -213,7 +213,7 @@
     shown: (surface) => {
       if (installShown.has(surface)) return;
       installShown.add(surface);
-      installCapture("install_cta_shown", { surface, state: installState });
+      capture("install_cta_shown", { surface, state: installState });
     },
     showCard: () => {
       try {
@@ -285,7 +285,7 @@
     // URL the browser navigated to.
     const entry = performance.getEntriesByType?.("navigation")?.[0];
     if (new URL(entry ? entry.name : location.href).searchParams.get("from") === "push") {
-      installCapture("push_open", {});
+      capture("push_open", {});
       const here = new URL(location.href);
       if (here.searchParams.has("from")) {
         here.searchParams.delete("from");
@@ -318,7 +318,7 @@
   try {
     if (installState === "installed" && localStorage.getItem(LAUNCHED_KEY) === null) {
       localStorage.setItem(LAUNCHED_KEY, "1");
-      installCapture("standalone_first_launch", {});
+      capture("standalone_first_launch", {});
     }
   } catch {}
 
@@ -330,30 +330,92 @@
   const themeButton = actions?.querySelector("#themeToggle");
   const languageLinks = Array.from(actions?.querySelectorAll("[data-language-link]") || []);
   const preferredLanguageLinks = [];
+  const preferredLanguages = (navigator.languages?.length ? navigator.languages : [navigator.language])
+    .filter(Boolean)
+    .map((lang) => String(lang).toLowerCase());
+  const pageLocale = String(globalThis.UI?.locale || root.lang || "en").toLowerCase();
+  const linkLocale = (link) => String(link.dataset.languageLocale || "").toLowerCase();
+  // Whether a browser language asks for a page locale. "zh-tw" also matches
+  // "zh-hant-tw": same language and region, with a script subtag between them.
+  const prefersLocale = (locale, lang) => {
+    const [base, region] = locale.split("-");
+    const parts = lang.split("-");
+    return lang === locale || lang.startsWith(`${locale}-`) || (Boolean(region) && parts[0] === base && parts.slice(1).includes(region));
+  };
 
   // A link to another language shows when the browser prefers that language.
   // The link back to the default language (EN on a /ko/ page) always shows, so a
   // reader who landed on a translation can leave it whatever their browser says.
   if (languageLinks.length) {
     const defaultLocale = String(globalThis.UI?.defaultLocale || "en").toLowerCase();
-    const preferredLanguages = (navigator.languages?.length ? navigator.languages : [navigator.language])
-      .filter(Boolean)
-      .map((lang) => String(lang).toLowerCase());
     languageLinks.forEach((link) => {
-      const locale = String(link.dataset.languageLocale || "").toLowerCase();
-      // "zh-tw" also matches "zh-hant-tw": same language and region, with a
-      // script subtag between them.
-      const [base, region] = locale.split("-");
-      const sameLanguageAndRegion = (lang) => {
-        const parts = lang.split("-");
-        return Boolean(region) && parts[0] === base && parts.slice(1).includes(region);
-      };
-      const matches =
-        locale === defaultLocale ||
-        preferredLanguages.some((lang) => lang === locale || lang.startsWith(`${locale}-`) || sameLanguageAndRegion(lang));
+      const locale = linkLocale(link);
+      const matches = locale === defaultLocale || preferredLanguages.some((lang) => prefersLocale(locale, lang));
       link.hidden = !matches;
       if (matches && locale !== defaultLocale) preferredLanguageLinks.push(link);
     });
+  }
+
+  // ------------------------------------------------------- language suggestion
+  // One line under the site bar offering this page in the reader's language:
+  // the first browser language that this page exists in, unless that is the
+  // page's own language. It never redirects. Keeping, accepting, or picking a
+  // language in the globe menu is remembered, and it is not offered again.
+  const LANGUAGE_CHOICE_KEY = "ai_feed_language_choice_v1";
+  const languageChosen = () => {
+    try {
+      return localStorage.getItem(LANGUAGE_CHOICE_KEY) !== null;
+    } catch {
+      return true;
+    }
+  };
+  const rememberLanguage = (locale) => {
+    try {
+      localStorage.setItem(LANGUAGE_CHOICE_KEY, locale);
+    } catch {}
+  };
+  const suggestedLanguageLink = () => {
+    for (const lang of preferredLanguages) {
+      if (prefersLocale(pageLocale, lang)) return null;
+      const link = languageLinks.find((candidate) => prefersLocale(linkLocale(candidate), lang));
+      if (link) return link.dataset.languageOffer && link.dataset.languageRead ? link : null;
+    }
+    return null;
+  };
+  languageLinks.forEach((link) => link.addEventListener?.("click", () => rememberLanguage(linkLocale(link))));
+  const suggested = languageLinks.length && chrome && !languageChosen() ? suggestedLanguageLink() : null;
+  if (suggested) {
+    const locale = linkLocale(suggested);
+    const props = { suggested: locale, page_locale: pageLocale };
+    const note = document.createElement("div");
+    note.className = "site-language-suggest";
+    note.lang = locale;
+    note.setAttribute("role", "region");
+    note.setAttribute("aria-label", suggested.dataset.languageOffer);
+    const text = document.createElement("span");
+    text.textContent = suggested.dataset.languageOffer;
+    const accept = document.createElement("a");
+    accept.href = suggested.getAttribute("href");
+    accept.hreflang = locale;
+    accept.textContent = suggested.dataset.languageRead;
+    accept.addEventListener("click", () => {
+      rememberLanguage(locale);
+      capture("language_suggestion_accepted", props);
+    });
+    const keep = document.createElement("button");
+    keep.type = "button";
+    keep.lang = pageLocale;
+    keep.textContent = tr("language.keep", "Keep English");
+    keep.addEventListener("click", () => {
+      rememberLanguage(pageLocale);
+      capture("language_suggestion_kept", props);
+      note.remove();
+    });
+    note.append(text, accept, keep);
+    const siteBar = chrome.querySelector(".site-bar");
+    if (siteBar) siteBar.after(note);
+    else chrome.prepend(note);
+    capture("language_suggestion_shown", props);
   }
 
   if (
@@ -387,7 +449,7 @@
   // languages first, then the rest, with the page's language marked. Pages that
   // are not enhanced keep the single preferred-language link set above.
   function languageMenu(links, preferred) {
-    const current = String(globalThis.UI?.locale || root.lang || "en").toLowerCase();
+    const current = pageLocale;
     const nativeName = (code) => {
       try {
         const name = new Intl.DisplayNames([code], { type: "language" }).of(code);

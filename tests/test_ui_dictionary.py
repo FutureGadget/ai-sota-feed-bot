@@ -173,8 +173,9 @@ class KeyUsageTest(unittest.TestCase):
         named: set[str] = set()
         for text in script_sources().values():
             named |= literal_keys(text) | tokens(text)
-        python_side = (ROOT / "pipeline" / "render_static_pages.py").read_text(encoding="utf-8")
-        named |= set(re.findall(r"""ui\[['"]([\w.]+)['"]\]""", python_side))
+        for renderer in ("render_static_pages.py", "render_home.py"):
+            python_side = (ROOT / "pipeline" / renderer).read_text(encoding="utf-8")
+            named |= set(re.findall(r"""ui\[['"]([\w.]+)['"]\]""", python_side))
         # Notification text the push sender writes in each reader's language.
         named |= literal_keys((ROOT / "pipeline" / "push_notify.py").read_text(encoding="utf-8"))
         dead =sorted(set(locales.ui(DEFAULT)) - named)

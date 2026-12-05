@@ -216,6 +216,39 @@ Korean browser on `/daily/2026-07-04` sees a compact `KO` globe link to
 to every reader whatever their browser language, so a reader who lands on a
 translation can always go back to English.
 
+### Language suggestion (2026-12-05)
+
+On every page that carries language links (the generated home, subscribe and
+Playbook pages, and every page `render_static_pages.py` builds), `site-chrome.js`
+can add one line directly under the site bar, above the page heading:
+
+> 이 페이지는 한국어로도 볼 수 있습니다. **한국어로 읽기 →** [Keep English]
+
+- It appears when the reader has not chosen a language yet and the first
+  language in `navigator.languages` that this page exists in is not the
+  page's own language. A Korean browser (`ko-KR, ko, en-US, en`) on an English
+  page sees it; `en-US, ko` does not, and neither does a browser with no
+  edition of the page (`zh-CN` with only a `zh-tw` edition).
+- The sentence and the link are in the suggested language; the button keeps
+  the current page's language and is written in it. The link goes to the same
+  page in that language. Nothing ever redirects.
+- Keeping, accepting, or picking a language from the globe menu stores the
+  chosen locale in `localStorage` (`ai_feed_language_choice_v1`, moved to the
+  Home Screen app as a `keep` key, `web/reader-transfer.js`), and the line is
+  never shown again.
+- It is inserted while the chrome boots, before the bar's fixed-position
+  spacer, so it is in place when the page first paints. One line on desktop;
+  it wraps on a phone.
+- The strings are `language.offer`, `language.read` and `language.keep` in
+  every `config/ui/<code>.json`. One function, `render_home.language_link`,
+  writes every language link for every page type and carries the target
+  language's sentence and link text as `data-language-offer` and
+  `data-language-read`; `language.keep` reaches scripts through the page
+  dictionary (`tr()`), whose English fallback serves English static pages.
+- Analytics: `language_suggestion_shown`, `language_suggestion_accepted` and
+  `language_suggestion_kept`, each with `suggested` and `page_locale`.
+- Tests: `tests/test_site_chrome_language.mjs`.
+
 ## Acceptance Criteria
 
 - No page loads `web/local-translate.js` or exposes live translation controls.

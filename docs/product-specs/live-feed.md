@@ -322,6 +322,32 @@ Home Screen web app has no reload button and no pull-to-refresh.
 - `resumeDecision()` holds the rule; `tests/test_home_resume_refresh.mjs`
   tests it.
 
+## Live cue and new stories
+
+The masthead status line ends with a live cue: a dot, "Updated {age}", then
+"checked hourly". The age is from the newest run in the `/api/feed` reply
+(`runs[0].run_at`, else `ledger.updated_at`) and is rewritten every minute
+without touching the list.
+
+- The dot is 8px. While the build is under 90 minutes old
+  (`LIVE_FRESH_MS`) it is signal green and breathes by opacity (0.3 to 1,
+  0.7s, alternate, infinite). Older, it is still and muted, and the text states
+  the age. Under `prefers-reduced-motion: reduce` it never animates.
+- While the tab is visible, the page fetches the current feed URL every 10
+  minutes (`FEED_POLL_MS`). When the reply's top 12 hold stories the page
+  lacks, the list is left alone and "checked hourly" becomes a chip, "{n} new
+  stories · Refresh". The chip re-renders the list from that reply, with no
+  page reload. A reply for a view or range the reader has since left is
+  ignored; a click after a view change fetches again.
+- The chip replaces the text in the same grid cell, which a hidden copy of the
+  longest chip ("12 new stories · Refresh") sizes from the first render, so it
+  appears with no layout shift and covers no story text.
+- The poll and the resume probe share one fetch (`fetchFeedQuietly()`) and one
+  rule for new stories (`unseenStories()`); `tests/test_home_live_cue.mjs`
+  tests the rule, the freshness threshold and the chip text.
+- Analytics: `feed_new_stories_shown` and `feed_new_stories_refresh`
+  (`docs/how-to/posthog-setup-and-dashboard.md`).
+
 ## Behavioral invariants
 
 - Existing date ranges, topic pinning, search, Saved items, feedback, sharing,

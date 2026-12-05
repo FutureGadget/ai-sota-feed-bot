@@ -15,6 +15,14 @@ This runbook describes how to enable PostHog for `ai-sota-feed-bot`, verify inge
   - `brief_open` (a front-page headline opened its brief in place; the same
     properties as `click`, and deliberately not a `click`, so `auto_tune.py`
     does not count it as a visit to the source)
+  - `feed_new_stories_shown` (the home page's 10-minute poll found stories
+    the page lacks in the reply's top 12 and showed the "N new stories ·
+    Refresh" chip; once per chip; properties `count`, `selected_labels`) and
+    `feed_new_stories_refresh` (the reader clicked the chip; same properties)
+  - `language_suggestion_shown`, `language_suggestion_accepted`,
+    `language_suggestion_kept` (the one-line offer of this page in the
+    reader's browser language under the site bar; properties `suggested`,
+    `page_locale`)
   - `engaged_visit` (once per page load, on the first trusted pointer, key,
     wheel or touch input, or after 10 seconds of visible time; properties
     `path`, `trigger`, `ms_since_load`)

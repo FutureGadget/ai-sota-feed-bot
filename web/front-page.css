@@ -1,17 +1,14 @@
-/* Precision pass (2026-11-07): left-aligned masthead with a mono status
-   line, 1px rules, mono ranks, sans headlines, a muted source line, 12px
-   panels; no drop cap, no double rules. Mockup: the design canvas
-   "LLM Digest — new look directions", Precision page.
-
-   Feed front page and story list: a quiet, sectioned reading of the ranked
-   Brief. Each story is a headline plus one source line; share, hide, feedback
-   and the ranking reason sit behind the card's more panel. The Brief's first
-   four or five stories open as a front page (a lead with its standfirst; four
-   headlines beside it on a full day, three on a quiet day), the rest follow
-   under a section heading.
-   Shared by the English feed (web/index.html) and the Korean feed
-   (web/ko/index.html); each links it after its inline <style> so these rules
-   win ties with the older card styles. Spec: docs/product-specs/feed-front-page.md. */
+/* Feed front page and story list: a quiet, sectioned reading of the ranked
+   Brief on a 1240px page. "Today in 30 seconds" sets the Brief's first five
+   stories as numbered statements (a lead, then four), each with its one-line
+   why and a mono source line, beside a rail (storylines still developing, the
+   latest daily recap, the email signup). "The rest of the brief" runs as rows
+   to the twelfth story, with the source in a right column aligned with the
+   rail; every other list uses the same row grid. Share, hide, feedback and
+   the ranking reason sit behind each card's more panel.
+   Shared by every language's home page (web/index.html, web/<locale>/index.html);
+   each links it after its inline <style> so these rules win ties with the
+   older card styles. Spec: docs/product-specs/feed-front-page.md. */
 
 /* Masthead: the title and one line of status. The page's own "Live feed"
    heading stays for screen readers; the masthead is its visual title. */
@@ -21,7 +18,7 @@
 .feed-title { margin:0; font-family:var(--font-display);
   font-size:calc(clamp(2.2rem,4.6vw,3.3rem) * var(--display-scale, 1)); font-weight:650; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(1, var(--lead-floor, 0));
   text-wrap:balance; }
-#meta { margin:.6rem 0 0; max-width:24rem; color:var(--muted); font-family:var(--font-mono);
+#meta { margin:.6rem 0 0; color:var(--muted); font-family:var(--font-mono);
   font-size:.8125rem; line-height:1.7; text-align:left; }
 /* A " · " that the browser drops at a line break: a space whose dot is its
    background. One space plus the word spacing is the width of " · " in the
@@ -30,6 +27,25 @@
   background:radial-gradient(circle, currentColor 0 .85px, transparent 1.25px) no-repeat center / 100% 100%; }
 /* A status part ("2시간 전 업데이트") breaks only where it is wider than the line. */
 .meta-part { display:inline-block; max-width:100%; }
+/* Live cue: a dot that breathes while the feed is fresh, the age, then
+   "checked hourly" or the new-stories chip in one grid cell. The hidden
+   sizer holds the longest chip, so the chip never changes the line. */
+.live-dot { display:inline-block; width:8px; height:8px; margin-right:.5rem; border-radius:50%;
+  background:var(--muted); opacity:.6; }
+.live-cue.is-fresh .live-dot { background:var(--signal); opacity:1; }
+@media (prefers-reduced-motion: no-preference) {
+  .live-cue.is-fresh .live-dot { animation:live-breathe .7s ease-in-out infinite alternate; }
+}
+@keyframes live-breathe { from { opacity:.3; } to { opacity:1; } }
+.live-tail { display:inline-grid; vertical-align:bottom; }
+.live-tail > * { grid-area:1 / 1; justify-self:start; }
+.live-new { min-height:0; margin:0; padding:0 .55rem; border:0; border-radius:999px;
+  background:color-mix(in srgb, var(--signal) 14%, var(--bg)); color:var(--signal);
+  font-family:var(--font-mono); font-size:.75rem; font-weight:600; line-height:inherit;
+  white-space:nowrap; cursor:pointer; }
+.live-new:hover { text-decoration:underline; }
+.live-sizer, .live-tail[data-live-tail="checked"] > .live-new,
+.live-tail[data-live-tail="new"] > .live-checked { visibility:hidden; }
 .controls-bar { border-top:1px solid var(--border); padding-block:4px; }
 /* The active tab is a boxed pill and the search toggle sits behind a hairline
    divider; the row's vertical padding keeps the pill off the row's rules on
@@ -53,9 +69,16 @@
   letter-spacing:calc(-.015em * var(--tight, 1)); line-height:calc(1.3 + var(--lead, 0)); }
 .fp-head-meta { font-family:var(--font-mono); font-style:normal; font-size:.8125rem; color:var(--muted); }
 .fp-head-more { clear:both; margin-top:2.2rem; margin-bottom:0; }
+/* The fold's count sits beside its Show button, at the right. */
+.pool-marker > h2 { margin-right:auto; }
+/* The rule under the five and the rail closes the top of the page. */
+.fp-head-rest { margin-top:0; padding-top:2.2rem; border-top:1px solid var(--border); }
 
-/* Story list: headline, then one source line with save and more. */
-#list > article { display:flex; flex-direction:column; padding:1rem 0 1rem 2.6rem;
+/* Story list: headline, then one source line with save and more.
+   --fp-body is the secondary text (the why lines), --fp-main the width of the
+   text column, which the five, the rows and the rail all share. */
+#list { --fp-body:color-mix(in srgb, var(--fg) 80%, var(--bg)); --fp-main:calc(100% * 1.6 / 2.6); }
+#list > article { display:flex; flex-direction:column; padding:1.15rem 0 1.15rem 2.6rem;
   border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; box-shadow:none; }
 #list > article:first-of-type { border-top:0; }
 #list > article.big-story::after { display:none; }
@@ -64,13 +87,13 @@
    The zero-width character gives the actions a baseline at their middle, and
    the card-top baseline alignment puts it on the source line's baseline. */
 #list > article .card-top { order:2; align-items:baseline; margin:.45rem 0 0; padding-right:0; }
-#list > article .rank-no { top:1.2rem; width:2rem; font-family:var(--font-mono);
-  font-size:.8125rem; font-weight:500; color:var(--muted); }
-#list > article h3 { margin:0; font-family:var(--font-sans); font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0));
-  letter-spacing:calc(-.012em * var(--tight, 1)); overflow-wrap:anywhere; }
+#list > article .rank-no { top:1.55rem; width:2rem; font-family:var(--font-mono);
+  font-size:.8125rem; font-weight:500; line-height:1; color:var(--muted); }
+#list > article h3 { margin:0; font-family:var(--font-display); font-size:1.125rem; font-weight:600;
+  line-height:calc(1.3 + var(--lead, 0)); letter-spacing:calc(-.018em * var(--tight, 1)); overflow-wrap:anywhere; }
 #list > article h3 a { font-weight:600; color:var(--fg); }
 #list > article h3 a:hover { color:var(--fg); text-decoration:underline;
-  text-decoration-color:var(--line-strong); text-underline-offset:4px; }
+  text-decoration-thickness:1.5px; text-underline-offset:.16em; }
 /* Meta line: the source and time, then badges after a "·". Each item has a
    leading slot of --meta-sep that holds its dot, and the line is shifted left
    by one slot and clipped there, so a badge that wraps to the start of a line
@@ -78,15 +101,16 @@
 #list > article .card-meta { --meta-sep:1.3rem; gap:.2rem 0; align-items:baseline;
   margin-left:calc(-1 * var(--meta-sep)); clip-path:inset(-1rem -1rem -1rem var(--meta-sep)); }
 #list > article .card-meta > * { position:relative; padding-left:var(--meta-sep); }
-#list > article .card-meta > .badge::before,
-#list > article .has-bio > .src-bio::before, #list > article .has-bio > .when::before { content:"·";
-  position:absolute; top:0; bottom:0; left:0;
-  display:flex; align-items:center; justify-content:center; width:var(--meta-sep); color:var(--separator); }
-#list > article .card-byline { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .55rem;
+#list > article .card-byline { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 0;
   min-width:0; }
-#list > article .card-top .src { font-family:var(--font-sans); font-size:.8125rem; font-weight:500;
+#list > article .card-top .src { font-family:var(--font-mono); font-size:.8125rem; font-weight:400;
   letter-spacing:0; text-transform:none; color:var(--muted); }
-#list > article .when { font-size:.8125rem; }
+#list > article .card-top .when { position:relative; padding-left:var(--meta-sep); font-family:var(--font-mono);
+  font-size:.8125rem; font-weight:400; color:var(--muted); }
+#list > article .card-meta > .badge::before,
+#list > article .card-byline > .when::before,
+#list > article .has-bio > .src-bio::before { content:"·"; position:absolute; top:0; bottom:0; left:0;
+  display:flex; align-items:center; justify-content:center; width:var(--meta-sep); color:var(--separator); }
 /* An opinion's author carries a curated credential line (config/sources/browsed.yaml
    `bio`). Its byline dissolves into the meta line, so the name, bio and time each
    take a dotted slot and wrap like the badges: a narrow card puts the bio on its
@@ -95,9 +119,13 @@
 #list > article .has-bio > * { position:relative; padding-left:var(--meta-sep); }
 #list > article .src-bio { min-width:0; font-family:var(--font-sans);
   font-size:.8125rem; font-weight:400; color:var(--muted); text-wrap:balance; }
+/* The why line: the brief's twelve stories carry it, at reading size. */
+#list > article .why { display:block; -webkit-line-clamp:unset; overflow:visible; margin:.4rem 0 0;
+  max-width:36rem; overflow-wrap:anywhere; font-family:var(--font-sans); font-size:1rem;
+  line-height:calc(1.55 + var(--lead, 0)); color:var(--fp-body); }
 /* An opinion card keeps its summary visible under the headline in every view. */
-#list > article .opinion-summary { margin:.3rem 0 0; max-width:40em; overflow-wrap:anywhere;
-  font-family:var(--font-sans); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+#list > article .opinion-summary { margin:.4rem 0 0; max-width:36rem; overflow-wrap:anywhere;
+  font-family:var(--font-sans); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--fp-body); }
 #list > article .card-top .badge { font-size:.75rem; }
 #list > article .card-actions { gap:.75rem; align-items:center; }
 #list > article .card-actions::before { content:"\200b"; margin-right:-.75rem;
@@ -134,13 +162,27 @@
   #list > article.has-thumb { --thumb-w:6rem; column-gap:.85rem; }
   #list > article.has-thumb > .card-top { grid-column:1 / -1; }
   #list > article.has-thumb > .card-thumb { grid-row:1 / 2; }
+  /* The why line and the brief would be squeezed beside the still for their
+     whole height, so they run full width under the headline. */
+  #list > article.has-thumb:not(.fp-lead) { grid-template-rows:none; }
+  #list > article.has-thumb:not(.fp-lead) > .card-main,
+  #list > article.has-thumb:not(.fp-lead) > .card-main > .card-text { display:contents; }
+  #list > article.has-thumb:not(.fp-lead) h3 { grid-area:1 / 1; }
+  #list > article.has-thumb:not(.fp-lead) .card-text > :not(h3) { grid-column:1 / -1; }
+  #list > article.has-thumb:not(.fp-lead) > .card-top { grid-row:auto; order:1; }
 }
-/* The lead runs its still full width between the kicker and the headline. */
-#list > article.fp-lead.has-thumb { grid-template-columns:minmax(0,1fr); grid-template-rows:none; }
-#list > article.fp-lead.has-thumb > .fp-kicker { grid-area:1 / 1; }
-#list > article.fp-lead.has-thumb > .card-thumb { --play:3rem; grid-area:2 / 1; margin:.15rem 0 1.1rem; }
-#list > article.fp-lead.has-thumb > .card-main { grid-area:3 / 1; }
-#list > article.fp-lead.has-thumb > .card-top { grid-area:4 / 1; }
+/* The lead keeps its headline first: the still sits beside the headline,
+   under the kicker, and the why line, the brief and the source line run
+   full width. */
+#list > article.fp-lead.has-thumb { --thumb-w:9rem; grid-template-rows:none; }
+#list > article.fp-lead.has-thumb > .card-main,
+#list > article.fp-lead.has-thumb > .card-main > .card-text { display:contents; }
+#list > article.fp-lead.has-thumb .fp-kicker { grid-area:1 / 1 / 2 / -1; }
+#list > article.fp-lead.has-thumb h3 { grid-area:2 / 1; }
+#list > article.fp-lead.has-thumb > .card-thumb { grid-area:2 / 2; margin-top:.3rem; }
+#list > article.fp-lead.has-thumb .card-text > :not(h3):not(.fp-kicker) { grid-column:1 / -1; }
+#list > article.fp-lead.has-thumb > .card-top { grid-area:auto / 1 / auto / -1; order:1; }
+@media (max-width:640px) { #list > article.fp-lead.has-thumb { --thumb-w:6rem; } }
 }
 /* The older dark-theme pills outrank the inline override; keep the storyline
    a red link and "New" plain text, as in the light theme. */
@@ -177,31 +219,25 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   border-top:1px solid var(--border); }
 #list > article .card-more-panel .fb-btn { opacity:1; color:var(--fg); }
 
-/* Front page: the lead with its standfirst, up to four headlines beside it. */
+/* Today in 30 seconds: the five, numbered, each a headline, its why and a
+   mono source line. The lead adds a kicker and a display headline. */
 #list:has(> article.fp-lead) { display:flow-root; min-width:0; }
-#list > article:is(.fp-lead,.fp-second) { min-width:0; }
-.fp-kicker { margin:0 0 .45rem; font-family:var(--font-sans); font-size: .8125rem; font-weight:700;
-  letter-spacing: 0; text-transform: none; color:var(--accent); }
-.fp-rank { margin-right:.5rem; color:var(--accent); font-family:var(--font-mono); font-weight:600;
-  font-variant-numeric:tabular-nums; }
-#list > article.fp-lead { padding:0 0 1.2rem; border-bottom:1px solid var(--border); }
-#list > article.fp-lead h3 { margin:0 0 .7rem; font-family:var(--font-display);
-  font-size:calc(clamp(1.75rem,3vw,2.25rem) * var(--display-scale, 1)); font-weight:650; line-height:max(1.08, var(--lead-floor, 0)); letter-spacing:calc(-.035em * var(--tight, 1)); }
-#list > article.fp-lead h3 a { font-weight:650; }
-#list > article.fp-lead .why { display:block; -webkit-line-clamp:unset; overflow:visible; margin:0;
-  max-width:40em; overflow-wrap:anywhere;
-  font-family:var(--font-sans); font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); }
-#list > article.fp-second { padding-top:.85rem; padding-bottom:.85rem; }
-#list > article.fp-second .rank-no { top:.9rem; }
-#list:has(> article.fp-lead) > :not(article:is(.fp-lead,.fp-second)):not(.fp-head) { clear:both; }
-/* The lead has no side padding, so a selection wash would put its text
-   against the rule. Mark it with the rule alone, in the gutter beside it. */
-#list > article.fp-lead.card-selected { background:transparent;
-  box-shadow:-.6rem 0 0 var(--bg), calc(-.6rem - 3px) 0 0 var(--accent); }
-/* The rank number and the text run to the card's edges, so an inset rule
-   would cover the rank. Widen the wash into the gutters and put the rule
-   outside it. */
-#list > article.card-selected:not(.fp-lead) {
+#list > article:is(.fp-lead,.fp-second) { min-width:0; padding-top:1.2rem; padding-bottom:1.2rem; }
+#list > article.fp-lead { padding-top:.3rem; }
+#list > article.fp-second .rank-no { top:1.65rem; }
+#list > article.fp-lead .rank-no { top:1.1rem; color:var(--accent); font-weight:600; }
+.fp-kicker { margin:0 0 .3rem; font-family:var(--font-sans); font-size:.8125rem; font-weight:700;
+  letter-spacing:0; color:var(--accent); }
+#list > article:is(.fp-lead,.fp-second) h3 { font-size:1.25rem; line-height:calc(1.28 + var(--lead, 0));
+  text-wrap:balance; }
+#list > article.fp-lead h3 { font-size:calc(2.375rem * var(--display-scale, 1));
+  line-height:max(1.1, var(--lead-floor, 0)); letter-spacing:calc(-.034em * var(--tight, 1)); }
+#list > article.fp-lead .why { margin-top:.65rem; font-size:1.0625rem; }
+#list > article:is(.fp-lead,.fp-second) .card-top { margin-top:.6rem; }
+#list:has(> article.fp-lead) > :not(article:is(.fp-lead,.fp-second)):not(.fp-head):not(.fp-rail) { clear:both; }
+/* The selection wash runs into the gutters, with the rule outside it, so
+   neither covers the rank. */
+#list > article.card-selected {
   box-shadow:-.6rem 0 0 var(--feed-wash), .6rem 0 0 var(--feed-wash), calc(-.6rem - 3px) 0 0 var(--accent); }
 
 /* Front-page brief: the headline opens it in place. The chevron sits after
@@ -213,7 +249,7 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   vertical-align:.2em; transform:translateY(-.1em) rotate(45deg); transition:transform .18s ease; }
 #list > article h3 a:hover .brief-chev { border-color:var(--fg); }
 #list > article h3 a[aria-expanded="true"] .brief-chev { transform:translateY(.14em) rotate(-135deg); }
-#list > article .card-brief { margin:.75rem 0 .1rem; padding-left:.9rem; max-width:40em;
+#list > article .card-brief { margin:.75rem 0 .1rem; padding-left:.9rem; max-width:36rem;
   border-left:2px solid var(--line-strong); }
 #list > article .card-brief[hidden] { display:none; }
 #list > article .card-brief p { margin:0; font-family:var(--font-sans); font-size:1rem; line-height:calc(1.6 + var(--lead, 0));
@@ -222,15 +258,58 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   color:var(--accent); text-decoration:none; }
 #list > article .card-brief a:hover { text-decoration:underline; text-underline-offset:3px; }
 
-@media (min-width:860px) {
-  #list > article.fp-lead { float:left; width:58%; padding-right:1.8rem; border-bottom:0; }
-  #list > article.fp-second { margin-left:58%; padding-left:calc(1.6rem + 2.6rem);
-    border-left:1px solid var(--border); }
-  #list > article.fp-second .rank-no { left:1.6rem; }
-  #list > article.fp-second.card-selected { box-shadow:inset 3px 0 0 var(--accent); }
-  #list > article.fp-lead + article.fp-second { padding-top:0; }
-  #list > article.fp-lead + article.fp-second .rank-no { top:.05rem; }
-  #list > article.fp-second:has(+ .fp-head), #list > article.fp-second:last-child { border-bottom:0; }
+/* The rail beside the five. */
+.fp-rail { min-width:0; }
+.fp-dev { padding:.2rem 0 1.1rem; }
+.fp-dev-h { margin:0 0 .35rem; font-family:var(--font-sans); font-size:.8125rem; font-weight:700;
+  letter-spacing:0; color:var(--accent); }
+.fp-dev-sub { margin:0 0 .5rem; color:var(--muted); font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); }
+.fp-sl { display:block; padding:.9rem 0; border-top:1px solid var(--border); color:inherit; text-decoration:none; }
+.fp-sl-label { display:flex; justify-content:space-between; gap:.75rem; color:var(--fg); font-size:1rem; font-weight:600;
+  line-height:calc(1.4 + var(--lead, 0)); }
+.fp-sl-day { padding-top:.2rem; font-family:var(--font-mono); font-size:.75rem; font-weight:400;
+  color:var(--muted); white-space:nowrap; }
+.fp-sl-new { display:block; margin-top:.3rem; color:var(--fp-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+.fp-sl:hover .fp-sl-label > :first-child { text-decoration:underline; text-underline-offset:.15em; }
+.fp-recap { display:block; margin-top:.2rem; padding-top:.75rem; border-top:1px solid var(--border);
+  color:var(--accent); font-size:.9375rem; text-decoration:none; }
+.fp-recap:hover { text-decoration:underline; }
+.fp-mail { margin:1.2rem 0; padding:1rem 1.1rem 1.15rem; border:1px solid var(--border); border-radius:12px;
+  background:var(--card); }
+.fp-mail-t { margin:0; color:var(--fg); font-size:1.0625rem; font-weight:600; letter-spacing:calc(-.01em * var(--tight, 1)); }
+.fp-mail-s { margin:.25rem 0 .85rem; color:var(--fp-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+.fp-mail-btn { display:inline-block; padding:.5rem 1rem; border:1px solid var(--accent); border-radius:999px;
+  background:var(--bg); color:var(--accent); font-size:.9375rem; font-weight:600; text-decoration:none; }
+.fp-mail-btn:hover { background:var(--accent); color:var(--on-accent); }
+
+@media (min-width:761px) {
+  /* The five float down the text column; the rail is the block beside them,
+     after them in reading order. Each draws the column rule on its side, so
+     the rule runs as long as the taller of the two. */
+  #list > article:is(.fp-lead,.fp-second) { float:left; clear:left; width:var(--fp-main); padding-right:2rem;
+    border-right:1px solid var(--border); }
+  #list > article:is(.fp-lead,.fp-second):has(+ .fp-rail) { border-bottom:0; }
+  /* The wash stays inside the column rule. */
+  #list > article:is(.fp-lead,.fp-second).card-selected {
+    box-shadow:-.6rem 0 0 var(--feed-wash), calc(-.6rem - 3px) 0 0 var(--accent); }
+  #list > .fp-rail { margin-left:calc(var(--fp-main) - 1px); padding:0 0 0 2rem; border-left:1px solid var(--border); }
+  /* Rows: the headline and why in the text column, the source in the rail's
+     column. Every list (the rest of the brief, the other views, search)
+     uses this grid. */
+  #list > article:not(.fp-lead):not(.fp-second) { display:grid; grid-template-columns:var(--fp-main) minmax(0,1fr);
+    align-items:start; padding-left:0; }
+  #list > article:not(.fp-lead):not(.fp-second) > .card-main { grid-area:1 / 1; padding:0 2rem 0 2.6rem; }
+  #list > article:not(.fp-lead):not(.fp-second) > .card-top { grid-area:1 / 2; margin:0; padding:.2rem 0 0 2rem; }
+  #list > article:not(.fp-lead):not(.fp-second) .card-byline { display:contents; }
+  #list > article:not(.fp-lead):not(.fp-second) .card-byline > * { position:relative; padding-left:var(--meta-sep); }
+  #list > article:not(.fp-lead):not(.fp-second) .card-top .src { flex-basis:100%; margin-bottom:.1rem;
+    font-family:var(--font-sans); font-size:.9375rem; font-weight:500; color:var(--fg); }
+  /* A video row keeps its still at the right of the text column, so the
+     source column stays where it is on every row. */
+  #list > article.has-thumb:not(.fp-lead):not(.fp-second) { column-gap:0; }
+  #list > article.has-thumb:not(.fp-lead):not(.fp-second) > .card-main { padding-right:calc(3rem + var(--thumb-w)); }
+  #list > article.has-thumb:not(.fp-lead):not(.fp-second) > .card-thumb { grid-area:1 / 1; justify-self:end;
+    width:var(--thumb-w); margin-right:2rem; }
 }
 
 /* A boxed module between story rows needs air above and below. */
@@ -241,21 +320,27 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
 .trust-banner { margin:1.4rem 0 0; padding:.9rem 0 0; border-top:1px solid var(--border);
   border-bottom:0; color:var(--muted); font-size:.875rem; }
 
+@media (max-width:760px) {
+  #list > article { padding-left:1.75rem; }
+  #list > article .rank-no { width:1.6rem; }
+  #list > article:is(.fp-lead,.fp-second) h3 { font-size:1.1875rem; }
+  #list > article.fp-lead h3 { font-size:calc(1.625rem * var(--display-scale, 1)); }
+  #list > article.fp-lead .why { font-size:1rem; }
+  .fp-dev { padding:1rem 0 .9rem; }
+}
+
 @media (max-width:640px) {
   .feed-hero { margin-top:.9rem; padding-bottom:.9rem; }
+  /* The status line takes two lines on a phone (the counts, then the live
+     cue); hold them from the first paint so "Updating the brief..." being
+     replaced does not push the list down. */
+  #meta { min-height:calc(2 * 1.7em); }
   .feed-title { font-size:calc(2.15rem * var(--display-scale, 1)); }
   .fp-head h2 { font-size:1rem; }
   .fp-head-meta { font-size:.75rem; }
-  #list > article { padding-left:2rem; }
-  #list > article .rank-no { width:1.6rem; font-size:.8125rem; }
-  #list > article.fp-lead { padding-left:0; }
-  #list > article.fp-lead h3 { font-size:1.65rem; }
-  #list > article h3 { font-size:1rem; }
   /* The storyline badge does not fit beside source and time on a phone. Give
      it its own line; its dot falls in the clipped slot. */
   #list > article .card-meta a.badge-storyline { flex-basis:100%; justify-content:flex-start; min-height:2rem; }
 }
 
-/* fp-second rows sit beside the lead: flat rows, no card chrome. */
-#list > article.fp-second { border-radius:0; background:transparent; box-shadow:none; }
 .end-marker { border-radius:12px; }

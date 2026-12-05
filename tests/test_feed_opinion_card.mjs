@@ -102,12 +102,13 @@ assert.doesNotMatch(cardHtml({ ...story, source: 'x_thorstenball' }, { rank: 7 }
 assert.match(render('ko/index.html')(opinion, { rank: 7 }), /<span class="src-bio">코딩 에이전트 Amp 공동 개발자<\/span>/);
 
 // On the front page an opinion never carries the brief, beside the lead or as the lead.
+// In the brief its summary is the card's why line, as on every brief story.
 const second = cardHtml(opinion, { rank: 3, frontPage: 'second' });
 assert.doesNotMatch(second, /data-brief-toggle|card-brief|brief-chev/);
-assert.match(second, /<p class="opinion-summary">/);
+assert.match(second, /<p class="why">Thorsten Ball urges developers/);
 const lead = cardHtml(opinion, { rank: 1, frontPage: 'lead' });
 assert.doesNotMatch(lead, /data-brief-toggle|card-brief/);
-assert.match(lead, /<p class="fp-kicker"><span class="fp-rank"[^>]*>01<\/span> Opinion<\/p>/);
+assert.match(lead, /<p class="fp-kicker">Opinion<\/p>/);
 assert.match(lead, /<p class="why">Thorsten Ball urges developers/);
 assert.doesNotMatch(lead, /<span class="badge">Opinion<\/span>/, 'the kicker already names it');
 
@@ -120,15 +121,20 @@ assert.doesNotMatch(cardHtml({ ...opinion, summary_1line: '' }, { rank: 4 }), /o
 const unnamed = cardHtml({ ...opinion, publisher_name: '', url: 'https://x.com/HamelHusain/status/1' }, { rank: 5 });
 assert.deepEqual(byline(unnamed).slice(1), ['', '@HamelHusain']);
 
-// Other front-page cards keep their brief and show no summary off the lead.
+// The five keep their brief; the rows of the brief carry no brief; a story
+// outside the brief shows no summary.
 const news = cardHtml(story, { rank: 2, frontPage: 'second' });
 assert.match(news, /data-brief-toggle aria-controls="fp-brief-2"/);
-assert.doesNotMatch(news, /opinion-summary|class="why"/);
+assert.doesNotMatch(news, /opinion-summary/);
+assert.match(news, /<p class="why">OpenAI describes how it runs agents/);
+const row = cardHtml(story, { rank: 7, frontPage: 'row' });
+assert.match(row, /<p class="why">OpenAI describes how it runs agents/);
+assert.doesNotMatch(row, /data-brief-toggle|card-brief|fp-kicker/);
 assert.doesNotMatch(cardHtml(story, { rank: 9 }), /opinion-summary|class="why"|<span class="badge">/);
 
 // Translated editions use their own words for the badge and the kicker.
 const koLead = render('ko/index.html')(opinion, { rank: 1, frontPage: 'lead' });
-assert.match(koLead, /<\/span> 오피니언<\/p>/);
+assert.match(koLead, /<p class="fp-kicker">오피니언<\/p>/);
 assert.match(render('zh-tw/index.html')(opinion, { rank: 6 }), /<span class="badge">觀點<\/span>/);
 
 console.log('feed opinion card OK');

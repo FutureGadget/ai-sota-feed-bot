@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261205-glitch" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-thirty" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -138,6 +138,7 @@
         "end.range3": "過去 3 天",
         "end.range30": "過去 30 天",
         "end.range7": "過去 7 天",
+        "end.subBrief": "{n} 則，從頭讀到尾。下一份簡報每天早上寄到信箱。",
         "end.subNone": "需要時，發布說明都在「更多」裡的「發布」。",
         "end.subOverflow": "{note} 發布說明在「更多」裡的「發布」。",
         "end.subRange": "這是{range}值得讀的全部內容，發布說明在「更多」裡的「發布」。",
@@ -183,7 +184,7 @@
         "fp.moreMany": "另有 {n} 則新聞",
         "fp.moreOne": "另有 {n} 則新聞",
         "fp.rest": "簡報其餘內容",
-        "fp.title": "頭版",
+        "fp.title": "30 秒看懂今天",
         "hidden.barMany": "這段期間有 {n} 則隱藏的新聞",
         "hidden.barOne": "這段期間有 {n} 則隱藏的新聞",
         "hidden.hideAgain": "再次隱藏",
@@ -208,15 +209,19 @@
         "install.stepShareViewMore": "點選 {share} 分享，再點選 {viewMore} 檢視更多。",
         "install.stepViewMoreAdd": "點選 {viewMore} 檢視更多，再點選 {add} 加入主畫面。保持「作為網頁 App 開啟」開啟，然後點選「加入」。",
         "install.title": "把 LLM Digest 加入主畫面",
+        "language.keep": "繼續使用繁體中文",
+        "live.checked": "每小時檢查",
+        "live.newMany": "{n} 則新報導 · 重新整理",
+        "live.newOne": "{n} 則新報導 · 重新整理",
+        "live.updated": "{when}更新",
         "meta.filtered": "{total} 則新聞中的 {n} 則",
         "meta.hidden": "{n} 則已隱藏",
         "meta.newSince": "上次造訪後新增 {n} 則",
-        "meta.overflow": "{top} 則頭條 · {range}另有 {more} 則",
+        "meta.overflow": "{top} 則 · {range}另有 {more} 則",
         "meta.storiesMany": "{n} 則新聞",
         "meta.storiesOf": "{total} 則新聞中的 {n} 則",
         "meta.storiesOne": "{n} 則新聞",
         "meta.topics": "主題：{labels}",
-        "meta.updated": "{when}更新",
         "meta.updating": "正在更新簡報...",
         "meta.withRange": "{range}的 {count}",
         "nav.daily": "每日回顧",
@@ -284,6 +289,14 @@
         "push.watch": "關注清單",
         "push.watchEmpty": "從任一則新聞關注主題，就能收到這類通知",
         "push.watchHint": "你關注主題的新文章",
+        "rail.developing": "持續發展中",
+        "rail.developingSub": "我們連日追蹤的報導。",
+        "rail.label": "延伸閱讀",
+        "rail.mailCta": "用 email 接收簡報",
+        "rail.mailSub": "每天早上一封信，讀完就跟上了。",
+        "rail.mailTitle": "明天的五則要聞，寄到信箱",
+        "rail.recap": "閱讀最新每日回顧 →",
+        "rail.storylineMeta": "第 {day} 天 · {n} 則",
         "ranked.fresh": "新鮮度 {value}",
         "ranked.prefix": "排序依據：{parts}",
         "ranked.score": "分數 {value}",
@@ -496,7 +509,7 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261205-glitch"></script>
+  <script defer src="/site-chrome.js?v=20261205-thirty"></script>
   <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
@@ -1273,7 +1286,7 @@
     .pool-toggle:hover {
       background: color-mix(in srgb, var(--accent) 12%, transparent);
     }
-    #list.pool-fold:not(.pool-open) > article.beyond-cap-card {
+    #list.pool-fold:not(.pool-open) > article.folded-card {
       display: none;
     }
     .catchup-dismiss {
@@ -1555,7 +1568,7 @@
        behavior; this layer makes order, evidence, and completion visually true.
        Colours and type tokens come from site-chrome.css. */
     body { font-family:var(--font-sans); }
-    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    main { max-width:1240px; padding-left:1.35rem; padding-right:1.35rem; }
     .topbar h1 { font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.025em * var(--tight, 1)); }
     .topbar-actions button, .topbar-actions select {
@@ -1850,7 +1863,7 @@
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261205-bio" />
+  <link rel="stylesheet" href="/front-page.css?v=20261205-thirty" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -1883,9 +1896,9 @@
         <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse">電子報</a>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
-        <a class="site-language-action" href="/" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a>
-        <a class="site-language-action" href="/ko/" data-language-link data-language-locale="ko" hidden aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a>
-        <a class="site-language-action" href="/ru/" data-language-link data-language-locale="ru" hidden aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <a class="site-language-action" href="/" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a>
+        <a class="site-language-action" href="/ko/" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a>
+        <a class="site-language-action" href="/ru/" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
         <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
@@ -4032,7 +4045,7 @@
       return `${esc(head)}<span class="brief-tail">${esc(tail)}<span class="brief-chev" aria-hidden="true"></span></span>`;
     }
 
-    function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '' } = {}) {
+    function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '', folded = false } = {}) {
       const key = itemKey(it);
       const rawTitle = String(it.title || t('card.untitled'));
       const title = esc(trimTitleSuffix(rawTitle, it.source, it.url));
@@ -4070,9 +4083,9 @@
       // translated headline.
       if (!summaryRaw && frontPage === 'lead' && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
       const summary = esc(summaryRaw);
-      // Only the lead carries a standfirst, except that an opinion always shows
-      // its summary: the headline is the post's first words and needs context.
-      const summaryClass = frontPage === 'lead' ? 'why' : isOpinion ? 'opinion-summary' : '';
+      // The brief's twelve stories carry their one-line why; elsewhere only an
+      // opinion shows its summary, because its headline is the post's first words.
+      const summaryClass = frontPage ? 'why' : isOpinion ? 'opinion-summary' : '';
       const published = fmtCardDate(it.published || it.first_seen || it.last_seen);
       const watchDuration = fmtWatchDuration(it.duration_s);
       const whyRaw = whyItMattersText(it);
@@ -4117,35 +4130,30 @@
       // Release items without a real excerpt render as compact rows, not
       // full cards; class-only so save/share/hide/swipe handlers keep working.
       const isReleaseRow = type === 'release' && (!summaryRaw || isGenericReleaseNotes(summaryRaw));
-      // mqdefault (320x180) is the 16:9 still every video has. The full-width
-      // lead asks for hq720, which a non-HD upload lacks (settleStill falls
-      // back). The headline is the link a keyboard or screen reader reaches,
-      // so the still is a second link for the pointer only.
+      // mqdefault (320x180) is the 16:9 still every video has. The headline is
+      // the link a keyboard or screen reader reaches, so the still is a second
+      // link for the pointer only. The lead's still is on the first screen, so
+      // it is not lazy.
       const videoId = youtubeVideoId(it.url);
-      const still = (name) => `https://i.ytimg.com/vi/${videoId}/${name}.jpg`;
-      const thumbImg = frontPage === 'lead'
-        ? `<img src="${still('hq720')}" data-fallback-src="${still('hqdefault')}" alt="" width="1280" height="720" decoding="async">`
-        : `<img src="${still('mqdefault')}" alt="" width="320" height="180" loading="lazy" decoding="async">`;
+      const thumbImg = `<img src="https://i.ytimg.com/vi/${videoId}/mqdefault.jpg" alt="" width="320" height="180"${frontPage === 'lead' ? '' : ' loading="lazy"'} decoding="async">`;
       const thumb = videoId
         ? `<a class="card-thumb" href="${href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${thumbImg}</a>`
         : '';
-      // Only the front page carries a brief: there the headline opens it in
-      // place, and everywhere else the headline is a plain article link.
-      const brief = frontPage && rank !== null && !isOpinion ? String(it.brief || '').trim() : '';
+      // Only the five front-page stories carry a brief: there the headline
+      // opens it in place, and everywhere else the headline is a plain link.
+      const brief = (frontPage === 'lead' || frontPage === 'second') && rank !== null && !isOpinion ? String(it.brief || '').trim() : '';
       const briefId = brief ? `fp-brief-${rank}` : '';
       const briefOpen = !!brief && openBriefKeys.has(key);
-      const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', thumb ? 'has-thumb' : '', it.beyond_cap ? 'beyond-cap-card' : '', frontPage ? `fp-${frontPage}` : ''].filter(Boolean).join(' ');
+      const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', thumb ? 'has-thumb' : '', folded ? 'folded-card' : '', frontPage ? `fp-${frontPage}` : ''].filter(Boolean).join(' ');
       // An opinion lead's kicker already reads "Opinion"; a second badge would repeat it.
       const showTypeBadge = type !== 'news' && !(isOpinion && frontPage === 'lead');
-      const kicker = isOpinion ? typeLabel : frontPage
-        ? (FRONT_PAGE_CATEGORY_LABELS[String(it.judge_category || '').toLowerCase()]
+      const kicker = isOpinion ? typeLabel
+        : (FRONT_PAGE_CATEGORY_LABELS[String(it.judge_category || '').toLowerCase()]
           || SLOT_LABELS[it.slot]
-          || (type !== 'news' ? typeLabel : t('tabs.news')))
-        : (SLOT_LABELS[it.slot] || (type !== 'news' ? typeLabel : t('tabs.news')));
+          || (type !== 'news' ? typeLabel : t('tabs.news')));
       return `
         <article${articleClass ? ` class="${articleClass}"` : ''} data-item-key="${itemId}">
-          ${frontPage === 'lead' && rank !== null ? `<p class="fp-kicker"><span class="fp-rank" aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span> ${esc(kicker)}</p>` : ''}
-          ${frontPage !== 'lead' && rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
+          ${rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
               <span class="card-byline${authorBio ? ' has-bio' : ''}"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${authorBio ? `<span class="src-bio">${esc(authorBio)}</span> ` : ''}${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
@@ -4179,6 +4187,7 @@
           </div>
           <div class="card-main">
             <div class="card-text">
+              ${frontPage === 'lead' ? `<p class="fp-kicker">${esc(kicker)}</p>` : ''}
               <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url)) : title}</a></h3>
               ${summary && summaryClass ? `<p class="${summaryClass}"${enAttr}>${summary}</p>` : ''}
               ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
@@ -4211,21 +4220,98 @@
     // space with its dot painted as the background, so where the line wraps
     // the browser drops that space, dot and all, instead of ending a line
     // with a stray "·". The line wraps only there: each part stays whole.
-    function setMetaLine(text) {
+    // `tail` holds ready-made parts (the live cue) that follow the text.
+    function setMetaLine(text, tail = []) {
       const meta = document.getElementById('meta');
       meta.replaceChildren();
-      text.split(' · ').forEach((part, i) => {
+      const parts = text.split(' · ').map((part) => {
+        const item = document.createElement('span');
+        item.className = 'meta-part';
+        item.textContent = part;
+        return item;
+      });
+      [...parts, ...tail].forEach((part, i) => {
         if (i) {
           const sep = document.createElement('span');
           sep.className = 'meta-sep';
           sep.textContent = ' ';
           meta.append(sep);
         }
-        const item = document.createElement('span');
-        item.className = 'meta-part';
-        item.textContent = part;
-        meta.append(item);
+        meta.append(part);
       });
+    }
+
+    // Live cue: when the shown feed was built, and whether newer stories
+    // wait. The dot breathes only while that build is fresh. A poll while the
+    // tab is visible never touches the list; it swaps "checked hourly" for a
+    // chip that re-renders from the fetched reply. The chip and the text share
+    // one grid cell sized for the longest chip, so neither moves the line.
+    const LIVE_FRESH_MS = 90 * 60 * 1000;
+    const FEED_POLL_MS = 10 * 60 * 1000;
+    // A poll reply with stories the page lacks: { key, data, count }.
+    let pendingFeed = null;
+
+    function liveCueState(updatedAt, now) {
+      const at = Date.parse(updatedAt || '');
+      if (!Number.isFinite(at)) return null;
+      return { when: fmtRelTime(new Date(at).toISOString()), fresh: now - at < LIVE_FRESH_MS };
+    }
+
+    function liveCueParts() {
+      const state = liveCueState(feedCache.updatedAt, Date.now());
+      if (!state) return [];
+      const cue = document.createElement('span');
+      cue.className = 'meta-part live-cue';
+      cue.dataset.liveCue = '';
+      cue.classList.toggle('is-fresh', state.fresh);
+      const dot = document.createElement('span');
+      dot.className = 'live-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      const updated = document.createElement('span');
+      updated.className = 'live-updated';
+      updated.textContent = t('live.updated', { when: state.when });
+      cue.append(dot, updated);
+
+      const tail = document.createElement('span');
+      tail.className = 'meta-part live-tail';
+      tail.dataset.liveTail = pendingFeed ? 'new' : 'checked';
+      tail.setAttribute('aria-live', 'polite');
+      const checked = document.createElement('span');
+      checked.className = 'live-checked';
+      checked.textContent = t('live.checked');
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'live-new';
+      chip.dataset.liveRefresh = '';
+      chip.textContent = pendingFeed ? liveChipText(pendingFeed.count) : '';
+      const sizer = document.createElement('span');
+      sizer.className = 'live-new live-sizer';
+      sizer.setAttribute('aria-hidden', 'true');
+      sizer.textContent = liveChipText(BRIEF_STORIES);
+      tail.append(checked, chip, sizer);
+      return [cue, tail];
+    }
+
+    function liveChipText(n) {
+      return t(n === 1 ? 'live.newOne' : 'live.newMany', { n });
+    }
+
+    // The minute tick rewrites the age and the dot, nothing else.
+    function tickLiveCue() {
+      const cue = document.querySelector('[data-live-cue]');
+      const state = liveCueState(feedCache.updatedAt, Date.now());
+      if (!cue || !state) return;
+      cue.classList.toggle('is-fresh', state.fresh);
+      const text = t('live.updated', { when: state.when });
+      const updated = cue.querySelector('.live-updated');
+      if (updated.textContent !== text) updated.textContent = text;
+    }
+
+    function showNewStoriesChip() {
+      const tail = document.querySelector('[data-live-tail]');
+      if (!tail || !pendingFeed) return;
+      tail.querySelector('[data-live-refresh]').textContent = liveChipText(pendingFeed.count);
+      tail.dataset.liveTail = 'new';
     }
 
     const LIST_FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -4659,7 +4745,9 @@
     }
 
     // Last fetched feed payload; search re-renders from here without refetching.
-    let feedCache = { items: [], runs: [], freshAdded: 0, runId: null, totalItems: 0, hasMore: false, labelCounts: null };
+    // updatedAt: when the shown feed was built (the newest run, else the
+    // Brief ledger's last write), for the live cue.
+    let feedCache = { items: [], runs: [], freshAdded: 0, runId: null, totalItems: 0, hasMore: false, labelCounts: null, updatedAt: '' };
     // Render bookkeeping. lastRenderedListHtml mirrors what we last wrote to
     // #list so identical re-renders (decoration pass, retried runs) skip the
     // DOM write; lastGoodListHtml holds the newest markup that contained real
@@ -4681,16 +4769,16 @@
       return keys[presetDaysState] ? t(keys[presetDaysState]) : '';
     }
 
-    function endMarkerHtml(overflowCount = 0) {
+    // briefCount: the front page's story count, which the finish line names.
+    function endMarkerHtml(overflowCount = 0, briefCount = 0) {
       const rangeLabel = presetRangeLabel();
       const overflowNote = overflowCount > 0
         ? t(overflowCount === 1 ? 'end.overflowOne' : 'end.overflowMany', { n: overflowCount, heading: t('pool.moreFrom', { range: rangeLabel || t('end.thisWindow') }) })
         : '';
-      const sub = overflowCount > 0
-        ? t('end.subOverflow', { note: overflowNote })
-        : rangeLabel
-          ? t('end.subRange', { range: rangeLabel })
-          : t('end.subNone');
+      let sub = t('end.subNone');
+      if (briefCount > 0) sub = t('end.subBrief', { n: briefCount });
+      else if (overflowCount > 0) sub = t('end.subOverflow', { note: overflowNote });
+      else if (rangeLabel) sub = t('end.subRange', { range: rangeLabel });
       return `
         <div class="end-marker">
           <div class="end-marker-title">✓ ${esc(overflowCount > 0 ? t('end.caughtBrief') : t('end.caughtAll'))}</div>
@@ -4752,20 +4840,68 @@
       return cards;
     }
 
-    // Front page: the Brief's first stories are set as a lead plus a column
-    // of secondaries, then the ledger continues. Cards stay direct children of #list so selection,
-    // swipe, focus restore and feedback handlers are untouched.
-    // A front page needs a lead and at least a few headlines to read as a
-    // newspaper. Five is the full layout (lead plus four headlines); four is
-    // the quiet-day floor (lead plus three). Below that the ledger is clearer.
+    // Front page: "Today in 30 seconds" sets the Brief's first five stories as
+    // numbered statements with a rail beside them, then "The rest of the
+    // brief" runs as rows to the twelfth story. Cards stay direct children of
+    // #list so selection, swipe, focus restore and feedback handlers are
+    // untouched. Four stories is the quiet-day floor; below that the ledger
+    // is clearer.
     const FRONT_PAGE_STORIES = 5;
     const FRONT_PAGE_MIN_STORIES = 4;
+    // The finishable brief ends here; later stories join the collapsed pool.
+    const BRIEF_STORIES = 12;
+    const RAIL_STORYLINES = 3;
 
-    // Rank 1 leads with its standfirst; ranks 2-5 run beside it as a headline
-    // list. A four-story day uses ranks 2-4 and leaves the fifth slot empty.
+    // Rank 1 is the lead, ranks 2-5 the rest of the five, ranks 6-12 rows.
     function frontPageRole(index) {
       if (index === 0) return 'lead';
-      return index < FRONT_PAGE_STORIES ? 'second' : '';
+      if (index < FRONT_PAGE_STORIES) return 'second';
+      return index < BRIEF_STORIES ? 'row' : '';
+    }
+
+    // How the visible stories split on the Brief lens: whether they open as a
+    // front page, and where the fold starts. The front page is composed of
+    // the cap-compliant Brief, never of the expandable pool, so on a thin day
+    // an over-cap card cannot fill a slot. Its brief ends at BRIEF_STORIES;
+    // the stories after that join the over-cap pool under the fold. Search
+    // and the other views never fold.
+    function briefLayout(visible, briefLens) {
+      const capStart = briefLens ? visible.findIndex((it) => it.beyond_cap) : -1;
+      const capCompliant = capStart >= 0 ? capStart : visible.length;
+      const frontPage = briefLens && capCompliant >= FRONT_PAGE_MIN_STORIES;
+      const overflowStart = frontPage ? Math.min(capCompliant, BRIEF_STORIES) : capCompliant;
+      const overflowCount = briefLens && overflowStart > 0 ? visible.length - overflowStart : 0;
+      return { frontPage, overflowStart, overflowCount };
+    }
+
+    // The rail beside the five: storylines that moved most recently, the
+    // latest daily recap, and the email signup. A block with nothing to show
+    // is left out, never rendered as an empty heading.
+    function frontPageRailHtml() {
+      const recent = [...storylineIndex]
+        .filter((sl) => sl && sl.slug && sl.label)
+        .sort((a, b) => String(b.last_updated || '').localeCompare(String(a.last_updated || '')))
+        .slice(0, RAIL_STORYLINES);
+      // /api/storylines is English only.
+      const englishData = window.UI.locale === window.UI.defaultLocale ? '' : ' lang="en"';
+      const developing = recent.length ? `
+          <section class="fp-dev" aria-labelledby="fpDevHead">
+            <h2 class="fp-dev-h" id="fpDevHead">${esc(t('rail.developing'))}</h2>
+            <p class="fp-dev-sub">${esc(t('rail.developingSub'))}</p>
+            ${recent.map((sl) => `<a class="fp-sl" href="${esc(localHref('/storyline/' + sl.slug))}" data-storyline-rail="${esc(sl.slug)}">
+              <span class="fp-sl-label"><span>${esc(sl.label)}</span><span class="fp-sl-day">${esc(t('rail.storylineMeta', { day: sl.day_count || 1, n: sl.item_count || 0 }))}</span></span>
+              ${cleanText(sl.editorial?.whats_new || sl.latest_title) ? `<span class="fp-sl-new"${englishData}>${esc(cleanText(sl.editorial?.whats_new || sl.latest_title))}</span>` : ''}
+            </a>`).join('')}
+          </section>` : '';
+      return `
+        <aside class="fp-rail" aria-label="${esc(t('rail.label'))}">${developing}
+          <a class="fp-recap" href="${esc(localHref('/daily'))}">${esc(t('rail.recap'))}</a>
+          <div class="subscribe-cta fp-mail">
+            <p class="fp-mail-t">${esc(t('rail.mailTitle'))}</p>
+            <p class="fp-mail-s">${esc(t('rail.mailSub'))}</p>
+            <a class="fp-mail-btn" href="${esc(localHref('/subscribe'))}" data-subscribe-channel="email" data-subscribe-placement="feed_rail" data-subscribe-inline>${esc(t('rail.mailCta'))}</a>
+          </div>
+        </aside>`;
     }
 
     function frontPageEditionName(date) {
@@ -4790,7 +4926,7 @@
 
     function frontPageRuleHtml(remaining) {
       return `
-        <div class="fp-head fp-head-more">
+        <div class="fp-head fp-head-more fp-head-rest">
           <h2>${esc(t('fp.rest'))}</h2>
           <span class="fp-head-meta">${esc(t(remaining === 1 ? 'fp.moreOne' : 'fp.moreMany', { n: remaining }))}</span>
         </div>`;
@@ -4834,21 +4970,13 @@
       // The editorial caps split the window into a mixed, finishable brief
       // and the rest of the admitted pool. The rest stays expandable; it is
       // never dropped. Search and the firehose views show everything.
-      const overflowStart = !q && activeSection() === 'brief'
-        ? visible.findIndex((it) => it.beyond_cap)
-        : -1;
-      const overflowCount = overflowStart > 0 ? visible.length - overflowStart : 0;
-      // The front page is a newspaper composition of the cap-compliant Brief,
-      // never of the expandable pool. A thin day can have fewer than five
-      // primary cards; the fourth slot must not become a hidden over-cap card.
-      const capCompliant = overflowCount > 0 ? overflowStart : visible.length;
+      const { frontPage, overflowStart, overflowCount } = briefLayout(visible, !q && activeSection() === 'brief');
 
       // Reader-facing summary line: stories + recency, not pipeline jargon.
       const latestRunAt = runs.reduce((acc, r) => {
         const t = Date.parse(r?.run_at || '');
         return Number.isFinite(t) && t > acc ? t : acc;
       }, 0);
-      const updatedNote = latestRunAt ? ` · ${t('meta.updated', { when: fmtRelTime(new Date(latestRunAt).toISOString()) })}` : '';
       const newSince = visible.filter((it) => String(it.tier_hint || '') !== 'tier1_fresh' && isNewSinceLastVisit(it)).length;
       const newNote = newSince > 0 ? ` · ${t('meta.newSince', { n: newSince })}` : '';
       const selectedLabels = getSelectedLabels();
@@ -4868,7 +4996,7 @@
           ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      setMetaLine(`${countText}${updatedNote}${newNote}${labelNote}${hiddenNote}`);
+      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}`, liveCueParts());
       setFeedStatus(countText);
       syncViewControls();
 
@@ -4914,13 +5042,11 @@
           }${somethingToClear ? ` <button type="button" data-clear-filters="1">${esc(t('state.clearFilters'))}</button>` : ''}</div>`;
         }
       } else {
-        const frontPage = !q
-          && activeSection() === 'brief'
-          && capCompliant >= FRONT_PAGE_MIN_STORIES;
         const storyCards = visible.map((it, i) => cardHtml(it, {
           rank: i + 1,
           runId,
-          frontPage: frontPage && i < capCompliant ? frontPageRole(i) : '',
+          frontPage: frontPage && i < overflowStart ? frontPageRole(i) : '',
+          folded: overflowCount > 0 && i >= overflowStart,
         }));
         if (!q) {
           // Promos and editorial companion surfaces use story ranks, not the
@@ -4933,21 +5059,19 @@
             feedInserts.push(insert);
           }
           if (frontPage) {
-            // Nothing interrupts the front page or the heading under it:
-            // companions move a few stories into the rest of the brief, but
-            // never past a short cap-compliant prefix into the hidden pool.
-            const companionAfter = Math.min(capCompliant, FRONT_PAGE_STORIES + 3);
+            // Nothing interrupts the brief: companions follow its last
+            // story, and never land in the hidden pool below it.
+            const companionAfter = overflowStart;
             for (const insert of feedInserts) {
               insert.after = Math.max(Number(insert.after) || 0, companionAfter);
             }
             // The "rest of the brief" is the curated remainder, not the
             // expandable pool below the fold.
-            const restOfBrief = overflowCount > 0
-              ? Math.max(0, capCompliant - FRONT_PAGE_STORIES)
-              : visible.length - FRONT_PAGE_STORIES;
+            const restOfBrief = overflowStart - FRONT_PAGE_STORIES;
             if (restOfBrief > 0) {
               feedInserts.unshift({ after: FRONT_PAGE_STORIES, html: frontPageRuleHtml(restOfBrief) });
             }
+            feedInserts.unshift({ after: Math.min(FRONT_PAGE_STORIES, overflowStart), html: frontPageRailHtml() });
           }
           if (overflowCount > 0) {
             feedInserts.push({ after: overflowStart, html: poolMarkerHtml(overflowCount, isPoolOpen(), rangeLabel) });
@@ -4961,7 +5085,7 @@
           // Finish line for the Brief default — make the "finishable" promise
           // visible. Only on the Brief lens (not the firehose/topic views).
           if (activeSection() === 'brief') {
-            cards.push(hasMore ? truncatedMarkerHtml(totalItems, items.length) : endMarkerHtml(overflowCount));
+            cards.push(hasMore ? truncatedMarkerHtml(totalItems, items.length) : endMarkerHtml(overflowCount, frontPage ? overflowStart : 0));
           }
           html = cards.join('');
         } else {
@@ -5027,6 +5151,50 @@
       }
     }
 
+    // Shows a feed reply: the list, the status line and the reader-tuning
+    // note, then records the view and the impressions.
+    function applyFeedPayload(data) {
+      const items = data.items || [];
+      const runs = data.runs || [];
+      const runId = runs?.[0]?.run_at || null;
+      feedCache = {
+        items,
+        runs,
+        freshAdded: Number(data.tier1_blend?.fresh_added || 0),
+        runId,
+        totalItems: Number(data.total_items ?? items.length),
+        hasMore: Boolean(data.has_more),
+        labelCounts: (data.label_counts && typeof data.label_counts === 'object') ? data.label_counts : null,
+        updatedAt: runs?.[0]?.run_at || data.ledger?.updated_at || '',
+      };
+      itemsByKey = new Map(items.map((it) => [itemKey(it), it]));
+      feedFetchedAt = Date.now();
+      pendingFeed = null;
+      removeResumePill();
+      renderFeedList();
+      renderReaderTuningNote(data.reader_tuning);
+      maybeHighlightSharedItem();
+
+      posthogCapture('feed_view', {
+        items_count: items.length,
+        runs_count: runs.length,
+        fresh_added: feedCache.freshAdded,
+        selected_labels: getSelectedLabels(),
+      });
+
+      const impressions = items.slice(0, 200).map((it, i) => ({
+        event_type: 'impression',
+        item_id: it.id || `${it.url || ''}::${it.title || ''}`,
+        title: it.title || '',
+        url: it.url || '',
+        source: it.source || '',
+        rank_position: i + 1,
+        run_id: it.ingest_batch_id || it.run_id || runId,
+        ts: new Date().toISOString(),
+      }));
+      captureEvents(impressions);
+    }
+
     async function runInner() {
       // Decorations ride along but never gate the first paint: kick them off,
       // render as soon as feed data lands, re-render once they arrive.
@@ -5064,8 +5232,6 @@
         };
       }
       const items = data.items || [];
-      const runs = data.runs || [];
-      const runId = runs?.[0]?.run_at || null;
 
       // A share landing has its own, wider retry keyed on the default window
       // (maybeHighlightSharedItem widens straight to 30d). Widening to 3d here
@@ -5085,40 +5251,7 @@
         return;
       }
 
-      feedCache = {
-        items,
-        runs,
-        freshAdded: Number(data.tier1_blend?.fresh_added || 0),
-        runId,
-        totalItems: Number(data.total_items ?? items.length),
-        hasMore: Boolean(data.has_more),
-        labelCounts: (data.label_counts && typeof data.label_counts === 'object') ? data.label_counts : null,
-      };
-      itemsByKey = new Map(items.map((it) => [itemKey(it), it]));
-      feedFetchedAt = Date.now();
-      removeResumePill();
-      renderFeedList();
-      renderReaderTuningNote(data.reader_tuning);
-      maybeHighlightSharedItem();
-
-      posthogCapture('feed_view', {
-        items_count: items.length,
-        runs_count: runs.length,
-        fresh_added: feedCache.freshAdded,
-        selected_labels: getSelectedLabels(),
-      });
-
-      const impressions = items.slice(0, 200).map((it, i) => ({
-        event_type: 'impression',
-        item_id: it.id || `${it.url || ''}::${it.title || ''}`,
-        title: it.title || '',
-        url: it.url || '',
-        source: it.source || '',
-        rank_position: i + 1,
-        run_id: it.ingest_batch_id || it.run_id || runId,
-        ts: new Date().toISOString(),
-      }));
-      captureEvents(impressions);
+      applyFeedPayload(data);
 
       // Decoration pass, after analytics so it can't interleave with the
       // first-paint render: re-renders in place (renderFeedList skips the
@@ -5176,21 +5309,59 @@
       document.body.append(pill);
     }
 
-    async function probeFeedForNewRun() {
-      if (resumeProbing || runInFlight) return;
+    // Stories in a reply that the page lacks, among its first `limit`. A new
+    // run can reorder the same stories, which is not news.
+    function unseenStories(items, limit = items.length) {
+      return items.slice(0, limit).filter((it) => !itemsByKey.has(itemKey(it))).length;
+    }
+
+    // What the feed URL asks for, without the rolling window's timestamps,
+    // which change on every call.
+    function feedRequestKey() {
+      return JSON.stringify([getSelectedLabels(), presetDaysState, customRangeState.from, customRangeState.to, limitState]);
+    }
+
+    // The current feed URL's reply, without showing it; null on any failure.
+    async function fetchFeedQuietly() {
+      if (resumeProbing || runInFlight) return null;
       resumeProbing = true;
       try {
+        const key = feedRequestKey();
         const { response, data } = await fetchJsonWithTimeout(buildFeedUrl());
-        if (!response.ok || !data || Array.isArray(data)) return;
+        if (!response.ok || !data || Array.isArray(data)) return null;
         feedFetchedAt = Date.now();
-        // Say "new stories" only when the reply holds a story the page lacks;
-        // a new run can reorder the same stories.
-        const items = Array.isArray(data.items) ? data.items : [];
-        if (items.some((it) => !itemsByKey.has(itemKey(it)))) showResumePill();
+        return { key, data, items: Array.isArray(data.items) ? data.items : [] };
       } catch (_) {
+        return null;
       } finally {
         resumeProbing = false;
       }
+    }
+
+    async function probeFeedForNewRun() {
+      const reply = await fetchFeedQuietly();
+      if (reply && unseenStories(reply.items) > 0) showResumePill();
+    }
+
+    async function pollFeed() {
+      if (document.visibilityState !== 'visible' || viewState !== 'feed' || !feedFetchedAt) return;
+      const reply = await fetchFeedQuietly();
+      if (!reply || viewState !== 'feed' || reply.key !== feedRequestKey()) return;
+      const count = unseenStories(reply.items, BRIEF_STORIES);
+      if (!count) return;
+      const first = !pendingFeed;
+      pendingFeed = { key: reply.key, data: reply.data, count };
+      showNewStoriesChip();
+      if (first) posthogCapture('feed_new_stories_shown', { count, selected_labels: getSelectedLabels() });
+    }
+
+    // The chip: show the reply the poll fetched, in place, with no reload.
+    function applyPendingFeed() {
+      const pending = pendingFeed;
+      if (!pending) return;
+      posthogCapture('feed_new_stories_refresh', { count: pending.count, selected_labels: getSelectedLabels() });
+      if (pending.key === feedRequestKey() && viewState === 'feed' && !runInFlight) applyFeedPayload(pending.data);
+      else refreshFeed({ exitSaved: true });
     }
 
     function onPageResume() {
@@ -5243,18 +5414,13 @@
       if (!list) return;
 
       // YouTube answers a missing still with a 404 whose body is a 120x90
-      // placeholder, which the browser loads instead of failing. A lead whose
-      // video has no HD still falls back once; a card whose video is gone
-      // loses the still. Load and error do not bubble, hence the capture phase.
+      // placeholder, which the browser loads instead of failing. A card whose
+      // video is gone loses the still. Load and error do not bubble, hence the
+      // capture phase.
       const settleStill = (e) => {
         const img = e.target;
         if (!(img instanceof HTMLImageElement) || !img.closest('.card-thumb')) return;
         if (e.type === 'load' && img.naturalWidth > 120) return;
-        if (img.dataset.fallbackSrc) {
-          img.src = img.dataset.fallbackSrc;
-          delete img.dataset.fallbackSrc;
-          return;
-        }
         img.closest('article')?.classList.remove('has-thumb');
         img.closest('.card-thumb').remove();
       };
@@ -5690,6 +5856,11 @@
     });
     window.addEventListener('pageshow', (event) => {
       if (event.persisted) onPageResume();
+    });
+    setInterval(tickLiveCue, 60 * 1000);
+    setInterval(pollFeed, FEED_POLL_MS);
+    document.getElementById('meta').addEventListener('click', (e) => {
+      if (e.target.closest('[data-live-refresh]')) applyPendingFeed();
     });
     window.addEventListener('pageshow', (event) => {
       if (!event.persisted) return;

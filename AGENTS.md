@@ -376,11 +376,14 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `--font-display`/`--font-serif`/`--font-sans`/`--font-mono`, all Geist,
   self-hosted in `web/fonts/`); pages and render templates
   consume those tokens and must not redefine them (`BroadsheetThemeTest`).
-  `front-page.css` sets the Brief's first five stories as a newspaper front
-  page for both `index.html` and `ko/index.html`. The home page is one 980px
-  column: masthead, the view bar (Brief and All tabs, every other view in a
-  More select), then the list, with only the watchlist module
-  (readers who watch something) between them. `nav-updates.js` (shared,
+  `front-page.css` lays out the home page of every language on a 1240px
+  page: masthead, the view bar (Brief and All tabs, every other view in a
+  More select), then the list, with only the watchlist module (readers who
+  watch something) between them. On the default Brief the list opens with
+  "Today in 30 seconds" (the first five stories, each with its why line,
+  beside a rail of developing storylines, the daily recap link and the email
+  signup), then "The rest of the brief" to story 12; every list row puts the
+  source in a right column aligned with the rail. `nav-updates.js` (shared,
   deferred) renders published-item discovery in the Desk and section roots;
   `editorial-state.js` tracks opened versions.
   `updates.html` is the complete Latest/Unread collection.

@@ -1,6 +1,6 @@
 // Video cards (2026-12-05): a YouTube item shows the video's still beside its
-// headline, or full width above it as the front-page lead. The still is a
-// pointer-only duplicate of the headline link and carries the same tracking.
+// headline in every position. The still is a pointer-only duplicate of the
+// headline link and carries the same tracking.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -83,10 +83,10 @@ assert.match(link, / href="https:\/\/youtu\.be\/bDeg7BJWVFU" target="_blank" rel
 assert.match(link, / data-track="item-link" data-item-id="[^"]+" data-source="yt_ai_native_dev" data-rank="11" data-run-id="r1"/);
 assert.equal(img, 'src="https://i.ytimg.com/vi/bDeg7BJWVFU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"');
 
-// The lead asks for the HD still, eagerly, with the still every video has as its fallback.
+// The lead's still is on the first screen, so it loads eagerly.
 const lead = cardHtml(video, { rank: 1, frontPage: 'lead' });
 assert.match(lead, /<article class="has-thumb fp-lead"/);
-assert.equal(thumb(lead)[2], 'src="https://i.ytimg.com/vi/bDeg7BJWVFU/hq720.jpg" data-fallback-src="https://i.ytimg.com/vi/bDeg7BJWVFU/hqdefault.jpg" alt="" width="1280" height="720" decoding="async"');
+assert.equal(thumb(lead)[2], 'src="https://i.ytimg.com/vi/bDeg7BJWVFU/mqdefault.jpg" alt="" width="320" height="180" decoding="async"');
 
 // Any link that names one video gets its still; anything else gets none.
 for (const url of [
