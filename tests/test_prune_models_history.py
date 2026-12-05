@@ -1,4 +1,4 @@
-import sys, tempfile, json
+import sys, tempfile, json, unittest
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, str(Path.cwd() / "pipeline"))
@@ -35,3 +35,36 @@ def test_prune_dated_dir_dry_run_reports_without_deleting():
         out = pr.prune_dated_dir(d, max_age_days=90, dry_run=True)
         assert out["files_deleted"] == 1
         assert (d / f"{old}.json").exists()
+
+def test_prune_dated_dir_keeps_named_days_up_to_their_own_limit():
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        today = datetime.now(timezone.utc).date()
+        graded = (today - timedelta(days=20)).isoformat()
+        ungraded = (today - timedelta(days=21)).isoformat()
+        graded_too_old = (today - timedelta(days=60)).isoformat()
+        for day in (graded, ungraded, graded_too_old):
+            (d / f"{day}.json").write_text("{}")
+        out = pr.prune_dated_dir(d, max_age_days=14, keep_stems={graded, graded_too_old}, keep_max_age_days=45)
+        assert (d / f"{graded}.json").exists()
+        assert not (d / f"{ungraded}.json").exists()
+        assert not (d / f"{graded_too_old}.json").exists()
+        assert out["files_deleted"] == 2 and out["kept"] == 1, out
+
+def test_labeled_days_reads_daily_label_files():
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        (d / "daily-2026-11-25.json").write_text("{}")
+        (d / "weekly-2026-W44.json").write_text("{}")
+        (d / "daily-notadate.json").write_text("{}")
+        assert pr.labeled_days(d) == {"2026-11-25"}
+    assert pr.labeled_days(Path("/nonexistent-dir-xyz")) == set()
+
+
+def load_tests(loader, tests, pattern):
+    """Run the plain-function tests under `unittest discover` (the CI runner)."""
+    suite = unittest.TestSuite()
+    for name, obj in sorted(globals().items()):
+        if name.startswith("test_") and callable(obj):
+            suite.addTest(unittest.FunctionTestCase(obj, description=name))
+    return suite
