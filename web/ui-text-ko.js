@@ -53,7 +53,7 @@ window.UI = {
     "nav.desc.community": "리캡을 에이전트가 스레드로 다시 풀어 씁니다",
     "nav.desc.daily": "오늘 달라진 점",
     "nav.desc.foundations": "오래 쓰는 개념 해설",
-    "nav.desc.home": "순위로 정렬한, 끝이 있는 읽을거리",
+    "nav.desc.home": "순위로 정렬한 에이전트 스택 변경 소식",
     "nav.desc.map": "프로덕션 에이전트를 위한 핵심 노하우",
     "nav.desc.models": "모델 가격과 성능 레이더",
     "nav.desc.playbook": "바로 적용할 수 있는 엔지니어링 교훈",
