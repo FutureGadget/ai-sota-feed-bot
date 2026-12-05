@@ -5,6 +5,8 @@ import crypto from 'node:crypto';
 import {
   collapseStoryClusters,
   isOpinionItem,
+  isResearchItem,
+  isVideoItem,
   orderWithEditorialCaps,
   readEditorial,
   withoutQuarantined,
@@ -332,6 +334,89 @@ function applyLabelFilter(items, selectedLabels) {
     if (briefMode && !isBriefExcludedReleaseItem(it)) return true;
     return labelsFromItem(it).some((l) => selected.has(l));
   });
+}
+
+// The Brief lens of a calendar date range (the home page's 3, 7 and 30 day
+// views) reads the run pool in the edition ranking's order and still opens as
+// a front page. The two functions below keep its top mixed. The 24-hour
+// Brief does not use them: lib/reader-order.js composes it.
+//
+// The stable score can put four cards from one source in the five-story front
+// page. Only the top band is rebalanced, and only from the cap-compliant
+// prefix, so an over-cap story never jumps the fold.
+const BRIEF_TOP_BAND = 5;
+const BRIEF_MAX_PER_SOURCE = 3;
+
+function balanceTopBand(items, primaryCount, topN = BRIEF_TOP_BAND, maxPerSource = BRIEF_MAX_PER_SOURCE) {
+  const list = Array.isArray(items) ? items : [];
+  const primary = list.slice(0, Math.max(0, primaryCount));
+  const overflow = list.slice(Math.max(0, primaryCount));
+  if (primary.length <= maxPerSource) return list;
+
+  const head = primary.slice(0, topN);
+  const tail = primary.slice(topN);
+  const counts = new Map();
+  const out = [];
+
+  for (const item of head) {
+    const source = String(item?.source || 'unknown');
+    const count = Number(counts.get(source) || 0);
+    if (count < maxPerSource || !tail.length) {
+      out.push(item);
+      counts.set(source, count + 1);
+      continue;
+    }
+    const idx = tail.findIndex((cand) =>
+      Number(counts.get(String(cand?.source || 'unknown')) || 0) < maxPerSource);
+    if (idx === -1) {
+      out.push(item);
+      counts.set(source, count + 1);
+      continue;
+    }
+    const replacement = tail[idx];
+    tail[idx] = item; // displaced card keeps the promoted card's tail slot
+    out.push(replacement);
+    const replacementSource = String(replacement?.source || 'unknown');
+    counts.set(replacementSource, Number(counts.get(replacementSource) || 0) + 1);
+  }
+
+  return out.concat(tail, overflow);
+}
+
+// The ranker caps research in an edition's top ten and keeps a paper or a
+// long video out of the lead (pipeline/ranking.py enforce_top_band_constraints).
+// A range accumulates many editions by score, where an on-topic arXiv paper
+// scores as high as anything, so the same rules are applied here.
+// Each top-band seat goes to the best remaining story the rules allow; a story
+// passed over keeps its place in line for the next seat, so nothing is dropped
+// and the rest of the order is untouched. Only the cap-compliant prefix moves.
+function applyTopBandRules(items, primaryCount, rules) {
+  const list = Array.isArray(items) ? items : [];
+  if (!rules || rules.enabled === false) return list;
+  const remaining = list.slice(0, Math.max(0, primaryCount));
+  const overflow = list.slice(Math.max(0, primaryCount));
+  const topN = Math.max(1, Number(rules.top_n) || 10);
+  const maxResearch = Number.isFinite(Number(rules.max_research)) ? Number(rules.max_research) : Infinity;
+  const badLead = (it) =>
+    (rules.lead_excludes_research && isResearchItem(it)) || (rules.lead_excludes_video && isVideoItem(it));
+
+  const band = [];
+  let research = 0;
+  while (band.length < topN && remaining.length) {
+    let idx;
+    if (band.length === 0) {
+      // The lead comes from the top band itself: a day of nothing but papers
+      // keeps its paper lead.
+      idx = remaining.slice(0, topN).findIndex((it) => !badLead(it));
+    } else {
+      idx = remaining.findIndex((it) => !isResearchItem(it) || research < maxResearch);
+    }
+    if (idx === -1) idx = 0;
+    const [picked] = remaining.splice(idx, 1);
+    if (isResearchItem(picked)) research += 1;
+    band.push(picked);
+  }
+  return band.concat(remaining, overflow);
 }
 
 const LABEL_COUNT_KEYS = ['brief', 'platform', 'research', 'release', 'news', 'opinion'];
@@ -715,7 +800,8 @@ function readRunIndexSummaries() {
 // The Brief is the 24-hour arrival window on the brief lens, what the home
 // page requests. Its order is the reader order (lib/reader-order.js): no source
 // or role caps, no fold flag, no reader tuning. Every other view keeps the
-// editorial caps over the order its source gives it.
+// editorial caps over the order its source gives it, and the Brief lens of a
+// calendar date range keeps the top-band rules on top of them.
 function inReaderOrder(cards, editorial) {
   const options = readerOrderOptions(editorial?.reader_rank?.composition);
   return readerOrder(cards, options).map(({ card, seat, held }) => ({
@@ -727,7 +813,8 @@ function inReaderOrder(cards, editorial) {
 
 function assembleServedPool(items, { from, to, windowMode, selectedLabels, editorial, readerTuning, limit }) {
   const windowItems = filterItemsByPublishWindow(items, from, to, windowMode);
-  const brief = windowMode === 'arrival' && selectedLabels.includes('brief');
+  const briefLens = selectedLabels.includes('brief');
+  const brief = briefLens && windowMode === 'arrival';
   const stories = collapseStoryClusters(windowItems, editorial);
   const editorialItems = brief ? withoutQuarantined(stories, editorial) : orderWithEditorialCaps(stories, editorial);
   const tuning = brief ? null : readerTuning;
@@ -735,7 +822,14 @@ function assembleServedPool(items, { from, to, windowMode, selectedLabels, edito
     withReaderAdjustment({ ...it, labels: labelsFromItem(it) }, tuning)
   );
   const filtered = applyLabelFilter(mergedWithLabels, selectedLabels);
-  const ordered = brief ? inReaderOrder(filtered, editorial) : filtered;
+  let ordered = filtered;
+  if (brief) {
+    ordered = inReaderOrder(filtered, editorial);
+  } else if (briefLens) {
+    const firstOverflow = filtered.findIndex((it) => it.beyond_cap);
+    const primaryCount = firstOverflow === -1 ? filtered.length : firstOverflow;
+    ordered = balanceTopBand(applyTopBandRules(filtered, primaryCount, editorial?.brief_top_band), primaryCount);
+  }
   return {
     items: ordered.slice(0, limit),
     totalItems: filtered.length,

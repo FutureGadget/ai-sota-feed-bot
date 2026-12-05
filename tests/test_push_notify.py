@@ -12,15 +12,18 @@ import contextlib
 import io
 import json
 import os
+import re
 import threading
 import unittest
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from unittest import mock
 
 from pipeline import locales
 from pipeline import push_notify as push
 
+ROOT = Path(__file__).resolve().parents[1]
 CFG = push.Config()
 UI = {code: locales.ui(code) for code in locales.LOCALES}
 PAGES = {
@@ -97,6 +100,11 @@ class DetectTest(unittest.TestCase):
         ]
         self.assertEqual([s["title"] for s in push.front_page(feed, 2)], ["A", "B"])
         self.assertEqual([s["title"] for s in push.front_page(feed, 5)], ["A", "B", "C"])
+
+    def test_the_seats_are_the_ones_the_brief_order_gives(self) -> None:
+        source = (ROOT / "lib" / "reader-order.js").read_text(encoding="utf-8")
+        seats = re.search(r"const SEATED = new Set\(\[([^\]]+)\]\)", source)
+        self.assertEqual(set(re.findall(r"'(\w+)'", seats.group(1))), set(push.FRONT_SEATS))
 
     def test_an_unlabelled_brief_has_no_front_page(self) -> None:
         # Newest first: every arrival would lead it and push.

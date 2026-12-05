@@ -35,7 +35,7 @@ test('the owner-approved trial day composes the approved top 12', () => {
   assert.deepEqual([...served(order)].sort((a, b) => a - b), trial.map((_, i) => i + 1));
 });
 
-test('the order does not depend on the order the cards arrive in', () => {
+test('the twelve do not depend on the order the cards arrive in', () => {
   const expected = served(readerOrder(trial));
   assert.deepEqual(served(readerOrder([...trial].reverse())).slice(0, 12), expected.slice(0, 12));
 });
@@ -83,6 +83,27 @@ test('the lead rule holds with no labels, and never lifts a card over the seated
   assert.deepEqual(ids(readerOrder(unlabelled)), ['post', 'paper']);
   const mixed = [card('paper', ['new', 'core', 0.9], { type: 'paper' }), card('noise', ['noise', 'core', 0.5]), ...unlabelled.slice(1)];
   assert.deepEqual(ids(readerOrder(mixed)), ['paper', 'noise', 'post'], 'a noise or unlabelled card does not take the lead from a seated paper');
+});
+
+test('cards of one run are newest published first, so a batch of papers does not lead it', () => {
+  const run = '2026-12-05T02:07:00Z';
+  const papers = Array.from({ length: 13 }, (_, i) =>
+    card(`paper${i}`, null, { type: 'paper', url: `https://arxiv.org/abs/${i}`, first_seen: run, published: '2026-12-03T18:00:00Z' })
+  );
+  const post = card('post', null, { url: 'https://zed.example/post', first_seen: run, published: '2026-12-05T01:30:00Z' });
+  assert.equal(readerOrder([...papers, post])[0].card.id, 'post');
+  const undated = card('undated', null, { url: 'https://zed.example/undated', first_seen: run });
+  assert.equal(readerOrder([...papers, undated])[0].card.id, 'undated', 'past twelve papers the lead still goes to the story that is not one');
+});
+
+test('a card says why it has no seat: past the changed places, or its account already has one', () => {
+  const changed = [0.95, 0.94, 0.93, 0.92].map((sc, i) => card(`c${i}`, ['changed', 'core', sc]));
+  const proven = Array.from({ length: 10 }, (_, i) => card(`p${i}`, ['proven', 'core', 0.05]));
+  const full = readerOrder([...changed, ...proven]);
+  assert.equal(full.find((r) => r.card.id === 'c3').held, 'changed_limit');
+  const post = (id, score) => card(id, ['proven', 'core', score], { source: 'x_someone', type: 'opinion' });
+  const thin = readerOrder([post('p1', 0.9), post('p2', 0.8)]);
+  assert.deepEqual(thin.map((r) => [r.seat, r.held]), [['proven', undefined], ['ranked', 'account']], 'with seats to spare');
 });
 
 test('the composition numbers come from the published config, with defaults for what is missing', () => {
