@@ -525,6 +525,7 @@ def translate_candidates(
             f"fields={len(entries)} reused={len(plan.reused)} sent={len(plan.queued)}"
         )
         values = dict(plan.reused)
+        cost = 0.0
         if plan.queued:
             print(f"  Translating {len(plan.queued)} of {len(entries)} fields via {model}...", end="", flush=True)
             start = time.monotonic()
@@ -547,6 +548,7 @@ def translate_candidates(
                 continue
             print(f" done ({time.monotonic() - start:.1f}s)")
             values |= {j: result.fields[str(j)] for j in plan.queued}
+            cost = result.cost_usd
 
         translated = _translated_fields(entries, values)
         for w in _validate_translation(translated, candidate["contract"], surface):
@@ -559,7 +561,7 @@ def translate_candidates(
         temporary_path.write_text(text, encoding="utf-8")
         temporary_path.replace(artifact_path)
         print(f"  Written: {artifact_path.relative_to(ROOT)}")
-        print(f"{page_log} result=written")
+        print(f"{page_log} result=written usd={cost:.4f}")
         report.translated += 1
         report.fields_reused += len(plan.reused)
         report.fields_sent += len(plan.queued)
