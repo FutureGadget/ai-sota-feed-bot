@@ -4,7 +4,7 @@
 Blends two signals per source over a rolling window:
   - explicit: net reader feedback (useful / irrelevant / hype) from
     data/feedback/events.jsonl
-  - implicit: click-through rate — per-source clicks pulled from PostHog
+  - implicit (off while `ctr_enabled: false`): click-through rate - per-source clicks pulled from PostHog
     (`sync-ctr` writes data/feedback/ctr_clicks.json) divided by rank-weighted
     exposure computed locally from data/processed/runs snapshots (the web
     client only reports batched impression counts, so exposure cannot come
@@ -49,6 +49,7 @@ DEFAULTS = {
     "window_days": 30,
     "max_abs_adjustment": 0.15,
     "explicit_weight": 0.10,  # delta for a source with unanimously useful feedback
+    "ctr_enabled": True,
     "ctr_weight": 0.08,       # delta per doubling/halving of CTR vs global CTR
     "min_explicit_events": 3,
     "min_exposure": 25.0,
@@ -169,7 +170,8 @@ def compute_adjustments(cfg: dict) -> dict:
             ctr_ratio = smoothed_ctr / global_ctr
             # log2: +ctr_weight per doubling of CTR vs global; clamp ratio
             # influence to two doublings so outliers can't dominate.
-            delta_ctr = float(cfg["ctr_weight"]) * max(-2.0, min(2.0, math.log2(ctr_ratio)))
+            if cfg["ctr_enabled"]:
+                delta_ctr = float(cfg["ctr_weight"]) * max(-2.0, min(2.0, math.log2(ctr_ratio)))
 
         total = max(-cap, min(cap, delta_explicit + delta_ctr))
         details[src] = {
@@ -198,7 +200,7 @@ def compute_adjustments(cfg: dict) -> dict:
 def print_report(result: dict) -> None:
     print(
         f"auto_tune window={result['window_days']}d runs={result['runs_in_window']} "
-        f"global_ctr={result['global_ctr']} adjusted_sources={len(result['adjustments'])}"
+        f"global_ctr={result['global_ctr']} ctr_enabled={result['config']['ctr_enabled']} adjusted_sources={len(result['adjustments'])}"
     )
     rows = sorted(result["details"].items(), key=lambda kv: -abs(kv[1]["delta_total"]))
     header = f"{'source':<32} {'exposure':>9} {'clicks':>7} {'ctr_x':>6} {'fb(u/i/h)':>10} {'d_exp':>7} {'d_ctr':>7} {'total':>7}"
