@@ -5,7 +5,7 @@
 | Phase | Change | State |
 |---|---|---|
 | 0 | Judge floor on the edition's top-band promotion | PR #679 |
-| 1 | Log item-level impressions with positions | planned |
+| 1 | Log item-level impressions with positions | PR #683 |
 | 2 | Turn the click-rate part of source tuning off | PR #682 |
 | 3 | Brief rank scorecard and an owner grading packet | planned |
 | 4 | Run the setwise comparison against owner grades | workflow in PR #681, run it from `main` after merge |
