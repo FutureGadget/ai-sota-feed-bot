@@ -103,16 +103,20 @@ test('opinions have their own lens, stay in the Brief, and leave News and Platfo
   );
 });
 
-test('opinions above the Brief fold are capped as their own lane, not the blogs', async (t) => {
+test('the Brief serves every opinion with no fold flag; the Opinions view keeps its lane cap', async (t) => {
   const blogs = Array.from({ length: 6 }, (_, i) =>
     card(`https://blog${i}.example/post`, { source: `blog_${i}`, utility: 1 - i / 100 })
   );
   setup(t, [...[1, 2, 3, 4].map((n) => opinion(n, 5 - n / 10)), ...blogs]);
 
   const brief = await invoke({ ...WINDOW, label: 'brief' });
-  const above = brief.items.filter((it) => !it.beyond_cap);
-  assert.equal(above.filter((it) => it.type === 'opinion').length, 2);
-  assert.equal(above.filter((it) => it.type === 'news').length, 6);
-  const folded = brief.items.filter((it) => it.beyond_cap);
-  assert.deepEqual(folded.map((it) => it.url), ['https://x.com/a3/status/3', 'https://x.com/a4/status/4']);
+  assert.equal(brief.items.filter((it) => it.type === 'opinion').length, 4);
+  assert.equal(brief.items.length, 10);
+  assert.ok(brief.items.every((it) => !('beyond_cap' in it)));
+
+  const opinions = await invoke({ ...WINDOW, label: 'opinion' });
+  assert.deepEqual(
+    opinions.items.filter((it) => it.beyond_cap).map((it) => it.url),
+    ['https://x.com/a3/status/3', 'https://x.com/a4/status/4']
+  );
 });

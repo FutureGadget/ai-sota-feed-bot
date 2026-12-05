@@ -16,7 +16,7 @@ Each trigger is a switch per reader. All default on.
 
 | switch | event | push text | opens |
 | --- | --- | --- | --- |
-| Front page | a story newly enters the first five cap-compliant stories of the default Brief (24-hour arrival window, home order) | "New on the front page" and the story title | `/story/<sid>` |
+| Front page | a story newly enters the first five stories of the default Brief (24-hour arrival window, home order) while holding a seat in its composed twelve. A card without reader labels holds no seat, so a Brief with no labelled card sends no front-page push | "New on the front page" and the story title | `/story/<sid>` |
 | Watchlist | a story about a watched topic arrived since the last run (`data/watch/index.json`, at most 3 per topic) | "Watchlist · <topic>" and the story title | `/story/<sid>` |
 | Followed storylines | a followed storyline's `last_updated` moved (`data/storylines/index.json`) | "Storyline update · <name>" and the newest item's title | `/storyline/<slug>` |
 | Daily and weekly recaps | `data/daily/latest.json` changed date, or `data/weekly/latest.json` changed week | "The daily recap is ready" and the recap's first highlight | `/daily/<date>`, `/weekly/<week>` |

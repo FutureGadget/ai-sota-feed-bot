@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-import { READER_ORDER_DEFAULTS, readerOrder } from '../lib/reader-order.js';
+import { READER_ORDER_DEFAULTS, readerOrder, readerOrderOptions } from '../lib/reader-order.js';
 
 const trial = JSON.parse(
   fs.readFileSync(new URL('./fixtures/reader_order_2026-12-05.json', import.meta.url), 'utf8')
@@ -17,48 +17,78 @@ function card(id, reader, extra = {}) {
 
 const ids = (rows) => rows.map((r) => r.card.id);
 
+const served = (rows) => rows.map((r) => r.card.served);
+
 test('the owner-approved trial day composes the approved top 12', () => {
   const order = readerOrder(trial);
-  const top = order.slice(0, 12).map((r) => r.servedRank);
+  const top = served(order.slice(0, 12));
   assert.deepEqual(top, [8, 11, 19, 15, 1, 36, 29, 42, 47, 12, 14, 44]);
-  const second = order.find((r) => r.servedRank === 54);
+  const second = order.find((r) => r.card.served === 54);
   assert.equal(second.seat, 'ranked', 'the second post from one X account loses its seat');
   assert.equal(second.held, 'account');
-  const why = Object.fromEntries(order.filter((r) => r.held).map((r) => [r.servedRank, r.held]));
+  const why = Object.fromEntries(order.filter((r) => r.held).map((r) => [r.card.served, r.held]));
   assert.deepEqual(why, { 67: 'judge', 65: 'judge', 54: 'account', 41: 'new_limit', 5: 'new_limit' }, 'every card that outscored the last seat says why it has none');
   const hackerNews = order.slice(0, 12).filter((r) => r.card.source === 'hackernews_ai').length;
   assert.equal(hackerNews, 4, 'no cap per feed source: four proven Hacker News stories keep their seats');
-  for (const served of [19, 42, 8, 11, 44, 15]) assert.ok(top.includes(served), `served ${served} is in the top 12`);
-  for (const served of [2, 3, 4, 6, 7, 9]) assert.ok(!top.includes(served), `served ${served} is not in the top 12`);
+  for (const n of [2, 3, 4, 6, 7, 9]) assert.ok(!top.includes(n), `card ${n} of the old order is not in the top 12`);
   assert.equal(order.length, trial.length);
-  assert.deepEqual([...order.map((r) => r.servedRank)].sort((a, b) => a - b), trial.map((_, i) => i + 1));
+  assert.deepEqual([...served(order)].sort((a, b) => a - b), trial.map((_, i) => i + 1));
 });
 
-test('stories the per-source cap folded can reach the reader top', () => {
-  const top = readerOrder(trial).slice(0, 12);
-  const folded = top.filter((r) => r.card.beyond_cap).map((r) => r.servedRank);
-  assert.ok(folded.includes(42) && folded.includes(44), `served 42 and 44 lift above the fold: ${folded}`);
+test('the order does not depend on the order the cards arrive in', () => {
+  const expected = served(readerOrder(trial));
+  assert.deepEqual(served(readerOrder([...trial].reverse())).slice(0, 12), expected.slice(0, 12));
 });
 
-test('with no labelled card the reader order is the served order', () => {
-  const cards = ['a', 'b', 'c'].map((id) => card(id));
-  const order = readerOrder(cards);
-  assert.deepEqual(ids(order), ['a', 'b', 'c']);
-  assert.deepEqual(order.map((r) => r.seat), ['unlabelled', 'unlabelled', 'unlabelled']);
-  assert.deepEqual(order.map((r) => r.servedRank), [1, 2, 3]);
-});
-
-test('labelled cards lead by score and unlabelled cards follow in served order', () => {
+test('with no labelled card the Brief is every card, newest first', () => {
   const cards = [
-    card('u1'),
+    card('old', null, { first_seen: '2026-12-05T01:00:00Z' }),
+    card('new', null, { first_seen: '2026-12-05T09:00:00Z' }),
+    card('mid', null, { first_seen: '2026-12-05T05:00:00Z' }),
+  ];
+  const order = readerOrder(cards);
+  assert.deepEqual(ids(order), ['new', 'mid', 'old']);
+  assert.deepEqual(order.map((r) => r.seat), ['unlabelled', 'unlabelled', 'unlabelled']);
+});
+
+test('labelled cards lead by score and unlabelled cards follow, newest first', () => {
+  const cards = [
+    card('u-old', null, { first_seen: '2026-12-05T01:00:00Z' }),
     card('low', ['proven', 'core', 0.2]),
-    card('u2'),
+    card('u-new', null, { first_seen: '2026-12-05T09:00:00Z' }),
     card('high', ['changed', 'core', 0.9]),
     card('noise', ['noise', 'core', 0.95]),
   ];
   const order = readerOrder(cards);
-  assert.deepEqual(ids(order), ['high', 'low', 'noise', 'u1', 'u2']);
+  assert.deepEqual(ids(order), ['high', 'low', 'noise', 'u-new', 'u-old']);
   assert.deepEqual(order.map((r) => r.seat), ['changed', 'proven', 'ranked', 'unlabelled', 'unlabelled']);
+});
+
+test('the lead is never a paper or a video: the best seated card that is neither moves up', () => {
+  const cards = [
+    card('paper', ['new', 'core', 0.9], { type: 'paper' }),
+    card('video', ['proven', 'core', 0.8], { type: 'video' }),
+    card('post', ['proven', 'core', 0.7]),
+    card('research-slot', ['proven', 'core', 0.6], { v2_slot: 'research_watch' }),
+  ];
+  assert.deepEqual(ids(readerOrder(cards)), ['post', 'paper', 'video', 'research-slot']);
+  assert.deepEqual(ids(readerOrder(cards.filter((c) => c.id !== 'post'))), ['paper', 'video', 'research-slot'], 'a day of nothing else keeps its paper lead');
+});
+
+test('the lead rule holds with no labels, and never lifts a card over the seated ones', () => {
+  const unlabelled = [
+    card('paper', null, { type: 'paper', first_seen: '2026-12-05T09:00:00Z' }),
+    card('post', null, { first_seen: '2026-12-05T05:00:00Z' }),
+  ];
+  assert.deepEqual(ids(readerOrder(unlabelled)), ['post', 'paper']);
+  const mixed = [card('paper', ['new', 'core', 0.9], { type: 'paper' }), card('noise', ['noise', 'core', 0.5]), ...unlabelled.slice(1)];
+  assert.deepEqual(ids(readerOrder(mixed)), ['paper', 'noise', 'post'], 'a noise or unlabelled card does not take the lead from a seated paper');
+});
+
+test('the composition numbers come from the published config, with defaults for what is missing', () => {
+  assert.deepEqual(readerOrderOptions(null), { ...READER_ORDER_DEFAULTS });
+  const options = readerOrderOptions({ size: 10, changed_seats: 2, new_seats: 'four', judge_floor: 0.5 });
+  assert.deepEqual(options, { ...READER_ORDER_DEFAULTS, size: 10, changedSeats: 2, judgeFloor: 0.5 });
 });
 
 test('seat limits cap changed and core new stories, then any eligible card fills', () => {
@@ -106,14 +136,14 @@ test('a card under the judge floor waits after the top; an unjudged one may lead
   assert.deepEqual(ids(readerOrder(cards, { judgeFloor: 0.3 })), ['weak', 'judged', 'unjudged']);
 });
 
-test('ties keep served order and a malformed label counts as unlabelled', () => {
+test('equal scores put the newer card first and a malformed label counts as unlabelled', () => {
   const cards = [
-    card('second', ['proven', 'core', 0.5]),
-    card('first', ['proven', 'core', 0.5]),
+    card('older', ['proven', 'core', 0.5], { first_seen: '2026-12-05T01:00:00Z' }),
+    card('newer', ['proven', 'core', 0.5], { first_seen: '2026-12-05T02:00:00Z' }),
     { id: 'bad-job', reader: { job: 'other' }, reader_score: 0.9 },
     { id: 'no-score', reader: { job: 'changed', distance: 'core' } },
   ];
-  assert.deepEqual(ids(readerOrder(cards)), ['second', 'first', 'bad-job', 'no-score']);
+  assert.deepEqual(ids(readerOrder(cards)), ['newer', 'older', 'bad-job', 'no-score']);
 });
 
 test('an X account holds one seat, and other sources are not capped', () => {
