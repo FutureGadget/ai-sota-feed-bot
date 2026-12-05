@@ -254,9 +254,17 @@ class FailOpenTest(ReaderPassCase):
         self.assertEqual(self.reader_requests(), [])
         self.assertEqual((diag["skipped"], diag["reason"]), (1, "disabled"))
 
-    def test_the_time_budget_bounds_the_requests(self):
+    def test_requests_that_miss_the_time_budget_leave_the_items_unlabelled(self):
         judged = self.gate([article(n) for n in range(4)])
-        out, diag = self.label(judged, cfg=self.judge_cfg(self.tmp, time_budget_seconds=1e-9))
+        jev = FakeJev(reader_labels.request_config(self.cfg, READER_CFG), self.tmp / "cache", self.sent)
+        answer = jev._post
+
+        def slow_post(payload):
+            time.sleep(0.2)
+            return answer(payload)
+
+        jev._post = slow_post
+        out, diag = reader_labels.apply(judged, self.judge_cfg(self.tmp, time_budget_seconds=0.01), READER_CFG, provider=jev)
         self.assertEqual((diag["labelled"], diag["skipped"], diag["reason"]), (0, 4, "time_budget"))
         self.assert_untouched(judged, out)
 
