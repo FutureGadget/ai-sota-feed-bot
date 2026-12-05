@@ -156,7 +156,9 @@ available to each function.
   `edition_slot`). Unjudged items are included without a score. Keyed by UTC
   run date, so a deck reads the run dates covering its published window and
   filters by `published`. Retention 14 days (`prune_runtime_data.py
-  --pool-days`). Not read by any API or the static build.
+  --pool-days`). A day that has a `daily-<date>.json` label file is kept for
+  the `data/processed` window (45 days) instead, so the Brief scorecard can
+  still replay a day the owner graded. Not read by any API or the static build.
 - `data/quality/deck_benchmark/labels/<deck>-<window>.json` — committed owner
   grades for the deck selector benchmark, written by
   `scripts/deck_replay.py --packet`: `deck`, `window`, `guide`, and `stories`
