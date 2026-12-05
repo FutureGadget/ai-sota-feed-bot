@@ -3274,42 +3274,140 @@
       }
     }
 
-    function captureEvents(events) {
-      if (!events?.length) return;
-      const allImpression = events.every((e) => e.event_type === 'impression');
-      if (allImpression) {
-        posthogCapture('impression_batch', {
-          count: events.length,
-          run_id: events[0]?.run_id || null,
-        });
-      } else {
-        for (const ev of events) {
-          // `click` alone feeds auto_tune.py's per-source CTR; opening a
-          // brief in place is not a visit to the source.
-          if (ev.event_type !== 'click' && ev.event_type !== 'brief_open') continue;
-          posthogCapture(ev.event_type, {
-            item_id: ev.item_id || null,
-            source: ev.source || null,
-            rank_position: ev.rank_position || null,
-            run_id: ev.run_id || null,
-            url: ev.url || null,
-          });
-        }
-      }
-    }
-
-    function trackItemLink(a, eventType) {
-      captureEvents([{
-        event_type: eventType,
+    // The ids and position a card's link carries. A `click` and an
+    // `impression_batch` entry both read them here, so they join exactly.
+    function itemLinkFields(a) {
+      return {
         item_id: a.dataset.itemId || null,
-        title: a.dataset.title || null,
-        url: a.getAttribute('href') || null,
         source: a.dataset.source || null,
         rank_position: Number(a.dataset.rank || 0) || null,
         run_id: a.dataset.runId || null,
-        ts: new Date().toISOString(),
-      }]);
+      };
     }
+
+    // eventType is `click` or `brief_open`. Only `click` feeds auto_tune.py's
+    // per-source CTR; opening a brief in place is not a visit to the source.
+    function trackItemLink(a, eventType) {
+      posthogCapture(eventType, { ...itemLinkFields(a), url: a.getAttribute('href') || null });
+    }
+
+    // A card counts as seen once half of it, or half the viewport for a card
+    // taller than that, stays on screen for IMPRESSION_DWELL_MS.
+    const IMPRESSION_MIN_VISIBLE = 0.5;
+    const IMPRESSION_DWELL_MS = 1000;
+    const IMPRESSION_BATCH_MAX = 20;
+    const IMPRESSION_IDLE_MS = 5000;
+
+    function cardInView(entry) {
+      if (!entry.isIntersecting) return false;
+      const viewport = entry.rootBounds?.height || 0;
+      return entry.intersectionRatio >= IMPRESSION_MIN_VISIBLE
+        || (viewport > 0 && entry.intersectionRect.height >= viewport * IMPRESSION_MIN_VISIBLE);
+    }
+
+    // Queued sightings ({ lens, fields }) -> `impression_batch` properties:
+    // one event per lens and at most IMPRESSION_BATCH_MAX cards each.
+    function impressionBatches(queue) {
+      const byLens = new Map();
+      for (const { lens, fields } of queue) {
+        if (!byLens.has(lens.key)) byLens.set(lens.key, { lens, items: [] });
+        byLens.get(lens.key).items.push(fields);
+      }
+      const batches = [];
+      for (const { lens, items } of byLens.values()) {
+        for (let i = 0; i < items.length; i += IMPRESSION_BATCH_MAX) {
+          const chunk = items.slice(i, i + IMPRESSION_BATCH_MAX);
+          batches.push({ view: lens.view, range: lens.range, searching: lens.searching, count: chunk.length, items: chunk });
+        }
+      }
+      return batches;
+    }
+
+    function currentImpressionLens() {
+      const view = currentViewKey() || 'custom';
+      const range = customRangeState.from || customRangeState.to ? 'custom' : presetDaysState;
+      const searching = Boolean(searchQueryState.trim());
+      return { key: `${view}|${range}|${searching}`, view, range, searching };
+    }
+
+    const impressionSeen = new Set();
+    const impressionDwell = new Map();
+    let impressionQueue = [];
+    let impressionObserver = null;
+    let impressionIdleTimer = null;
+    let impressionEngaged = false;
+    let impressionGateArmed = false;
+
+    // Sends only after the page's `engaged_visit` (a trusted input or visible
+    // dwell, web/posthog-client.js), so a crawler that renders the feed and
+    // leaves sends nothing.
+    function flushImpressions() {
+      clearTimeout(impressionIdleTimer);
+      if (!impressionQueue.length) return;
+      if (!impressionEngaged) {
+        if (!impressionGateArmed && window.aiFeedPostHog?.onEngaged) {
+          impressionGateArmed = true;
+          window.aiFeedPostHog.onEngaged(() => {
+            impressionEngaged = true;
+            flushImpressions();
+          });
+        }
+        return;
+      }
+      const queue = impressionQueue;
+      impressionQueue = [];
+      for (const props of impressionBatches(queue)) posthogCapture('impression_batch', props);
+    }
+
+    function recordImpression(lens, fields) {
+      const key = `${lens.key}|${fields.item_id}|${fields.rank_position}`;
+      if (impressionSeen.has(key)) return;
+      impressionSeen.add(key);
+      impressionQueue.push({ lens, fields });
+      if (impressionQueue.length >= IMPRESSION_BATCH_MAX) flushImpressions();
+      else {
+        clearTimeout(impressionIdleTimer);
+        impressionIdleTimer = setTimeout(flushImpressions, IMPRESSION_IDLE_MS);
+      }
+    }
+
+    // Called after each feed list render. Ranked story cards only: the Saved
+    // view and the catch-up list carry no rank.
+    function observeImpressions(list) {
+      impressionObserver?.disconnect();
+      for (const timer of impressionDwell.values()) clearTimeout(timer);
+      impressionDwell.clear();
+      if (!('IntersectionObserver' in window)) return;
+      const lens = currentImpressionLens();
+      const fieldsByCard = new Map();
+      for (const card of list.querySelectorAll(':scope > article[data-item-key]')) {
+        const link = card.querySelector('a[data-track="item-link"]');
+        const fields = link ? itemLinkFields(link) : null;
+        if (fields?.item_id && fields.rank_position) fieldsByCard.set(card, fields);
+      }
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const card = entry.target;
+          if (!cardInView(entry)) {
+            clearTimeout(impressionDwell.get(card));
+            impressionDwell.delete(card);
+          } else if (!impressionDwell.has(card)) {
+            impressionDwell.set(card, setTimeout(() => {
+              impressionDwell.delete(card);
+              observer.unobserve(card);
+              if (card.isConnected) recordImpression(lens, fieldsByCard.get(card));
+            }, IMPRESSION_DWELL_MS));
+          }
+        }
+      }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+      for (const card of fieldsByCard.keys()) observer.observe(card);
+      impressionObserver = observer;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') flushImpressions();
+    });
+    window.addEventListener('pagehide', flushImpressions);
 
     // Returns whether the brief is now open.
     function toggleBrief(link) {
@@ -5105,6 +5203,7 @@
         restoreListFocus(list, focusSnapshot, activeViewControl());
         restoreCardSelection();
         observeSkillLabFeedPromo();
+        observeImpressions(list);
       } else {
         list.classList.remove('feed-updating');
         restoreCardSelection();
@@ -5175,18 +5274,6 @@
         fresh_added: feedCache.freshAdded,
         selected_labels: getSelectedLabels(),
       });
-
-      const impressions = items.slice(0, 200).map((it, i) => ({
-        event_type: 'impression',
-        item_id: it.id || `${it.url || ''}::${it.title || ''}`,
-        title: it.title || '',
-        url: it.url || '',
-        source: it.source || '',
-        rank_position: i + 1,
-        run_id: it.ingest_batch_id || it.run_id || runId,
-        ts: new Date().toISOString(),
-      }));
-      captureEvents(impressions);
     }
 
     async function runInner() {
