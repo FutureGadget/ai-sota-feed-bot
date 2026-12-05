@@ -82,7 +82,10 @@ Daily/weekly recaps are produced by **agent routines** (Claude Code), not
 workflows: `.agents/skills/daily-summary/` and `.agents/skills/weekly-summary/`
 build an input bundle, the agent writes `data/daily/<date>.json` /
 `data/weekly/<week>.json`, the index builder validates + re-renders static
-pages, and committing the JSON *is* publishing. The **Playbook**
+pages, and committing the JSON *is* publishing. The bundles follow the Brief's
+reader ranking (`pipeline/deck_reader.py`): articles arrive by
+`reader_score` with their reader labels, `must_consider` is the top of that
+order, and the agent still chooses the cards. The **Playbook**
 (`.agents/skills/playbook/` → `/playbook`) follows the same shape — the agent
 writes dated editions of actionable problem→apply→result cards to
 `data/playbook/<date>.json`, validated by `build_playbook_index.py` (no static
@@ -210,19 +213,27 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     `docs/how-to/deck-selector-benchmark.md`
   - `deck_bundle.py` - recap bundle recall (on by default, `--no-pool` to
     skip): appends judged keeps for the window that no feed edition held
-    (`from_pool: true`, capped per `config/decks.yaml` `bundle`) and tags
-    articles naming the same model+version with `event_group`. Adds
-    candidates only; the recap agent still chooses. Also owns the bundle
+    (`from_pool: true`, capped per `config/decks.yaml` `bundle`), and
+    `annotate_event_groups` tags articles naming the same model+version with
+    `event_group`. Adds candidates only; the recap agent still chooses. Also owns the bundle
     window walk shared by both recap builders (late arrivals: items first seen
     after the previous bundle was built) and the Hacker News vote floor
     (`floor_hn`, applied by all five desk builders)
-  - `deck_importance.py` - shared importance packet for the editor desks
-    (`config/importance.yaml`): groups the window's raw, run and pool items into
+  - `deck_reader.py` - the reader order of the daily and weekly recap
+    bundles: joins each article to its judged pool row, sets `reader` and
+    `reader_score` with `reader_rank.card_fields` (the Brief ledger's
+    function), orders by `reader_score` (unlabelled last, newest first) and
+    lists `must_consider` from the top (no `noise`, the reader judge floor,
+    one per `event_group`/`story_key` and per X account; sizes in
+    `config/decks.yaml` `reader_order`). `rank_bundle` is the one call both
+    recap builders make; fails open
+  - `deck_importance.py` - importance packet for the Playbook, wiki and
+    Foundations desks (`config/importance.yaml`): groups the window's raw, run and pool items into
     events (the feed's clustering plus `model|version` anchors), then scores
     each article by distinct publishers, first-party launch, HN points and
     daily-recap days (never `judge_score`); `annotate`, `rank` and a per-deck
-    `must_consider` list. `rank_bundle` is the one call all five desk bundle
-    builders make (ranked articles, `must_consider`, `importance` diagnostics;
+    `must_consider` list. `rank_bundle` is the one call those three desk
+    bundle builders make (ranked articles, `must_consider`, `importance` diagnostics;
     fails open). Spec: `docs/product-specs/deck-importance.md`
   - `recap_mix.py` - source-role caps on the cards a published recap chose
     (`config/decks.yaml` `decks.<deck>.recap`); both recap `validate_recap`s

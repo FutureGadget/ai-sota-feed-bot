@@ -17,6 +17,7 @@
 | 8 | Show the reason for a card's rank in the UI | moot as written since phase 10: the utility terms it would show are gone. Reader tags on home page cards are a later UI change |
 | 9 | Labels the owner can give | open. A graded packet was tried and withdrawn (PR #687, reverted in #689). Retention for labeled days merged in PR #686 |
 | 10 | The Brief is served in the reader order | labels and `reader_score` merged in PR #691. Serving in the reader order and deleting the old Brief order in review; supersedes the shadow comparison of PR #690 |
+| 11 | Recaps follow the reader ranking | merged, PR #693: daily and weekly bundles ordered by `reader_score`, `must_consider` from the top, importance packet removed from these two desks |
 
 Update this table and the results log at the end as each phase lands.
 
@@ -370,6 +371,37 @@ Contract: `docs/product-specs/reader-order.md` and
 `docs/product-specs/live-feed.md`, "Reader labels". Trial script and numbers:
 `docs/how-to/jev-quality-benchmark.md`, "Reader labels".
 
+### 11. Recaps follow the reader ranking
+
+The owner expects the daily and weekly recaps to follow the Brief's ranking,
+and prefers one ranking to two side by side. The recap bundles were ordered by
+the importance packet (`pipeline/deck_importance.py`).
+
+- **Join.** `pipeline/deck_reader.py` joins each bundle article to its row in
+  the judged pool by URL and sets `reader` and `reader_score` with
+  `reader_rank.card_fields`, the function the Brief ledger uses, from the
+  labels, the judge score and the hours from `published` to the pool's first
+  sighting. One story has one score in the Brief and in the recaps.
+- **Order.** `articles` by `reader_score`, newest first on a tie, then the
+  unlabelled articles, newest first.
+- **Must consider.** The top of that order: labelled, `job` not `noise`, judge
+  score at least `composition.judge_floor` or unjudged, one entry per
+  `event_group` or feed `story_key`, one per X account. Each entry says why in
+  words from the labels. Sizes stay 6 (daily) and 10 (weekly), in
+  `config/decks.yaml` `reader_order`.
+- **Removed.** The importance packet no longer orders or annotates these two
+  bundles, and `config/importance.yaml` lost their decks and the per-deck
+  `recap_days` switch. Playbook, wiki and Foundations keep it. The weekly
+  bundle no longer says which stories ran in a daily recap: nothing in the
+  weekly skill used it apart from the old order.
+- **The agent.** Both skills tell it to choose by the reader's three
+  questions, what each field means, to read `must_consider` first and to lead
+  with the strongest `changed` story. It still makes the final choice.
+
+On real data the pool carried no labels yet (the reader pass started on
+2026-12-05), so a temp copy was labelled with the live reader pass. Numbers
+are in the results log.
+
 ## Risks
 
 - **Circular labels.** Recap picks from 2026-12-03 on were chosen from
@@ -405,3 +437,4 @@ Contract: `docs/product-specs/reader-order.md` and
 | 2026-12-05 | The Brief served in the reader order, old order deleted | Same measures, one day | served order 4 shared | 8 shared, 0 of 6 present | Owner: "I want to switch to this new algorithm, do not keep old one". No shadow period. Thin evidence: one day, one reader |
 | 2026-12-05 | Replay of the reader order with real Jev labels, 2026-12-03 to 12-05 (12-05 to 14:10 UTC) | Cards admitted a day; changed or proven stories the count-everything quotas would hold; top-12 overlap; top-10 Jaccard between runs | old code: 85, 91, 64 admitted; Jaccard mean 0.868 (min 0.54), from 12-04 on 0.860 (min 0.54) | new code: 108, 118, 66 admitted; held by the source guard 11, 20, 2 and by the role caps 13, 15, 0 under the old rule, none after; top-12 overlap with the old order mean 3.35 of 12 (1 to 6) over 62 runs; Jaccard mean 0.854 (min 0.18 on 12-03 while most of the window was unlabelled), from 12-04 on 0.886 (min 0.67); unexpected removals 0 for both | Role caps now skip changed and proven stories like the source guard. `global_per_day` never fired, but 12-04 came within 2. Recap-pick recall at 12 (before the role-cap change) old 4 and new 3 of 19 on 12-03, old 3 and new 3 of 21 on 12-04, which says little. 1147 labels cost $0.064. Thin: three days, one partial |
 | 2026-12-05 | Labels on the live data after four labelled hourly runs | Pool rows and ledger cards carrying `reader` | pool 197 of 392; ledger 14 of 68 | next run with this code, in a temp copy: today 19 of 73, yesterday 0 to 16 (`stamped_previous_day` 16), 8 shadow-labelled cards took their reader score | Every judged row since 15:07 UTC is labelled. The 54 unlabelled cards have pool rows that left the candidate pool before labels began, so they stay unlabelled until they age out. A Jev outage reopens this for the cards admitted during it |
+| 2026-12-06 | Recaps in the reader order, 2026-12-04 daily bundle rebuilt from committed data, pool rows labelled in a temp copy by the live reader pass (2,916 judged rows 2026-11-27..12-05, all answered, 324 with a page excerpt) | Published recap cards (16 of 21 in the rebuilt bundle) in the top 15 | importance order 6 | reader order 7 | Shipping. `must_consider` 3 entries (Qwen4 on vLLM, a 17-publisher DeepSeek policy story, an 852-point HN essay) became 6 (Gemini API mid-conversation instructions, Qwen 4, a measured Qwen cost story, CircleCI, a multi-agent measurement, Azure HorizonDB). Jev labels the DeepSeek story and the HN essay noise. W49 weekly (unpublished, 587 of 590 labelled): the old top 15 held 11 echoes of one DeepSeek-on-Ascend event, the new top 15 holds only changed or proven core stories, though the first three are one Gemini API launch (two URLs of one post and an X post about it). Playbook, wiki and Foundations bundles identical apart from clock fields |

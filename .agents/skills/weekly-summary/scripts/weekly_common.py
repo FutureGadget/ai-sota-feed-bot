@@ -385,16 +385,16 @@ def prepare_articles(articles, include_types, now):
     return deck_bundle.prepare_articles("weekly", articles, include_types, now)
 
 
-def rank_by_importance(articles, start, end):
-    """Rank the bundle by importance (``deck_importance.rank_bundle``).
+def rank_by_reader(articles, start, end):
+    """Order the bundle by the reader ranking (``deck_reader.rank_bundle``).
 
     Returns (articles, must_consider, diagnostics). Fails open on any error but
     a missing module.
     """
     _deck_quality()  # puts pipeline/ on sys.path
-    import deck_importance
+    import deck_reader
 
-    return deck_importance.rank_bundle("weekly", articles, start, end, root=ROOT)
+    return deck_reader.rank_bundle("weekly", articles, start, end, pool_dir=ROOT / "data" / "quality" / "pool")
 
 
 def previous_bundle_generated_at(bundle_id: str):
@@ -406,8 +406,7 @@ def previous_bundle_generated_at(bundle_id: str):
 
 
 def add_pool_articles(articles, start, end, include_types, exclude_urls, enabled=None):
-    """Append judged keeps the bundle's feed editions did not include and tag
-    same-release articles with ``event_group``.
+    """Append judged keeps the bundle's feed editions did not include.
 
     Returns (articles, diagnostics). With ``enabled=False`` (``--no-pool``)
     the articles come back unchanged and diagnostics is None. Any failure
@@ -434,7 +433,6 @@ def add_pool_articles(articles, start, end, include_types, exclude_urls, enabled
             added.append(article)
         merged = [dict(a) for a in articles] + added
         merged.sort(key=lambda a: parse_ts(a.get("published")) or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
-        diag["event_groups"] = deck_bundle.annotate_event_groups(merged)
         return merged, diag
     except ImportError:
         # A missing dependency must stop the routine, not empty the pool.

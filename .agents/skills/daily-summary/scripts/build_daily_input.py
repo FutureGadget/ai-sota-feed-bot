@@ -35,7 +35,7 @@ from daily_common import (
     prepare_articles,
     previous_bundle_generated_at,
     recap_article_urls,
-    rank_by_importance,
+    rank_by_reader,
     record_skipped_date,
     write_json,
 )
@@ -146,7 +146,7 @@ def main() -> None:
         articles, start_d, end_d, include_types, exclude_urls, enabled=False if args.no_pool else None
     )
 
-    articles, must_consider, importance_diag = rank_by_importance(articles, start_dt, end_dt)
+    articles, must_consider, reader_diag = rank_by_reader(articles, start_dt, end_dt)
 
     # The judge categories replace the single type-based "Industry News"
     # bucket when an item was judged. The agent still owns the final grouping.
@@ -163,7 +163,7 @@ def main() -> None:
         "prior_recap_urls": len(exclude_urls),
         "article_count": len(articles),
         "must_consider": must_consider,
-        "importance": importance_diag,
+        "reader_order": reader_diag,
         "late_arrivals": sum(1 for a in articles if a.get("late_arrival")),
         "late_arrival_cutoff": late_after.isoformat() if late_after else None,
         "category_hint": category_hint,

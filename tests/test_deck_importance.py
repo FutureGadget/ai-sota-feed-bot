@@ -154,18 +154,16 @@ class RecapDaysTest(unittest.TestCase):
         fx.raw([LAUNCH, PRESS])
         fx.daily_recap(DAY, [LAUNCH["url"]])
         index = fx.build()
-        return index, index.of(LAUNCH, "daily"), index.of(LAUNCH, "weekly")
+        return index, index.of(LAUNCH)
 
-    def test_daily_deck_ignores_recap_days_and_weekly_does_not(self):
-        _, daily, weekly = self.packets()
-        self.assertEqual((daily.recap_days, weekly.recap_days), (1, 1))
-        self.assertGreater(weekly.score, daily.score)
-        self.assertIn("in 1 daily recap", weekly.reasons)
-        self.assertNotIn("in 1 daily recap", daily.reasons)
+    def test_a_daily_recap_that_carried_the_event_adds_its_tier_and_reason(self):
+        _, packet = self.packets()
+        self.assertEqual(packet.recap_days, 1)
+        self.assertIn("in 1 daily recap", packet.reasons)
 
     def test_recap_naming_any_article_of_the_event_counts_for_all(self):
-        index, _, _ = self.packets()
-        self.assertEqual(index.of(PRESS, "weekly").recap_days, 1)
+        index, _ = self.packets()
+        self.assertEqual(index.of(PRESS).recap_days, 1)
 
 
 class RankAndMustConsiderTest(unittest.TestCase):
@@ -181,7 +179,7 @@ class RankAndMustConsiderTest(unittest.TestCase):
             {**LAUNCH, "judge_score": 0.5},
             {**PRESS, "judge_score": 0.5},
         ]
-        di.annotate(articles, index, "weekly")
+        di.annotate(articles, index, "playbook")
         return articles
 
     def test_rank_puts_the_three_publisher_launch_above_a_higher_judge_score_hn_post(self):
@@ -196,23 +194,29 @@ class RankAndMustConsiderTest(unittest.TestCase):
         self.assertEqual([x["url"] for x in di.rank([a, b, c])], ["b", "c", "a"])
 
     def test_must_consider_lists_one_entry_per_event_above_the_deck_minimum(self):
-        picks = di.must_consider(self.bundle(), "weekly")
+        picks = di.must_consider(self.bundle(), "playbook")
         self.assertEqual([p["url"] for p in picks], [LAUNCH["url"]])
         self.assertEqual(set(picks[0]), {"url", "title", "source", "score", "reasons"})
         self.assertIn("3 publishers", picks[0]["reasons"])
 
     def test_must_consider_respects_max_items(self):
-        cfg = {"decks": {"weekly": {"must_consider": {"min_score": 1, "max_items": 1}}}}
+        cfg = {"decks": {"playbook": {"must_consider": {"min_score": 1, "max_items": 1}}}}
         articles = [
             {"url": f"u{i}", "title": "t", "source": "s", "published": "2026-11-17T09:00:00+00:00",
              "importance": {"score": 3 + i, "event_id": f"e{i}", "reasons": ["r"]}}
             for i in range(3)
         ]
-        self.assertEqual([p["url"] for p in di.must_consider(articles, "weekly", cfg)], ["u2"])
+        self.assertEqual([p["url"] for p in di.must_consider(articles, "playbook", cfg)], ["u2"])
 
     def test_unknown_deck_is_an_error(self):
         with self.assertRaises(ValueError):
             di.must_consider([], "nope")
+
+    def test_the_recap_decks_have_no_importance_config(self):
+        for deck in ("daily", "weekly"):
+            with self.assertRaises(ValueError):
+                di.must_consider([], deck)
+        self.assertEqual(sorted(di.load_config()["decks"]), ["foundations", "playbook", "wiki"])
 
 
 if __name__ == "__main__":

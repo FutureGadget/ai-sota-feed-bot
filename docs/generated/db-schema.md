@@ -349,27 +349,43 @@ accumulated ranked pool (calendar ranges):
   `deck_filters` (`types_dropped`, `hn_annotated`, and `hn_floor` with
   `min_points`, `min_age_hours`, `dropped`). The `news` type admits by source
   role (`deck_quality.deck_admits`), so first-party posts typed `research` or
-  `release` are in. Every desk bundle also carries `must_consider` (events the
-  agent weighs first: `{url, title, source, score, reasons}`, one per event,
-  best first) and an `importance` block (`items`, `events`, `errors`,
-  `build_seconds`, `config_version`, `window`); each article carries an
-  `importance` packet (`score`, `publishers`, `first_party`, `launch`,
-  `hn_points`, `recap_days`, `event_id`, `reasons`) and `articles` are ordered
-  by `importance.score`, then newest first (`pipeline/deck_importance.py`).
-  When the index fails, `must_consider` is `[]`, articles have no `importance`
-  and keep their old order, and `importance.errors` says why. Input bundles also carry the joined judge fields described above, a
+  `release` are in. Both recap bundles follow the reader ranking
+  (`pipeline/deck_reader.py`): an article whose judged pool row
+  (`data/quality/pool/<date>.json`) carries reader labels gets `reader`
+  (`job`, `distance`, `measured`, `actionable`, `rubric`, and `stale` when
+  under 1) and `reader_score`, computed as on a Brief ledger card, plus the
+  row's `story_key` and, when it had none, the row's `judge_score`.
+  `articles` are ordered by `reader_score`, then newest first, with unlabelled
+  articles after the labelled ones, newest first. `must_consider` lists the
+  top of that order (`{url, title, source, reader_score, reasons}`: labelled,
+  `job` not `noise`, judge score at least `config/reader_rank.yaml`
+  `composition.judge_floor` or unjudged, one per `event_group` or `story_key`,
+  one per X account; sizes in `config/decks.yaml` `reader_order`). The
+  `reader_order` block reports `rubric`, `labelled`, `unlabelled`,
+  `event_groups`, `pool_days`, `errors` and `build_seconds`. When the join
+  fails, `must_consider` is `[]`, articles carry no reader fields and come
+  newest first, and `reader_order.errors` says why. The Playbook, wiki and
+  Foundations bundles carry `must_consider` from the importance packet
+  (`{url, title, source, score, reasons}`, one per event, best first) and an
+  `importance` block (`items`, `events`, `errors`, `build_seconds`,
+  `config_version`, `window`); each of their articles carries an `importance`
+  packet (`score`, `publishers`, `first_party`, `launch`, `hn_points`,
+  `recap_days`, `event_id`, `reasons`) and is ordered by `importance.score`,
+  then newest first (`pipeline/deck_importance.py`). When the index fails,
+  `must_consider` is `[]`, articles have no `importance` and keep their old
+  order, and `importance.errors` says why. Input bundles also carry the joined judge fields described above, a
   `summary_source`, `deck_category`, `judge_category_hint`, and a `quality`
   audit block. By default (`config/decks.yaml` `decks.<deck>.bundle`, off
   with `--no-pool`) the builders append judged keeps for the window that no
   feed edition held (`pipeline/deck_bundle.py`); those articles carry
   `from_pool: true`, and the bundle's `pool_additions` object reports
   `enabled`, `added`, `capped`, `capped_by_type`, `verdicts`,
-  `pool_candidates`, `from_pool_files`, `by_type`, `by_role`, `excluded_by_role`, `event_groups`
+  `pool_candidates`, `from_pool_files`, `by_type`, `by_role`, `excluded_by_role`
   (or `error`). Articles whose titles name exactly one configured model family
   at the same version share an `event_group` (`kimi|3.1`;
   `config/decks.yaml` `collapse.event_models`; release items are never
-  grouped). With additions off (`--no-pool` or config) the bundle has neither
-  `pool_additions` nor `event_group`. With `--selector`, a bundle also carries `selection`
+  grouped). With additions off (`--no-pool` or config) the bundle has no
+  `pool_additions`; `event_group` is set either way. With `--selector`, a bundle also carries `selection`
   (`pipeline/deck_select.py`): `deck`, `budget`, `min_utility`, `candidates`,
   `stories`, `eligible`, `shortlist` and `bench` cards (`story_id`, `url`,
   `title`, `source`, `source_role`, `type`, `published`, judge fields,

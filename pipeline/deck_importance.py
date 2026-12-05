@@ -1,9 +1,10 @@
-"""Importance packets for the editor desks.
+"""Importance packets for the Playbook, wiki and Foundations desks.
 
-The five desks (daily and weekly recaps, Playbook, wiki, Foundations) read
-input bundles sorted newest-first with one number per article, Jev's
-``judge_score``. That score saturates and ranks at chance against owner
-grades, so nothing tells an agent which of 400 articles mattered. This module
+These desks read input bundles sorted newest-first with one number per
+article, Jev's ``judge_score``. That score saturates and ranks at chance
+against owner grades, so nothing tells an agent which of 400 articles
+mattered. The daily and weekly recaps follow the reader ranking instead
+(``pipeline/deck_reader.py``). This module
 computes the signals the site already holds and never passed on:
 
 * how many distinct publishers covered the same event in the window,
@@ -394,12 +395,8 @@ class ImportanceIndex:
         launch = eligible and bool(deck_select.event_tokens({**article, "source_role": role}))
         return first_party, launch
 
-    def of(self, article: dict[str, Any], deck: str | None = None) -> Importance:
-        """Packet for ``article``. Articles outside the window's events get publishers=1.
-
-        ``deck`` selects the per-deck switches (``recap_days``); without it
-        every tier counts.
-        """
+    def of(self, article: dict[str, Any]) -> Importance:
+        """Packet for ``article``. Articles outside the window's events get publishers=1."""
         key = judged_pool.normalize_url(article.get("url"))
         event_id = self._event_of_url.get(key) or self._event_of_canon.get(editorial.canonical_url(article.get("url")))
         event = self._events.get(event_id) if event_id else None
@@ -408,17 +405,13 @@ class ImportanceIndex:
         hn_points = event["hn_points"] if event else None
         recap_days = len(event["recap_days"]) if event else 0
         tiers = self.cfg.get("tiers") or {}
-        use_recaps = True if deck is None else bool(_deck_cfg(self.cfg, deck).get("recap_days", True))
 
         parts: list[tuple[float, str]] = [
             (_tier(publishers, tiers.get("publishers")), f"{publishers} publishers"),
             (float(tiers.get("first_party", 0)) if first_party else 0.0, "first-party source"),
             (float(tiers.get("launch", 0)) if launch else 0.0, ""),
             (_tier(hn_points, tiers.get("hn_points")), f"HN {hn_points} points"),
-            (
-                _tier(recap_days, tiers.get("recap_days")) if use_recaps else 0.0,
-                f"in {recap_days} daily recap{'s' if recap_days != 1 else ''}",
-            ),
+            (_tier(recap_days, tiers.get("recap_days")), f"in {recap_days} daily recap{'s' if recap_days != 1 else ''}"),
         ]
         reasons = [text for weight, text in parts if weight and text]
         if launch:  # the launch tier includes the first-party tier, so one line covers both
@@ -447,7 +440,7 @@ def annotate(articles: list[dict[str, Any]], index: ImportanceIndex, deck: str) 
     """Set ``article["importance"]`` on every article (reasons as a list)."""
     _deck_cfg(index.cfg, deck)
     for article in articles:
-        packet = asdict(index.of(article, deck))
+        packet = asdict(index.of(article))
         packet["reasons"] = list(packet["reasons"])
         article["importance"] = packet
 
