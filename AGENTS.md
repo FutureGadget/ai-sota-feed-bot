@@ -206,7 +206,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     daily-recap days (never `judge_score`); `annotate`, `rank` and a per-deck
     `must_consider` list. `rank_bundle` is the one call all five desk bundle
     builders make (ranked articles, `must_consider`, `importance` diagnostics;
-    fails open). Spec: `docs/product-specs/deck-importance.md`
+    fails open). `brief_index` and `brief_packet` are the served Brief's
+    variant: the three days before a ledger run, recap days never counted
+    (`brief` in `config/importance.yaml`); `as_of` rebuilds the index a past
+    run would have had, for the replay. Spec:
+    `docs/product-specs/deck-importance.md`
   - `recap_mix.py` - source-role caps on the cards a published recap chose
     (`config/decks.yaml` `decks.<deck>.recap`); both recap `validate_recap`s
     call it, so the index builders reject a recap over the cap
@@ -215,8 +219,13 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `brief_ledger.py` - the served Brief's admission ledger: reads the day's
     judged pool, applies the `config/brief.yaml` gate and quotas, and appends
     one card per admitted story to `data/brief/<UTC date>.json`. The default
-    24h feed reads this ledger; calendar ranges still read the run pool. Also
-    a CLI: `backfill --days N`, `prune`, `show`.
+    24h feed reads this ledger; calendar ranges still read the run pool. Every
+    run also stores each served card's `importance` packet and applies
+    `promote`: `utility = max(utility, score_at_first_seen +
+    weights.importance * importance.score)`, so a card moves up and never
+    down (weight 0 today, so the order is unchanged; a failed index leaves the
+    run as it is without importance and logs `brief_importance status=error`).
+    Also a CLI: `backfill --days N`, `prune`, `show`.
   - `enrich.py`, `content_fetch.py` — mechanical enrichment, page excerpts
     (`build_content_map` is called from the collector for `fetch_content`
     sources; the excerpt feeds keyword gates only, never display).
@@ -315,7 +324,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     scorecard. `brief_replay` rebuilds the ledgers for the retained pool days
     under a `config/brief.yaml` variant (one `brief_ledger.admit_run` per
     production run, never into `data/brief`) and gets the served order from
-    `api/feed.js` through `scripts/brief_order.mjs`. `brief_labels` holds the
+    `api/feed.js` through `scripts/brief_order.mjs`. Importance is rebuilt as
+    of each run, and each run leaves a ledger snapshot, so the order at a
+    past time is the one a reader saw before later promotions.
+    `brief_labels` holds the
     labels (silver: stories a daily recap carried; gold: owner grades), their
     join to Brief cards and the grading-packet sample. Used by
     `scripts/feed_replay.py`
@@ -511,7 +523,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     per-role card caps (`recap`)
   - `brief.yaml` - served-Brief admission ledger: release/review/unjudged
     gates, utility weights (judge, platform, coverage, source tune, freshness,
-    must-cover), and generous daily/per-source quotas
+    must-cover, and `importance`, the one part that moves after admission,
+    shipped at 0), the `importance.enabled` switch, and generous
+    daily/per-source quotas
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -634,8 +648,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   sources read the last 3 days of files
 - `data/brief/<YYYY-MM-DD>.json` - the served Brief admission ledger (UTC
   day): `items` keyed by story id, with display/judge fields, `admitted_at`,
-  `first_seen`, `last_seen`, `utility`, and `also_covered`. Append-only within
-  the day; 3-day retention. The default 24h `/api/feed` window reads it; the
+  `first_seen`, `last_seen`, `utility`, `importance` (the event's latest
+  packet), and `also_covered`. Append-only within the day; a card's `utility`
+  can rise while it is served and never falls; 3-day retention. The default 24h `/api/feed` window reads it; the
   editor-deck selector joins it as `in_brief`. Written by
   `pipeline/brief_ledger.py`, committed by `run_full.sh`, and served by the
   feed function.
