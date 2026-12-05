@@ -632,6 +632,16 @@ def reading_minutes(fragment: str, locale: str = "en") -> int:
     return max(2, round(words / wpm + han / HAN_PER_MINUTE))
 
 
+def caught_up_html(locale: str) -> str:
+    """The end marker both digests close on."""
+    st = styles(locale)
+    return (
+        f'<div style="margin:32px 0 16px;padding:14px 16px;text-align:center;{st["card"]};'
+        f'font-size:{TYPE["body"]}px;line-height:1.5;font-weight:700;color:{INK["text"]}">'
+        f'<span style="color:{INK["accent"]}">✓</span> {_t(locale, "caught_up")}</div>'
+    )
+
+
 def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") -> str:
     """Storyline rows for the digest. The link names the thread's newest story
     (the cluster label is a machine keyword, not a headline), the narrative
@@ -664,8 +674,8 @@ def render_daily(
 ) -> tuple[str, str]:
     """Render the curated daily recap (``data/daily/latest.json``) as the brief.
 
-    Mirrors the ``/daily`` page — the same intro, highlights ("In 30 seconds"),
-    and themed categories — so the email and the page show one editorial recap,
+    Mirrors the ``/daily`` page (highlights, "In 30 seconds", and themed
+    categories), so the email and the page show one editorial recap,
     plus the email-only "Continuing threads" storyline deltas and the "you're
     caught up" end marker. Returns (subject, html_body).
     """
@@ -676,8 +686,8 @@ def render_daily(
     recap_date = (recap.get("date") or datetime.now().strftime("%Y-%m-%d")).strip()
     top_title = clean(articles[0].get("title", "AI updates"), 60) if articles else "AI updates"
 
-    # "In 30 seconds" TL;DR (highlights) then the editorial intro paragraphs —
-    # the same lead the /daily page shows above the categories.
+    # "In 30 seconds" TL;DR (highlights): the lead the /daily page shows above
+    # the categories.
     highlights = [clean(h, 200) for h in (recap.get("highlights") or []) if isinstance(h, str) and h.strip()]
     tldr_html = ""
     if highlights:
@@ -687,7 +697,10 @@ def render_daily(
             f'<div style="{st["kicker_accent"]}">{_t(locale, "tldr")}</div>'
             f'<ul style="margin:6px 0 0;padding-left:20px;{st["body"]}">{lis}</ul></div>'
         )
-    intro_paras = [clamp_sentences(p, 500) for p in (recap.get("intro") or []) if isinstance(p, str) and p.strip()]
+    # The intro restates the highlights, so it leads only a recap without them.
+    intro_paras = [] if highlights else [
+        clamp_sentences(p, 500) for p in (recap.get("intro") or []) if isinstance(p, str) and p.strip()
+    ]
     intro_html = "".join(f'<p style="margin:0 0 14px;{st["body"]}">{html.escape(p)}</p>' for p in intro_paras[:2])
 
     video_html = video_link_html(cfg, recap, site_path(locale, f"/daily/{recap_date}"), _t(locale, "video_daily"))
@@ -773,11 +786,6 @@ def render_daily(
     sub_meta = _t(locale, "daily_meta", n=n, cats=n_cats, s="s" if n_cats != 1 else "", mins=mins)
     preheader = html.escape(_preheader(recap, articles, locale))
     community_html = render_community_email(cfg, "daily", recap_date, locale)
-    caught_up = (
-        f'<div style="margin:32px 0 16px;padding:14px 16px;text-align:center;{st["card"]};'
-        f'font-size:{TYPE["body"]}px;line-height:1.5;font-weight:700;color:{INK["text"]}">'
-        f'<span style="color:{INK["accent"]}">✓</span> {_t(locale, "caught_up")}</div>'
-    )
     inner = f"""\
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px">{preheader}{PREHEADER_PAD}</div>
 <div {wrapper_attrs(locale)}>
@@ -787,10 +795,10 @@ def render_daily(
   {tldr_html}
   {video_html}
   {intro_html}
-  {community_html}
   {cats_html}
+  {community_html}
   {thread_html}
-  {caught_up}
+  {caught_up_html(locale)}
   {share_html(cfg, daily_page, top_title, locale)}
   {footer}
 </div>"""
@@ -892,10 +900,11 @@ def render_weekly(
     base = cfg["site_base"].rstrip("/")
     utm = cfg["utm_source"]
 
-    intro = wk.get("intro") or []
-    intro_html = "".join(f'<p style="margin:0 0 14px;{st["body"]}">{html.escape(p)}</p>' for p in intro[:2])
-
     highlights = wk.get("highlights") or []
+    # As in the daily, the intro leads only a recap without highlights.
+    intro = wk.get("intro") or []
+    intro_html = "" if highlights else "".join(f'<p style="margin:0 0 14px;{st["body"]}">{html.escape(p)}</p>' for p in intro[:2])
+
     hl_html = ""
     if highlights:
         lis = "".join(f'<li style="margin:6px 0">{html.escape(h)}</li>' for h in highlights)
@@ -982,13 +991,14 @@ def render_weekly(
   {video_html}
   {intro_html}
   {hl_html}
-  <div style="margin-top:24px">{community_html}</div>
-  {fav_html}
   {cats_section}
+  <div style="margin-top:32px">{community_html}</div>
+  {fav_html}
   {thread_html}
   {wiki_html}
   {skill_lab_html}
-  <div style="margin-top:32px">{share_html(cfg, weekly_page, title, locale)}</div>
+  {caught_up_html(locale)}
+  {share_html(cfg, weekly_page, title, locale)}
   {footer}
 </div>"""
     edition = locale if slot == "kst" else f"{locale}-{slot}"

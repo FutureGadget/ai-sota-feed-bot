@@ -47,8 +47,9 @@ routine (intro, highlights, themed categories); the email renderer in
 
 1. **Subject** that sells finishable:
    `Your AI brief — {N} picks · ~{mins} min · {top headline}`.
-2. **Editorial lead** — the recap's `intro` paragraphs and an **"In 30 seconds"**
-   TL;DR built from `highlights` (the same lead the `/daily` page shows).
+2. **Editorial lead** - an **"In 30 seconds"** TL;DR built from `highlights`
+   (the same lead the `/daily` page shows), or the recap's `intro` paragraphs
+   when it has no highlights.
 3. **Themed categories** — each recap category (name + summary) with its
    articles: title → `/story/<sid>` permalink, source, and the one-line recap
    summary.
@@ -318,12 +319,19 @@ family but is a **conversion utility first** — clarity and trust outrank novel
 - **Subject** leads with the news: the daily's top story then
   `· {N} picks, ~{mins} min`; the weekly's first highlight then
   `· Your AI week, {range}` (Korean: `· {N}개, 약 {mins}분`, `· AI 위클리 {range}`).
-- **Order:** header (readable date), 30-second summary, video link, intro,
-  the community card, then the themes, continuing threads, the "caught up"
-  marker, a "Forward it" mailto link, and the footer. The weekly puts the
-  community card right after its highlights.
+- **Order (2026-12-05):** the daily is masthead (readable date), title and
+  counts, 30-second summary, video link, the themes, the community card,
+  "Storylines that moved today", the "caught up" marker, a "Forward it" mailto
+  link, and the footer. The weekly is masthead, title, video link,
+  Highlights, By theme, the community card, reader favorites, storylines,
+  know-how, Skill Lab, the "caught up" marker, "Forward it" and the footer.
+  The news comes first; the community card is a different kind of content and
+  follows it.
+- **Say it once:** the recap's `intro` paragraphs restate its highlights, so
+  both emails render the intro only when the recap has no highlights. Every
+  email still opens with a lead.
 - **Length:** each theme shows its first `daily.full_items_per_theme`
-  (`config/email.yaml`, default 2) items with their brief, in the edition's
+  (`config/email.yaml`, 1 since 2026-12-05) items with their brief, in the edition's
   language, from `data/i18n/<locale>/briefs/` (English included), or with the
   recap summary when the story has no brief; the rest are one-line headlines
   under "Also in this theme". A brief keeps as many whole sentences as fit in
@@ -355,7 +363,7 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   Korean and Chinese. Headings and labels carry no emoji; the end marker is a
   text ✓ and the video link is a bordered button.
 - **Reading time** (`reading_minutes`): text the brief itself shows (summary,
-  intro, themes; not feedback links, storylines or the footer). Space-separated
+  the intro when it renders, themes; not feedback links, storylines or the footer). Space-separated
   words count at the language's `words_per_minute` (English 230, Russian 190,
   Korean eojeol 150, calibrated so a translation reads in the time of its
   English source), and Han characters, which have no spaces, at 400 a minute.

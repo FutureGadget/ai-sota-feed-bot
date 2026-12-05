@@ -95,6 +95,22 @@ class EmailUxTest(unittest.TestCase):
         self.assertIn("LLM Digest · 11월 18일 (수)", ko)
 
 
+    def test_each_theme_leads_with_one_brief(self):
+        self.assertEqual(self.cfg["daily"]["full_items_per_theme"], 1)
+        source, (_, body) = self.daily()
+        self.assertEqual(body.count("utm_content=story"), len(source["categories"]))
+
+    def test_the_intro_shows_only_when_there_are_no_highlights(self):
+        for kind, recap, render in (
+            ("daily", self.day, lambda r: email.render_daily(self.cfg, r, [])),
+            ("weekly", self.week, lambda r: email.render_weekly(self.cfg, r, [], [], None)),
+        ):
+            intro = email.html.escape(recap["intro"][0][:60])
+            self.assertTrue(recap.get("highlights"), kind)
+            self.assertNotIn(intro, render(recap)[1], kind)
+            bare = dict(recap, highlights=[])
+            self.assertIn(intro, render(bare)[1], kind)
+
     def test_reading_time_counts_only_what_the_email_shows(self):
         self.assertEqual(email.reading_minutes("<p>" + "word " * 460 + "</p>"), 2)
         self.assertEqual(email.reading_minutes("<p>" + "word " * 1150 + "</p>"), 5)
