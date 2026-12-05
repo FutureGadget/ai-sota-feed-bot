@@ -2,6 +2,8 @@ import sys, tempfile, json
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, str(Path.cwd() / "pipeline"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import function_tests
 import prune_runtime_data as pr
 
 def test_prune_dated_dir_deletes_only_old_snapshots():
@@ -35,3 +37,30 @@ def test_prune_dated_dir_dry_run_reports_without_deleting():
         out = pr.prune_dated_dir(d, max_age_days=90, dry_run=True)
         assert out["files_deleted"] == 1
         assert (d / f"{old}.json").exists()
+
+def test_prune_dated_dir_keeps_named_days_up_to_their_own_limit():
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        today = datetime.now(timezone.utc).date()
+        graded = (today - timedelta(days=20)).isoformat()
+        ungraded = (today - timedelta(days=21)).isoformat()
+        graded_too_old = (today - timedelta(days=60)).isoformat()
+        for day in (graded, ungraded, graded_too_old):
+            (d / f"{day}.json").write_text("{}")
+        out = pr.prune_dated_dir(d, max_age_days=14, keep_stems={graded, graded_too_old}, keep_max_age_days=45)
+        assert (d / f"{graded}.json").exists()
+        assert not (d / f"{ungraded}.json").exists()
+        assert not (d / f"{graded_too_old}.json").exists()
+        assert out["files_deleted"] == 2 and out["kept"] == 1, out
+
+def test_labeled_days_reads_daily_label_files():
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        (d / "daily-2026-11-25.json").write_text("{}")
+        (d / "weekly-2026-W44.json").write_text("{}")
+        (d / "daily-notadate.json").write_text("{}")
+        assert pr.labeled_days(d) == {"2026-11-25"}
+    assert pr.labeled_days(Path("/nonexistent-dir-xyz")) == set()
+
+
+load_tests = function_tests.load_tests_for(__name__)

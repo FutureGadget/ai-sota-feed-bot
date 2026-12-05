@@ -159,12 +159,40 @@ def prune_family(
     }
 
 
+LABELS_DIR = ROOT / "data" / "quality" / "deck_benchmark" / "labels"
+
+
+def labeled_days(labels_dir: Path | None = None) -> set[str]:
+    """UTC days that have a `daily-<YYYY-MM-DD>.json` label file.
+
+    The Brief scorecard (scripts/feed_replay.py) replays a graded day from its
+    judged pool file, so that file has to outlive the usual pool window or the
+    owner's grades stop being usable two weeks after they are given.
+    """
+    days: set[str] = set()
+    directory = labels_dir or LABELS_DIR
+    if not directory.is_dir():
+        return days
+    for path in directory.glob("daily-*.json"):
+        stem = path.stem[len("daily-"):]
+        try:
+            datetime.strptime(stem, "%Y-%m-%d")
+        except ValueError:
+            continue
+        days.add(stem)
+    return days
+
+
 def prune_dated_dir(
     directory: Path,
     max_age_days: int,
     dry_run: bool = False,
+    keep_stems: set[str] | frozenset[str] = frozenset(),
+    keep_max_age_days: int = 0,
 ) -> dict[str, Any]:
     """Delete `<YYYY-MM-DD>.json` snapshots older than `max_age_days`.
+
+    A day named in `keep_stems` lives until `keep_max_age_days` instead.
 
     For flat dated directories that carry no runs index, so `prune_family`
     does not apply - data/models/history, written once per Model Release
@@ -177,13 +205,15 @@ def prune_dated_dir(
     out: dict[str, Any] = {"files_deleted": 0, "kept": 0, "max_age_days": max_age_days}
     if max_age_days <= 0 or not directory.is_dir():
         return out
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).date()
+    today = datetime.now(timezone.utc).date()
+    cutoff = today - timedelta(days=max_age_days)
+    keep_cutoff = today - timedelta(days=max(keep_max_age_days, max_age_days))
     for path in sorted(directory.glob("*.json")):
         try:
             stamp = datetime.strptime(path.stem, "%Y-%m-%d").date()
         except ValueError:
             continue  # not a dated snapshot - leave it alone
-        if stamp < cutoff:
+        if stamp < (keep_cutoff if path.stem in keep_stems else cutoff):
             if not dry_run:
                 path.unlink()
             out["files_deleted"] += 1
@@ -225,6 +255,10 @@ def main() -> None:
         ROOT / "data" / "quality" / "pool",
         max_age_days=args.pool_days,
         dry_run=args.dry_run,
+        # A replay also needs the day's run index, which lives as long as
+        # data/processed does.
+        keep_stems=labeled_days(),
+        keep_max_age_days=args.processed_days,
     )
 
     brief_ledger = prune_dated_dir(

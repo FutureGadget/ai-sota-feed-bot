@@ -78,7 +78,7 @@ text and follow the rules here, through `tr()` in `web/nav-updates.js`.
 5. Run the guards.
 
    ```bash
-   python3 -m pytest -q -p no:cacheprovider tests/test_ui_dictionary.py tests/test_home_template.py tests/test_home_languages.py
+   python3 -m unittest tests.test_ui_dictionary tests.test_home_template tests.test_home_languages
    ```
 
 ## Write the text
