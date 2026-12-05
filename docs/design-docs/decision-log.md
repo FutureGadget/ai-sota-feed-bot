@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-05 (Plain test functions run under unittest, guarded)
+
+- **Decision:** `python -m unittest discover -s tests -p 'test_*.py'` stays the only Python test runner. Files with module-level `def test_*` functions end with `load_tests = function_tests.load_tests_for(__name__)` (`tests/function_tests.py`), which wraps each function in `unittest.FunctionTestCase`. Tests that took pytest fixtures now use `unittest.mock.patch` and `tempfile`. `tests/test_function_tests_collected.py` runs discovery as CI does and fails when a file defines a test function the runner does not collect.
+- **Context / Problem:** Eight test files held 253 plain functions with no hook, so CI ran none of them ("Ran 0 tests" per file). 21 took pytest fixtures, but pytest is installed neither locally nor in CI.
+- **Options considered:** Run pytest in CI (rejected: a new dev dependency outside `requirements.txt`, a second runner or a switch for 1,500 existing tests, and every doc and routine that names the unittest command changes). Keep unittest and copy a hook into each file (rejected: eight copies drift; `test_collect_skills.py` already had its own).
+- **Rationale:** The standard library covers every fixture these tests used, so one runner and no dependency is the simpler system. The guard turns a silent skip into a failing test.
+- **Impact:** CI collects 1,814 tests instead of 1,558. No production code changes. `tests/test_prune_models_history.py` gets its hook in a separate PR; the guard fails until that lands.
+- **Rollback:** Revert the commits. The functions go back to not running.
+
 ## 2026-12-05 (Today in 30 seconds: a twelve-story brief on a 1240px home page)
 
 - **Decision:** The home page is 1240px wide. On the default Brief it opens with "Today in 30 seconds": the first five cap-compliant stories as numbered statements in a `minmax(0,1.6fr)` column (story 01 with a mono kicker and a 2.375rem headline, 02-05 at 1.25rem), each with its why line (`summary_1line`) and a mono source line, beside a rail with the three most recently updated storylines ("Still developing", from the `/api/storylines` data the page already loads), a link to the latest daily recap and an email card on the existing in-page signup (`data-subscribe-inline`, placement `feed_rail`). "The rest of the brief" runs stories 06-12 as rows with the source in the rail's column. The brief stops at `BRIEF_STORIES = 12`; later cap-compliant stories join the over-cap pool under the collapsed "More from the past 24 hours" fold, and the status line and finish line count 12. Every other view and range uses the same row grid without why lines. Below 761px everything is one column. Cards stay direct children of `#list` (the five float, the rail is the block after them), so every card capability is unchanged.

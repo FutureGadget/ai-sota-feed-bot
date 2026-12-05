@@ -145,7 +145,7 @@ JSON and adds no serverless function.
 ## Verification
 
 - `python -m unittest discover -s tests -p 'test_model*.py'`
-- `python -m pytest tests/test_collect_models.py -q`
+- `python -m unittest tests.test_collect_models`
 - `node tests/model_comparison.mjs`
 - `python scripts/check_bundle_size.py`
 - Open the list, Sonnet detail, and comparison with live-generated data at
