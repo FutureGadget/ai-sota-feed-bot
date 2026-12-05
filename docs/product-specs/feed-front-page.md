@@ -40,12 +40,13 @@ Every card in the list, front page or not, is:
   storyline badge, then ☆ save and a "⋯" button.
 
 An opinion card adds its summary between the two (see [Opinions](#opinions)).
+A video card adds the video's still (see [Videos](#videos)).
 
 "⋯" opens a small panel holding everything a reader wants once: Share, Hide,
 the ranked-because line, the fresh/trend/boost signals, "Also covered by", and
 the Useful / Not relevant / Hype row. One panel is open at a time; an outside
 click or Escape closes it (Escape returns focus to "⋯"). A vote from an email
-link opens the panel of the voted card. Thumbnails are not shown. Every
+link opens the panel of the voted card. No other card shows an image. Every
 language edition uses the same cards and the same panel.
 
 The ranked-because line names the card's lane in the page's language: the
@@ -114,6 +115,39 @@ Screenshots: `docs/assets/feed-opinions-2026-12-03/`
 `ko-desktop-lead-dark.jpg`, `ko-mobile-opinions-tab-light.jpg`). They were
 taken before the API sent `type: 'opinion'`, with the browser marking the
 committed X posts as opinions and placing one in the top five.
+
+### Videos
+
+A card whose link names one YouTube video (`youtu.be/<id>`, or
+`youtube.com/watch?v=`, `/shorts/`, `/embed/` or `/live/` with the id) shows the
+video's still. The client takes the id from the URL (`youtubeVideoId` in
+`ui/templates/index.html`), so a video card from any path gets one: the Brief
+ledger, the run pool, a Saved snapshot, or another source that links a video.
+Only video cards show an image; article images stay off the feed.
+
+- In the list the still sits at the right of the headline and the source line,
+  7rem wide at 16:9, about the height of a one-line headline and its source
+  line. It loads `mqdefault.jpg` (320x180), which every video has, lazily.
+- Where the column is narrow (a phone, or the four headlines beside the lead
+  on a wide screen) the still is 6rem and sits beside the headline only. The
+  source line runs full width under both, so save and "⋯" keep their place.
+- As the front-page lead the still runs full column width between the kicker
+  and the headline. It loads `hq720.jpg` and falls back once to
+  `hqdefault.jpg` when the video has no HD still.
+- A centred play mark sits on every still. The still is a second link to the
+  video for the pointer only (`tabindex="-1"`, `aria-hidden`); the headline
+  stays the one link a keyboard or screen reader reaches. A click on the still
+  is tracked as the same `click` as the headline.
+- YouTube answers a missing still with a 404 whose body is a 120x90 grey
+  placeholder, which browsers display instead of failing. The feed treats a
+  still that loads at 120px wide or less as missing: the lead falls back, and
+  any other card drops the still and renders as a plain card.
+
+Screenshots: `docs/assets/feed-video-thumbs-2026-12-05/`
+(`en-desktop-list-light.jpg`, `en-desktop-lead-light.jpg`,
+`en-desktop-second-dark.jpg`, `en-mobile-list-dark.jpg`,
+`ko-mobile-lead-light.jpg`). The lead and beside-the-lead shots move a video
+into the top five in the browser.
 
 Screenshots: `docs/assets/feed-front-page-2026-10-09/` (the experiment
 comparison), `docs/assets/broadsheet-theme-2026-10-10/` (every page type) and
