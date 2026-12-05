@@ -50,7 +50,7 @@ from publish.email_copy import _t  # noqa: E402
 from publish.email_design import (  # noqa: E402
     TYPE,
     email_document,
-    header_html,
+    masthead_html,
     html_to_text,
     keep_arrow,
     styles,
@@ -184,11 +184,11 @@ def watch_blocks(cfg: dict, api_key: str, contact: dict, watched: list[dict], ri
                 f'{html.escape(_clip(item["title"], 140))}</a></div>'
             )
         extra = len(items) - WATCH_ITEMS_PER_TOPIC
-        more = f'<div style="margin-top:6px;{st["meta"]}">{_copy("watch_more", n=extra)}</div>' if extra > 0 else ""
+        more = f'<div style="margin-top:6px;{st["label"]}">{_copy("watch_more", n=extra)}</div>' if extra > 0 else ""
         stop = unfollow_url(cfg, api_key, contact["id"], ent["slug"], "w")
         blocks.append(
             f'<div style="padding:16px 0;{st["rule"]}">'
-            f'<div style="{st["kicker"]}">{html.escape(ent["label"])}</div>'
+            f'<div style="{st["kicker_accent"]}">{html.escape(ent["label"])}</div>'
             + "".join(rows)
             + more
             + f'<div style="margin-top:4px">{_action(stop, html.escape(_copy("stop_watching", label=ent["label"])), st)}</div></div>'
@@ -241,8 +241,8 @@ def render_follow_email(
         stop_label = _copy("stop_all_follow")
     inner = (
         f"<div {wrapper_attrs('en')}>"
-        + header_html(cfg)
-        + f'<h1 style="{st["section"]};margin-top:12px">{intro}</h1>'
+        + masthead_html(cfg)
+        + f'<h1 style="margin:24px 0 4px;{st["section"]}">{intro}</h1>'
         + "".join(blocks)
         + f'<div style="margin-top:24px;{st["meta"]}">{reason}</div>'
         + f'<div>{_action(stop_all, html.escape(stop_label), st)}</div></div>'

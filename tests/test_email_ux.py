@@ -92,7 +92,8 @@ class EmailUxTest(unittest.TestCase):
         self.assertEqual(email.header_date("2026-11-18", "ko"), "11월 18일 (수)")
         self.assertEqual(email.week_range({"start": "2026-10-30", "end": "2026-11-05"}), "Oct 30–Nov 5")
         _, (_, ko) = self.daily("ko")
-        self.assertIn("LLM Digest · 11월 18일 (수)", ko)
+        masthead = re.search(r"LLM Digest</td><td[^>]*>([^<]+)</td>", ko)
+        self.assertEqual(masthead.group(1), "11월 18일 (수)")
 
 
     def test_each_theme_leads_with_one_brief(self):

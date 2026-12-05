@@ -94,14 +94,14 @@ class EmailReadabilityTest(unittest.TestCase):
 
     def test_type_scale(self):
         for name, _, body in self.rendered:
-            self.assertRegex(body, r"<h1 style=\"[^\"]*font-size:(2[04])px", name)
+            self.assertRegex(body, r"<h1 style=\"[^\"]*font-size:(30|20)px", name)
         daily = dict((n, b) for n, _, b in self.rendered)["daily-en"]
         self.assertIn(design.styles("en")["body"], daily)
         self.assertIn("font-size:16px", design.styles("en")["body"])
         self.assertIn("font-size:14px", design.styles("en")["meta"])
         self.assertIn("font-size:18px", design.styles("en")["item"])
-        self.assertIn("font-size:20px", design.styles("en")["theme"])
-        self.assertIn("font-size:24px", design.styles("en")["title"])
+        self.assertIn("font-size:22px", design.styles("en")["theme"])
+        self.assertIn("font-size:30px", design.styles("en")["title"])
 
     def test_line_height_and_wrapping_follow_the_script(self):
         for locale in email.LOCALES:

@@ -1,8 +1,9 @@
 """The look of every email: theme and type, inline styles, dark mode, and the
-HTML pieces the digest and follow alerts share (document shell, header,
-button, source line, footer) plus the plain-text part.
+HTML pieces the digest and follow alerts share (document shell, masthead,
+rules, progress rule, section heads, bullet list, button, source line, end
+marker, footer) plus the plain-text part.
 
-Colours and sizes come from ``config/email_theme.json``; ``api/subscribe.js``
+Colours, fonts and sizes come from ``config/email_theme.json``; ``api/subscribe.js``
 reads the same file for the welcome email.
 """
 
@@ -29,6 +30,7 @@ from publish.email_copy import _t  # noqa: E402
 _THEME_FILE = json.loads((ROOT / "config" / "email_theme.json").read_text(encoding="utf-8"))
 THEME = {role: tuple(pair) for role, pair in _THEME_FILE["colors"].items()}
 TYPE = _THEME_FILE["type"]
+FONTS = _THEME_FILE["fonts"]
 INK = {role: light for role, (light, _) in THEME.items()}
 _ROLE_OF = {light: role for role, light in INK.items()}
 _DARK_PROPERTY = {"c": "color", "bg": "background", "bd": "border-color"}
@@ -77,20 +79,33 @@ def styles(locale: str = "en") -> dict[str, str]:
     t, c = TYPE, INK
 
     def text(size: int, colour: str, weight: int = 400, line: float = lead) -> str:
-        return f"font-size:{size}px;line-height:{line};font-weight:{weight};color:{c[colour]}"
+        # Titles avoid a one-word (or one-character, in Chinese) last line.
+        pretty = "text-wrap:pretty;" if line == title_lead else ""
+        return f"{pretty}font-size:{size}px;line-height:{line};font-weight:{weight};color:{c[colour]}"
+
+    mono = f"font-family:{FONTS['mono']};"
+    label = mono if e["label_face"] == "mono" else ""
+
+    def number(size_of_title: str, colour: str) -> str:
+        # The number shares the title's first line box, so the two line up.
+        return f"{mono}font-size:{t['meta']}px;line-height:{round(t[size_of_title] * title_lead)}px;font-weight:700;color:{c[colour]}"
 
     return {
-        "title": "margin:10px 0 4px;" + text(t["title"], "text", 700, title_lead),
-        "section": "margin:36px 0 4px;" + text(t["section"], "text", 700, title_lead),
-        "theme": text(t["section"], "text", 700, title_lead),
+        "wordmark": text(t["wordmark"], "text", 800, 1.2),
+        "title": "margin:24px 0 6px;" + text(t["display"], "text", 800, title_lead),
+        "section": text(t["section"], "text", 800, title_lead),
+        "theme": text(t["theme"], "text", 800, title_lead),
         "item": text(t["item"], "text", 700, title_lead),
         "headline": text(t["headline"], "text", 600, title_lead),
         "headlink": f"color:{c['text']};text-decoration:none",
         "body": text(t["body"], "body"),
         "strong": f"color:{c['text']};font-weight:600",
         "meta": text(t["meta"], "muted"),
-        "kicker": text(t["kicker"], "muted", 600),
-        "kicker_accent": text(t["kicker"], "accent", 600),
+        "label": label + text(t["meta"], "muted"),
+        "kicker": label + text(t["kicker"], "muted", 600),
+        "kicker_accent": label + text(t["kicker"], "accent", 600),
+        "number": number("item", "accent"),
+        "number_muted": number("headline", "muted"),
         "link": f"color:{c['accent']};text-decoration:underline",
         "card": f"background:{c['wash']};border:1px solid {c['border']};border-radius:8px",
         "rule": f"border-bottom:1px solid {c['border']}",
@@ -144,17 +159,70 @@ def logo_img(cfg: dict) -> str:
     )
 
 
-def header_html(cfg: dict, label: str = "", locale: str = "en") -> str:
-    """The logo, the name and the edition label, in the muted meta style."""
-    tail = f" · {html.escape(label)}" if label else ""
-    return f'<div style="{styles(locale)["meta"]}">{logo_img(cfg)}LLM Digest{tail}</div>'
+def rule(width: int, colour: str = "text", top: int = 0) -> str:
+    """A full-width horizontal rule ``width`` px thick."""
+    return f'<div style="margin-top:{top}px;border-top:{width}px solid {INK[colour]}"></div>'
+
+
+def masthead_html(cfg: dict, label: str = "", locale: str = "en") -> str:
+    """The front-page masthead: mark and wordmark, the edition label (a date or
+    "Weekly recap") on the right, then a 3px-and-1px double rule."""
+    st = styles(locale)
+    right = f'<td align="right" style="vertical-align:middle;padding-left:12px;{st["label"]}">{html.escape(label)}</td>' if label else ""
+    return (
+        table(f'<tr><td style="vertical-align:middle;{st["wordmark"]}">{logo_img(cfg)}LLM Digest</td>{right}</tr>')
+        + rule(3, top=12)
+        + rule(1, top=2)
+    )
+
+
+def progress_rule(done: int, total: int) -> str:
+    """One segment per theme, in the text colour through theme ``done`` and the
+    border colour after it."""
+    cells = "".join(
+        ('<td width="4" style="width:4px"></td>' if i else "")
+        + f'<td style="border-top:3px solid {INK["text" if i < done else "border"]}"></td>'
+        for i in range(total)
+    )
+    return table(f"<tr>{cells}</tr>", "table-layout:fixed")
+
+
+def section_head(locale: str, title: str, dek: str = "") -> str:
+    """A section opener: a 2px rule and a heavy ``h2``, then an optional dek."""
+    st = styles(locale)
+    return (
+        rule(2, top=40)
+        + f'<h2 style="margin:12px 0 0;{st["section"]}">{title}</h2>'
+        + (f'<div style="margin-top:4px;{st["meta"]}">{dek}</div>' if dek else "")
+    )
+
+
+def end_marker_html(locale: str) -> str:
+    """"You're caught up" between a 1px and a 3px rule."""
+    return (
+        rule(1, top=40)
+        + f'<div style="padding:16px 0;text-align:center;font-size:{TYPE["headline"]}px;line-height:1.5;'
+        f'font-weight:700;color:{INK["text"]}"><span style="color:{INK["accent"]}">✓</span> {_t(locale, "caught_up")}</div>'
+        + rule(3)
+    )
+
+
+def bullet_list(locale: str, items: list[str]) -> str:
+    """A real list with small accent squares: the marker takes the item's
+    colour, so the text sits in a span of its own colour."""
+    st = styles(locale)
+    lis = "".join(
+        f'<li style="margin:6px 0;color:{INK["accent"]}"><span style="color:{INK["text"]}">{html.escape(h)}</span></li>'
+        for h in items
+    )
+    return f'<ul style="margin:8px 0 0;padding-left:20px;list-style-type:square;{st["body"]}">{lis}</ul>'
 
 
 def button_html(url: str, label: str) -> str:
     """A bordered link that reads as a button: a table cell, so Outlook keeps
     the outline even where it drops a link's padding."""
     return (
-        '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px">'
+        '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 0">'
         f'<tr><td style="border:1px solid {INK["line"]};border-radius:8px">'
         f'<a href="{html.escape(url)}" style="display:inline-block;padding:12px 18px;font-size:{TYPE["body"]}px;'
         f'line-height:20px;font-weight:600;color:{INK["text"]};text-decoration:none">{html.escape(label)}</a>'
@@ -196,6 +264,7 @@ def html_to_text(body: str) -> str:
     )
     s = re.sub(r"<li[^>]*>", "- ", s, flags=re.I)
     s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
+    s = re.sub(r"</td>", " ", s, flags=re.I)
     s = re.sub(r"</(h1|h2|h3|div|tr|li|p|table|ul)>", "\n", s, flags=re.I)
     s = re.sub(r"<[^>]+>", "", s)
     s = html.unescape(s)
@@ -214,7 +283,7 @@ def table(rows: str, style: str = "") -> str:
 
 
 def source_line(st: dict, src: str) -> str:
-    return f'<div style="margin-top:8px;{st["meta"]}">{src}</div>'
+    return f'<div style="margin-top:6px;{st["label"]}">{src}</div>'
 
 
 def keep_arrow(label: str) -> str:

@@ -75,6 +75,7 @@ class DailyEmailRenderingTest(unittest.TestCase):
         import brief_archive
 
         url = "https://example.com/agent-identity"
+        cfg = dict(self.cfg, daily={"full_items_per_theme": 2})  # both stories show their text
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             brief_archive.record(root, "ru", {url: {
@@ -82,8 +83,8 @@ class DailyEmailRenderingTest(unittest.TestCase):
             brief_archive.record(root, "en", {url: {
                 "brief": "A detailed retelling of the article.", "brief_source": "s", "written_at": "t"}})
             with mock.patch.object(email, "ROOT", root):
-                _, ru = email.render_daily(self.cfg, self.recap, [], locale="ru")
-                _, en = email.render_daily(self.cfg, self.recap, [])
+                _, ru = email.render_daily(cfg, self.recap, [], locale="ru")
+                _, en = email.render_daily(cfg, self.recap, [])
 
         self.assertIn("Подробный пересказ статьи.", ru)
         self.assertNotIn("Agents get a governed identity.", ru)

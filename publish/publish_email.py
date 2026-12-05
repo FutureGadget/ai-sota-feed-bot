@@ -60,12 +60,16 @@ from publish.email_copy import _t  # noqa: E402
 from publish.email_design import (  # noqa: E402
     INK,
     TYPE,
+    bullet_list,
     button_html,
     email_document,
+    end_marker_html,
     footer_html,
-    header_html,
     html_to_text,
     keep_arrow,
+    masthead_html,
+    progress_rule,
+    section_head,
     source_line,
     styles,
     table,
@@ -601,8 +605,8 @@ def share_html(cfg: dict, page_url: str, title: str, locale: str = "en") -> str:
     href = f"mailto:?subject={quote(subject)}&body={quote(body)}"
     st = styles(locale)
     return (
-        f'<div style="margin:0;text-align:center;font-size:{TYPE["body"]}px;line-height:{locales.get(locale).email["lead"]}">'
-        f'<a href="{html.escape(href)}" style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">'
+        f'<div style="margin-top:12px;text-align:center;text-wrap:balance;font-size:{TYPE["body"]}px;line-height:{locales.get(locale).email["lead"]}">'
+        f'<a href="{html.escape(href)}" style="display:inline-block;padding:6px 0;text-wrap:balance;font-weight:600;{st["link"]}">'
         f"{keep_arrow(_t(locale, 'share'))}</a></div>"
     )
 
@@ -632,16 +636,6 @@ def reading_minutes(fragment: str, locale: str = "en") -> int:
     return max(2, round(words / wpm + han / HAN_PER_MINUTE))
 
 
-def caught_up_html(locale: str) -> str:
-    """The end marker both digests close on."""
-    st = styles(locale)
-    return (
-        f'<div style="margin:32px 0 16px;padding:14px 16px;text-align:center;{st["card"]};'
-        f'font-size:{TYPE["body"]}px;line-height:1.5;font-weight:700;color:{INK["text"]}">'
-        f'<span style="color:{INK["accent"]}">✓</span> {_t(locale, "caught_up")}</div>'
-    )
-
-
 def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") -> str:
     """Storyline rows for the digest. The link names the thread's newest story
     (the cluster label is a machine keyword, not a headline), the narrative
@@ -664,7 +658,7 @@ def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") ->
             f'<tr><td style="padding:14px 0;{st["rule"]}">'
             f'<h3 style="margin:0;{st["headline"]}"><a href="{html.escape(url)}" style="{st["headlink"]}">{html.escape(head)}&nbsp;→</a></h3>'
             + (f'<div style="margin-top:4px;{st["body"]}">{html.escape(body)}</div>' if body else "")
-            + f'<div style="margin-top:4px;{st["meta"]}">{html.escape(meta)}</div></td></tr>'
+            + f'<div style="margin-top:4px;{st["label"]}">{html.escape(meta)}</div></td></tr>'
         )
     return "".join(rows)
 
@@ -691,17 +685,15 @@ def render_daily(
     highlights = [clean(h, 200) for h in (recap.get("highlights") or []) if isinstance(h, str) and h.strip()]
     tldr_html = ""
     if highlights:
-        lis = "".join(f'<li style="margin:6px 0">{html.escape(h)}</li>' for h in highlights)
         tldr_html = (
-            f'<div style="margin:18px 0 22px;padding:14px 16px;{st["card"]}">'
-            f'<div style="{st["kicker_accent"]}">{_t(locale, "tldr")}</div>'
-            f'<ul style="margin:6px 0 0;padding-left:20px;{st["body"]}">{lis}</ul></div>'
+            f'<div style="margin:28px 0 0;{st["kicker_accent"]}">{_t(locale, "tldr")}</div>'
+            + bullet_list(locale, highlights)
         )
     # The intro restates the highlights, so it leads only a recap without them.
     intro_paras = [] if highlights else [
         clamp_sentences(p, 500) for p in (recap.get("intro") or []) if isinstance(p, str) and p.strip()
     ]
-    intro_html = "".join(f'<p style="margin:0 0 14px;{st["body"]}">{html.escape(p)}</p>' for p in intro_paras[:2])
+    intro_html = "".join(f'<p style="margin:20px 0 0;{st["body"]}">{html.escape(p)}</p>' for p in intro_paras[:2])
 
     video_html = video_link_html(cfg, recap, site_path(locale, f"/daily/{recap_date}"), _t(locale, "video_daily"))
 
@@ -710,9 +702,10 @@ def render_daily(
     # edition's language (the recap summary when it has none), cut to whole
     # sentences; the rest are one-line headlines, so the email stays short
     # enough to finish. Every item ends with its source.
-    full_per_theme = int((cfg.get("daily") or {}).get("full_items_per_theme", 2))
+    full_per_theme = int((cfg.get("daily") or {}).get("full_items_per_theme", 1))
     brief_chars = int(locales.get(locale).email["brief_chars"])
     briefs = brief_archive.load(ROOT, locale)
+    number = 0  # story numbers run on through every theme
     cat_html: list[str] = []
     for idx, c in enumerate(cats, 1):
         name = html.escape(clean(c.get("name", ""), 80))
@@ -720,42 +713,38 @@ def render_daily(
         arts: list[str] = []
         raw_articles = [a for a in (c.get("articles") or []) if isinstance(a, dict)]
         for pos, a in enumerate(raw_articles):
+            number += 1
             url = a.get("url", "")
             title = html.escape(clean(a.get("title", ""), 140))
             src = html.escape(clean(source_name(a.get("source", "")), 40))
             full = pos < full_per_theme
             link = html.escape(story_url(cfg, url) + ("&utm_content=story" if full else "&utm_content=headline"))
+            if not full and pos == full_per_theme:
+                arts.append(f'<tr><td></td><td style="padding:20px 0 0;{st["kicker"]}">{_t(locale, "more_in_theme")}</td></tr>')
             if full:
                 brief = briefs.get(story_sid(url)) if url else None
                 asum = html.escape(clamp_sentences(brief or a.get("summary", ""), brief_chars))
-                arts.append(
-                    f'<tr><td style="padding:16px 0;{st["rule"]}">'
+                story = (
                     f'<h3 style="margin:0;{st["item"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
                     + (f'<div style="margin-top:6px;{st["body"]}">{asum}</div>' if asum else "")
-                    + source_line(st, src)
-                    + "</td></tr>"
                 )
-                continue
-            if pos == full_per_theme:
-                arts.append(f'<tr><td style="padding:20px 0 0;{st["kicker"]}">{_t(locale, "more_in_theme")}</td></tr>')
+            else:
+                story = f'<h3 style="margin:0;{st["headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
+            pad = 16 if full else 12
             arts.append(
-                f'<tr><td style="padding:12px 0;{st["rule"]}">'
-                f'<h3 style="margin:0;{st["headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
-                + source_line(st, src)
-                + "</td></tr>"
+                f'<tr><td width="36" style="width:36px;vertical-align:top;padding:{pad}px 0 0;'
+                f'{st["number" if full else "number_muted"]}">{number:02d}</td>'
+                f'<td style="vertical-align:top;padding:{pad}px 0;{st["rule"]}">{story}{source_line(st, src)}</td></tr>'
             )
         article_count = len(raw_articles)
         item_label = _t(locale, "item") if article_count == 1 else _t(locale, "items")
         cat_html.append(
-            table(
-                f'<tr><td style="padding:14px 16px;{st["card"]}">'
-                f'<div style="{st["kicker"]}">{_t(locale, "theme", idx=idx, total=len(cats), n=article_count, items=item_label)}</div>'
-                f'<h2 style="margin:4px 0 0;{st["theme"]}">{name}</h2>'
-                + (f'<div style="margin-top:6px;{st["body"]}">{csum}</div>' if csum else "")
-                + "</td></tr>",
-                "margin:32px 0 0",
-            )
-            + table("".join(arts))
+            f'<div style="margin-top:44px">{progress_rule(idx, len(cats))}</div>'
+            f'<div style="margin-top:12px;{st["kicker_accent"]}">'
+            f'{_t(locale, "theme", idx=idx, total=len(cats), n=article_count, items=item_label)}</div>'
+            f'<h2 style="margin:4px 0 0;{st["theme"]}">{name}</h2>'
+            + (f'<div style="margin-top:8px;{st["body"]}">{csum}</div>' if csum else "")
+            + table("".join(arts), "margin-top:4px")
         )
     cats_html = "".join(cat_html)
     mins = reading_minutes(tldr_html + intro_html + cats_html, locale)
@@ -764,11 +753,7 @@ def render_daily(
     thread_html = ""
     rows = render_storyline_rows(cfg, threads, locale)
     if rows:
-        thread_html = (
-            f'<h2 style="{st["section"]}">{_t(locale, "threads_daily")}</h2>'
-            f'<div style="{st["meta"]}">{_t(locale, "threads_daily_dek")}</div>'
-            + table(rows, "margin-top:4px")
-        )
+        thread_html = section_head(locale, _t(locale, "threads_daily"), _t(locale, "threads_daily_dek")) + table(rows, "margin-top:4px")
 
     base = cfg["site_base"].rstrip("/")
     utm = cfg["utm_source"]
@@ -789,16 +774,17 @@ def render_daily(
     inner = f"""\
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px">{preheader}{PREHEADER_PAD}</div>
 <div {wrapper_attrs(locale)}>
-  {header_html(cfg, header_date(recap_date, locale), locale)}
+  {masthead_html(cfg, header_date(recap_date, locale), locale)}
   <h1 style="{st["title"]}">{_t(locale, "daily_h1")}</h1>
-  <div style="{st["meta"]}">{sub_meta}</div>
+  <div style="{st["label"]}">{sub_meta}</div>
+  <div style="margin-top:2px;{st["meta"]}">{_t(locale, "daily_note")}</div>
   {tldr_html}
   {video_html}
   {intro_html}
   {cats_html}
   {community_html}
   {thread_html}
-  {caught_up_html(locale)}
+  {end_marker_html(locale)}
   {share_html(cfg, daily_page, top_title, locale)}
   {footer}
 </div>"""
@@ -832,7 +818,7 @@ def render_community_email(cfg: dict, kind: str, edition: str, locale: str = "en
         )
     period = _t(locale, "period_daily" if kind == "daily" else "period_weekly")
     return (
-        f'<div style="margin:8px 0 24px;padding:14px 16px;{st["card"]}">'
+        f'<div style="margin-top:40px;padding:16px;{st["card"]}">'
         f'<div style="{st["kicker"]}">{_t(locale, "community")}</div>'
         f'<div style="margin-top:4px;{st["item"]}"><a href="{url}" style="{st["headlink"]}">{title}</a></div>'
         f'<div style="margin-top:4px;{st["meta"]}">{html.escape(_t(locale, "community_meta", period=period, n=n))}</div>'
@@ -875,7 +861,7 @@ def render_skill_lab_email(cfg: dict, lab: dict | None) -> str:
         f'<div style="margin-top:4px;font-size:{TYPE["body"]}px;line-height:1.5"><a href="{html.escape(detail_url)}" '
         f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{keep_arrow(copy("cta_" + state))}</a></div>'
         "</td></tr>",
-        "margin:32px 0 0",
+        "margin:40px 0 0",
     )
 
 
@@ -903,24 +889,15 @@ def render_weekly(
     highlights = wk.get("highlights") or []
     # As in the daily, the intro leads only a recap without highlights.
     intro = wk.get("intro") or []
-    intro_html = "" if highlights else "".join(f'<p style="margin:0 0 14px;{st["body"]}">{html.escape(p)}</p>' for p in intro[:2])
+    intro_html = "" if highlights else "".join(f'<p style="margin:20px 0 0;{st["body"]}">{html.escape(p)}</p>' for p in intro[:2])
 
-    hl_html = ""
-    if highlights:
-        lis = "".join(f'<li style="margin:6px 0">{html.escape(h)}</li>' for h in highlights)
-        hl_html = (
-            f'<h2 style="{st["section"]}">{_t(locale, "weekly_highlights")}</h2>'
-            f'<ul style="margin:6px 0 0;padding-left:20px;{st["body"]}">{lis}</ul>'
-        )
+    hl_html = section_head(locale, _t(locale, "weekly_highlights")) + bullet_list(locale, highlights) if highlights else ""
 
     fav = reader_favorites(int(cfg["weekly"].get("max_favorites", 3)))
     fav_html = ""
     if fav:
         chips = " · ".join(f'<span style="{st["strong"]}">{html.escape(source_name(s))}</span>' for s, _ in fav)
-        fav_html = (
-            f'<div style="margin:20px 0 4px;padding:12px 16px;{st["card"]};{st["body"]}">'
-            f"{_t(locale, 'favorites', chips=chips)}</div>"
-        )
+        fav_html = f'<div style="margin-top:24px;{st["body"]}">{_t(locale, "favorites", chips=chips)}</div>'
 
     per_cat = int(cfg["weekly"]["articles_per_category"])
     cat_html = []
@@ -931,21 +908,21 @@ def render_weekly(
             t = html.escape(clean(a.get("title", ""), 130))
             src = html.escape(clean(source_name(a.get("source", "")), 32))
             arts.append(
-                f'<li style="margin:10px 0;{st["headline"]}">'
-                f'<a href="{html.escape(story_url(cfg, url) + "&utm_content=story")}" style="{st["headlink"]}">{t}</a>'
-                f'<div style="margin-top:2px;{st["meta"]}">{src}</div></li>'
+                f'<tr><td style="padding:12px 0;{st["rule"]}">'
+                f'<div style="{st["headline"]}"><a href="{html.escape(story_url(cfg, url) + "&utm_content=story")}" style="{st["headlink"]}">{t}</a></div>'
+                f"{source_line(st, src)}</td></tr>"
             )
         cat_html.append(
-            f'<div style="margin:24px 0 0"><h3 style="margin:0;{st["item"]}">{html.escape(c.get("name", ""))}</h3>'
-            f'<div style="margin-top:4px;{st["body"]}">{html.escape(clamp_sentences(c.get("summary", ""), 220))}</div>'
-            f'<ul style="margin:4px 0 0;padding-left:20px">{"".join(arts)}</ul></div>'
+            f'<h3 style="margin:28px 0 0;{st["item"]}">{html.escape(c.get("name", ""))}</h3>'
+            f'<div style="margin-top:6px;{st["body"]}">{html.escape(clamp_sentences(c.get("summary", ""), 220))}</div>'
+            + table("".join(arts), "margin-top:4px")
         )
-    cats_section = f'<h2 style="{st["section"]}">{_t(locale, "by_theme")}</h2>' + "".join(cat_html) if cat_html else ""
+    cats_section = section_head(locale, _t(locale, "by_theme")) + "".join(cat_html) if cat_html else ""
 
     thread_html = ""
     rows = render_storyline_rows(cfg, threads, locale)
     if rows:
-        thread_html = f'<h2 style="{st["section"]}">{_t(locale, "threads_weekly")}</h2>' + table(rows, "margin-top:4px")
+        thread_html = section_head(locale, _t(locale, "threads_weekly")) + table(rows, "margin-top:4px")
 
     # Like storylines, a localized edition shows only Know-How rows that have
     # a translation, so no English section sits inside a Russian email.
@@ -961,13 +938,9 @@ def render_weekly(
                 f'<div style="{st["headline"]}"><a href="{html.escape(topic_url)}" style="{st["headlink"]}">'
                 f'{html.escape(clean(w["title"], 120))}&nbsp;→</a></div>'
                 f'<div style="margin-top:4px;{st["body"]}">{html.escape(clamp_sentences(w["summary"], 200))}</div>'
-                f'<div style="margin-top:4px;{st["meta"]}">{kind}</div></td></tr>'
+                f'<div style="margin-top:4px;{st["label"]}">{kind}</div></td></tr>'
             )
-        wiki_html = (
-            f'<h2 style="{st["section"]}">{_t(locale, "wiki")}</h2>'
-            f'<div style="{st["meta"]}">{_t(locale, "wiki_dek")}</div>'
-            + table("".join(wr), "margin-top:4px")
-        )
+        wiki_html = section_head(locale, _t(locale, "wiki"), _t(locale, "wiki_dek")) + table("".join(wr), "margin-top:4px")
 
     feed_url = f"{base}{site_path(locale, '/')}?utm_source={utm}&utm_content=footer"
     weekly_page = f"{base}{site_path(locale, '/weekly/' + str(wk.get('week', '')))}?utm_source={utm}&utm_content=footer"
@@ -986,18 +959,18 @@ def render_weekly(
     inner = f"""\
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px">{preheader}{PREHEADER_PAD}</div>
 <div {wrapper_attrs(locale)}>
-  {header_html(cfg, _t(locale, "weekly_header"), locale)}
-  <h1 style="{st["title"]};margin-bottom:16px">{html.escape(title)}</h1>
+  {masthead_html(cfg, _t(locale, "weekly_header"), locale)}
+  <h1 style="{st["title"]}">{html.escape(title)}</h1>
   {video_html}
   {intro_html}
   {hl_html}
   {cats_section}
-  <div style="margin-top:32px">{community_html}</div>
+  {community_html}
   {fav_html}
   {thread_html}
   {wiki_html}
   {skill_lab_html}
-  {caught_up_html(locale)}
+  {end_marker_html(locale)}
   {share_html(cfg, weekly_page, title, locale)}
   {footer}
 </div>"""

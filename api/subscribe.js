@@ -95,12 +95,13 @@ export async function switchEdition(apiKey, email, targetSegment, otherSegments)
 const WELCOME_FONTS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const INK = Object.fromEntries(Object.entries(THEME.colors).map(([role, [light]]) => [role, light]));
 const DARK = Object.fromEntries(Object.entries(THEME.colors).map(([role, [, dark]]) => [role, dark]));
+const SIZE = THEME.type;
 const WELCOME_DARK_CSS =
   ':root{color-scheme:light dark;supported-color-schemes:light dark}' +
   '@media (prefers-color-scheme: dark){' +
   `.w-bg{background:${DARK.bg}!important}.w-card{background:${DARK.wash}!important;border-color:${DARK.border}!important}` +
   `.w-text{color:${DARK.text}!important}.w-soft{color:${DARK.body}!important}.w-muted{color:${DARK.muted}!important}` +
-  `.w-accent{color:${DARK.accent}!important}.w-rule{border-color:${DARK.border}!important}` +
+  `.w-accent{color:${DARK.accent}!important}.w-rule{border-color:${DARK.border}!important}.w-ink{border-color:${DARK.text}!important}` +
   `.w-btn{background:${DARK.text}!important;color:${DARK.bg}!important}}`;
 
 function escapeHtml(value) {
@@ -122,12 +123,13 @@ export function welcomeEmail({ from, locale = 'en', weeklyOnly = false, slot = '
   const fonts = email.font_stack || WELCOME_FONTS;
   const lead = email.lead || 1.55;
   const titleLead = email.title_lead || 1.3;
+  const label = email.label_face === 'mono' ? `font-family:${THEME.fonts.mono};` : '';
   const rows = items
     .map(
       ([name, desc], i) =>
         `<tr><td class="w-rule" style="padding:14px 0;${i ? `border-top:1px solid ${INK.border};` : ''}">` +
-        `<div class="w-text" style="font-size:17px;font-weight:700;line-height:${titleLead};color:${INK.text}">${escapeHtml(name)}</div>` +
-        `<div class="w-soft" style="font-size:16px;line-height:${lead};color:${INK.body};margin-top:3px">${escapeHtml(desc)}</div></td></tr>`,
+        `<div class="w-text" style="font-size:${SIZE.headline}px;font-weight:700;line-height:${titleLead};color:${INK.text}">${escapeHtml(name)}</div>` +
+        `<div class="w-soft" style="font-size:${SIZE.body}px;line-height:${lead};color:${INK.body};margin-top:3px">${escapeHtml(desc)}</div></td></tr>`,
     )
     .join('');
   const html =
@@ -139,18 +141,20 @@ export function welcomeEmail({ from, locale = 'en', weeklyOnly = false, slot = '
     `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(t.preheader)}</div>` +
     `<div class="w-bg" lang="${locale}" style="background:${INK.bg};padding:20px 12px;font-family:${fonts}${keepAll}">` +
     '<div style="max-width:560px;margin:0 auto">' +
-    `<div class="w-muted" style="font-size:14px;color:${INK.muted};margin:0 0 12px 4px">` +
-    `<img src="${base}/logo.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px;border-radius:6px">LLM Digest</div>` +
-    `<div class="w-card" style="background:${INK.wash};border:1px solid ${INK.border};border-radius:8px;padding:28px 24px">` +
-    `<div class="w-accent" style="font-size:13px;font-weight:600;color:${INK.accent}">${escapeHtml(t.kicker)}</div>` +
-    `<h1 class="w-text" style="font-size:28px;line-height:${titleLead};margin:6px 0 12px;color:${INK.text}">${escapeHtml(t.title)}</h1>` +
-    `<p class="w-soft" style="font-size:17px;line-height:${lead};color:${INK.body};margin:0 0 22px">${escapeHtml(t.lead)}</p>` +
-    `<div class="w-muted" style="font-size:13px;font-weight:600;color:${INK.muted}">${escapeHtml(t.what_label)}</div>` +
+    `<div class="w-text" style="font-size:${SIZE.wordmark}px;line-height:1.2;font-weight:800;color:${INK.text}">` +
+    `<img src="${base}/logo.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px;border:0;border-radius:5px">LLM Digest</div>` +
+    `<div class="w-ink" style="margin-top:12px;border-top:3px solid ${INK.text}"></div>` +
+    `<div class="w-ink" style="margin-top:2px;border-top:1px solid ${INK.text}"></div>` +
+    `<div class="w-card" style="margin-top:24px;background:${INK.wash};border:1px solid ${INK.border};border-radius:8px;padding:28px 24px">` +
+    `<div class="w-accent" style="${label}font-size:${SIZE.kicker}px;font-weight:600;color:${INK.accent}">${escapeHtml(t.kicker)}</div>` +
+    `<h1 class="w-text" style="font-size:${SIZE.display}px;font-weight:800;line-height:${titleLead};margin:6px 0 12px;color:${INK.text}">${escapeHtml(t.title)}</h1>` +
+    `<p class="w-soft" style="font-size:${SIZE.headline}px;line-height:${lead};color:${INK.body};margin:0 0 22px">${escapeHtml(t.lead)}</p>` +
+    `<div class="w-muted" style="${label}font-size:${SIZE.kicker}px;font-weight:600;color:${INK.muted}">${escapeHtml(t.what_label)}</div>` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px">${rows}</table>` +
-    `<a href="${escapeHtml(latest)}" class="w-btn" style="display:block;text-align:center;padding:14px 18px;border-radius:8px;background:${INK.text};color:${INK.bg};font-size:17px;font-weight:700;text-decoration:none">${escapeHtml(cta)}&nbsp;→</a>` +
+    `<a href="${escapeHtml(latest)}" class="w-btn" style="display:block;text-align:center;padding:14px 18px;border-radius:8px;background:${INK.text};color:${INK.bg};font-size:${SIZE.headline}px;font-weight:700;text-decoration:none">${escapeHtml(cta)}&nbsp;→</a>` +
     '</div>' +
-    `<p class="w-muted" style="font-size:14px;line-height:${lead};color:${INK.muted};margin:16px 4px 4px">${escapeHtml(t.manage)}</p>` +
-    `<p class="w-muted" style="font-size:14px;line-height:${lead};color:${INK.muted};margin:0 4px">${escapeHtml(t.tagline)} · <a href="${base}${prefix}/" class="w-accent" style="color:${INK.accent};white-space:nowrap">llm-digest.com</a></p>` +
+    `<p class="w-muted" style="font-size:${SIZE.meta}px;line-height:${lead};color:${INK.muted};margin:16px 4px 4px">${escapeHtml(t.manage)}</p>` +
+    `<p class="w-muted" style="font-size:${SIZE.meta}px;line-height:${lead};color:${INK.muted};margin:0 4px">${escapeHtml(t.tagline)} · <a href="${base}${prefix}/" class="w-accent" style="color:${INK.accent};white-space:nowrap">llm-digest.com</a></p>` +
     '</div></div></body></html>';
   const text = [
     t.title,
