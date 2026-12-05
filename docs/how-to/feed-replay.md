@@ -52,13 +52,13 @@ median publish-to-admission lag.
   high `source_quota` means the quotas bind; tune `config/brief.yaml`.
 - **`quota_jobs`** (`rejected_quota_jobs` in the ledger diagnostics) splits
   each quota's rejections by the row's reader job, for example
-  `{"source_quota:new": 7, "role_quota:proven": 2}`. The source guard never
-  holds a `changed` or `proven` story, so a `role_quota:proven` or
-  `global_quota:changed` count is the signal that a remaining cap binds on
-  the stories the reader order wants most.
-- **`source_quota_exempted`** counts `changed` or `proven` stories admitted
-  that the per-source guard would have held when it counted every card. It
-  sums every run of the day.
+  `{"source_quota:new": 7, "role_quota:unlabelled": 2}`. Neither the source
+  guard nor the role caps hold a `changed` or `proven` story, so a
+  `global_quota:changed` or `global_quota:proven` count is the signal that
+  the one remaining cap binds on the stories the reader order wants most.
+- **`source_quota_exempted`** and **`role_quota_exempted`** count `changed`
+  or `proven` stories admitted that the per-source guard or a role cap would
+  have held when it counted every card. Each sums every run of the day.
 - **`unexpected_removals`** must be 0. A non-zero value means a story left the
   visible 24h window before its admission aged out. That is the bug Phase 1/2
   fixed; investigate the ledger writer or API merge if it moves.
@@ -189,8 +189,8 @@ top10_jaccard_mean=0.8709 top10_jaccard_min=0.4286 unexpected_removals=0
   before the recap's day. See the limits below.
 - **`top_seats`:** the `reader_seat` of each top-12 card, counted.
 - **Admission** (`feed_rank_admission` lines, the report's `admission`
-  block): per replayed day, the cards admitted, `source_quota_exempted` and
-  `rejected_quota_jobs`, read as in the first half of this page.
+  block): per replayed day, the cards admitted, `source_quota_exempted`,
+  `role_quota_exempted` and `rejected_quota_jobs`, read as in the first half of this page.
 - **Stability** is the same top-10 Jaccard and unexpected-removal count as the
   first half of this page, over every run of the scored days.
 - **Replay against what was served** (baseline only) compares the replay with

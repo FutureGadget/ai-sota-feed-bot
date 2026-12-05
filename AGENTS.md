@@ -238,8 +238,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     (`unlabelled`), or its release tier's value (`release:<tier>`).
     `stamp_reader_fields` gives a card its `reader` labels and `reader_score`
     once, from its pool row; a card admitted unlabelled then takes the score
-    as its utility. The per-source six-hour guard holds and counts only
-    releases, unlabelled cards and `new`/`noise` stories.
+    as its utility. Each run stamps before it admits, and
+    `stamp_previous_day` stamps yesterday's file too. The per-source six-hour
+    guard and the role caps hold and count only releases, unlabelled cards
+    and `new`/`noise` stories.
   - `enrich.py`, `content_fetch.py` — mechanical enrichment, page excerpts
     (`build_content_map` is called from the collector for `fetch_content`
     sources; the excerpt feeds keyword gates only, never display).
@@ -344,7 +346,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     `scripts/feed_replay.py`
   - `feed_metrics.py` - pure replay metrics for the served Brief: admission
     coverage vs judge keeps, gate/quota reasons (with the ledger's
-    `rejected_quota_jobs` and `source_quota_exempted`), role/source mix,
+    `rejected_quota_jobs`, `source_quota_exempted` and
+    `role_quota_exempted`), role/source mix,
     publish-to-admission lag, top-10 Jaccard/rank displacement, and
     unexpected-eviction detection, plus the rank scorecard over the whole
     served order (recall of labeled stories in the top 5 and top 12, nDCG,
@@ -534,15 +537,18 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     max-models policy
   - `editorial.yaml` - source roles, the display caps (`caps`, `role_totals`,
     `source_decay`) for every view except the 24-hour Brief, search and
-    first-party quarantine patterns, story-cluster thresholds, and
-    seen-memory edition caps
+    first-party quarantine patterns, story-cluster thresholds,
+    seen-memory edition caps, and `brief_top_band` (research cap and lead
+    rule for the Brief lens of a calendar date range; kept equal to
+    `ranking.yaml` `top_band_constraints` by `tests/test_brief_top_band.py`)
   - `decks.yaml` - deck selector weights, unjudged priors, release-tier
     scores, story-collapse switch, and per-deck budget/min_utility/source,
     role and category caps (daily, weekly), plus the published recap's
     per-role card caps (`recap`)
   - `brief.yaml` - served-Brief admission ledger: release/review/unjudged
     and opinion gates, the release tier utilities, and the flood-guard quotas
-    (daily, per role, per source per six hours for unproven stories)
+    (daily; per role and per source per six hours, both skipping `changed`
+    and `proven` stories)
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -683,7 +689,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `unlabelled` or `release:<tier>`) and `also_covered`, plus `reader` (four
   labels and the rubric version) and `reader_score` on a card the judge
   labelled; the score orders the Brief. `diagnostics` adds
-  `source_quota_exempted` and `rejected_quota_jobs`. Append-only
+  `source_quota_exempted`, `role_quota_exempted` and `rejected_quota_jobs`. Append-only
   within the day; 3-day retention. The default 24h `/api/feed` window reads it; the
   editor-deck selector joins it as `in_brief`. Written by
   `pipeline/brief_ledger.py`, committed by `run_full.sh`, and served by the
@@ -884,7 +890,9 @@ the reader order, `lib/reader-order.js`; spec
   labelled card it is every card, newest first, and no front-page push goes
   out. `caps`/`role_totals` still order every other view, calendar ranges and
   RSS (over-cap stories stay with `beyond_cap: true`). Calendar ranges read
-  the accumulated run pool, ordered by `score_at_first_seen`. RSS uses
+  the accumulated run pool, ordered by `score_at_first_seen`, and their Brief
+  lens also keeps the top-band rules (`brief_top_band`, `applyTopBandRules`,
+  `balanceTopBand`): without them 40 of 79 replayed windows led with a paper. RSS uses
   `orderWithEditorialCaps` and keeps over-cap admitted items; do not
   reintroduce a primary-only cap that drops them. When the ledger is missing,
   or a retained or already-built day has no file, the run pool is the
@@ -966,7 +974,8 @@ those products are structurally bad at:
    you're caught up"), vs. infinite engagement-optimized feeds.
 2. **Transparent / anti-hype** — one shared deterministic ranking for everyone,
    🫧 hype flagging, source reliability tracking, and visible reader-tuning
-   (Reader-boosted badges). Explicitly not a personalized filter bubble; pinned
+   on calendar date ranges (the Reader-boosted badge and tuning banner); the
+   Brief shows one shared order that no vote or click moves. Explicitly not a personalized filter bubble; pinned
    topics are a lens, not a bubble.
 3. **Memory** — storylines ("what happened next with X"), daily/weekly recaps
    ("what did I miss this week"), and durable `/story/<sid>` permalinks. This

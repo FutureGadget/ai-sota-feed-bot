@@ -112,14 +112,17 @@ available to each function.
   read by `api/feed.js` and `api/rss.js`: `source_roles` (source -> role),
   `caps` (per-source caps by role), `role_totals` (cross-source totals),
   `search_quarantine` / `first_party_quarantine` (patterns + rescue keywords),
-  `story_clusters.enabled`, `source_decay`, `reader_rank` (from
+  `story_clusters.enabled`, `source_decay`, `brief_top_band` (from
+  `config/editorial.yaml`: `enabled`, `top_n`, `max_research`,
+  `lead_excludes_research`, `lead_excludes_video`; the top-band rules the
+  feed API applies to the Brief lens of a calendar date range), `reader_rank` (from
   `config/reader_rank.yaml`: `rubric`, the label rubric version, and
   `composition`, the numbers the feed API orders the Brief with: `size`,
   `changed_seats`, `new_seats`, `account_seats`, `extra_new_decay`,
   `extra_new_floor`, `judge_floor`; `{}` when that config cannot be read, and
   the API then uses `READER_ORDER_DEFAULTS` from `lib/reader-order.js`), and
-  the pipeline's editorial diagnostics. The API reads `reader_rank.composition`
-  only.
+  the pipeline's editorial diagnostics. Of `reader_rank` the API reads
+  `composition` only.
 - `data/processed/reader_labels.json` - durable store of the judge's answers
   to the reader questions (`pipeline/reader_labels.py`). `entries` are keyed
   like `judgments.json` (item identity + model + rubric version + question
@@ -196,9 +199,11 @@ available to each function.
   by `pipeline/brief_ledger.py` after every feed build. Top level:
   `schema_version`, `date` (UTC), `timezone`, `updated_at`, `items` (keyed by
   story id) and `diagnostics` (gate/quota counters, plus
-  `source_quota_exempted`, the day's `changed` or `proven` stories the
-  per-source guard would have held had it counted every card, summed over the
-  day's runs, and `rejected_quota_jobs`, each quota's rejections keyed
+  `source_quota_exempted` and `role_quota_exempted`, the day's `changed` or
+  `proven` stories the per-source guard or a role cap would have held had it
+  counted every card, each summed over the day's runs;
+  `stamped_previous_day`, the cards of yesterday's file the last run stamped
+  with labels; and `rejected_quota_jobs`, each quota's rejections keyed
   `<quota>:<job>`, for example `source_quota:new`, where the job is a reader
   job, `release` or `unlabelled`). Each item carries the
   feed card fields (`id`, `title`, `url`, `source`, `source_role`, `type`,
@@ -212,18 +217,22 @@ available to each function.
   releases. `utility_basis` is `reader` (a non-release card with reader
   labels: `utility` and `score_at_first_seen` equal `reader_score`),
   `unlabelled` (utility 0) or `release:<tier>` (the tier's value in
-  `config/brief.yaml` `release`). Cards written before 2026-12-05 carry the
-  old utility, an older `utility_basis` value and `freshness_at_admission`
-  until they age out. A card whose pool row has reader labels also
+  `config/brief.yaml` `release`: major 1.55, unknown 0.03, minor 0.02).
+  Cards written before 2026-12-05 that are still unlabelled carry the old
+  utility, an older `utility_basis` value and `freshness_at_admission` until
+  they age out. One that already carries `reader_score` takes it as `utility`
+  with `utility_basis: reader` on the first run of this code. A card whose pool row has reader labels also
   carries `reader` (`job`: changed, proven, new or noise; `distance`: core,
   adjacent or far; `measured` and `actionable`: probabilities from 0 to 1;
   `rubric`; and `stale`, the stale-on-arrival factor, only when it is under 1)
   and `reader_score` (0 to 1). Both are stamped once, at admission or on the
-  first later run that finds labels. A non-release card stamped after
+  first later run that finds labels. Each run stamps the day's file before it
+  admits, and also stamps yesterday's file, so a card admitted late in the UTC
+  day takes labels that reach the pool after midnight. A non-release card stamped after
   admission takes `reader_score` as its `utility` and `score_at_first_seen`
   and `utility_basis: reader` on that run. `reader_score` orders the Brief
   (`docs/product-specs/reader-order.md`) and `reader.job` decides whether the
-  per-source admission guard counts the card
+  per-source admission guard and the role caps count the card
   (`docs/product-specs/live-feed.md`, "Reader labels"). A card that was not
   labelled has neither. `admitted_at` is the run timestamp of the build
   that admitted the story; a backfilled ledger reconstructs it from the pool
@@ -272,8 +281,9 @@ accumulated ranked pool (calendar ranges):
   for the composed twelve, `ranked` for a labelled card after them,
   `unlabelled` for a card without labels (`lib/reader-order.js`).
 - `items[].reader_held` - Brief only, on a `ranked` card that outscored the
-  last of twelve full seats: `account`, `new_limit` or `judge`, the rule
-  that kept it out.
+  last of twelve full seats: `account`, `changed_limit`, `new_limit` or
+  `judge`, the rule that kept it out. With a seat still free, only `account`
+  can appear (a second post from one X account).
 - `reader_labelled` - Brief only: how many of the window's cards are
   labelled, counted before `limit`.
 - `reader_tuning` - the reader-tuning summary for the banner. Null on the

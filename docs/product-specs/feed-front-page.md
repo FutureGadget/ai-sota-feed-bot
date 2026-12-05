@@ -17,7 +17,10 @@ waits under the collapsed fold. The page does not choose or reorder stories:
 the order is the Brief order from `/api/feed`, the reader order
 ([reader-order.md](reader-order.md)). The five and the twelve are its first
 five and first twelve stories. The page shows no reader tags or reasons on a
-card.
+card. On a 3, 7 or 30-day range the Brief lens is the edition ranking's order
+under the editorial caps, with the top-band rules on its top (no paper or video
+lead, at most 3 research items in the top ten, at most 3 cards per source in
+the top five; [feed-date-ranges.md](feed-date-ranges.md)).
 
 Each of the twelve stories shows its headline (the card title, as everywhere
 else), its why line, and a source line. The why line is the card's
