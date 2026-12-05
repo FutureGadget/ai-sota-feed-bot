@@ -108,8 +108,17 @@
 #list > article .card-top .when { position:relative; padding-left:var(--meta-sep); font-family:var(--font-mono);
   font-size:.8125rem; font-weight:400; color:var(--muted); }
 #list > article .card-meta > .badge::before,
-#list > article .card-byline > .when::before { content:"·"; position:absolute; top:0; bottom:0; left:0;
+#list > article .card-byline > .when::before,
+#list > article .has-bio > .src-bio::before { content:"·"; position:absolute; top:0; bottom:0; left:0;
   display:flex; align-items:center; justify-content:center; width:var(--meta-sep); color:var(--separator); }
+/* An opinion's author carries a curated credential line (config/sources/browsed.yaml
+   `bio`). Its byline dissolves into the meta line, so the name, bio and time each
+   take a dotted slot and wrap like the badges: a narrow card puts the bio on its
+   own line and the time beside the badges, never a dot at a line start. */
+#list > article .card-byline.has-bio { display:contents; }
+#list > article .has-bio > * { position:relative; padding-left:var(--meta-sep); }
+#list > article .src-bio { min-width:0; font-family:var(--font-sans);
+  font-size:.8125rem; font-weight:400; color:var(--muted); text-wrap:balance; }
 /* The why line: the brief's twelve stories carry it, at reading size. */
 #list > article .why { display:block; -webkit-line-clamp:unset; overflow:visible; margin:.4rem 0 0;
   max-width:36rem; overflow-wrap:anywhere; font-family:var(--font-sans); font-size:1rem;

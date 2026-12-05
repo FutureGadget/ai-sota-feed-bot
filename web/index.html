@@ -3405,6 +3405,25 @@
       "x_thorstenball": "Thorsten Ball",
       "x_trq212": "Thariq Shihipar"
     };
+    // X account slug -> its curated credential line in this page's language
+    // (config/sources/browsed.yaml `bio`), shown after the author on an opinion card.
+    const SOURCE_BIOS = {
+      "x__philschmid": "AI developer relations at Google DeepMind; ex-Hugging Face",
+      "x_addyosmani": "Author of Beyond Vibe Coding; longtime Google Chrome lead",
+      "x_badlogicgames": "Creator of the Pi coding agent and libGDX",
+      "x_bcherny": "Creator of Claude Code at Anthropic",
+      "x_dexhorthy": "Author of 12-Factor Agents; founder of HumanLayer",
+      "x_hamelhusain": "Co-author of Evals for AI Engineers; teaches AI evals",
+      "x_hwchase17": "Co-founder and CEO of LangChain",
+      "x_karpathy": "OpenAI co-founder; former head of AI at Tesla",
+      "x_kzdagoof": "Co-founder of Duper; builds game-playing agents",
+      "x_mitsuhiko": "Creator of Flask; co-founder of Earendil",
+      "x_ofirpress": "Co-creator of SWE-bench and SWE-agent",
+      "x_poteto": "Former React core team engineer at Meta",
+      "x_swyx": "Latent Space host; founder of the AI Engineer conference",
+      "x_thorstenball": "Co-creator of the Amp coding agent",
+      "x_trq212": "Former Claude Code engineer at Anthropic"
+    };
     const SOURCE_ACRONYMS = new Set(['ai', 'ml', 'llm', 'aws', 'api', 'sdk', 'gpu']);
 
     // Storylines: cross-day threads built by pipeline/build_storylines.py and
@@ -4031,6 +4050,7 @@
       const rawType = String(it.type || 'news').toLowerCase();
       const isOpinion = isOpinionItem(it);
       const authorHandle = isOpinion ? opinionAuthor(it).handle : '';
+      const authorBio = isOpinion ? String(SOURCE_BIOS[it.source] || '') : '';
       const type = esc(rawType);
       const typeLabel = TYPE_BADGE_LABELS[type] || (type.charAt(0).toUpperCase() + type.slice(1));
       const summaryRaw0 = cleanText(it.summary_1line);
@@ -4135,7 +4155,7 @@
           ${rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
           <div class="card-top">
             <div class="card-meta">
-              <span class="card-byline"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
+              <span class="card-byline${authorBio ? ' has-bio' : ''}"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${authorBio ? `<span class="src-bio">${esc(authorBio)}</span> ` : ''}${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
               ${watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : ''}
               ${showTypeBadge ? `<span class="badge">${typeLabel}</span>` : ''}
               ${languageTag}

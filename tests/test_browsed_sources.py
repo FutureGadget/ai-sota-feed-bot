@@ -69,6 +69,22 @@ class RegistryTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate_source_name:a"):
                 load_sources(root=Path(tmp))
 
+    def test_every_x_watch_source_has_a_short_bio_in_every_language(self):
+        codes = {loc["code"] for loc in json.loads((ROOT / "config" / "locales.json").read_text())["locales"]}
+        for src in load_sources():
+            if src.get("type") != "x_watch":
+                continue
+            bio = src.get("bio")
+            self.assertIsInstance(bio, dict, src["name"])
+            self.assertEqual(set(bio), codes, src["name"])
+            for code, text in bio.items():
+                where = f"{src['name']}.bio.{code}"
+                self.assertIsInstance(text, str, where)
+                self.assertTrue(text.strip(), where)
+                self.assertNotIn("\n", text, where)
+                self.assertLessEqual(len(text), 70, where)
+                self.assertNotIn("\u2014", text, where)  # no em dash
+
     def test_x_sources_get_the_practitioner_role(self):
         self.assertEqual(editorial.source_role("x_karpathy"), "practitioner")
 

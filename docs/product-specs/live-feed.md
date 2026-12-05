@@ -83,6 +83,16 @@ release or a version is never typed `release`.
   the symbols and emoji people pin to an X name dropped ("Armin Ronacher ⇌"
   reads "Armin Ronacher"). The one-line summary says what the author argued (see Card summaries). An
   opinion never has a `brief`.
+- **Author credential.** The byline follows the author's name with a short
+  line saying why this person is worth reading ("Creator of Flask;
+  co-founder of Earendil"), in the page's language. It is the source's `bio`
+  in `config/sources/browsed.yaml`, written by the owner, never copied from
+  the X profile, and it names durable credentials (what the person built or
+  wrote) rather than only a current employer. `render_home.py` embeds the
+  page language's bios as `SOURCE_BIOS`, and `cardHtml` shows the one for
+  `it.source` on opinion cards only; a source without a bio shows none. On a
+  narrow card the bio takes its own line under the name and the time moves
+  beside the badges.
 
 A card admitted as `news` before the collector set the type becomes an
 opinion on the next build that sees its pool row. Run snapshots written
