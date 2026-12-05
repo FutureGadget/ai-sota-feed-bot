@@ -39,6 +39,11 @@
   "brief_source": "49d4ad7e0383d4c6",
   "written_at": "2026-12-04T05:08:57.258471+00:00"
  },
+ "9887f908225448a8": {
+  "brief": "The study examined public model-written GPU kernels that pass their tests and coordinate thread blocks through global memory, finding 14 of 31 contain a data race under the PTX memory model. In 7 of those, an adversarial mode that returns stale values allowed by PTX made the benchmark's own correctness check fail, while a control run returning current values passed. None of the 31 kernels failed when run normally, and the authors saw no wrong answers on current hardware, so the kernels depend on an ordering PTX does not guarantee. Formal checks with Dartagnan's PTX models (6.0, 7.5 and stock 7.5) confirmed the racy and clean litmus-test shapes behave consistently across all three. Engineers can fix each cross-block case with a __threadfence() in the right place or with ld.acquire and atom.release in place of relaxed accesses, and fix shared-memory cases with __syncthreads().",
+  "brief_source": "9cfb0f8ec9822e11",
+  "written_at": "2026-12-05T00:08:17.148116+00:00"
+ },
  "99cdd4eb137f25ef": {
   "brief": "The open-daytona repository provides a self-hosted sandbox environment for running agent reinforcement learning workloads on Slurm-managed HPC clusters. It runs sandboxes with rootless gVisor, so it requires neither Docker nor root privileges. Existing code written against the Daytona Python SDK can drive these sandboxes without modification. The repository is public under the Apache-2.0 license, has 259 stars and 13 forks, and lists 67 commits on its main branch. Its directories include client, gateway, sbxd, patches, replay and examples, along with documentation and a site.",
   "brief_source": "69728c2fabefba59",
