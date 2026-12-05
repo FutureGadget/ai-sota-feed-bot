@@ -2,98 +2,98 @@
 
 Focus: AI Platform Engineering
 
-## 1. Decodrs – optimised inference engine using ptx based kernels
+## 1. Show HN: Fewer AI tokens. Better context. No silent information loss
 - Type: news | Source: hackernews_ai
-- URL: https://github.com/lingster/decodrs
-- Score: 3.23 | Reliability: 1.0
+- URL: https://github.com/allenjoseph05/pithio
+- Score: 4.093 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex, claude code.
+
+## 2. Show HN: Gojent – A small typed agent runtime for Go
+- Type: news | Source: hackernews_ai
+- URL: https://gojent.com/
+- Score: 3.769 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 3. What local AI setups run on your hardware? (206 real builds)
+- Type: news | Source: hackernews_ai
+- URL: https://localusecases.com/
+- Score: 3.542 | Reliability: 1.0
 - Why it matters: 
 
-## 2. Show HN: Roundtable-agent – Claude Code chairs the AI apps on my Android phone
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/bluelikeness/roundtable-agent
-- Score: 3.065 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 3. AWS Introduces Greenlight to Draft and Formally Verify Policies for AI Agents
+## 4. AWS Introduces Greenlight to Draft and Formally Verify Policies for AI Agents
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.865 | Reliability: 1.0
+- Score: 2.813 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 4. DeepSeek-V4-Flash on a 16 GB GPU: SGLang’s run
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMiiAFBVV95cUxORkJOMW9GRl9RZTFLVFhKbFNnOXRoRUdreDRQaFlPbDRidTc3SmVMdzdGaHNiQ3lNNk9DaXkyX05hQ0E0NXh5WTdFSXRxNEJ4dUNuVC1fM09TU2VNdU1jWXBhNWZ6YThNejRQSHFoTWpQS3dTRFJFLXVLMmJUNFJkRmtxQUE0VzBv?oc=5
-- Score: 2.525 | Reliability: 1.0
-- Why it matters: 
-
-## 5. Welcome Qwen 4: Cutting-edge intelligence on-device
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/qwen4
-- Score: 2.356 | Reliability: 1.0
-- Why it matters: 
-
-## 6. MINDI: The Missing Instance Dimension in Visual Foundation Models
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.06304v1
-- Score: 2.295 | Reliability: 1.0
-- Why it matters: 
-
-## 7. Chad Fowler: Throw Away the Code, Keep the System | BlueYard
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/bDeg7BJWVFU
-- Score: 2.288 | Reliability: 0.786
-- Why it matters: Matches feed focus: evaluation.
-
-## 8. Self-Reinforcing Creativity in Diffusion Generative Models
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.06302v1
-- Score: 2.231 | Reliability: 1.0
-- Why it matters: 
-
-## 9. codex rust-v0.176.0-alpha.18
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.18
-- Score: 2.182 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 10. Fine-tuning an open model on our docs agent's traces
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces
-- Score: 2.062 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 11. When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks
+## 5. DP-Bits: Bounding the Influence of Untrusted Data on AI Agent Planners with Priced Guidance
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.05231v1
-- Score: 2.226 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.05556v1
+- Score: 2.65 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, evaluation.
+
+## 6. Ash: a leading Physical AI model built for the edge
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model
+- Score: 2.456 | Reliability: 1.0
 - Why it matters: 
 
-## 12. Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.06293v1
-- Score: 2.17 | Reliability: 1.0
-- Why it matters: 
-
-## 13. Add a knowledge and context layer to Gemini with the Neo4j Agent
-- Type: news | Source: google_cloud_blog
-- URL: https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/
-- Score: 1.964 | Reliability: 1.0
+## 7. Security in GitHub Agentic Workflows | Landon Cox, GitHub Next
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/hM-xZk3Wv0I
+- Score: 2.325 | Reliability: 0.786
 - Why it matters: Matches feed focus: agentic.
 
-## 14. claude-code v2.1.335
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.335
-- Score: 1.396 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, claude code.
-
-## 15. tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B released on Hugging Face
-- Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B
-- Score: 0.884 | Reliability: 1.0
+## 8. VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/qvac/visionpsy2-blog
+- Score: 2.09 | Reliability: 1.0
 - Why it matters: 
 
-## 16. vllm v0.35.0rc0
+## 9. codex 0.176.0-alpha.19
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.19
+- Score: 2.083 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 10. Anthropic has shown in a few of their recent system cards that multi-agent swarms don't surpass single-agent systems on…
+- Type: opinion | Source: x_ofirpress
+- URL: https://x.com/OfirPress/status/2128595934590435602
+- Score: 1.841 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 11. Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.06312v1
+- Score: 1.902 | Reliability: 1.0
+- Why it matters: 
+
+## 12. Laplacian Flows for Policy Learning
+- Type: paper | Source: arxiv_llm_reliability
+- URL: http://arxiv.org/abs/2612.06006v1
+- Score: 1.881 | Reliability: 1.0
+- Why it matters: 
+
+## 13. Toward goal-oriented agent improvement with LangSmith Engine
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
+- Score: 1.838 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 14. claude-code v2.1.334
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.334
+- Score: 1.474 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
+
+## 15. vllm v0.35.0rc1
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc0
-- Score: 0.464 | Reliability: 1.0
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc1
+- Score: 0.891 | Reliability: 1.0
+- Why it matters: 
+
+## 16. Google achieves approval for NATO restricted workloads across cloud and AI services
+- Type: news | Source: google_cloud_blog
+- URL: https://cloud.google.com/blog/topics/public-sector/google-achieves-approval-for-nato-restricted-workloads-across-cloud-and-ai-services/
+- Score: 0.812 | Reliability: 1.0
 - Why it matters:
