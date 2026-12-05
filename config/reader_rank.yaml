@@ -1,10 +1,12 @@
-# Reader-question ranking for the Brief (shadow).
+# Reader-question ranking for the Brief.
 #
 # The quality judge (Jev) answers four questions about each item it gates,
 # from the point of view of one reader. Those answers are the item's reader
 # labels, and `reader_score` is a deterministic product of them and the judge
-# score. Nothing here changes the served order: the feed API offers a
-# composed reader order as an alternative for a side-by-side comparison.
+# score. The score is a Brief card's admission utility
+# (pipeline/brief_ledger.py), and the feed API serves the Brief in the
+# composed reader order below (lib/reader-order.js,
+# docs/product-specs/reader-order.md).
 #
 # pipeline/reader_rank.py reads this file, pipeline/reader_labels.py asks the
 # questions, and docs/product-specs/live-feed.md ("Reader labels") is the
