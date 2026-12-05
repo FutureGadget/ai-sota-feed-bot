@@ -51,7 +51,7 @@ window).
 The feed API returns `total_items` and `has_more` after date and label filtering.
 The Brief may show "You're all caught up" only when `has_more` is false. When a
 range exceeds the requested `limit`, the UI states that it is showing a partial
-result and asks the reader to narrow the range. The Brief's cap-overflow fold
-is not a truncation: those items are already in `items` with
-`beyond_cap: true`, and the count distinguishes the curated brief from the
-expandable pool.
+result and asks the reader to narrow the range. The Brief's fold is not a
+truncation: the stories under it are already in `items`. On the 24-hour Brief
+the fold starts after story 12 (`reader-order.md`). On a calendar range it can
+start earlier, at the first card with `beyond_cap: true`.

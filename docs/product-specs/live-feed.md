@@ -11,13 +11,14 @@ ranked, finite brief for platform and agent engineers—not an infinite stream.
 3. **Ranked ledger** — each visible story has a rank, source/date evidence,
    headline, concise summary, optional genuine editorial context, and feedback
    controls.
-4. **Finish line** - the curated Brief ends with a caught-up marker; over-cap
-   stories remain available under the "More from ..." fold.
+4. **Finish line** - the Brief's first twelve stories end with a caught-up
+   marker; the rest of the window's stories remain available under the
+   "More from ..." fold.
 
 The first five Brief stories are set as a newspaper front page (lead, two
-secondaries, a pair) before the ledger continues. Ranking and item selection
-are unchanged; the API supplies the stable admission order, and the top five
-are source-balanced. Contract: `feed-front-page.md`.
+secondaries, a pair) before the ledger continues. The API supplies the order
+(the reader order, `reader-order.md`), and the page lays out its first five.
+Contract: `feed-front-page.md`.
 
 Ranking diagnostics such as `Matches feed focus:` are internal explanations,
 not reader-facing editorial “why it matters” copy. Genuine significance text
@@ -67,18 +68,20 @@ release or a version is never typed `release`.
   never has `judge_category`. Labeled set and how to measure it:
   `docs/how-to/jev-quality-benchmark.md` ("Opinion (X post) benchmark").
 - **Admission.** The ledger admits an opinion unless the judge dropped it
-  (`opinion` in `config/brief.yaml`): verdict `drop`, or a score under the
-  drop line (0.10). Review-band posts are admitted, so
+  (`opinion` in `config/brief.yaml`): verdict `drop`, or a score under
+  `opinion.min_admit_score` (0.40). Review-band posts are admitted, so
   the Opinions view holds every post the judge kept or held for review. There
   is no evidence floor, because a post is its own whole text, and an unjudged
   post fails open. Opinions have their own daily quota (40) and never count
   against the role or global quotas, so admitting one cannot cost a story its
   card.
-- **Brief top.** The display caps treat opinions as their own role, not as
-  practitioner blogs: one per account and two in all above the fold
-  (`caps.opinion` and `role_totals.opinion` in `config/editorial.yaml`). The
-  rest stay in the Brief under the "More from ..." fold and in the Opinions
-  view.
+- **Brief top.** In the Brief an X account holds at most one of the twelve
+  composed seats (`account_seats` in `config/reader_rank.yaml`
+  `composition`). Otherwise the reader order treats an opinion like any
+  story. The capped views (All, Opinions and calendar date ranges) treat
+  opinions as their own role, not as practitioner blogs: one per account and
+  two in all ahead of the over-cap cards (`caps.opinion` and
+  `role_totals.opinion` in `config/editorial.yaml`).
 - **Card text.** `publisher_name` is the author as "Name (@handle)", with
   the symbols and emoji people pin to an X name dropped ("Armin Ronacher ⇌"
   reads "Armin Ronacher"). The one-line summary says what the author argued (see Card summaries). An
@@ -118,8 +121,9 @@ GitHub for it.
   whole 7-day lookback.
 - **Judge and admission.** The judge reads the repository page; its README
   clears the 300-character evidence floor. The source has its own `launch`
-  role (`config/editorial.yaml`): two above the fold (`caps.launch`,
-  `role_totals.launch`), six admissions a day (`quotas.roles.launch` in
+  role (`config/editorial.yaml`): two at the top of a capped view
+  (`caps.launch`, `role_totals.launch`; the Brief has no role caps), six
+  admissions a day (`quotas.roles.launch` in
   `config/brief.yaml`), and the daily recap's news deck takes it. It is not
   `community` because Hacker News alone fills the community quota.
 
@@ -202,12 +206,10 @@ surface `summary` in `config/translation.json`).
 ## Reader labels
 
 A Brief card can carry four labels that say what the story is to one reader,
-and a score built from them. They are a shadow ranking. The served order, the
-admission gate and the quotas do not read them. The feed API passes both
-fields through on every card, so a side-by-side page can show the reader order
-next to the served one. The served order changes only after the owner prefers
-the reader order on that page over several days
-(`docs/exec-plans/active/2026-12-05-feed-value-score.md`, phase 10).
+and a score built from them. The score orders the Brief (`reader-order.md`)
+and is a non-release card's admission utility (see Admission ledger). The
+admission gate does not read the labels. The per-source admission guard reads
+the job. The feed API passes both fields through on every card.
 
 The reader is an engineer who uses AI agent tools every day (coding agents,
 agent SDKs, MCP servers, model APIs) or builds such tools.
@@ -272,13 +274,14 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   The grace period keeps a change from yesterday at the top and still demotes
   a weeks-old post that arrives as if it were news.
 - **Stamped once.** The Brief ledger computes the two fields when it admits a
-  card whose pool row has labels (`brief_ledger.stamp_reader_fields`). A card
-  admitted before its labels existed gets them on a later run, the way a late
-  judgment arrives. A stamped card is never rescored.
-- **Composed order.** The reader order is built from a list at request time,
-  like the display caps, by the feed API. `lib/reader-order.js` (PR #690)
-  owns the rule and nothing in the pipeline repeats it. A tool that needs the order asks the
-  feed handler, the way `scripts/brief_order.mjs` does for the served order.
+  card whose pool row has labels. A card admitted before its labels existed
+  gets them on a later run, the way a late judgment arrives
+  (`brief_ledger.stamp_reader_fields`), and a non-release card then takes its
+  `reader_score` as its utility. A stamped card is never rescored.
+- **Composed order.** The feed API builds the Brief's order from the window's
+  cards at request time. `lib/reader-order.js` owns the rule and nothing in
+  the pipeline repeats it. A tool that needs the order asks the feed handler,
+  the way `scripts/brief_order.mjs` does.
   The rule's numbers are in `config/reader_rank.yaml` `composition`, and each
   build publishes them as `reader_rank.composition` in
   `data/processed/editorial.json`, next to `reader_rank.rubric`: `size` (12
@@ -289,8 +292,10 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   dropped.
 - **Failure.** The pass is fail-open. With `reader_labels.enabled: false` in
   `config/judge.yaml`, no key, a failed request, an answer outside the label
-  words or an exhausted time budget, the item has no labels and the build is
-  what it was. Each build logs one line:
+  words or an exhausted time budget, the item has no labels and the build
+  goes on. An unlabelled card is admitted at utility 0 and served after the
+  labelled ones, newest first (`reader-order.md`, "Three states"). Each build
+  logs one line:
   `reader_labels labelled=3 cached=137 failed=0 skipped=0 judged=140 store_entries=4210 seconds=1.4 reason=ok`.
 - **Cost.** The 2026-12-05 trial asked Jev about 71 cards for $0.0041, as the
   API reported: about 1,390 input tokens and 120 output tokens a card. The
@@ -313,27 +318,29 @@ yesterday but admitted this morning is part of today's brief, and the window
 does not reset to empty at midnight. Published dates remain the card display
 date and the key for `/daily/<date>`, `/weekly/<week>`, and custom date ranges.
 
-Within that window the served pool is append-only. `api/feed.js` accumulates
-every run snapshot, orders a story by the score it had when it FIRST entered
-the feed, and never evicts a story because a later run stopped re-selecting
-it. A new story enters by its own admission score. This keeps a refresh from
-removing or reshuffling cards the reader is already looking at.
+Within that window the served pool is append-only. A refresh never removes an
+admitted story. A card's `reader_score` is fixed once it is stamped, so a
+labelled card moves only when a better story arrives or a card admitted
+unlabelled gets its labels.
 
-Editorial caps (`config/editorial.yaml` `caps` / `role_totals`) are flood
-guards for the top of the brief, not a ceiling on the window. Cap-compliant
-stories come first; over-cap stories continue below a "More from ..." fold and
-remain one click away. The default Brief is the cap-compliant mix with an
-explicit finish line; `All` and the section lenses show the full pool.
+The Brief is served in the reader order (`reader-order.md`): the composed
+twelve by `reader_score`, then every other labelled card by score, then the
+cards without labels, newest first. The Brief has no per-source cap, no role
+cap and no `beyond_cap` card. The home page shows the first twelve and folds
+the rest under "More from the past 24 hours".
 
-Within the cap-compliant cards, repeated sources are spread out
-(`config/editorial.yaml` `source_decay`, `lib/editorial.js`
+Editorial caps (`config/editorial.yaml` `caps` / `role_totals`) order the
+other views: All, News, Platform, Research, Releases and Opinions on the
+24-hour window, every calendar date range (any lens) and RSS. Cap-compliant
+stories come first; over-cap stories follow with `beyond_cap: true` and are
+never dropped. Within the cap-compliant cards of those views, repeated sources
+are spread out (`config/editorial.yaml` `source_decay`, `lib/editorial.js`
 `spreadRepeatedSources`): the k-th card already placed from one source ranks
-at `utility * ((1 - floor) * decay^k + floor)`, so a run of four cards from one
-source becomes cards spread through the list unless each is clearly stronger
-than its neighbours.
+at `utility * ((1 - floor) * decay^k + floor)`.
 
-The top five are rebalanced so one source cannot take more than three of the
-five front-page slots. The rest of the order is untouched by that pass.
+The 24-hour views other than the Brief read the ledger in utility order, then
+newest admission first, so while no card is labelled they also run newest
+first.
 
 ### Admission ledger
 
@@ -351,23 +358,43 @@ one card per story when it first passes:
   seat (`unjudged.admit_edition_picks`). That exception is how `openai_blog`
   reaches the Brief: the judge cannot fetch its pages. Opinions have their
   own gate (see Opinions).
-- **Flood guards:** at most 5 admissions per source in any six-hour window,
-  per-role daily caps (research 28, first-party 28, practitioner 18, community
-  16, release 12, search 4, aggregator 4), and 120 admissions per UTC day.
-  Opinions count only against their own 40 a day.
+- **Flood guards:** per-role daily caps (research 28, first-party 28,
+  practitioner 18, community 16, release 12, search 4, aggregator 4, launch
+  6, default 12) and 120 admissions per UTC day count every card. Opinions
+  count only against their own 40 a day. The per-source guard allows 5
+  admissions per source in any six-hour window. It holds and counts only
+  releases, unlabelled stories and stories whose reader job is `new` or
+  `noise`. A `changed` or `proven` story is neither held nor counted. Each
+  ledger's diagnostics report `source_quota_exempted` (the day's `changed` or
+  `proven` stories the guard would have held had it counted every card) and
+  `rejected_quota_jobs` (each quota's rejections by reader job).
 
-Admission uses the deck selector's utility (judge score, platform relevance,
-coverage, source tune, in-edition) plus freshness evaluated at admission and a
-major-release must-cover bonus. Once admitted, a story keeps its card and
-position for the window; later builds update coverage and `last_seen`, never
-remove it. A story gets one card: it is not admitted again while a retained
+Candidates are admitted in utility order, then first sighting. A card's
+`utility` and `utility_basis` are:
+
+- `reader`: a non-release story with clean reader labels. `utility` equals
+  `reader_score` and `score_at_first_seen`.
+- `unlabelled`: a non-release story without labels, at utility 0. It takes
+  its `reader_score` as utility the first time labels reach it.
+- `release:<tier>`: a release, at its tier's value in `config/brief.yaml`
+  `release` (major 1.55, minor 0.20, unknown 0.30). A major release sits
+  above every `reader_score`, so the Releases view leads with it.
+
+While labels are missing, every non-release story has utility 0, so under the
+role caps admission is first come, first served, not best judge score first.
+Cards admitted before this rule keep their old `utility` until they age out,
+unless labels reach them.
+
+Once admitted, a story keeps its card for the window; later builds update
+coverage and `last_seen`, never remove it. A story gets one card: it is not
+admitted again while a retained
 ledger holds it or its article URL, and it cannot be admitted more than 48
 hours after the judged pool first saw it
 (`admission.max_hours_since_first_sighting`). The 48 hours let a story a flood
-guard held back still reach a quiet day's Brief. The feed API keeps the latest admission when a story spans two
-ledger files, then applies the display caps, the top-band rules
-(`brief_top_band` in `config/editorial.yaml`: at most three papers in the top
-ten, no paper or long video in the lead) and the front-page source balance.
+guard held back still reach a quiet day's Brief. The feed API keeps the
+latest admission when a story spans two ledger files, collapses duplicate
+stories, drops quarantined search and first-party titles, then orders the
+Brief in the reader order and every other view with the display caps.
 
 The run snapshots remain the source for calendar ranges (`Last 3d/7d/30d`,
 explicit dates) and for the fallback when no ledger exists yet, or when a
@@ -376,8 +403,9 @@ current UTC day before its first build is not a gap: the Brief stays on the
 ledger across midnight. The
 crawler/no-JS feed seed is an edition snapshot, not the ledger; ledger-only
 stories are reachable through their `/story` pages and the sitemap. Time decay
-still shapes the run ranking; admission freezes freshness at the moment the
-story enters the ledger, so a story does not lose its seat as it ages.
+still shapes the run ranking. A card's `reader_score` measures staleness at
+the pool's first sighting, not at request time, so a story does not lose its
+place as it ages.
 
 ## Editor's Desk inserts
 
@@ -459,8 +487,8 @@ without touching the list.
 - Existing date ranges, topic pinning, search, Saved items, feedback, sharing,
   onboarding, catch-up, storyline notices, and reader-tuning behavior remain.
 - `total_items` and `has_more` determine whether completion may be claimed.
-- A refresh inside the window never removes an admitted story. Over-cap
-  stories remain in `items` with `beyond_cap: true` under the fold.
+- A refresh inside the window never removes an admitted story. In the
+  capped views, over-cap stories remain in `items` with `beyond_cap: true`.
 - Local preview may read `data/processed/latest.json` when `/api/feed` is not
   available; production continues to use the API.
 - Controls retain visible focus and 44 px targets. Reduced-motion preferences

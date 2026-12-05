@@ -5,10 +5,10 @@ of one reader (an engineer who uses or builds AI agent tools). The answers are
 the item's reader labels: ``job`` and ``distance`` are one word each,
 ``measured`` and ``actionable`` are probabilities. ``reader_score`` is a
 product of the labels, the judge score and a stale-on-arrival factor. The
-feed API composes an alternative order from those scores next to the served
-one. ``lib/reader-order.js`` owns that rule, and a tool that needs the order
-asks the feed handler. Everything here is a pure function of
-``config/reader_rank.yaml``; nothing in this module changes the served order.
+Brief ledger admits a card at that score, and the feed API serves the Brief
+in the order it composes from those scores. ``lib/reader-order.js`` owns that
+rule, and a tool that needs the order asks the feed handler. Everything here
+is a pure function of ``config/reader_rank.yaml``.
 
 A labelled Brief card carries (``card_fields``)::
 

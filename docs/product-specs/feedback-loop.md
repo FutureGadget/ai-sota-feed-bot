@@ -65,33 +65,6 @@ these events yet (exec plan `2026-12-05-feed-value-score.md`, phase 1).
   `rank_position` within the same session.
 - Before 2026-12-05 the event carried only `count` (every item in the feed
   reply, seen or not) and `run_id`. Counts across that date do not compare.
-- **Reader-order preview:** on `/?order=reader` every home page event,
-  `impression_batch` and `click` included, adds `brief_order: "reader"`. A
-  rank there is a position in the engineer's order, not the served order, so
-  exclude those events from any served-order rate
-  (`docs/product-specs/reader-order.md`).
-
-## Brief order preference (owner check)
-The unlinked `/reader-order` page shows the Brief as served next to the
-engineer's order and asks "Which would you rather have read today?". Each tap
-sends one `brief_order_preference`:
-
-```json
-{
-  "choice": "reader",
-  "run_id": "2026-12-05T13:07:07.133754+00:00",
-  "served_ids": ["201a613060483fc7", "..."],
-  "reader_ids": ["76764ede79aa6648", "..."],
-  "labelled": 71,
-  "total": 78
-}
-```
-
-`choice` is `served`, `reader` or `no_difference`. `run_id` is the newest run
-in the window. `served_ids` and `reader_ids` are the item ids of the two
-twelve-story lists, in order (the same ids a `click` sends). `labelled` and
-`total` count the window's cards. A changed answer sends another event; the
-latest one per day is the answer. Nothing reads these events yet.
 
 ## Email feedback (one-tap deep link)
 Each item in the daily email brief carries `👍 Useful · 👎 Not relevant` links
@@ -146,6 +119,12 @@ item highlighted and a feedback signal:
   events count individually) and reports counts by signal and by item source.
 
 ## Consumption: source weight auto-tuning (v1.3)
+Votes are recorded. They feed `auto_tune` and, through it, the edition
+ranking (`pipeline/ranking.py`), which orders calendar date ranges, the pool
+the judge reads and the editor decks. They do not move the Brief: the Brief is
+served in the reader order (`reader-order.md`), which reads no vote or click.
+The thank-you line after a vote says "Thanks. Your vote is recorded."
+
 `pipeline/auto_tune.py` turns accumulated signal into per-source score
 adjustments applied by the ranking pipeline:
 
@@ -156,7 +135,10 @@ adjustments applied by the ranking pipeline:
   keeps every `delta_ctr` at 0. `apply` still computes and records each
   source's `ctr_ratio` in `details`, and the file's `config.ctr_enabled`
   says the part is off, so the reader-tuning banner, the "Reader-boosted"
-  badge and the ops summary reflect explicit votes only. Turn it back on only
+  badge and the ops summary reflect explicit votes only. The banner and the
+  badge appear only on run-pool views (calendar date ranges); the feed API
+  sends no `reader_tuning` or `reader_adjustment` with the Brief or any other
+  ledger-served view. Turn it back on only
   when the client logs item-level impressions with positions (exec plan
   `2026-12-05-feed-value-score.md`, phase 1) with enough volume, and the
   `sync-ctr` click query filters bots. When on: per-source clicks pulled from PostHog
