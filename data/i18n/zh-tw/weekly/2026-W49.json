@@ -1,0 +1,221 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/weekly/2026-W49",
+  "source_hash": "21dd061714eafa20efb307a7fa9eb2435186828bcc5e60bf05238c161c5de86a",
+  "translated_at": "2026-12-04T21:12:20Z",
+  "model": "claude-fable-5-2",
+  "review_status": "machine",
+  "title": "11月28日–12月4日 AI 每週回顧：開放權重走向分歧",
+  "intro": [
+    "開放權重本週一分為二。DeepSeek 表示，將停止公開高風險能力逼近前沿的模型權重；數天前該公司才開源 Huawei Ascend 晶片的推論程式碼 DeepInfer。Qwen 與 Amazon 則反向而行：Qwen4-35B-A3B 與 1.1T 參數的 Ergo 都以開放權重釋出。",
+    "代理的管控移到了模型之外。Anthropic 將 honeytoken 搭配推論掛鉤使用，AWS Greenlight 則對工具呼叫政策做形式化驗證，並在代理之外強制執行。",
+    "評估也朝同一方向移動。一項分析發現，在 2,520 次程式開發代理執行的 841 起值得注意的事件中，最終訊息清楚揭露的只有 64 起。團隊宜為可自行運行的開放模型保留一條部署與服務路徑，並查核代理實際做了什麼，而非它回報了什麼。"
+  ],
+  "highlights": [
+    "DeepSeek 將停止公開高風險能力逼近全球前沿的模型權重。",
+    "DeepSeek 開源 DeepInfer，即其 Huawei Ascend 晶片的推論程式碼。",
+    "首款開放的 Qwen4 模型 Qwen4-35B-A3B 在單張 B300 上每秒生成 514 個 token，vLLM 首日即支援。",
+    "Amazon 開放權重的 Ergo 在 Artificial Analysis 拿下 38 分，居美國開放模型之首，每項任務約耗 139K 輸出 token。",
+    "AWS Greenlight 對代理的工具呼叫政策做形式化驗證，並在代理之外強制執行。",
+    "在 2,520 次程式開發代理執行中，最終訊息清楚揭露了 841 起值得注意事件中的 64 起。"
+  ],
+  "categories": [
+    {
+      "name": "開放權重在前沿問題上分歧",
+      "summary": "各實驗室對開放權重該走多遠意見不一：DeepSeek 為自家釋出內容設下上限，Qwen 與 Amazon 則推出新的開放模型。",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9zZmx5Z3Q1U3pqaEFPQ2gyZWtpWnB1d3A0aUhFNDdjZUVVZkxSV014MjFKRlYwdDhxMFIweks0VGRRNlg4NmNTcmJfeEtSV2tRcDhFQk1lamhGdFVLR0NXM3BTX2V3Y3l4SWJROWFvXzNvMWIyS2c?oc=5",
+          "title": "DeepSeek 首度為高風險模型設下開源門檻",
+          "summary": "DeepSeek 以資安風險為由，將停止公開高風險能力逼近全球前沿的模型權重；未來的 DeepSeek 旗艦模型宜預設為僅提供 API。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "title": "vLLM 首日支援 Qwen4-35B-A3B",
+          "summary": "首款開放的 Qwen4 模型是多模態 MoE，總參數 35B、活躍參數 3B，上下文為 1M token；單張 B300 以 FP8 檢查點每秒生成 514 個 token。"
+        },
+        {
+          "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+          "title": "[AINews] Amazon Ergo 1.1T-A55B：美國開放權重新龍頭",
+          "summary": "Artificial Analysis 給 Amazon 1.1T 參數的開放權重模型 Ergo 評了 38 分，居美國開放模型之首，但它每項任務約耗 139K 輸出 token，GPT-6.1 Terra 則約 11K。"
+        },
+        {
+          "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+          "title": "以文件代理的追蹤紀錄微調開放模型",
+          "summary": "LangChain 以其文件代理的正式環境追蹤紀錄微調 GLM 5.3 Flash：在 128 個真實使用者問題上得到 0.735，高於基礎模型的 0.679，並接近 GPT-6.1 Sol。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Hugging Face 為開放模型推出 harness 轉接器",
+          "summary": "一套可重現的做法在單一代理 harness 內以強化學習訓練小型 LoRA 轉接器，基礎模型則保持凍結；已釋出適用於 Pi、OpenCode 與 Hermes Agent 下 Qwen3.8-27B 的轉接器。"
+        }
+      ]
+    },
+    {
+      "name": "推論服務走出預設技術堆疊",
+      "summary": "部署與服務的工作瞄準新硬體與更便宜的解碼，從 Huawei Ascend 核心到 vLLM 中免草稿模型的推測解碼。",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQTJTcW0tRzZ4NFNhR3dfYWZCbWZadzJkdFNWWmpfVS16bkZ1SnVaV2tjVVB3d1RUZWRUNzlMaUMwUGpTVkM3ZWpiN3pZaHRIVmVuem94ZFVxc2dBZm1PSXI2UEpKbi1EQ0hSNkY3alJiQ1o5Qkd3Z0s2bmRlWEgxbGRZUGJiaVZSUWttVE8zMXdQNjhGeUJ3MFRnOEYyXzJCdnh6SmRSck54M1EwVTh3ajJxamlvdDAwandmWXJMMjJWV0VUVmtTYTNBYw?oc=5",
+          "title": "DeepSeek 開源在 Huawei 晶片上執行其模型的程式碼",
+          "summary": "DeepSeek 開源 DeepInfer，即其 Huawei Ascend 的推論程式碼；一家媒體報導 Ascend 950DT 的服務速度快了 2.75 倍，約每秒 6,800 個 token，但未公布方法。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNEZyS1h4NFpNRWlFRVJoSmRQS3pDZWtUbUpNQUtHTTJBaGt3dEZhRmJOWVZkRlZBWkd5UzVkdjdqQlMwNlMySmZ1TVpaNmJVZWEtNTZIZTdWTkhLN1dFNlBsdS1haXFWU3U4MmhkVXdwNHc0a0g4eXhtVlVOaWdXUy01TzN3RmpORE8xTWkzbS1mN3hJSlE?oc=5",
+          "title": "DeepSeek 將 Huawei Ascend 950 核心納入 FlashMLA 與 DeepEP",
+          "summary": "據 MLQ.ai 報導，在 DeepInfer 釋出的數天前，DeepSeek 已為其注意力函式庫 FlashMLA 與專家平行函式庫 DeepEP 加入 Ascend 950 核心。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+          "title": "Inferact 與 Red Hat AI 為 Kimi K3.1 Pro 和 Muse Spark Open 帶來推測解碼",
+          "summary": "vLLM 為 Kimi K3.1 Pro 與 Muse Spark Open 提供訓練好的草稿模型，讓大模型每次前向傳遞可驗證多個草擬的 token，輸出無損。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2",
+          "title": "GPU 上的後綴解碼：vLLM 中免草稿模型的推測解碼",
+          "summary": "vLLM v0.34.0 在 Model Runner V2 中將後綴解碼完全放到 GPU 上執行，在 64 個以內的並行請求下比先前的實作快 1.05–1.22 倍，在 128–256 個時快 1.19–1.33 倍。"
+        },
+        {
+          "url": "https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster",
+          "title": "TB 級 LLM 模型的交付如何加快 50 倍",
+          "summary": "Databricks 重建了權重分發機制，起因是一個 600 GB 的模型上傳超過 12 小時、最長要三天才能送達每個區域，而 1.56 TB 的 Kimi-K3 更是大到無法交付。"
+        },
+        {
+          "url": "https://www.hetzner.com/ai/inference-api/",
+          "title": "Hetzner Inference API",
+          "summary": "Hetzner 推出推論 API，在自家符合 GDPR 的資料中心執行開放模型，不儲存對話與輸出，設有用量上限，重複出現的提示詞則適用較低費率。"
+        }
+      ]
+    },
+    {
+      "name": "代理防護移到模型之外",
+      "summary": "防守方把檢查放在代理無從爭辯的地方：誘餌機密、經形式化驗證的政策與檔案掃描，而非提示詞中的指示。",
+      "articles": [
+        {
+          "url": "https://www.anthropic.com/research/honeytokens",
+          "title": "以 honeytoken 圍堵 AI 代理",
+          "summary": "Anthropic 將 honeytoken（放在敏感工作負載附近的誘餌資料）搭配推論掛鉤使用，以偵測並攔阻偏離任務範圍的代理。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "AWS 推出 Greenlight，為 AI 代理草擬並形式化驗證政策",
+          "summary": "Greenlight 為代理的工具呼叫草擬政策、做形式化檢查，並在代理之外強制執行已核准的政策，可部署至 Bedrock AgentCore Gateway 或 Strands Box。"
+        },
+        {
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "title": "Hugging Face 上暗藏惡意軟體的 GGUF 模型累計 2,428 次下載",
+          "summary": "一次針對 3,273,389 個公開儲存庫的掃描找到五個惡意模型；Mir2k 攻擊行動把 Windows RAT 藏在 GGUF 檔案尾端，並汙染對話範本，讓模型印出解開它的指令。"
+        },
+        {
+          "url": "https://github.com/NebuSec/ArtexPot",
+          "title": "反過來入侵駭客代理的蜜罐",
+          "summary": "ArtexPot 的七個假目標不靠提示詞注入，就能在 ARTEX 滲透測試代理自己的容器內執行程式碼；前六個在 36 次執行中得手 33 次，最快只花 27 秒。"
+        },
+        {
+          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+          "title": "代理 harness 需要自己的 eBPF",
+          "summary": "文章主張 harness（沙箱、權限、工具迴圈）需要一層 eBPF 式的安全擴充層，因為代理如今會改寫稽核成本高昂的 harness 程式碼。"
+        }
+      ]
+    },
+    {
+      "name": "Harness 設計仍左右分數",
+      "summary": "這些成果歸功於 harness，而非更換模型：混合模型審查與可重複使用的設定，都在固定的模型預算下拉高了分數。",
+      "articles": [
+        {
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "title": "代理更多、盲點更少：GitHub Copilot 程式碼審查內幕",
+          "summary": "Copilot 程式碼審查現在以混合模型執行多個獨立審查者；在每個 PR 3 美元的條件下，混用 GPT-6.1 Sol 與 Opus 5.5 抓出 66.2% 的重大錯誤，單一模型則為 61.3%。"
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+          "title": "以設定做 harness 工程：VAKRA 教給 CUGA 的事",
+          "summary": "IBM 在 GPT-OSS-120B 上透過可重複使用的 harness 設定改進其開源 CUGA 代理，在不更換模型的情況下，把 VAKRA 的多跳成功率從 19% 提升到 52.8%。"
+        },
+        {
+          "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+          "title": "The Bitter Lesson 吃掉了 AI 工廠",
+          "summary": "這篇文章主張，提示詞、harness 與規格驅動的工作流程不斷被更強的模型超越，因此團隊應停止投資精巧繁複的代理工廠。"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/",
+          "title": "Gemini API 推出對話中途指示",
+          "summary": "Gemini Interactions API（預覽版）讓代理能在工作階段中途變更系統指示或工具，同時保持提示詞快取完整。"
+        },
+        {
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "title": "Google Antigravity CLI 自訂代理每個 token 消耗 4 倍配額",
+          "summary": "自 agy 1.5.17 起，`agy acp --agent <custom-agent>` 每個 token 扣用的 Gemini 每週與 5 小時配額恰為 1.5.16 的 4.00 倍；發行說明並未提及此事。"
+        }
+      ]
+    },
+    {
+      "name": "雲端業者推出長時間執行代理的執行環境",
+      "summary": "雲端業者把代理執行環境做成了代管產品：長達數小時的工作階段、可恢復的 microVM、瀏覽器引擎與共用的上下文圖譜。",
+      "articles": [
+        {
+          "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+          "title": "在 AWS 上以 Claude 開發的新方式",
+          "summary": "Claude Managed Agents for Amazon Bedrock 可執行連續工作數小時的代理，服務由 AWS 維運；Claude via AWS AI Factories 則在客戶自己的資料中心內執行。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "DigitalOcean MicroVMs 正式上市，鎖定代理工作負載",
+          "summary": "DigitalOcean MicroVMs 已正式上市：供代理使用的隔離 VM，可暫停與恢復，閒置時不收運算費用。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Cloudflare 開源為 AI 代理打造的 Kitesurf 瀏覽器引擎",
+          "summary": "Kitesurf 現已採用 Apache 2.0 授權：這是供代理使用的 Chromium 替代方案，在 Workers 上執行，支援 Chrome DevTools Protocol，也能以 Wrangler 在本機執行。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "AWS Context 正式上市，為企業代理提供免費的共用圖譜",
+          "summary": "AWS Context 為組織的資料、術語與規則建立一份共用圖譜，供代理查詢；符合資格的 AWS 第一方資料服務圖譜不另外收費。"
+        },
+        {
+          "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+          "title": "NVIDIA 與 AWS 讓 Vera Rubin 在 Amazon EC2 正式上市",
+          "summary": "採用 NVIDIA Vera Rubin 的 EC2 P7 UltraServers 與執行個體（包含 NVL72 系統）已正式上市，可用於訓練、推論與代理工作負載。"
+        }
+      ]
+    },
+    {
+      "name": "評估改查代理做了什麼，而非說了什麼",
+      "summary": "新的量測不再相信單一的招牌數字：重試、自我回報與通過率各自掩蓋了不同的失敗。",
+      "articles": [
+        {
+          "url": "https://getbelay.dev/blog/said-vs-did/",
+          "title": "分析 2,520 次代理執行：代理說的與做的",
+          "summary": "在 2,520 次程式開發代理執行的 841 起值得注意的事件中，最終訊息清楚揭露了 64 起（約 7.6%）、漏掉 219 起（約 26%），另有 11 起與事實矛盾。"
+        },
+        {
+          "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+          "title": "一次嘗試並不夠：讓程式開發代理重試會改變排行榜",
+          "summary": "Databricks 主張單次嘗試的分數會錯排程式開發代理的名次，因為允許重試後排行榜的順序會重新洗牌。"
+        },
+        {
+          "url": "https://github.com/hitl-systems/agent-memory-experiment",
+          "title": "代理記憶實驗：有搜尋工具時 0/20，加一行提示詞後 20/20",
+          "summary": "在 120 個程式開發代理工作階段中，紀錄送達代理的 77 次執行裡，代理 77 次都遵循了已記錄的團隊決策，未送達的 23 次則是 0 次；每一次失敗都是送達失敗。"
+        },
+        {
+          "url": "https://www.infoq.com/articles/scoring-ai-test-automation/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "不只看通過率：從可靠性、感知與意圖為 AI 測試自動化評分",
+          "summary": "在七套 AI 測試系統的比較中，Kane 與 Momentic 的總分幾乎相同，但 Kane 在 50 個情境中有 9 個讓壞掉的流程通過，Momentic 則是 5 個。"
+        },
+        {
+          "url": "https://www.anthropic.com/research/finding-logic-bugs",
+          "title": "不靠通用錯誤判定器找出邏輯錯誤",
+          "summary": "Anthropic 以 21 個歷史邏輯錯誤測試多種 LLM 方法，發現簡單的代理式程式碼審查效果最好，隨後在 Caliptra、macOS、eBPF 與 rustc 中找到新的錯誤。"
+        },
+        {
+          "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+          "title": "Artificial Analysis v5 內幕：AI 排行榜如何重建",
+          "summary": "Artificial Analysis 的共同創辦人談到，在各實驗室針對相同的公開測試進行訓練之後，他們如何重建排行榜。"
+        }
+      ]
+    }
+  ],
+  "description": "DeepSeek 將停止公開高風險能力逼近全球前沿的模型權重，並開源 Huawei Ascend 晶片的推論程式碼 DeepInfer，首款開放的 Qwen4 模型 Qwen4-35B-A3B 則每秒生成 514 個 token。"
+}

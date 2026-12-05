@@ -93,7 +93,7 @@ class IosLabelTest(unittest.TestCase):
 
     def test_generated_pages_carry_the_short_label(self) -> None:
         for page in render_home.PAGES:
-            for code in locales.LOCALES:
+            for code in render_home.page_locales(page):
                 with self.subTest(page=page, code=code):
                     self.assertEqual(render_home.output_path(code, page).read_text(encoding="utf-8").count(self.LABEL), 1)
 

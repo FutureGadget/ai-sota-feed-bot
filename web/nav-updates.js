@@ -245,7 +245,7 @@
     if (!document.querySelector('link[href^="/editorial-updates.css"]')) {
       var style = node('link');
       style.rel = 'stylesheet';
-      style.href = '/editorial-updates.css?v=20261107-glitch-sweep';
+      style.href = '/editorial-updates.css?v=20261205-glitch';
       document.head.appendChild(style);
     }
     state.promise = Promise.all([

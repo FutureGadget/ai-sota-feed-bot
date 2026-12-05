@@ -9,6 +9,21 @@
   "brief_source": "68d271977f642cfe",
   "written_at": "2026-12-04T06:08:25.013684+00:00"
  },
+ "e55a1a5ba1665b28": {
+  "brief": "Databricks built Adaptive Admission Control (AAC) to complement its distributed rate limiter, which cannot react to real-time process health or to requests with very different execution costs. AAC is integrated into the company's unified RPC framework and monitors process health while dynamically adjusting local concurrency. It is on by default for JVM services, including Model Serving, AI Gateway and Genie, and has been extended to Rust, Go and Python services such as those behind AI Functions. In one overload incident, availability for non-offending tenants was 99.79%, compared with 91.43% in a similar incident before AAC, and their p90 latency fell from 327 ms to 52 ms.",
+  "brief_source": "abc4820f2417c95a",
+  "written_at": "2026-12-04T22:07:21.367462+00:00"
+ },
+ "e58926fd0f2b743c": {
+  "brief": "The Keystone repository on GitHub offers a self-hosted, Apache-2.0 licensed virtual AI Key and AI Port that extends UniFi Protect. It adds plain-English search over camera footage, generated event descriptions, and detections from third-party cameras, all run with local models such as Ollama. The project is tagged for ONVIF, pgvector, Home Assistant and Proxmox deployments. The repository shows 515 stars, 71 forks, 13 open issues and 9 pull requests, with 144 commits on the main branch.",
+  "brief_source": "d4ebb42573bc14ad",
+  "written_at": "2026-12-04T21:08:07.501812+00:00"
+ },
+ "e653f47f0d5abace": {
+  "brief": "The interview with Artificial Analysis cofounders Micah Hill-Smith and George Cameron covers how the team redesigned its leaderboard as labs train against public tests. In Intelligence Index v5, 60% of the weight comes from evaluations with private test sets or held-out answers, split equally across coding, science, knowledge work and general capability. The episode also cites an AA-Briefcase run in which an agent spent roughly two hours and hundreds of steps working through a data room before producing a graded investment-committee deck. Artificial Analysis has launched Tokedex, an open-source token router and gateway that lets users set a quality floor from its benchmark scores and route to the lowest-cost eligible model.",
+  "brief_source": "17849ea92733d514",
+  "written_at": "2026-12-04T18:32:25.840749+00:00"
+ },
  "e765f39302a266a7": {
   "brief": "The method rewards a diffusion model for producing images that are perceptually far from its own typical outputs, with the distance computed from the model itself. A KL penalty keeps the fine-tuned distribution close to the pre-trained one. The authors report that image quality is preserved while novelty increases. They also note that existing reinforcement-learning post-training methods for diffusion models can apply this objective directly, since they optimize KL-regularized reward objectives of the same form. The approach is tested from a two-dimensional toy distribution and unconditional MNIST up to a large-scale text-to-image model. The resulting models generate novel samples through standard sampling, without per-sample optimization or inference-time steering.",
   "brief_source": "9ffaac74eb56006a",
@@ -18,6 +33,11 @@
   "brief": "Google Cloud is expanding Conversational Analytics, first announced for AlloyDB, BigQuery, Cloud SQL, Looker and Spanner, to its non-relational services Bigtable and Firestore, currently available in preview. Business analysts can ask ad-hoc questions without writing code, and developers can embed autonomous data agents into customer-facing applications through the Conversational Analytics API and Model Context Protocol integrations. The engine translates natural language into read-only, syntactically verified queries in each database's dialect: GoogleSQL for Bigtable (Enterprise and Enterprise Plus editions) and MongoDB Query Language for Firestore Enterprise, which has MongoDB wire protocol compatibility. To improve accuracy with ambiguous domain terms, the feature supports verified query templates and data facets and glossaries.",
   "brief_source": "05d5a87b44a24cd5",
   "written_at": "2026-12-04T06:08:33.497385+00:00"
+ },
+ "e82017f5cd83984f": {
+  "brief": "The authors introduce Mask-Driven Speech Multi-Token Prediction (MSMTP), which replaces contiguous spans of speech tokens with masks at their original positions so the decoder learns to predict the next real token despite missing acoustic history. At inference, the native output head predicts up to K+1 tokens from the final real position and K appended masks, and those predictions are committed directly without a separate draft model or verification stage. On VocalNet-8B, four epochs took 116 GPU-hours for MSMTP, compared with 161 for the TiDAR speech adaptation and 467 for the YLKF adaptation. With K=2, generating up to three speech tokens per forward pass accelerated waveform synthesis by 1.34-1.77x over matched autoregressive baselines on an NVIDIA H800 on SEED-TTS English and Chinese. Word and character error rates rose by 0.25 and 0.10 points on CosyVoice 2 and by 1.23 and 1.38 points on CosyVoice 3, with mean naturalness scores from five listeners between 4.40 and 4.95 out of five.",
+  "brief_source": "12ad03dd1223528e",
+  "written_at": "2026-12-04T20:08:22.598657+00:00"
  },
  "ea8f410f4558b8dc": {
   "brief": "The creator, Oliver Zehentleitner, presents Maity as an open source software factory where users connect their own agents and subscriptions with one command, coordinated through hierarchies, trust barriers and a central inbox that surfaces only decisions, blockers or outages. Owner boundaries and an agent firewall separate the user's own fleet from trusted supporters and outside contributors, with scoped cards and configurable review gates, which his setup runs at two approvals before work counts as done. Project knowledge is kept in KTW, plain Markdown stored inside the git repo instead of a separate database. He reports roughly 600,000 lines of code, about 244,000 of them tests, and nearly 2,300 merged PRs with zero reverts. The project is in public beta, the post advises running local agents under a separate OS account, sandbox or VM, and on a separate network segment, and the system is stated to handle 2,000 concurrent connections, with DB scaling implying a 5 to 15 minute interruption. He asks for feedback, security red-teaming, and help bringing the runner to macOS and Windows.",
@@ -53,5 +73,10 @@
   "brief": "The authors argue that language models keep a persistent tendency to give plausible but unsupported answers, even with error-free training data and explicit abstention examples, which they call overcommitment. Their method, UnCommit, identifies a low-dimensional representation subspace where this tendency can be separated from legitimate answering and general instruction-following. It then trains a small LoRA adapter to steer overcommitted representations toward abstention while keeping desired behaviours intact. Across dense and Mixture-of-Experts models and several benchmarks, the approach lowers the false commitment rate by 9.6 percentage points relative to the strongest baseline. It also reduces hallucinated responses on unseen factual benchmarks while largely preserving correct answering.",
   "brief_source": "48f1de24774ad977",
   "written_at": "2026-12-04T05:09:54.212655+00:00"
+ },
+ "ef423b9641c478fe": {
+  "brief": "Sinter, a Rust and hand-fused Metal 4 inference engine for Apple Silicon, reads config.json at load time and fuses all transformer layers into a single persistent GPU kernel. It supports Qwen4 with Hyper-Connections, zero-copy mmap PLE n-gram tables, and native MTP speculative decoding, along with Qwen3.5, Qwen3.6, Qwen3-Next, and several dense GQA models such as Qwen3, Llama 3, Mistral, and Qwen2. On an Apple M3 Ultra with the Qwen4 MTP head, the author reports 96.8 tokens per second decode against 31.2 for mlx-lm 0.32.3.dev26 on a 114-token JSON prompt, using 20.2 GB of GPU RAM versus 31.3 GB. The engine serves an OpenAI-compatible HTTP API and can load supported 4-bit MLX checkpoints directly by Hugging Face repo ID. These figures come from the author's own benchmark on one machine and prompt, so engineers should verify them on their own workloads.",
+  "brief_source": "500c80e20e55bbb8",
+  "written_at": "2026-12-04T20:08:10.786567+00:00"
  }
 }

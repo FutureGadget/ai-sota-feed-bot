@@ -164,6 +164,10 @@ At widths up to and including `640px`:
 
 - The first row contains the compact brand/home link and no more than three
   actions.
+- The site bar is one row at 360px and up in every language. When the
+  brand's name does not fit beside the actions (Russian at 390px, English at
+  360px), the name is hidden whole and the brand mark remains as the home
+  link, named by its `aria-label`. The name is never cut mid-word.
 - `Editor's Desk` is visibly labeled; it is not an icon-only hamburger.
 - The page title and supporting status appear beneath the site bar.
 - A contextual picker, when present, appears immediately after the page title
@@ -202,8 +206,8 @@ that holds every destination - stays reachable from any scroll depth.
 The fixed bar's backdrop spans the viewport, but its content keeps the page
 column the in-flow bar sat in (measured on every engage and resize), so the
 brand and actions do not move sideways when it engages on any page type.
-On small widths the floating bar collapses to its single-row form (the brand
-may truncate); it respects the safe-area inset. Disengaging restores the
+On small widths the floating bar keeps the same single row (the brand may drop
+to its mark); it respects the safe-area inset. Disengaging restores the
 in-flow bar exactly.
 
 At `480px` and below, a browser-language-matched language shortcut may leave

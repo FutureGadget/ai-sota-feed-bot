@@ -27,23 +27,25 @@ class KoreanTypographyTest(unittest.TestCase):
         cls.css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
 
     def test_korean_pages_break_between_words_everywhere(self) -> None:
-        block = self.css.split('html[lang="ko"] body {', 1)[1].split("}", 1)[0]
+        block = self.css.split("html:lang(ko) body {", 1)[1].split("}", 1)[0]
         self.assertIn("word-break: keep-all", block)
 
-    def test_font_tokens_name_hangul_fallbacks(self) -> None:
-        for token in ("font-display", "font-sans", "font-mono"):
-            value = re.search(rf"--{token}:\s*([^;]+);", self.css).group(1)
-            with self.subTest(token=token):
-                self.assertIn('"Apple SD Gothic Neo"', value)
-                self.assertIn('"Noto Sans KR"', value)
-                self.assertIn('"Malgun Gothic"', value)
+    def test_the_korean_profile_names_hangul_faces(self) -> None:
+        block = self.css.split("[lang]:lang(ko) {", 1)[1].split("}", 1)[0]
+        sans = re.search(r"--font-sans:\s*([^;]+);", block).group(1)
+        for family in ('"Apple SD Gothic Neo"', '"Noto Sans KR"', '"Malgun Gothic"'):
+            with self.subTest(family=family):
+                self.assertIn(family, sans)
 
-    def test_recap_pages_share_the_readability_rules(self) -> None:
+    def test_recap_and_community_pages_leave_korean_type_to_the_profile(self) -> None:
+        # Per-page html[lang="ko"] tracking and leading overrides drifted from
+        # each other; the script profile in site-chrome.css replaces them.
         for css in (render.DAILY_RECAP_CSS, render.WEEKLY_RECAP_CSS):
             self.assertTrue(css.endswith(render.RECAP_READABLE_CSS))
-        self.assertIn('html[lang="ko"] :is(.daily-hero, .weekly-hero) .recap-title', render.RECAP_READABLE_CSS)
         self.assertIn(".toc a { font-family:var(--font-sans)", render.RECAP_READABLE_CSS)
-        self.assertIn('html[lang="ko"] :is(.thread-post p, .thread-body p)', community.THREAD_CSS)
+        for name, css in (("recap", render.RECAP_READABLE_CSS), ("teaser", community.TEASER_CSS), ("community", community.THREAD_CSS)):
+            with self.subTest(css=name):
+                self.assertNotIn('html[lang="ko"]', css)
 
 
 class KoreanChromeLabelsTest(unittest.TestCase):

@@ -1,62 +1,19 @@
 {
   "slug": "inkling-mini",
-  "generated_at": "2026-12-04T01:00:00+00:00",
-  "covers_last_updated": "2026-11-30T14:10:37+00:00",
+  "generated_at": "2026-12-05T00:11:34Z",
+  "covers_last_updated": "2026-12-04T14:36:10.952408+00:00",
   "covers_member_sids": [
+    "8ac6ca4d7f430268",
+    "b955388224554f43",
     "227c0cb62bf0dc78",
     "824c03b970f1dc58",
+    "da61f6567db9cbe6",
     "df3be113c8aed13f",
     "5e2106f0eb891f07",
-    "97d7a9d18621d078"
+    "e0ee2be0358d3eca",
+    "97d7a9d18621d078",
+    "df0bdd0dfd53896d"
   ],
-  "coherent": true,
-  "tldr": "Thinking Machines Lab released Inkling 2 Mini on Nov 20: a looped multimodal MoE with about 26B total parameters, roughly 3B active per token, and a 1M-token context, with day-0 vLLM serving on Blackwell, Hopper and DGX Spark. On Nov 25 an agent-driven tuning run lifted single-user decode on one RTX PRO 6000 from 136 to 190.6 tok/s, and Rustling brought the model to Apple silicon.",
-  "whats_new": "A second Apple silicon engine, Inkling-rs, shipped on Nov 30: standalone Rust and Metal, mapping GGUF files straight into unified GPU memory with no external ML runtime.",
-  "why_it_matters": "A 26B MoE with about 3B active parameters and 1M context now has serving paths on datacenter GPUs, one workstation card and two independent Mac runtimes, so local coding-agent backends no longer need a hosted API.",
-  "status": {
-    "state": "Shipping · ecosystem growing",
-    "tone": "rising",
-    "changed": "2026-11-30",
-    "detail": "Open-weight release with vLLM support at launch; community tuning and two non-CUDA Apple silicon runtimes followed within ten days."
-  },
-  "provenance": {
-    "97d7a9d18621d078": { "surfaced_by": "scout" }
-  },
-  "beats": [
-    {
-      "kicker": "LAUNCH",
-      "tone": "launch",
-      "headline": "Inkling 2 Mini ships with day-0 vLLM serving",
-      "summary": "A looped-transformer MoE at about 26B total parameters, released with a vLLM Docker image for NVIDIA GPUs.",
-      "sids": ["824c03b970f1dc58", "227c0cb62bf0dc78"]
-    },
-    {
-      "kicker": "TUNING",
-      "tone": "rising",
-      "headline": "Agent-driven tuning hits 190.6 tok/s on one RTX PRO 6000",
-      "summary": "46 valid runs raised single-user decode 40% and 8-user throughput 26% on a single workstation GPU.",
-      "sids": ["df3be113c8aed13f"]
-    },
-    {
-      "kicker": "NOW",
-      "tone": "now",
-      "headline": "Two Rust engines put the model on Apple silicon",
-      "summary": "Rustling serves an OpenAI-compatible API for coding agents; Inkling-rs runs on Metal with no external ML runtime.",
-      "sids": ["5e2106f0eb891f07", "97d7a9d18621d078"]
-    }
-  ],
-  "open_questions": [
-    "Do the RTX PRO 6000 tuning gains land upstream in vLLM or another mainline server?",
-    "What decode speed do Rustling and Inkling-rs reach on common Apple silicon chips?",
-    "How does Inkling 2 Mini score on coding-agent benchmarks against other small MoE models?",
-    "How much of the 1M-token context fits in memory on a single-GPU or Mac deployment?"
-  ],
-  "take_for_builders": "If you run a local coding-agent backend, benchmark Inkling 2 Mini with the vLLM Docker image or one of the Mac engines on your own hardware before adopting the community tuning numbers.",
-  "day_captions": {
-    "824c03b970f1dc58": "Launch post: architecture, about 3B active parameters, 1M-token context.",
-    "227c0cb62bf0dc78": "Day-0 serving path: vLLM support on Blackwell, Hopper and DGX Spark plus a Docker image.",
-    "df3be113c8aed13f": "First published tuning numbers: +40% single-user decode and +26% 8-user throughput on one RTX PRO 6000.",
-    "5e2106f0eb891f07": "First non-CUDA runtime: a Rust engine for Apple silicon with an OpenAI-compatible API for coding agents.",
-    "97d7a9d18621d078": "Second Apple silicon runtime: Rust and Metal, GGUF mapped into unified memory, no external ML runtime."
-  }
+  "coherent": false,
+  "reason": "Five Inkling 2 Mini items (launch, vLLM day-0, RTX PRO 6000 tuning, Rustling, Inkling-rs) are now mixed with five unrelated projects that only share the phrase \"inference engine\": Goethe, TrnRT for AWS Trainium, the browser-native Ignis, the Veltra CPU engine, and tela for MiniMax-H3."
 }
