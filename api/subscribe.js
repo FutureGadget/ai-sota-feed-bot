@@ -280,12 +280,13 @@ export async function POST(request) {
       await sendWelcome(apiKey, email, locale, weeklyOnly, slot);
       return Response.json({ ok: true });
     }
-    // 409/422 typically means the contact already exists — a re-subscribe is
-    // success (idempotent). When both language editions are configured, it
-    // also moves the contact to the edition this signup asked for.
+    // 409/422 typically means the contact already exists. It is not always a
+    // subscriber: a storyline follow creates the contact in the followers
+    // segment only. So the signup joins the digest segment (a member's join
+    // answers 409, which is fine), and leaves any other edition segment.
     if (r.status === 409 || r.status === 422) {
       const others = [...new Set([...LOCALES.map((c) => segments[c]), segments.enUs].filter((id) => id && id !== segmentId))];
-      if (segmentId && others.length) {
+      if (segmentId) {
         const moved = await switchEdition(apiKey, email, segmentId, others);
         if (!moved.ok) {
           console.error('resend edition switch failed', moved.step, moved.status);

@@ -62,6 +62,12 @@
 - **Context / Problem:** The link acted on any request that was not a POST. Mail security scanners and link previewers fetch every link in a message. Reproduced with a stubbed provider: a `HEAD` on the "stop all" link cleared `followed_storylines` and `watched_topics` and removed the contact from the followers segment. Every follow alert carries one such link per story, one per topic and one for all, so one scan could end a reader's alerts with nobody clicking.
 - **Options considered:** Refuse `HEAD` and known scanner user agents (rejected: scanners also send `GET` with browser user agents). Keep acting on `GET` and offer an undo (rejected: the reader never sees the page a scanner opened).
 - **Impact:** `lib/follow.js` (`confirmUnfollow`, `unfollowLink`, `page` takes a confirm button), `api/subscribe.js` (`GET` asks, `POST` acts). A reader now clicks twice to unfollow from the email body; the mail client's own unsubscribe control is still one click.
+## 2026-12-07 (A signup joins the digest segment even when the contact already exists)
+
+- **Decision:** When the provider answers a signup's create with "already exists", the handler joins the contact to the digest segment before it reports success. A member's join answers 409 and counts as done. A join that fails for another reason fails the signup with 502.
+- **Context / Problem:** Since the per-language segments were dropped (#631) there is one digest segment, and the existing-contact path joined a segment only when another edition segment existed, which is never. A storyline follow or a watchlist alert creates the contact in the followers segment only. Reproduced with a stubbed provider: such a reader's digest signup returned `200 {"ok":true}` and made no segment call, so the reader was told it worked and got no digest.
+- **Options considered:** Look the contact up first and join only when it is not a member (rejected: one more provider call on every repeat signup to save one that is harmless). Also clear `unsubscribed` and send the welcome email on this path (not done: with no confirmation step, a third party could re-subscribe a reader who opted out; that needs a decision on double opt-in).
+- **Impact:** `api/subscribe.js`. A repeat signup by a subscriber makes one more provider call. A reader who unsubscribed and signs up again is still unsubscribed at the provider, and a follower who signs up gets no welcome email.
 - **Rollback:** Revert the commit.
 
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
