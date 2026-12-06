@@ -174,14 +174,15 @@ def plan_page(old_artifact: dict[str, Any] | None, entries: list[Entry], version
     """Which current fields keep their stored translation and which go to the model.
 
     A stored translation is reused when the old artifact's record has the same
-    ``version`` and lists a field with the same English hash. Without a record,
-    or under another version, every field is queued.
+    ``version`` and lists a field with the same English hash, and the page
+    would show it (``i18n_fields.reusable``). Without a record, or under
+    another version, every field is queued.
     """
     stored = i18n_fields.stored_translations(old_artifact or {}, version)
     reused: dict[int, str] = {}
     queued: list[int] = []
-    for i, (_, text) in enumerate(entries):
-        value = stored.get(i18n_fields.field_hash(text))
+    for i, (address, text) in enumerate(entries):
+        value = i18n_fields.reusable(stored, address, text)
         if value is None:
             queued.append(i)
         else:
@@ -348,7 +349,7 @@ def translate_candidates(
         surfaces=surfaces,
         include_fresh=include_fresh,
         include_source=True,  # We need the source to translate
-        limit=limit if target_id is None else 500,
+        limit=limit if target_id is None else None,
         days=days,
     )
     items = payload.get("items", [])
@@ -544,11 +545,20 @@ def _translate_page(
         values |= {j: result.fields[str(j)] for j in plan.queued}
         cost = result.cost_usd
 
+    # A translation the page would not show is not recorded: the English
+    # stands in, the record leaves the field out, and the next run asks again.
+    refused = {j for j in plan.queued if not i18n_fields.shown(entries[j][0], entries[j][1], values[j])}
+    for j in sorted(refused):
+        values[j] = entries[j][1]
+        lines.append((f"  WARNING: translation changed the markup, kept English: {i18n_fields.address_path(entries[j][0])}", False))
+    page_log += f" refused={len(refused)}"
+
     translated = _translated_fields(entries, values)
     for w in _validate_translation(translated, candidate["contract"], surface):
         lines.append((f"  WARNING: {w}", False))
 
-    artifact = _assemble_artifact(candidate, translated, model, i18n_fields.field_record(entries, version))
+    recorded = [entry for j, entry in enumerate(entries) if j not in refused]
+    artifact = _assemble_artifact(candidate, translated, model, i18n_fields.field_record(recorded, version))
     artifact_path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(artifact, ensure_ascii=False, indent=2) + "\n"
     temporary_path = artifact_path.with_name(artifact_path.name + ".tmp")
