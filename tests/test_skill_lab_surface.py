@@ -61,20 +61,20 @@ class SkillLabSurfaceTest(unittest.TestCase):
         self.assertIn("instruction_sha256", self.html)
         self.assertIn("Exact condition setup", self.html)
 
-    def test_successful_detail_render_retires_promo_and_counts_one_open(self) -> None:
-        self.assertIn(
-            "const SKILL_LAB_PROMO_SEEN_PREFIX = 'ai_feed_skill_lab_promo_seen_v1:';",
-            self.html,
-        )
-        self.assertIn("function markSkillLabPromoSeen(id)", self.html)
+    def test_successful_detail_render_counts_one_open(self) -> None:
         render = self.html.split("function renderLab(lab)", 1)[1].split(
             "function renderError", 1
         )[0]
-        self.assertIn("markSkillLabPromoSeen(lab.id);", render)
         self.assertIn("captureLab('skill_lab_open', lab);", render)
         self.assertNotIn("skill_lab_detail_view", self.html)
         self.assertIn("placement", self.html)
         self.assertNotIn("source:", self.html)
+
+    def test_no_placement_names_the_removed_feed_promo(self) -> None:
+        # The feed's Skill Lab insert is gone; nothing may still retire it or
+        # attribute an open to it.
+        self.assertNotIn("ai_feed_skill_lab_promo_seen_v1", self.html)
+        self.assertNotIn("'feed_insert'", self.html)
 
     def test_playbook_header_open_has_bounded_attribution(self) -> None:
         self.assertIn("'playbook_header'", self.html)
