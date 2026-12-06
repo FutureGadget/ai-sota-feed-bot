@@ -51,7 +51,7 @@ class LiveFeedSurfaceTest(unittest.TestCase):
     def test_feed_uses_ranked_finite_reading_hierarchy(self) -> None:
         # The masthead is the title plus one status line; no kicker or promise.
         hero = self.html.split('<section class="feed-hero">', 1)[1].split("</section>", 1)[0]
-        self.assertIn('<h2 class="feed-title">The daily paper for AI engineers.</h2>', hero)
+        self.assertIn('<h2 class="feed-title">What changed in your agent stack.</h2>', hero)
         self.assertIn('<p id="meta">', hero)
         self.assertNotIn("feed-kicker", hero)
         self.assertNotIn("feed-promise", hero)

@@ -48,7 +48,7 @@ class OgCardTest(unittest.TestCase):
         from PIL import Image
 
         kwargs = dict(
-            kicker="The finishable daily brief",
+            kicker="The daily brief",
             title="What happened in AI — Oct 9, 2026",
             stats="32 articles · 4 categories",
             dateline="Friday, Oct 9, 2026",
@@ -112,7 +112,8 @@ class OgCopyTest(unittest.TestCase):
         html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
         title = re.search(r'TITLE = "([^"]+)"', script).group(1)
         self.assertIn(f'<h2 class="feed-title">{title}</h2>', html)
-        self.assertIn("Scan what changed, save what matters", script)
+        self.assertIn("Models, prices and breaking releases", script)
+        self.assertNotIn("finish line", script)
         self.assertNotIn("10-minute", script)
 
 

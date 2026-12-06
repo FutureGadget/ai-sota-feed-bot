@@ -109,7 +109,7 @@ SITE_CHROME_ASSET_VERSION = "20261205-thirty"
 # LinkedIn) cache og:image by URL, so a redrawn card under the same URL keeps
 # showing the old image. Bump it whenever og-default.png changes
 # (make_og_assets.py prints the new value).
-DEFAULT_OG_IMAGE = "/og-default.png?v=ef31c609"
+DEFAULT_OG_IMAGE = "/og-default.png?v=5def1f03"
 LOGO_PATH = "/logo.png"
 
 DATE_FILE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
@@ -991,7 +991,7 @@ RECAP_COPY = {
         "h1_weekly": "AI Weekly Recap",
         "archive_day": "Day",
         "archive_week": "Week",
-        "daily_kicker": "The finishable daily brief",
+        "daily_kicker": "The daily brief",
         "daily_route": "read top to bottom · then stop",
         "counts": "{total} articles · {cats} categories",
         "tldr_daily": "In 30 seconds",
@@ -1012,8 +1012,8 @@ RECAP_COPY = {
         "video_weekly": ("Weekly explainer video", "How this week's stories connect"),
         "finish_daily": "You are caught up for this edition",
         "finish_weekly": "The week, resolved into patterns",
-        "cta_daily": ("Want this in your inbox tomorrow?", "Get the finishable daily brief and weekly recap.", "Get the email digest →"),
-        "cta_weekly": ("Get next week’s recap by email.", "Plus the finishable daily brief every day.", "Get the email digest →"),
+        "cta_daily": ("Want this in your inbox tomorrow?", "Get the daily brief and weekly recap.", "Get the email digest →"),
+        "cta_weekly": ("Get next week’s recap by email.", "Plus the daily brief every day.", "Get the email digest →"),
         "weekly_kicker": "Weekly pattern report",
         "weekly_title": "{n} shifts that shaped AI this week",
         "weekly_range": "{week} · {total} articles reviewed",
@@ -1024,7 +1024,7 @@ RECAP_COPY = {
         "h1_weekly": "AI 위클리 리캡",
         "archive_day": "날짜",
         "archive_week": "주",
-        "daily_kicker": "끝이 있는 데일리 브리프",
+        "daily_kicker": "데일리 브리프",
         "daily_route": "위에서 아래로 읽고 끝",
         "counts": "기사 {total}개 · 카테고리 {cats}개",
         "tldr_daily": "30초 요약",
@@ -1045,7 +1045,7 @@ RECAP_COPY = {
         "video_weekly": ("위클리 설명 영상", "이번 주 소식이 어떻게 연결되는지"),
         "finish_daily": "이번 호는 여기까지입니다",
         "finish_weekly": "이번 주를 패턴으로 정리했습니다",
-        "cta_daily": ("내일 아침 메일로 받아보세요.", "끝이 있는 데일리 브리프와 위클리 리캡을 보내드립니다.", "이메일로 받기 →"),
+        "cta_daily": ("내일 아침 메일로 받아보세요.", "데일리 브리프와 위클리 리캡을 보내드립니다.", "이메일로 받기 →"),
         "cta_weekly": ("다음 주 리캡을 메일로 받아보세요.", "매일 아침 데일리 브리프도 함께 받을 수 있습니다.", "이메일로 받기 →"),
         "weekly_kicker": "주간 패턴 리포트",
         "weekly_title": "이번 주 AI를 움직인 흐름 {n}가지",
@@ -1057,7 +1057,7 @@ RECAP_COPY = {
         "h1_weekly": "ИИ: обзор недели",
         "archive_day": "День",
         "archive_week": "Неделя",
-        "daily_kicker": "Ежедневная сводка, которую можно дочитать",
+        "daily_kicker": "Ежедневная сводка",
         "daily_route": "читайте сверху вниз · и на этом всё",
         "counts": "статей: {total} · категорий: {cats}",
         "tldr_daily": "За 30 секунд",
@@ -1078,7 +1078,7 @@ RECAP_COPY = {
         "video_weekly": ("Видео-разбор недели", "Как связаны новости этой недели"),
         "finish_daily": "Этот выпуск прочитан",
         "finish_weekly": "Неделя, сведённая в закономерности",
-        "cta_daily": ("Хотите получить это завтра на почту?", "Ежедневная сводка, которую можно дочитать, и недельный обзор.", "Подписаться на рассылку →"),
+        "cta_daily": ("Хотите получить это завтра на почту?", "Ежедневная сводка и недельный обзор.", "Подписаться на рассылку →"),
         "cta_weekly": ("Получите обзор следующей недели на почту.", "И ежедневную сводку каждый день.", "Подписаться на рассылку →"),
         "weekly_kicker": "Недельный отчёт о закономерностях",
         "weekly_title": "Сдвигов в ИИ за неделю: {n}",
@@ -1090,7 +1090,7 @@ RECAP_COPY = {
         "h1_weekly": "AI 每週回顧",
         "archive_day": "日期",
         "archive_week": "週",
-        "daily_kicker": "讀得完的每日簡報",
+        "daily_kicker": "每日簡報",
         "daily_route": "從上讀到下，讀完就結束",
         "counts": "{total} 篇文章 · {cats} 個類別",
         "tldr_daily": "30 秒摘要",
@@ -1111,8 +1111,8 @@ RECAP_COPY = {
         "video_weekly": ("每週解說影片", "本週的新聞如何互相關聯"),
         "finish_daily": "這一期讀完了",
         "finish_weekly": "把這一週整理成趨勢",
-        "cta_daily": ("明天直接寄到信箱？", "讀得完的每日簡報與每週回顧。", "訂閱電子報 →"),
-        "cta_weekly": ("用 email 接收下週回顧。", "每天也有讀得完的每日簡報。", "訂閱電子報 →"),
+        "cta_daily": ("明天直接寄到信箱？", "每日簡報與每週回顧。", "訂閱電子報 →"),
+        "cta_weekly": ("用 email 接收下週回顧。", "每天也有每日簡報。", "訂閱電子報 →"),
         "weekly_kicker": "每週趨勢報告",
         "weekly_title": "本週影響 AI 的 {n} 個轉變",
         "weekly_range": "{week} · 檢閱 {total} 篇文章",
@@ -2009,7 +2009,7 @@ def render_daily_pages(
         og_rel = og_cards.ensure(
             "daily",
             day,
-            kicker="The finishable daily brief",
+            kicker="The daily brief",
             title=title,
             stats=f"{total} articles · {len(cats)} categories",
             dateline=fmt_long_date(day),
@@ -2041,7 +2041,7 @@ def render_daily_pages(
             + subscribe_cta_html(
                 "daily_end",
                 "Want this in your inbox tomorrow?",
-                "Get the finishable daily brief and weekly recap.",
+                "Get the daily brief and weekly recap.",
             ),
             image=f"{base_url}{og_rel}" if og_rel else "",
             json_ld=[
@@ -2648,7 +2648,7 @@ def render_weekly_pages(
             + subscribe_cta_html(
                 "weekly_end",
                 "Get next week’s recap by email.",
-                "Plus the finishable daily brief every day.",
+                "Plus the daily brief every day.",
             ),
             image=f"{base_url}{og_rel}" if og_rel else "",
             json_ld=[
@@ -2958,7 +2958,7 @@ def render_story_body(
         subscribe_cta_html(
             "story_end",
             "Want the important AI updates without checking back?",
-            "Get the finishable daily brief and weekly recap by email.",
+            "Get the daily brief and weekly recap by email.",
         )
     )
     return "".join(parts)

@@ -53,7 +53,7 @@ window.UI = {
     "nav.desc.community": "由代理改寫成討論串的回顧",
     "nav.desc.daily": "今天改變了什麼",
     "nav.desc.foundations": "長期適用的概念解說",
-    "nav.desc.home": "排序過、讀得完的新聞",
+    "nav.desc.home": "排序過的代理技術堆疊變動",
     "nav.desc.map": "生產環境代理的必備知識",
     "nav.desc.models": "模型價格與能力雷達",
     "nav.desc.playbook": "可直接套用的工程經驗",
