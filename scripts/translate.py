@@ -64,9 +64,6 @@ import persist_static_i18n as persistence  # noqa: E402
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-# Surfaces whose Korean version the agent routine writes in the same run as
-# the English one (.agents/skills/daily-summary, weekly-summary).
-AGENT_TRANSLATED_SURFACES = {"daily", "weekly"}
 # Longest stretch of finished pages a dead runner can lose. A push to GitHub
 # takes over a second, so one per page cost a fifth of the 2026-12-06 run.
 CHECKPOINT_SECONDS = 20
@@ -340,7 +337,7 @@ def translate_candidates(
     if surfaces is None:
         # Recap routines write their own Korean recaps; only an explicit
         # --surface daily/weekly sends a recap to the translator.
-        surfaces = set(exporter.SURFACE_ORDER) - AGENT_TRANSLATED_SURFACES
+        surfaces = set(exporter.SURFACE_ORDER) - i18n_fields.AGENT_TRANSLATED_SURFACES
         configured = translator.default_surfaces("static")
         if configured is not None:
             surfaces &= set(configured)

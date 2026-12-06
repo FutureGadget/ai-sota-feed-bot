@@ -213,6 +213,11 @@ def overlay(source: dict[str, Any], artifact: dict[str, Any], fields: list[str])
 # came from: {"version": <field_version>, "fields": {"entries[3].html": <hash>}}.
 # The translation itself stays where the renderer reads it, at that address.
 FIELD_RECORD_KEY = "translated_from"
+# From this length a field reads as a sentence, not a name (``is_complete``).
+SENTENCE_CHARS = 40
+# Surfaces whose translation the agent routine writes in the same run as the
+# English one (.agents/skills/daily-summary, weekly-summary).
+AGENT_TRANSLATED_SURFACES = frozenset({"daily", "weekly"})
 # 64 bits: a collision inside one page (a few hundred strings) would reuse a
 # wrong translation, and has a probability near 1e-15.
 HASH_CHARS = 16
@@ -264,16 +269,25 @@ def reusable(stored: dict[str, str], address: Address, english: str) -> str | No
     return translated if translated is not None and shown(address, english, translated) else None
 
 
-def is_complete(artifact: dict[str, Any], source: Any, fields: list[str], version: int) -> bool:
+def is_complete(
+    artifact: dict[str, Any], source: Any, fields: list[str], version: int, *, check_copies: bool = True
+) -> bool:
     """False when the artifact's record misses a string ``fields`` names in ``source``,
     or holds a translation the page would not show.
 
     That happens when the contract gains a field, the record is of another
     version, or an ``html`` translation changed the markup. An artifact without
-    a record was translated whole, by hand or by an agent, and is judged by its
-    source hash alone.
+    a record was translated whole, by hand or by an agent, before records. It
+    is complete unless a field still holds its English sentence: the contract
+    has gained fields since, and such an artifact carries them as English
+    copies. A short field may be a name that is the same in both languages.
+    ``check_copies=False`` skips that for a surface an agent translates
+    (``AGENT_TRANSLATED_SURFACES``): a recap keeps a paper's title in English
+    on purpose, and no translator run would change it.
     """
     if not isinstance(artifact.get(FIELD_RECORD_KEY), dict):
-        return True
+        return not check_copies or not any(
+            len(text) >= SENTENCE_CHARS and value_at(artifact, address) == text for address, text in entries(source, fields)
+        )
     stored = stored_translations(artifact, version)
     return all(reusable(stored, address, text) is not None for address, text in entries(source, fields))
