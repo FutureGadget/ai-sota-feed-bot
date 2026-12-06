@@ -34,6 +34,8 @@ for (const date of asks.dates) {
 }
 const english = await (await GET(new Request(`https://example.com/api/playbook?date=${asks.dates[0]}`))).json();
 out.english_has_flag = 'translation_current' in english;
+const [locale, date] = asks.untranslated;
+out.untranslated = await (await GET(new Request(`https://example.com/api/playbook?locale=${locale}&date=${date}`))).json();
 console.log(JSON.stringify(out));
 """
 
@@ -51,7 +53,11 @@ class PlaybookTranslationCurrentTest(unittest.TestCase):
             for code in locales.others(locales.DEFAULT)
             for path in sorted((ROOT / "data" / "i18n" / code / "playbook").glob("2*.json"))
         ]
-        asks = json.dumps({"editions": cls.editions, "dates": cls.dates})
+        translated = set(cls.editions)
+        cls.untranslated = next(
+            (code, date) for code in locales.others(locales.DEFAULT) for date in cls.dates if (code, date) not in translated
+        )
+        asks = json.dumps({"editions": cls.editions, "dates": cls.dates, "untranslated": cls.untranslated})
         done = subprocess.run(
             ["node", "--input-type=module", "-e", _NODE], cwd=ROOT, capture_output=True, text=True, env={**__import__("os").environ, "ASKS": asks},
         )
@@ -78,6 +84,11 @@ class PlaybookTranslationCurrentTest(unittest.TestCase):
 
     def test_an_english_edition_carries_no_flag(self) -> None:
         self.assertFalse(self.out["english_has_flag"])
+
+    def test_a_language_without_the_edition_gets_the_english_one_as_current(self) -> None:
+        reply = self.out["untranslated"]
+        self.assertIs(reply["translation_current"], True)
+        self.assertEqual({k: v for k, v in reply.items() if k != "translation_current"}, english(self.untranslated[1]))
 
 
 if __name__ == "__main__":

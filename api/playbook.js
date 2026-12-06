@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 
 import { readDataJson, readDataRaw, hasCustomDataSource } from '../lib/data-source.js';
 import { DEFAULT_LOCALE, getLocale } from '../lib/locales.js';
+import { translationCurrent } from '../lib/i18n-source.js';
 
 function readJsonSafe(p, fallback) {
   try {
@@ -120,6 +121,20 @@ export function GET(request) {
       return readDataJson(`playbook/${filename}`, fallbackVal);
     }
 
+    // An edition for a localized page says whether the reader saw the
+    // edition's current content (`translation_current`), so the page can mark
+    // it read: true for the English edition itself, served where there is no
+    // translation, and for a translation whose English is unchanged since.
+    function editionReply(filename) {
+      const english = readDataJson(`playbook/${filename}`, null);
+      if (!localized) return english;
+      const translated = readDataJson(`i18n/${locale}/playbook/${filename}`, undefined);
+      if (translated === undefined) return english && { ...english, translation_current: true };
+      // The latest translated edition can be older than the latest English one.
+      const source = english?.date === translated.date ? english : null;
+      return { ...translated, translation_current: translationCurrent(translated, source) };
+    }
+
     if (url.searchParams.get('sources')) {
       const sources = readJsonWithFallback('source-index.json', {});
       return Response.json(
@@ -136,12 +151,12 @@ export function GET(request) {
       if (!DATE_ID_RE.test(date)) {
         return Response.json({ error: 'invalid_date', detail: 'expected format YYYY-MM-DD' }, { status: 400 });
       }
-      const edition = readJsonWithFallback(`${date}.json`, null);
+      const edition = editionReply(`${date}.json`);
       if (!edition) return Response.json({ error: 'date_not_found', date }, { status: 404 });
       return Response.json(edition);
     }
 
-    const latest = readJsonWithFallback('latest.json', null);
+    const latest = editionReply('latest.json');
     if (!latest) return Response.json({ error: 'no_editions_yet' }, { status: 404 });
     return Response.json(latest);
   } catch (e) {

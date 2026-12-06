@@ -505,7 +505,8 @@ See `docs/status/home-section-metrics.md`.
   event for other scripts; `editorial-state.js` tracks opened versions. A
   localized page marks its English item opened only through the
   `data-editorial-opened` attribute the i18n renderer writes while the
-  translation is current.
+  translation is current. The localized Playbook, a client shell, marks its
+  edition when `/api/playbook` answers `translation_current: true`.
   `updates.html` is the complete Latest/Unread collection.
   **UI framework:** Tailwind CSS v4 + Basecoat, built from `ui/site.css` into
   the committed `web/ui.css` by `npm run build:css`

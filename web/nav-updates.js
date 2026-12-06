@@ -236,8 +236,11 @@
     }
     if (validHref(path)) markOpened(path);
   }
+  // A page that renders its content itself (the Playbook shells) sends this
+  // once the reader has the item's current content; a localized one checks
+  // its translation first.
   document.addEventListener('editorial:opened', function (event) {
-    if (!validHref(event.detail && event.detail.href) || LOCALE_PREFIX.test(location.pathname)) return;
+    if (!validHref(event.detail && event.detail.href)) return;
     readyPaths.add(event.detail.href);
     if (memory) { markOpened(event.detail.href); renderDesk();
       if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section');

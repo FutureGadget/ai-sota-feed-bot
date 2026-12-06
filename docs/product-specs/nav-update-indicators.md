@@ -128,8 +128,12 @@ while `i18n_hash_matches` its English source), including the bare
 removes the attribute from each localized catalog page it did not render, so a
 translation that went stale stops marking. A localized Community thread is
 written with its post, never translated after it, so it always carries the
-attribute. The localized Playbook shell does not check its edition against
-English and never marks anything. English pages mark by their path, as before.
+attribute. The localized Playbook is a client shell with no rendered page, so
+the API answers the same question: `/api/playbook?locale=<code>` adds
+`translation_current` to an edition (true for a translation whose English is
+unchanged since, by the renderer's own hashes in `lib/i18n-source.js`, and for
+the English edition served where there is no translation). The shell marks the
+edition only on `true`. English pages mark by their path, as before.
 
 The Desk shows an item's title and summary in the page's language from
 `data/i18n/<locale>/updates/titles.json` (`pipeline/build_localized_updates.py`).
