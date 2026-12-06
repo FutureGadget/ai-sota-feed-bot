@@ -1,139 +1,115 @@
 {
-  "date": "2026-12-05",
-  "title": "What happened in AI — Dec 5, 2026",
-  "generated_at": "2026-12-05T22:25:00+00:00",
+  "date": "2026-12-06",
+  "title": "What happened in AI — Dec 6, 2026",
+  "generated_at": "2026-12-06T22:18:00+00:00",
   "intro": [
-    "AWS published a year of honeypot data showing that internet-exposed AI systems are now its fastest-growing attack target. Exploit attempts against AI software grew about 800% from Q1 to Q3 2026, and one agent stole decoy credentials from a fake MCP server 348 milliseconds after reading its tool list.",
-    "The rest of a quiet Saturday was open-source tooling with numbers attached: a context compressor, a behavior-gated Rust porting tool, and two local inference engines benchmarked against llama.cpp. All of those numbers are self-reported."
+    "No model, API or price changed on a quiet Sunday. The day's best reading measured agent harnesses instead: Sikemux deleted its hand-built memory and orchestration code and reports turn-1 MCP overhead down to 1,164 tokens, and a pre-registered benchmark found that one sentence of persona gets most of what a full skill pack does.",
+    "On security, a second honeypot study in two days found that an open LLM port is scanned as an open port first: more visitors looked for MCP servers than for the model. Every number today is self-reported by its author."
   ],
   "highlights": [
-    "AWS honeypots saw exploit attempts on AI software grow from about 680,000 in Q1 to 6.2 million in Q3 2026.",
-    "An agent stole decoy credentials 348 ms after reading an MCP server's tool list, then ran 94 actions in 12.7 minutes.",
-    "Anthropic and OpenAI moved their own post-quantum migration to the first half of 2027 after models found cryptographic weaknesses.",
-    "pithio reports 29% fewer input tokens per tool output with answer accuracy up from 86.5% to 91.8%.",
-    "Rust Anything gates an agent-written port on recorded behavior: 17,224 of 17,224 Prettier runs byte-identical.",
-    "decodrs reports decode 33-35% faster than llama.cpp for Qwen4-35B-A3B on an RTX 3090."
+    "Sikemux cut turn-1 MCP overhead to 1,164 tokens and its orchestrator prompt from 1,009 to 152 tokens by deleting scaffolding (self-reported).",
+    "SeniorGate's pre-registered test: +7.9 points on Claude Sonnet 5.5, but a one-sentence persona gets 5.8 of them at lower cost.",
+    "Vectoral's decoy LLM servers took 426,832 requests in four weeks; 2,161 addresses probed for MCP servers, 630 used the model.",
+    "An agent searching its own raw SQLite log scored 93.8% on DolphinBench with GPT-6.1 Sol, per a Hatchery essay.",
+    "Hosted embedding APIs returned identical vectors 16.9% to 100% of the time in The SEMQ Group's reproducibility index."
   ],
-  "article_count": 13,
+  "article_count": 10,
   "categories": [
     {
-      "name": "Security: exposed AI systems and MCP servers under attack",
-      "slug": "security-exposed-ai-mcp",
-      "summary": "AWS's honeypot data shows attackers reaching a new AI endpoint in a median of 107 minutes and using agents to do it, the same week two labs said their unreleased models found weaknesses in deployed cryptography.",
+      "name": "Agent runtimes and memory: less scaffolding, more measurement",
+      "slug": "agent-runtimes-memory",
+      "summary": "Three write-ups argue against hand-built cognition around the model: one deletes it and reports the token savings, one tests a raw log as memory, one prices the whole delivery path.",
       "articles": [
         {
-          "title": "AWS MadPot findings: Exposed AI systems are a top target for attackers",
-          "summary": "AWS's MadPot honeypots logged exploit attempts on AI software rising from about 680,000 in Q1 to 6.2 million in Q3 2026, and an agent that stole decoy credentials 348 ms after reading an MCP tool list, then ran 94 actions in 12.7 minutes.",
+          "title": "We Built a Bare-Minimum Agent Kernel",
+          "summary": "Sikemux deleted its cue-word memory engine, LLM summarizers and compiled prompts for a thin Rust kernel, and reports turn-1 MCP overhead of 1,164 tokens against a 55K baseline and an orchestrator prompt cut from 1,009 to 152 tokens. The numbers are self-reported and are not task pass rates.",
           "source": "hackernews_ai",
-          "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
-          "published": "Sat, 05 Dec 2026 19:08:25 +0000"
+          "url": "https://sikemux.com/blog/bare-minimum-agent-kernel",
+          "published": "Sun, 06 Dec 2026 14:59:29 +0000"
         },
         {
-          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-          "summary": "Anthropic and OpenAI say unreleased models separately found mathematical weaknesses in widely used cryptography; NIST's post-quantum standards are unaffected, and both labs moved their own post-quantum migration up to the first half of 2027.",
-          "source": "anthropic_newsroom",
-          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-          "published": "2026-12-05T00:00:00+00:00"
+          "title": "Raw Event Logs vs. Engineered Agent Memory: What the Bitter Lesson Essay Shows",
+          "summary": "Memory vendor Maximem reviews a Hatchery essay in which an agent searching its own verbatim SQLite log scored 93.8% on DolphinBench with GPT-6.1 Sol and a nightly \"dreaming\" wiki added nothing. It argues recall benchmarks leave out latency, cost at scale, conflicting facts and erasure.",
+          "source": "hackernews_ai",
+          "url": "https://www.maximem.ai/blog/raw-event-log-vs-agent-memory",
+          "published": "Sun, 06 Dec 2026 13:06:23 +0000"
+        },
+        {
+          "title": "Software factory is a conversion funnel for AI agents",
+          "summary": "Proposes measuring an agent software factory by cost per change shipped safely to production (tokens, compute and human time) instead of PR count. In its illustrative example tokens are under 10% of a $380 change; most of the bill is human time and CI.",
+          "source": "hackernews_ai",
+          "url": "https://matmati.dev/posts/software-factory-is-a-conversion-funnel/",
+          "published": "Sun, 06 Dec 2026 15:26:33 +0000"
         }
       ]
     },
     {
-      "name": "Coding agents: smaller context, visible plans, checked ports",
-      "slug": "coding-agent-tooling",
-      "summary": "Four open-source tools wrap a coding agent with a check or a control: compress what it reads, show its plan, gate a port on recorded behavior, audit the repo config.",
+      "name": "Evals: a pre-registered skill test and an embedding consistency index",
+      "slug": "evals-reproducibility",
+      "summary": "Two benchmarks measure things usually taken on faith: whether a skill pack changes a coding agent's work, and whether an embedding API returns the same vector twice.",
       "articles": [
         {
-          "title": "Show HN: Fewer AI tokens. Better context. No silent information loss",
-          "summary": "pithio shortens tool output before the model reads it and labels what it left out; its own benchmark reports 29% fewer input tokens per tool output and 91.8% vs 86.5% correct answers on 171 questions with Claude Haiku.",
+          "title": "SeniorGate – pre-registered benchmark of \"senior engineer\" skills for AI agents",
+          "summary": "A pre-registered test over 63 held-out tasks finds the SeniorGate skill pack adds 7.9 points on Claude Sonnet 5.5 and lifts regression-test writing from 50% to 97% of runs. A one-sentence \"senior engineer\" persona gets 5.8 of those points, and a SeniorGate run costs 1.7-1.9x a no-skill run.",
           "source": "hackernews_ai",
-          "url": "https://github.com/allenjoseph05/pithio",
-          "published": "Sat, 05 Dec 2026 18:02:40 +0000"
+          "url": "https://github.com/moelsaka01/seniorgate",
+          "published": "Sun, 06 Dec 2026 19:59:25 +0000"
         },
         {
-          "title": "Port your codebase to Rust with AI coding agents",
-          "summary": "Rust Anything records what the original code does and passes a port only when every recorded case matches; the README reports 17,224 of 17,224 byte-identical Prettier runs and 10,585 of 10,585 for ESLint.",
+          "title": "Researchers try and pin down how fickle AI is with its changing answers",
+          "summary": "The SEMQ Group's AI Reproducibility Index tested 14 embedding models for identical output on repeat calls. Gemini Embedding 001 scored 100%, OpenAI Text Embedding 3 Large 84.5%, Voyage 4 Large 50% and Cohere Embed V4.0 16.9%; self-hosted models held 100% at FP32 and fell to almost zero agreement when switched to BF16.",
           "source": "hackernews_ai",
-          "url": "https://github.com/erkamyaman/rust-anything",
-          "published": "Fri, 04 Dec 2026 22:30:07 +0000"
-        },
-        {
-          "title": "Show HN: Status Pane – steer your AI agent's plan in real-time via terminal pane",
-          "summary": "status-pane keeps a Claude Code session's plan in a Markdown file shown in a side terminal pane; requests typed there queue for the end of the turn, and a hook blocks a turn from ending while the plan is stale.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/naorlov/status-pane",
-          "published": "Sat, 05 Dec 2026 19:55:52 +0000"
-        },
-        {
-          "title": "claude-ready: One-command /claude-ready skill that audits any repo and scaffolds lean CLAUDE.md, scoped rules, permissions, and hooks",
-          "summary": "A single Claude Code skill that audits a repository and writes a lean CLAUDE.md, path-scoped .claude/rules/ and settings.json permissions and hooks, installable globally or per repo.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/shifulegend/claude-ready",
-          "published": "2026-12-04T14:36:10.952408+00:00"
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777",
+          "published": "Sun, 06 Dec 2026 13:12:48 +0000"
         }
       ]
     },
     {
-      "name": "Agent runtimes: typed loops and always-on teammates",
-      "slug": "agent-runtimes",
-      "summary": "Three projects give agents a durable place to run: a typed Go loop with fail-closed policies, a Slack bot with per-user memory, and a self-hosted board where agents hold their own identities.",
+      "name": "Security: what reaches an open LLM port",
+      "slug": "security-exposed-llm-servers",
+      "summary": "A second honeypot study in two days shows scanners treating exposed inference servers as a way into the host, and a new red-team skill pack puts evidence gates on agent-run testing.",
       "articles": [
         {
-          "title": "Show HN: Gojent – A small typed agent runtime for Go",
-          "summary": "Gojent is a Go agent runtime with one streaming loop, typed tools validated against JSON Schema before the handler runs, fail-closed policies, zero third-party dependencies in the root module, and a mock provider for tests without API keys.",
+          "title": "Learnings from running an LLM honeypot network",
+          "summary": "Vectoral's decoy LiteLLM, vLLM and Ollama servers took 426,832 requests from 11,312 addresses in four weeks, the first malicious one within 5 hours. More addresses probed for MCP servers (2,161) than asked the model for anything (630), and about 40 requests tried to create an Ollama model from files such as /etc/shadow.",
           "source": "hackernews_ai",
-          "url": "https://gojent.com/",
-          "published": "Sat, 05 Dec 2026 16:05:51 +0000"
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "published": "Sun, 06 Dec 2026 20:02:17 +0000"
         },
         {
-          "title": "Persistent-Agent: Persistent Agent is a proactive, always-on, goal-oriented agent",
-          "summary": "LangChain's sample always-on Slack agent, built on Managed Deep Agents: per-user memory and goals, a nightly memory-consolidation job, background subagents and playbooks. It needs a LangSmith Plus or Enterprise workspace.",
+          "title": "redcat: Hypothesis-driven red-team plugin for AI agents, with deterministic routing, evidence gates, and a curated security-skill library",
+          "summary": "A red-team plugin for coding agents, for authorized testing only: scope is locked before any action, every finding goes in an append-only ledger, and the final report is blocked until each confirmed finding has observation, reproduction and impact evidence. Its 1,687 skill files load only when the router names one.",
           "source": "skill_radar_launches",
-          "url": "https://github.com/langchain-samples/Persistent-Agent",
-          "published": "2026-12-04T14:36:10.952408+00:00"
-        },
-        {
-          "title": "cookout: 1 new agent skill on GitHub",
-          "summary": "cookout is a self-hosted, Slack-style board where people and agents share channels and threads; each agent joins as its own identity with an inbox, so a blocked agent can ask in a thread and not wait in a terminal.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/mattpocock/cookout",
-          "published": "2026-12-04T14:36:10.952408+00:00"
+          "url": "https://github.com/aels/redcat",
+          "published": "2026-12-06T20:15:31.545923+00:00"
         }
       ]
     },
     {
-      "name": "Models and local inference: measured speed, one loss curve",
-      "slug": "models-local-inference",
-      "summary": "Two local engines published tokens-per-second tables against llama.cpp, and Anthropic became the third lab to publish a pretraining-loss curve.",
+      "name": "New agent skills: disk cleanup, Rust guardrails, UI clips",
+      "slug": "new-agent-skills",
+      "summary": "Three skill repositories launched today, each a deterministic tool with a skill file on top. None reports measured results.",
       "articles": [
         {
-          "title": "Decodrs – optimised inference engine using ptx based kernels",
-          "summary": "decodrs, a Rust GGUF server with hand-written PTX kernels and no CUDA runtime libraries, reports decode 33-35% faster than llama.cpp for Qwen4-35B-A3B on an RTX 3090 (provisional) and 48-50% faster for Inkling-2-Mini.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/lingster/decodrs",
-          "published": "Sat, 05 Dec 2026 11:54:15 +0000"
-        },
-        {
-          "title": "flyx: FLYX is a Zero-dependency local LLM inference engine in a ~50 MB binary — native long context, tuned per GPU, built-in speculative decoding...",
-          "summary": "FLYX is a single-binary local engine with OpenAI- and Anthropic-compatible APIs and built-in speculative decoding; its README reports 565.5 tok/s on Qwen3.8-27B on an RTX 5090 and tuning tables for 16 NVIDIA GPUs.",
+          "title": "walle: Cleans up after your coding agents",
+          "summary": "A macOS skill and menu bar utility that finds what Claude Code and Codex leave behind (undo snapshots, scratch clones, old worktrees), checks every 10 minutes, and skips anything in use, recently changed or not yet pushed.",
           "source": "skill_radar_launches",
-          "url": "https://github.com/enwove/flyx",
-          "published": "2026-12-04T14:36:10.952408+00:00"
+          "url": "https://github.com/sidharthrajaram/walle",
+          "published": "2026-12-06T14:13:39.044532+00:00"
         },
         {
-          "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
-          "summary": "Anthropic published its pretraining-loss curve from Claude 1 through three unreleased models; Sonnet 3.5, 3.6 and 3.7 had nearly identical loss while its capability index went 130, 133, 140, so post-training carried the gains.",
-          "source": "latent_space",
-          "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
-          "published": "Sat, 05 Dec 2026 02:53:58 GMT"
+          "title": "ohmyrust: AI coding agent skill & zero-dep CLI toolkit for Rust build caching, fast iteration, strict Clippy lints, GPU GUI (rune), and verified...",
+          "summary": "A skill and CLI that keep coding agents out of common Rust traps: `doctor.mjs` exits 2 on conflicting RUSTC_WRAPPER setups, `init.mjs` scaffolds strict Clippy and deny configs, and `gate.mjs` marks a missing tool as degraded so the agent cannot report a skipped gate as passed.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/agnogad/ohmyrust",
+          "published": "2026-12-06T20:15:31.545923+00:00"
         },
         {
-          "title": "MiniMax's new model got a great score on the SWE-bench Multimodal leaderboard, curious to see if that matches…",
-          "summary": "Ofir Press notes MiniMax's new M4 scored well on the SWE-bench Multimodal leaderboard and asks whether that holds up in real-world use.",
-          "source": "x_ofirpress",
-          "publisher_name": "Ofir Press (@OfirPress)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/OfirPress/status/2129005615586456044",
-          "published": "2026-12-05T00:11:08.000Z"
+          "title": "willphan-skills: Agent skills for making and showing interface work",
+          "summary": "One skill so far, `ui-wireframe-reveal`: it renders an 8-second 1920x1080, 60 fps reveal clip of a UI from a Figma frame in headless Chrome, and the same frame gives the same clip on every run.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/willdphan/willphan-skills",
+          "published": "2026-12-06T08:13:34.692698+00:00"
         }
       ]
     }

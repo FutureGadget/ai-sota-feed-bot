@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-06",
+  "title": "What happened in AI — Dec 6, 2026",
+  "generated_at": "2026-12-06T22:18:00+00:00",
+  "intro": [
+    "No model, API or price changed on a quiet Sunday. The day's best reading measured agent harnesses instead: Sikemux deleted its hand-built memory and orchestration code and reports turn-1 MCP overhead down to 1,164 tokens, and a pre-registered benchmark found that one sentence of persona gets most of what a full skill pack does.",
+    "On security, a second honeypot study in two days found that an open LLM port is scanned as an open port first: more visitors looked for MCP servers than for the model. Every number today is self-reported by its author."
+  ],
+  "highlights": [
+    "Sikemux cut turn-1 MCP overhead to 1,164 tokens and its orchestrator prompt from 1,009 to 152 tokens by deleting scaffolding (self-reported).",
+    "SeniorGate's pre-registered test: +7.9 points on Claude Sonnet 5.5, but a one-sentence persona gets 5.8 of them at lower cost.",
+    "Vectoral's decoy LLM servers took 426,832 requests in four weeks; 2,161 addresses probed for MCP servers, 630 used the model.",
+    "An agent searching its own raw SQLite log scored 93.8% on DolphinBench with GPT-6.1 Sol, per a Hatchery essay.",
+    "Hosted embedding APIs returned identical vectors 16.9% to 100% of the time in The SEMQ Group's reproducibility index."
+  ],
+  "article_count": 10,
+  "categories": [
+    {
+      "name": "Agent runtimes and memory: less scaffolding, more measurement",
+      "slug": "agent-runtimes-memory",
+      "summary": "Three write-ups argue against hand-built cognition around the model: one deletes it and reports the token savings, one tests a raw log as memory, one prices the whole delivery path.",
+      "articles": [
+        {
+          "title": "We Built a Bare-Minimum Agent Kernel",
+          "summary": "Sikemux deleted its cue-word memory engine, LLM summarizers and compiled prompts for a thin Rust kernel, and reports turn-1 MCP overhead of 1,164 tokens against a 55K baseline and an orchestrator prompt cut from 1,009 to 152 tokens. The numbers are self-reported and are not task pass rates.",
+          "source": "hackernews_ai",
+          "url": "https://sikemux.com/blog/bare-minimum-agent-kernel",
+          "published": "Sun, 06 Dec 2026 14:59:29 +0000"
+        },
+        {
+          "title": "Raw Event Logs vs. Engineered Agent Memory: What the Bitter Lesson Essay Shows",
+          "summary": "Memory vendor Maximem reviews a Hatchery essay in which an agent searching its own verbatim SQLite log scored 93.8% on DolphinBench with GPT-6.1 Sol and a nightly \"dreaming\" wiki added nothing. It argues recall benchmarks leave out latency, cost at scale, conflicting facts and erasure.",
+          "source": "hackernews_ai",
+          "url": "https://www.maximem.ai/blog/raw-event-log-vs-agent-memory",
+          "published": "Sun, 06 Dec 2026 13:06:23 +0000"
+        },
+        {
+          "title": "Software factory is a conversion funnel for AI agents",
+          "summary": "Proposes measuring an agent software factory by cost per change shipped safely to production (tokens, compute and human time) instead of PR count. In its illustrative example tokens are under 10% of a $380 change; most of the bill is human time and CI.",
+          "source": "hackernews_ai",
+          "url": "https://matmati.dev/posts/software-factory-is-a-conversion-funnel/",
+          "published": "Sun, 06 Dec 2026 15:26:33 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Evals: a pre-registered skill test and an embedding consistency index",
+      "slug": "evals-reproducibility",
+      "summary": "Two benchmarks measure things usually taken on faith: whether a skill pack changes a coding agent's work, and whether an embedding API returns the same vector twice.",
+      "articles": [
+        {
+          "title": "SeniorGate – pre-registered benchmark of \"senior engineer\" skills for AI agents",
+          "summary": "A pre-registered test over 63 held-out tasks finds the SeniorGate skill pack adds 7.9 points on Claude Sonnet 5.5 and lifts regression-test writing from 50% to 97% of runs. A one-sentence \"senior engineer\" persona gets 5.8 of those points, and a SeniorGate run costs 1.7-1.9x a no-skill run.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/moelsaka01/seniorgate",
+          "published": "Sun, 06 Dec 2026 19:59:25 +0000"
+        },
+        {
+          "title": "Researchers try and pin down how fickle AI is with its changing answers",
+          "summary": "The SEMQ Group's AI Reproducibility Index tested 14 embedding models for identical output on repeat calls. Gemini Embedding 001 scored 100%, OpenAI Text Embedding 3 Large 84.5%, Voyage 4 Large 50% and Cohere Embed V4.0 16.9%; self-hosted models held 100% at FP32 and fell to almost zero agreement when switched to BF16.",
+          "source": "hackernews_ai",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777",
+          "published": "Sun, 06 Dec 2026 13:12:48 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Security: what reaches an open LLM port",
+      "slug": "security-exposed-llm-servers",
+      "summary": "A second honeypot study in two days shows scanners treating exposed inference servers as a way into the host, and a new red-team skill pack puts evidence gates on agent-run testing.",
+      "articles": [
+        {
+          "title": "Learnings from running an LLM honeypot network",
+          "summary": "Vectoral's decoy LiteLLM, vLLM and Ollama servers took 426,832 requests from 11,312 addresses in four weeks, the first malicious one within 5 hours. More addresses probed for MCP servers (2,161) than asked the model for anything (630), and about 40 requests tried to create an Ollama model from files such as /etc/shadow.",
+          "source": "hackernews_ai",
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "published": "Sun, 06 Dec 2026 20:02:17 +0000"
+        },
+        {
+          "title": "redcat: Hypothesis-driven red-team plugin for AI agents, with deterministic routing, evidence gates, and a curated security-skill library",
+          "summary": "A red-team plugin for coding agents, for authorized testing only: scope is locked before any action, every finding goes in an append-only ledger, and the final report is blocked until each confirmed finding has observation, reproduction and impact evidence. Its 1,687 skill files load only when the router names one.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/aels/redcat",
+          "published": "2026-12-06T20:15:31.545923+00:00"
+        }
+      ]
+    },
+    {
+      "name": "New agent skills: disk cleanup, Rust guardrails, UI clips",
+      "slug": "new-agent-skills",
+      "summary": "Three skill repositories launched today, each a deterministic tool with a skill file on top. None reports measured results.",
+      "articles": [
+        {
+          "title": "walle: Cleans up after your coding agents",
+          "summary": "A macOS skill and menu bar utility that finds what Claude Code and Codex leave behind (undo snapshots, scratch clones, old worktrees), checks every 10 minutes, and skips anything in use, recently changed or not yet pushed.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/sidharthrajaram/walle",
+          "published": "2026-12-06T14:13:39.044532+00:00"
+        },
+        {
+          "title": "ohmyrust: AI coding agent skill & zero-dep CLI toolkit for Rust build caching, fast iteration, strict Clippy lints, GPU GUI (rune), and verified...",
+          "summary": "A skill and CLI that keep coding agents out of common Rust traps: `doctor.mjs` exits 2 on conflicting RUSTC_WRAPPER setups, `init.mjs` scaffolds strict Clippy and deny configs, and `gate.mjs` marks a missing tool as degraded so the agent cannot report a skipped gate as passed.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/agnogad/ohmyrust",
+          "published": "2026-12-06T20:15:31.545923+00:00"
+        },
+        {
+          "title": "willphan-skills: Agent skills for making and showing interface work",
+          "summary": "One skill so far, `ui-wireframe-reveal`: it renders an 8-second 1920x1080, 60 fps reveal clip of a UI from a Figma frame in headless Chrome, and the same frame gives the same clip on every run.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/willdphan/willphan-skills",
+          "published": "2026-12-06T08:13:34.692698+00:00"
+        }
+      ]
+    }
+  ]
+}
