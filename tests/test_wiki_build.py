@@ -125,6 +125,20 @@ class WikiBuildTest(unittest.TestCase):
         self.assertIn("<p>A finding.</p>", node["entries"][0]["html"])
         self.assertEqual(node["entry_count"], 2)
 
+    def test_the_summary_is_plain_text_and_the_section_keeps_its_markup(self) -> None:
+        # Every reader of `summary` prints it as text: the /map row, the page
+        # description, the weekly email.
+        marked = OBSTACLE.replace(
+            "Agents must be graded on what they did, not only what they said.",
+            "Agents must be graded on what they\n*did*, with a **cheap** `judge` ([how](https://example.com/how)).",
+        )
+        (self.wiki / "obstacles" / "agent-evaluation.md").write_text(marked, encoding="utf-8")
+        node = self.compile_ok()["nodes"]["agent-evaluation"]
+        self.assertEqual(node["summary"], "Agents must be graded on what they\ndid, with a cheap judge (how).")
+        tldr = next(section["html"] for section in node["sections"] if section["heading"] == "TL;DR")
+        self.assertIn("<em>did</em>", tldr)
+        self.assertIn('<a href="https://example.com/how">how</a>', tldr)
+
     def test_updated_is_newest_of_page_and_entries(self) -> None:
         nodes = self.compile_ok()["nodes"]
         self.assertEqual(nodes["agent-evaluation"]["updated"], "2026-09-28")
