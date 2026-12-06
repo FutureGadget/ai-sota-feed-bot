@@ -2,86 +2,98 @@
 
 Focus: AI Platform Engineering
 
-## 1. this is precisely why IT is ripe to be transformed with agents
-- Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2129286096081375345
-- Score: 2.511 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 1. [AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.
+- Type: news | Source: latent_space
+- URL: https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/
+- Score: 2.803 | Reliability: 1.0
+- Why it matters: 
 
-## 2. The Agent Amendments: Repairing exams for trustworthy evaluation
+## 2. SHARK: A Sequential Head for Agentic Roadmaps over Evolving ToolKits
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.04609v1
-- Score: 2.505 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness, evaluation.
+- URL: http://arxiv.org/abs/2612.05225v1
+- Score: 2.768 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 3. You'd be surprised how often popular AI benchmarks don't use a proper harness, resulting in flawed scores.
-- Type: opinion | Source: x_hamelhusain
-- URL: https://x.com/HamelHusain/status/2128926308830748793
-- Score: 2.4 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
+## 3. more fun clips from my @aiDotEngineer talk on software factories and
+- Type: opinion | Source: x_dexhorthy
+- URL: https://x.com/dexhorthy/status/2129327452774187357
+- Score: 2.337 | Reliability: 1.0
+- Why it matters: 
 
-## 4. centralized software factories are planned economies
-- Type: opinion | Source: x_poteto
-- URL: https://x.com/poteto/status/2129382835240710394
-- Score: 2.392 | Reliability: 1.0
+## 4. Pangram is interesting because you can feel personally like you did nothing wrong, but it will give you bad scores. I…
+- Type: opinion | Source: x_mitsuhiko
+- URL: https://x.com/mitsuhiko/status/2129319479620628951
+- Score: 2.337 | Reliability: 1.0
 - Why it matters: 
 
 ## 5. codex rust-v0.176.0-alpha.25
 - Type: release | Source: openai_codex_releases
 - URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25
-- Score: 2.325 | Reliability: 1.0
+- Score: 2.226 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 6. EVA-Bench Goes Multilingual: What English Scores Don't Tell You
+## 6. Security in GitHub Agentic Workflows | Landon Cox, GitHub Next
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/hM-xZk3Wv0I
+- Score: 2.186 | Reliability: 0.786
+- Why it matters: Matches feed focus: agentic.
+
+## 7. AWS Context Goes Generally Available with Free Shared Graphs for Business Agents
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 2.156 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 8. Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion
 - Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual
-- Score: 1.931 | Reliability: 1.0
+- URL: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models
+- Score: 2.007 | Reliability: 1.0
 - Why it matters: 
 
-## 7. VALAA: Learning When to Trust Annotations in LLM-based Active Learning for Information Extraction
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.05780v1
-- Score: 1.883 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+## 9. Measuring model capabilities for pacing the frontier
+- Type: research | Source: anthropic_research
+- URL: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+- Score: 1.982 | Reliability: 1.0
+- Why it matters: 
 
-## 8. Fine-tuning an open model on our docs agent's traces
+## 10. Fine-tuning an open model on our docs agent's traces
 - Type: news | Source: langchain_blog
 - URL: https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces
-- Score: 1.881 | Reliability: 1.0
+- Score: 1.874 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 9. Toward goal-oriented agent improvement with LangSmith Engine
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
-- Score: 1.802 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 10. Accurate scientific data curation and citation verification with Google Antigravity
+## 11. Accurate scientific data curation and citation verification with Google Antigravity
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
-- Score: 1.677 | Reliability: 1.0
+- Score: 1.671 | Reliability: 1.0
 - Why it matters: 
 
-## 11. claude-code v2.1.336
+## 12. claude-code v2.1.336
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.336
-- Score: 1.675 | Reliability: 1.0
+- Score: 1.67 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval, claude code.
 
-## 12. claude-agent-sdk-python v0.2.190
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190
-- Score: 1.304 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 13. Announcing Conversational Analytics for Bigtable and Firestore
+- Type: news | Source: google_cloud_blog
+- URL: https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud/
+- Score: 1.205 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 13. langgraph-cli==0.4.45
+## 14. langgraph==1.2.25
 - Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45
-- Score: 0.944 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.2.25
+- Score: 1.082 | Reliability: 1.0
+- Why it matters: 
 
-## 14. tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B released on Hugging Face
+## 15. tencent/Tencent-Yuanbao-Reranker-v1.5-2B released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B
-- Score: 0.901 | Reliability: 1.0
+- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B
+- Score: 0.904 | Reliability: 1.0
+- Why it matters: 
+
+## 16. vllm v0.35.0rc0
+- Type: release | Source: vllm_releases
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc0
+- Score: 0.467 | Reliability: 1.0
 - Why it matters:
