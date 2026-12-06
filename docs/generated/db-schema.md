@@ -87,13 +87,17 @@ available to each function.
   (`pipeline/traction.py refresh`, run by `run_full.sh` after the edition
   build): `{version: 1, items}` keyed by normalized card URL
   (`brief_ledger.normalize_url`), each `{github_stars?, hf_upvotes?,
-  checked_at}`. `github_stars` is read for a `github.com/<owner>/<repo>` URL
-  and `hf_upvotes` for an arXiv abstract or PDF URL from the Hugging Face
-  papers API. An entry with no value is a successful read of nothing known
-  (a 404). A URL from today's or yesterday's ledger is read again when its
-  `checked_at` is 3 hours old, at most 120 requests a run; a failed read
-  leaves the entry as it was. Entries checked more than 10 days ago are
-  dropped. Rewritten only when it changes. Not in the R2 allowlist and never
+  arxiv_accepted?, checked_at: {<signal>: <iso>}}`. `github_stars` is read
+  for a `github.com/<owner>/<repo>` URL, `hf_upvotes` for an arXiv abstract
+  or PDF URL from the Hugging Face papers API, and `arxiv_accepted` (1 or 0)
+  for the same URL from the arXiv API's `journal_ref` and `comment`. A signal
+  with a `checked_at` and no value is a successful read of nothing known (a
+  404). A URL from today's or yesterday's ledger is read again when its
+  signal's `checked_at` is 3 hours old (24 for `arxiv_accepted`), at most
+  120 HTTP requests a run; a failed read, or a paper the arXiv answer leaves
+  out, leaves the entry as it was. An entry whose newest read is more than 10
+  days old is dropped. Known publishers (`score.vouch.publishers`) are read
+  from the card's URL and never stored. Rewritten only when it changes. Not in the R2 allowlist and never
   read by an API.
 - `data/processed/summaries.json` — durable cache of the Haiku card summaries
   (`pipeline/summaries.py`): `{version, updated_at, entries}` where `entries` is
@@ -242,7 +246,8 @@ available to each function.
   factor, each only when it is under 1) and `reader_score` (0 to 1). Both are
   stamped once, at admission or on the first later run that finds labels, and
   rescored only when the vouch factor moves (below). A card can also carry
-  `traction`: `{hn_points?, hn_comments?, github_stars?, hf_upvotes?}`,
+  `traction`: `{hn_points?, hn_comments?, github_stars?, hf_upvotes?,
+  arxiv_accepted?}`,
   non-negative integers, absent when nothing is known, set by
   `pipeline/traction.py` on today's and yesterday's file every hourly run.
   When a labelled non-release card's vouch factor changes with it,
@@ -300,7 +305,8 @@ accumulated ranked pool (calendar ranges):
   labelled. `reader_score` orders the Brief. `reader.vouch` is present when
   the vouch factor is under 1.
 - `items[].traction` - the ledger card's outside pickup, passed through
-  unchanged: `hn_points`, `hn_comments`, `github_stars`, `hf_upvotes`. Absent
+  unchanged: `hn_points`, `hn_comments`, `github_stars`, `hf_upvotes`,
+  `arxiv_accepted`. Absent
   when nothing is known.
 - `items[].reader_seat` - Brief only: `changed`, `new`, `proven` or `fill`
   for a seated card, `ranked` for a labelled card after them,
@@ -382,7 +388,7 @@ accumulated ranked pool (calendar ranges):
   card with the vouch factor of the article's `source_role` and `traction`,
   plus the row's `story_key` and, when it had none, the row's `judge_score`.
   An article the stores know carries `traction` as a Brief card does; only a
-  story the Brief held has fetched stars or upvotes.
+  story the Brief held has fetched stars, upvotes or venue acceptance.
   `articles` are ordered by `reader_score`, then newest first, with unlabelled
   articles after the labelled ones, newest first. `must_consider` lists the
   top of that order (`{url, title, source, reader_score, reasons}`: labelled,

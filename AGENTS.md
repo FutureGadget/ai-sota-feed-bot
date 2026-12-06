@@ -26,7 +26,7 @@ pipeline/build_digest.py               -> data/processed/latest.json + data/dige
    (cache data/processed/summaries.json; shared USD ledger; fail-open)
 pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission ledger)
 pipeline/traction.py refresh           -> data/processed/traction.json + each Brief card's `traction`
-   (GitHub stars, Hugging Face upvotes, HN points; rescores a card whose vouch factor moved)
+   (GitHub stars, Hugging Face upvotes, arXiv venue acceptance, HN points; rescores a card whose vouch factor moved)
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
@@ -335,10 +335,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     HN articles as `hn_points`/`hn_comments`, and `traction.py` to any card's
     `traction`. Fail-open step in `run_full.sh`
   - `traction.py` - outside pickup for the Brief's cards: a registry
-    (`SIGNALS`) of fetched numbers, GitHub stars for a repository URL and
-    Hugging Face paper upvotes for an arXiv URL, read into
-    `data/processed/traction.json` at most every 3h per URL and 120 requests
-    a run; `card_traction` joins them with the HN points; `refresh` stamps
+    (`SIGNALS`) of fetched numbers, each with its batch size, refresh interval
+    and request spacing: GitHub stars for a repository URL and Hugging Face
+    paper upvotes for an arXiv URL (one key a request, every 3h), and venue
+    acceptance for an arXiv URL (`arxiv_accepted`, 50 ids a request 3s apart,
+    daily), read into `data/processed/traction.json`, at most 120 HTTP
+    requests a run; `card_traction` joins them with the HN points; `refresh` stamps
     `traction` on today's and yesterday's ledger cards through
     `brief_ledger.set_traction`, which rescores a card whose vouch factor
     moved. Fail-open step in `run_full.sh`, uses `GITHUB_TOKEN` when set
@@ -590,7 +592,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     sentence, the four judge questions (`job`, `distance`, `measured`,
     `actionable`) with label weights, the score terms, the stale-on-arrival
     grace and half-life per job, `score.vouch` (the open-route roles, the
-    `traction` thresholds and the unvouched factor), and `composition`, the
+    known publishers, the `traction` thresholds and the unvouched factor), and `composition`, the
     numbers `lib/reader-order.js` composes the Brief with (size, seats, judge
     floor, seat floor),
     published to the API as `reader_rank.composition` in
@@ -720,7 +722,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `unlabelled` or `release:<tier>`) and `also_covered`, plus `reader` (four
   labels and the rubric version, plus `stale` and `vouch` when under 1) and
   `reader_score` on a card the judge labelled; the score orders the Brief.
-  `traction` (`hn_points`, `hn_comments`, `github_stars`, `hf_upvotes`) is
+  `traction` (`hn_points`, `hn_comments`, `github_stars`, `hf_upvotes`,
+  `arxiv_accepted`) is
   stamped by `pipeline/traction.py` on today's and yesterday's file. `diagnostics` adds
   `source_quota_exempted`, `role_quota_exempted` and `rejected_quota_jobs`. Append-only
   within the day; 3-day retention. The default 24h `/api/feed` window reads it; the
@@ -732,8 +735,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   judge store keyed by identity + rubric + evidence bucket, pruned to 14 days /
   6000 entries), `reader_labels.json` (the judge's answers to the reader
   questions, keyed and pruned the same way; offline, not in R2),
-  `traction.json` (GitHub stars and Hugging Face upvotes by card URL with
-  `checked_at`, 10-day retention; offline, not in R2), `hn_signal.json` (HN
+  `traction.json` (GitHub stars, Hugging Face upvotes and arXiv venue
+  acceptance by card URL with a `checked_at` per signal, 10-day retention;
+  offline, not in R2), `hn_signal.json` (HN
   points by HN id),
   `editorial.json` (roles/caps, quarantine patterns and the `reader_rank`
   composition numbers shared with the APIs), `runs/`, `runs_index.json`.
@@ -938,9 +942,11 @@ the reader order, `lib/reader-order.js`; spec
   ledger still serves across 00:00 UTC (`ledgerCoversWindow`).
 - **A story from an open route counts at half until something outside picks
   it up.** A card whose `source_role` is `community`, `research` or
-  `aggregator` scores at `score.vouch.unvouched` (0.5) until a `traction`
-  number reaches its threshold (10 HN points, 100 GitHub stars, 10 Hugging
-  Face upvotes). The hourly run stamps `traction` (`pipeline/traction.py`,
+  `aggregator` scores at `score.vouch.unvouched` (0.5) until something
+  outside vouches for it: 10 HN points, 100 GitHub stars, 10 Hugging Face
+  upvotes, acceptance at a venue (`arxiv_accepted`), or a URL on a known
+  publisher's own site (`score.vouch.publishers`, the owner's list; read from
+  the URL, never stored). The hourly run stamps `traction` (`pipeline/traction.py`,
   after the edition build) and rescores the card, so a new open-route card is
   admitted at the unvouched score and lifted later. An offline replay
   (`pipeline/brief_replay.py`) has no traction history, so it scores every

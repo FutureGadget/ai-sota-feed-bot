@@ -18,8 +18,9 @@ Sources (RSS/sitemap/arXiv/GitHub releases)
       the card's admission utility and orders the served Brief)
    -> pipeline/brief_ledger.py         (data/brief/<date>.json: the 24h Brief's
                                         admission ledger)
-   -> pipeline/traction.py refresh     (after the edition build: GitHub stars and
-                                        Hugging Face upvotes into
+   -> pipeline/traction.py refresh     (after the edition build: GitHub stars,
+                                        Hugging Face upvotes and arXiv venue
+                                        acceptance into
                                         data/processed/traction.json, joined with
                                         the HN points of pipeline/hn_signal.py into
                                         each card's `traction`; a card from an open

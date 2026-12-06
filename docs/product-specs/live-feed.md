@@ -279,9 +279,18 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   writes. `VOUCH` reads what readers outside it did. It is 1.0 for a story
   from a curated route. A story from a route anyone can submit to (source
   role `community`, `research` or `aggregator`: Hacker News, arXiv, Papers
-  with Code) gets 1.0 once one of its `traction` numbers reaches its
-  threshold (10 Hacker News points, 100 GitHub stars, 10 Hugging Face paper
-  upvotes) and 0.5 until then. It applies to every job. When the factor is
+  with Code) gets 1.0 once something outside it vouches for it, and 0.5
+  until then. There are five ways: 10 Hacker News points, 100 GitHub stars,
+  10 Hugging Face paper upvotes, acceptance at a venue (`arxiv_accepted` is
+  1), or a URL on a known publisher's own site. The first four are `traction`
+  numbers with a threshold each (`score.vouch.signals`). The fifth is
+  standing, not traction: `score.vouch.publishers` is the owner's list of
+  domains, and a URL whose host is one of them or a subdomain of one (on a
+  label boundary: `notscale.com` does not match `scale.com`) is vouched for.
+  It is read from the card's URL, stored nowhere and adds no field. The list
+  names a publisher's own site, never a host anyone can publish on, and
+  `reader_rank.validate_config` refuses github.com, vercel.app, substack.com
+  and the like. It applies to every job. When the factor is
   under 1.0 the card records it as `reader.vouch`. The numbers are
   `score.vouch` in `config/reader_rank.yaml`; `roles: []` or `unvouched: 1`
   turns the rule off. The reasons and the replay are in `reader-order.md`
@@ -290,14 +299,18 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   story, as non-negative integers: `hn_points` and `hn_comments` from
   `data/processed/hn_signal.json` (any card whose URL or HN id matches a read
   story, not only Hacker News cards), `github_stars` for a
-  `github.com/<owner>/<repo>` URL and `hf_upvotes` for an arXiv paper with a
-  Hugging Face page, both from `data/processed/traction.json`. A card with
-  nothing known has no `traction`. `pipeline/traction.py refresh` stamps it
-  on the cards of today's and yesterday's ledgers in every hourly run after
-  the edition build: it reads a URL's stars or upvotes when its last read is
-  3 hours old, at most 120 requests a run, oldest first, and Hacker News
-  re-reads a story hourly on its first day (`pipeline/hn_signal.py`). Each
-  run logs `traction due=.. read=.. failed=.. stored=.. stamped=.. rescored=..`.
+  `github.com/<owner>/<repo>` URL, `hf_upvotes` for an arXiv paper with a
+  Hugging Face page, and `arxiv_accepted` for an arXiv paper (1 when the
+  arXiv API gives it a journal reference or a comment saying a venue
+  accepted or published it, else 0), all from `data/processed/traction.json`.
+  A card with nothing known has no `traction`. `pipeline/traction.py refresh`
+  stamps it on the cards of today's and yesterday's ledgers in every hourly
+  run after the edition build. It reads stars and upvotes one key a request
+  when the last read is 3 hours old, and venue acceptance 50 papers a
+  request, 3 seconds apart, when the last read is 24 hours old. At most 120
+  HTTP requests a run, oldest read first. Hacker News re-reads a story hourly
+  on its first day (`pipeline/hn_signal.py`). Each
+  run logs `traction due=.. read=.. failed=.. requests=.. stored=.. stamped=.. rescored=..`.
 - **Stamped once.** The Brief ledger computes the two fields when it admits a
   card whose pool row has labels. A card admitted before its labels existed
   gets them on a later run, the way a late judgment arrives
@@ -312,7 +325,7 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
 - **Rescored when the vouch factor moves.** The traction step rescores a
   labelled non-release card whose vouch factor changed, from the card's own
   fields only: its labels, `judge_score`, the stored `reader.stale` and its
-  `source_role` and `traction` (`reader_rank.rescore`,
+  `source_role`, `url` and `traction` (`reader_rank.rescore`,
   `brief_ledger.set_traction`). `reader_score`, `utility` and
   `score_at_first_seen` take the new score. Nothing else moves a stamped
   card's score, and a card whose factor did not change keeps its score byte
