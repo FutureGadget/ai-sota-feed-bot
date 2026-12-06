@@ -63,6 +63,12 @@ json.loads(p.read_text(encoding='utf-8'))
 print('latest_json_valid=true')
 PY
 
+# Outside pickup for the Brief's cards (GitHub stars, Hugging Face paper
+# upvotes, and the HN points read above) into data/processed/traction.json and
+# each card's `traction`. A card from an open route whose pickup crossed a
+# threshold is rescored (config/reader_rank.yaml score.vouch). Never blocks the feed.
+python pipeline/traction.py refresh || echo "traction_step_failed=1"
+
 # build_digest.py above already wrote the Haiku card summaries (pipeline/summaries.py,
 # data/processed/summaries.json) into latest.json, the run snapshot and the Brief
 # ledger, so the localized builders below translate the new English text. Keep it after

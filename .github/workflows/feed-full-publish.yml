@@ -95,6 +95,9 @@ jobs:
           # System One). Optional: when unset the build logs
           # judge_skipped reason=not_configured and runs deterministically.
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # pipeline/traction.py reads GitHub stars for the Brief's cards. The
+          # API answers without a token at 60 requests an hour; with it, 1,000.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Server-side operational telemetry (pipeline/telemetry.py). Optional:
           # when the project write key is unset the capture calls no-op cleanly.
           POSTHOG_PROJECT_API_KEY: ${{ secrets.POSTHOG_PROJECT_API_KEY }}

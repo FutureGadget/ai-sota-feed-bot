@@ -497,6 +497,34 @@ def stamp_reader_fields(
     return changed
 
 
+def set_traction(item: dict[str, Any], traction: dict[str, int], reader_cfg: dict[str, Any] | None) -> bool:
+    """Give a card its outside pickup and rescore it when its vouch factor moved. True when the card changed.
+
+    ``traction`` replaces the card's when it is not empty and differs. A
+    labelled non-release card is then rescored from its own fields
+    (``reader_rank.rescore``); when the score moves, ``utility`` and
+    ``score_at_first_seen`` follow it, as in ``stamp_reader_fields``. A release
+    keeps its tier utility, and an unlabelled card is scored when its labels
+    arrive.
+    """
+    changed = False
+    if traction and traction != item.get("traction"):
+        item["traction"] = traction
+        changed = True
+    if reader_cfg is None or deck_select.is_release(item) or not isinstance(item.get("reader"), dict):
+        return changed
+    fields = reader_rank.rescore(item, reader_cfg)
+    if fields is None or (fields["reader"] == item["reader"] and fields["reader_score"] == item["reader_score"]):
+        return changed
+    item.update(
+        fields,
+        utility=fields["reader_score"],
+        score_at_first_seen=fields["reader_score"],
+        utility_basis=READER_BASIS,
+    )
+    return True
+
+
 def _source_role(row: dict[str, Any], editorial_cfg: dict[str, Any]) -> str:
     role = str(row.get("source_role") or "").strip()
     if role:
