@@ -160,6 +160,8 @@ def make_tree(root: Path) -> tuple[Path, Path]:
     _write(data / "community/daily/2026-12-05.json", {"kind": "daily", "edition": "2026-12-05",
                                                       "generated_at": "2026-12-05T22:40:00+00:00",
                                                       "threads": {"en": thread, "ko": ko_thread}})
+    _write(data / "community/index.json", [{"kind": "daily", "edition": "2026-12-05", "period": "2026-12-05",
+                                             "generated_at": "2026-12-05T22:40:00+00:00"}])
 
     # Korean: a current weekly and Playbook, a storyline whose translation is stale,
     # a storyline translation that lacks what is new, a current concept.
@@ -258,6 +260,9 @@ class ShapeTest(FixtureTestCase):
         empty = Path(self._tmp.name) / "empty"
         empty.mkdir()
         self.assertEqual(home_sections.build(DEFAULT, empty, self.web)["sections"], [])
+        _write(self.data / "community/index.json", [])
+        self.assertNotIn("community", [s["id"] for s in self.build()["sections"]], "a post the index leaves out is not published")
+        _write(self.data / "community/index.json", [{"kind": "daily", "edition": "2026-12-05", "period": "2026-12-05"}])
         (self.data / "community/daily/2026-12-05.json").unlink()
         self.assertNotIn("community", [s["id"] for s in self.build()["sections"]])
 

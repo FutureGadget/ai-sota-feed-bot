@@ -437,17 +437,15 @@ def foundations(ctx: Context, cfg: dict) -> Section | None:
 
 def community_thread(ctx: Context, cfg: dict) -> Section | None:
     found = []
-    for kind, spec in community.KINDS.items():
-        folder = ctx.data_dir / "community" / kind
-        for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
-            if not spec["id_re"].match(path.stem):
-                continue
-            post = ctx.read(f"community/{kind}/{path.stem}.json")
-            recap = ctx.read(f"{kind}/{path.stem}.json")
-            # The checks community.py applies before it renders a post's page.
-            if not community.validate(post, recap, kind, path.stem) and when(post.get("generated_at")):
-                found.append((post["generated_at"], f"{kind}:{path.stem}", kind, path.stem, post))
-    found = [f for f in found if community.thread_for(f[4], locales.DEFAULT)]
+    for row in ctx.read("community/index.json") or []:
+        kind, edition = row.get("kind"), row.get("edition")
+        spec = community.KINDS.get(kind)
+        if not spec or not spec["id_re"].match(str(edition)):
+            continue
+        post = ctx.read(f"community/{kind}/{edition}.json")
+        if (isinstance(post, dict) and post.get("kind") == kind and post.get("edition") == edition
+                and community.thread_for(post, locales.DEFAULT) and when(post.get("generated_at"))):
+            found.append((post["generated_at"], f"{kind}:{edition}", kind, edition, post))
     if not found:
         return None
     generated, _, kind, edition, post = newest_first(found, lambda f: when(f[0]), lambda f: f[1])[0]
