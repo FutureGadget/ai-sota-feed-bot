@@ -19,6 +19,11 @@
   "brief_source": "edbc48685d652f6e",
   "written_at": "2026-12-04T22:07:25.217076+00:00"
  },
+ "333b09b109217540": {
+  "brief": "The project runs the real Qwen4-35B-A3B checkpoint on a Ryzen 7 8840HS laptop with 15.6 GB RAM under Windows 11 and mingw, selecting an AVX-512 kernel tier at runtime and falling back to scalar C on weaker hardware. Its planner never fails, choosing 1 thread, context 2048, and scalar kernels on unknown machines and printing the reason for each choice. Prefill costs 96 to 130 ms per prompt token and rises with context depth, while decode at 2022 tokens measured 5.6 tok/s, a gap the author attributes to page-cache state rather than depth. Performance saturates after four threads, which reach the DRAM rate, and the planner defaults to physical cores times 1.5 capped at logical cores, 12 on this machine. Containers built before commit 8fe1122 will not tokenize correctly and must be rebuilt.",
+  "brief_source": "0346b867a96196fe",
+  "written_at": "2026-12-06T19:10:04.330700+00:00"
+ },
  "339456fa0cf2f1a5": {
   "brief": "The study finds that uncertainty quantification methods for detecting LLM hallucinations lose accuracy when applied to watermarked text. Under SynthID and GumbelSoft, the mean AUROC falls by 0.05 to 0.09 for token-probability scorers and by 0.10 to 0.15 for self-consistency scorers. The authors propose echoed-salt generation, which has the model begin each sampled response with a distinct random string that is discarded before scoring. Across four watermarking schemes, five open-weight LLMs and four short-form datasets, this restores self-consistency AUROC to within 0.01 of unwatermarked standard sampling. It also recovers most of the lost AUROC on two commercial LLMs, which matters for engineers relying on API-based confidence scoring.",
   "brief_source": "75630803c74b8ab1",

@@ -150,6 +150,18 @@
   "url": "http://arxiv.org/abs/2612.01503v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "05e2b78ca7f214d9": {
+  "content_excerpt": "The price of cached input varies far more than any other price on the list. We compared eight providers that host the same model in Europe, DeepSeek V4.1 Flash 1017 . This matters because in chats and agents, most tokens can be cached. They send the same context again with every request. In fact, over 90% of this model's input tokens are cached (according to OpenRouter ). Small differences then add up. Two providers charge the same for output and almost the same for input, and still end up 37% apart on the blended price. Most of that gap comes from cached input. List prices only tell half the story. You pay the cached price only when the provider finds your prompt in its cache. Hint: that happens a lot. So cached input can cost you more than the output , even though each cached token is over 10x cheaper. Check the cached token count in your own API responses.",
+  "first_seen": "2026-12-06T19:09:59.095069+00:00",
+  "id": "69e73ef4e10a22e2",
+  "published": "2026-12-06T17:37:01+00:00",
+  "sid": "05e2b78ca7f214d9",
+  "source": "hackernews_ai",
+  "summary_1line": "A comparison of eight European inference providers hosting DeepSeek V4.1 Flash 1017 finds cached input prices differ by 26x, more than any other listed price.",
+  "title": "Cached input prices differ by 26x among 8 EU inference providers",
+  "type": "news",
+  "url": "https://ttft.eu/blog/cached-input-price"
+ },
  "0607f35a33547f45": {
   "first_seen": "2026-12-04T17:07:40.416277+00:00",
   "id": "be133617b6260f23",
@@ -1809,6 +1821,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.27",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "333b09b109217540": {
+  "content_excerpt": "A CPU inference engine for Qwen4-35B-A3B, written from scratch in C11 and hand-written assembly. No BLAS, no ggml, no third-party code — libc and cc . It runs the real checkpoint on a 15.6 GB laptop by streaming the experts it needs, and degrades by measured ISA tier from AVX-512 down to scalar C. Every number below is from Ryzen 7 8840HS (Zen 4, 8C/16T, 16 MB L3), 15.6 GB RAM, Windows 11 / mingw, -O3 , AVX-512 tier selected at runtime, on a quiet machine. Benchers take machine:bench (see AGENTS.md R6); docs/experiments.md records what was tried and rejected, with the number that killed it. Sizes and rates are GiB (2^30), the units qw4 inspect prints, except the drive figure, which is quoted in GB/s as it was measured. Context 128 appears nowhere in this file: it is a cache-resident regression check and lives in docs/experiments.md . Container format is fixed from commit 8fe1122 : the merge table is now a self-delimiting pair record, so a .qw4 built before it will not tokenize correctly. Rebuild containers; do not A/B against an old one. qw4 plan never fails: on an unknown machine it picks 1 thread, ctx 2048, scalar kernels and prints the reason for each choice. It can be pointed at hardware you do not have: Every variant is a conversion of the same checkpoint. Sizes are measured files; decode is ctx 256, 8 threads, --temp 0 , each file warmed on its own. Long prompts are what this engine is for. Measured on the recommended hc-q8 container, ctx 4224, --prefill-batch 64 , 12 t",
+  "first_seen": "2026-12-06T19:09:59.095069+00:00",
+  "id": "11585b872f78a246",
+  "published": "2026-12-06T16:06:17+00:00",
+  "sid": "333b09b109217540",
+  "source": "hackernews_ai",
+  "summary_1line": "Qw4 is a from-scratch CPU inference engine for Qwen4-35B-A3B, written in C11 and hand-written assembly with no BLAS, ggml, or third-party code, and it runs on a 15.6 GB laptop by streaming needed experts.",
+  "title": "Qw4 – CPU inference engine for Qwen4-35B-A3B in C11 and hand-written assembly",
+  "type": "news",
+  "url": "https://github.com/Eric-Lautanen/qw4"
  },
  "336a31ac31350c41": {
   "first_seen": "2026-12-04T03:07:14.627117+00:00",
@@ -7459,6 +7483,24 @@
   "url": "https://github.com/Elecash/skillunit",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "b8e046f8f19eeeee": {
+  "content_excerpt": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year ( https://www.youtube.com/watch?v=T0mZJjl_dsA ), we talked with the alphaXiv team about finding good papers and making it easier to try th... What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year , we talked with the alphaXiv team about finding good papers and making it easier to try the work behind them. For NeurIPS in Sydney this year, we caught up with Rehaan Ahmad, Daniel Kim, and Lino Le Van to ask what they’d actually go back and read from 2026. The team started with readership on alphaXiv, then asked researchers what the numbers had missed. For the conference program, browse alphaXiv’s NeurIPS 2026 paper index . We started with everyone’s picks. Rehaan chose Finetuning with Sampling , a fresh look at how far supervised fine-tuning can go. Lino picked LeJEPA for its approach to learning representations. Daniel picked Recursive Language Models , which lets a model inspect long inputs with code. swyx had the same pick. Vibhu chose MiMo-V2.6 for its multi-teacher distillation and the team’s public look at a large RL run. We went through alphaXiv’s list category by category and talked about what stood out. A few are highlighted below. Daniel’s Recursive Language Models pick lets a model break up a long prompt and spend more compute on the hard parts. Recursive Language Models Rehaan’s Finetuning with Sa",
+  "first_seen": "2026-12-06T19:07:40.026912+00:00",
+  "id": "e63fa061b5a40051",
+  "image_url": "https://i.ytimg.com/vi/w-qJVSKI0zk/maxresdefault.jpg",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-06T05:37:01+00:00",
+  "sid": "b8e046f8f19eeeee",
+  "source": "latent_space",
+  "summary": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year ( https://www.youtube.com/watch?v=T0mZJjl_dsA ), we talked with the alphaXiv team about finding good papers and making it easier to try th...",
+  "summary_1line": "Latent Space previews NeurIPS 2026 in Sydney, where alphaXiv's Rehaan Ahmad, Daniel Kim and Lino Le Van name the papers they would read from 2026 and walk through alphaXiv's top-100 list.",
+  "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+  "type": "news",
+  "url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "b912c76ae7f76185": {
   "first_seen": "2026-12-05T01:06:20.402821+00:00",
   "id": "d5b1722a41dd4c4d",
@@ -7735,6 +7777,22 @@
   "title": "MiniMax M4 matches Kimi K3.1 Pro on the Artificial Analysis Intelligence Index at under half the cost",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUjBTem5yZGtFSDhsYU80RGV5aFFhNGFJdTAxWVBIbmc5UmRJNS1KSzNzS181S0NnRXhhTk5WTV9uNFVjN2F3QTk3eWdldWtqQWpHZ3dtWDllSGFid25YWmlvb2xxeGRmQ0s5WVhMYUxSblFkbllMT1ZXazQ3ckZOR1M2TQ?oc=5"
+ },
+ "bfefd8b8bf28b947": {
+  "first_seen": "2026-12-06T19:07:40.026912+00:00",
+  "id": "2c860f097cab065e",
+  "matched_topics": [
+   "harness"
+  ],
+  "published": "2026-12-06T18:03:13+00:00",
+  "sid": "bfefd8b8bf28b947",
+  "source": "hackernews_ai",
+  "summary": "ive been thinking about llm's struggle to stay consistent and follow nuanced instructions over time due to swiss cheese memory degradation over sequences of steps / prompts... the solution in my mind is harness-driven... which i think is a mainstream thought at this point... though current solutions are still shallow and primitive... we need something more granular, precise, semantic, targeted, efficient, and reliable... i think there are two dimensions to this... semantic alignment and structural / mechanical adherence... for semantic alignment its hard to write deterministic tests to validate conformance post-hoc... semantics seems only somewhat verifiable via ml / ai and even then the lack of 100% yay or nay is problematic at scale or on critical work... meaning the best way to keep the llm on track is injecting semantic rules / guidance via the harness during context assembly... the harness parses files into an ast under the hood to deterministically locate target nodes and run checks, while still feeding the llm the normal raw text file we are used to digesting... say i prompt my harness to modify some function... that target node sits inside nested scopes (project, directory, file, content-node) plus orthogonal scopes like file-kind and node-kind that cut across those altitudes... we can inject rules into the raw text reflecting that scope hierarchy... function naming rules go right next to the target function, file rules near the top of the file, project rules just abo",
+  "summary_1line": "A developer proposes harness-driven methods to reduce LLM semantic drift, injecting scoped rules into context via AST-located nodes and pre-application linting of model output.",
+  "title": "Rambling thoughts on LLM consistency and harness inflexibility",
+  "type": "news",
+  "url": "https://news.ycombinator.com/item?id=50785957",
+  "why_it_matters": "Matches feed focus: harness."
  },
  "c12124686e5f2467": {
   "content_excerpt": "Robotic foundation models require post-training for contact-rich manipulation, ideally in one multi-task policy instead of per-task specialists. Yet simply pooling task data often collapses precision skills and leaves positive transfer unrealized. Analyzing how cross-task gradients interact during post-training reveals two properties. First, transfer flips sign across action-denoising noise levels: tasks that aid coarse motion at high noise can interfere with fine control at low noise. Second, transfer differs across vision, language, and action modules: tasks cooperating in one module can clash in another, while larger modules mask these local clashes in the whole-model gradient. Guided by these findings, we present SuGA (Surgical Gradient Alignment), an online post-training framework with zero inference overhead. On the forward pass, a constrained controller jointly schedules task probabilities and per-task noise distributions without degrading individual tasks. On the backward pass, module-wise gradient gating and task-routed LoRA damp conflicting trunk updates and isolate task-specific adaptations only where modules clash. Across $π_{0.5}$, ABC-DiT, and 5B XR-1, SuGA closes 51%-95% of the simulation specialist gap on conflicting skills and gains up to 12.8 points over joint fine-tuning under visual randomization with zero added parameters. On physical bimanual robots, SuGA raises success from 20.0% to 55.0% on $π_{0.5}$ and from 55.0% to 66.7% on XR-1, where it outperform",
@@ -8417,6 +8475,18 @@
   "title": "The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04869v1"
+ },
+ "d5265ca38dedbbce": {
+  "content_excerpt": "Anthropic is already finding out. Check out the chart below. In May, the company was incorporating about 2,500 changes into its software each day. On September 9, that number hit 30,401. The deluge overwhelmed Git, the system that software developers have relied on for roughly two decades to manage changes to their code. Anthropic ripped out Git from its main software repository and replaced it with a homegrown system called Scion. With Claude's help, a team of just seven people built this and several related tools and completed the switch in five months. Previously, such a project would have taken years and many more engineers. Anthropic anticipates that \"this class of problems will become more commonplace over the next six to 12 months.\"",
+  "first_seen": "2026-12-06T19:09:59.095069+00:00",
+  "id": "47cf742ca5aab217",
+  "published": "2026-12-06T18:26:54+00:00",
+  "sid": "d5265ca38dedbbce",
+  "source": "hackernews_ai",
+  "summary_1line": "Anthropic replaced Git in its main software repository with a homegrown system called Scion after daily code changes rose from about 2,500 in May to 30,401 on September 9.",
+  "title": "Anthropic's AI coding boom pushed it to replace Git",
+  "type": "news",
+  "url": "https://www.businessinsider.com/anthropic-claude-ai-coding-git-scion-2026-12"
  },
  "d55d33eb3a814097": {
   "first_seen": "2026-12-01T22:07:12.691997+00:00",
