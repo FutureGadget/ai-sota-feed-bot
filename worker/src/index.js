@@ -208,6 +208,19 @@ const STATIC_REWRITES = [
 
 const LAB_PATH_RE = /^\/(?:web\/)?lab-artifacts\//;
 const DEFAULT_API_CACHE = 's-maxage=300, stale-while-revalidate=3600';
+// The cache returns a copy with the zone's browser lifetime added to
+// Cache-Control (max-age=14400, measured 2026-12-06), so a browser kept an API
+// reply for four hours. The stored copy carries the policy it was stored with,
+// and a cached reply is sent with that policy.
+const STORED_POLICY_HEADER = 'X-Stored-Cache-Control';
+
+function withStoredPolicy(cached) {
+  const headers = new Headers(cached.headers);
+  const policy = headers.get(STORED_POLICY_HEADER);
+  if (policy) headers.set('Cache-Control', policy);
+  headers.delete(STORED_POLICY_HEADER);
+  return new Response(cached.body, { status: cached.status, headers });
+}
 
 function isApiPath(pathname) {
   return pathname.startsWith('/api/') || pathname === '/s' || pathname === '/rss.xml';
@@ -225,7 +238,7 @@ async function handleApi(request, env, ctx) {
   const cacheable = request.method === 'GET';
   if (cacheable) {
     const cached = await caches.default.match(request);
-    if (cached) return cached;
+    if (cached) return withStoredPolicy(cached);
   }
 
   let response;
@@ -252,7 +265,9 @@ async function handleApi(request, env, ctx) {
 
   // Skip explicitly non-cacheable responses (unfollow pages are no-store).
   if (cacheable && response.ok && !/no-store|private/.test(headers.get('Cache-Control') || '')) {
-    ctx.waitUntil(caches.default.put(request, response.clone()));
+    const stored = new Headers(headers);
+    stored.set(STORED_POLICY_HEADER, headers.get('Cache-Control'));
+    ctx.waitUntil(caches.default.put(request, new Response(response.clone().body, { status: response.status, headers: stored })));
   }
   return response;
 }
