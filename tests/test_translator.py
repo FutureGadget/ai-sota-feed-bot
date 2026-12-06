@@ -343,6 +343,15 @@ class RequestJsonTest(unittest.TestCase):
             self._call(client, max_tokens=300)
         self.assertEqual(len(client.calls), 1)
 
+    def test_an_unreadable_reply_is_quoted_in_the_error(self):
+        # The run's log is the only place the cause can be read afterwards.
+        client = FakeClient(reply("nope"), reply('{"summary": "half " quoted"}' + "x" * 400))
+        with self.assertRaises(tr.TranslationError) as raised:
+            self._call(client)
+        message = str(raised.exception)
+        self.assertIn('{"summary": "half " quoted"}', message, "the last reply, from its start")
+        self.assertLess(len(message), 400, "a long reply is cut")
+
 
 class IsConfiguredTest(unittest.TestCase):
     def _env(self, **env):

@@ -441,6 +441,17 @@ class GitPublicationTests(unittest.TestCase):
         self.assertEqual(self.git(self.remote, "rev-parse", "main").stdout, main)
         self.assertEqual(self.checkpoints(), [])
 
+    def test_a_file_a_worker_is_still_writing_is_left_out_of_the_checkpoint(self):
+        # A page is written to <name>.json.tmp and renamed, while the timer checkpoints.
+        half_written = self.static / (ARTIFACT + ".tmp")
+        half_written.write_text('{"title": "클로', encoding="utf-8")
+
+        commit = persistence.checkpoint(self.static, RUN)
+
+        names = self.git(self.static, "diff", "--name-only", f"{commit}^", commit).stdout.split()
+        self.assertIn(ARTIFACT, names)
+        self.assertNotIn(ARTIFACT + ".tmp", names)
+
     def test_recovery_replays_oldest_first(self):
         # The later run's branch sorts first by name.
         persistence.prepare(self.clone("later"), "actions-100-1", ["ko"])

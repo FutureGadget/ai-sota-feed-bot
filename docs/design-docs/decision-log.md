@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (A translation the page would not show is asked for again)
+
+- **Decision:** The static translator does not record an `html` translation whose tags differ from the English. The English stands in, the field is left out of the artifact's record, and the exporter lists the page again, so the next run asks for that one field. A recorded translation with changed tags, written before this, is treated the same way.
+- **Context / Problem:** The renderer refuses such a translation (`same_markup`) and shows the English paragraph, because a translated `html` field is written into the page as it is. The check ran only at render time. The translator had recorded the field as done, so it was never asked for again and the paragraph stayed English for good. Measured on the committed artifacts: 10 fields on 8 pages (Korean 6, Russian 1, Chinese 3), each with one inline tag pair added or dropped.
+- **Options considered:** Accept an added or dropped `<em>` or `<strong>` (rejected: the check is the page's guard against markup from a model that read untrusted articles, and loosening it is a separate decision). Fail the page (rejected: one paragraph would turn the daily run red and discard the page's other fields).
+- **Impact:** `pipeline/i18n_fields.py` (`shown`, `reusable`, `is_complete`), `scripts/translate.py` (`plan_page`, `_translate_page`; the page log gains `refused=`). A field the model changes every time is asked for once a run, a paragraph each. Three smaller fixes ride along: a checkpoint leaves out a worker's `*.tmp` file (it failed the checkpoint when one existed), `--id` finds a page beyond the first 500 candidates, and the error for an unreadable reply quotes how the reply began.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.

@@ -425,7 +425,8 @@ def request_json(
             return parsed, cost
         if getattr(response, "stop_reason", None) == "max_tokens":
             raise TranslationError(f"{key}: reply hit the {limit}-token output limit")
-    raise TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}")
+    # The reply is public page text; its start is the only clue to why it did not parse.
+    raise TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}; it began {text[:200]!r}")
 
 
 def translate(
