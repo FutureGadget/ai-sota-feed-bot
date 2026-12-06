@@ -225,13 +225,21 @@ class VouchTest(LedgerCase):
         self.write_pool([self.hn(1, reader=READER), row(2, reader=READER)])
         self.record()
         cards = self.cards()
-        unvouched = reader_rank.vouch_factor("community", None, CFG)
+        unvouched = reader_rank.vouch_factor({"source_role": "community"}, CFG)
         self.assertLess(unvouched, 1.0)
         self.assertEqual(cards["1"]["reader"]["vouch"], unvouched)
         self.assertEqual(cards["1"]["reader_score"], reader_rank.card_fields(LABELS, 0.8, CFG, vouch=unvouched)["reader_score"])
         self.assertEqual(cards["1"]["utility"], cards["1"]["reader_score"])
         self.assertNotIn("vouch", cards["2"]["reader"])
         self.assertEqual(cards["2"]["reader_score"], reader_rank.card_fields(LABELS, 0.8, CFG)["reader_score"])
+
+    def test_a_community_card_on_a_known_publishers_site_is_admitted_at_full_score(self):
+        publisher = CFG["score"]["vouch"]["publishers"][0]
+        self.write_pool([self.hn(1, reader=READER, url=f"https://www.{publisher}/news/report")])
+        self.record()
+        card = next(iter(self.cards().values()))
+        self.assertNotIn("vouch", card["reader"])
+        self.assertEqual(card["reader_score"], reader_rank.card_fields(LABELS, 0.8, CFG)["reader_score"])
 
     def test_the_role_comes_from_the_source_when_the_row_has_none(self):
         self.write_pool([{**self.hn(1, reader=READER), "source_role": ""}])

@@ -9,7 +9,7 @@ each judged story (``pipeline/reader_labels.py``) and ``reader_score``
   ``reader_score`` with ``reader_rank.card_fields``, the function the Brief
   ledger scores its cards with, from the same inputs: the labels, the judge
   score, the hours from ``published`` to the pool's first sighting, and the
-  vouch factor from the article's ``source_role`` and ``traction``. The
+  vouch factor from the article's ``source_role``, ``url`` and ``traction``. The
   article takes its ``traction`` from the same stores as a Brief card
   (``traction.card_traction``). Only a story the Brief held has fetched
   GitHub stars or Hugging Face upvotes, so an open-route article the Brief
@@ -91,7 +91,7 @@ def stamp(
         seen = deck_candidates.parse_ts(row.get("first_seen_run"))
         published = deck_candidates.parse_ts(article.get("published") or row.get("published"))
         lag_hours = (seen - published).total_seconds() / 3600 if seen and published else None
-        vouch = reader_rank.vouch_factor(article.get("source_role"), article.get("traction"), reader_cfg)
+        vouch = reader_rank.vouch_factor(article, reader_cfg)
         article.update(reader_rank.card_fields(labels, article.get("judge_score"), reader_cfg, lag_hours, vouch))
         count += 1
     return count

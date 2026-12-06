@@ -92,6 +92,7 @@ def vouch_cfg(**vouch) -> dict:
     cfg = copy.deepcopy(CFG)
     cfg["score"]["vouch"] = {
         "roles": ["community", "research", "aggregator"],
+        "publishers": ["scale.com", "microsoft.github.io"],
         "signals": {"hn_points": 10, "github_stars": 100, "hf_upvotes": 10},
         "unvouched": 0.5,
         **vouch,
@@ -106,28 +107,44 @@ class VouchTest(unittest.TestCase):
     def test_a_story_from_an_open_route_with_no_outside_pickup_counts_at_the_unvouched_factor(self):
         for role in ("community", "research", "aggregator"):
             with self.subTest(role=role):
-                self.assertEqual(reader_rank.vouch_factor(role, None, VOUCH), 0.5)
-                self.assertEqual(reader_rank.vouch_factor(role, {}, VOUCH), 0.5)
-                self.assertEqual(reader_rank.vouch_factor(role, {"hn_comments": 400}, VOUCH), 0.5)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": role, "traction": None}, VOUCH), 0.5)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": role, "traction": {}}, VOUCH), 0.5)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": role, "traction": {"hn_comments": 400}}, VOUCH), 0.5)
 
     def test_any_one_signal_at_its_threshold_vouches_and_one_under_does_not(self):
         for signal, threshold in VOUCH["score"]["vouch"]["signals"].items():
             with self.subTest(signal=signal):
-                self.assertEqual(reader_rank.vouch_factor("community", {signal: threshold}, VOUCH), 1.0)
-                self.assertEqual(reader_rank.vouch_factor("community", {signal: threshold - 1}, VOUCH), 0.5)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": "community", "traction": {signal: threshold}}, VOUCH), 1.0)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": "community", "traction": {signal: threshold - 1}}, VOUCH), 0.5)
         under_all = {"hn_points": 9, "github_stars": 99, "hf_upvotes": 9}
-        self.assertEqual(reader_rank.vouch_factor("research", under_all, VOUCH), 0.5)
-        self.assertEqual(reader_rank.vouch_factor("research", {**under_all, "github_stars": 894}, VOUCH), 1.0)
+        self.assertEqual(reader_rank.vouch_factor({"source_role": "research", "traction": under_all}, VOUCH), 0.5)
+        self.assertEqual(reader_rank.vouch_factor({"source_role": "research", "traction": {**under_all, "github_stars": 894}}, VOUCH), 1.0)
 
     def test_a_story_from_a_curated_route_needs_no_vouch(self):
         for role in ("first_party", "practitioner", "launch", "release", "", None):
             with self.subTest(role=role):
-                self.assertEqual(reader_rank.vouch_factor(role, None, VOUCH), 1.0)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": role, "traction": None}, VOUCH), 1.0)
+
+    def test_a_story_on_a_known_publishers_own_site_is_vouched_without_traction(self):
+        def factor(url: str, cfg: dict = VOUCH) -> float:
+            return reader_rank.vouch_factor({"source_role": "community", "url": url}, cfg)
+
+        self.assertEqual(factor("https://scale.com/research/agents"), 1.0, "the domain itself")
+        self.assertEqual(factor("https://www.scale.com/blog/x"), 1.0, "a www. prefix")
+        self.assertEqual(factor("https://labs.scale.com/x"), 1.0, "a subdomain")
+        self.assertEqual(factor("https://microsoft.github.io/project/"), 1.0, "a publisher's own subdomain of a shared host")
+        self.assertEqual(factor("https://notscale.com/x"), 0.5, "a label boundary, not a suffix")
+        self.assertEqual(factor("https://scale.com.evil.example/x"), 0.5)
+        self.assertEqual(factor("https://someone.github.io/x"), 0.5, "another subdomain of the shared host")
+        self.assertEqual(factor("https://scale.com/x", vouch_cfg(publishers=[])), 0.5, "an empty list vouches for nothing")
+        reader_rank.validate_config(vouch_cfg(publishers=[]))
+        reader_rank.validate_config(vouch_cfg(publishers=["www.scale.com"]))
+        self.assertEqual(factor("https://scale.com/x", vouch_cfg(publishers=["www.scale.com"])), 1.0)
 
     def test_the_rule_is_off_with_no_roles_or_a_factor_of_one(self):
         for cfg in (vouch_cfg(roles=[]), vouch_cfg(unvouched=1)):
             reader_rank.validate_config(cfg)
-            self.assertEqual(reader_rank.vouch_factor("community", None, cfg), 1.0)
+            self.assertEqual(reader_rank.vouch_factor({"source_role": "community", "traction": None}, cfg), 1.0)
 
     def test_the_factor_multiplies_the_score_and_the_card_says_so_only_under_one(self):
         whole = reader_rank.card_fields(LABELS, 0.9, VOUCH)
@@ -150,6 +167,10 @@ class VouchTest(unittest.TestCase):
             vouch_cfg(unvouched=0),
             vouch_cfg(unvouched=1.5),
             vouch_cfg(unvouched=None),
+            vouch_cfg(publishers="scale.com"),
+            vouch_cfg(publishers=["localhost"]),
+            vouch_cfg(publishers=["github.com"]),
+            vouch_cfg(publishers=["www.substack.com"]),
         ):
             with self.subTest(vouch=broken["score"].get("vouch")), self.assertRaises(ValueError):
                 reader_rank.validate_config(broken)
@@ -167,6 +188,10 @@ class RescoreTest(unittest.TestCase):
         self.assertEqual(reader_rank.rescore(lifted, VOUCH), reader_rank.card_fields(LABELS, 0.85, VOUCH))
         dropped = self.card("research", {"hf_upvotes": 3})
         self.assertEqual(reader_rank.rescore(dropped, VOUCH), reader_rank.card_fields(LABELS, 0.85, VOUCH, vouch=0.5))
+
+    def test_the_rescore_reads_the_cards_url_for_a_known_publisher(self):
+        card = {**self.card("community", {"hn_points": 2}, vouch=0.5), "url": "https://scale.com/blog/leaderboard"}
+        self.assertEqual(reader_rank.rescore(card, VOUCH), reader_rank.card_fields(LABELS, 0.85, VOUCH))
 
     def test_a_stale_card_keeps_its_stale_factor_through_a_rescore(self):
         stale = self.card("community", {"hn_points": 40}, vouch=0.5, lag=168 + 84.0)

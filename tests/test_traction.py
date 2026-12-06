@@ -193,7 +193,7 @@ class StampTest(unittest.TestCase):
         self.today, self.yesterday = traction.ledger_days(NOW)
 
     def card(self, n: int, url: str, *, role: str = "community", vouch: float | None = None, **extra) -> dict:
-        factor = reader_rank.vouch_factor(role, None, CFG) if vouch is None else vouch
+        factor = reader_rank.vouch_factor({"source_role": role}, CFG) if vouch is None else vouch
         fields = reader_rank.card_fields(LABELS, 0.8, CFG, vouch=factor)
         return {
             "story_key": f"story:{n}", "url": url, "source": "hackernews_ai", "source_role": role, "type": "news",

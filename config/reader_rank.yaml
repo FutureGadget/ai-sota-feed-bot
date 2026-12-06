@@ -118,7 +118,8 @@ labels:
 #      factor is fixed when the card is scored and does not decay through the
 #      day. A card with no usable `published` time gets 1.
 #   VOUCH  1 for a story from a curated route. A story from a route in
-#      vouch.roles, where anyone can submit, gets 1 once one of its `traction`
+#      vouch.roles, where anyone can submit, gets 1 when its URL is on a
+#      publisher's own site in vouch.publishers or once one of its `traction`
 #      numbers reaches its threshold in vouch.signals, and vouch.unvouched
 #      until then. Every other term reads the story's own text, which its
 #      author writes; this one reads what readers outside it did. The hourly
@@ -152,8 +153,17 @@ score:
   # papers fell to 0.16 to 0.19 and a Show HN repository with 3 points and 8
   # stars to 0.22, under the floor, while the paper with 37 upvotes kept its
   # 0.36 and its seat. `roles: []` or `unvouched: 1` turns the rule off.
+  #
+  # `publishers` is the owner's list of publishers whose own name vouches for
+  # an article that arrives through an open route: the article's host is the
+  # domain or a subdomain of it (notscale.com does not match scale.com). Only
+  # a publisher's own site belongs here, never a host anyone can publish on
+  # (github.com, vercel.app, substack.com; reader_rank.py refuses those).
+  # The AWS MadPot report on aboutamazon.com arrived only through Hacker News,
+  # with 2 points, and would otherwise count at half.
   vouch:
     roles: [community, research, aggregator]
+    publishers: [aboutamazon.com, microsoft.github.io, risemsr.github.io, scale.com, fin.ai]
     signals: {hn_points: 10, github_stars: 100, hf_upvotes: 10}
     unvouched: 0.5
 

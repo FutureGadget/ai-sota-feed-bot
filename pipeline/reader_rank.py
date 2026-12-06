@@ -9,7 +9,8 @@ factor. Every one of those but the vouch factor reads the item's own text,
 which its author controls. The vouch factor reads something outside it: a
 story from an open-submission route (``score.vouch.roles``) counts at
 ``score.vouch.unvouched`` until its ``traction`` (Hacker News points, GitHub
-stars, Hugging Face upvotes) reaches a threshold. The Brief ledger admits a
+stars, Hugging Face upvotes, venue acceptance) reaches a threshold or its URL
+is on a known publisher's own site. The Brief ledger admits a
 card at that score, and the feed API serves the Brief in the order it
 composes from those scores. ``lib/reader-order.js`` owns that
 rule, and a tool that needs the order asks the feed handler. Everything here
@@ -30,6 +31,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -45,6 +47,12 @@ COMPOSITION_KEYS = (
 )
 
 Labels = dict[str, Any]
+# Hosts where anyone can publish. A publisher on one of them is vouched for by
+# its own subdomain (microsoft.github.io), never by the host itself.
+SHARED_HOSTS = frozenset({
+    "github.com", "github.io", "gitlab.com", "huggingface.co", "medium.com", "substack.com", "vercel.app",
+    "netlify.app", "pages.dev", "blogspot.com", "wordpress.com", "dev.to", "arxiv.org", "news.ycombinator.com",
+})
 
 
 def _number(value: Any) -> bool:
@@ -88,11 +96,14 @@ def validate_config(cfg: Any) -> dict[str, Any]:
             raise ValueError(f"reader_rank score.stale.{key} needs positive hours per job")
     vouch = score.get("vouch")
     roles = vouch.get("roles") if isinstance(vouch, dict) else None
+    publishers = vouch.get("publishers") if isinstance(vouch, dict) else None
     signals = vouch.get("signals") if isinstance(vouch, dict) else None
     unvouched = vouch.get("unvouched") if isinstance(vouch, dict) else None
     if (
         not isinstance(roles, list)
         or not all(isinstance(role, str) and role.strip() for role in roles)
+        or not isinstance(publishers, list)
+        or not all(isinstance(domain, str) and "." in domain.strip(". ") for domain in publishers)
         or not isinstance(signals, dict)
         or not signals
         or not all(isinstance(name, str) and _number(value) and value > 0 for name, value in signals.items())
@@ -100,8 +111,12 @@ def validate_config(cfg: Any) -> dict[str, Any]:
         or not 0 < unvouched <= 1
     ):
         raise ValueError(
-            "reader_rank score.vouch needs roles (a list), signals (a positive threshold each) and unvouched in (0, 1]"
+            "reader_rank score.vouch needs roles and publishers (lists), signals (a positive threshold each) "
+            "and unvouched in (0, 1]"
         )
+    shared = sorted(SHARED_HOSTS & {_domain(domain) for domain in publishers})
+    if shared:
+        raise ValueError(f"reader_rank score.vouch.publishers names a shared host anyone can publish on: {', '.join(shared)}")
     composition = cfg.get("composition")
     if not isinstance(composition, dict) or not all(_number(composition.get(key)) for key in COMPOSITION_KEYS):
         raise ValueError(f"reader_rank composition needs a number for each of {', '.join(COMPOSITION_KEYS)}")
@@ -185,17 +200,31 @@ def stale_factor(job: str, lag_hours: float | None, cfg: dict[str, Any]) -> floa
     return max(float(stale["floor"]), 0.5 ** ((lag_hours - float(grace)) / float(half_life)))
 
 
-def vouch_factor(source_role: Any, traction: Any, cfg: dict[str, Any]) -> float:
-    """1.0 unless the story came from an open-submission route and nothing outside it has picked it up.
+def _domain(value: Any) -> str:
+    domain = str(value or "").strip().strip(".").lower()
+    return domain[4:] if domain.startswith("www.") else domain
 
-    A role in ``score.vouch.roles`` needs a vouch: any ``traction`` signal at or
-    above its threshold in ``score.vouch.signals``. Without one the factor is
-    ``score.vouch.unvouched``.
+
+def _known_publisher(url: Any, publishers: list[str]) -> bool:
+    host = (urlsplit(str(url or "").strip()).hostname or "").rstrip(".").lower()
+    return bool(host) and any(host == d or host.endswith("." + d) for d in map(_domain, publishers) if d)
+
+
+def vouch_factor(card: dict[str, Any], cfg: dict[str, Any]) -> float:
+    """1.0 unless the story came from an open-submission route and nothing outside it vouches for it.
+
+    Reads the card's ``source_role``, ``url`` and ``traction``. A role in
+    ``score.vouch.roles`` needs a vouch: a URL on a known publisher's own site
+    (``score.vouch.publishers``, the domain or a subdomain of it), or any
+    ``traction`` signal at or above its threshold in ``score.vouch.signals``.
+    Without one the factor is ``score.vouch.unvouched``.
     """
     vouch = cfg["score"]["vouch"]
-    if str(source_role or "") not in vouch["roles"]:
+    if str(card.get("source_role") or "") not in vouch["roles"]:
         return 1.0
-    traction = traction if isinstance(traction, dict) else {}
+    if _known_publisher(card.get("url"), vouch["publishers"]):
+        return 1.0
+    traction = card.get("traction") if isinstance(card.get("traction"), dict) else {}
     for signal, threshold in vouch["signals"].items():
         value = traction.get(signal)
         if _number(value) and value >= threshold:
@@ -243,7 +272,7 @@ def card_fields(
 
 
 def rescore(card: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any] | None:
-    """A labelled card's ``reader`` and ``reader_score`` under its current ``source_role`` and ``traction``.
+    """A labelled card's ``reader`` and ``reader_score`` under its current ``source_role``, ``url`` and ``traction``.
 
     Reads only the card: its labels, ``judge_score``, the stored ``reader.stale``
     and the rubric it was labelled with. While the vouch factor is the one the
@@ -254,7 +283,7 @@ def rescore(card: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any] | None:
     labels = clean_labels(reader, cfg)
     if labels is None or not _number(card.get("reader_score")):
         return None
-    vouch = vouch_factor(card.get("source_role"), card.get("traction"), cfg)
+    vouch = vouch_factor(card, cfg)
     if round(vouch, DECIMALS) == float(reader.get("vouch", 1.0)):
         return {"reader": reader, "reader_score": card["reader_score"]}
     stale = float(reader.get("stale", 1.0))

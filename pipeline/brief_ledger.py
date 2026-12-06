@@ -338,7 +338,7 @@ def admission_score(
     labels = reader_rank.clean_labels(row.get("reader"), reader_cfg) if reader_cfg else None
     if labels is None:
         return 0.0, UNLABELLED, {}
-    vouch = reader_rank.vouch_factor(role, row.get("traction"), reader_cfg)
+    vouch = reader_rank.vouch_factor({**row, "source_role": role}, reader_cfg)
     fields = _reader_fields(labels, row.get("judge_score"), reader_cfg, seen, row.get("published"), vouch)
     return fields["reader_score"], READER_BASIS, fields
 
@@ -483,7 +483,7 @@ def stamp_reader_fields(
             if labels is None:
                 continue
             seen = _first_sighting(sightings, sid, item.get("url")) or parse_ts(item.get("admitted_at"))
-            vouch = reader_rank.vouch_factor(item.get("source_role"), item.get("traction"), reader_cfg)
+            vouch = reader_rank.vouch_factor(item, reader_cfg)
             item.update(_reader_fields(labels, item.get("judge_score"), reader_cfg, seen, item.get("published"), vouch))
             changed += 1
         elif item.get("utility_basis") == READER_BASIS or not isinstance(item.get("reader_score"), (int, float)):

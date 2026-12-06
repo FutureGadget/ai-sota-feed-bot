@@ -112,7 +112,7 @@ class VouchTest(unittest.TestCase):
         curated = self.stamp("https://a/blog", "practitioner")
         unvouched = self.stamp("https://github.com/me/tool", "community")
         self.assertNotIn("vouch", curated["reader"])
-        self.assertEqual(unvouched["reader"]["vouch"], reader_rank.vouch_factor("community", None, READER_CFG))
+        self.assertEqual(unvouched["reader"]["vouch"], reader_rank.vouch_factor({"source_role": "community"}, READER_CFG))
         self.assertGreaterEqual(curated["reader_score"], 0.35)
         self.assertLess(unvouched["reader_score"], 0.35)
         picks = deck_reader.must_consider(deck_reader.order([unvouched, curated]), "daily", cfg, READER_CFG)
