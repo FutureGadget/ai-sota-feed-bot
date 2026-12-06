@@ -1,0 +1,199 @@
+"""Which fields of a static page are translated, and how to walk them.
+
+One table and one walk shared by the three places that must agree: the exporter
+lists a page's translatable fields, the translator sends them, and the renderer
+puts the translations back on the English source.
+
+A field path names string values in a page's source object: ``summary``,
+``editorial.tldr``, ``sections[].html``, ``open_questions[]``. ``[]`` means
+every element of the list before it.
+"""
+
+from __future__ import annotations
+
+import copy
+import re
+from collections import Counter
+from typing import Any
+
+Address = list[Any]  # dict keys (str) and list indexes (int), from the page root
+Entry = tuple[Address, str]  # where an English string sits, and the string
+
+SURFACE_CONTRACTS = {
+    "daily": {
+        "artifact_path": "data/i18n/<locale>/daily/<YYYY-MM-DD>.json",
+        "translated_fields": [
+            "title",
+            "description",
+            "intro",
+            "highlights",
+            "categories[].name",
+            "categories[].summary",
+            "categories[].articles[].title",
+            "categories[].articles[].summary",
+        ],
+        "preserve_fields": ["url", "source", "published", "slug", "story links"],
+    },
+    "weekly": {
+        "artifact_path": "data/i18n/<locale>/weekly/<YYYY-Www>.json",
+        "translated_fields": [
+            "title",
+            "description",
+            "intro",
+            "highlights",
+            "categories[].name",
+            "categories[].summary",
+            "categories[].articles[].title",
+            "categories[].articles[].summary",
+        ],
+        "preserve_fields": ["url", "source", "published", "slug", "story links"],
+    },
+    "playbook": {
+        "artifact_path": "data/i18n/<locale>/playbook/<YYYY-MM-DD>.json",
+        "translated_fields": [
+            "title",
+            "intro[]",
+            "cards[].title",
+            "cards[].problem",
+            "cards[].apply",
+            "cards[].result",
+            "cards[].evidence.note",
+        ],
+        "preserve_fields": [
+            "date",
+            "generated_at",
+            "card_count",
+            "cards[].id",
+            "cards[].kind",
+            "cards[].area",
+            "cards[].effort",
+            "cards[].source",
+            "cards[].source_url",
+            "cards[].source_sid",
+            "cards[].published",
+            "cards[].evidence.kind",
+        ],
+    },
+    "story": {
+        "artifact_path": "data/i18n/<locale>/story/<sid>.json",
+        "translated_fields": ["title", "description", "summary", "why_it_matters"],
+        "preserve_fields": ["url", "source", "published", "sid"],
+    },
+    "storyline": {
+        "artifact_path": "data/i18n/<locale>/storyline/<slug>.json",
+        "translated_fields": ["title", "description", "editorial", "days[].items[].editor_note"],
+        "preserve_fields": ["slug", "member sids", "source urls", "published dates"],
+    },
+    "topic": {
+        "artifact_path": "data/i18n/<locale>/topic/<slug>.json",
+        "translated_fields": [
+            "title", "description", "summary", "sections[].html",
+            "themes[].title", "themes[].summary", "entries[].title", "entries[].html",
+        ],
+        "preserve_fields": ["slug", "evidence", "related_storylines", "graph links"],
+    },
+    "foundations": {
+        "artifact_path": "data/i18n/<locale>/foundations/<slug>.json",
+        "translated_fields": ["title", "description", "summary", "sections[].html"],
+        "preserve_fields": ["slug", "evidence", "links", "updated"],
+    },
+}
+
+
+def parse_path(path: str) -> list[str]:
+    """``categories[].articles[].title`` as ``['categories', '[]', 'articles', '[]', 'title']``."""
+    segments: list[str] = []
+    for part in path.split("."):
+        if part.endswith("[]"):
+            segments.append(part[:-2])
+            segments.append("[]")
+        else:
+            segments.append(part)
+    return segments
+
+
+def _collect(obj: Any, segments: list[str], address: Address, out: list[Entry]) -> None:
+    if not segments:
+        if isinstance(obj, str) and obj.strip():
+            out.append((list(address), obj))
+        return
+    head, rest = segments[0], segments[1:]
+    if head == "[]":
+        if isinstance(obj, list):
+            for i, item in enumerate(obj):
+                _collect(item, rest, address + [i], out)
+    elif isinstance(obj, dict) and head in obj:
+        _collect(obj[head], rest, address + [head], out)
+
+
+def entries(source: Any, fields: list[str]) -> list[Entry]:
+    """Every non-empty string ``fields`` names in ``source``, with its address, in field order."""
+    found: list[Entry] = []
+    for path in fields:
+        _collect(source, parse_path(path), [], found)
+    return found
+
+
+def value_at(root: Any, address: Address) -> Any:
+    for key in address:
+        if isinstance(key, int) and isinstance(root, list) and key < len(root):
+            root = root[key]
+        elif isinstance(key, str) and isinstance(root, dict) and key in root:
+            root = root[key]
+        else:
+            return None
+    return root
+
+
+def set_at(root: dict[str, Any], address: Address, value: Any) -> None:
+    """Set a value in a nested dict/list structure, creating containers as needed."""
+    current: Any = root
+    for i, key in enumerate(address[:-1]):
+        following = address[i + 1]
+        if isinstance(key, int):
+            while len(current) <= key:
+                current.append({} if isinstance(following, str) else [])
+            current = current[key]
+        else:
+            if key not in current:
+                current[key] = [] if isinstance(following, int) else {}
+            current = current[key]
+    last = address[-1]
+    if isinstance(last, int):
+        while len(current) <= last:
+            current.append(None)
+    current[last] = value
+
+
+_TAG = re.compile(r"<[^>]*>")
+
+
+def same_markup(english: str, translated: str) -> bool:
+    """True when ``translated`` holds exactly the tags of ``english``, in any order.
+
+    A translated ``html`` field is written into the page as it is, and its text
+    comes from a model that read untrusted articles. Word order differs between
+    languages, so inline tags may move; a tag that is new, changed or left
+    open is refused.
+    """
+    if Counter(_TAG.findall(english)) != Counter(_TAG.findall(translated)):
+        return False
+    return "<" not in _TAG.sub("", translated)
+
+
+def overlay(source: dict[str, Any], artifact: dict[str, Any], fields: list[str]) -> dict[str, Any]:
+    """``source`` with each translated field of ``artifact`` in place of its English.
+
+    Only the strings ``fields`` names are taken from the artifact. A field with
+    no translation, or an ``html`` field whose translation changed the markup,
+    stays in English.
+    """
+    localized = copy.deepcopy(source)
+    for address, english in entries(source, fields):
+        translated = value_at(artifact, address)
+        if not isinstance(translated, str) or not translated.strip():
+            continue
+        if address[-1] == "html" and not same_markup(english, translated):
+            continue
+        set_at(localized, address, translated)
+    return localized

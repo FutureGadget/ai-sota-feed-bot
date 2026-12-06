@@ -4068,3 +4068,33 @@ content artifacts stay valid either way.
 - **Rollback:** Publish or delete every `i18n-checkpoint/*` branch first, then
   revert the commit. The artifact design returns with its block on lost
   runners.
+
+## 2026-12-06 - Render localized storyline, topic and foundations pages from their translated fields
+
+- **Decision:** A localized storyline, topic or foundations page is rendered by
+  the English page's renderer from the English source with the artifact's
+  translated fields in place, then localized as before. The table of translated
+  fields and the walk over it move to `pipeline/i18n_fields.py`, shared by the
+  exporter, the translator and the renderer. A translated `html` field is used
+  only when its tags equal the English field's tags.
+- **Context:** `localize_static_html_page` copied the English page and replaced
+  the title and description, from a time when artifacts held summaries only.
+  Artifacts now hold whole translated bodies, and nothing showed them: on 2026-12-06 the Korean topic artifacts held 90,607 Hangul
+  characters and the rendered Korean topic pages 1,057. The catch-up run for
+  three languages was paying for text no page displayed.
+- **Rationale:** An artifact is the English source with translated strings at
+  the same addresses, so the English renderer already knows how to draw it.
+  Overlaying only the fields the contract names, on a copy of the current
+  English source, keeps every link, date and slug English-owned and lets a
+  missing field fall back by itself. `html` fields reach the page unescaped and
+  come from a model that read untrusted articles, so the overlay compares tags
+  before it trusts one; comparing as a multiset lets inline tags follow the
+  target language's word order.
+- **Impact:** `pipeline/i18n_fields.py` (new), `pipeline/render_static_pages.py`
+  (`storyline_page_html`, `topic_page_html`, `foundation_page_html`,
+  `localized_page_html`), `pipeline/export_i18n_candidates.py`,
+  `scripts/translate.py`, `tests/test_i18n_localized_bodies.py`. English pages
+  are byte-identical. Labels written by the page renderers, a storyline's
+  `editorial` narrative and story page bodies stay English; the spec lists them.
+- **Rollback:** Revert the commit. Localized pages return to the English body
+  with a translated title and description on the next render.

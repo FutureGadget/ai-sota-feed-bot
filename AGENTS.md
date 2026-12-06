@@ -275,6 +275,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     for every language from `ui/templates/` and `config/ui/<code>.json` (the
     Playbook only in languages with translated editions)
     (`docs/how-to/add-ui-text.md`); `render_static_pages.py` calls it
+  - `i18n_fields.py` - the one table of translated fields per static page
+    kind (`SURFACE_CONTRACTS`) and the walk over them, shared by
+    `export_i18n_candidates.py`, `scripts/translate.py` and the renderer.
+    `overlay` puts an artifact's translated fields on the English source for
+    localized storyline, topic and foundations pages; `same_markup` refuses a
+    translated `html` field whose tags differ from the English ones
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
   - `community.py` — validates agent-written Community posts against their

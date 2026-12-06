@@ -63,9 +63,11 @@ links.
   `window.UI.locale` also asks `/api/updates` for the page's language and tells
   Web Push which language the reader reads.
 - The static header, navigation, page actions and footer come from
-  `chrome_fragments(lang, section)`. A localized copy of an English page
-  (`localize_static_html_page`) swaps each English fragment for the same
-  fragment in its language, so the two paths cannot drift.
+  `chrome_fragments(lang, section)`. A localized page
+  (`localize_static_html_page`) is rendered in the English layout, from
+  translated fields for storylines, topics and foundations, and swaps each
+  English fragment for the same fragment in its language, so the two paths
+  cannot drift.
 - Product names stay as each dictionary has them: the Korean dictionary keeps
   "Editor's Desk" in English on purpose.
 - `tests/test_static_page_language.py` pins all of this.
