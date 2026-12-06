@@ -87,9 +87,18 @@ _ARXIV_ENTRY_ID = re.compile(r"/abs/(\d{4}\.\d{4,5})(?:v\d+)?$")
 ARXIV_API = "https://export.arxiv.org/api/query?id_list={ids}&max_results={n}"
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV_NS = "{http://arxiv.org/schemas/atom}"
-_ACCEPTED = re.compile(r"\b(?:accepted|published|to appear)\b", re.I)
-# "to be updated when accepted": the word follows a condition, not a decision.
-_CONDITIONAL = re.compile(r"\b(?:when|if|once|until|after|before|unless|not|not yet|pending)\s+(?:\w+\s+){0,3}$", re.I)
+# A venue's decision about the paper. "Published" counts only with the venue
+# it was published in or at, never a link to the code.
+_ACCEPTED = re.compile(
+    r"\b(?:accepted|to appear|presented at|published (?:in|at)(?! (?:https?:|github|hugging ?face|arxiv|zenodo)))\b", re.I
+)
+# "to be updated when accepted", "code is published at": the words follow a
+# condition, or are about the paper's code or data, not the paper.
+_NOT_A_DECISION = re.compile(
+    r"\b(?:when|if|once|until|after|before|unless|not|not yet|pending"
+    r"|code|data|datasets?|benchmarks?|models?|weights|software)\s+(?:\w+\s+){0,3}$",
+    re.I,
+)
 
 Fetch = Callable[[list], "dict[str, int | None]"]
 
@@ -181,7 +190,7 @@ def venue_accepted(comment: Any, journal_ref: Any) -> int:
     if str(journal_ref or "").strip():
         return 1
     text = str(comment or "")
-    return int(any(not _CONDITIONAL.search(text[: m.start()]) for m in _ACCEPTED.finditer(text)))
+    return int(any(not _NOT_A_DECISION.search(text[: m.start()]) for m in _ACCEPTED.finditer(text)))
 
 
 def parse_arxiv_feed(body: bytes, papers: list[str]) -> dict[str, int]:
@@ -309,7 +318,13 @@ def refresh(
 
 def _hn_reads(hn_store: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     entries = {key: entry for key, entry in (hn_store.get("items") or {}).items() if isinstance(entry, dict) and "points" in entry}
-    by_url = {brief_ledger.normalize_url(entry.get("url")): entry for entry in entries.values() if entry.get("url")}
+    # One URL can be submitted several times. Its pickup is its best
+    # submission: a later one with no votes does not take the points back.
+    by_url: dict[str, dict[str, Any]] = {}
+    for entry in entries.values():
+        url = brief_ledger.normalize_url(entry.get("url")) if entry.get("url") else ""
+        if url and (url not in by_url or int(entry["points"]) > int(by_url[url]["points"])):
+            by_url[url] = entry
     return entries, by_url
 
 
