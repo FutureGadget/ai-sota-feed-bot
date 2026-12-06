@@ -462,6 +462,79 @@ class GitPublicationTests(unittest.TestCase):
         self.assertEqual(self.git(self.remote, "rev-parse", "main").stdout, main)
         self.assertEqual(sorted(self.checkpoints()), [RUN, "actions-789-1"])
 
+    def test_recovery_leaves_the_checkpoint_of_a_run_that_is_still_going(self):
+        main = self.git(self.remote, "rev-parse", "main").stdout
+
+        persistence.recover_pending(self.clone("next"), in_progress=lambda run_id: run_id == RUN)
+
+        self.assertEqual(self.git(self.remote, "rev-parse", "main").stdout, main)
+        self.assertEqual(self.checkpoints(), [RUN])
+
+
+class RunInProgressTests(unittest.TestCase):
+    def ask(self, run_id, *, stdout="", stderr="", returncode=0):
+        reply = subprocess.CompletedProcess([], returncode, stdout=stdout, stderr=stderr)
+        with patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo"}), \
+                patch.object(persistence.subprocess, "run", return_value=reply) as call:
+            answer = persistence.run_in_progress(run_id)
+        return answer, call
+
+    def test_a_run_github_reports_as_going_on_this_attempt_is_in_progress(self):
+        answer, call = self.ask("actions-123-2", stdout=json.dumps({"status": "in_progress", "run_attempt": 2}))
+        self.assertTrue(answer)
+        self.assertEqual(call.call_args.args[0], ["gh", "api", "repos/owner/repo/actions/runs/123"])
+
+    def test_a_finished_run_and_an_earlier_attempt_are_not_in_progress(self):
+        self.assertFalse(self.ask(RUN, stdout=json.dumps({"status": "completed", "run_attempt": 1}))[0])
+        self.assertFalse(self.ask(RUN, stdout=json.dumps({"status": "in_progress", "run_attempt": 2}))[0])
+
+    def test_a_run_github_no_longer_knows_is_not_in_progress(self):
+        self.assertFalse(self.ask(RUN, stderr="gh: Not Found (HTTP 404)", returncode=1)[0])
+
+    def test_no_answer_counts_as_in_progress(self):
+        self.assertTrue(self.ask(RUN, stderr="gh: Bad credentials (HTTP 401)", returncode=1)[0])
+        self.assertTrue(self.ask(RUN, stdout="not json")[0])
+
+    def test_a_run_outside_github_actions_is_never_in_progress(self):
+        answer, call = self.ask("local-2026-12-07")
+        self.assertFalse(answer)
+        call.assert_not_called()
+
+
+class WorkflowQueueTests(unittest.TestCase):
+    """Which queue each job waits in: translating must not hold the hourly feed's."""
+
+    def workflow(self, name):
+        import yaml
+
+        return yaml.safe_load((ROOT / ".github/workflows" / name).read_text(encoding="utf-8"))
+
+    def commands(self, job):
+        return "\n".join(str(step.get("run", "")) for step in job["steps"])
+
+    def test_only_the_jobs_that_push_to_main_wait_in_the_feed_queue(self):
+        workflow = self.workflow("i18n-translate.yml")
+        feed_queue = self.workflow("feed-full-publish.yml")["concurrency"]["group"]
+        jobs = workflow["jobs"]
+
+        self.assertNotEqual(workflow["concurrency"]["group"], feed_queue)
+        self.assertNotIn("concurrency", jobs["translate"])
+        self.assertIn("translate.py", self.commands(jobs["translate"]))
+        for name, job in jobs.items():
+            pushes_main = any(word in self.commands(job) for word in ("persist_static_i18n.py recover", "persist_static_i18n.py publish"))
+            with self.subTest(job=name):
+                self.assertEqual(pushes_main, job.get("concurrency", {}).get("group") == feed_queue)
+                if pushes_main:
+                    self.assertFalse(job["concurrency"]["cancel-in-progress"])
+
+    def test_every_recovery_step_can_ask_github_whether_a_run_is_still_going(self):
+        for name in ("i18n-translate.yml", "feed-full-publish.yml"):
+            for job in self.workflow(name)["jobs"].values():
+                for step in job["steps"]:
+                    if "persist_static_i18n.py recover" in str(step.get("run", "")):
+                        with self.subTest(workflow=name, step=step.get("name")):
+                            self.assertIn("GH_TOKEN", step.get("env", {}))
+
 
 if __name__ == "__main__":
     unittest.main()

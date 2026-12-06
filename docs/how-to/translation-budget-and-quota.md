@@ -130,13 +130,21 @@ translate_static_run_done locales=ko,ru,zh-tw candidates=… fields_reused=… f
 
 `i18n-translate.yml` runs daily at 23:30 UTC. It translates every non-English
 language in `config/locales.json` (today `ko`, `ru`, `zh-tw`), one after
-another, under the `feed-pipeline` concurrency group. A manual dispatch can name
-one language with `locale`; blank means all.
+another. A manual dispatch can name one language with `locale`; blank means all.
+
+The run has three jobs. `recover` publishes checkpoints an earlier run left,
+`translate` does the paid work and pushes only to the run's checkpoint branch,
+and `publish` renders the pages and pushes them to `main`. One run goes at a
+time (the `i18n-translate` concurrency group). Only `recover` and `publish`
+wait in the hourly feed's `feed-pipeline` group, for the few minutes each
+takes, so translating no longer delays a feed run. The hourly feed run also
+recovers left checkpoints; recovery asks GitHub whether the run that wrote a
+checkpoint is still going and leaves that one to its run.
 
 | Setting | Scheduled value | Why |
 |---|---|---|
 | `--limit` | 400 pages per language | High enough that the time budget, not the count, bounds a catch-up run. |
-| `--max-minutes` | 30 per language | Starts no new page after 30 minutes, so the run holds the shared `feed-pipeline` group for at most about 1 hour 45 minutes (3 languages, plus the page in progress) on a catch-up day. |
+| `--max-minutes` | 30 per language | Starts no new page after 30 minutes, so the `translate` job takes at most about 1 hour 45 minutes (3 languages, plus the page in progress) on a catch-up day. |
 | `--workers` | `surfaces.static.workers` in `config/translation.json`: 4 | Pages translated at once. One request at a time made the 2026-12-06 run wait 73 of its 94 minutes on the API. Lower it if a run stops with `stopped=api_limit` on a rate limit. |
 | `--days` | 2 | Applies to the dated playbook, and to stories when a run names them. Storylines, foundations and topics are durable pages and ignore it. |
 | surfaces | `surfaces.static.default_surfaces` in `config/translation.json`: playbook, storyline, foundations, topic | Story pages are left out: about 140 new ones a day would be about 85% of the spend. Add `story` to the list, or dispatch with `surface: story`, to translate them. |

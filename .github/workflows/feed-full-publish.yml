@@ -77,10 +77,14 @@ jobs:
 
       # A failed static publish must be reconciled before the feed spends from
       # the shared ledger. Keep English publishing available if recovery fails.
+      # A translation run can be going while this runs: recovery asks GitHub
+      # (GH_TOKEN) and leaves that run's checkpoint to the run.
       - name: Recover pending paid static outputs
         id: recovery
         if: ${{ !inputs.dry_run }}
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: .venv/bin/python scripts/persist_static_i18n.py recover
 
       - name: Run full publish
