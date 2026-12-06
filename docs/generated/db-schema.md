@@ -887,8 +887,12 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
 - `data/skills/latest.json` - the board: `{lanes: {rising, shelf, practitioners},
   capabilities: [...], counts}`. Rising and Shelf are ranked by separate models
   (velocity/family-spread vs adoption/fork-ratio/durability), and a family never
-  appears in both. Capability entries carry `provisional: true` when keyword
-  matching, not the LLM pass, assigned most of the group.
+  appears in both. A row of any lane is the family's whole record (`id`, `lead`,
+  `members`, ...), which is what its `/skills/<id>` page is rendered from; a
+  practitioner row written before 2026-12-07 holds only `family`, `setup` and
+  four numbers, and gets no page and no link. Capability entries carry
+  `provisional: true` when keyword matching, not the LLM pass, assigned most of
+  the group.
 - `data/skills/state.json` - shelf hysteresis memory (`{shelf: {"<id>": {score,
   at}}}`), so an entry leaves only after its score decays past the margin.
 - `data/skills/capability_cache.json` - `{"<content_hash>": {capability, source,
