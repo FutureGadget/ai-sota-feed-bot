@@ -6,13 +6,10 @@ Run by ``.github/workflows/email-digest.yml`` ahead of the send. One pass:
 
 1. Fast-forward the checkout to ``origin/main``.
 2. Ask the recap routine's own rule which recap is due.
-3. A due recap is missing. In order of preference:
-   - adopt the routine's open pull request (``<kind> recap: <id>``) when it
-     touches only recap paths, has no conflict and the required checks passed:
-     mark it ready, rebase-merge it, start a deploy;
-   - once ``fire_after_minutes`` have passed with no such pull request, start
-     the recap routine again through its API trigger (when configured);
-   - otherwise wait and look again.
+3. A due recap is missing. Adopt the routine's open pull request
+   (``<kind> recap: <id>``) when it touches only recap paths, has no conflict
+   and the required checks passed: mark it ready, rebase-merge it, start a
+   deploy. Otherwise wait and look again: the routine may still publish.
 4. Still missing after ``wait_minutes``: email the owner, exit 1. The workflow
    still runs the sender, whose own guards mail the newest recap only when it
    was never sent, then marks the run failed.
@@ -20,8 +17,8 @@ Run by ``.github/workflows/email-digest.yml`` ahead of the send. One pass:
    that contains it, so the links in the email resolve. Exit 0.
 
 ``config/email.yaml`` ``recap_guard`` holds the numbers. The decision logic
-(``missing_recap``, ``assess``, ``next_step``) is pure; GitHub, git, the clock
-and the routine trigger are passed in.
+(``missing_recap``, ``assess``, ``next_step``) is pure; GitHub, git and the
+clock are passed in.
 """
 
 from __future__ import annotations
@@ -52,15 +49,13 @@ from pipeline import locales  # noqa: E402
 KINDS = ("daily", "weekly")
 DEFAULTS = {
     "wait_minutes": 75,
-    "fire_after_minutes": 15,
     "deploy_wait_minutes": 20,
     "poll_seconds": 60,
     "required_checks": ["quality"],
 }
-ATTEMPTS = 3  # merges of one pull request head, and routine starts, per run
+ATTEMPTS = 3  # merges of one pull request head per run
 COMMAND_TIMEOUT_SECONDS = 120
 PASSING_CONCLUSIONS = {"success", "skipped", "neutral"}
-FIRE_BETA = "experimental-cc-routine-2026-04-01"
 
 
 def _load_script(name: str, path: Path):
@@ -116,16 +111,6 @@ def latest_recap(kind: str, root: Path = ROOT) -> Recap | None:
     """The newest recap in the checkout."""
     ids = sorted(p.stem for p in (root / "data" / kind).glob("20*.json"))
     return Recap(kind, ids[-1]) if ids else None
-
-
-def routine_targets(recap: Recap, now: datetime) -> bool:
-    """Whether a routine run started now would write this recap. The daily
-    routine targets the same date the guard reports. The weekly routine targets
-    the ISO week of today, which is the missing week only until Sunday."""
-    if recap.kind == "daily":
-        return True
-    iso = now.date().isocalendar()
-    return recap.id == f"{iso.year}-W{iso.week:02d}"
 
 
 def missing_recap(kind: str, now: datetime, root: Path = ROOT) -> Recap | None:
@@ -200,19 +185,12 @@ def assess(pr: PullRequest, recap: Recap, required_checks: Iterable[str] = DEFAU
 
 @dataclass(frozen=True)
 class Step:
-    action: str  # merge | fire | wait
+    action: str  # merge | wait
     reason: str
     pr: PullRequest | None = None
 
 
-def next_step(
-    assessed: Iterable[tuple[PullRequest, Verdict]],
-    *,
-    elapsed_minutes: float,
-    fire_after_minutes: float,
-    can_fire: bool,
-    fired: bool,
-) -> Step:
+def next_step(assessed: Iterable[tuple[PullRequest, Verdict]]) -> Step:
     """What to do about a missing recap, given its open pull requests."""
     assessed = list(assessed)
     for pr, verdict in assessed:
@@ -222,10 +200,6 @@ def next_step(
         if verdict.action == "wait":
             return Step("wait", f"pr_{pr.number}_{verdict.reason}")
     rejected = ",".join(f"pr_{pr.number}_{verdict.reason}" for pr, verdict in assessed)
-    if can_fire and not fired and elapsed_minutes >= fire_after_minutes:
-        return Step("fire", rejected or "no_pull_request")
-    if fired:
-        return Step("wait", rejected or "routine_fired")
     return Step("wait", rejected or "no_pull_request")
 
 
@@ -331,42 +305,6 @@ def sync_main() -> None:
     _run(["git", "pull", "--ff-only", "--quiet", "origin", "main"])
 
 
-def fire_routine(recap: Recap) -> bool:
-    """Start the recap routine through its API trigger. True when accepted; never raises."""
-    url, token = _fire_credentials(recap.kind)
-    try:
-        r = requests.post(
-            url,
-            headers={
-                "Authorization": f"Bearer {token}",
-                "anthropic-beta": FIRE_BETA,
-                "anthropic-version": "2023-06-01",
-            },
-            json={"text": f"Recap guard: {recap.title} is not on main. Run the routine now."},
-            timeout=30,
-        )
-        status = r.status_code
-    except requests.RequestException as exc:
-        status = type(exc).__name__
-    if not isinstance(status, int) or status >= 400:
-        print(f"recap_guard_fire_failed=true kind={recap.kind} recap={recap.id} status={status}")
-        return False
-    print(f"recap_guard_fired=true kind={recap.kind} recap={recap.id}")
-    return True
-
-
-def _fire_credentials(kind: str) -> tuple[str, str]:
-    suffix = kind.upper()
-    return (
-        os.getenv(f"RECAP_ROUTINE_FIRE_URL_{suffix}", "").strip(),
-        os.getenv(f"RECAP_ROUTINE_FIRE_TOKEN_{suffix}", "").strip(),
-    )
-
-
-def can_fire(kind: str) -> bool:
-    return all(_fire_credentials(kind))
-
-
 def alert_owner(recap: Recap, reason: str, waited_minutes: float) -> bool:
     """Email the owner that a digest was held. Never raises."""
     api_key = os.getenv("EMAIL_API_KEY", "").strip()
@@ -423,15 +361,11 @@ def ensure(
     sync: Callable[[], None] = sync_main,
     missing: Callable[[str, datetime], Recap | None] = missing_recap,
     latest: Callable[[str], Recap | None] = latest_recap,
-    fire: Callable[[Recap], bool] = fire_routine,
-    fire_ready: Callable[[str], bool] = can_fire,
     alert: Callable[[Recap, str, float], bool] = alert_owner,
     now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
     sleep: Callable[[float], None] = time.sleep,
 ) -> int:
     started = now()
-    fired = False
-    fire_failures = 0
     merged = False
     merge_failures: dict[str, int] = {}
     recap: Recap | None = None
@@ -455,13 +389,7 @@ def ensure(
                 )
                 for pr in hub.open_recap_prs(recap)
             ]
-            step = next_step(
-                assessed,
-                elapsed_minutes=elapsed,
-                fire_after_minutes=float(cfg["fire_after_minutes"]),
-                can_fire=fire_ready(kind) and routine_targets(recap, now()) and fire_failures < ATTEMPTS,
-                fired=fired,
-            )
+            step = next_step(assessed)
         except Exception as exc:
             # git or GitHub did not answer as expected: look again, do not give up.
             step = Step("wait", "github_unreachable")
@@ -476,16 +404,13 @@ def ensure(
             except Exception as exc:
                 merge_failures[step.pr.head_sha] = merge_failures.get(step.pr.head_sha, 0) + 1
                 print(f"recap_guard_merge_failed=true pr={step.pr.number} error={_describe(exc)}")
-        if step.action == "fire" and recap is not None:
-            fired = fire(recap)
-            fire_failures += 0 if fired else 1
         if elapsed >= float(cfg["wait_minutes"]):
             print(f"recap_guard_failed=true kind={kind} recap={recap_id} reason={step.reason} waited_min={elapsed:.0f}")
             alert(recap or Recap(kind, "unknown"), step.reason, elapsed)
             return 1
         sleep(float(cfg["poll_seconds"]))
 
-    recovered = "pr" if merged else "routine" if fired else "none"
+    recovered = "pr" if merged else "none"
     if merged:
         _start_deploy(hub)
     live = _wait_for_deploy(hub, latest(kind), float(cfg["deploy_wait_minutes"]), float(cfg["poll_seconds"]), now, sleep)

@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-06 (The recap guard does not start the routine)
+
+- **Decision:** Remove the routine API trigger from `publish/recap_guard.py`. A missing recap is recovered by merging the routine's recap pull request or by waiting for the routine to publish; the guard no longer starts a routine run.
+- **Context / Problem:** The entry below added an optional start of the recap routine through its API trigger, which needed the owner to create a trigger and store a URL and a token per routine. The owner's decision the same day: "Remove the routine api integration. It's okay. I think routine agent can handle the fix".
+- **Rationale:** The owner's call. The routine now pushes to `main` first, confirms the result on the remote, and publishes up to three due dates in one run, so a backlog clears on its next run.
+- **Impact:** `publish/recap_guard.py` (no `fire_routine`, `can_fire`, `routine_targets`; `next_step` takes only the assessed pull requests), `config/email.yaml` (no `fire_after_minutes`), `.github/workflows/email-digest.yml` (no `RECAP_ROUTINE_FIRE_*`), the runbook. A routine that never ran is not recovered by the email run: after 75 minutes the owner is emailed and the sender mails only a recap that was never sent.
+- **Rollback:** Revert this commit.
+
 ## 2026-12-06 (The digest waits for its recap, recovers it, and never sends an edition twice)
 
 - **Decision:** Four changes. (1) `publish/recap_guard.py` runs in `email-digest.yml` before the send. When the recap that is due is not on `main` it merges the routine's open recap pull request (same repository, exact title, only recap paths, no conflict, every check passed), or after 15 minutes with no such pull request starts the routine through its API trigger when one is configured. After 75 minutes it emails the owner and the run ends failed; the sender still runs, and its own guards mail the newest recap only when that recap was never sent. With the recap on `main` the send waits up to 20 minutes for a successful deploy that holds it. (2) Before each edition the sender reads the Resend broadcast list; an edition whose broadcast already left draft is skipped and its digest cursor is written (not the storyline cursor: what the lost run mailed is not known). (3) The workflow checks out the branch tip when the job starts, and the cursor step aborts a conflicted rebase instead of looping in it. (4) A daily recap is due from 21:00 UTC of the day it covers (`daily_common.is_target_due`), replacing "the target date has arrived in KST", and the daily routine publishes up to three due dates in one run.
