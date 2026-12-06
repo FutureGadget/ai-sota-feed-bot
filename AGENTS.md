@@ -56,7 +56,7 @@ snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 | `judge-benchmark.yml` | manual `workflow_dispatch` only | `pipeline/quality_benchmark.py run --provider openrouter` on a labeled set (default the X-post opinion set) with the `OPENROUTER_API_KEY` secret; report in the run summary and an artifact; commits nothing |
 | `setwise-eval.yml` | manual `workflow_dispatch` only, from `main` | `scripts/setwise_eval.py` on the owner-graded stories with the workload-identity Anthropic credentials; per-day and pooled AUC in the run summary and the report as an artifact; commits nothing |
 | `skills-refresh.yml` | cron-job.org external ticker every 6h (01:50/07:50/13:50/19:50 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`) and launch detection (`data/skills/launches.json`, read by the feed's `skill_radar_launches` source). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
-| `i18n-translate.yml` | GitHub `schedule:` daily 23:30 UTC; `workflow_dispatch` (`locale` blank = all) | `scripts/translate.py` for every non-English language in `config/locales.json`, one after another under the `feed-pipeline` group: at most 400 pages and 30 minutes per language, a 2-day window for stories, only changed fields sent. Paid work goes through `scripts/persist_static_i18n.py` (recover, prepare, checkpoint, publish): every finished page is pushed to the branch `i18n-checkpoint/<run id>`, so a runner that dies loses only the page in progress and the next run publishes the rest. Then a deploy. Red when any page failed |
+| `i18n-translate.yml` | GitHub `schedule:` daily 23:30 UTC; `workflow_dispatch` (`locale` blank = all) | `scripts/translate.py` for every non-English language in `config/locales.json`, one after another under the `feed-pipeline` group: at most 400 pages and 30 minutes per language, a 2-day window for stories, only changed fields sent. Paid work goes through `scripts/persist_static_i18n.py` (recover, prepare, checkpoint, publish): several pages are translated at once (`surfaces.static.workers` in `config/translation.json`), and finished pages are pushed to the branch `i18n-checkpoint/<run id>` every 20 seconds, so a runner that dies loses at most that much work and the next run publishes the rest. Then a deploy. Red when any page failed |
 | `push-notify.yml` | `workflow_run` after "Deploy to Cloudflare" succeeds; `workflow_dispatch` (dry run by default) | `pipeline/push_notify.py` - Web Push for the installed app: front-page, Watchlist, followed-storyline and recap events, folded to one push per reader per run, quiet hours and a daily cap. Reads subscriptions and keeps its cursor in R2 `push/` (no git commits). No-ops without `VAPID_PRIVATE_KEY` |
 
 `feed-full-publish.yml`, `email-digest.yml` and `skills-refresh.yml` have **no GitHub `schedule:`
@@ -630,8 +630,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `docs/how-to/feed-replay.md`),
   `persist_static_i18n.py` (paid static-output checkpoint/recovery and offline
   publication; a run's checkpoint is a commit on the branch
-  `i18n-checkpoint/<run id>`, pushed after every page and deleted once
-  published; delta-merges the spend ledger with idempotent receipts in
+  `i18n-checkpoint/<run id>`, pushed every 20 seconds as pages finish and
+  deleted once published; delta-merges the spend ledger with idempotent receipts in
   `data/i18n/static_runs.json`; see `docs/how-to/translation-budget-and-quota.md`),
   `git_commit_runtime.sh` (data-only commits),
   `git_commit_code.sh` (code/docs commits), `deck_replay.py` (deck selector

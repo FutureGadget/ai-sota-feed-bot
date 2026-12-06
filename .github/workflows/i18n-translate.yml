@@ -109,10 +109,11 @@ jobs:
             "${args[@]}"
 
       # Languages run one after another; one that fails does not stop the next,
-      # and the step still fails when any page failed. Every page is pushed to
-      # the checkpoint branch as soon as it is written, so a runner that dies
-      # here loses the page in progress and nothing else. The scheduled values
-      # are explained in docs/how-to/translation-budget-and-quota.md.
+      # and the step still fails when any page failed. Several pages are
+      # translated at once (surfaces.static.workers in config/translation.json).
+      # Finished pages are pushed to the checkpoint branch every 20 seconds, so
+      # a runner that dies here loses that much work at most. The scheduled
+      # values are explained in docs/how-to/translation-budget-and-quota.md.
       - name: Translate static pages
         env:
           INPUT_LOCALE: ${{ inputs.locale }}
