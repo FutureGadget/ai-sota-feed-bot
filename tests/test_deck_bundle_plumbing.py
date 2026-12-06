@@ -13,7 +13,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -118,11 +118,12 @@ class BundleCase:
         key = str(100 + len(self.hn_store["items"]))
         self.hn_store["items"][key] = {"url": url, "points": points, "comments": 0}
 
-    def write_previous_bundle(self, generated_at=None):
+    def write_previous_bundle(self, generated_at=None, runs_through=None):
         generated_at = generated_at or self.s["prev_generated"]
-        (self.recaps / "input" / f"{self.s['prev_id']}.json").write_text(
-            json.dumps({"generated_at": generated_at, "articles": []})
-        )
+        bundle = {"generated_at": generated_at, "articles": []}
+        if runs_through:
+            bundle["runs_through"] = runs_through
+        (self.recaps / "input" / f"{self.s['prev_id']}.json").write_text(json.dumps(bundle))
 
     def write_prior_recap(self, urls):
         if self.kind == "daily":
@@ -258,6 +259,35 @@ class LateArrivalMixin:
         self.assertNotIn("https://example.com/late-but-recapped", urls)
         self.assertNotIn("https://example.com/seen-before-prev", urls)
         self.assertNotIn("https://example.com/too-old", urls)
+
+    def test_a_run_still_in_flight_when_the_previous_bundle_was_built_counts_as_late(self):
+        # The hourly run stamps run_at when it starts and reaches the checkout
+        # minutes later, so the previous bundle never read this run.
+        s = self.s
+        built = datetime.fromisoformat(s["prev_generated"])
+        in_flight = (built - timedelta(minutes=8)).isoformat()
+        last_read = (built - timedelta(minutes=68)).isoformat()
+        self.write_previous_bundle(runs_through=last_read)
+        self.add_run(last_read, [item("openai_blog", "read-by-prev", s["pub_before_prev"], role="first_party")])
+        self.add_run(
+            in_flight,
+            [
+                item("anthropic_newsroom", "in-flight", s["pub_before_prev"], role="first_party"),
+                item("openai_blog", "read-by-prev", s["pub_before_prev"], role="first_party"),
+            ],
+        )
+        self.add_run(s["run_in_window"], [item("openai_blog", "in-window", s["pub_in_window"], role="first_party")])
+
+        bundle = self.run_builder()
+
+        self.assertEqual(self.urls(bundle), {"https://example.com/in-flight", "https://example.com/in-window"})
+        self.assertEqual(bundle["late_arrival_cutoff"], last_read)
+
+    def test_the_bundle_records_the_newest_run_it_read(self):
+        self.scenario()
+        self.add_run(self.s["run_late_in_window"], [])
+        bundle = self.run_builder()
+        self.assertEqual(bundle["runs_through"], self.s["run_late_in_window"])
 
     def test_without_a_previous_bundle_the_window_is_unchanged(self):
         self.scenario()

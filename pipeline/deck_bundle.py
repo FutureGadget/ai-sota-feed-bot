@@ -253,8 +253,14 @@ def apply_hn_floor(
     return kept, len(articles) - len(kept)
 
 
-def previous_bundle_generated_at(input_dir: Path, bundle_id: str) -> datetime | None:
-    """``generated_at`` of the latest bundle of this desk before ``bundle_id``.
+def previous_bundle_cutoff(input_dir: Path, bundle_id: str) -> datetime | None:
+    """The newest run the latest bundle of this desk before ``bundle_id`` read.
+
+    A feed run stamps ``run_at`` when it starts and reaches the checkout
+    minutes later, so a bundle's build time is later than the runs it read. A
+    story first carried by a run in between was in neither bundle when the
+    cutoff was the build time. A bundle written before ``runs_through``
+    existed falls back to its ``generated_at``.
 
     ``input_dir`` is ``data/daily/input`` or ``data/weekly/input``; ids sort
     chronologically (``2026-12-01``, ``2026-W48``). None when there is none.
@@ -271,10 +277,20 @@ def previous_bundle_generated_at(input_dir: Path, bundle_id: str) -> datetime | 
             data = json.loads((Path(input_dir) / f"{stem}.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        generated = deck_candidates.parse_ts(data.get("generated_at")) if isinstance(data, dict) else None
-        if generated is not None:
-            return generated
+        if not isinstance(data, dict):
+            continue
+        cutoff = deck_candidates.parse_ts(data.get("runs_through")) or deck_candidates.parse_ts(data.get("generated_at"))
+        if cutoff is not None:
+            return cutoff
     return None
+
+
+def runs_through(index: Any, end: datetime, parse_ts: Callable[[Any], datetime | None]) -> datetime | None:
+    """``run_at`` of the newest run snapshot a bundle ending at ``end`` reads, or None."""
+    if not isinstance(index, list):
+        return None
+    read = [run_at for run_at in (parse_ts(row.get("run_at")) for row in index if isinstance(row, dict)) if run_at and run_at <= end]
+    return max(read, default=None)
 
 
 def collect_window_articles(
@@ -297,10 +313,10 @@ def collect_window_articles(
 
     An article belongs when a run inside the window carried it and (unless
     ``require_published_in_window`` is off) it was published inside the window.
-    With ``late_after`` (the previous bundle's build time) an article also
+    With ``late_after`` (``previous_bundle_cutoff``) an article also
     belongs when no run saw it until after ``late_after`` and it was published
-    at most ``LATE_LOOKBACK_DAYS`` before ``start``: the previous bundle was
-    built before it existed in any run, and the window excludes it by date.
+    at most ``LATE_LOOKBACK_DAYS`` before ``start``: the previous bundle read
+    no run that carried it, and the window excludes it by date.
     Those carry ``late_arrival: True``. Newest published first.
     """
     if not isinstance(index, list):

@@ -378,8 +378,10 @@ accumulated ranked pool (calendar ranges):
   articles preserve optional `publisher_name` and `publisher_domain` fields so
   renderers can credit the syndicated outlet instead of the aggregator feed.
   Input bundles carry `late_arrivals` (articles flagged `late_arrival: true`:
-  published up to 3 days before the window and first seen in a feed run after
-  the previous bundle's `generated_at`, echoed as `late_arrival_cutoff`) and
+  published up to 3 days before the window and first seen in a feed run the
+  previous bundle did not read, which is a run after its `runs_through`,
+  echoed as `late_arrival_cutoff`), `runs_through` (`run_at` of the newest run
+  snapshot the bundle read; a bundle without it is cut at `generated_at`) and
   `deck_filters` (`types_dropped`, `hn_annotated`, and `hn_floor` with
   `min_points`, `min_age_hours`, `dropped`). The `news` type admits by source
   role (`deck_quality.deck_admits`), so first-party posts typed `research` or

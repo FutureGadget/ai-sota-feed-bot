@@ -33,10 +33,11 @@ from daily_common import (
     judge_category_hint,
     next_target_date,
     prepare_articles,
-    previous_bundle_generated_at,
+    previous_bundle_cutoff,
     recap_article_urls,
     rank_by_reader,
     record_skipped_date,
+    runs_through,
     write_json,
 )
 
@@ -128,9 +129,9 @@ def main() -> None:
     # #2: don't re-surface articles a prior day's recap already covered.
     exclude_urls = set() if args.no_prior_dedup else recap_article_urls(exclude_date=day)
 
-    # Items first seen after the previous bundle was built, published up to
+    # Items first seen in a run the previous bundle did not read, published up to
     # three days before this window, still belong to a recap.
-    late_after = previous_bundle_generated_at(day)
+    late_after = previous_bundle_cutoff(day)
     articles = collect_day_articles(
         start_dt,
         end_dt,
@@ -139,6 +140,7 @@ def main() -> None:
         include_dropped=args.include_dropped,
         late_after=late_after,
     )
+    read_through = runs_through(end_dt)
     now = datetime.now(timezone.utc)
     articles, deck_filters = prepare_articles(articles, include_types, now)
     articles, pool_diag = add_pool_articles(
@@ -165,6 +167,7 @@ def main() -> None:
         "reader_order": reader_diag,
         "late_arrivals": sum(1 for a in articles if a.get("late_arrival")),
         "late_arrival_cutoff": late_after.isoformat() if late_after else None,
+        "runs_through": read_through.isoformat() if read_through else None,
         "category_hint": category_hint,
         "judge_category_hint": judge_category_hint(articles),
         "quality": deck_quality_summary(articles),
