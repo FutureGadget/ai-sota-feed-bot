@@ -53,9 +53,13 @@ class ReaderOrderPageTest(unittest.TestCase):
         self.assertIn("u.searchParams.set('label', 'brief')", html)
         self.assertIn("u.searchParams.set('window', 'arrival')", html)
         self.assertIn('id="roTop"', html)
-        self.assertIn("Just missed the twelve", html)
+        self.assertIn("Just missed the Brief", html)
         for held in ("account:", "new_limit:", "judge:"):
             self.assertIn(held, html)
+        self.assertNotIn("paper_limit", html)
+        self.assertIn("it.reader_seat === 'ranked'", html, "the page ends the Brief where the home page does")
+        for signal in ("hn_points", "github_stars", "hf_upvotes"):
+            self.assertIn(f"'{signal}'", html)
 
     def test_nothing_of_the_comparison_remains(self) -> None:
         html = PAGE.read_text(encoding="utf-8")

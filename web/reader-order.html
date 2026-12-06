@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>How the Brief is ordered | LLM Digest</title>
-  <meta name="description" content="The twelve stories of today's Brief and the label that placed each one.">
+  <meta name="description" content="Today's Brief, up to twelve stories, and the label that placed each one.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -55,7 +55,7 @@
     </div>
     <div class="site-page-heading">
       <h1>How the Brief is ordered</h1>
-      <p class="muted">The Brief is ranked for one reader: an engineer who uses AI agent tools every day, or builds them. These are the twelve stories on the home page now, with the labels that placed each one.</p>
+      <p class="muted">The Brief is ranked for one reader: an engineer who uses AI agent tools every day, or builds them. These are the stories that open the home page now, at most twelve, with the labels that placed each one.</p>
     </div>
     <nav class="site-nav-fallback" aria-label="Site navigation">
       <a href="/" data-site-destination="/">Live feed</a>
@@ -74,20 +74,22 @@
     <li>Up to three Changed stories take a place first, then up to four New stories about agent work. Proven stories fill the rest.</li>
     <li>A fifth New story gets in only when it clearly beats the Proven story it would replace.</li>
     <li>One X account holds one place. A story the quality gate scored under 0.6 holds none.</li>
-    <li>The twelve are shown by score. The lead is never a paper or a video.</li>
-    <li>Every other story follows by score. A story without labels comes after those, newest first. While a place in the twelve is free, the newest of them takes it.</li>
+    <li>A story from a site anyone can post to (Hacker News, arXiv, Papers with Code) counts at half until readers outside it pick it up: 10 points on Hacker News, 100 GitHub stars or 10 upvotes on Hugging Face.</li>
+    <li>A story scoring under 0.25 holds no place, so on a thin day the Brief ends before twelve.</li>
+    <li>The Brief is shown by score. The lead is never a paper or a video.</li>
+    <li>Every other story follows by score. A story without labels comes after those, newest first. While a place is free, the newest of them takes it.</li>
   </ul>
   <p class="ro-legend"><span><span class="ro-job">Changed</span> a model, API or tool you can use changed</span> <span><span class="ro-job">Proven</span> someone ran it and reports what happened</span> <span><span class="ro-job">New</span> not yet proven by use</span></p>
 
   <section aria-labelledby="roTopHead">
-    <h2 class="ro-h" id="roTopHead">The twelve</h2>
-    <p class="muted ro-sub" id="roTopSub">The first twelve stories of the last 24 hours.</p>
+    <h2 class="ro-h" id="roTopHead">The Brief</h2>
+    <p class="muted ro-sub" id="roTopSub">The stories that hold a place, from the last 24 hours.</p>
     <ol class="ro-list" id="roTop"></ol>
   </section>
   <section id="roMissedWrap" aria-labelledby="roMissedHead" hidden>
-    <h2 class="ro-h" id="roMissedHead">Just missed the twelve</h2>
+    <h2 class="ro-h" id="roMissedHead">Just missed the Brief</h2>
     <p class="muted ro-sub">The next five by score, and what kept a story out when a rule did.</p>
-    <ol class="ro-list" id="roMissed" start="13"></ol>
+    <ol class="ro-list" id="roMissed"></ol>
   </section>
 
   <footer><a href="/">Back to the live feed</a></footer>
@@ -122,6 +124,12 @@
     };
     var JOB_WORDS = { changed: 'Changed', proven: 'Proven', new: 'New', noise: 'Noise' };
     var MEASURED_AT = 0.7;
+    var TRACTION_WORDS = [
+      ['hn_points', 'point on Hacker News', 'points on Hacker News'],
+      ['github_stars', 'GitHub star', 'GitHub stars'],
+      ['hf_upvotes', 'upvote on Hugging Face', 'upvotes on Hugging Face'],
+    ];
+    var FRACTION_WORDS = { 0.25: 'a quarter', 0.5: 'half', 0.75: 'three quarters' };
 
     function esc(v) {
       return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -143,6 +151,23 @@
       else if (r.distance === 'adjacent') parts.push('<span class="ro-q">infrastructure</span>');
       return parts.join('');
     }
+    function tractionHtml(it) {
+      var t = it.traction || {};
+      var parts = TRACTION_WORDS.filter(function (w) { return typeof t[w[0]] === 'number'; }).map(function (w) {
+        var n = t[w[0]];
+        return '<span class="ro-q">' + esc(n.toLocaleString('en-US') + ' ' + (n === 1 ? w[1] : w[2])) + '</span>';
+      });
+      var vouch = it.reader && Number(it.reader.vouch);
+      if (vouch > 0 && vouch < 1) {
+        parts.push('<span class="ro-q ro-held">' + esc('counted at ' + (FRACTION_WORDS[vouch] || Math.round(vouch * 100) + '%') + ': no outside pickup yet') + '</span>');
+      }
+      return parts.join('');
+    }
+    // Where the Brief ends on the home page: its first story with no place, twelve at most.
+    function places(items) {
+      var end = items.findIndex(function (it) { return it.reader_seat === 'ranked' || it.beyond_cap; });
+      return Math.min(end < 0 ? items.length : end, SIZE);
+    }
     function ago(iso) {
       var mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
       if (mins < 60) return mins + ' min ago';
@@ -155,8 +180,9 @@
       return '<li class="ro-row"><span class="ro-num">' + n + '</span><div>'
         + '<a class="ro-title" href="' + esc(safeUrl(it.url)) + '" target="_blank" rel="noopener">' + esc(it.title || 'Untitled') + '</a>'
         + '<div class="ro-reason">' + reasonHtml(it.reader)
+        + (typeof it.reader_score === 'number' ? '<span class="ro-q">score ' + esc(it.reader_score.toFixed(3)) + '</span>' : '')
         + (HELD_WORDS[it.reader_held] ? '<span class="ro-q ro-held">' + esc(HELD_WORDS[it.reader_held]) + '</span>' : '') + '</div>'
-        + '<div class="ro-meta"><span>' + esc(name) + '</span></div></div></li>';
+        + '<div class="ro-meta"><span>' + esc(name) + '</span>' + tractionHtml(it) + '</div></div></li>';
     }
 
     function render(data, names) {
@@ -165,6 +191,8 @@
       var labelled = Number(data.reader_labelled || 0);
       var runAt = (data.runs && data.runs[0] && data.runs[0].run_at) || (data.ledger && data.ledger.updated_at) || '';
       var seated = items.filter(function (it) { return COMPOSED[it.reader_seat]; }).length;
+      var brief = places(items);
+      var filled = items.slice(0, brief).filter(function (it) { return it.reader_seat === 'unlabelled'; }).length;
 
       var runTime = runAt ? new Date(runAt) : null;
       document.getElementById('roStatus').innerHTML = [
@@ -180,17 +208,22 @@
       } else if (!labelled) {
         notice.textContent = 'No story in this window is labelled yet, so the Brief is every story, newest first.';
         notice.hidden = false;
-      } else if (seated < SIZE) {
+      } else if (brief < SIZE) {
+        notice.textContent = 'Only ' + brief + (brief === 1 ? ' story holds' : ' stories hold') + ' a place now, so the Brief ends there. The rest follow on the home page, folded.';
+        notice.hidden = false;
+      } else if (filled) {
         notice.textContent = 'Labelled stories hold ' + seated + ' of the ' + SIZE + ' places so far. The newest stories without labels take the rest.';
         notice.hidden = false;
       }
 
-      document.getElementById('roTop').innerHTML = items.slice(0, SIZE).map(function (it, i) {
+      document.getElementById('roTop').innerHTML = items.slice(0, brief).map(function (it, i) {
         return rowHtml(it, i + 1, names);
       }).join('');
-      var missed = seated >= SIZE ? items.slice(SIZE, SIZE + MISSED).filter(function (it) { return it.reader_seat === 'ranked'; }) : [];
-      document.getElementById('roMissed').innerHTML = missed.map(function (it, i) {
-        return rowHtml(it, SIZE + i + 1, names);
+      var missed = items.slice(brief, brief + MISSED).filter(function (it) { return it.reader_seat === 'ranked'; });
+      var missedList = document.getElementById('roMissed');
+      missedList.start = brief + 1;
+      missedList.innerHTML = missed.map(function (it, i) {
+        return rowHtml(it, brief + i + 1, names);
       }).join('');
       document.getElementById('roMissedWrap').hidden = !missed.length;
     }
