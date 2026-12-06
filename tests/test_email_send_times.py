@@ -20,6 +20,11 @@ import publish.publish_email as email  # noqa: E402
 DAILY_ID = "2026-11-18"
 WEEKLY_ID = "2026-W46"
 ENV = {"EMAIL_API_KEY": "k", "EMAIL_SEGMENT_ID": "seg-en", "EMAIL_TOPIC_ID_DAILY_KO": "t-daily-ko", "EMAIL_TOPIC_ID_WEEKLY_KO": "t-weekly-ko", "EMAIL_SEGMENT_ID_EN_US": "seg-us"}
+# Broadcast names as main() builds them.
+SEP = "\u2014"
+DAILY_NAME = f"Daily brief {SEP} {DAILY_ID}"
+WEEKLY_NAME = f"Weekly recap {SEP} {WEEKLY_ID}"
+SENT_NAME = f"Daily brief {SEP} 2026-12-04"
 THREAD = {"slug": "s", "label": "S", "last_updated": "2026-11-18T10:00:00+00:00", "member_sids": ["a", "b"],
           "latest_title": "T", "item_count": 2, "day_count": 2, "whats_new": "W"}
 
@@ -28,7 +33,7 @@ def _recap(kind: str, ident: str) -> dict:
     return json.loads((ROOT / "data" / kind / f"{ident}.json").read_text(encoding="utf-8"))
 
 
-def run(argv, state, env=ENV, kind="daily"):
+def run(argv, state, env=ENV, kind="daily", provider_sent=frozenset()):
     """Run main() against fixed recaps, not whatever recap is newest in data/."""
     sent = []
 
@@ -41,6 +46,7 @@ def run(argv, state, env=ENV, kind="daily"):
          mock.patch.object(email, "storyline_deltas", return_value=[THREAD]), \
          mock.patch.object(email, "send_broadcast", side_effect=fake_send), \
          mock.patch.object(email, "ensure_reader_id_property", return_value=False), \
+         mock.patch.object(email, "sent_broadcast_names", return_value=set(provider_sent)), \
          mock.patch.object(email, "load_state", return_value=state), \
          mock.patch.object(email, "_latest_daily", return_value=_recap("daily", DAILY_ID)), \
          mock.patch.object(email, "_latest_weekly", return_value=_recap("weekly", WEEKLY_ID)), \
@@ -113,10 +119,62 @@ class SendTimeTest(unittest.TestCase):
             _, plain = email.render_daily(cfg, recap, [], "en", "kst")
         self.assertNotIn("time=us", plain)
 
+    def test_an_edition_the_provider_already_sent_is_not_sent_twice(self):
+        # 2026-12-04: the daily email went out and its cursor commit failed.
+        # The next run still had the old cursor and mailed the same recap again.
+        state = {"daily": {"last_sent_date": "2026-11-17"}}
+        code, sent, out = run([], state, provider_sent={DAILY_NAME})
+        self.assertEqual(code, 0)
+        self.assertEqual([(locale, slot) for locale, slot, _ in sent], [("ko", "kst")])
+        self.assertIn("locale=en slot=kst reason=already_sent_provider cursor_recovered=true", out)
+        self.assertEqual(state["daily"], {"last_sent_date": DAILY_ID})
+        self.assertEqual(state["storylines"]["seen_sids"], ["a", "b"])
+
+    def test_the_recovered_cursor_stops_the_next_run_without_the_provider(self):
+        state = {"daily": {"last_sent_date": "2026-11-17"}}
+        run(["--locale", "en"], state, provider_sent={DAILY_NAME})
+        code, sent, out = run(["--locale", "en"], state)
+        self.assertEqual((code, sent), (0, []))
+        self.assertIn("reason=already_sent_recap", out)
+
+    def test_force_sends_whatever_the_provider_holds(self):
+        code, sent, _ = run(["--locale", "en", "--force"], {}, provider_sent={DAILY_NAME})
+        self.assertEqual((code, [(locale, slot) for locale, slot, _ in sent]), (0, [("en", "kst")]))
+
+    def test_weekly_edition_the_provider_already_sent(self):
+        state: dict = {}
+        code, sent, out = run(["--locale", "en"], state, kind="weekly", provider_sent={WEEKLY_NAME})
+        self.assertEqual((code, sent), (0, []))
+        self.assertEqual(state["weekly"]["last_sent_week"], WEEKLY_ID)
+
     def test_state_keys(self):
         self.assertEqual(email.edition_state_key("daily", "en", "kst"), "daily")
         self.assertEqual(email.edition_state_key("daily", "ko", "kst"), "daily_ko")
         self.assertEqual(email.edition_state_key("weekly", "en", "us"), "weekly_en_us")
+
+
+class SentBroadcastNamesTest(unittest.TestCase):
+    def test_reads_every_broadcast_that_left_draft(self):
+        listed = mock.Mock(status_code=200)
+        listed.json.return_value = {
+            "object": "list",
+            "data": [
+                {"id": "1", "name": SENT_NAME, "status": "sent"},
+                {"id": "2", "name": f"{SENT_NAME} [ko]", "status": "queued"},
+                {"id": "3", "name": f"Daily brief {SEP} 2026-12-05", "status": "draft"},
+                {"id": "4", "name": None, "status": "sent"},
+            ],
+        }
+        with mock.patch.object(email.requests, "get", return_value=listed) as get:
+            names = email.sent_broadcast_names("k")
+        self.assertEqual(names, {SENT_NAME, f"{SENT_NAME} [ko]"})
+        self.assertEqual(get.call_args.args[0], "https://api.resend.com/broadcasts")
+
+    def test_a_provider_error_reads_as_nothing_sent(self):
+        with mock.patch.object(email.requests, "get", side_effect=RuntimeError("offline")), \
+             redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(email.sent_broadcast_names("k"), set())
+        self.assertIn("email_provider_check_failed=true", out.getvalue())
 
 
 if __name__ == "__main__":

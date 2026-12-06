@@ -40,6 +40,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write  # the recap guard merges the routine's recap pull request
+  actions: write  # and starts deploy-cloudflare.yml after that merge
 
 concurrency:
   group: email-digest
@@ -48,10 +50,16 @@ concurrency:
 jobs:
   email-digest:
     runs-on: ubuntu-latest
+    # The recap guard waits up to 75 minutes (config/email.yaml recap_guard).
+    timeout-minutes: 110
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
+          # The branch tip when this job starts, not the commit the dispatch
+          # named: a run queued behind another email run must read the cursor
+          # that run just pushed.
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Python 3.12
@@ -63,6 +71,34 @@ jobs:
         run: |
           python -m venv .venv
           .venv/bin/pip install -r requirements.txt
+
+      # Detect a recap that is due and not on main, and recover it (merge the
+      # routine's recap pull request, or start the routine again) before the
+      # send. A recap that stays missing fails the job here: nothing is sent.
+      - name: Make sure the recap is published
+        if: ${{ github.event.inputs.test_send != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          # Optional API trigger of each recap routine (claude.ai/code/routines).
+          # Unset = the guard cannot start the routine and only waits.
+          RECAP_ROUTINE_FIRE_URL_DAILY: ${{ vars.RECAP_ROUTINE_FIRE_URL_DAILY }}
+          RECAP_ROUTINE_FIRE_TOKEN_DAILY: ${{ secrets.RECAP_ROUTINE_FIRE_TOKEN_DAILY }}
+          RECAP_ROUTINE_FIRE_URL_WEEKLY: ${{ vars.RECAP_ROUTINE_FIRE_URL_WEEKLY }}
+          RECAP_ROUTINE_FIRE_TOKEN_WEEKLY: ${{ secrets.RECAP_ROUTINE_FIRE_TOKEN_WEEKLY }}
+          # The owner alert when the digest is held.
+          EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_TEST_TO: ${{ secrets.EMAIL_TEST_TO }}
+          INPUT_KIND: ${{ github.event.inputs.kind }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            # A dry run only reports the missing recap; it recovers nothing.
+            .venv/bin/python publish/recap_guard.py --kind "${INPUT_KIND:-daily}" --check || true
+          else
+            .venv/bin/python publish/recap_guard.py --kind "${INPUT_KIND:-daily}"
+          fi
 
       - name: Send digest
         env:
@@ -148,10 +184,19 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): advance email digest cursor $(date -u +%F)"
-          # main is busy with hourly bot commits — rebase + retry on push.
-          for i in 1 2 3 4; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+          # main is busy with hourly bot commits: rebase and retry the push.
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              # Only another change to the cursor file can conflict. Leave the
+              # rebase so the next run starts clean; that run reads what the
+              # provider already sent and recovers the digest cursor.
+              git rebase --abort
+              echo "cursor_commit_failed=true reason=rebase_conflict" >&2
+              exit 1
+            fi
+            git push origin HEAD:main && exit 0
             sleep $((2 ** i))
           done
-          echo "cursor push failed after retries" >&2
+          echo "cursor_commit_failed=true reason=push_retries_exhausted" >&2
           exit 1

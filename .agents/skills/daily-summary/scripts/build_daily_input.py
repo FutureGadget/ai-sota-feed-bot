@@ -25,13 +25,13 @@ from daily_common import (
     DAILY_INPUT_DIR,
     collect_day_articles,
     date_id,
+    due_at,
     deck_category_hint,
     deck_quality_summary,
     fmt_day,
     is_target_due,
     judge_category_hint,
     next_target_date,
-    now_kst_date,
     prepare_articles,
     previous_bundle_generated_at,
     recap_article_urls,
@@ -103,16 +103,15 @@ def main() -> None:
         end_d = date.fromisoformat(args.date)
     else:
         end_d = next_target_date(today)
-        today_kst = now_kst_date()
-        if not is_target_due(end_d, today_kst):
+        if not is_target_due(end_d, datetime.now(timezone.utc)):
             print(
                 json.dumps(
                     {
                         "due": False,
                         "target_date": date_id(end_d),
                         "today_utc": date_id(today),
-                        "today_kst": date_id(today_kst),
-                        "reason": "target date has not arrived yet in KST",
+                        "due_at": due_at(end_d).isoformat(),
+                        "reason": "the target UTC day is not due yet",
                     },
                     ensure_ascii=False,
                     indent=2,

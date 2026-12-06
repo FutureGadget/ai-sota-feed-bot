@@ -59,13 +59,58 @@ Greppable run signals from `publish/publish_email.py`:
 
 ## Cadence
 
-- Daily brief: `0 23 * * *` (lands 08:00 KST next morning), after the 06:00 KST
-  daily recap routine.
+- Daily brief: `0 23 * * *` (lands 08:00 KST next morning), after the daily
+  recap routine (due from 21:00 UTC, 06:00 KST).
 - Weekly recap: `0 23 * * 5` (Fri 23:00 UTC → Sat 08:00 KST), after the Sat
   06:00 KST weekly recap routine — selected via the `kind=weekly` dispatch input.
 
 Both read whatever the hourly pipeline already committed; they never run on the
 hourly schedule.
+
+## Recap publish guard
+
+Before each send, `publish/recap_guard.py` checks that the recap the digest
+should carry is on `main`. The daily recap for a UTC day is due from 21:00 UTC
+of that day; the weekly recap from Friday 21:00 UTC. When a due recap is
+missing, the run recovers it before it sends anything:
+
+| The guard finds | It does |
+|---|---|
+| An open pull request titled `daily recap: <date>` (or `weekly recap: <week>`) from this repository, touching only recap paths, no conflict, every check passed | Marks it ready, rebase-merges it, starts `deploy-cloudflare.yml`, then sends |
+| That pull request with checks still running | Waits and looks again every 60 seconds |
+| No usable pull request for 15 minutes | Starts the recap routine through its API trigger, once, if the trigger is configured |
+| Still no recap after 75 minutes | Fails the job, sends nothing, and emails `EMAIL_TEST_TO` a "Digest held" notice |
+
+The three numbers are `recap_guard` in `config/email.yaml`. A dry run only
+reports the missing recap; a test send skips the guard.
+
+Run signals: `recap_guard_ok=true recovered=none|pr|routine`,
+`recap_guard_step=merge|fire|wait reason=...`, `recap_guard_failed=true`.
+
+**Let the guard start the routine (one-time setup, optional).** Without this
+the guard can merge a stuck pull request and wait, but cannot start a routine
+that never ran.
+
+1. Open claude.ai/code/routines, edit the daily recap routine, add an **API**
+   trigger and generate its token.
+2. In the repository settings, save the Fire URL as the Actions variable
+   `RECAP_ROUTINE_FIRE_URL_DAILY` and the token as the Actions secret
+   `RECAP_ROUTINE_FIRE_TOKEN_DAILY`.
+3. Do the same for the weekly recap routine with the `_WEEKLY` names.
+
+**When a "Digest held" email arrives.** Publish the recap (run the routine, or
+merge its pull request), then run the `AI Feed Email Digest` workflow with the
+same `kind`. `python publish/recap_guard.py --kind daily --check` prints the
+missing recap and changes nothing.
+
+## A send is never repeated
+
+The cursor in `data/email/state.json` is the first guard. The second is the
+provider: before sending an edition, the run lists the Resend broadcasts, and
+an edition whose broadcast name (the digest kind, the recap id and the edition
+tag) already left draft is not sent again. Its cursor is written instead
+(`email_skipped=true reason=already_sent_provider cursor_recovered=true`).
+`--force` skips both guards.
 
 ## Troubleshooting
 

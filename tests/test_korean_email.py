@@ -126,6 +126,7 @@ class KoreanEmailTest(unittest.TestCase):
              mock.patch.object(email, "build_daily", return_value=built), \
              mock.patch.object(email, "send_broadcast", side_effect=fake_send), \
              mock.patch.object(email, "ensure_reader_id_property", return_value=False), \
+             mock.patch.object(email, "sent_broadcast_names", return_value=set()), \
              mock.patch.object(email, "load_state", return_value=state), \
              mock.patch.object(email, "save_state"), \
              mock.patch.object(sys, "argv", ["publish_email.py", "--kind", "daily"]), \
@@ -144,6 +145,7 @@ class KoreanEmailTest(unittest.TestCase):
              mock.patch.object(email, "build_daily", return_value=built), \
              mock.patch.object(email, "send_broadcast", return_value=True), \
              mock.patch.object(email, "ensure_reader_id_property", return_value=False), \
+             mock.patch.object(email, "sent_broadcast_names", return_value=set()), \
              mock.patch.object(email, "load_state", return_value=state), \
              mock.patch.object(email, "save_state"), \
              mock.patch.object(sys, "argv", ["publish_email.py", "--kind", "daily"]), \
@@ -163,6 +165,7 @@ class KoreanEmailTest(unittest.TestCase):
              mock.patch.object(email, "build_daily", return_value=built), \
              mock.patch.object(email, "send_broadcast", side_effect=ko_fails), \
              mock.patch.object(email, "ensure_reader_id_property", return_value=False), \
+             mock.patch.object(email, "sent_broadcast_names", return_value=set()), \
              mock.patch.object(email, "load_state", return_value=state), \
              mock.patch.object(email, "save_state"), \
              mock.patch.object(sys, "argv", ["publish_email.py", "--kind", "daily"]), \
@@ -190,6 +193,7 @@ class KoreanEmailTest(unittest.TestCase):
              mock.patch.object(email.recap_i18n, "load_localized", return_value=None), \
              mock.patch.object(email, "send_broadcast", side_effect=fake_send), \
              mock.patch.object(email, "ensure_reader_id_property", return_value=False), \
+             mock.patch.object(email, "sent_broadcast_names", return_value=set()), \
              mock.patch.object(email, "load_state", return_value=state), \
              mock.patch.object(email, "save_state"), \
              mock.patch.object(sys, "argv", ["publish_email.py", "--kind", "weekly"]), \

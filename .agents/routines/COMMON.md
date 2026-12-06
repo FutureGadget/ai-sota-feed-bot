@@ -52,41 +52,48 @@ Publish directly to `main`, allowing for hourly bot commits:
    fetch → rebase → push, up to five total attempts with a short delay.
 5. If a rebase produces a content conflict, abort the rebase and report the
    conflicting paths. Do not guess at another routine's intended output.
+6. Confirm the result on the remote, not from the push output:
+
+   ```bash
+   git fetch origin main
+   git merge-base --is-ancestor HEAD origin/main && echo published
+   ```
+
+   Report the output as published only when this prints `published`.
 
 Never force-push, rewrite shared `main` history, or loop while Git is in a
 conflicted rebase state. Report failure if five race retries are exhausted.
 
-## When a direct push to `main` isn't available
+## When a direct push to `main` is rejected
 
-Some execution environments (e.g. a GitHub-integrated session configured
-with a designated feature branch) block a direct push to `main`, even though
-this contract's normal path is a direct push. When that happens:
+Run `git push origin HEAD:main` first, on every run, including a session that
+started on a designated `claude/...` branch. Take the steps below only after
+that push was attempted and rejected for a reason other than `main` having
+moved. Quote the rejection in the completion report.
 
-1. Commit and push to the designated branch the environment requires, and
-   open a pull request against `main` — the only case where opening a PR is
-   expected.
-2. Immediately drive that PR to merge yourself; do not leave it open for
-   manual review. Fetch `origin main`, rebase the branch onto the current
-   tip, and push again.
+1. Push the commit to the branch the environment allows and open a pull
+   request against `main`. Give it the commit message as its exact title
+   (`daily recap: 2026-12-05`). Open it ready for review, not as a draft.
+2. Fetch `origin main`, rebase the branch onto the current tip, and push
+   again.
 3. Resolve a rebase conflict in a *generated* file (a build output such as
    `data/wiki/index.json`, `web/sitemap.xml`, `web/topic/*.html`, or anything
    else a `pipeline/*.py` script writes) by taking either side and re-running
-   that script, not by hand-editing conflict markers — the regenerated file
-   is the correct resolution by construction.
+   that script, not by hand-editing conflict markers.
 4. Resolve a rebase conflict in hand-authored source (a routine's own
-   `data/*/...` content) the same way a `main`-push conflict is handled:
-   abort and report the conflicting paths rather than guessing at another
-   routine's intended output.
+   `data/*/...` content) the way a `main`-push conflict is handled: abort and
+   report the conflicting paths.
 5. Once CI is green and the branch is current with `main`, merge the pull
-   request (fast-forward or rebase merge — no merge commit) and verify the
-   merge landed. Report the PR number, merge outcome, and any conflicts
-   resolved, alongside the routine's normal completion report.
-
-The branch+PR detour works around the environment; it does not change this
-contract's intent. The routine still owns getting its own output onto `main`
-in the same run, without waiting on a human to click merge.
+   request (rebase merge, no merge commit).
+6. Confirm the result on the remote: fetch `origin main` and check that the
+   routine's output file is in `origin/main`.
+7. If the merge is refused or the output is still not in `origin/main`, leave
+   the pull request open with its title unchanged. Do not close it, do not
+   delete its branch, and do not report the routine as published. Report
+   `not published`, the pull request number, and the refusal.
 
 ## Completion report
 
 Report the routine-specific result requested by its file, whether a commit was
-created, and whether the push to `main` succeeded.
+created, and the publication result from the remote check: `published`, or
+`not published` with the pull request number and the blocker.

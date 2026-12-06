@@ -5,7 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,18 +71,28 @@ class DailyRecapCursorTest(unittest.TestCase):
         self.assertEqual(state["last_checked_date"], "2026-06-20")
         self.assertEqual(state["skipped_dates"], ["2026-06-10", "2026-06-20"])
 
-    def test_target_due_when_kst_date_is_one_past_latest_published(self) -> None:
-        # 06:00 KST on 2026-07-01 is still 2026-06-30 in UTC. If the latest
-        # published recap is 2026-06-30, the target (2026-06-30 + 1 =
-        # 2026-07-01) must be due because the KST calendar has already
-        # turned over to it, even though the UTC day hasn't.
-        self.assertTrue(self.dc.is_target_due(date(2026, 7, 1), date(2026, 7, 1)))
+    def test_target_is_due_from_21_utc_of_its_own_day(self) -> None:
+        # The routine's earliest schedule, 06:00 KST, is 21:00 UTC of the day
+        # the recap covers.
+        self.assertTrue(self.dc.is_target_due(date(2026, 12, 5), datetime(2026, 12, 5, 21, 0, tzinfo=timezone.utc)))
+        self.assertFalse(self.dc.is_target_due(date(2026, 12, 5), datetime(2026, 12, 5, 20, 59, tzinfo=timezone.utc)))
 
-    def test_target_not_due_before_its_kst_date_arrives(self) -> None:
-        self.assertFalse(self.dc.is_target_due(date(2026, 7, 2), date(2026, 7, 1)))
+    def test_second_run_after_publishing_is_not_due(self) -> None:
+        # 2026-12-05 was published at 22:34 UTC. A run at 02:39 UTC the next
+        # morning used to report 2026-12-06 as due and bundle its first 4
+        # articles into a recap for a day under 3 hours old.
+        self._touch_recap("2026-12-05")
+        now = datetime(2026, 12, 6, 2, 39, tzinfo=timezone.utc)
+        target = self.dc.next_target_date(now.date())
+        self.assertEqual(target, date(2026, 12, 6))
+        self.assertFalse(self.dc.is_target_due(target, now))
 
-    def test_target_due_once_kst_date_has_passed_it(self) -> None:
-        self.assertTrue(self.dc.is_target_due(date(2026, 6, 30), date(2026, 7, 1)))
+    def test_missed_day_stays_due_the_next_morning(self) -> None:
+        self._touch_recap("2026-12-04")
+        now = datetime(2026, 12, 6, 2, 39, tzinfo=timezone.utc)
+        target = self.dc.next_target_date(now.date())
+        self.assertEqual(target, date(2026, 12, 5))
+        self.assertTrue(self.dc.is_target_due(target, now))
 
 
 if __name__ == "__main__":

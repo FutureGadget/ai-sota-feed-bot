@@ -40,11 +40,11 @@ from datetime import date, datetime, time, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
 
-# The daily-recap routine's schedule is anchored to KST (06:00 Asia/Seoul),
-# not UTC, so publish-timing decisions compare against the KST calendar date.
-KST = ZoneInfo("Asia/Seoul")
+# A UTC day's recap is due from this hour of that same UTC day: 21:00 UTC is
+# 06:00 KST the next morning, the earliest the daily-recap routine is
+# scheduled. publish/recap_guard.py reads the same rule.
+DUE_UTC_HOUR = 21
 
 
 def _find_repo_root(start: Path) -> Path:
@@ -205,23 +205,20 @@ def next_target_date(today: date) -> date:
     return today - timedelta(days=1)
 
 
-def now_kst_date() -> date:
-    """Current calendar date in KST (Asia/Seoul)."""
-    return datetime.now(timezone.utc).astimezone(KST).date()
+def due_at(end_d: date) -> datetime:
+    """When the recap for UTC day ``end_d`` becomes due."""
+    return datetime.combine(end_d, time(DUE_UTC_HOUR), tzinfo=timezone.utc)
 
 
-def is_target_due(end_d: date, today_kst: date) -> bool:
+def is_target_due(end_d: date, now: datetime) -> bool:
     """Whether the automatic-mode target date should be built yet.
 
-    Gated on the KST calendar date rather than the UTC calendar date: the
-    daily-recap routine runs on a 06:00 KST schedule, and KST is 9h ahead of
-    UTC, so the KST calendar turns over to the day after ``end_d`` hours
-    before ``end_d`` itself finishes as a UTC day. Requiring the UTC day to
-    fully elapse first meant every recap published one KST day later than
-    necessary; the routine's own publish clock is KST, so that is what
-    "has this target day arrived" should be measured against.
+    A recap covers one UTC day and is written near the end of it, so the day
+    is due from ``DUE_UTC_HOUR`` of that same day. A second run after the day's
+    recap is published targets the next UTC day, which is not due: it stops
+    instead of writing a recap for a day that has barely started.
     """
-    return end_d <= today_kst
+    return now >= due_at(end_d)
 
 
 def category_for_type(item_type: str | None) -> str:
