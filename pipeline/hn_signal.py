@@ -3,7 +3,9 @@
 The collector reads ``hnrss.org/newest``, so every HN item arrives with the
 point count it had minutes after submission (almost always 1). This module
 re-reads each story's points and comment count from the HN API while the
-story is young, so the recap bundles can show how HN actually voted.
+story is young, so the recap bundles can show how HN actually voted and the
+Brief can tell a story HN picked up from one it passed over
+(``pipeline/traction.py``).
 
     python pipeline/hn_signal.py refresh     # run by run_full.sh, fail-open
 
@@ -13,8 +15,11 @@ Store: ``data/processed/hn_signal.json``
                                          "posted_at", "checked_at"}}}
 
 A story is re-read when it is under ``WINDOW_HOURS`` old and its last read is
-``REFRESH_HOURS`` old or more, at most ``MAX_REQUESTS`` reads per run, oldest
-read first. Entries older than ``KEEP_DAYS`` are dropped.
+``REFRESH_HOURS`` old or more, or ``FRESH_REFRESH_HOURS`` while the story is
+under ``FRESH_HOURS`` old: a Brief card counts at half until its points reach
+the vouch threshold, so the first day's reads come hourly. At most
+``MAX_REQUESTS`` reads per run, oldest read first. Entries older than
+``KEEP_DAYS`` are dropped.
 """
 
 from __future__ import annotations
@@ -36,6 +41,8 @@ API = "https://hacker-news.firebaseio.com/v0/item/{id}.json"
 
 WINDOW_HOURS = 72
 REFRESH_HOURS = 4
+FRESH_HOURS = 24
+FRESH_REFRESH_HOURS = 1
 MAX_REQUESTS = 150
 KEEP_DAYS = 10
 RAW_DAYS = 3
@@ -125,7 +132,8 @@ def refresh(
         if posted is None or now - posted > timedelta(hours=WINDOW_HOURS):
             return False
         checked = _ts(entry.get("checked_at"))
-        return checked is None or now - checked >= timedelta(hours=REFRESH_HOURS)
+        interval = FRESH_REFRESH_HOURS if now - posted < timedelta(hours=FRESH_HOURS) else REFRESH_HOURS
+        return checked is None or now - checked >= timedelta(hours=interval)
 
     queue = sorted((k for k, e in items.items() if due(e)), key=lambda k: items[k].get("checked_at") or "")
     stats = {"due": len(queue), "read": 0, "failed": 0}

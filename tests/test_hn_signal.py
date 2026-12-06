@@ -49,11 +49,20 @@ class HnSignalTest(unittest.TestCase):
         self.assertNotIn("points", store["items"]["3"])
         self.assertEqual(stats["read"], 2)
 
-    def test_recent_read_is_not_repeated_and_old_read_is(self) -> None:
+    def test_a_story_under_a_day_old_is_re_read_after_an_hour_and_not_sooner(self) -> None:
         store = {"version": 1, "items": {}}
         hn_signal.refresh(store, [raw(1, "https://a.example", 10)], NOW, fetch=FakeHN({"1": 5}))
         fake = FakeHN({"1": 90})
-        hn_signal.refresh(store, [], NOW + timedelta(hours=1), fetch=fake)
+        hn_signal.refresh(store, [], NOW + timedelta(minutes=59), fetch=fake)
+        self.assertEqual(fake.calls, [])
+        hn_signal.refresh(store, [], NOW + timedelta(hours=hn_signal.FRESH_REFRESH_HOURS), fetch=fake)
+        self.assertEqual(store["items"]["1"]["points"], 90)
+
+    def test_a_story_over_a_day_old_waits_the_longer_interval(self) -> None:
+        store = {"version": 1, "items": {}}
+        hn_signal.refresh(store, [raw(1, "https://a.example", 30)], NOW, fetch=FakeHN({"1": 5}))
+        fake = FakeHN({"1": 90})
+        hn_signal.refresh(store, [], NOW + timedelta(hours=hn_signal.REFRESH_HOURS - 1), fetch=fake)
         self.assertEqual(fake.calls, [])
         hn_signal.refresh(store, [], NOW + timedelta(hours=hn_signal.REFRESH_HOURS), fetch=fake)
         self.assertEqual(store["items"]["1"]["points"], 90)
