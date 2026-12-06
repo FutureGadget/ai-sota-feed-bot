@@ -101,6 +101,12 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(send["env"]["EMAIL_TEST_TO"], "${{ secrets.EMAIL_TEST_TO }}")
         self.assertIn('--locale "${INPUT_LOCALE:-all}"', send["run"])
 
+    def test_follow_alerts_go_out_when_the_digest_step_failed(self):
+        # The digest step exits 1 when one edition is held (a late translation).
+        # Followers of a storyline are not readers of that edition.
+        condition = self.steps["Send storyline follow alerts"]["if"]
+        self.assertIn("!cancelled()", condition, "a step without a status check is skipped after a failed step")
+
 
 if __name__ == "__main__":
     unittest.main()
