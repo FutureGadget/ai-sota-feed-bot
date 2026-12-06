@@ -1102,6 +1102,23 @@ def send_broadcast(
         raise RuntimeError(f"unknown email provider: {provider}")
 
 
+def sent_broadcast_names(api_key: str) -> set[str]:
+    """Names of the Resend broadcasts that have left draft. A broadcast's name
+    holds the digest kind, the recap id and the edition, so a name in this set
+    is a send that already happened, whatever the committed cursor says. A
+    provider error reads as "none sent": the cursor guard still applies."""
+    try:
+        r = requests.get(
+            "https://api.resend.com/broadcasts", headers={"Authorization": f"Bearer {api_key}"}, timeout=30
+        )
+        r.raise_for_status()
+        rows = r.json().get("data") or []
+    except Exception as exc:
+        print(f"email_provider_check_failed=true error={str(exc)[:200]}")
+        return set()
+    return {str(row.get("name")) for row in rows if row.get("name") and row.get("status") != "draft"}
+
+
 def test_body(cfg: dict, html_body: str) -> str:
     """A broadcast body made safe for a one-off test email: Resend fills
     ``{{{...}}}`` tokens only in broadcasts, so the unsubscribe token points at
@@ -1349,6 +1366,30 @@ def advance_storylines(state: dict, key: str, threads: list[dict]) -> None:
     state[key] = {"sent_through": newest, "seen_sids": sorted(seen)}
 
 
+def advance_cursor(state: dict, kind: str, b: dict, digest_only: bool = False) -> None:
+    """Record one sent edition in the cursor and save it. ``digest_only``
+    records that the digest went out and nothing about its storyline or Skill
+    Lab items: for an edition a lost run sent, those are not known."""
+    locale, slot = b["locale"], b["slot"]
+    if digest_only:
+        marker = {"last_sent_week": b["week_key"]} if kind == "weekly" else {"last_sent_date": b["recap_date"]}
+        state[b["state_key"]] = {**(state.get(b["state_key"]) or {}), **marker}
+    elif kind == "weekly":
+        if (locale, slot) == ("en", "kst"):
+            advance_weekly_state(state, b["week_key"], b["skill_lab_id"])
+        elif locale == "en":
+            view = {"weekly": state.get(b["state_key"]) or {}}
+            advance_weekly_state(view, b["week_key"], b["skill_lab_id"])
+            state[b["state_key"]] = view["weekly"]
+        else:
+            state[b["state_key"]] = {"last_sent_week": b["week_key"]}
+    else:
+        state[b["state_key"]] = {"last_sent_date": b["recap_date"]}
+        if locale == "en":
+            advance_storylines(state, "storylines" if slot == "kst" else f"storylines_en_{slot}", b["threads"])
+    save_state(state)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Send the email digest")
     ap.add_argument("--kind", choices=["daily", "weekly"], default="daily")
@@ -1472,6 +1513,7 @@ def main() -> int:
 
     provider = (cfg.get("provider") or "").lower()
     reader_links = None
+    provider_sent: set[str] | None = None
     failed = False
     for b in builds:
         locale, slot = b["locale"], b["slot"]
@@ -1482,6 +1524,15 @@ def main() -> int:
         if provider == "resend" and not email_editions.delivery(args.kind, locale, slot):
             print(f"email_send_skipped=true {where} reason=not_configured")
             continue
+        if provider == "resend" and not args.force:
+            if provider_sent is None:
+                provider_sent = sent_broadcast_names(api_key)
+            if b["name"] in provider_sent:
+                # This edition went out in a run that never committed its
+                # cursor. Record it now, and send nothing a second time.
+                advance_cursor(state, args.kind, b, digest_only=True)
+                print(f"email_skipped=true {where} reason=already_sent_provider cursor_recovered=true {b['summary']}")
+                continue
         if not b["translated"]:
             # Never mail the English recap to a translated edition's readers.
             # The cursor stays put and the run fails, so the gap is visible and
@@ -1512,20 +1563,7 @@ def main() -> int:
         # Advance the cursor only after a successful send, so a failure re-sends
         # rather than silently dropping a period. Save after each edition so a
         # later failure never re-sends one that already went out.
-        if args.kind == "weekly":
-            if (locale, slot) == ("en", "kst"):
-                advance_weekly_state(state, b["week_key"], b["skill_lab_id"])
-            elif locale == "en":
-                view = {"weekly": state.get(b["state_key"]) or {}}
-                advance_weekly_state(view, b["week_key"], b["skill_lab_id"])
-                state[b["state_key"]] = view["weekly"]
-            else:
-                state[b["state_key"]] = {"last_sent_week": b["week_key"]}
-        else:
-            state[b["state_key"]] = {"last_sent_date": b["recap_date"]}
-            if locale == "en":
-                advance_storylines(state, "storylines" if slot == "kst" else f"storylines_en_{slot}", b["threads"])
-        save_state(state)
+        advance_cursor(state, args.kind, b)
         print(f"email_sent=true {where} {b['summary']}")
     return 1 if failed else 0
 

@@ -60,3 +60,13 @@ weekly:
   max_wiki: 4         # knowledge-map nodes; capped low so evergreen content
                       # doesn't dilute the recap's finishability
   max_favorites: 3    # "Reader favorites" — top most-clicked sources (CTR window)
+
+# Recap publish guard (publish/recap_guard.py), run by email-digest.yml before
+# each send. A due recap that is not on main is recovered: the routine's recap
+# pull request is merged, or the routine is started again.
+recap_guard:
+  wait_minutes: 75         # then the owner is emailed and the run is marked failed
+  fire_after_minutes: 15   # no recap and no pull request for this long: start the routine again
+  deploy_wait_minutes: 20  # how long the send waits for a deploy that holds the recap
+  poll_seconds: 60
+  required_checks: [quality]  # checks a recap pull request must have passed

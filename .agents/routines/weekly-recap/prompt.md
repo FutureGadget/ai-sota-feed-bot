@@ -62,12 +62,8 @@ weekly recap: <week>
 Publish directly to `origin/main` using the shared rebase-and-retry contract in
 `COMMON.md`.
 
-If direct publication remains impossible after those retries, and repository
-pull-request tooling is available, create a temporary branch containing only
-this commit, open a pull request to `main`, and merge it without requesting
-further input. Do not leave the routine complete with an unmerged pull request.
-Never force-push or bypass failed validation. If the fallback cannot be
-completed, report the blocker and the unmerged branch or pull request.
+If that push is rejected, follow **When a direct push to `main` is rejected**
+in `COMMON.md`. Never force-push or bypass failed validation.
 
 Report the ISO week ID, selected category names, included article count,
 localized recap results (ko, ru, zh-tw), Community post result, validation result, commit SHA or no-op reason, and final publication result.

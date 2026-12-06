@@ -152,6 +152,28 @@ as deployment, including the contiguous protocol-first edition sequence,
 source/index digests, derived snapshots, and local artifact availability. Daily
 email, storyline windowing, and wiki windowing are unchanged.
 
+### A recap that is due and not published (2026-12-06)
+
+The digest is only as current as the recap on `main`. On 2026-12-05 the daily
+recap sat in an unmerged pull request at send time, and readers got the
+previous day's recap a second time. Two rules now hold:
+
+- **The send waits for its recap.** `publish/recap_guard.py` runs before the
+  send. It asks the recap routine's own rule which recap is due, and when that
+  recap is missing it merges the routine's recap pull request, or starts the
+  routine again. After 75 minutes it emails the owner and the run ends failed;
+  the sender still runs and mails the newest recap only if that recap was
+  never sent. With the recap on `main`, the send waits up to 20 minutes for a
+  deploy that holds it. Runbook: `docs/how-to/email-digest-operations.md`, "Recap publish
+  guard".
+- **An edition goes out once.** Before each edition the run reads the
+  provider's broadcast list. An edition the provider already sent is skipped
+  and its digest cursor is written, so a run that sent and then failed to commit its
+  cursor cannot cause a second email.
+
+The workflow also checks out the branch tip when the job starts, so a run
+queued behind another email run reads the cursor that run pushed.
+
 ## Architecture
 
 - **Subscribe surface.** Two paths, picked by which env is configured:
