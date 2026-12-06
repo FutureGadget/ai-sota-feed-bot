@@ -281,7 +281,7 @@ class GitHubCli:
 
     def deployed(self, recap: Recap) -> bool:
         """Whether a successful deploy ran on a commit that holds the recap."""
-        commit = _run(["git", "log", "-1", "--format=%H", "origin/main", "--", recap.path]).strip()
+        commit = recap_commit(recap)
         if not commit:
             return False
         runs = json.loads(
@@ -299,6 +299,14 @@ class GitHubCli:
             if held.returncode == 0:
                 return True
         return False
+
+
+def recap_commit(recap: Recap, ref: str = "origin/main") -> str:
+    """The commit that published the recap: the one that added its file. A
+    later commit that edits the file (the video routine attaches a video id)
+    is not the one the page went live with."""
+    added = _run(["git", "log", "--diff-filter=A", "--format=%H", ref, "--", recap.path]).split()
+    return added[-1] if added else ""
 
 
 def sync_main() -> None:
