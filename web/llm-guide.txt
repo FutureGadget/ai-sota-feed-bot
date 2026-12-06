@@ -18,7 +18,7 @@ Purpose
 3) Filtering strategy
 A. By label
 - Use `label` repeatedly or `labels` CSV.
-- Useful labels include: platform, release, research, frontier_official, practitioner_analysis, community_signal, research_watch.
+- Labels are: platform, research, news, paper, release, opinion, video, brief. `brief` is every story except release notes.
 
 B. By source
 - Filter items by `source` field client-side.
@@ -34,17 +34,18 @@ C. By time
 
 4) Diagnosing "missing item" cases
 Checklist:
-1. Confirm item exists in raw/Tier-1 path (if you have backend access).
-2. Check if homepage preset window excludes it.
-3. Check if Tier-0 ranked output excludes it due to slot caps/diversity constraints.
-4. Confirm production deployment is on latest run (`runs[0].run_at`).
+1. Check if the homepage preset window excludes it.
+2. Check if the ranked edition excludes it due to slot caps/diversity constraints.
+3. Confirm production deployment is on the latest run (`runs[0].run_at`).
 
 5) Interpreting key fields
-- `tier`: origin lane (often tier1 in merged output)
-- `v2_slot`: slot chosen by ranker (frontier_official, etc.)
-- `v2_final_score`: final ranking score
+- `slot`: lane chosen by the ranker (frontier_official, practitioner_analysis, community_signal, research_watch, ...)
+- `source_role`: the kind of source (first_party, practitioner, community, research, aggregator, ...)
+- `final_score`: the edition's ranking score
+- `judge_score`: the quality judge's score, 0 to 1 (absent when the item was not judged)
 - `labels`: derived labels for quick filtering
 - `first_seen` / `last_seen`: recency and persistence across runs
+- `reader_seat` / `reader_score`: the item's place in the 24-hour Brief (only with `window=arrival`)
 
 6) Safe output format for end users
 - Prefer short, factual summaries.
@@ -52,4 +53,4 @@ Checklist:
 - Avoid exposing internal-only debugging details unless requested.
 
 7) Suggested prompt template for downstream LLM tools
-"Fetch /api/feed with a wide window and summarize top items by `v2_final_score`. Group by `v2_slot`, and highlight frontier_official updates. If a requested URL is missing, diagnose by checking date window, slot caps, and production run freshness."
+"Fetch /api/feed with a wide window and summarize top items by `final_score`. Group by `slot`, and highlight first-party updates (`source_role` first_party). If a requested URL is missing, diagnose by checking date window, slot caps, and production run freshness."
