@@ -191,7 +191,10 @@ class ReviewTest(unittest.TestCase):
             self.assertEqual(hsm.load_config(path), (RELEASE, 3))
             path.write_text("release_date: '2026-12-07'\n")
             self.assertEqual(hsm.load_config(path), (RELEASE, 3))
-        self.assertEqual(hsm.load_config(hsm.CONFIG_PATH), (None, 3))
+        # The committed file must load: a typo in it would silently stop the review.
+        release, weeks = hsm.load_config(hsm.CONFIG_PATH)
+        self.assertTrue(release is None or isinstance(release, date))
+        self.assertGreaterEqual(weeks, 1)
 
 
 class OpsSummaryTest(unittest.TestCase):
