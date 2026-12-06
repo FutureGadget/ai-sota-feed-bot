@@ -48,6 +48,7 @@ const item = (slug, extra = {}) => ({
 // another tab or a later visit).
 async function runPage({ dictionary = '', catalog, pathname = '/', opened, storage = new Map() }) {
   const fetched = [];
+  const dispatched = [];
   const nav = new Element('nav');
   const listeners = { document: {}, window: {} };
   const on = (target) => (type, fn) => { (listeners[target][type] ||= []).push(fn); };
@@ -67,7 +68,7 @@ async function runPage({ dictionary = '', catalog, pathname = '/', opened, stora
       querySelectorAll: () => [],
       getElementById: () => null,
       addEventListener: on('document'),
-      dispatchEvent: (event) => { (listeners.document[event.type] || []).forEach((fn) => fn(event)); return true; },
+      dispatchEvent: (event) => { dispatched.push(event.type); (listeners.document[event.type] || []).forEach((fn) => fn(event)); return true; },
     },
   });
   vm.runInContext(dictionary || 'globalThis.window = globalThis;', context);
@@ -77,7 +78,7 @@ async function runPage({ dictionary = '', catalog, pathname = '/', opened, stora
   await new Promise((resolve) => setTimeout(resolve, 0));
   const rows = nav.inserted ? nav.inserted.find((el) => el.tag === 'li') : [];
   const fire = (target, type, event = {}) => (listeners[target][type] || []).forEach((fn) => fn({ type, ...event }));
-  return { fetched, rows, storage, api: context.llmDigestUpdates, fire };
+  return { fetched, rows, storage, dispatched, api: context.llmDigestUpdates, fire };
 }
 
 const STATE_KEY = 'ai_feed_editorial_state_v2';
@@ -170,4 +171,39 @@ test('a localized playbook shell event never marks the English edition', async (
     page.fire('document', 'editorial:opened', { detail: { href: '/playbook/2026-12-01' } });
     assert.equal(seen(page.storage, entry), false, pathname);
   }
+});
+
+test('status() answers each catalog id and announces every change', async () => {
+  const a = item('a');
+  const b = item('b');
+  const storage = new Map();
+  await runPage({ catalog: catalog(a, b), storage }); // the first visit sets a quiet baseline
+  const added = item('c');
+  const page = await runPage({ catalog: catalog({ ...a, version: 'b'.repeat(24) }, b, added), storage });
+  assert.deepEqual(page.dispatched, ['editorial:state'], 'loading the catalog announces once');
+  assert.equal(page.api.status(a.id), 'updated', 'a changed version since the baseline');
+  assert.equal(page.api.status(b.id), 'unread');
+  assert.equal(page.api.status(added.id), 'new');
+  assert.equal(page.api.status('storylines:missing'), null, 'an unknown id');
+
+  page.fire('document', 'editorial:opened', { detail: { href: b.href } });
+  assert.equal(page.api.status(b.id), 'seen', 'opening an item makes it seen at once');
+  assert.equal(page.api.status(added.id), 'new', 'opening one item leaves the others');
+  assert.deepEqual(page.dispatched, ['editorial:state', 'editorial:state']);
+
+  // Another tab opened the new item.
+  const other = JSON.parse(storage.get(STATE_KEY));
+  other.seen[added.id] = added.version;
+  storage.set(STATE_KEY, JSON.stringify(other));
+  page.fire('window', 'storage', { key: STATE_KEY });
+  assert.equal(page.api.status(added.id), 'seen');
+  assert.equal(page.dispatched.length, 3, 'a write from another tab announces');
+  page.fire('window', 'storage', { key: 'something_else' });
+  assert.equal(page.dispatched.length, 3, 'an unrelated key does not');
+});
+
+test('status() is null until the catalog loads', async () => {
+  const page = await runPage({ catalog: null });
+  assert.equal(page.api.status(item('a').id), null);
+  assert.deepEqual(page.dispatched, []);
 });

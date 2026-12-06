@@ -412,7 +412,7 @@ PAGE_JS = """\
 
 # "New updates" nav indicators for generated pages — same shared script as the
 # hand-edited shells (see docs/product-specs/nav-update-indicators.md).
-NAV_UPDATES_TAG = '<script src="/nav-updates.js?v=20261205-glitch" defer></script>'
+NAV_UPDATES_TAG = '<script src="/nav-updates.js?v=20261206-community" defer></script>'
 POSTHOG_CLIENT_ASSET_VERSION = "20261203-display-mode"
 POSTHOG_CLIENT_TAG = f'<script defer src="/posthog-client.js?v={POSTHOG_CLIENT_ASSET_VERSION}"></script>'
 # Follow button for static storyline pages. Mirrors the localStorage contract

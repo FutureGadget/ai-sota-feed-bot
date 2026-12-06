@@ -26,7 +26,13 @@
   Object.keys(ROUTE).forEach(function (path) { if (links[path]) ROUTE[links[path]] = ROUTE[path]; });
   var state = { data: null, promise: null,
     unread: function (section) { return items().some(function (i) { return i.section === section && fresh(i) && status(i) !== 'seen'; }); },
-    fresh: function (section) { return items().some(function (i) { return i.section === section && fresh(i); }); } };
+    fresh: function (section) { return items().some(function (i) { return i.section === section && fresh(i); }); },
+    // 'seen' | 'new' | 'updated' | 'unread' for a catalog id; null until the
+    // catalog has loaded and for an id it does not hold.
+    status: function (id) {
+      var item = memory && items().find(function (i) { return i.id === id; });
+      return item ? status(item) : null;
+    } };
   window.llmDigestUpdates = state;
   var memory = null;
   var reader = null;
@@ -46,6 +52,10 @@
   }
   function status(item) { return reader.itemStatus(memory, item); }
   function fresh(item) { return reader.isFresh(item, state.data.now); }
+  // Tell readers of status() that it may answer differently now.
+  function announce() {
+    try { document.dispatchEvent(new CustomEvent('editorial:state')); } catch (e) {}
+  }
   function capture(event, props) {
     try { (window.aiFeedPostHog || window.posthog).capture(event, props); } catch (e) {}
   }
@@ -230,7 +240,8 @@
     if (!validHref(event.detail && event.detail.href) || LOCALE_PREFIX.test(location.pathname)) return;
     readyPaths.add(event.detail.href);
     if (memory) { markOpened(event.detail.href); renderDesk();
-      if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section'); }
+      if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section');
+      announce(); }
   });
   window.addEventListener('storage', function (event) {
     if (event.key !== KEY || !state.data) return;
@@ -238,6 +249,7 @@
     if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section');
     var archive = document.getElementById('editorialUpdates');
     if (archive) renderCollection(archive, '', Infinity, 'updates');
+    announce();
   });
   // "?locale=ko" on a localized home page (its dictionary names the language),
   // so the desk reads in the page's language; pages with no dictionary stay English.
@@ -253,7 +265,7 @@
       document.head.appendChild(style);
     }
     state.promise = Promise.all([
-      import('/editorial-state.js?v=20260910'),
+      import('/editorial-state.js?v=20261206-community'),
       fetch('/api/updates' + localeQuery(), { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; })
     ]).then(function (result) { reader = result[0]; return result[1]; }).catch(function () { return null; });
     state.promise.then(function (data) {
@@ -262,7 +274,7 @@
       state.data = data;
       loadMemory(); currentPage(); readyPaths.forEach(markOpened);
       markOpened(document.documentElement.dataset.editorialOpened);
-      renderDesk(); renderSections();
+      renderDesk(); renderSections(); announce();
     }).catch(function () {
       var archive = document.getElementById('editorialUpdates');
       if (archive) archive.textContent = tr('updates.unavailable', 'Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.');
