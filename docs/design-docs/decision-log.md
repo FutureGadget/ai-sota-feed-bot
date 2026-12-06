@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-07 (The recap guard fetches main before it asks which deploy holds the recap)
+
+- **Decision:** `GitHubCli.deployed` runs `git fetch origin main` each time it is asked.
+- **Context / Problem:** The guard compared deploys with the commits its checkout had when the run started, while `main` keeps moving for the up to 20 minutes it waits. A deploy that ran on a commit newer than the checkout was unknown to `git merge-base --is-ancestor`, so the recap never counted as deployed and the send waited the whole 20 minutes. That needs the recap's own deploy to be replaced in the queue by the deploy of a later push. Reproduced against a real repository with the deploy list stubbed. This is separate from #739, which made the guard wait for the commit that published the recap and not a later edit of its file.
+- **Impact:** `publish/recap_guard.py`. One fetch every poll while the guard waits.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-07 (An email card credits the publisher, as the recap page does)
 
 - **Decision:** The name under an email card comes from `source_labels.item_source_name`: the publisher a news search captured (`publisher_name`, then `publisher_domain`), else the source's display name. The recap pages use the same function.

@@ -281,6 +281,10 @@ class GitHubCli:
 
     def deployed(self, recap: Recap) -> bool:
         """Whether a successful deploy ran on a commit that holds the recap."""
+        # main moves while the guard waits, and a deploy can run on a commit
+        # newer than this checkout. A commit git does not know is no ancestor
+        # of anything.
+        _run(["git", "fetch", "--quiet", "origin", "main"])
         commit = recap_commit(recap)
         if not commit:
             return False

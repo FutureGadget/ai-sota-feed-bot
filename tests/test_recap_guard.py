@@ -3,6 +3,7 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import io
+import json
 import shutil
 import subprocess
 import tempfile
@@ -369,6 +370,52 @@ class EnsureTest(unittest.TestCase):
         world.hub.deploy = mock.Mock(side_effect=subprocess.CalledProcessError(1, "gh", stderr="boom"))
         self.assertEqual(world.run(), 0)
         self.assertEqual(world.hub.merged, [698])
+
+
+class DeployedCheckTest(unittest.TestCase):
+    """``GitHubCli.deployed`` against a real repository, with the deploy list stubbed."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        self.remote, self.writer, self.checkout = root / "origin.git", root / "writer", root / "checkout"
+        self.git(root, "init", "--bare", "--initial-branch=main", str(self.remote))
+        self.git(root, "clone", str(self.remote), str(self.writer))
+        self.recap = guard.Recap("daily", "2026-12-06")
+        self.recap_commit = self.commit(self.recap.path, "{}")
+        self.git(root, "clone", str(self.remote), str(self.checkout))
+
+    def git(self, cwd: Path, *args: str) -> str:
+        identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+        return subprocess.run(["git", "-C", str(cwd), *identity, *args], check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, path: str, text: str) -> str:
+        target = self.writer / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        self.git(self.writer, "add", "-A")
+        self.git(self.writer, "commit", "-m", path)
+        self.git(self.writer, "push", "origin", "HEAD:main")
+        return self.git(self.writer, "rev-parse", "HEAD")
+
+    def deployed(self, head_sha: str) -> bool:
+        real = guard._run
+
+        def run(cmd: list[str]) -> str:
+            return json.dumps([{"headSha": head_sha}]) if cmd[0] == "gh" else real(cmd)
+
+        with mock.patch.object(guard, "ROOT", self.checkout), mock.patch.object(guard, "_run", run):
+            return guard.GitHubCli("owner/repo").deployed(self.recap)
+
+    def test_a_deploy_of_the_recap_commit_counts(self) -> None:
+        self.assertTrue(self.deployed(self.recap_commit))
+
+    def test_a_deploy_of_a_later_commit_the_checkout_has_not_fetched_counts(self) -> None:
+        # The recap's own deploy was replaced in the queue by the next push's,
+        # which ran on a commit that arrived after this checkout.
+        later = self.commit("data/processed/latest.json", "[]")
+        self.assertTrue(self.deployed(later))
 
 
 if __name__ == "__main__":
