@@ -12,8 +12,7 @@ const LENSES = ['brief'];
 
 const day = 86400000;
 const iso = (ms) => new Date(ms).toISOString();
-const now = Date.parse(JSON.parse(fs.readFileSync(new URL('../data/processed/latest.json', import.meta.url), 'utf8')).generated_at
-  || iso(Date.now()));
+const now = Date.now();
 const feed = async (query) => (await GET(new Request(`https://example.com/api/feed?${query}`))).json();
 const history = await feed('limit=500');
 const brief = await feed(`window=arrival&label=brief&from=${iso(now - day)}&to=${iso(now + day)}&limit=500`);
