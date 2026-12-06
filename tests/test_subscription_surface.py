@@ -108,6 +108,13 @@ class SubscriptionSurfaceTest(unittest.TestCase):
         self.assertIn('"subscribe_form_view"', script)
         self.assertIn('"subscribe_success"', script)
 
+    def test_inline_signup_asks_for_the_edition_in_the_page_language(self) -> None:
+        # The API picks the edition from `locale` and falls back to English
+        # for a language with none, so the script sends the page's own.
+        script = (ROOT / "web" / "subscribe-inline.js").read_text(encoding="utf-8")
+        self.assertIn('const pageLocale = () => (document.documentElement.lang || "en").toLowerCase();', script)
+        self.assertNotIn('? "ko" : "en"', script, "a Russian or Chinese page is not an English signup")
+
     def test_storyline_hero_carries_the_follow_email_slot(self) -> None:
         hero = render.storyline_hero({"slug": "gemini-3-8", "label": "Gemini 3.8", "last_updated": "x"})
         self.assertIn('data-follow-email="gemini-3-8" hidden', hero)
