@@ -14,7 +14,7 @@
 // validation guard abuse. With no EMAIL_API_KEY the endpoint returns 503 and
 // the client hides the form.
 
-import { follow, page, unfollow, watch } from '../lib/follow.js';
+import { confirmUnfollow, follow, page, unfollow, watch } from '../lib/follow.js';
 import { readerIdFor } from '../lib/reader-id.js';
 import { DEFAULT_LOCALE, LOCALES, getLocale, localePath, parseLocale } from '../lib/locales.js';
 import { contactPlan, deliverable } from '../lib/email-editions.js';
@@ -201,18 +201,20 @@ function createContact(apiKey, payload) {
 }
 
 // GET /api/subscribe?c=&s=&t= is a signed storyline unfollow link
-// (lib/follow.js); plain GETs have nothing to serve.
+// (lib/follow.js): it asks, and the POST below acts. Plain GETs have nothing
+// to serve.
 export async function GET(request) {
   const apiKey = String(process.env.EMAIL_API_KEY || '').trim();
   if (!apiKey) return page('Unavailable', 'Story follow emails are not configured.', 503);
-  return unfollow(new URL(request.url), apiKey);
+  return confirmUnfollow(new URL(request.url), apiKey);
 }
 
 export async function POST(request) {
 
   const apiKey = String(process.env.EMAIL_API_KEY || '').trim();
   const url = new URL(request.url);
-  // One-click unsubscribe (RFC 8058) posts to the List-Unsubscribe URL.
+  // The unfollow page's button and one-click unsubscribe (RFC 8058) both post
+  // to the signed link.
   if (url.searchParams.has('t')) {
     if (!apiKey) return page('Unavailable', 'Story follow emails are not configured.', 503);
     return unfollow(url, apiKey);

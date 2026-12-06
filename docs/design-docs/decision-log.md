@@ -56,6 +56,12 @@
 - **Context / Problem:** `collect_skills.py` wrote a practitioner row as six fields with `family` in place of `id`. The renderer linked that row to `/skills/<family>` but rendered pages only for rising, shelf and capability entries, then deleted every other page. Measured on 2026-12-06: 6 of the 12 rows under "Practitioners ranked by ports" on `/skills` returned 404 on the live site, and 7 of 12 had no page in the committed board.
 - **Options considered:** Only drop the link from a row without a page (rejected as the whole fix: a reader loses the detail page for half the lane). Render a page from the six fields (rejected: the page lists repositories and capabilities the short row does not hold).
 - **Impact:** `pipeline/collect_skills.py` (practitioner rows are `lane_entry` records), `pipeline/render_static_pages.py` (`_skills_referenced` covers the practitioner lane, `_skills_entry_link`, the client payload drops `members` from practitioner rows). Until the next 6-hour census run rewrites `data/skills/latest.json`, the rows without a page show the setup name with no link.
+## 2026-12-07 (An unfollow link asks before it acts)
+
+- **Decision:** Opening a signed unfollow link (`GET /api/subscribe?c=&s=&t=`) shows a page with one button. The button posts to the same link, and only the POST changes the reader's follows. A mail client's one-click unsubscribe already posts, so it is unchanged.
+- **Context / Problem:** The link acted on any request that was not a POST. Mail security scanners and link previewers fetch every link in a message. Reproduced with a stubbed provider: a `HEAD` on the "stop all" link cleared `followed_storylines` and `watched_topics` and removed the contact from the followers segment. Every follow alert carries one such link per story, one per topic and one for all, so one scan could end a reader's alerts with nobody clicking.
+- **Options considered:** Refuse `HEAD` and known scanner user agents (rejected: scanners also send `GET` with browser user agents). Keep acting on `GET` and offer an undo (rejected: the reader never sees the page a scanner opened).
+- **Impact:** `lib/follow.js` (`confirmUnfollow`, `unfollowLink`, `page` takes a confirm button), `api/subscribe.js` (`GET` asks, `POST` acts). A reader now clicks twice to unfollow from the email body; the mail client's own unsubscribe control is still one click.
 - **Rollback:** Revert the commit.
 
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
