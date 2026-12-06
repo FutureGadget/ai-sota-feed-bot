@@ -4,8 +4,8 @@ Covers the failure modes that are invisible locally but fatal in production:
 
 - page routes live in the Worker table, and an unmatched path has no asset
   fallback (`html_handling: none`), so a missing route 404s silently;
-- practitioner lane rows carry `family` instead of `id`, which rendered a
-  literal "None" link before this test existed.
+- a practitioner lane row written before 2026-12-07 has no `id` and no family
+  record, so it gets no page: the board must name it without linking it.
 
 Run by `python -m unittest discover` in CI, so this file must not import pytest.
 """
@@ -158,6 +158,39 @@ class SkillsPagesTest(unittest.TestCase):
         self.assertNotIn("/skills/unknown", body)
         self.assertIn(">michael-denyer/pstack-claude</a>", body)
 
+    def linked_and_rendered(self, artifact: dict) -> tuple[set[str], set[str]]:
+        """The family pages the board links, and the ones the renderer writes."""
+        import re
+
+        linked = set(re.findall(r'href="/skills/([^"/]+)"', rsp.skills_board_body(artifact)))
+        previous = rsp.SKILLS_HTML_DIR
+        with tempfile.TemporaryDirectory() as tmp:
+            rsp.SKILLS_HTML_DIR = Path(tmp)
+            try:
+                rsp.render_skill_pages("https://example.com", artifact)
+                rendered = {path.stem for path in Path(tmp).glob("*.html")}
+            finally:
+                rsp.SKILLS_HTML_DIR = previous
+        return linked, rendered
+
+    def test_the_board_links_only_family_pages_that_are_rendered(self) -> None:
+        # garrytan-gstack is in the practitioner lane only, as a row without
+        # the family record a page is rendered from.
+        linked, rendered = self.linked_and_rendered(self.artifact)
+        self.assertEqual(linked - rendered, set())
+        self.assertIn(
+            'data-label="Setup">garrytan/gstack', rsp.skills_board_body(self.artifact), "the row still names the setup",
+        )
+
+    def test_a_practitioner_row_with_its_family_record_gets_a_page_and_a_link(self) -> None:
+        artifact = json.loads(json.dumps(self.artifact))
+        artifact["lanes"]["practitioners"][1] = _entry(
+            "garrytan-gstack", lead="garrytan/gstack", practitioner="garrytan", lane="practitioners", ports=2,
+        )
+        linked, rendered = self.linked_and_rendered(artifact)
+        self.assertIn("garrytan-gstack", linked)
+        self.assertIn("garrytan-gstack", rendered)
+
     def test_board_body_is_none_without_data(self) -> None:
         self.assertIsNone(rsp.skills_board_body({"lanes": {}, "capabilities": []}))
 
@@ -178,6 +211,14 @@ class SkillsPagesTest(unittest.TestCase):
                 "members", full["lanes"]["shelf"][0], "audit lists stay out of the client payload"
             )
             self.assertEqual(full["counts"]["shelf"], 1)
+
+    def test_static_payload_drops_the_audit_list_from_practitioner_rows_too(self) -> None:
+        artifact = json.loads(json.dumps(self.artifact))
+        artifact["lanes"]["practitioners"] = [_entry(lane="practitioners")]
+        with _web_dir() as tmp:
+            rsp.write_skills_static_json(artifact)
+            full = json.loads((tmp / "skills-data.json").read_text())
+        self.assertNotIn("members", full["lanes"]["practitioners"][0])
 
     def test_skills_routes_exist_in_the_worker_table(self) -> None:
         """An unmatched path has no asset fallback, so a missing route 404s silently."""

@@ -322,6 +322,8 @@ class BoardTest(unittest.TestCase):
         assert any(entry["reason"] for entry in board["lanes"]["rising"])
 
         assert board["lanes"]["practitioners"]
+        for row in board["lanes"]["practitioners"]:
+            assert row["id"] and row["members"], "the family page is rendered from the row's own record"
         assert board["counts"]["capabilities"] >= 1
         assert json.loads((self.board_dir / "latest.json").read_text())["schema_version"] == cs.SCHEMA_VERSION
 
