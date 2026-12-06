@@ -4,9 +4,14 @@ The quality judge answers four questions about an item from the point of view
 of one reader (an engineer who uses or builds AI agent tools). The answers are
 the item's reader labels: ``job`` and ``distance`` are one word each,
 ``measured`` and ``actionable`` are probabilities. ``reader_score`` is a
-product of the labels, the judge score and a stale-on-arrival factor. The
-Brief ledger admits a card at that score, and the feed API serves the Brief
-in the order it composes from those scores. ``lib/reader-order.js`` owns that
+product of the labels, the judge score, a stale-on-arrival factor and a vouch
+factor. Every one of those but the vouch factor reads the item's own text,
+which its author controls. The vouch factor reads something outside it: a
+story from an open-submission route (``score.vouch.roles``) counts at
+``score.vouch.unvouched`` until its ``traction`` (Hacker News points, GitHub
+stars, Hugging Face upvotes) reaches a threshold. The Brief ledger admits a
+card at that score, and the feed API serves the Brief in the order it
+composes from those scores. ``lib/reader-order.js`` owns that
 rule, and a tool that needs the order asks the feed handler. Everything here
 is a pure function of ``config/reader_rank.yaml``.
 
@@ -16,8 +21,8 @@ A labelled Brief card carries (``card_fields``)::
                "rubric": "reader-v1"},
     "reader_score": 0.5512
 
-``reader.stale`` is added when the stale factor is under 1. A card that was
-not labelled has neither field.
+``reader.stale`` and ``reader.vouch`` are added when their factor is under 1.
+A card that was not labelled has neither field.
 """
 
 from __future__ import annotations
@@ -81,6 +86,22 @@ def validate_config(cfg: Any) -> dict[str, Any]:
         table = stale.get(key)
         if not isinstance(table, dict) or not all(_number(hours) and hours > 0 for hours in table.values()):
             raise ValueError(f"reader_rank score.stale.{key} needs positive hours per job")
+    vouch = score.get("vouch")
+    roles = vouch.get("roles") if isinstance(vouch, dict) else None
+    signals = vouch.get("signals") if isinstance(vouch, dict) else None
+    unvouched = vouch.get("unvouched") if isinstance(vouch, dict) else None
+    if (
+        not isinstance(roles, list)
+        or not all(isinstance(role, str) and role.strip() for role in roles)
+        or not isinstance(signals, dict)
+        or not signals
+        or not all(isinstance(name, str) and _number(value) and value > 0 for name, value in signals.items())
+        or not _number(unvouched)
+        or not 0 < unvouched <= 1
+    ):
+        raise ValueError(
+            "reader_rank score.vouch needs roles (a list), signals (a positive threshold each) and unvouched in (0, 1]"
+        )
     composition = cfg.get("composition")
     if not isinstance(composition, dict) or not all(_number(composition.get(key)) for key in COMPOSITION_KEYS):
         raise ValueError(f"reader_rank composition needs a number for each of {', '.join(COMPOSITION_KEYS)}")
@@ -164,8 +185,25 @@ def stale_factor(job: str, lag_hours: float | None, cfg: dict[str, Any]) -> floa
     return max(float(stale["floor"]), 0.5 ** ((lag_hours - float(grace)) / float(half_life)))
 
 
-def reader_score(labels: Labels, judge_score: float | None, cfg: dict[str, Any], lag_hours: float | None = None) -> float:
-    """The product of the label terms, the judge term and the stale factor. ``labels`` must be clean."""
+def vouch_factor(source_role: Any, traction: Any, cfg: dict[str, Any]) -> float:
+    """1.0 unless the story came from an open-submission route and nothing outside it has picked it up.
+
+    A role in ``score.vouch.roles`` needs a vouch: any ``traction`` signal at or
+    above its threshold in ``score.vouch.signals``. Without one the factor is
+    ``score.vouch.unvouched``.
+    """
+    vouch = cfg["score"]["vouch"]
+    if str(source_role or "") not in vouch["roles"]:
+        return 1.0
+    traction = traction if isinstance(traction, dict) else {}
+    for signal, threshold in vouch["signals"].items():
+        value = traction.get(signal)
+        if _number(value) and value >= threshold:
+            return 1.0
+    return float(vouch["unvouched"])
+
+
+def _score(labels: Labels, judge_score: float | None, cfg: dict[str, Any], stale: float, vouch: float) -> float:
     terms = cfg["score"]
     judge = terms["judge"]
     score = float(judge["base"]) + float(judge["weight"]) * float(judge["unjudged"] if judge_score is None else judge_score)
@@ -174,16 +212,56 @@ def reader_score(labels: Labels, judge_score: float | None, cfg: dict[str, Any],
             score *= float(spec["values"][labels[name]]["weight"])
         elif not (terms[name].get("skip_when") and _matches(labels, terms[name]["skip_when"])):
             score *= float(terms[name]["base"]) + float(terms[name]["weight"]) * float(labels[name])
-    return score * stale_factor(str(labels.get("job")), lag_hours, cfg)
+    return score * stale * vouch
 
 
-def card_fields(labels: Labels, judge_score: float | None, cfg: dict[str, Any], lag_hours: float | None = None) -> dict[str, Any]:
+def reader_score(
+    labels: Labels, judge_score: float | None, cfg: dict[str, Any], lag_hours: float | None = None, vouch: float = 1.0
+) -> float:
+    """The product of the label terms, the judge term, the stale factor and the vouch factor
+    (``vouch_factor``). ``labels`` must be clean."""
+    return _score(labels, judge_score, cfg, stale_factor(str(labels.get("job")), lag_hours, cfg), vouch)
+
+
+def _with_factors(reader: dict[str, Any], stale: float, vouch: float) -> dict[str, Any]:
+    out = {key: value for key, value in reader.items() if key not in ("stale", "vouch")}
+    for key, factor in (("stale", stale), ("vouch", vouch)):
+        if round(factor, DECIMALS) < 1.0:
+            out[key] = round(factor, DECIMALS)
+    return out
+
+
+def card_fields(
+    labels: Labels, judge_score: float | None, cfg: dict[str, Any], lag_hours: float | None = None, vouch: float = 1.0
+) -> dict[str, Any]:
     """The two fields a labelled Brief card carries."""
-    reader = {**labels, "rubric": str(cfg["version"])}
-    stale = round(stale_factor(str(labels.get("job")), lag_hours, cfg), DECIMALS)
-    if stale < 1.0:
-        reader["stale"] = stale
-    return {"reader": reader, "reader_score": round(reader_score(labels, judge_score, cfg, lag_hours), DECIMALS)}
+    stale = stale_factor(str(labels.get("job")), lag_hours, cfg)
+    return {
+        "reader": _with_factors({**labels, "rubric": str(cfg["version"])}, stale, vouch),
+        "reader_score": round(_score(labels, judge_score, cfg, stale, vouch), DECIMALS),
+    }
+
+
+def rescore(card: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any] | None:
+    """A labelled card's ``reader`` and ``reader_score`` under its current ``source_role`` and ``traction``.
+
+    Reads only the card: its labels, ``judge_score``, the stored ``reader.stale``
+    and the rubric it was labelled with. While the vouch factor is the one the
+    card already carries, the card's own two fields come back unchanged, so a
+    rescore never moves a score by rounding. None for a card without clean labels.
+    """
+    reader = card.get("reader")
+    labels = clean_labels(reader, cfg)
+    if labels is None or not _number(card.get("reader_score")):
+        return None
+    vouch = vouch_factor(card.get("source_role"), card.get("traction"), cfg)
+    if round(vouch, DECIMALS) == float(reader.get("vouch", 1.0)):
+        return {"reader": reader, "reader_score": card["reader_score"]}
+    stale = float(reader.get("stale", 1.0))
+    return {
+        "reader": _with_factors(reader, stale, vouch),
+        "reader_score": round(_score(labels, card.get("judge_score"), cfg, stale, vouch), DECIMALS),
+    }
 
 
 def shared_config(cfg: dict[str, Any]) -> dict[str, Any]:

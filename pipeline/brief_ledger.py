@@ -308,10 +308,11 @@ def _reader_fields(
     reader_cfg: dict[str, Any],
     seen: datetime | None,
     published: Any,
+    vouch: float,
 ) -> dict[str, Any]:
     pub = parse_ts(published)
     lag_hours = (seen - pub).total_seconds() / 3600 if seen and pub else None
-    return reader_rank.card_fields(labels, judge_score, reader_cfg, lag_hours)
+    return reader_rank.card_fields(labels, judge_score, reader_cfg, lag_hours, vouch)
 
 
 def admission_score(
@@ -319,8 +320,15 @@ def admission_score(
     config: dict[str, Any],
     reader_cfg: dict[str, Any] | None,
     seen: datetime | None,
+    role: str,
 ) -> tuple[float, str, dict[str, Any]]:
-    """(utility, utility_basis, reader fields) for a pool row. ``seen`` is its first sighting."""
+    """(utility, utility_basis, reader fields) for a pool row.
+
+    ``seen`` is its first sighting and ``role`` the source role its card is
+    stored with. A row from an open route is scored with whatever ``traction``
+    it carries, usually none: the run's traction step lifts it once something
+    outside picks it up.
+    """
     if deck_select.is_release(row):
         tiers = config.get("release") or {}
         tier = str(row.get("release_tier") or "unknown")
@@ -328,7 +336,8 @@ def admission_score(
     labels = reader_rank.clean_labels(row.get("reader"), reader_cfg) if reader_cfg else None
     if labels is None:
         return 0.0, UNLABELLED, {}
-    fields = _reader_fields(labels, row.get("judge_score"), reader_cfg, seen, row.get("published"))
+    vouch = reader_rank.vouch_factor(role, row.get("traction"), reader_cfg)
+    fields = _reader_fields(labels, row.get("judge_score"), reader_cfg, seen, row.get("published"), vouch)
     return fields["reader_score"], READER_BASIS, fields
 
 
@@ -472,7 +481,8 @@ def stamp_reader_fields(
             if labels is None:
                 continue
             seen = _first_sighting(sightings, sid, item.get("url")) or parse_ts(item.get("admitted_at"))
-            item.update(_reader_fields(labels, item.get("judge_score"), reader_cfg, seen, item.get("published")))
+            vouch = reader_rank.vouch_factor(item.get("source_role"), item.get("traction"), reader_cfg)
+            item.update(_reader_fields(labels, item.get("judge_score"), reader_cfg, seen, item.get("published"), vouch))
             changed += 1
         elif item.get("utility_basis") == READER_BASIS or not isinstance(item.get("reader_score"), (int, float)):
             continue
@@ -766,7 +776,7 @@ def _admit(
         if not sid:
             continue
         seen = _first_sighting(sightings, sid, row.get("url")) or first_seen
-        total, basis, reader = admission_score(row, config, reader_cfg, seen)
+        total, basis, reader = admission_score(row, config, reader_cfg, seen, _source_role(row, editorial_cfg))
         prev = best.get(sid)
         if prev is None or (-total, first_seen, key) < (-prev[0], prev[1], prev[2]):
             coverage = _merge_coverage(row.get("also_covered"), prev[3].get("also_covered") if prev else [])

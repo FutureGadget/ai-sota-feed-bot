@@ -104,7 +104,7 @@ labels:
       stop. Answer no for background, general interest, research with no
       usable artifact, and news about companies.
 
-# reader_score = job * distance * M * A * J * STALE
+# reader_score = job * distance * M * A * J * STALE * VOUCH
 #   job, distance  the chosen value's weight
 #   M  measured.base + measured.weight * measured, or 1 for a card that matches
 #      measured.skip_when (a change is judged by what changed, not by
@@ -117,6 +117,13 @@ labels:
 #      from `published` to the feed's first sighting of the story, so the
 #      factor is fixed when the card is scored and does not decay through the
 #      day. A card with no usable `published` time gets 1.
+#   VOUCH  1 for a story from a curated route. A story from a route in
+#      vouch.roles, where anyone can submit, gets 1 once one of its `traction`
+#      numbers reaches its threshold in vouch.signals, and vouch.unvouched
+#      until then. Every other term reads the story's own text, which its
+#      author writes; this one reads what readers outside it did. The hourly
+#      run stamps `traction` (pipeline/traction.py) and rescores a card whose
+#      factor moved.
 score:
   stale:
     floor: 0.25
@@ -133,6 +140,22 @@ score:
     base: 0.5
     weight: 0.5
     unjudged: 0.5
+  # Hacker News, arXiv and Papers with Code take any submission, so a
+  # one-star personal repository or an unread paper arrives with the same
+  # labels as a launch the field picked up. 10 Hacker News points is the
+  # recap bundles' vote floor (config/decks.yaml `hn_min_points`). On the
+  # ledgers of 2026-12-03 to 12-06, 49 of 52 Hacker News cards had 1 to 6
+  # points, the Show HN repositories that took seats had 0 to 8 stars, and 3
+  # of 31 core arXiv papers had a Hugging Face paper page, with 37 to 77
+  # upvotes; 100 stars and 10 upvotes sit well clear of both groups. In the
+  # replay of those days at 0.5, with the seat floor at 0.25, unvouched new
+  # papers fell to 0.16 to 0.19 and a Show HN repository with 3 points and 8
+  # stars to 0.22, under the floor, while the paper with 37 upvotes kept its
+  # 0.36 and its seat. `roles: []` or `unvouched: 1` turns the rule off.
+  vouch:
+    roles: [community, research, aggregator]
+    signals: {hn_points: 10, github_stars: 100, hf_upvotes: 10}
+    unvouched: 0.5
 
 # The composed reader order. lib/reader-order.js owns the rule and builds the
 # order at request time, like the display caps. These are its numbers. The
