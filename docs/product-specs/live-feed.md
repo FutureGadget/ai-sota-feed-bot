@@ -285,12 +285,15 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   1), or a URL on a known publisher's own site. The first four are `traction`
   numbers with a threshold each (`score.vouch.signals`). The fifth is
   standing, not traction: `score.vouch.publishers` is the owner's list of
-  domains, and a URL whose host is one of them or a subdomain of one (on a
+  105 publishers' own hosts (drawn from the hosts that reached the feed
+  through Hacker News; the decision log has how), and a URL whose host is one of them or a subdomain of one (on a
   label boundary: `notscale.com` does not match `scale.com`) is vouched for.
   It is read from the card's URL, stored nowhere and adds no field. The list
-  names a publisher's own site, never a host anyone can publish on, and
-  `reader_rank.validate_config` refuses github.com, vercel.app, substack.com
-  and the like. It applies to every job. When the factor is
+  names the narrowest host that is a publisher's own (`blog.google`, never
+  `google.com`), and `reader_rank.validate_config` refuses a shared host
+  anyone can publish on (`SHARED_HOSTS`), an entry with a scheme, a path,
+  uppercase or a leading `www.`, and a duplicate. A name on the list only
+  lifts the discount; the labels still judge the article. It applies to every job. When the factor is
   under 1.0 the card records it as `reader.vouch`. The numbers are
   `score.vouch` in `config/reader_rank.yaml`; `roles: []` or `unvouched: 1`
   turns the rule off. The reasons and the replay are in `reader-order.md`

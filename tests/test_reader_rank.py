@@ -138,8 +138,30 @@ class VouchTest(unittest.TestCase):
         self.assertEqual(factor("https://someone.github.io/x"), 0.5, "another subdomain of the shared host")
         self.assertEqual(factor("https://scale.com/x", vouch_cfg(publishers=[])), 0.5, "an empty list vouches for nothing")
         reader_rank.validate_config(vouch_cfg(publishers=[]))
-        reader_rank.validate_config(vouch_cfg(publishers=["www.scale.com"]))
-        self.assertEqual(factor("https://scale.com/x", vouch_cfg(publishers=["www.scale.com"])), 1.0)
+
+    def test_the_shipped_list_vouches_for_publishers_own_hosts_and_not_for_anyones_pages(self):
+        reader_rank.validate_config(CFG)
+
+        def factor(url: str) -> float:
+            return reader_rank.vouch_factor({"source_role": "community", "url": url}, CFG)
+
+        for url in ("https://labs.scale.com/x", "https://alignment.openai.com/post", "https://ideas.fin.ai/p/x", "https://www.uber.com/blog/x"):
+            with self.subTest(url=url):
+                self.assertEqual(factor(url), 1.0)
+        for url in ("https://docs.google.com/document/d/x", "https://buy.stripe.com/abc", "https://someone.github.io/post"):
+            with self.subTest(url=url):
+                self.assertLess(factor(url), 1.0)
+
+    def test_a_publisher_entry_that_is_not_a_publishers_own_bare_host_does_not_load(self):
+        for entry in (
+            "github.io", "google.com", "stripe.com", "substack.com", "news.ycombinator.com",
+            "https://scale.com", "scale.com/blog", "Scale.com", "www.scale.com", "localhost", "", 3,
+        ):
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                reader_rank.validate_config(vouch_cfg(publishers=[entry]))
+        with self.assertRaises(ValueError):
+            reader_rank.validate_config(vouch_cfg(publishers=["scale.com", "scale.com"]))
+        reader_rank.validate_config(vouch_cfg(publishers=["microsoft.github.io", "developer.apple.com", "stripe.dev"]))
 
     def test_the_rule_is_off_with_no_roles_or_a_factor_of_one(self):
         for cfg in (vouch_cfg(roles=[]), vouch_cfg(unvouched=1)):
@@ -168,9 +190,6 @@ class VouchTest(unittest.TestCase):
             vouch_cfg(unvouched=1.5),
             vouch_cfg(unvouched=None),
             vouch_cfg(publishers="scale.com"),
-            vouch_cfg(publishers=["localhost"]),
-            vouch_cfg(publishers=["github.com"]),
-            vouch_cfg(publishers=["www.substack.com"]),
         ):
             with self.subTest(vouch=broken["score"].get("vouch")), self.assertRaises(ValueError):
                 reader_rank.validate_config(broken)

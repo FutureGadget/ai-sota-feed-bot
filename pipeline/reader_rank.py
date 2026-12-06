@@ -29,6 +29,7 @@ A card that was not labelled has neither field.
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -47,12 +48,16 @@ COMPOSITION_KEYS = (
 )
 
 Labels = dict[str, Any]
-# Hosts where anyone can publish. A publisher on one of them is vouched for by
-# its own subdomain (microsoft.github.io), never by the host itself.
+# Hosts where anyone can publish under the name, so the name vouches for
+# nothing. A publisher's own subdomain of one is allowed (microsoft.github.io).
 SHARED_HOSTS = frozenset({
-    "github.com", "github.io", "gitlab.com", "huggingface.co", "medium.com", "substack.com", "vercel.app",
-    "netlify.app", "pages.dev", "blogspot.com", "wordpress.com", "dev.to", "arxiv.org", "news.ycombinator.com",
+    "github.com", "github.io", "gist.github.com", "gitlab.com", "codeberg.org", "huggingface.co", "hf.space",
+    "google.com", "apple.com", "amazon.com", "stripe.com", "vercel.app", "netlify.app", "pages.dev", "workers.dev",
+    "substack.com", "medium.com", "dev.to", "hashnode.dev", "wordpress.com", "blogspot.com", "notion.site", "x.com",
+    "twitter.com", "youtube.com", "youtu.be", "reddit.com", "linkedin.com", "news.ycombinator.com", "npmjs.com",
+    "pypi.org", "crates.io", "arxiv.org", "zenodo.org", "lesswrong.com",
 })
+_PUBLISHER = re.compile(r"^(?!www\.)[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
 
 
 def _number(value: Any) -> bool:
@@ -103,7 +108,6 @@ def validate_config(cfg: Any) -> dict[str, Any]:
         not isinstance(roles, list)
         or not all(isinstance(role, str) and role.strip() for role in roles)
         or not isinstance(publishers, list)
-        or not all(isinstance(domain, str) and "." in domain.strip(". ") for domain in publishers)
         or not isinstance(signals, dict)
         or not signals
         or not all(isinstance(name, str) and _number(value) and value > 0 for name, value in signals.items())
@@ -114,9 +118,7 @@ def validate_config(cfg: Any) -> dict[str, Any]:
             "reader_rank score.vouch needs roles and publishers (lists), signals (a positive threshold each) "
             "and unvouched in (0, 1]"
         )
-    shared = sorted(SHARED_HOSTS & {_domain(domain) for domain in publishers})
-    if shared:
-        raise ValueError(f"reader_rank score.vouch.publishers names a shared host anyone can publish on: {', '.join(shared)}")
+    _check_publishers(publishers)
     composition = cfg.get("composition")
     if not isinstance(composition, dict) or not all(_number(composition.get(key)) for key in COMPOSITION_KEYS):
         raise ValueError(f"reader_rank composition needs a number for each of {', '.join(COMPOSITION_KEYS)}")
@@ -200,14 +202,22 @@ def stale_factor(job: str, lag_hours: float | None, cfg: dict[str, Any]) -> floa
     return max(float(stale["floor"]), 0.5 ** ((lag_hours - float(grace)) / float(half_life)))
 
 
-def _domain(value: Any) -> str:
-    domain = str(value or "").strip().strip(".").lower()
-    return domain[4:] if domain.startswith("www.") else domain
+def _check_publishers(publishers: list[Any]) -> None:
+    """Each entry a bare lowercase host (no scheme, path or leading ``www.``), once, and not a shared host."""
+    seen: set[str] = set()
+    for domain in publishers:
+        if not isinstance(domain, str) or not _PUBLISHER.match(domain):
+            raise ValueError(f"reader_rank score.vouch.publishers needs bare lowercase hosts without www.: {domain!r}")
+        if domain in SHARED_HOSTS:
+            raise ValueError(f"reader_rank score.vouch.publishers names a shared host anyone can publish on: {domain}")
+        if domain in seen:
+            raise ValueError(f"reader_rank score.vouch.publishers lists {domain} twice")
+        seen.add(domain)
 
 
 def _known_publisher(url: Any, publishers: list[str]) -> bool:
     host = (urlsplit(str(url or "").strip()).hostname or "").rstrip(".").lower()
-    return bool(host) and any(host == d or host.endswith("." + d) for d in map(_domain, publishers) if d)
+    return bool(host) and any(host == domain or host.endswith("." + domain) for domain in publishers)
 
 
 def vouch_factor(card: dict[str, Any], cfg: dict[str, Any]) -> float:

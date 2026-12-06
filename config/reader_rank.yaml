@@ -158,16 +158,134 @@ score:
   # the owner valued ("Cancellation Is Not Reclamation", "Are They Really
   # Multi-Agent?"). `roles: []` or `unvouched: 1` turns the rule off.
   #
-  # `publishers` is the owner's list of publishers whose own name vouches for
-  # an article that arrives through an open route: the article's host is the
-  # domain or a subdomain of it (notscale.com does not match scale.com). Only
-  # a publisher's own site belongs here, never a host anyone can publish on
-  # (github.com, vercel.app, substack.com; reader_rank.py refuses those).
-  # The AWS MadPot report on aboutamazon.com arrived only through Hacker News,
-  # with 2 points, and would otherwise count at half.
+  # `publishers` is the owner's list of publishers whose own site vouches
+  # for an article that arrives through an open route. The owner keeps it.
+  # An entry matches its host and every subdomain of it, on a label boundary
+  # (notscale.com does not match scale.com), so list the narrowest host that
+  # is the publisher's own: blog.google, cloud.google.com and
+  # developers.googleblog.com, never google.com, because docs.google.com is
+  # anyone's document; stripe.dev, not stripe.com, because buy.stripe.com is
+  # anyone's payment link; developer.apple.com, not apple.com. A name on the
+  # list only lifts the discount: the labels still judge the article.
+  # reader_rank.py refuses a shared host (SHARED_HOSTS), a scheme, a path,
+  # uppercase, a leading www. and a duplicate. Drawn from the 2,218 stories
+  # from 1,031 hosts that reached the feed through Hacker News since
+  # 2026-04 (data/stories/); it covers 185 of them.
   vouch:
     roles: [community, research, aggregator]
-    publishers: [aboutamazon.com, microsoft.github.io, risemsr.github.io, scale.com, fin.ai]
+    publishers:
+      # Sites of sources the feed already follows: their article sometimes reaches
+      # us through Hacker News first.
+      - anthropic.com
+      - openai.com
+      - claude.com
+      - aws.amazon.com
+      - blog.cloudflare.com
+      - databricks.com
+      - github.blog
+      - blog.google
+      - cloud.google.com
+      - deepmind.google
+      - langchain.com
+      - modal.com
+      - blogs.nvidia.com
+      - vllm.ai
+      - infoq.com
+      - latent.space
+      - simonwillison.net
+      - hamel.dev
+      - eugeneyan.com
+      - interconnects.ai
+      - philschmid.de
+      - lilianweng.github.io
+      - sebastianraschka.com
+      - semianalysis.com
+      - addyosmani.com
+      - lucumr.pocoo.org
+      - archerhume.com
+      - kunchenguid.com
+      - felixrieseberg.com
+      # Engineering organizations and AI vendors seen in the feed.
+      - uber.com
+      - stripe.dev
+      - coinbase.com
+      - engineering.fb.com
+      - eng.snap.com
+      - airbnb.tech
+      - dropbox.tech
+      - wix.engineering
+      - notion.com
+      - blog.jetbrains.com
+      - vercel.com
+      - cursor.com
+      - cerebras.ai
+      - together.ai
+      - fireworks.ai
+      - mistral.ai
+      - openrouter.ai
+      - llamaindex.ai
+      - baseten.co
+      - modular.com
+      - wandb.ai
+      - langfuse.com
+      - sierra.ai
+      - harvey.ai
+      - thinkingmachines.ai
+      - artificialanalysis.ai
+      - scale.com
+      - fin.ai
+      - inngest.com
+      - temporal.io
+      - clickhouse.com
+      - supabase.com
+      - honeycomb.io
+      - elastic.co
+      - digitalocean.com
+      - posthog.com
+      - blog.n8n.io
+      - oxide.computer
+      - tenstorrent.com
+      - microsoft.com
+      - microsoft.ai
+      - microsoft.github.io
+      - risemsr.github.io
+      - developers.googleblog.com
+      - opensource.googleblog.com
+      - research.google
+      - projectzero.google
+      - aboutamazon.com
+      - developer.apple.com
+      - developer.chrome.com
+      - developer.nvidia.com
+      - research.nvidia.com
+      # Security research.
+      - research.checkpoint.com
+      - thezdi.com
+      - socket.dev
+      - endorlabs.com
+      - aikido.dev
+      # Research organizations and universities.
+      - epoch.ai
+      - metr.org
+      - redwoodresearch.org
+      - nist.gov
+      - stanford.edu
+      - washington.edu
+      - cam.ac.uk
+      # Press with an editorial desk: two or more recap picks, or five or more
+      # stories, through Hacker News.
+      - arstechnica.com
+      - bleepingcomputer.com
+      - wired.com
+      - techcrunch.com
+      - theregister.com
+      - bloomberg.com
+      - thenewstack.io
+      - technologyreview.com
+      - spectrum.ieee.org
+      - theverge.com
+      - venturebeat.com
+      - the-decoder.com
     signals: {hn_points: 10, github_stars: 100, hf_upvotes: 10, arxiv_accepted: 1}
     unvouched: 0.5
 
