@@ -203,7 +203,7 @@ def overlay(source: dict[str, Any], artifact: dict[str, Any], fields: list[str])
         translated = value_at(artifact, address)
         if not isinstance(translated, str) or not translated.strip():
             continue
-        if address[-1] == "html" and not same_markup(english, translated):
+        if not shown(address, english, translated):
             continue
         set_at(localized, address, translated)
     return localized
@@ -252,14 +252,28 @@ def stored_translations(artifact: dict[str, Any], version: int) -> dict[str, str
     return stored
 
 
-def is_complete(artifact: dict[str, Any], source: Any, fields: list[str], version: int) -> bool:
-    """False when the artifact's record misses a string ``fields`` names in ``source``.
+def shown(address: Address, english: str, translated: str) -> bool:
+    """Whether the page shows ``translated`` for the field at ``address``: an
+    ``html`` field only when its markup is the English one (``overlay``)."""
+    return address[-1] != "html" or same_markup(english, translated)
 
-    That happens when the contract gains a field, or the record is of another
-    version. An artifact without a record was translated whole, by hand or by
-    an agent, and is judged by its source hash alone.
+
+def reusable(stored: dict[str, str], address: Address, english: str) -> str | None:
+    """The stored translation of ``english`` (``stored_translations``), unless the page would not show it."""
+    translated = stored.get(field_hash(english))
+    return translated if translated is not None and shown(address, english, translated) else None
+
+
+def is_complete(artifact: dict[str, Any], source: Any, fields: list[str], version: int) -> bool:
+    """False when the artifact's record misses a string ``fields`` names in ``source``,
+    or holds a translation the page would not show.
+
+    That happens when the contract gains a field, the record is of another
+    version, or an ``html`` translation changed the markup. An artifact without
+    a record was translated whole, by hand or by an agent, and is judged by its
+    source hash alone.
     """
     if not isinstance(artifact.get(FIELD_RECORD_KEY), dict):
         return True
     stored = stored_translations(artifact, version)
-    return all(field_hash(text) in stored for _, text in entries(source, fields))
+    return all(reusable(stored, address, text) is not None for address, text in entries(source, fields))

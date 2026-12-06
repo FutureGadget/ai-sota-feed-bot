@@ -141,7 +141,9 @@ def _save(root: Path, details: dict[str, Any], base: str) -> str:
         index = Path(tmp) / "index"
         _git(root, "read-tree", base, index=index)
         if (root / "data/i18n").is_dir():
-            _git(root, "add", "--all", "--", "data/i18n", index=index)
+            # A worker writes a page to <name>.json.tmp and renames it. Such a
+            # file is not an output, and it can be gone before git reads it.
+            _git(root, "add", "--all", "--", "data/i18n", ":(exclude,glob)data/i18n/**/*.tmp", index=index)
         tree = _git(root, "write-tree", index=index).stdout.strip()
     message = f"i18n: checkpoint {details['run_id']}\n\n{json.dumps(details, sort_keys=True)}\n"
     commit = _git(root, "commit-tree", tree, "-p", base, "-m", message).stdout.strip()

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 import translate as static_translate  # noqa: E402
-from claude_fakes import PREFIX, EchoClient, LimitedClient  # noqa: E402
+from claude_fakes import PREFIX, EchoClient, LimitedClient, reply  # noqa: E402
 
 LEDGER = "data/i18n/translation_spend.json"
 TOPIC_FIELDS = ["title", "summary", "entries[].title", "entries[].html"]
@@ -92,6 +92,23 @@ class PlanPageTests(unittest.TestCase):
         self.assertEqual(record["fields"]["title"], static_translate.i18n_fields.field_hash("Agent memory"))
         self.assertEqual(len(record["fields"]["title"]), static_translate.i18n_fields.HASH_CHARS)
         self.assertEqual(static_translate.i18n_fields.parse_address("entries[1].html"), ["entries", 1, "html"])
+
+
+class EmphasisClient(EchoClient):
+    """Translates like EchoClient, and wraps the body of each ``html`` field ``adds_emphasis``
+    picks in a tag the English does not have, as the model sometimes does."""
+
+    def __init__(self, adds_emphasis):
+        super().__init__()
+        self.adds_emphasis = adds_emphasis
+
+    def create(self, **kwargs):
+        self.calls.append(kwargs)
+        fields = self.requested_fields(kwargs)
+        return reply({
+            key: PREFIX + (text.replace("<p>", "<p><em>").replace("</p>", "</em></p>") if self.adds_emphasis(text) else text)
+            for key, text in fields.items()
+        })
 
 
 class ReuseRunTests(unittest.TestCase):
@@ -229,6 +246,49 @@ class ReuseRunTests(unittest.TestCase):
         again = EchoClient()
         self.assertEqual(self.run_translate([topic([entry(1), entry(2)], source_hash="h2")], again), 0)
         self.assertEqual(again.calls, [])
+
+    # An ``html`` translation whose tags differ from the English is never shown,
+    # so it must be asked for again.
+    def test_a_translation_that_changed_the_markup_is_not_kept_and_is_asked_for_again(self):
+        fields = static_translate.i18n_fields
+        page = topic([entry(1), entry(2)])
+        self.assertEqual(self.run_translate([page], EmphasisClient(lambda text: "entry 2" in text)), 0)
+
+        artifact = self.artifact(page)
+        self.assertEqual(artifact["entries"][0]["html"], PREFIX + "<p>Body of entry 1.</p>")
+        self.assertEqual(artifact["entries"][1]["html"], "<p>Body of entry 2.</p>", "the English stands in")
+        self.assertNotIn("entries[1].html", artifact[fields.FIELD_RECORD_KEY]["fields"])
+        self.assertFalse(fields.is_complete(artifact, page["source"], TOPIC_FIELDS, 1), "the exporter lists the page again")
+
+        again = EchoClient()
+        self.assertEqual(self.run_translate([page], again), 0)
+        self.assertEqual(self.sent(again), ["<p>Body of entry 2.</p>"])
+        self.assertEqual(self.artifact(page)["entries"][1]["html"], PREFIX + "<p>Body of entry 2.</p>")
+
+    def test_a_recorded_translation_that_changed_the_markup_is_asked_for_again(self):
+        # Artifacts written before this check hold such translations with a record.
+        fields = static_translate.i18n_fields
+        page = topic([entry(1), entry(2)])
+        self.first_translation(page)
+        path = self.root / page["artifact_path"]
+        artifact = json.loads(path.read_text())
+        artifact["entries"][1]["html"] = "<p><em>번역 2</em></p>"
+        path.write_text(json.dumps(artifact, ensure_ascii=False))
+        self.assertFalse(fields.is_complete(artifact, page["source"], TOPIC_FIELDS, 1))
+
+        again = EchoClient()
+        self.assertEqual(self.run_translate([page], again), 0)
+        self.assertEqual(self.sent(again), ["<p>Body of entry 2.</p>"])
+
+
+    def test_a_page_named_by_id_is_looked_for_among_every_candidate(self):
+        page = topic([entry(1)])
+        with patch.object(static_translate.exporter, "build_export", return_value={"items": [copy.deepcopy(page)]}) as export:
+            static_translate.translate_candidates(
+                locale="ko", surfaces=None, target_id="agent-memory", limit=10,
+                dry_run=False, include_fresh=False, client=EchoClient(),
+            )
+        self.assertIsNone(export.call_args.kwargs["limit"], "no cap may hide the named page")
 
 
 class LanguageLoopTests(unittest.TestCase):
