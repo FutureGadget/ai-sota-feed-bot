@@ -29,6 +29,7 @@ An item with a missing field gets no entry and stays English.
 
 import argparse
 import hashlib
+import html
 import json
 import os
 import re
@@ -122,13 +123,26 @@ def load_links(path: Path) -> dict[str, str]:
 
 
 def localized_links(catalog: list[dict[str, Any]], locale: str, root: Path) -> dict[str, str]:
-    """Catalog item id -> the item's page in ``locale``, for the pages rendered there."""
+    """Catalog item id -> the item's page in ``locale``, for the pages that are current there.
+
+    A page whose English changed after it was translated stays on disk with
+    its old text. The renderer marks only a page it rendered from a current
+    translation (``data-editorial-opened``), so an item whose page lacks the
+    mark keeps its English link: the reader who follows "updated" reaches the
+    updated text.
+    """
     prefix = locales.get(locale).path_prefix
     web = root / "web" / prefix.strip("/")
     links = {}
     for item in catalog:
         href = str(item.get("href") or "")
-        if href.startswith("/") and (web / f"{href.strip('/')}.html").is_file():
+        if not href.startswith("/"):
+            continue
+        try:
+            page = (web / f"{href.strip('/')}.html").read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if f'data-editorial-opened="{html.escape(href)}"' in page:
             links[str(item["id"])] = f"{prefix}{href}"
     return dict(sorted(links.items()))
 

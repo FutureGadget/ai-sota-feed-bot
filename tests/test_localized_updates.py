@@ -205,9 +205,13 @@ class BuildLocalizedUpdatesTest(unittest.TestCase):
     # -- links to the reader's language ---------------------------------------
 
     def page(self, relative: str) -> None:
+        """A rendered page. A Korean one carries the mark the renderer gives a current translation."""
         path = self.root / "web" / relative
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("<!doctype html>", encoding="utf-8")
+        html = "<!doctype html>"
+        if relative.startswith("ko/"):
+            html += f'\n<html lang="ko" data-editorial-opened="/{relative.removeprefix("ko/").removesuffix(".html")}">'
+        path.write_text(html, encoding="utf-8")
 
     def links(self) -> dict:
         return json.loads(self.store_path.read_text(encoding="utf-8"))["links"]
