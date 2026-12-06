@@ -99,7 +99,7 @@ class FeedParamsTest(unittest.TestCase):
         self.assertIn("let limitState = '200';", page)
         self.assertIn("const DEFAULT_SECTION_LABELS = ['brief'];", page)
         self.assertIn("u.searchParams.set('window', 'arrival');", page)
-        self.assertIn("now.getTime() - 24 * 60 * 60 * 1000", page)
+        self.assertIn("from = new Date(end - 24 * 60 * 60 * 1000).toISOString();", page)
 
     def test_fetch_hands_the_params_to_the_feed_handler_and_parses_its_json(self) -> None:
         completed = subprocess.CompletedProcess([], 0, stdout='{"items": []}', stderr="")
