@@ -93,5 +93,10 @@
   "brief": "The vLLM project announces same-day serving support for Amazon Ergo, a 64-layer sparse mixture-of-experts decoder with 1,105.6B total parameters, roughly 55B active per token, and a 262,144-token vocabulary. Layer 0 is a dense ReLU² MLP, while layers 1 to 63 use 256 routed experts with top-8 routing plus one shared expert. The architecture uses 512-token sliding-window attention in three of every four layers and full 1M-context NoPE attention in every fourth layer, so only 16 layers store long-range KV cache. The routed experts ship pre-quantized in MXFP4 (626 GB) and MXFP8 (1.17 TB), with a BF16 checkpoint (2.22 TB) that can be quantized to MXFP8 at load. A single 8× H200 node can serve the MXFP4 checkpoint using Marlin W4A16 with a fused Triton MXFP8 activation kernel, and the Rust frontend is enabled by default.",
   "brief_source": "5c15663ee6d27fc5",
   "written_at": "2026-12-04T10:07:59.131315+00:00"
+ },
+ "2ffa3850e5dfaf7a": {
+  "brief": "The author, who previously worked on growth engineering at a mobile app company, contends that many firms are doubling AI token budgets to raise pull request volume, even though roughly half of those PRs are low quality and others stall in CI. Instead of counting PRs, the author recommends a cost-per-change metric, which covers devbox, CI, and staging compute along with retries, PR rescues, AI review bots, and rollbacks. The proposed factory is split into context, development, review, staging, and rollout stages, each with its own conversion rate and cost line. In a worked example, a change touching several services, a database, and a third-party API costs $380, of which AI review and session costs total $35 and tokens stay under 10%, with most of the expense going to human time and CI.",
+  "brief_source": "70fd845f66a68ced",
+  "written_at": "2026-12-06T17:10:30.439490+00:00"
  }
 }

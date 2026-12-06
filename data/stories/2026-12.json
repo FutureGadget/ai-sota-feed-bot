@@ -1691,6 +1691,22 @@
   "type": "news",
   "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo"
  },
+ "2ffa3850e5dfaf7a": {
+  "content_excerpt": "I spent a few years at a mobile app company where paid ads were the main growth channel, and a lot of the engineering effort went into optimizing the conversion funnel. From the moment a user clicked an ad, every interaction was instrumented and every step of the user journey was designed to drive paid subscriptions. If that funnel is leaking, you don’t double your ad budget. You look at where users are dropping off, form hypotheses, run A/B tests, and iterate until your unit economics improve. This is growth engineering 101. It’s also common sense. Unfortunately, common sense disappeared from the tech industry as soon as AI agents became a thing. I keep seeing companies double their ad token budgets to crank out more PRs so their CTOs can brag about PR volume on podcasts. Meanwhile, half those PRs are garbage, and the other half are stuck in CI pipelines that have been engineered to death to compensate for everything that’s broken elsewhere in the process. Before spending another dollar on a turnkey software factory, a context graph, a fleet of cloud agents, or yet another AI code review bot, I’d want to know how much of the code my agents already write makes it to production, what it costs to get it there, and where the rest gets stuck. Counting PRs is like counting app installs. Real users churn when onboarding breaks, so your funnel shows the problem. Agents don’t churn. They keep pushing commits until someone rescues the branch or merges it broken, and your PR count goes",
+  "first_seen": "2026-12-06T17:08:22.426302+00:00",
+  "id": "f59b103b8e125485",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-06T15:26:33+00:00",
+  "sid": "2ffa3850e5dfaf7a",
+  "source": "hackernews_ai",
+  "summary_1line": "An engineer argues that companies should measure the cost of getting each software change safely into production, rather than counting AI agent-generated pull requests, and proposes a five-stage model.",
+  "title": "Software factory is a conversion funnel for AI agents",
+  "type": "release",
+  "url": "https://matmati.dev/posts/software-factory-is-a-conversion-funnel",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "301f280f1b31ce15": {
   "content_excerpt": "I tried to bill LLM inference by the hour, the way a server host bills CPU and RAM. Every version I built landed right next to per-token billing. How often do you refresh your token usage to make sure you aren’t going over budget? I do it all the time. I never do that with my DigitalOcean droplets, and my CPU and RAM come from a shared pool of machines too. So why do LLMs bill like bandwidth instead of like a server? At Calendly I work on billing: seats, SKUs, add-ons. A server host bills by slices of CPU and RAM. So I wanted to know: if I sliced a GPU the same way, could customers get a predictable bill while the provider kept its margin? The code and every run behind this post are in dabbers/hourly-llm . I vibed the design around a SKU that looked like qwen2.5-7b-8k-30tps : a 7B model with 8,000 tokens of context at 30 tokens per second. Other tiers raised or lowered the context and TPS. Customers could buy slots on demand or reserve them, the way you’d keep a VM running for your requests. Slots were billed per second of runtime, plus a per-token charge for prompts. I simulated 4 kinds of customers, a chatbot, an agent, a note-taker that summarizes long documents, and batch jobs. The rough architecture is below. At first I targeted my 2080 Ti for free validations, then when scale questions came into play I ran against 4090s on RunPod. My assumption was the output of the LLM was the expensive part. That’s why output tokens cost more, right? Turns out that wasn’t the full sto",
   "first_seen": "2026-12-02T19:08:25.615509+00:00",
@@ -3935,6 +3951,18 @@
   "url": "https://www.anthropic.com/research/honeytokens",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "642e327ea6e9d887": {
+  "content_excerpt": "You can shake the jar hard enough to make it appear unified. For a moment, it blends. Then it separates. For decades, our systems were fundamentally deterministic. Given the same input, the system produced the same output. Even during the shift to cloud native architectures, that assumption remained intact. Microservices, containers, distributed systems and elastic infrastructure increased complexity but did not alter the procedural nature of execution. The old and the new could coexist because both followed deterministic rules. We are now integrating probabilistic, non deterministic systems into deterministic environments. These systems generate responses, infer intent, select tools dynamically and adapt based on contextual signals. Their outputs may vary even when inputs remain similar. The underlying execution path may not be explicitly defined in code. The tension is not about model performance. It is about architectural assumptions. In my recent book, Dear Software and AI Architect , I examine this shift in depth. This article introduces one core idea from that work: the architectural implications of mixing deterministic systems with probabilistic intelligence and gives you the opportunity to understand AI Architect’s New V-Impact Canvas. For instance: Input validation enforces structure. Access controls regulate permissions. Rate limits constrain usage. API contracts define boundaries. Workflow engines encode business rules. These controls assume predictable execution p",
+  "first_seen": "2026-12-06T17:10:30.531773+00:00",
+  "id": "b1f421bc4e91300e",
+  "published": "2026-12-06T15:22:49+00:00",
+  "sid": "642e327ea6e9d887",
+  "source": "hackernews_ai",
+  "summary_1line": "An essay argues that integrating probabilistic, non-deterministic AI systems into deterministic software environments creates architectural tension, since agents and tool orchestration produce execution paths that are not explicitly defined in code.",
+  "title": "Oil and Water Moment of AI Companies",
+  "type": "news",
+  "url": "https://www.infoq.com/articles/oil-water-moment-ai-architecture"
+ },
  "6475b470a9851c6e": {
   "content_excerpt": "Release 0.175.0-alpha.10",
   "first_seen": "2026-12-02T17:06:28.495922+00:00",
@@ -4266,6 +4294,18 @@
   "title": "Counterfeit Agency and Counterfeit Assessment of Authorship on Both Sides of the Artifact in Frontline Encounters of the AI Kind",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04312v1"
+ },
+ "6e4f3baca3e898ae": {
+  "content_excerpt": "LilCaddie is the caddie for your coding agents. It carries what they forget, keeps the scorecard, and does not let them call the job finished until the checks pass. It plugs into Claude Code, Codex, OpenCode, Gemini CLI and GitHub Copilot CLI, and keeps memory, context and the state of the work in one SQLite file outside the harness, so the work survives a session and continues in another tool. The example loop from lilcaddie init , with the output the real CLI prints, shortened. Start a piece of work from your phone, through a harness with a remote mode such as Claude Code's Remote Control. On your machine, more than one harness can take part in it, each on its own subscription. They share one record of what was learned and done, so they work as one, and you are asked only for what is yours to decide. An agent on its own says it is done when it is not, or goes round until the usage is spent. lilcaddie checks the work itself at every gate, and every loop has a budget. When something needs you, the run stops and waits. Claude Code, Codex, Gemini CLI, OpenCode and Copilot CLI read the same memory and the same place in the work, through the same tools. Hit a limit in one and carry on in another, with nothing left behind. A queue gives each piece of a large task to one taker, in a checkout of its own, so agents do not repeat or overwrite each other. What each learns is there for the next, and what they say to each other is recorded. Every action goes into a hash-chained record bu",
+  "first_seen": "2026-12-06T17:10:30.531773+00:00",
+  "id": "6292592c0414daad",
+  "published": "2026-12-06T14:43:11+00:00",
+  "sid": "6e4f3baca3e898ae",
+  "source": "hackernews_ai",
+  "summary_1line": "LilCaddie is a tool that keeps coding agents' memory, context and work state in one SQLite file outside the agent harness, so work can continue across sessions and tools like Claude Code and Codex.",
+  "title": "LilCaddie – keep agent state outside the harness",
+  "type": "news",
+  "url": "https://willcooley.github.io/lilcaddie/#top"
  },
  "6e8d518d10f8110d": {
   "first_seen": "2026-12-01T01:06:57.081508+00:00",
@@ -5281,6 +5321,18 @@
   "url": "https://github.com/Developing-Gamer/agent-sim",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "8c339c24fadc1caa": {
+  "content_excerpt": "Measured notes from running local LLMs on a Tesla V100 (Volta, sm_70) and a GTX 1070 (Pascal, sm_61), with an RTX 4070 (Ada, sm_89) as a control card. Most projects only test on newer hardware, so what actually happens on these cards is largely undocumented. Every number here was measured on the machines below; things that turned out wrong were corrected in place ( corrections ). From these tests, to Strata : a fix for images inside tool results ( #819 ), a V100 community benchmark ( #823 ), a V100 + 4070 split benchmark ( #850 ), a llama-swap how-to ( #829 ), a thinking-loop data point ( #728 ), and a mixed NVIDIA card-pair result for a split bug ( #690 ). I have this hardware sitting here — a Tesla V100, a GTX 1070, and an RTX 4070 — and most projects only test on newer cards, so behaviour on sm_70, Pascal and Ada often just isn't known. If you need something run on one of these, point me at a branch and a command and I'll run it and post the output. To be clear about scope: I'm offering to run things and report exactly what happened — numbers and logs from real hardware. I'm not offering to review your code, argue about design, or defend a patch. Measured llama.cpp and quantization results on Tesla V100 (sm_70), Pascal GTX 1070, and RTX 4070 - hardware most projects don't test on",
+  "first_seen": "2026-12-06T17:10:30.531773+00:00",
+  "id": "e2eacd39108c9d9e",
+  "published": "2026-12-06T16:11:05+00:00",
+  "sid": "8c339c24fadc1caa",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer reports measured local LLM results on a Tesla V100 (sm_70), a GTX 1070 (sm_61), and an RTX 4070 (sm_89) as a control, covering hardware that most projects do not test.",
+  "title": "Legacy GPU LLM Notes – Tesla V100 (Sm_70), Pascal GTX 1070, RTX 4070",
+  "type": "news",
+  "url": "https://github.com/christopherrobertbrooks-tech/legacy-gpu-llm-notes"
+ },
  "8c4e103a8b6113df": {
   "content_excerpt": "General-purpose agents excel at reasoning, planning, and tool use, yet reliable physical task completion remains challenging. World-action models (WAMs) can bridge this gap, but physical capability alone does not make them reliably accessible to an agent. We identify steerability as a core WAM requirement in agentic systems: correctly executing the current instruction across temporal granularities and under instruction updates. Pretraining steerable WAMs at scale faces two challenges: episode-level supervision rarely covers multi-granularity instructions, and missing action labels and embodiment heterogeneity hinder capability transfer. We present Kairos 3.2, a steerability-centric foundation WAM that scales egocentric pretraining to 200K hours. Hierarchical instruction trees align behaviors with instructions spanning atomic motions, subtasks, and long-horizon goals. We extract complementary 32-dim latent actions and 256-dim Omni Unified Action Space (OmniUAS) actions, and introduce Latent2Real to transfer large-scale motion priors into cross-embodiment control. A nested MoT-in-MoT architecture combines selective parameter sharing, single-pass future video prediction, and latent-physical action co-denoising; an action-conditioned world model guides action selection in the agent loop. Scaling pretraining from 50K to 200K hours raises real-robot few-shot success from 46.4% to 75.0% (vs. 50.0% real-only) and sequential-subtask success from 46.7% to 63.3%, with strong out-of-dist",
   "first_seen": "2026-12-03T02:07:07.799741+00:00",
@@ -5602,6 +5654,22 @@
   "title": "clipy: The AI-native screen recorder",
   "type": "news",
   "url": "https://github.com/clipy-recorder/clipy",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "92195b5b104c61f7": {
+  "content_excerpt": "Every six months, a new frontier model turns half of a multi-agent framework into dead weight. Auditing Sikemux exposed thousands of lines of Rust trying to out-think the model: an English cue-word memory engine, background LLM summarizers, compiled orchestrator prompts, fixed character caps slicing rules mid-word, and 70 upfront MCP tools. We deleted that scaffolding and rebuilt around a bare-minimum agent kernel : deterministic OS primitives in Rust, with cognition left to plain Markdown and editable skills. Below are the measurements that actually moved the needle (Apple Silicon, macOS APFS, tiktoken o200k_base ) and the traps they exposed. One law unifies all three: cognitive scaffolding written in code depreciates every six months, while OS physics and security invariants appreciate with every model jump. Because the kernel owns thread logs and workspace state, Claude Code, Codex, and Gemini stay swappable drivers. See the agent kernel docs and chats guide . Folding tool families into multiplexed tools cut our direct MCP catalog by 62.9% (70 down to 26 tools), exposing a trap that hits most MCP redesigns: Takeaway: Never pair multiplexed families with eager loading. Keep cold actions behind a lazy index, and move role playbooks into on-demand Markdown skills, cutting our orchestrator prompt by 84.9% (1,009 to 152 tokens). Our deleted memory stack paired background LLM summarizers with a heuristic contradiction detector using English stop-words, cue lists, and Jaccard sim",
+  "first_seen": "2026-12-06T17:08:22.426302+00:00",
+  "id": "a4f5f197748d4558",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-06T14:59:29+00:00",
+  "sid": "92195b5b104c61f7",
+  "source": "hackernews_ai",
+  "summary_1line": "The post describes Sikemux, an agent framework whose authors removed heuristic memory, summarizer and prompt scaffolding in favor of a bare-minimum Rust kernel with Markdown-based cognition.",
+  "title": "We Built a Bare-Minimum Agent Kernel",
+  "type": "news",
+  "url": "https://sikemux.com/blog/bare-minimum-agent-kernel",
   "why_it_matters": "Matches feed focus: agent."
  },
  "928f3fb9df0c3f1a": {
@@ -7138,6 +7206,18 @@
   "type": "news",
   "url": "https://github.com/arsentev-ai/arsguard",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "b3d5e8ab10b955b4": {
+  "content_excerpt": "Werkbank is a benchmark for language models that you serve yourself. Through any OpenAI-compatible chat-completions endpoint it hands the model 57 tasks with tools, checks the outcome of each one and records what every solved task cost in time and tokens. It is for people who run models on hardware of their own and want to know how well one setup (model, quantization, engine, context, hardware and thinking setting) works as an agent. The result page at the end of a series. This one shows made-up numbers: a scripted test endpoint replayed prepared answers, so it measures no model. One command installs Werkbank on its first call and then starts the guided start: The first call runs ./install.sh . It checks the prerequisites and names any missing one with its fix, builds .venv inside the checkout from lock files that pin every package by hash, pulls the pinned container image and checks both. It needs no administrator rights, writes files only inside the checkout (apart from pip's download cache and Docker's image store) and can run again safely. Later calls start directly. Installation has the options, the same steps by hand and the installation from a release archive without git. Each task is a prompt, a set of tools, a deterministic environment and an automatic check of the outcome: the final state, the submitted code or the final answer. Code that the model writes runs only in containers. This version has 57 tasks in eight categories: The task list names every task with its ",
+  "first_seen": "2026-12-06T17:08:22.426302+00:00",
+  "id": "4757a7419878ea95",
+  "published": "2026-12-06T16:10:32+00:00",
+  "sid": "b3d5e8ab10b955b4",
+  "source": "hackernews_ai",
+  "summary_1line": "Werkbank is an open benchmark that gives self-hosted LLMs 57 tool-using tasks through any OpenAI-compatible endpoint and records each solved task's time and token cost.",
+  "title": "Title: Show HN: Werkbank – 57 tool-using tasks to compare self-hosted LLM setups",
+  "type": "news",
+  "url": "https://github.com/aisyndicate-ch/victors-werkbank"
  },
  "b3f7d7ad28acad0e": {
   "first_seen": "2026-12-03T11:05:51.348571+00:00",
