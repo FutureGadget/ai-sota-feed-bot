@@ -7,9 +7,10 @@
    Spec: docs/product-specs/home-sections.md. */
 
 /* The page head hides the crawler copy from scripted readers until the zone
-   is drawn; .hs-live is the drawn zone. */
+   is drawn; .hs-live is the drawn zone. The page hides it again on every view
+   but the Brief, so the drawn rule leaves a hidden zone out. */
 .home-sections[hidden] { display:none; }
-.home-sections.hs-live { display:block; margin:3.5rem 0 1rem;
+.home-sections.hs-live:not([hidden]) { display:block; margin:3.5rem 0 1rem;
   --hs-body:color-mix(in srgb, var(--fg) 80%, var(--bg)); }
 .hs-live a { color:inherit; text-decoration:none; }
 .hs-live a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; }

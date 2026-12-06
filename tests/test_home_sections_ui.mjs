@@ -199,3 +199,20 @@ test('collapse and open change the reader state only by hand', () => {
   assert.ok(!unpeek.peeked.has('weekly'));
   assert.equal(unpeek.event, null);
 });
+
+test('no rule draws the zone while the page has hidden it', () => {
+  // The page hides the zone on every view but the Brief with the hidden
+  // attribute. A rule that sets display on the zone itself outranks that
+  // attribute unless it leaves a hidden zone out.
+  const css = fs.readFileSync(new URL('../web/home-sections.css', import.meta.url), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  const onZone = (selector) => /^\.home-sections(?![\w-])[^\s>+~]*$/.test(selector);
+  const drawing = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, , body]) => /(^|;)\s*display\s*:\s*(?!none)/.test(body))
+    .flatMap(([, selectors]) => selectors.split(',').map((selector) => selector.trim()))
+    .filter(onZone);
+  assert.ok(drawing.length > 0, 'the drawn zone has a display rule');
+  for (const selector of drawing) {
+    assert.match(selector, /:not\(\[hidden\]\)/, `${selector} also draws a hidden zone`);
+  }
+});
