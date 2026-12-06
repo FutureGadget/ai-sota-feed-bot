@@ -4023,10 +4023,13 @@ content artifacts stay valid either way.
   claim. Translation is done by an LLM from the same sources, so a second
   language adds no product work.
 - **Impact:** Copy only. Ranking, sources, the 12-story Brief and the
-  end-of-list markers ("You're caught up") are unchanged. The default Brief
-  still excludes release items, so "breaking releases" is true of the site (the
-  Releases view and `/models`) and not of the default front page. The default
-  share image changed, so every page's `og:image` version changes on the next
-  render.
+  end-of-list markers ("You're caught up") are unchanged. The reader order
+  that landed the same day (#695) is what makes the pitch true of the front
+  page: the Brief keeps up to three seats for `changed` stories, so the
+  about text and page description list that label's own cases (launches,
+  pricing and limits, deprecations, security advisories) and then measured
+  results. GitHub release-note items still live in the Releases view, not the
+  Brief. The default share image changed, so every page's `og:image` version
+  changes on the next render.
 - **Rollback:** Revert the copy commit and re-run `pipeline/render_home.py`,
   `pipeline/render_static_pages.py` and `scripts/make_og_assets.py`.

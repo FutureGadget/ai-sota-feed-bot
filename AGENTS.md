@@ -1036,8 +1036,12 @@ personalization), or HN/GeekNews (community). The position is built on the jobs
 those products are structurally bad at:
 
 1. **Stack changes, not news** - tell an engineer what changed in their agent
-   stack (models, prices, breaking releases, tooling, research worth applying)
-   so they can decide what to act on, vs. feeds that rank whatever is new.
+   stack so they can decide what to act on, vs. feeds that rank whatever is
+   new. The Brief's order implements it (`config/reader_rank.yaml`,
+   `docs/product-specs/reader-order.md`): `changed` stories (a model, API or
+   tool launch, pricing or limits, a deprecation, a security advisory) take
+   the first seats, then `new` work close to agents and `proven` measured
+   results. Copy that lists what the site covers uses those words.
 2. **Transparent / anti-hype** — one shared deterministic ranking for everyone,
    🫧 hype flagging, source reliability tracking, and visible reader-tuning
    on calendar date ranges (the Reader-boosted badge and tuning banner); the

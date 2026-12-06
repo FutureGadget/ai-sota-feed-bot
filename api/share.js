@@ -154,7 +154,7 @@ export async function GET(request) {
       return new Response(
         sharePage({
           title: `${SITE_NAME} - what changed in your AI agent stack`,
-          description: 'What changed in your agent stack: new models, price changes, breaking releases, agent tooling and research. Low hype, ranked for platform and agent engineers.',
+          description: 'What changed in your agent stack: model and tool launches, pricing, deprecations and security advisories, plus measured results. Low hype, for platform and agent engineers.',
           canonical: `${SITE_BASE_URL}/`,
           redirect: '/?utm_source=share&utm_medium=social',
         }),
