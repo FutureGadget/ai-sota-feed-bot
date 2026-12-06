@@ -99,7 +99,9 @@ skipped. The first run only initializes the cursor. Browser state
 a confirmation instead of the form. Events: `follow_email_view`,
 `follow_email_success`. The form sits under a hairline beneath the Follow
 button with a monospace "Email alert · this story only" kicker, so it reads as
-part of the Follow control rather than a second signup.
+part of the Follow control rather than a second signup. Opening an unfollow link shows a page with
+one button; only pressing it (a POST to the same link) changes anything, so a
+mail scanner that fetches the link stops nothing.
 
 The page-end CTA stays a digest signup and says so ("Catch the next turn in
 the daily brief"): per-story alerts belong to the Follow control, and the
