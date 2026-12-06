@@ -7481,9 +7481,18 @@ def _skills_lens_badge(lens: str) -> str:
 
 
 def _skills_entry_url(entry: dict) -> str:
-    # Practitioner rows carry `family` instead of `id`/`lead`.
-    slug = entry.get("id") or entry.get("family") or ""
-    return f"/skills/{slug}" if slug else "/skills"
+    return f"/skills/{entry['id']}"
+
+
+def _skills_entry_link(entry: dict, text: str) -> str:
+    """``text`` linked to the entry's family page, or plain when the entry has none.
+
+    A family page is rendered from an entry with an ``id`` (``_skills_referenced``).
+    A practitioner row written before 2026-12-07 has none.
+    """
+    if not entry.get("id"):
+        return escape(text)
+    return f'<a href="{escape(_skills_entry_url(entry))}">{escape(text)}</a>'
 
 
 def _skills_table(rows: list[dict], columns: list[tuple[str, str]]) -> str:
@@ -7502,7 +7511,7 @@ def _skills_table(rows: list[dict], columns: list[tuple[str, str]]) -> str:
                 )
                 cells += (
                     f'<td data-label="{escape(label)}">'
-                    f'<a href="{escape(_skills_entry_url(row))}">{escape(str(name))}</a>{extra}'
+                    f'{_skills_entry_link(row, str(name))}{extra}'
                     f'{_skills_lens_badge(row.get("lens") or "")}</td>'
                 )
             elif key == "top_capability":
@@ -7752,7 +7761,7 @@ def render_skills_page(base_url: str, artifact: dict) -> bool:
 def _skills_referenced(artifact: dict) -> dict[str, dict]:
     lanes = artifact.get("lanes") or {}
     entries: dict[str, dict] = {}
-    for lane in ("rising", "shelf"):
+    for lane in ("rising", "shelf", "practitioners"):
         for entry in lanes.get(lane) or []:
             if entry.get("id"):
                 entries.setdefault(entry["id"], entry)
@@ -7867,7 +7876,7 @@ def write_skills_static_json(artifact: dict) -> int:
         "lanes": {
             "rising": [client_entry(entry) for entry in lanes.get("rising") or []],
             "shelf": [client_entry(entry) for entry in lanes.get("shelf") or []],
-            "practitioners": lanes.get("practitioners") or [],
+            "practitioners": [client_entry(entry) for entry in lanes.get("practitioners") or []],
         },
         "capabilities": artifact.get("capabilities") or [],
     }

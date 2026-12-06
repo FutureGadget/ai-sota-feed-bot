@@ -4,8 +4,8 @@ Covers the failure modes that are invisible locally but fatal in production:
 
 - page routes live in the Worker table, and an unmatched path has no asset
   fallback (`html_handling: none`), so a missing route 404s silently;
-- practitioner lane rows carry `family` instead of `id`, which rendered a
-  literal "None" link before this test existed.
+- a practitioner lane row written before 2026-12-07 has no `id` and no family
+  record, so it gets no page: the board must name it without linking it.
 
 Run by `python -m unittest discover` in CI, so this file must not import pytest.
 """
@@ -178,13 +178,14 @@ class SkillsPagesTest(unittest.TestCase):
         # the family record a page is rendered from.
         linked, rendered = self.linked_and_rendered(self.artifact)
         self.assertEqual(linked - rendered, set())
-        self.assertIn(">garrytan/gstack<", rsp.skills_board_body(self.artifact), "the row still names the setup")
+        self.assertIn(
+            'data-label="Setup">garrytan/gstack', rsp.skills_board_body(self.artifact), "the row still names the setup",
+        )
 
     def test_a_practitioner_row_with_its_family_record_gets_a_page_and_a_link(self) -> None:
         artifact = json.loads(json.dumps(self.artifact))
         artifact["lanes"]["practitioners"][1] = _entry(
-            "garrytan-gstack", lead="garrytan/gstack", practitioner="garrytan", lane="practitioners",
-            setup="garrytan/gstack", family="garrytan-gstack", ports=2,
+            "garrytan-gstack", lead="garrytan/gstack", practitioner="garrytan", lane="practitioners", ports=2,
         )
         linked, rendered = self.linked_and_rendered(artifact)
         self.assertIn("garrytan-gstack", linked)
@@ -213,7 +214,7 @@ class SkillsPagesTest(unittest.TestCase):
 
     def test_static_payload_drops_the_audit_list_from_practitioner_rows_too(self) -> None:
         artifact = json.loads(json.dumps(self.artifact))
-        artifact["lanes"]["practitioners"] = [_entry(lane="practitioners", setup="michael-denyer/pstack-claude")]
+        artifact["lanes"]["practitioners"] = [_entry(lane="practitioners")]
         with _web_dir() as tmp:
             rsp.write_skills_static_json(artifact)
             full = json.loads((tmp / "skills-data.json").read_text())

@@ -50,6 +50,12 @@
 - **Context / Problem:** The Worker caches a GET by its full URL for five minutes. The home page put `from` and `to` in the URL to the millisecond, so no two requests matched and every home load and every 10-minute poll ran the feed handler. Measured on production on 2026-12-06: the same URL twice gave `cf-cache-status: HIT` on the second request; changing only the milliseconds of `to` gave no cache status and took 0.76 to 1.4 s for 206 KB.
 - **Options considered:** Cache by a normalized key in the Worker (rejected: the page would still state a window to the millisecond that the reply does not honour). Drop `from` and `to` for the default view (rejected: the window is part of the API and the handler reads it).
 - **Impact:** `ui/templates/index.html` (`buildFeedUrl`) and the four generated home pages. The window can end up to five minutes in the future, which leaves out nothing; its start is up to five minutes later than exactly 24 hours ago. The feed changes once an hour.
+## 2026-12-07 (Every Skill Radar row that links a family page gets one)
+
+- **Decision:** A practitioner row on the board is the family's whole record, like a rising or shelf row, and the renderer writes a page for it. The board links a row to `/skills/<id>` only when the row has an `id`, which is exactly when a page is rendered.
+- **Context / Problem:** `collect_skills.py` wrote a practitioner row as six fields with `family` in place of `id`. The renderer linked that row to `/skills/<family>` but rendered pages only for rising, shelf and capability entries, then deleted every other page. Measured on 2026-12-06: 6 of the 12 rows under "Practitioners ranked by ports" on `/skills` returned 404 on the live site, and 7 of 12 had no page in the committed board.
+- **Options considered:** Only drop the link from a row without a page (rejected as the whole fix: a reader loses the detail page for half the lane). Render a page from the six fields (rejected: the page lists repositories and capabilities the short row does not hold).
+- **Impact:** `pipeline/collect_skills.py` (practitioner rows are `lane_entry` records), `pipeline/render_static_pages.py` (`_skills_referenced` covers the practitioner lane, `_skills_entry_link`, the client payload drops `members` from practitioner rows). Until the next 6-hour census run rewrites `data/skills/latest.json`, the rows without a page show the setup name with no link.
 - **Rollback:** Revert the commit.
 
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)

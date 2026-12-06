@@ -1635,16 +1635,7 @@ def rank_board(repo_artifacts: dict[str, Any], cfg: dict[str, Any], now: datetim
             "rising": [lane_entry(record_id, rising_scores[record_id], "rising") for record_id in rising],
             "shelf": [lane_entry(record_id, shelf_scores.get(record_id, 0.0), "shelf") for record_id in shelf],
             "practitioners": [
-                {
-                    "practitioner": by_id[record_id]["practitioner"],
-                    "setup": by_id[record_id]["lead"],
-                    "family": record_id,
-                    "ports": by_id[record_id]["ports"],
-                    "stars": by_id[record_id]["stars"],
-                    "unique_skills": by_id[record_id]["unique_skills"],
-                    "score": practitioner_scores[record_id],
-                }
-                for record_id in practitioners
+                lane_entry(record_id, practitioner_scores[record_id], "practitioners") for record_id in practitioners
             ],
         },
         "capabilities": capabilities,
