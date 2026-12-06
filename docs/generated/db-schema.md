@@ -999,6 +999,51 @@ Written by `pipeline/watch.py build` in the feed run, after
 Neither file carries a build timestamp; both change only when a matching story
 enters the store or `config/watch.yaml` changes.
 
+## Home sections (`web/home-sections*.json`)
+
+Written by `pipeline/home_sections.py` from `render_static_pages.py` (the feed
+run and the deploy build), after every other page is rendered.
+`web/home-sections.json` is the default language and
+`web/home-sections-<code>.json` each other language in `config/locales.json`.
+Static assets the home page reads after the Brief; not in R2, no API reads
+them. No build timestamp: an unchanged repository writes the same bytes.
+
+`{version: 1, locale, sections}`. `sections` follows `config/home_sections.yaml`
+(the order, `period_days`, `stale_collapses`, item counts and text caps); a
+section with nothing published is left out. Each section is `{id, href,
+updated_at, period_days, stale_collapses, tracked, ...}`, where `updated_at` is
+the newest content it shows (an instant or `YYYY-MM-DD`) and `tracked` lists
+the editorial catalog ids of what it shows (`lib/editorial-catalog.js`, plus
+`community:<kind>:<edition>`). The rest by `id`:
+
+- `storylines` - `items`: the 3 most recently updated storylines as `{id, href,
+  label, day_count, item_count, days (the last 10), whats_new, updated_at}`.
+- `radar` - `models: {href, updated_at, attribution: [{name, url}], rows}`:
+  one row per base model, newest release first, 3 rows `{name, organization,
+  release_date, price_blended_per_1m, score, score_label, open_weights, href}`;
+  `score` is the Artificial Analysis index (`score_label: "AA index"`), else
+  the LMArena overall Elo (`"LMArena Elo"`); `attribution` names every source
+  `data/models/latest.json` marks available. `skills: {href, updated_at,
+  rows}`: the top 3 of the Rising lane as `{id, lead, stars, capability_label,
+  reason, href}`. `tracked` is empty.
+- `weekly` - `edition: {id, href, title, week, start, end, highlights (3),
+  image?, video?: {youtube_id, duration_s}}`.
+- `playbook` - `edition: {id, href, title, date, card_count, cards}`, the first
+  3 cards as `{title, area, problem, apply, result, effort}`.
+- `map` - `items`: the 3 topics with the newest dated entry as `{id, href,
+  title, area, added (that entry's title), date}`.
+- `foundations` - `items`: the 3 most recently updated concepts as `{id, href,
+  question, answer (one line, at most 160 characters), updated}`.
+- `community` - `thread: {id, href, title, board, score, comment_count,
+  top_comment?: {author, score, body (at most 240 characters)}}`.
+
+A model or skill row links its detail page only when that page exists, else
+the section page. On a language other than the default, an item has
+`localized_href` when its page exists in that language, and `"lang": "en"`
+when any text field it shows has no current translation (the whole item is then
+English). Translations are the current `data/i18n/<code>/` artifacts; a
+community thread is the post's own `threads[<code>]`.
+
 ## Web Push (`push/` in R2, never in git)
 
 Private objects in the `llm-digest-data` bucket, beside the `data/` keys the

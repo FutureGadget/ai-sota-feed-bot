@@ -31,6 +31,7 @@ pipeline/traction.py refresh           -> data/processed/traction.json + each Br
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
+                                          + web/home-sections[-<code>].json (pipeline/home_sections.py)
 pipeline/render_home.py                -> web/{index,subscribe,offline,playbook}.html + web/<locale>/{index,subscribe,offline}.html (every language, from ui/templates/; web/<locale>/playbook.html only where data/i18n/<locale>/playbook/ exists) + web/site[-<code>].webmanifest (one web app manifest per language) + web/source-names.json (source display names for the recap shells) + web/ui-text-<code>.js (window.UI and t() for the shared scripts on generated static pages in that language)
 pipeline/build_foundations.py          -> data/foundations/index.json (deterministic concept compiler)
 
@@ -292,6 +293,13 @@ See `docs/status/home-section-metrics.md`.
     translated `html` field whose tags differ from the English ones;
     `is_complete` makes the exporter list an artifact again when its field
     record lacks a field the contract names
+  - `home_sections.py` - the home page's "Beyond today" modules (storylines,
+    model and skill radar, weekly, Playbook, Agent Know-How, Foundations,
+    Community): `build(locale)` reads the published artifacts with the
+    editorial catalog's publication checks and writes
+    `web/home-sections[-<code>].json`, plus the crawler copy in each home page
+    (`<!-- sections-seed:start/end -->`). A registry of one builder per section
+    id, in `config/home_sections.yaml` order. Called by `render_static_pages.py`
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
   - `community.py` — validates agent-written Community posts against their
@@ -531,7 +539,10 @@ See `docs/status/home-section-metrics.md`.
   `pipeline/render_home.py`: edit the template and `config/ui/*.json`, never the
   output (`tests/test_home_template.py` fails on a stale page). Each carries a
   generated `<!-- feed-seed:start/end -->` region (crawler/no-JS snapshot of the
-  top ranked items) that `render_static_pages.py` owns.
+  top ranked items) that `render_static_pages.py` owns, and a
+  `<!-- sections-seed:start/end -->` region (the home sections as plain links)
+  that `pipeline/home_sections.py` writes from the same payload as
+  `web/home-sections*.json`.
   `web/og/` holds per-edition Open Graph share cards from `pipeline/og_cards.py`
   (Pillow-optional; degrades to the committed/default card where absent).
   `web/lab-artifacts/` holds reviewed public evidence referenced by Agent Skill
@@ -616,6 +627,8 @@ See `docs/status/home-section-metrics.md`.
   - `home_section_metrics.yaml` - `release_date` of the home section
     modules (null until they ship) and `review_after_weeks`, read by
     `pipeline/home_section_metrics.py` and `ops_daily_summary.py`
+  - `home_sections.yaml` - the home sections: their order, each one's rhythm
+    (`period_days`), whether it collapses once stale, item counts and text caps
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -881,6 +894,10 @@ See `docs/status/home-section-metrics.md`.
   alerts, the second the Watch chips and the feed's watchlist module, which a
   reader sees only once they watch something (`web/watchlist.js`).
   Spec: `docs/product-specs/watchlist.md`
+- `web/home-sections.json` + `web/home-sections-<code>.json` - the home
+  sections per language (`pipeline/home_sections.py`, config
+  `config/home_sections.yaml`), written with the static pages; no build
+  timestamp. Schema: `docs/generated/db-schema.md`
 - `data/feedback/` — `events.jsonl`, `ctr_clicks.json`, `source_adjustments.json`
 - `data/metrics/` — `weekly_returning_readers.json`: durable weekly history for
   the north-star metric (`pipeline/north_star_metric.py`). Schema/rationale:

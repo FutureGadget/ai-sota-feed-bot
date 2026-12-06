@@ -39,19 +39,21 @@ class GeneratedPagesTest(unittest.TestCase):
 
     def test_a_new_snapshot_replaces_only_the_marked_region(self) -> None:
         template = render_home.TEMPLATE_PATH.read_text(encoding="utf-8")
-        seed = f"{render_home.FEED_SEED_START}\n<p>fresh seed</p>\n{render_home.FEED_SEED_END}"
-        page = render_home.substitute(template, DEFAULT)
-        html = render_home.render(DEFAULT, template, seed=seed)
-        self.assertIn("<p>fresh seed</p>", html)
-        self.assertEqual(html.count(render_home.FEED_SEED_START), 1)
-        before, after = page.split(render_home.FEED_SEED_START)[0], page.split(render_home.FEED_SEED_END)[1]
-        self.assertIn(before.split("\n", 1)[1], html)
-        self.assertTrue(html.endswith(after))
+        committed = render_home.output_path(DEFAULT).read_text(encoding="utf-8")
+        page = render_home.render(DEFAULT, template)
+        for name, (start, end) in render_home.SEED_REGIONS.items():
+            with self.subTest(region=name):
+                seed = f"{start}\n<p>fresh {name}</p>\n{end}"
+                html = render_home.render(DEFAULT, template, seeds={name: seed})
+                self.assertIn(f"<p>fresh {name}</p>", html)
+                self.assertEqual(html.count(start), 1)
+                self.assertEqual(html, page.replace(render_home.seed_region(committed, name), seed))
 
     def test_the_template_keeps_one_pair_of_seed_markers(self) -> None:
         template = render_home.TEMPLATE_PATH.read_text(encoding="utf-8")
-        self.assertEqual(template.count(render_home.FEED_SEED_START), 1)
-        self.assertEqual(template.count(render_home.FEED_SEED_END), 1)
+        for start, end in render_home.SEED_REGIONS.values():
+            self.assertEqual(template.count(start), 1)
+            self.assertEqual(template.count(end), 1)
 
 
 class FirstScreenTest(unittest.TestCase):

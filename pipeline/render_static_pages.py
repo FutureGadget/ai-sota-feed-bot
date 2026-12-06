@@ -84,6 +84,7 @@ import og_cards  # noqa: E402
 import brief_archive  # noqa: E402
 import community  # noqa: E402
 import i18n_fields  # noqa: E402
+import home_sections  # noqa: E402
 import locales  # noqa: E402
 import mechanical_why  # noqa: E402
 import render_home  # noqa: E402
@@ -6258,13 +6259,19 @@ def _feed_seed_block(story_sids: set[str], code: str = locales.DEFAULT) -> tuple
 
 
 def seed_feed_shell(base_url: str, story_sids: set[str]) -> int:
-    """Regenerate the home pages with the latest feed snapshot spliced in.
+    """Regenerate the home pages with the latest feed snapshot and home sections spliced in.
 
-    Idempotent: a page is only rewritten when its content changed. Returns the
-    number of seeded cards (0 keeps the snapshot each page already carries).
+    Writes ``web/home-sections*.json`` first; it runs after every other page
+    is rendered, so a section links only localized pages that exist. Idempotent:
+    a file is only rewritten when its content changed. Returns the number of
+    seeded cards (0 keeps the snapshot each page already carries).
     """
     seeds = {code: _feed_seed_block(story_sids, code) for code in locales.LOCALES}
-    render_home.write_pages({code: seed[0] for code, seed in seeds.items() if seed})
+    sections = home_sections.write()
+    render_home.write_pages({
+        code: {"sections": home_sections.seed_block(sections[code], code), **({"feed": seeds[code][0]} if seeds[code] else {})}
+        for code in locales.LOCALES
+    })
     default_seed = seeds[locales.DEFAULT]
     return default_seed[1] if default_seed else 0
 

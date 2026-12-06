@@ -1101,6 +1101,11 @@
        an empty feed column. */
     .feed-seed { display: grid; gap: 0.75rem; }
     .feed-seed h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+    /* Crawler/no-JS copy of the home sections (pipeline/home_sections.py). */
+    .home-sections { display: grid; gap: 1.25rem; margin-top: 2rem; }
+    .home-sections > h2 { margin: 0; font-size: 1.05rem; }
+    .home-section h2, .home-section h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .home-section ul { margin: 0; }
     .seed-item {
       padding: 1rem;
       border: 1px solid var(--border);
@@ -1509,6 +1514,13 @@
           <li><a href="{{href:/subscribe}}">{{t:nav.digest}}</a> · <a href="/api/feed{{var:locale_query}}">{{t:footer.jsonFeed}}</a></li>
         </ul>
       </noscript>
+    </section>
+
+    <!-- Not hidden: like the feed seed in #list, crawlers and no-JS readers read this copy. -->
+    <section id="homeSections" class="home-sections" aria-labelledby="homeSectionsHead">
+      <h2 id="homeSectionsHead">{{t:sections.title}}</h2>
+      <!-- sections-seed:start -->
+      <!-- sections-seed:end -->
     </section>
 
     <aside id="readerTuningBanner" class="trust-banner" aria-label="{{t:tuning.label}}" hidden></aside>

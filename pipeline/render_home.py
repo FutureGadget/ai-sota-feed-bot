@@ -79,6 +79,17 @@ MANIFEST_BASE_PATH = ROOT / "config" / "webmanifest.json"
 # changes with every feed run); the template only carries the empty region.
 FEED_SEED_START = "<!-- feed-seed:start -->"
 FEED_SEED_END = "<!-- feed-seed:end -->"
+# The crawler-visible copy of the home sections, inside ``<section
+# id="homeSections">``; ``home_sections.py`` writes it from the same payload as
+# ``web/home-sections*.json``.
+SECTIONS_SEED_START = "<!-- sections-seed:start -->"
+SECTIONS_SEED_END = "<!-- sections-seed:end -->"
+# Generated regions of the home page, by name. Like the feed snapshot, each is
+# data: a template-only rebuild keeps what the page already has.
+SEED_REGIONS = {
+    "feed": (FEED_SEED_START, FEED_SEED_END),
+    "sections": (SECTIONS_SEED_START, SECTIONS_SEED_END),
+}
 
 class Page(NamedTuple):
     template: str
@@ -273,10 +284,22 @@ def localize(code: str, path: str) -> str:
     mapped = localized_links(code).get(path)
     if mapped:
         return mapped
-    prefix = locales.get(code).path_prefix
-    if path.startswith("/story/") and (WEB_DIR / prefix.lstrip("/") / "story" / f"{path[7:]}.html").is_file():
-        return f"{prefix}{path}"
+    if path.startswith("/story/"):
+        return localized_path(code, path) or path
     return path
+
+
+def localized_path(code: str, path: str, web_dir: Path = WEB_DIR) -> str | None:
+    """``path`` in ``code`` when its generated page exists under ``web_dir``, else None.
+
+    The generated file of ``/weekly/2026-W49`` in Korean is
+    ``web/ko/weekly/2026-W49.html``; every such path has a worker route.
+    """
+    if code == locales.DEFAULT or not path.startswith("/") or ".." in path:
+        return None
+    prefix = locales.get(code).path_prefix
+    page = Path(web_dir) / prefix.lstrip("/") / f"{path.strip('/')}.html"
+    return f"{prefix}{path}" if page.is_file() else None
 
 
 def _alternate_links(code: str, page: str = "index") -> str:
@@ -405,43 +428,48 @@ def template_path(page: str = "index") -> Path:
     return TEMPLATE_DIR / PAGES[page][0]
 
 
-def seed_region(html: str) -> str | None:
-    """The marker-delimited feed snapshot in ``html``, markers included."""
-    start = html.find(FEED_SEED_START)
-    end = html.find(FEED_SEED_END)
+def seed_region(html: str, name: str = "feed") -> str | None:
+    """The marker-delimited region ``name`` of ``SEED_REGIONS`` in ``html``, markers included."""
+    start_marker, end_marker = SEED_REGIONS[name]
+    start = html.find(start_marker)
+    end = html.find(end_marker)
     if start == -1 or end == -1 or end < start:
         return None
-    return html[start : end + len(FEED_SEED_END)]
+    return html[start : end + len(end_marker)]
 
 
-def _with_seed(html: str, seed: str) -> str:
-    region = seed_region(html)
+def _with_seed(html: str, name: str, seed: str) -> str:
+    region = seed_region(html, name)
     if region is None:
-        raise ValueError("home template has no feed-seed markers")
+        raise ValueError(f"home template has no {name}-seed markers")
     return html.replace(region, seed, 1)
 
 
-def render(code: str, template: str, *, seed: str | None = None, page: str = "index") -> str:
+def render(code: str, template: str, *, seeds: Mapping[str, str] | None = None, page: str = "index") -> str:
     """One language's page.
 
-    ``seed`` is the home page's feed snapshot block (markers included) from
-    ``render_static_pages.py``. Without it the page keeps the snapshot already
-    in its generated file, so a template-only rebuild never blanks the seed.
+    ``seeds`` maps a ``SEED_REGIONS`` name to its block (markers included): the
+    feed snapshot from ``render_static_pages.py``, the sections copy from
+    ``home_sections.py``. A region with no block keeps what the generated file
+    already has, so a template-only rebuild never blanks it.
     """
     html = substitute(template, code, page)
     if page == "index":
-        if seed is None:
-            path = output_path(code)
-            if path.is_file():
-                seed = seed_region(path.read_text(encoding="utf-8"))
-        if seed is not None:
-            html = _with_seed(html, seed)
+        path = output_path(code)
+        current = path.read_text(encoding="utf-8") if path.is_file() else ""
+        for name in SEED_REGIONS:
+            seed = (seeds or {}).get(name) or seed_region(current, name)
+            if seed is not None:
+                html = _with_seed(html, name, seed)
     head, sep, rest = html.partition("\n")
     return f"{head}\n{banner(page)}\n{rest}" if sep else html
 
 
-def write_pages(seeds: Mapping[str, str] | None = None) -> list[Path]:
-    """Write every page in every language; returns the paths that changed."""
+def write_pages(seeds: Mapping[str, Mapping[str, str]] | None = None) -> list[Path]:
+    """Write every page in every language; returns the paths that changed.
+
+    ``seeds`` holds each language's home page regions (see :func:`render`).
+    """
     changed: list[Path] = []
     for path, text in _data_files().items():
         if not path.is_file() or path.read_text(encoding="utf-8") != text:
@@ -452,7 +480,7 @@ def write_pages(seeds: Mapping[str, str] | None = None) -> list[Path]:
         for code in page_locales(page):
             path = output_path(code, page)
             seed = (seeds or {}).get(code) if page == "index" else None
-            html = render(code, template, seed=seed, page=page)
+            html = render(code, template, seeds=seed, page=page)
             if path.is_file() and path.read_text(encoding="utf-8") == html:
                 continue
             path.parent.mkdir(parents=True, exist_ok=True)
