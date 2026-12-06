@@ -340,6 +340,32 @@ def iter_posts() -> list[dict]:
     return rows
 
 
+def index_rows(rows: list[dict]) -> list[dict]:
+    """The published posts: valid ones with an English thread, newest period first."""
+    out = [
+        {
+            "kind": r["kind"],
+            "edition": r["edition"],
+            "period": sort_date(r["kind"], r["recap"]),
+            "generated_at": r["post"].get("generated_at"),
+        }
+        for r in rows
+        if thread_for(r["post"], locales.DEFAULT)
+    ]
+    out.sort(key=lambda r: (r["period"], r["kind"], r["edition"]), reverse=True)
+    return out
+
+
+def write_index(rows: list[dict]) -> Path:
+    """Write ``data/community/index.json``, the list ``lib/editorial-catalog.js`` reads."""
+    path = COMMUNITY_DIR / "index.json"
+    text = json.dumps(index_rows(rows), ensure_ascii=False, indent=2) + "\n"
+    if not path.exists() or path.read_text(encoding="utf-8") != text:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    return path
+
+
 # --------------------------------------------------------------------------- #
 # Small helpers shared by pages and email
 # --------------------------------------------------------------------------- #

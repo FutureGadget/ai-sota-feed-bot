@@ -177,6 +177,7 @@ class CommunityLanguageLinksTest(unittest.TestCase):
         self.assertTrue(missing, "needs a third language in config/locales.json")
         with tempfile.TemporaryDirectory() as tmp, \
              mock.patch.object(rsp, "WEB_DIR", Path(tmp)), \
+             mock.patch.object(community, "COMMUNITY_DIR", Path(tmp) / "community-data"), \
              mock.patch.object(community, "iter_posts", return_value=[row]):
             rsp.render_community_pages("https://example.com")
             page = (Path(tmp) / "ko" / "community" / row["kind"] / f"{row['edition']}.html").read_text(encoding="utf-8")

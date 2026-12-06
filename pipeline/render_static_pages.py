@@ -2090,8 +2090,10 @@ def render_community_pages(base_url: str) -> list[tuple[str, str | None]]:
 
     Returns ``(path, lastmod)`` pairs for the sitemap. Posts are validated
     against their recaps by ``community.iter_posts``; an invalid post is skipped.
+    Also writes ``data/community/index.json``, the posts these pages publish.
     """
     rows = community.iter_posts()
+    community.write_index(rows)
     written: list[tuple[str, str | None]] = []
     keep: dict[Path, set[str]] = {}
 
