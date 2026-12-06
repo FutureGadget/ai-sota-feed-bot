@@ -37,9 +37,13 @@ def pull_request(**changes) -> guard.PullRequest:
         draft=False,
         cross_repo=False,
         mergeable="MERGEABLE",
+        changed_files=len(RECAP_FILES),
         files=RECAP_FILES,
+        listed_files=len(RECAP_FILES),
         checks=PASSED,
     )
+    if "files" in changes and "changed_files" not in changes:
+        changes = {**changes, "changed_files": len(changes["files"]), "listed_files": len(changes["files"])}
     return dataclasses.replace(base, **changes)
 
 
@@ -87,6 +91,21 @@ class MissingRecapTest(unittest.TestCase):
         self._publish("weekly", "2026-W49")
         self.assertIsNone(guard.missing_recap("weekly", saturday_us_send, self.tmp))
 
+    def test_a_weekly_routine_run_writes_the_missing_week_only_until_sunday(self) -> None:
+        w49 = guard.Recap("weekly", "2026-W49")
+        self.assertTrue(guard.routine_targets(w49, datetime(2026, 12, 4, 23, 15, tzinfo=UTC)))
+        self.assertTrue(guard.routine_targets(w49, datetime(2026, 12, 6, 23, 59, tzinfo=UTC)))
+        # On Monday the routine would write W50 under W49's deadline.
+        self.assertFalse(guard.routine_targets(w49, datetime(2026, 12, 7, 0, 0, tzinfo=UTC)))
+        self.assertTrue(guard.routine_targets(DAILY, datetime(2026, 12, 7, 0, 0, tzinfo=UTC)))
+
+    def test_latest_recap(self) -> None:
+        self.assertIsNone(guard.latest_recap("daily", self.tmp))
+        for day in ("2026-12-04", "2026-12-05"):
+            self._publish("daily", day)
+        (self.tmp / "data" / "daily" / "index.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(guard.latest_recap("daily", self.tmp), DAILY)
+
     def test_week_id_across_the_year_boundary(self) -> None:
         self.assertEqual(guard.due_week(datetime(2027, 1, 1, 23, 0, tzinfo=UTC)), "2026-W53")
         self.assertEqual(guard.due_week(datetime(2027, 1, 8, 20, 59, tzinfo=UTC)), "2026-W53")
@@ -110,6 +129,21 @@ class AssessTest(unittest.TestCase):
         ):
             verdict = guard.assess(pull_request(files=RECAP_FILES + (extra,)), DAILY)
             self.assertEqual(verdict, guard.Verdict("reject", "paths_outside_recap"), extra)
+
+    def test_a_rename_out_of_another_directory_is_rejected(self) -> None:
+        # GitHub lists a rename under its new path; the guard also reads the old one.
+        moved = RECAP_FILES + ("data/daily/ranking.py", "pipeline/ranking.py")
+        verdict = guard.assess(pull_request(files=moved, changed_files=11, listed_files=11), DAILY)
+        self.assertEqual(verdict, guard.Verdict("reject", "paths_outside_recap"))
+
+    def test_a_file_list_shorter_than_the_pull_request_is_rejected(self) -> None:
+        verdict = guard.assess(pull_request(changed_files=3001, listed_files=3000), DAILY)
+        self.assertEqual(verdict, guard.Verdict("reject", "file_list_incomplete"))
+
+    def test_the_ci_check_must_have_run(self) -> None:
+        only_the_scanner = (guard.Check("GitGuardian Security Checks", "completed", "success"),)
+        self.assertEqual(guard.assess(pull_request(checks=only_the_scanner), DAILY), guard.Verdict("wait", "checks_pending"))
+        self.assertEqual(guard.assess(pull_request(checks=only_the_scanner), DAILY, required_checks=()).action, "adopt")
 
     def test_a_pull_request_without_the_recap_file_is_rejected(self) -> None:
         verdict = guard.assess(pull_request(files=RECAP_FILES[1:]), DAILY)
@@ -168,21 +202,27 @@ class FakeHub:
     def __init__(self, world: "World") -> None:
         self.world = world
         self.merged: list[int] = []
+        self.merge_attempts = 0
         self.deploys = 0
-        self.merge_error: subprocess.CalledProcessError | None = None
+        self.merge_errors: list[Exception] = []
+        self.deployed_at: datetime | None = world.time
 
     def open_recap_prs(self, recap: guard.Recap) -> list[guard.PullRequest]:
         return list(self.world.prs)
 
     def merge(self, pr: guard.PullRequest) -> None:
-        if self.merge_error:
-            raise self.merge_error
+        self.merge_attempts += 1
+        if self.merge_errors:
+            raise self.merge_errors.pop(0)
         self.merged.append(pr.number)
         self.world.prs = []
         self.world.published = True
 
     def deploy(self) -> None:
         self.deploys += 1
+
+    def deployed(self, recap: guard.Recap) -> bool:
+        return self.deployed_at is not None and self.world.time >= self.deployed_at
 
 
 class World:
@@ -196,6 +236,7 @@ class World:
         self.alerts: list[tuple] = []
         self.publish_after_fire_minutes: float | None = None
         self.fire_configured = True
+        self.fire_results: list[bool] = []
         self.hub = FakeHub(self)
 
     def missing(self, kind: str, now: datetime) -> guard.Recap | None:
@@ -210,7 +251,7 @@ class World:
     def fire(self, recap: guard.Recap) -> bool:
         self.fired.append(recap)
         self.fired_at = self.time
-        return True
+        return self.fire_results.pop(0) if self.fire_results else True
 
     def run(self) -> int:
         return guard.ensure(
@@ -219,6 +260,7 @@ class World:
             dict(guard.DEFAULTS),
             sync=lambda: None,
             missing=self.missing,
+            latest=lambda kind: DAILY,
             fire=self.fire,
             fire_ready=lambda kind: self.fire_configured,
             alert=lambda *a: self.alerts.append(a) or True,
@@ -276,14 +318,51 @@ class EnsureTest(unittest.TestCase):
         recap, reason, waited = world.alerts[0]
         self.assertEqual((recap, reason, round(waited)), (DAILY, "no_pull_request", 75))
 
-    def test_a_refused_merge_is_not_retried_and_the_run_fails(self) -> None:
+    def test_a_merge_that_fails_once_is_tried_again(self) -> None:
         world = World()
         world.fire_configured = False
         world.prs = [pull_request()]
-        world.hub.merge_error = subprocess.CalledProcessError(1, "gh", stderr="not mergeable")
+        world.hub.merge_errors = [subprocess.CalledProcessError(1, "gh", stderr="Base branch was modified")]
+        self.assertEqual(world.run(), 0)
+        self.assertEqual((world.hub.merge_attempts, world.hub.merged), (2, [698]))
+
+    def test_a_merge_that_keeps_failing_stops_after_three_attempts(self) -> None:
+        world = World()
+        world.fire_configured = False
+        world.prs = [pull_request()]
+        world.hub.merge_errors = [subprocess.CalledProcessError(1, "gh", stderr="not mergeable")] * 99
         self.assertEqual(world.run(), 1)
+        self.assertEqual(world.hub.merge_attempts, guard.ATTEMPTS)
         self.assertEqual(world.alerts[0][1], "pr_698_merge_failed")
 
+    def test_a_refused_routine_start_is_tried_again(self) -> None:
+        world = World()
+        world.fire_results = [False, True]
+        world.publish_after_fire_minutes = 20
+        self.assertEqual(world.run(), 0)
+        self.assertEqual(len(world.fired), 2)
+
+    def test_the_send_waits_for_the_deploy_that_holds_the_recap(self) -> None:
+        world = World()
+        world.prs = [pull_request()]
+        world.hub.deployed_at = world.time + timedelta(minutes=12)
+        self.assertEqual(world.run(), 0)
+        self.assertEqual(world.time, datetime(2026, 12, 5, 23, 12, tzinfo=UTC))
+
+    def test_a_deploy_that_never_comes_delays_the_send_and_does_not_block_it(self) -> None:
+        world = World()
+        world.published = True
+        world.hub.deployed_at = None
+        self.assertEqual(world.run(), 0)
+        self.assertEqual(world.time, datetime(2026, 12, 5, 23, 20, tzinfo=UTC))
+        self.assertEqual(world.alerts, [])
+
+    def test_unexpected_github_output_is_survived_and_the_owner_is_told(self) -> None:
+        world = World()
+        world.fire_configured = False
+        world.hub.open_recap_prs = mock.Mock(side_effect=ValueError("Expecting value"))
+        self.assertEqual(world.run(), 1)
+        self.assertEqual(world.alerts[0][1], "github_unreachable")
 
     def test_an_unreachable_github_is_retried(self) -> None:
         world = World()
@@ -297,7 +376,7 @@ class EnsureTest(unittest.TestCase):
 
         code = guard.ensure(
             "daily", world.hub, dict(guard.DEFAULTS), sync=sync, missing=world.missing,
-            fire=world.fire, fire_ready=lambda kind: False, alert=lambda *a: True,
+            latest=lambda kind: DAILY, fire=world.fire, fire_ready=lambda kind: False, alert=lambda *a: True,
             now=lambda: world.time, sleep=world.sleep,
         )
         self.assertEqual((code, world.hub.merged), (0, [698]))
@@ -342,6 +421,9 @@ class FireRoutineTest(unittest.TestCase):
     def test_a_refused_fire_is_reported_not_raised(self) -> None:
         with mock.patch.dict(guard.os.environ, self.ENV, clear=True), \
                 mock.patch.object(guard.requests, "post", return_value=mock.Mock(status_code=429)):
+            self.assertFalse(guard.fire_routine(DAILY))
+        with mock.patch.dict(guard.os.environ, self.ENV, clear=True), \
+                mock.patch.object(guard.requests, "post", side_effect=guard.requests.ConnectionError("down")):
             self.assertFalse(guard.fire_routine(DAILY))
 
 

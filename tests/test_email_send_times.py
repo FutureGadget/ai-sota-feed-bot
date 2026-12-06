@@ -128,7 +128,8 @@ class SendTimeTest(unittest.TestCase):
         self.assertEqual([(locale, slot) for locale, slot, _ in sent], [("ko", "kst")])
         self.assertIn("locale=en slot=kst reason=already_sent_provider cursor_recovered=true", out)
         self.assertEqual(state["daily"], {"last_sent_date": DAILY_ID})
-        self.assertEqual(state["storylines"]["seen_sids"], ["a", "b"])
+        # The storylines the lost run mailed are not known: mark none as seen.
+        self.assertNotIn("storylines", state)
 
     def test_the_recovered_cursor_stops_the_next_run_without_the_provider(self):
         state = {"daily": {"last_sent_date": "2026-11-17"}}
@@ -142,10 +143,10 @@ class SendTimeTest(unittest.TestCase):
         self.assertEqual((code, [(locale, slot) for locale, slot, _ in sent]), (0, [("en", "kst")]))
 
     def test_weekly_edition_the_provider_already_sent(self):
-        state: dict = {}
+        state = {"weekly": {"last_sent_week": "2026-W45", "sent_skill_lab_ids": ["lab-1"]}}
         code, sent, out = run(["--locale", "en"], state, kind="weekly", provider_sent={WEEKLY_NAME})
         self.assertEqual((code, sent), (0, []))
-        self.assertEqual(state["weekly"]["last_sent_week"], WEEKLY_ID)
+        self.assertEqual(state["weekly"], {"last_sent_week": WEEKLY_ID, "sent_skill_lab_ids": ["lab-1"]})
 
     def test_state_keys(self):
         self.assertEqual(email.edition_state_key("daily", "en", "kst"), "daily")

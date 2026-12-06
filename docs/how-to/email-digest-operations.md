@@ -76,16 +76,20 @@ missing, the run recovers it before it sends anything:
 
 | The guard finds | It does |
 |---|---|
-| An open pull request titled `daily recap: <date>` (or `weekly recap: <week>`) from this repository, touching only recap paths, no conflict, every check passed | Marks it ready, rebase-merges it, starts `deploy-cloudflare.yml`, then sends |
+| An open pull request titled `daily recap: <date>` (or `weekly recap: <week>`) from this repository, touching only recap paths, no conflict, the `quality` check and every other check passed | Marks it ready, rebase-merges it (up to 3 attempts), starts `deploy-cloudflare.yml` |
 | That pull request with checks still running | Waits and looks again every 60 seconds |
-| No usable pull request for 15 minutes | Starts the recap routine through its API trigger, once, if the trigger is configured |
-| Still no recap after 75 minutes | Fails the job, sends nothing, and emails `EMAIL_TEST_TO` a "Digest held" notice |
+| No usable pull request for 15 minutes | Starts the recap routine through its API trigger, if the trigger is configured. The weekly routine is started only while today is still in the missing week |
+| Still no recap after 75 minutes | Emails `EMAIL_TEST_TO` a "Recap missing at send time" notice. The send step still runs: it mails the newest recap only if that recap was never sent. The run ends failed |
+| The recap on `main` | Waits up to 20 minutes for a successful deploy that holds it, so the links in the email resolve, then sends |
 
-The three numbers are `recap_guard` in `config/email.yaml`. A dry run only
-reports the missing recap; a test send skips the guard.
+The numbers and the required check are `recap_guard` in `config/email.yaml`. A
+dry run only reports the missing recap; a test send skips the guard.
 
-Run signals: `recap_guard_ok=true recovered=none|pr|routine`,
+Run signals: `recap_guard_ok=true recovered=none|pr|routine deployed=true|false`,
 `recap_guard_step=merge|fire|wait reason=...`, `recap_guard_failed=true`.
+
+Do not dispatch the workflow by hand while a run is waiting and another is
+queued: GitHub keeps one queued run per group and drops the older one.
 
 **Let the guard start the routine (one-time setup, optional).** Without this
 the guard can merge a stuck pull request and wait, but cannot start a routine
@@ -98,7 +102,7 @@ that never ran.
    `RECAP_ROUTINE_FIRE_TOKEN_DAILY`.
 3. Do the same for the weekly recap routine with the `_WEEKLY` names.
 
-**When a "Digest held" email arrives.** Publish the recap (run the routine, or
+**When a "Recap missing at send time" email arrives.** Publish the recap (run the routine, or
 merge its pull request), then run the `AI Feed Email Digest` workflow with the
 same `kind`. `python publish/recap_guard.py --kind daily --check` prints the
 missing recap and changes nothing.
@@ -108,8 +112,9 @@ missing recap and changes nothing.
 The cursor in `data/email/state.json` is the first guard. The second is the
 provider: before sending an edition, the run lists the Resend broadcasts, and
 an edition whose broadcast name (the digest kind, the recap id and the edition
-tag) already left draft is not sent again. Its cursor is written instead
-(`email_skipped=true reason=already_sent_provider cursor_recovered=true`).
+tag) already left draft is not sent again. Its digest cursor is written instead
+(`email_skipped=true reason=already_sent_provider cursor_recovered=true`); the
+storyline cursor is left alone, so a storyline line can repeat once.
 `--force` skips both guards.
 
 ## Troubleshooting

@@ -74,9 +74,13 @@ jobs:
 
       # Detect a recap that is due and not on main, and recover it (merge the
       # routine's recap pull request, or start the routine again) before the
-      # send. A recap that stays missing fails the job here: nothing is sent.
+      # send. When it stays missing the owner is emailed, the send step still
+      # runs (its own guards never repeat an edition), and the last step fails
+      # the run.
       - name: Make sure the recap is published
+        id: recap
         if: ${{ github.event.inputs.test_send != 'true' }}
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -199,4 +203,10 @@ jobs:
             sleep $((2 ** i))
           done
           echo "cursor_commit_failed=true reason=push_retries_exhausted" >&2
+          exit 1
+
+      - name: Fail the run when the due recap was missing
+        if: ${{ always() && steps.recap.outcome == 'failure' }}
+        run: |
+          echo "recap_guard_failed=true: the due recap was not on main; see the guard step" >&2
           exit 1

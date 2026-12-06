@@ -1366,10 +1366,15 @@ def advance_storylines(state: dict, key: str, threads: list[dict]) -> None:
     state[key] = {"sent_through": newest, "seen_sids": sorted(seen)}
 
 
-def advance_cursor(state: dict, kind: str, b: dict) -> None:
-    """Record one sent edition in the cursor and save it."""
+def advance_cursor(state: dict, kind: str, b: dict, digest_only: bool = False) -> None:
+    """Record one sent edition in the cursor and save it. ``digest_only``
+    records that the digest went out and nothing about its storyline or Skill
+    Lab items: for an edition a lost run sent, those are not known."""
     locale, slot = b["locale"], b["slot"]
-    if kind == "weekly":
+    if digest_only:
+        marker = {"last_sent_week": b["week_key"]} if kind == "weekly" else {"last_sent_date": b["recap_date"]}
+        state[b["state_key"]] = {**(state.get(b["state_key"]) or {}), **marker}
+    elif kind == "weekly":
         if (locale, slot) == ("en", "kst"):
             advance_weekly_state(state, b["week_key"], b["skill_lab_id"])
         elif locale == "en":
@@ -1525,7 +1530,7 @@ def main() -> int:
             if b["name"] in provider_sent:
                 # This edition went out in a run that never committed its
                 # cursor. Record it now, and send nothing a second time.
-                advance_cursor(state, args.kind, b)
+                advance_cursor(state, args.kind, b, digest_only=True)
                 print(f"email_skipped=true {where} reason=already_sent_provider cursor_recovered=true {b['summary']}")
                 continue
         if not b["translated"]:

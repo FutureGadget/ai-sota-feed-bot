@@ -161,12 +161,14 @@ previous day's recap a second time. Two rules now hold:
 - **The send waits for its recap.** `publish/recap_guard.py` runs before the
   send. It asks the recap routine's own rule which recap is due, and when that
   recap is missing it merges the routine's recap pull request, or starts the
-  routine again, or after 75 minutes fails the run without sending and emails
-  the owner. Runbook: `docs/how-to/email-digest-operations.md`, "Recap publish
+  routine again. After 75 minutes it emails the owner and the run ends failed;
+  the sender still runs and mails the newest recap only if that recap was
+  never sent. With the recap on `main`, the send waits up to 20 minutes for a
+  deploy that holds it. Runbook: `docs/how-to/email-digest-operations.md`, "Recap publish
   guard".
 - **An edition goes out once.** Before each edition the run reads the
   provider's broadcast list. An edition the provider already sent is skipped
-  and its cursor is written, so a run that sent and then failed to commit its
+  and its digest cursor is written, so a run that sent and then failed to commit its
   cursor cannot cause a second email.
 
 The workflow also checks out the branch tip when the job starts, so a run
