@@ -53,8 +53,10 @@ routine (intro, highlights, themed categories); the email renderer in
    (the same lead the `/daily` page shows), or the recap's `intro` paragraphs
    when it has no highlights.
 3. **Themed categories** — each recap category (name + summary) with its
-   articles: title → `/story/<sid>` permalink, source, and the one-line recap
-   summary. A card with no story page (a card the recap took from the judged
+   articles: title → `/story/<sid>` permalink, source (the publisher a news
+   search captured, else the source's display name:
+   `source_labels.item_source_name`, the name the recap page shows), and the
+   one-line recap summary. A card with no story page (a card the recap took from the judged
    pool, which no feed edition carried) links to its source instead, as the
    recap page does.
 4. **Continuing threads** (1–3): storylines that **moved since the last send**
