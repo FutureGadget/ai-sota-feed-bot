@@ -396,17 +396,45 @@ def publish(
     raise PersistenceError("main kept advancing; paid checkpoint preserved for recovery")
 
 
-def recover_pending(root: Path) -> None:
+def run_in_progress(run_id: str) -> bool:
+    """Whether the GitHub Actions run that wrote a checkpoint is still going.
+
+    No answer counts as yes. A checkpoint left alone is published by a later
+    recovery; a live run's checkpoint published early cannot be published again
+    once the run adds to it. A run GitHub no longer knows is over, and so is an
+    earlier attempt of a run that was started again.
+    """
+    match = re.fullmatch(r"actions-(\d+)-(\d+)", run_id)
+    repository = os.environ.get("GITHUB_REPOSITORY")
+    if not match or not repository:
+        return False
+    reply = subprocess.run(
+        ["gh", "api", f"repos/{repository}/actions/runs/{match[1]}"], capture_output=True, text=True,
+    )
+    if reply.returncode:
+        return "HTTP 404" not in reply.stderr
+    try:
+        run = json.loads(reply.stdout)
+        return run["status"] != "completed" and run["run_attempt"] == int(match[2])
+    except (ValueError, KeyError, TypeError):
+        return True
+
+
+def recover_pending(root: Path, *, in_progress: Callable[[str], bool] = lambda run_id: False) -> None:
     """Publish every checkpoint left on origin, oldest first, before any new translation work.
 
-    A checkpoint is left when its run died or could not publish. Both paid
-    workflows share one concurrency group, so no run is translating while this
-    reads its checkpoint.
+    A checkpoint is left when its run died or could not publish. The hourly
+    feed run recovers too, while a translation run may be writing its own
+    checkpoint, so a run ``in_progress`` keeps its checkpoint for itself.
     """
     listed = _git(root, "ls-remote", "origin", CHECKPOINT_BRANCHES + "*").stdout.splitlines()
     pending = []
     for line in listed:
         commit, branch = line.split()
+        run_id = branch.removeprefix(CHECKPOINT_BRANCHES)
+        if in_progress(run_id):
+            print(f"i18n_recover_skipped=true reason=run_in_progress run={run_id}")
+            continue
         _git(root, "fetch", "origin", f"+{branch}:{branch}")
         saved = read_checkpoint(root, commit)
         if _branch(str(saved.get("run_id", ""))) != branch:
@@ -430,7 +458,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "recover":
-            recover_pending(ROOT)
+            recover_pending(ROOT, in_progress=run_in_progress)
         elif args.run_id is None:
             parser.error("command needs --run-id")
         elif args.command == "prepare":
@@ -438,6 +466,9 @@ def main() -> int:
         elif args.command == "checkpoint":
             checkpoint(ROOT, args.run_id)
         else:
+            # The publish job is a new checkout: its checkpoint is on origin only.
+            branch = _branch(args.run_id)
+            _git(ROOT, "fetch", "origin", f"+{branch}:{branch}", check=False)
             publish(ROOT, read_checkpoint(ROOT, _local_checkpoint(ROOT, args.run_id)))
     except (PersistenceError, OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"i18n_persistence_failed=true reason={exc}", file=sys.stderr)

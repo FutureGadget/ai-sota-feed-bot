@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (Translating waits in its own queue; only its pushes to main share the feed's)
+
+- **Decision:** `i18n-translate.yml` is three jobs. `translate` does the paid work and pushes only to the run's checkpoint branch; it is in no shared queue. `recover` (before it) and `publish` (after it) push to `main` and wait in the feed's `feed-pipeline` concurrency group. The workflow as a whole is in a new `i18n-translate` group, so one translation run goes at a time. Recovery, which the hourly feed run also does, asks GitHub whether the run that wrote a checkpoint is still going and leaves that checkpoint alone.
+- **Context / Problem:** The whole translation run held `feed-pipeline`. A group keeps one running and one waiting job, so a run of more than an hour made GitHub cancel a waiting feed run when the next one was dispatched. Measured: run 47623004358 (2026-12-06 07:28 to 09:16 UTC) cost the 08:00 feed run and feed commits jumped from 07:20 to 09:49; run 47479739488 did the same on 2026-12-05. Each added language adds 30 minutes.
+- **Options considered:** Give the workflow its own group and nothing else (rejected: its push to `main` would land during a feed run, whose `git pull --rebase` then conflicts on the spend ledger and on rendered pages and fails the run; and the feed run's recovery would publish the checkpoint of a run still translating, which that run can then never publish). Take recovery out of the feed run (rejected here: the feed run refuses paid work while a checkpoint is unpublished, and that rule is a separate decision). Shorten the run (rejected: it is a time budget per language, and three languages already exceed an hour).
+- **Impact:** `.github/workflows/i18n-translate.yml`, a shared setup action in `.github/actions/static-i18n-setup/`, `scripts/persist_static_i18n.py` (`run_in_progress`, `recover_pending(in_progress=...)`, `publish` fetches its checkpoint), `GH_TOKEN` on the feed run's recovery step. The feed queue is held for the minutes `recover` and `publish` take instead of the whole run. The `publish` job runs only when the last checkpoint step succeeded; if the `translate` runner dies, the next recovery publishes what was saved, as before. Translation and the feed's own paid calls can now run at the same time against the same API limits.
+- **Rollback:** Revert the commit; the whole run is in `feed-pipeline` again.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.

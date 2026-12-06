@@ -28,9 +28,11 @@ on:
         type: string
 
 concurrency:
-  # Same group as feed-full-publish: serialize paid work against one budget.
-  # Refresh main before spending and delta-merge saved usage when publishing.
-  group: feed-pipeline
+  # One translation run at a time, in a queue of its own. Translating takes up
+  # to 30 minutes a language and pushes only to the run's checkpoint branch, so
+  # it does not wait in the hourly feed's queue. The two jobs that push to main
+  # (recover, publish) do, for the few minutes each takes.
+  group: i18n-translate
   cancel-in-progress: false
 
 permissions:
@@ -38,19 +40,16 @@ permissions:
   actions: read
 
 jobs:
-  translate:
+  # Publishes every checkpoint branch an earlier run left behind, so this run
+  # does not pay again for pages that are saved and not yet on main.
+  recover:
     runs-on: ubuntu-latest
+    concurrency:
+      group: feed-pipeline
+      cancel-in-progress: false
     permissions:
       contents: write
-      actions: write  # start deploy-cloudflare.yml after publishing
-      id-token: write
-    env:
-      ANTHROPIC_FEDERATION_RULE_ID: fdrl_01GN2AuwqLTq1XD8kxxuTbqr
-      ANTHROPIC_ORGANIZATION_ID: c5b5d449-b5e3-4ee2-8710-0214f52e2d83
-      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01Tf5xcLoVaBZiGUC7e5K38f
-      ANTHROPIC_WORKSPACE_ID: wrkspc_016Khe3Wp6MbgC6YGEbWB7xi
-      # pipeline/translator.make_client requests a new GitHub OIDC token (id-token: write)
-      # for each exchange: Anthropic accepts an identity token only once.
+      actions: read  # ask whether the run that wrote a checkpoint is still going
     steps:
       - name: Reject publishing from a non-main ref
         if: ${{ github.ref != 'refs/heads/main' }}
@@ -63,34 +62,43 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - name: Set up the job
+        uses: ./.github/actions/static-i18n-setup
         with:
-          python-version: "3.12"
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Create venv and install dependencies
-        run: |
-          python -m venv .venv
-          .venv/bin/pip install -r requirements.txt
-
-      - name: Configure git user
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Install CJK fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-nanum fonts-noto-cjk
-
-      - name: Set remote URL with GITHUB_TOKEN (HTTPS push)
-        run: |
-          git remote set-url origin \
-            https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
-
-      # Publishes every checkpoint branch an earlier run left behind.
       - name: Recover pending paid outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: .venv/bin/python scripts/persist_static_i18n.py recover
+
+  translate:
+    needs: recover
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # push the run's checkpoint branch
+      id-token: write
+    env:
+      ANTHROPIC_FEDERATION_RULE_ID: fdrl_01GN2AuwqLTq1XD8kxxuTbqr
+      ANTHROPIC_ORGANIZATION_ID: c5b5d449-b5e3-4ee2-8710-0214f52e2d83
+      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01Tf5xcLoVaBZiGUC7e5K38f
+      ANTHROPIC_WORKSPACE_ID: wrkspc_016Khe3Wp6MbgC6YGEbWB7xi
+      # pipeline/translator.make_client requests a new GitHub OIDC token (id-token: write)
+      # for each exchange: Anthropic accepts an identity token only once.
+      RUN_ID: actions-${{ github.run_id }}-${{ github.run_attempt }}
+    outputs:
+      run_id: ${{ steps.prepare.outputs.run_id }}
+      saved: ${{ steps.save.outcome }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up the job
+        uses: ./.github/actions/static-i18n-setup
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       # One checkpoint branch (i18n-checkpoint/<run id>) covers every language
       # of the run and exists before the first paid call. Without a locale input
@@ -104,9 +112,8 @@ jobs:
           if [ -n "$INPUT_LOCALE" ]; then
             args+=(--locale "$INPUT_LOCALE")
           fi
-          .venv/bin/python scripts/persist_static_i18n.py prepare \
-            --run-id "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
-            "${args[@]}"
+          .venv/bin/python scripts/persist_static_i18n.py prepare --run-id "$RUN_ID" "${args[@]}"
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
 
       # Languages run one after another; one that fails does not stop the next,
       # and the step still fails when any page failed. Several pages are
@@ -127,7 +134,7 @@ jobs:
           else
             limit=400 days=2 minutes=30
           fi
-          args=(--limit "$limit" --checkpoint "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          args=(--limit "$limit" --checkpoint "$RUN_ID")
           if [ -n "$INPUT_LOCALE" ]; then
             args+=(--locale "$INPUT_LOCALE")
           fi
@@ -142,29 +149,47 @@ jobs:
           fi
           .venv/bin/python scripts/translate.py "${args[@]}"
 
-      # The last push of the checkpoint branch, before rendering or publishing.
-      # It also runs after partial failures and cancellation, and it refuses a
-      # change outside the run's translation files.
+      # The last push of the checkpoint branch. It also runs after partial
+      # failures and cancellation, and it refuses a change outside the run's
+      # translation files.
       - name: Checkpoint paid outputs
         id: save
         if: ${{ always() && steps.prepare.outcome == 'success' }}
-        run: |
-          .venv/bin/python scripts/persist_static_i18n.py checkpoint \
-            --run-id "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+        run: .venv/bin/python scripts/persist_static_i18n.py checkpoint --run-id "$RUN_ID"
 
-      # Deletes the checkpoint branch once main holds the outputs. A branch that
-      # stays is published by the next run's recovery step.
+  # Renders the pages and pushes the saved outputs to main, then deletes the
+  # checkpoint branch. A branch that stays (this job failed, or the translate
+  # job's runner died before its last step) is published by the next recovery:
+  # the hourly feed run's, or the next run of this workflow.
+  publish:
+    needs: translate
+    if: ${{ always() && needs.translate.outputs.saved == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: feed-pipeline
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write  # start deploy-cloudflare.yml after publishing
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up the job
+        uses: ./.github/actions/static-i18n-setup
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Publish saved outputs
-        id: publish
-        if: ${{ always() && steps.save.outcome == 'success' }}
-        run: |
-          .venv/bin/python scripts/persist_static_i18n.py publish \
-            --run-id "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+        env:
+          RUN_ID: ${{ needs.translate.outputs.run_id }}
+        run: .venv/bin/python scripts/persist_static_i18n.py publish --run-id "$RUN_ID"
 
       # GITHUB_TOKEN pushes do not trigger deploy-cloudflare.yml; start it so
       # the translated pages and data reach the live site.
       - name: Deploy the published translations
-        if: ${{ always() && steps.publish.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-cloudflare.yml --ref main
