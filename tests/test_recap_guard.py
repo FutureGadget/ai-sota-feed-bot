@@ -104,6 +104,28 @@ class MissingRecapTest(unittest.TestCase):
         self.assertEqual(guard.due_week(datetime(2027, 1, 8, 21, 0, tzinfo=UTC)), "2027-W01")
 
 
+class RecapCommitTest(unittest.TestCase):
+    """Against the repository's own history: the 2026-12-06 recap was published
+    at 22:32 UTC and the video routine edited its file at 23:04."""
+
+    RECAP = guard.Recap("daily", "2026-12-06")
+    PUBLISHED = "3ce4f64d90"
+    VIDEO = "3e8c5bdb3a"
+
+    def setUp(self) -> None:
+        known = subprocess.run(
+            ["git", "cat-file", "-e", f"{self.VIDEO}^{{commit}}"], cwd=guard.ROOT, capture_output=True
+        )
+        if known.returncode != 0:
+            self.skipTest("shallow checkout: the 2026-12-06 commits are not in history")
+
+    def test_the_publishing_commit_not_a_later_edit_of_the_file(self) -> None:
+        self.assertTrue(guard.recap_commit(self.RECAP, self.VIDEO).startswith(self.PUBLISHED))
+
+    def test_a_recap_that_was_never_published_has_no_commit(self) -> None:
+        self.assertEqual(guard.recap_commit(guard.Recap("daily", "2099-01-01"), self.VIDEO), "")
+
+
 class AssessTest(unittest.TestCase):
     def test_the_routines_recap_pull_request_is_adopted(self) -> None:
         self.assertEqual(guard.assess(pull_request(), DAILY), guard.Verdict("adopt", "ok"))
