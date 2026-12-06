@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
+
+- **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.
+- **Context / Problem:** The owner reported that "LLM Digest" was missing next to the logo in mobile Safari. Since 2026-12-05 the phone bar is one row whose actions never shrink, and the brand gives up its name, whole, when the row is full. The inline count added 35px to the actions after `/api/updates` loaded. Measured in WebKit on the live site with an unread count: the name was hidden on the Korean, English, Chinese and Russian home pages at 375px and on the English and Russian ones at 393px, and shown for the same pages without a count (except Russian).
+- **Options considered:** Let the actions wrap to a second row when the name does not fit (the 2026-12-03 design, replaced on 2026-12-05 because a two-row bar costs 44px on every page, and with a count that arrives after load it would also shift the page). Truncate the name (rejected on 2026-12-03: "L..."). Move the theme toggle and the language menu into the Desk on phones so the name fits in every language (not done here: it changes where two controls live and is the owner's call).
+- **Impact:** `web/site-chrome.css` (phone block), `SITE_CHROME_ASSET_VERSION` moves to `20261206-deskcount`. After the change the name shows with and without a count on the Korean and Chinese pages from 360px and on the English pages from 375px. Unchanged and still documented in `docs/product-specs/mobile-site-chrome.md`: the name hides on Russian pages under about 420px and on English home pages at 360px, where the four actions alone fill the row.
+- **Rollback:** Revert the commit; the count returns to the inline position.
+
 ## 2026-12-06 (Community joins the editorial catalog; a translated page marks its piece read while its translation is current)
 
 - **Decision:** The editorial catalog gains a seventh section, `community`: one item per published Community post (`community:<kind>:<edition>`). Opening a post marks it read. A page in another language now marks its English catalog item read, but only while its translation is current for the English source: the static renderer writes `data-editorial-opened` on the pages it renders from a current artifact and removes it from a page whose translation lags. `window.llmDigestUpdates.status(id)` and a document `editorial:state` event expose per-item reader state to a page.
