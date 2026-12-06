@@ -2,116 +2,104 @@
 
 Focus: AI Platform Engineering
 
-## 1. willphan-skills: Agent skills for making and showing interface work
+## 1. Raw Event Logs vs. Engineered Agent Memory: What the Bitter Lesson Essay Shows
+- Type: news | Source: hackernews_ai
+- URL: https://www.maximem.ai/blog/raw-event-log-vs-agent-memory
+- Score: 3.719 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 2. Researchers try and pin down how fickle AI is with its changing answers
+- Type: news | Source: hackernews_ai
+- URL: https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777
+- Score: 3.504 | Reliability: 1.0
+- Why it matters: 
+
+## 3. willphan-skills: Agent skills for making and showing interface work
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/willdphan/willphan-skills
-- Score: 3.611 | Reliability: 1.0
+- Score: 3.488 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. Show HN: Injectguard – offline prompt-injection scanner for text AI agents read
+## 4. Show HN: Injectguard – offline prompt-injection scanner for text AI agents read
 - Type: news | Source: hackernews_ai
 - URL: https://github.com/engineer948/injectguard
-- Score: 3.465 | Reliability: 1.0
+- Score: 3.358 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
-
-## 3. Booby-trapping an LLM with weight-space tripwires
-- Type: news | Source: hackernews_ai
-- URL: https://deepaksingh98.github.io/projects/safety-wire/
-- Score: 2.929 | Reliability: 1.0
-- Why it matters: 
-
-## 4. Finish Engineering–The Half AI Doesn't Make Cheap
-- Type: news | Source: hackernews_ai
-- URL: https://roderick.dev/writing/2026-11-28-finish-engineering/
-- Score: 2.872 | Reliability: 1.0
-- Why it matters: 
 
 ## 5. wow i was a pretty good sol-5.6 driver but i got spoiled by opus-5.5
 - Type: opinion | Source: x_dexhorthy
 - URL: https://x.com/dexhorthy/status/2129455725663629410
-- Score: 2.68 | Reliability: 1.0
+- Score: 2.555 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 6. Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs
-- Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.06243v1
-- Score: 2.218 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 7. Sphere Encoders for One-Step Text-to-Image Generation
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.06311v1
-- Score: 2.162 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 8. VAI-1.3: Sovereign Vietnamese LLMs through Frontier-Scale Post-Training
+## 6. Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.05507v1
-- Score: 2.107 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness.
+- URL: http://arxiv.org/abs/2612.05236v1
+- Score: 2.509 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 9. centralized software factories are planned economies
-- Type: opinion | Source: x_poteto
-- URL: https://x.com/poteto/status/2129382835240710394
-- Score: 2.094 | Reliability: 1.0
+## 7. Welcome Qwen 4: Cutting-edge intelligence on-device
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/qwen4
+- Score: 2.188 | Reliability: 1.0
 - Why it matters: 
 
-## 10. Qwen4-35B-A3B on vLLM: Day-0 Support
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b
-- Score: 2.09 | Reliability: 1.0
-- Why it matters: 
+## 8. Learning to Learn Experiential Knowledge
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.06319v1
+- Score: 2.179 | Reliability: 1.0
+- Why it matters: Matches feed focus: harness.
 
-## 11. Chad Fowler: Throw Away the Code, Keep the System | BlueYard
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/bDeg7BJWVFU
-- Score: 1.995 | Reliability: 0.786
-- Why it matters: Matches feed focus: evaluation.
+## 9. Rocket jumping in Team Fortress 2 powered by reinforcement learning.
+- Type: opinion | Source: x_kzdagoof
+- URL: https://x.com/kzdagoof/status/2129216858356326757
+- Score: 2.002 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 12. codex 0.176.0-alpha.22
+## 10. codex 0.176.0-alpha.24
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.22
-- Score: 1.878 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.24
+- Score: 1.898 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 13. Fine-tuning an open model on our docs agent's traces
+## 11. GlimpseBC: Learning Saccadic Visual Policies from Global View Demonstrations
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.06251v1
+- Score: 2.169 | Reliability: 1.0
+- Why it matters: 
+
+## 12. Fine-tuning an open model on our docs agent's traces
 - Type: news | Source: langchain_blog
 - URL: https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces
-- Score: 1.811 | Reliability: 1.0
+- Score: 1.8 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 14. CADRoom3D: One Image, Shared Geometry, Structured Rooms
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.06233v1
-- Score: 1.741 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 13. More agents, fewer blind spots: Inside GitHub Copilot code review
+- Type: news | Source: github_blog_ai_ml
+- URL: https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
+- Score: 1.681 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 15. claude-code v2.1.335
+## 14. claude-code v2.1.335
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.335
-- Score: 1.249 | Reliability: 1.0
+- Score: 1.283 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, claude code.
 
-## 16. Announcing Conversational Analytics for Bigtable and Firestore
+## 15. Announcing Conversational Analytics for Bigtable and Firestore
 - Type: news | Source: google_cloud_blog
 - URL: https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud/
-- Score: 1.125 | Reliability: 1.0
+- Score: 1.118 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic.
 
-## 17. tencent/Tencent-Yuanbao-Reranker-v1.5-2B released on Hugging Face
+## 16. tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B
-- Score: 0.89 | Reliability: 1.0
+- URL: https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B
+- Score: 0.883 | Reliability: 1.0
 - Why it matters: 
 
-## 18. langgraph-cli==0.4.45
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45
-- Score: 0.879 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 19. vllm v0.35.0rc0
+## 17. vllm v0.35.0rc0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc0
-- Score: 0.452 | Reliability: 1.0
+- Score: 0.45 | Reliability: 1.0
 - Why it matters:
