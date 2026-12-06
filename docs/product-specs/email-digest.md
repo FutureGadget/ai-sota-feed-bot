@@ -54,7 +54,9 @@ routine (intro, highlights, themed categories); the email renderer in
    when it has no highlights.
 3. **Themed categories** — each recap category (name + summary) with its
    articles: title → `/story/<sid>` permalink, source, and the one-line recap
-   summary.
+   summary. A card with no story page (a card the recap took from the judged
+   pool, which no feed edition carried) links to its source instead, as the
+   recap page does.
 4. **Continuing threads** (1–3): storylines that **moved since the last send**
    (see "Change detection") — each shows the narrative `whats_new` line and a
    `/storyline/<slug>` link. Change-driven, so it never repeats a quiet thread.
@@ -561,7 +563,8 @@ single source; the Korean edition reads the agent-written translation of it.
 - **Template.** Same layout as English with Korean labels, subject
   (`{top} · {n}개, 약 {mins}분` / the Korean weekly title),
   and links to `/ko/daily/<date>`, `/ko/weekly/<week>`, `/ko/community/...`,
-  `/ko/`. Story links stay on the English `/story/<sid>` permalink.
+  `/ko/`, and the footer's weekly link to `/ko/weekly`. Story links stay on
+  the English `/story/<sid>` permalink.
 - **Korean line breaking.** The Korean edition's outer container carries
   `lang="ko"`, `word-break:keep-all` with `overflow-wrap:anywhere`,
   `line-break:strict` and Hangul fonts first, so lines break between words

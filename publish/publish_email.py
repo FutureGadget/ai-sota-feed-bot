@@ -47,6 +47,7 @@ from pipeline.build_skill_lab import (  # noqa: E402
     build_store as validate_skill_lab_store,
     validate_record as validate_skill_lab_record,
 )
+from pipeline import story_store  # noqa: E402
 from pipeline.story_store import story_sid  # noqa: E402
 sys.path.insert(0, str(ROOT / "pipeline"))
 import brief_archive  # noqa: E402
@@ -273,9 +274,16 @@ def save_state(state: dict) -> None:
 # --------------------------------------------------------------------------- #
 # Item + storyline rendering
 # --------------------------------------------------------------------------- #
-def story_url(cfg: dict, url: str) -> str:
+def story_url(cfg: dict, url: str, stories: dict, content: str) -> str:
+    """A card's link: its ``/story/<sid>`` page, or its source when the store holds no such story.
+
+    A recap card taken from the judged pool was never in a feed edition, so it
+    has no story page. The recap pages link such a card to its source too.
+    """
     sid = story_sid(url)
-    return f"{cfg['site_base'].rstrip('/')}/story/{sid}?utm_source={cfg['utm_source']}"
+    if sid not in stories:
+        return url
+    return f"{cfg['site_base'].rstrip('/')}/story/{sid}?utm_source={cfg['utm_source']}&utm_content={content}"
 
 
 def storyline_url(cfg: dict, slug: str, locale: str = "en") -> str:
@@ -697,7 +705,8 @@ def render_daily(
 
     video_html = video_link_html(cfg, recap, site_path(locale, f"/daily/{recap_date}"), _t(locale, "video_daily"))
 
-    # Themed categories: each article links to its /story/<sid> permalink. The
+    # Themed categories: each article links to its /story/<sid> permalink, or
+    # to its source when it has none (story_url). The
     # first `full_items_per_theme` carry the story's archived brief in the
     # edition's language (the recap summary when it has none), cut to whole
     # sentences; the rest are one-line headlines, so the email stays short
@@ -705,6 +714,7 @@ def render_daily(
     full_per_theme = int((cfg.get("daily") or {}).get("full_items_per_theme", 1))
     brief_chars = int(locales.get(locale).email["brief_chars"])
     briefs = brief_archive.load(ROOT, locale)
+    stories = story_store.load_index()
     number = 0  # story numbers run on through every theme
     cat_html: list[str] = []
     for idx, c in enumerate(cats, 1):
@@ -718,7 +728,7 @@ def render_daily(
             title = html.escape(clean(a.get("title", ""), 140))
             src = html.escape(clean(source_name(a.get("source", "")), 40))
             full = pos < full_per_theme
-            link = html.escape(story_url(cfg, url) + ("&utm_content=story" if full else "&utm_content=headline"))
+            link = html.escape(story_url(cfg, url, stories, "story" if full else "headline"))
             if not full and pos == full_per_theme:
                 arts.append(f'<tr><td></td><td style="padding:20px 0 0;{st["kicker"]}">{_t(locale, "more_in_theme")}</td></tr>')
             if full:
@@ -759,7 +769,7 @@ def render_daily(
     utm = cfg["utm_source"]
     feed_url = f"{base}{site_path(locale, '/')}?utm_source={utm}&utm_content=footer"
     daily_page = f"{base}{site_path(locale, f'/daily/{recap_date}')}?utm_source={utm}&utm_content=footer"
-    weekly_url = f"{base}/weekly?utm_source={utm}&utm_content=footer"
+    weekly_url = f"{base}{site_path(locale, '/weekly')}?utm_source={utm}&utm_content=footer"
     footer = footer_html(
         locale,
         [(daily_page, _t(locale, "web"), ""), (feed_url, _t(locale, "feed"), ""), (weekly_url, _t(locale, "week_link"), "")]
@@ -900,6 +910,7 @@ def render_weekly(
         fav_html = f'<div style="margin-top:24px;{st["body"]}">{_t(locale, "favorites", chips=chips)}</div>'
 
     per_cat = int(cfg["weekly"]["articles_per_category"])
+    stories = story_store.load_index()
     cat_html = []
     for c in wk.get("categories") or []:
         arts = []
@@ -909,7 +920,7 @@ def render_weekly(
             src = html.escape(clean(source_name(a.get("source", "")), 32))
             arts.append(
                 f'<tr><td style="padding:12px 0;{st["rule"]}">'
-                f'<div style="{st["headline"]}"><a href="{html.escape(story_url(cfg, url) + "&utm_content=story")}" style="{st["headlink"]}">{t}</a></div>'
+                f'<div style="{st["headline"]}"><a href="{html.escape(story_url(cfg, url, stories, "story"))}" style="{st["headlink"]}">{t}</a></div>'
                 f"{source_line(st, src)}</td></tr>"
             )
         cat_html.append(
