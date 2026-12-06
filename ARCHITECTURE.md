@@ -25,7 +25,10 @@ Sources (RSS/sitemap/arXiv/GitHub releases)
                                         the HN points of pipeline/hn_signal.py into
                                         each card's `traction`; a card from an open
                                         route counts at half until a number reaches
-                                        its threshold, and is rescored when it does)
+                                        its threshold, and is rescored when it does;
+                                        it also looks up the judged pool rows a
+                                        recap can take that need a vouch, so recap
+                                        builds read the store and stay offline)
    -> api/feed.js + lib/reader-order.js (the Brief at request time: at most twelve
                                         composed seats by reader_score, then every
                                         other card; the home page ends the Brief at

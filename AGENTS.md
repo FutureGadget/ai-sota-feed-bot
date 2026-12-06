@@ -26,7 +26,8 @@ pipeline/build_digest.py               -> data/processed/latest.json + data/dige
    (cache data/processed/summaries.json; shared USD ledger; fail-open)
 pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission ledger)
 pipeline/traction.py refresh           -> data/processed/traction.json + each Brief card's `traction`
-   (GitHub stars, Hugging Face upvotes, arXiv venue acceptance, HN points; rescores a card whose vouch factor moved)
+   (GitHub stars, Hugging Face upvotes, arXiv venue acceptance, HN points; rescores a card whose vouch factor moved;
+   also looks up the judged pool rows a recap can take that need a vouch, so recap builds stay offline)
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
@@ -227,10 +228,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     bundles: joins each article to its judged pool row and to the traction
     stores (`traction`), sets `reader` and `reader_score` with
     `reader_rank.card_fields` and the article's vouch factor (the Brief
-    ledger's function; with `refresh_traction`, on in both builders and off
-    with `--no-traction`, it first reads the due stars, upvotes and venue
-    acceptance in memory for the articles that `reader_rank.needs_vouch`,
-    never saving `traction.json`), orders by `reader_score` (unlabelled last, newest first) and
+    ledger's function; the traction comes from the store the hourly run
+    fills, never from the network), orders by `reader_score` (unlabelled last, newest first) and
     lists `must_consider` from the top (no `noise`, the reader judge floor,
     one per `event_group`/`story_key` and per X account; sizes in
     `config/decks.yaml` `reader_order`). `rank_bundle` is the one call both
@@ -345,9 +344,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     requests a run; `card_traction` joins them with the HN points; `refresh` stamps
     `traction` on today's and yesterday's ledger cards through
     `brief_ledger.set_traction`, which rescores a card whose vouch factor
-    moved. Fail-open step in `run_full.sh`, uses `GITHUB_TOKEN` when set.
-    The hourly run is the store's only writer; the recap builders call
-    `refresh` on an in-memory copy (`deck_reader.read_vouch_traction`)
+    moved. It also looks up, without stamping, the rows of today's and
+    yesterday's judged pool that a recap bundle can take
+    (`deck_bundle.recap_can_take`) and that `reader_rank.needs_vouch`, so a
+    recap build reads every number from the store. Fail-open step in
+    `run_full.sh`, uses `GITHUB_TOKEN` when set; logs `cards=` (ledger URLs)
+    and `recap=` (extra pool URLs)
   - `setwise.py` - setwise comparison scoring: deterministic groups, ranked
     groups to pairs, Bradley-Terry strengths, AUC. Offline only, used by
     `scripts/setwise_eval.py`
@@ -740,7 +742,7 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   6000 entries), `reader_labels.json` (the judge's answers to the reader
   questions, keyed and pruned the same way; offline, not in R2),
   `traction.json` (GitHub stars, Hugging Face upvotes and arXiv venue
-  acceptance by card URL with a `checked_at` per signal, 10-day retention;
+  acceptance by card or recap-candidate URL with a `checked_at` per signal, 10-day retention;
   offline, not in R2), `hn_signal.json` (HN
   points by HN id),
   `editorial.json` (roles/caps, quarantine patterns and the `reader_rank`
@@ -952,10 +954,12 @@ the reader order, `lib/reader-order.js`; spec
   publisher's own site (`score.vouch.publishers`, the owner's list; read from
   the URL, never stored). The hourly run stamps `traction` (`pipeline/traction.py`,
   after the edition build) and rescores the card, so a new open-route card is
-  admitted at the unvouched score and lifted later. The recap bundle
-  builders read the due signals at build time for the articles that need a
-  vouch, in memory only: never save `traction.json` from a bundle build, or
-  a second writer conflicts with the hourly run's commits. An offline replay
+  admitted at the unvouched score and lifted later. The same run looks up
+  every judged pool row of today and yesterday that a recap bundle can take
+  and that needs a vouch, so a recap build never goes to the network: never
+  add a lookup to a bundle build. A story is looked up only while it is in
+  that two-day pool, so a weekly recap scores Monday's story with the numbers
+  the feed last saw. An offline replay
   (`pipeline/brief_replay.py`) has no traction history, so it scores every
   open-route card as unvouched; compare replays with each other, not with the
   served Brief.

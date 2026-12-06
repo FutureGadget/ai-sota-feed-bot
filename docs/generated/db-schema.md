@@ -83,9 +83,11 @@ available to each function.
   `points`/`comments` onto HN articles as `hn_points`/`hn_comments`, and
   `pipeline/traction.py` copies them into the `traction` of any Brief card or
   recap article whose URL or HN id matches. Not served by any API.
-- `data/processed/traction.json` - outside pickup for the Brief's cards
-  (`pipeline/traction.py refresh`, run by `run_full.sh` after the edition
-  build): `{version: 1, items}` keyed by normalized card URL
+- `data/processed/traction.json` - outside pickup for the Brief's cards and
+  the recap candidates (`pipeline/traction.py refresh`, run by `run_full.sh`
+  after the edition build; it also looks up the judged pool rows of today and
+  yesterday that a recap bundle can take and that need a vouch): `{version: 1,
+  items}` keyed by normalized card or pool URL
   (`brief_ledger.normalize_url`), each `{github_stars?, hf_upvotes?,
   arxiv_accepted?, checked_at: {<signal>: <iso>}}`. `github_stars` is read
   for a `github.com/<owner>/<repo>` URL (not an issue, pull request or
@@ -93,7 +95,7 @@ available to each function.
   or PDF URL from the Hugging Face papers API, and `arxiv_accepted` (1 or 0)
   for the same URL from the arXiv API's `journal_ref` and `comment`. A signal
   with a `checked_at` and no value is a successful read of nothing known (a
-  404). A URL from today's or yesterday's ledger is read again when its
+  404). A URL from today's or yesterday's ledger or pool is read again when its
   signal's `checked_at` is 3 hours old (24 for `arxiv_accepted`), at most
   120 HTTP requests a run; a failed read, or a paper the arXiv answer leaves
   out, leaves the entry as it was. An entry whose newest read is more than 10
@@ -388,10 +390,9 @@ accumulated ranked pool (calendar ranges):
   `vouch` when under 1) and `reader_score`, computed as on a Brief ledger
   card with the vouch factor of the article's `source_role` and `traction`,
   plus the row's `story_key` and, when it had none, the row's `judge_score`.
-  An article the stores know carries `traction` as a Brief card does. The
-  builders first read the due stars, upvotes and venue acceptance, in memory,
-  for the articles that need a vouch, so an article the Brief never held has
-  them too (`--no-traction` skips the reads).
+  An article the stores know carries `traction` as a Brief card does: the
+  hourly traction run looks up every recap candidate that needs a vouch while
+  it is in today's or yesterday's pool, and the builders read only the store.
   `articles` are ordered by `reader_score`, then newest first, with unlabelled
   articles after the labelled ones, newest first. `must_consider` lists the
   top of that order (`{url, title, source, reader_score, reasons}`: labelled,
@@ -399,9 +400,7 @@ accumulated ranked pool (calendar ranges):
   `composition.judge_floor` or unjudged, one per `event_group` or `story_key`,
   one per X account; sizes in `config/decks.yaml` `reader_order`). The
   `reader_order` block reports `rubric`, `labelled`, `unlabelled`,
-  `event_groups`, `pool_days`, `errors` and `build_seconds`, plus `traction`
-  when the reads ran (`due`, `read`, `failed`, `requests` and `stored`, or
-  `error` when they failed as a whole). When the join
+  `event_groups`, `pool_days`, `errors` and `build_seconds`. When the join
   fails, `must_consider` is `[]`, articles carry no reader fields and come
   newest first, and `reader_order.errors` says why. The Playbook, wiki and
   Foundations bundles carry `must_consider` from the importance packet

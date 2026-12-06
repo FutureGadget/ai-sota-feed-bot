@@ -314,14 +314,17 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   request, 3 seconds apart, when the last read is 24 hours old. At most 120
   HTTP requests a run, oldest read first. Hacker News re-reads a story hourly
   on its first day (`pipeline/hn_signal.py`). Each
-  run logs `traction due=.. read=.. failed=.. requests=.. stored=.. stamped=.. rescored=..`.
-  The daily and weekly recap bundles read the same signals when they are
-  built, under the same refresh intervals, for the articles whose score
-  traction can change (an open route, not a known publisher's site), so an
-  article the Brief never held is scored with them too. Those reads stay in
-  memory (`traction.json` has one writer, the hourly run), the bundle's
-  `reader_order.traction` reports their counts, and `--no-traction` skips
-  them (`pipeline/deck_reader.py`).
+  run logs `traction cards=.. recap=.. due=.. read=.. failed=.. requests=.. stored=.. stamped=.. rescored=..`.
+  The same run also looks up the rows of today's and yesterday's judged pool
+  that a daily or weekly recap bundle can take (a feed edition carried the
+  row, or the deck adds its verdict from the pool:
+  `deck_bundle.recap_can_take`) and whose score traction can change (an open
+  route, not a known publisher's site). `cards` counts the ledger URLs and
+  `recap` the extra pool URLs. Pool rows are not written back; the recap
+  bundle reads their numbers from `traction.json` when it is built
+  (`pipeline/deck_reader.py`) and never goes to the network. A story is
+  looked up only while it is in that two-day pool, so a weekly recap scores
+  an early-week story with the numbers it had when the feed last saw it.
 - **Stamped once.** The Brief ledger computes the two fields when it admits a
   card whose pool row has labels. A card admitted before its labels existed
   gets them on a later run, the way a late judgment arrives
