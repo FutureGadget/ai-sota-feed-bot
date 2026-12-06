@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (An email card links to its source when it has no story page)
+
+- **Decision:** The daily and weekly emails link a card to `/story/<sid>` only when the story store holds that story. Any other card links to its source URL. The localized daily footer links to the weekly page in its own language.
+- **Context / Problem:** A recap bundle also offers judged keeps that no feed edition carried (`from_pool`). The story store is built from feed editions, so such a card has no story page. The recap pages already link it to its source; the email built `/story/<sid>` for every card. Measured over the dailies from 2026-11-20 to 2026-12-05: 21 of 228 story links in the email had no page, and two of them returned 404 on the live site. The Korean, Russian and Chinese daily footers linked to the English `/weekly`.
+- **Options considered:** Add every recap card to the story store, so each has a permalink (not done here: a story record needs the fields a feed run supplies, and it changes what the store means; it is a separate decision). Link the card to its recap page anchor (rejected: the reader is one more click from the article, and the page itself links to the source).
+- **Impact:** `publish/publish_email.py` (`story_url` takes the story index and returns the source URL for a story it does not hold). A source link carries no tracking parameters and no reader id.
+- **Rollback:** Revert the commit; every card links to `/story/<sid>` again.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.
