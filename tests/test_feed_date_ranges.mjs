@@ -113,6 +113,31 @@ test('wider presets keep local calendar boundaries and publish-date windows', ()
   assert.equal(url.searchParams.get('window'), null);
 });
 
+test('readers who open the Brief within the same five minutes ask for the same window', () => {
+  // The edge caches a reply by its URL for five minutes. A window that ends
+  // at the reader's own millisecond is a URL nobody else asks for.
+  const script = `
+    ${extractFunction('localDateBoundaryUtc')}
+    ${extractFunction('toDateInput')}
+    ${extractFunction('localeParam')}
+    ${extractFunction('buildFeedUrl')}
+    const customRangeState = { from: '', to: '' };
+    const presetDaysState = '1';
+    const limitState = '200';
+    globalThis.window = { location: { origin: 'https://example.test' }, UI: { locale: 'en', defaultLocale: 'en' } };
+    function getSelectedLabels() { return ['brief']; }
+    const at = (iso) => { Date.now = () => Date.parse(iso); return buildFeedUrl(); };
+    console.log(JSON.stringify([at('2026-12-06T10:01:07.123Z'), at('2026-12-06T10:04:59.999Z'), at('2026-12-06T10:05:00.001Z')]));
+  `;
+  const [first, sameWindow, nextWindow] = JSON.parse(execFileSync(process.execPath, ['-e', script], { encoding: 'utf8' }));
+  assert.equal(first, sameWindow);
+  assert.notEqual(first, nextWindow);
+  const url = new URL(first, 'https://example.test');
+  assert.equal(url.searchParams.get('window'), 'arrival');
+  assert.equal(url.searchParams.get('to'), '2026-12-06T10:05:00.000Z', 'the window ends at the next five-minute mark, so nothing current is left out');
+  assert.equal(url.searchParams.get('from'), '2026-12-05T10:05:00.000Z', 'and it is 24 hours long');
+});
+
 test('a page in another language asks the feed API for that language', () => {
   const script = `
     ${extractFunction('localDateBoundaryUtc')}
