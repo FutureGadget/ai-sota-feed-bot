@@ -23,7 +23,6 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 import deck_bundle  # noqa: E402
 import deck_candidates  # noqa: E402
 import hn_signal  # noqa: E402
-import traction  # noqa: E402
 
 
 def load_builder(kind: str):
@@ -133,7 +132,7 @@ class BundleCase:
         recap = {**ident, "categories": [{"articles": [{"url": u} for u in urls]}]}
         (self.recaps / name).write_text(json.dumps(recap))
 
-    def run_builder(self, *extra_argv, pool=False, traction=False):
+    def run_builder(self, *extra_argv, pool=False):
         (self.processed / "runs_index.json").write_text(json.dumps(self.runs))
         common, build = self.common, self.build
         upper = self.kind.upper()
@@ -153,8 +152,6 @@ class BundleCase:
         argv = [f"build_{self.kind}_input.py", *self.s["argv"], *extra_argv]
         if not pool:
             argv.append("--no-pool")
-        if not traction:
-            argv.append("--no-traction")
         with contextlib.ExitStack() as stack:
             for p in patches:
                 stack.enter_context(p)
@@ -296,46 +293,6 @@ class HnFloorMixin:
         self.assertEqual(bundle["deck_filters"]["hn_floor"]["dropped"], 1)
         points = {a["url"]: a.get("hn_points") for a in bundle["articles"]}
         self.assertEqual(points["https://example.com/hn-old-high"], 25)
-
-
-class TractionLookupMixin:
-    """The builders read outside pickup for the articles that need a vouch, and ``--no-traction`` skips it."""
-
-    REPO = "https://github.com/me/tool"
-
-    def scenario(self):
-        row = item("hackernews_ai", "show-hn", self.s["pub_old_hn"], role="community")
-        self.add_run(self.s["run_late_in_window"], [{**row, "url": self.REPO}])
-        self.add_hn_points(self.REPO, 25)  # clears the HN floor
-        self.requested = []
-
-        def get(url, headers=None):
-            self.requested.append(url)
-            return json.dumps({"stargazers_count": 5000}).encode()
-
-        return patch.object(traction, "_get", side_effect=get)
-
-    def test_a_real_build_looks_up_the_open_route_article(self):
-        with self.scenario():
-            bundle = self.run_builder(traction=True)
-        self.assertEqual(self.requested, ["https://api.github.com/repos/me/tool"])
-        self.assertEqual(bundle["reader_order"]["traction"]["read"], 1)
-        (article,) = bundle["articles"]
-        self.assertEqual(article["traction"]["github_stars"], 5000)
-
-    def test_no_traction_builds_offline(self):
-        with self.scenario():
-            bundle = self.run_builder()
-        self.assertEqual(self.requested, [])
-        self.assertNotIn("traction", bundle["reader_order"])
-
-
-class DailyTractionTest(TractionLookupMixin, BundleCase, unittest.TestCase):
-    kind = "daily"
-
-
-class WeeklyTractionTest(TractionLookupMixin, BundleCase, unittest.TestCase):
-    kind = "weekly"
 
 
 class DailyEligibilityTest(EligibilityByRoleMixin, BundleCase, unittest.TestCase):

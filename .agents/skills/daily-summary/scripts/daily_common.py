@@ -470,20 +470,16 @@ def prepare_articles(articles, include_types, now):
     return deck_bundle.prepare_articles("daily", articles, include_types, now)
 
 
-def rank_by_reader(articles, start, end, refresh_traction=True):
+def rank_by_reader(articles, start, end):
     """Order the bundle by the reader ranking (``deck_reader.rank_bundle``).
 
-    With ``refresh_traction`` (off with ``--no-traction``) the articles that
-    need a vouch get their due GitHub stars, Hugging Face upvotes and venue
-    acceptance read first, in memory. Returns (articles, must_consider,
-    diagnostics). Fails open on any error but a missing module.
+    Returns (articles, must_consider, diagnostics). Fails open on any error but
+    a missing module.
     """
     _deck_quality()  # puts pipeline/ on sys.path
     import deck_reader
 
-    return deck_reader.rank_bundle(
-        "daily", articles, start, end, pool_dir=ROOT / "data" / "quality" / "pool", refresh_traction=refresh_traction
-    )
+    return deck_reader.rank_bundle("daily", articles, start, end, pool_dir=ROOT / "data" / "quality" / "pool")
 
 
 def previous_bundle_generated_at(bundle_id: str):

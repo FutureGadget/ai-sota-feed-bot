@@ -288,7 +288,7 @@ class CardTractionTest(unittest.TestCase):
         self.assertEqual(traction.card_traction(card, {"items": {}}, hn), {"hn_comments": 1, "hn_points": 12})
 
 
-class StampTest(unittest.TestCase):
+class LedgerCase(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -315,14 +315,16 @@ class StampTest(unittest.TestCase):
         items = json.loads((self.brief / f"{day}.json").read_text(encoding="utf-8"))["items"]
         return {card["story_key"]: card for card in items.values()}
 
-    def run_once(self, stars: FakeFetch, hn_items: dict | None = None, now: datetime = NOW) -> dict:
+    def run_once(self, stars: FakeFetch, hn_items: dict | None = None, now: datetime = NOW, upvotes: FakeFetch | None = None) -> dict:
         hn_path = self.root / "hn_signal.json"
         hn_path.write_text(json.dumps({"version": 1, "items": hn_items or {}}), encoding="utf-8")
         return traction.run(
             now, store_path=self.root / "traction.json", hn_store_path=hn_path, brief_dir=self.brief,
-            signals=signals(stars, FakeFetch()),
+            pool_dir=self.root / "pool", signals=signals(stars, upvotes or FakeFetch()),
         )
 
+
+class StampTest(LedgerCase):
     def test_a_card_whose_pickup_reaches_a_threshold_is_rescored_up_and_one_that_falls_under_is_rescored_down(self):
         full = reader_rank.card_fields(LABELS, 0.8, CFG)["reader_score"]
         half = reader_rank.card_fields(LABELS, 0.8, CFG, vouch=0.5)["reader_score"]
@@ -371,6 +373,79 @@ class StampTest(unittest.TestCase):
         self.assertEqual(stars.calls, [])
         self.assertEqual([(p.read_bytes(), p.stat().st_mtime_ns) for p in paths], before)
         self.assertEqual((stats["due"], stats["stamped"], stats["rescored"]), (0, 0, 0))
+
+
+def pool_row(url: str, *, role: str = "research", verdict: str = "review", editions: int = 0) -> dict:
+    return {"key": url, "url": url, "source": "src", "source_role": role, "judge_verdict": verdict, "edition_runs": editions}
+
+
+class RecapLookupTest(LedgerCase):
+    """The hourly run also looks up the pool rows a recap bundle can take, so a recap build needs no network."""
+
+    def write_pool(self, day: str, rows: list[dict]) -> Path:
+        path = self.root / "pool" / f"{day}.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps({"date": day, "items": {row["key"]: row for row in rows}}), encoding="utf-8")
+        return path
+
+    def test_an_edition_row_that_needs_a_vouch_is_looked_up_without_becoming_a_ledger_card(self):
+        self.write(self.today, [self.card(1, "https://github.com/a/card")])
+        pool = self.write_pool(self.yesterday, [pool_row("https://github.com/a/edition", role="community", editions=2)])
+        pool_before = pool.read_bytes()
+        stars = FakeFetch({"a/card": 5, "a/edition": 300})
+        stats = self.run_once(stars)
+        self.assertEqual(sorted(stars.calls), ["a/card", "a/edition"])
+        self.assertEqual(traction.load_store(self.root / "traction.json")["items"]["https://github.com/a/edition"]["github_stars"], 300)
+        self.assertEqual(pool.read_bytes(), pool_before)
+        self.assertEqual(list(self.cards(self.today)), ["story:1"])
+        self.assertFalse((self.brief / f"{self.yesterday}.json").exists())
+        self.assertEqual((stats["cards"], stats["recap"], stats["stamped"]), (1, 1, 1))
+
+    def test_a_keep_row_outside_every_edition_is_looked_up(self):
+        upvotes = FakeFetch({"2612.05071": 12})
+        self.write_pool(self.today, [pool_row(PAPER, verdict="keep")])
+        stats = self.run_once(FakeFetch(), upvotes=upvotes)
+        self.assertEqual(upvotes.calls, ["2612.05071"])
+        self.assertEqual(stats["recap"], 1)
+
+    def test_rows_no_recap_can_take_or_whose_score_a_lookup_cannot_change_are_not_looked_up(self):
+        self.write_pool(self.today, [
+            pool_row("https://github.com/a/review", verdict="review"),
+            pool_row("https://github.com/a/excluded", role="community", verdict="keep"),
+            pool_row("https://github.com/a/curated", role="first_party", editions=3),
+            pool_row("https://www.anthropic.com/engineering/post", role="community", editions=3),
+        ])
+        stars = FakeFetch()
+        stats = self.run_once(stars)
+        self.assertEqual(stars.calls, [])
+        self.assertEqual((stats["cards"], stats["recap"], stats["due"]), (0, 0, 0))
+
+    def test_a_url_that_is_a_ledger_card_and_a_pool_row_is_read_once(self):
+        self.write(self.today, [self.card(1, "https://github.com/a/both")])
+        self.write_pool(self.today, [pool_row("https://github.com/a/both", role="community", editions=1)])
+        self.write_pool(self.yesterday, [pool_row("https://github.com/a/both/", role="community", verdict="keep", editions=1)])
+        stars = FakeFetch({"a/both": 150})
+        stats = self.run_once(stars)
+        self.assertEqual(stars.calls, ["a/both"])
+        self.assertEqual((stats["cards"], stats["recap"], stats["requests"]), (1, 0, 1))
+
+    def test_an_unreadable_pool_still_refreshes_and_stamps_the_ledger_cards(self):
+        self.write(self.today, [self.card(1, "https://github.com/a/popular")])
+        (self.root / "pool").mkdir()
+        (self.root / "pool" / f"{self.today}.json").write_text("{not json", encoding="utf-8")
+        stats = self.run_once(FakeFetch({"a/popular": 100}))
+        self.assertEqual(self.cards(self.today)["story:1"]["traction"], {"github_stars": 100})
+        self.assertEqual((stats["cards"], stats["recap"], stats["stamped"]), (1, 0, 1))
+
+    def test_a_broken_deck_config_still_refreshes_and_stamps_the_ledger_cards(self):
+        self.write(self.today, [self.card(1, "https://github.com/a/popular")])
+        self.write_pool(self.today, [pool_row("https://github.com/a/edition", role="community", editions=1)])
+        stars = FakeFetch({"a/popular": 100})
+        with patch.object(traction.deck_bundle, "bundle_config", side_effect=OSError("no config")):
+            stats = self.run_once(stars)
+        self.assertEqual(stars.calls, ["a/popular"])
+        self.assertEqual(self.cards(self.today)["story:1"]["traction"], {"github_stars": 100})
+        self.assertEqual((stats["cards"], stats["recap"]), (1, 0))
 
 
 if __name__ == "__main__":

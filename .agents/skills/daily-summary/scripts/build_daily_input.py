@@ -82,12 +82,6 @@ def main() -> None:
         "(config/decks.yaml bundle.pool_additions; ON by default).",
     )
     ap.add_argument(
-        "--no-traction",
-        action="store_true",
-        help="Do not read GitHub stars, Hugging Face upvotes or venue acceptance "
-        "for the articles that need a vouch (ON by default; offline builds).",
-    )
-    ap.add_argument(
         "--selector",
         action="store_true",
         help="Also run the deck selector over the judged candidate pool and add "
@@ -151,7 +145,7 @@ def main() -> None:
         articles, start_d, end_d, include_types, exclude_urls, enabled=False if args.no_pool else None
     )
 
-    articles, must_consider, reader_diag = rank_by_reader(articles, start_dt, end_dt, refresh_traction=not args.no_traction)
+    articles, must_consider, reader_diag = rank_by_reader(articles, start_dt, end_dt)
 
     # The judge categories replace the single type-based "Industry News"
     # bucket when an item was judged. The agent still owns the final grouping.

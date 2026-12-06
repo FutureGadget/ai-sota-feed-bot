@@ -67,7 +67,9 @@ PY
 # Outside pickup for the Brief's cards (GitHub stars, Hugging Face paper
 # upvotes, and the HN points read above) into data/processed/traction.json and
 # each card's `traction`. A card from an open route whose pickup crossed a
-# threshold is rescored (config/reader_rank.yaml score.vouch). Never blocks the feed.
+# threshold is rescored (config/reader_rank.yaml score.vouch). The recap
+# candidates in the judged pool are looked up too, so recap builds stay
+# offline. Never blocks the feed.
 python pipeline/traction.py refresh || echo "traction_step_failed=1"
 
 # build_digest.py above already wrote the Haiku card summaries (pipeline/summaries.py,

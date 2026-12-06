@@ -39,6 +39,7 @@ except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
 LATE_LOOKBACK_DAYS = 3
 HN_MIN_AGE_HOURS = 12
 HN_MIN_POINTS = 10
+RECAP_DECKS = ("daily", "weekly")
 _BUNDLE_ID_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}|\d{4}-W\d{2})$")
 
 
@@ -54,6 +55,24 @@ def bundle_config(deck: str, cfg: dict[str, Any] | None = None) -> dict[str, Any
         "hn_min_points": int(spec.get("hn_min_points", HN_MIN_POINTS) or 0),
         "hn_min_age_hours": float(spec.get("hn_min_age_hours", HN_MIN_AGE_HOURS)),
     }
+
+
+def recap_can_take(row: dict[str, Any], specs: list[dict[str, Any]]) -> bool:
+    """True when a recap bundle can hold this judged pool row.
+
+    A feed edition carried it (``edition_runs``; the bundles walk the editions),
+    or a deck adds it from the pool: ``pool_additions`` is on, the verdict is
+    one of its ``verdicts`` and the role is not in its ``pool_exclude_roles``.
+    ``specs`` are ``bundle_config`` of the recap decks.
+    """
+    if int(row.get("edition_runs") or 0) > 0:
+        return True
+    return any(
+        spec["pool_additions"]
+        and row.get("judge_verdict") in spec["verdicts"]
+        and deck_quality.resolve_role(row) not in spec["pool_exclude_roles"]
+        for spec in specs
+    )
 
 
 def _as_item(row: dict[str, Any]) -> dict[str, Any]:

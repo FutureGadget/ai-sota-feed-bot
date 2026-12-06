@@ -71,6 +71,30 @@ class PoolAdditionsTest(unittest.TestCase):
             self.assertTrue(deck_bundle.bundle_config(deck)["pool_additions"])
 
 
+class RecapCanTakeTest(unittest.TestCase):
+    """The rows the hourly traction run looks up for the recaps: a row a bundle takes and a lookup missed is scored unvouched."""
+
+    SPECS = [deck_bundle.bundle_config("daily", {"decks": {"daily": {"bundle": {"pool_additions": True, "verdicts": ["keep"], "pool_exclude_roles": ["community"]}}}})]
+
+    def test_an_edition_member_is_taken_whatever_its_verdict_or_role(self):
+        self.assertTrue(deck_bundle.recap_can_take(row("https://a/1", verdict="review", source_role="community", edition_runs=1), self.SPECS))
+
+    def test_outside_every_edition_a_keep_is_taken_unless_its_role_is_excluded(self):
+        self.assertTrue(deck_bundle.recap_can_take(row("https://a/1", source_role="research"), self.SPECS))
+        self.assertFalse(deck_bundle.recap_can_take(row("https://a/1", source_role="community"), self.SPECS))
+
+    def test_outside_every_edition_a_review_is_not_taken(self):
+        self.assertFalse(deck_bundle.recap_can_take(row("https://a/1", verdict="review", source_role="research"), self.SPECS))
+
+    def test_the_verdicts_and_the_switch_come_from_the_config(self):
+        reviews = deck_bundle.bundle_config("weekly", {"decks": {"weekly": {"bundle": {"pool_additions": True, "verdicts": ["review"]}}}})
+        off = deck_bundle.bundle_config("weekly", {"decks": {"weekly": {"bundle": {"pool_additions": False, "verdicts": ["review"]}}}})
+        review_row = row("https://a/1", verdict="review", source_role="research")
+        self.assertTrue(deck_bundle.recap_can_take(review_row, [*self.SPECS, reviews]))
+        self.assertFalse(deck_bundle.recap_can_take(review_row, [*self.SPECS, off]))
+        self.assertFalse(deck_bundle.recap_can_take(row("https://a/1", source_role="research"), [reviews]))
+
+
 class EventGroupTest(unittest.TestCase):
     def test_groups_same_model_version_without_chaining(self):
         articles = [

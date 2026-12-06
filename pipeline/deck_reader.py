@@ -11,11 +11,13 @@ each judged story (``pipeline/reader_labels.py``) and ``reader_score``
   score, the hours from ``published`` to the pool's first sighting, and the
   vouch factor from the article's ``source_role``, ``url`` and ``traction``. The
   article takes its ``traction`` from the same stores as a Brief card
-  (``traction.card_traction``). With ``refresh_traction`` (the recap builders
-  turn it on), ``rank_bundle`` first reads the due GitHub stars, Hugging Face
-  upvotes and venue acceptance for the articles that need a vouch
-  (``reader_rank.needs_vouch``), so an article the Brief never held is scored
-  with them too. Hacker News points come from the ``hn_signal`` store only.
+  (``traction.card_traction``) and nothing here goes to the network: the
+  hourly feed run looks up GitHub stars, Hugging Face upvotes and venue
+  acceptance for every pool row a recap can take that needs a vouch
+  (``pipeline/traction.py``). It does so while the story is in today's or
+  yesterday's pool, so a weekly recap built at the end of the week scores
+  Monday's story with the numbers it had when the feed last saw it. The store
+  keeps an entry for 10 days after its last read, which covers the week.
 * ``order`` puts labelled articles first, by ``reader_score``, then the
   unlabelled ones, newest first.
 * ``must_consider`` is the top of that order: labelled, ``job`` not ``noise``,
@@ -30,7 +32,7 @@ still chooses the cards; nothing here drops an article.
 from __future__ import annotations
 
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from typing import Any
 
 try:
@@ -162,21 +164,6 @@ def must_consider(
     return picks
 
 
-def read_vouch_traction(articles: list[dict[str, Any]], store: dict[str, Any], reader_cfg: dict[str, Any]) -> dict[str, Any]:
-    """Read the due traction signals into ``store`` for the articles that need a vouch.
-
-    Returns ``traction.refresh``'s counts, or ``{"error": ...}`` with the store
-    as far as it got. The store is never saved here: the hourly feed run is
-    the single writer of ``data/processed/traction.json``, and a second writer
-    on another machine would conflict with it in git.
-    """
-    urls = [str(a["url"]) for a in articles if a.get("url") and reader_rank.needs_vouch(a, reader_cfg)]
-    try:
-        return traction.refresh(store, urls, datetime.now(timezone.utc))
-    except Exception as exc:
-        return {"error": f"{type(exc).__name__}: {exc}"}
-
-
 def _pool_days(start: datetime, end: datetime) -> list[str]:
     """Late arrivals are published up to ``LATE_LOOKBACK_DAYS`` before the window, and
     the pool first sees an item up to ``RUN_LAG_DAYS`` after it is published."""
@@ -200,12 +187,9 @@ def rank_bundle(
     reader_cfg: dict[str, Any] | None = None,
     traction_store: dict[str, Any] | None = None,
     hn_store: dict[str, Any] | None = None,
-    refresh_traction: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """Event groups, the reader join, the order and ``must_consider`` for a recap bundle.
 
-    With ``refresh_traction`` the traction store is refreshed in memory first
-    (``read_vouch_traction``) and its counts are ``diag["traction"]``.
     Returns (ordered articles, ``must_consider``, diagnostics for the bundle).
     Fails open: any error but a missing module returns the articles newest
     first without reader fields, an empty list and the error.
@@ -218,14 +202,11 @@ def rank_bundle(
         reader_cfg = reader_cfg if reader_cfg is not None else reader_rank.load_config()
         diag["rubric"] = str(reader_cfg["version"])
         diag["event_groups"] = deck_bundle.annotate_event_groups(articles)
-        traction_store = traction_store if traction_store is not None else traction.load_store()
-        if refresh_traction:
-            diag["traction"] = read_vouch_traction(articles, traction_store, reader_cfg)
         diag["labelled"] = stamp(
             articles,
             judged_pool.load_pool_days(days, pool_dir=pool_dir),
             reader_cfg,
-            traction_store,
+            traction_store if traction_store is not None else traction.load_store(),
             hn_store if hn_store is not None else hn_signal.load_store(),
         )
         diag["unlabelled"] = len(articles) - diag["labelled"]

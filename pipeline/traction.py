@@ -9,8 +9,13 @@ threshold (``config/reader_rank.yaml`` ``score.vouch``).
 
     python pipeline/traction.py refresh     # run by run_full.sh, fail-open
 
-Refresh reads the cards in today's and yesterday's Brief ledgers. For each
-signal in ``SIGNALS`` that applies to a card's URL, it fetches when that
+Refresh reads the cards in today's and yesterday's Brief ledgers, and the rows
+of today's and yesterday's judged pool (``data/quality/pool/``) that a recap
+bundle can take (``deck_bundle.recap_can_take``) and whose score a lookup can
+change (``reader_rank.needs_vouch``: an open route, not a known publisher's
+site). So a recap build reads every number it needs from the store and never
+goes to the network. Pool rows are only looked up, never written back. For
+each signal in ``SIGNALS`` that applies to a URL, it fetches when that
 signal's stored read is missing or its ``refresh_hours`` old, at most
 ``MAX_REQUESTS`` HTTP requests per run, oldest read first. A signal can read
 several keys in one request (the arXiv API takes 50 ids) and can space its
@@ -49,11 +54,14 @@ from urllib.parse import urlsplit
 
 try:
     import brief_ledger
+    import deck_bundle
     import hn_signal
+    import judged_pool
+    import reader_rank
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"brief_ledger", "hn_signal"}:
+    if exc.name not in {"brief_ledger", "deck_bundle", "hn_signal", "judged_pool", "reader_rank"}:
         raise
-    from pipeline import brief_ledger, hn_signal
+    from pipeline import brief_ledger, deck_bundle, hn_signal, judged_pool, reader_rank
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE_PATH = ROOT / "data" / "processed" / "traction.json"
@@ -338,6 +346,17 @@ def ledger_urls(days: Iterable[str], brief_dir: Path) -> list[str]:
     return urls
 
 
+def recap_urls(days: Iterable[str], reader_cfg: dict[str, Any], pool_dir: Path) -> list[str]:
+    """URLs of the judged pool rows of ``days`` that a recap bundle can take and whose score a lookup can change."""
+    specs = [deck_bundle.bundle_config(deck) for deck in deck_bundle.RECAP_DECKS]
+    rows = judged_pool.load_pool_days(list(days), pool_dir=pool_dir).values()
+    return [
+        str(row.get("url") or row.get("key"))
+        for row in rows
+        if (row.get("url") or row.get("key")) and deck_bundle.recap_can_take(row, specs) and reader_rank.needs_vouch(row, reader_cfg)
+    ]
+
+
 def stamp(
     days: Iterable[str],
     store: dict[str, Any],
@@ -368,16 +387,25 @@ def run(
     store_path: Path = STORE_PATH,
     hn_store_path: Path = hn_signal.STORE_PATH,
     brief_dir: Path = brief_ledger.BRIEF_DIR,
+    pool_dir: Path = judged_pool.POOL_DIR,
     signals: tuple[Signal, ...] = SIGNALS,
     max_requests: int = MAX_REQUESTS,
 ) -> dict[str, int]:
     days = ledger_days(now)
+    reader_cfg = brief_ledger.load_reader_config()
+    cards = {brief_ledger.normalize_url(url): url for url in ledger_urls(days, brief_dir)}
+    try:
+        recap = {brief_ledger.normalize_url(url): url for url in recap_urls(days, reader_cfg, pool_dir)}
+    except Exception:  # a broken pool or config costs the recap lookups, never the ledger's
+        recap = {}
+    extra = [url for stored, url in recap.items() if stored not in cards]
     store = load_store(store_path)
     before = json.dumps(store, sort_keys=True)
-    stats = refresh(store, ledger_urls(days, brief_dir), now, signals=signals, max_requests=max_requests)
+    stats = {"cards": len(cards), "recap": len(extra)}
+    stats.update(refresh(store, [*cards.values(), *extra], now, signals=signals, max_requests=max_requests))
     if json.dumps(store, sort_keys=True) != before:
         save_store(store, store_path)
-    stats.update(stamp(days, store, hn_signal.load_store(hn_store_path), brief_ledger.load_reader_config(), brief_dir))
+    stats.update(stamp(days, store, hn_signal.load_store(hn_store_path), reader_cfg, brief_dir))
     return stats
 
 
