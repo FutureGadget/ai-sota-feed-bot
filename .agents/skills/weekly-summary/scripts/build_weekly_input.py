@@ -34,7 +34,9 @@ from weekly_common import (
     prepare_articles,
     previous_bundle_cutoff,
     rank_by_reader,
+    recap_article_marks,
     recap_article_urls,
+    recap_articles,
     runs_through,
     week_bounds,
     write_json,
@@ -110,7 +112,8 @@ def main() -> None:
     end_dt = datetime.combine(end_d, time.max, tzinfo=timezone.utc)
 
     # #2: don't re-surface articles a prior week's recap already covered.
-    exclude_urls = set() if args.no_prior_dedup else recap_article_urls(exclude_week=week)
+    recapped = [] if args.no_prior_dedup else recap_articles(exclude_week=week)
+    exclude_urls = recap_article_urls(recapped)
 
     # Items first seen in a run the previous bundle did not read, published up to
     # three days before this window, still belong to a recap.
@@ -122,6 +125,7 @@ def main() -> None:
         exclude_urls=exclude_urls,
         include_dropped=args.include_dropped,
         late_after=late_after,
+        exclude_marks=recap_article_marks(recapped),
     )
     read_through = runs_through(end_dt)
     now = datetime.now(timezone.utc)

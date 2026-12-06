@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (A recap bundle leaves out an article a recap already carried under another URL)
+
+- **Decision:** The daily and weekly bundle builders leave an article out when a published recap carried its URL, or its title and publish time (`deck_bundle.article_mark`).
+- **Context / Problem:** The exclusion was by URL only. "More agents, fewer blind spots: Inside GitHub Copilot code review" was a card in the 2026-11-30 daily under `github.blog` and again in the 2026-12-02 daily under `blog.github.com`, with the same title and the same publish time. The second copy came in as a late arrival.
+- **Options considered:** Exclude by the feed's story key (rejected: a story key also groups other outlets' articles about the same event, and a follow-up article is a new card; recap cards do not store the key either). Rewrite known alias hostnames in the collector (rejected: it fixes one site).
+- **Impact:** `pipeline/deck_bundle.py` (`article_mark`, `collect_window_articles(exclude_marks=...)`), both recap bundle builders (`recap_articles`, `recap_article_marks`). An article that reuses a title with a different publish time is still a new article.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-07 (A recap bundle counts a story as late by the runs the previous bundle read, not by when it was built)
 
 - **Decision:** Each daily and weekly input bundle records `runs_through`, the `run_at` of the newest feed run it read. The next bundle takes a story as a late arrival when no run up to that time carried it. A bundle written before the field existed is still cut at its `generated_at`.
