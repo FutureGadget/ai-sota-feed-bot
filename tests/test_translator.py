@@ -91,6 +91,22 @@ class TranslateTest(unittest.TestCase):
         tr.translate([tr.Job("k", {"0": "x" * tr.MAX_PART_CHARS})], "ko", "static", client=largest)
         self.assertEqual(largest.calls[0]["max_tokens"], tr.MAX_OUTPUT_TOKENS)
 
+    def test_a_failed_part_reports_the_parts_that_worked_and_what_every_attempt_cost(self):
+        job = tr.Job("topic/long", {"0": "a" * 20, "1": "b" * 20, "2": "c" * 20})
+        client = FakeClient(reply({"0": "가"}), reply("nope"), reply("still nope"), reply({"2": "다"}))
+        with patch.object(tr, "MAX_PART_CHARS", 20), self.assertRaises(tr.PartialTranslation) as raised:
+            tr.translate([job], "ko", "static", client=client)
+        self.assertEqual(raised.exception.fields, {"0": "가", "2": "다"})
+        self.assertEqual(len(client.calls), 4, "the part after the failed one is still asked for")
+        self.assertAlmostEqual(raised.exception.cost_usd, 4 * tr._cost(tr.model_for("static"), reply({}).usage), places=6)
+        self.assertIsInstance(raised.exception, tr.TranslationError, "a caller that keeps nothing still sees a failed job")
+
+    def test_a_job_with_no_part_that_worked_fails_as_before(self):
+        client = FakeClient(reply("nope"), reply("still nope"))
+        with self.assertRaises(tr.TranslationError) as raised:
+            tr.translate([tr.Job("k", {"0": "word"})], "ko", "static", client=client)
+        self.assertNotIsInstance(raised.exception, tr.PartialTranslation)
+
     def test_a_page_too_long_for_one_reply_is_translated_in_parts_that_each_fit(self):
         model = OutputLimitedModel()
         fields = {str(i): "word " * 63 for i in range(151)}  # 47,565 chars, like topic/agent-latency

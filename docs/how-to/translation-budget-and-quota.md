@@ -86,8 +86,11 @@ Any other failure (an unparseable reply after the retry, a reply cut off at the
 output limit, another API error) fails that card or page only, without
 discarding finished work. The static run goes on to the next page and the next
 language, and exits 1 at the end. An unexpected error in one language
-(`translate_static_locale_failed`) also lets the next language run. A page fails
-whole when any of its parts fails.
+(`translate_static_locale_failed`) also lets the next language run. A job fails when any of its
+parts fails, but every part is still asked for. A static page keeps the fields
+that were answered (its log line ends `result=partial`): they are written with
+their record, the page counts as failed, and the next run asks only for the
+rest.
 
 ## 2a. Static pages reuse what is already translated
 

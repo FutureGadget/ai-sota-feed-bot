@@ -101,6 +101,23 @@ class Result:
 class TranslationError(RuntimeError):
     """The model did not return the requested JSON: unparseable twice, or cut off at the output limit."""
 
+    cost_usd = 0.0  # what the failed attempts cost; set by ``request_json``
+
+
+class PartialTranslation(TranslationError):
+    """Some parts of a job were translated and at least one was not.
+
+    ``fields`` holds the parts that worked, ``cost_usd`` what every attempt
+    cost, and ``causes`` each failure. A caller that can keep a page's fields
+    one by one catches this; any other sees a failed job.
+    """
+
+    def __init__(self, key: str, fields: dict[str, str], cost_usd: float, causes: list[BaseException]):
+        super().__init__(f"{key}: {len(causes)} part(s) failed, {len(fields)} field(s) translated; first: {causes[0]}")
+        self.fields = fields
+        self.cost_usd = cost_usd
+        self.causes = causes
+
 
 _LIMIT_WORDS = ("rate limit", "usage limit", "spend limit", "credit balance", "quota")
 
@@ -424,9 +441,13 @@ def request_json(
         if parsed is not None:
             return parsed, cost
         if getattr(response, "stop_reason", None) == "max_tokens":
-            raise TranslationError(f"{key}: reply hit the {limit}-token output limit")
-    # The reply is public page text; its start is the only clue to why it did not parse.
-    raise TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}; it began {text[:200]!r}")
+            error = TranslationError(f"{key}: reply hit the {limit}-token output limit")
+            break
+    else:
+        # The reply is public page text; its start is the only clue to why it did not parse.
+        error = TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}; it began {text[:200]!r}")
+    error.cost_usd = cost
+    raise error
 
 
 def translate(
@@ -440,8 +461,11 @@ def translate(
     """Translate each job with one Claude call per part (``_parts``); return results in job order.
 
     Fields with no Latin letters pass through unchanged, and a job with none to
-    translate and no brief to write makes no call. A job fails whole when any of
-    its parts fails. With ``ledger=None`` spend is neither checked nor recorded.
+    translate and no brief to write makes no call. A job fails when any of its
+    parts fails: every part is still asked for, and when some worked the
+    failure is a ``PartialTranslation`` that carries them, so paid text is not
+    lost. A request the API refuses stops the job at once. With ``ledger=None``
+    spend is neither checked nor recorded.
     """
     policy = _read_policy()
     model = model_for(surface)
@@ -457,20 +481,35 @@ def translate(
             todo[BRIEF] = BRIEF_REQUEST
         translated: dict[str, str] = {}
         cost = 0.0
+        failures: list[BaseException] = []
         for part in _parts(job.key, todo):
-            fields, spent = request_json(
-                model=model,
-                system_text=system_text,
-                user=_user_message(job.context, part, max_context),
-                keys=set(part),
-                field_chars=sum(len(v) for v in part.values()),
-                key=job.key,
-                surface=surface,
-                client=client,
-                ledger=ledger,
-            )
+            try:
+                fields, spent = request_json(
+                    model=model,
+                    system_text=system_text,
+                    user=_user_message(job.context, part, max_context),
+                    keys=set(part),
+                    field_chars=sum(len(v) for v in part.values()),
+                    key=job.key,
+                    surface=surface,
+                    client=client,
+                    ledger=ledger,
+                )
+            except TranslationError as exc:
+                failures.append(exc)
+                cost += exc.cost_usd
+                continue
+            except Exception as exc:
+                # The API refused or broke: no later part would fare better.
+                if translated:
+                    raise PartialTranslation(job.key, translated, cost, [exc]) from exc
+                raise
             translated |= fields
             cost += spent
+        if failures and translated:
+            raise PartialTranslation(job.key, translated, cost, failures) from failures[0]
+        if failures:
+            raise failures[0]
         results.append(
             Result(
                 key=job.key,

@@ -111,8 +111,8 @@ class EmphasisClient(EchoClient):
         })
 
 
-class ReuseRunTests(unittest.TestCase):
-    """Whole runs with an offline client: what is sent, what is written, what is paid."""
+class ReuseRunBase(unittest.TestCase):
+    """A scratch repository root and an offline client for whole runs."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -146,6 +146,10 @@ class ReuseRunTests(unittest.TestCase):
         client = EchoClient()
         self.assertEqual(self.run_translate([page], client), 0)
         self.assertEqual(self.sent(client), english(page))
+
+
+class ReuseRunTests(ReuseRunBase):
+    """Whole runs with an offline client: what is sent, what is written, what is paid."""
 
     def test_a_first_translation_writes_the_record(self):
         page = topic([entry(1), entry(2)])
@@ -289,6 +293,45 @@ class ReuseRunTests(unittest.TestCase):
                 dry_run=False, include_fresh=False, client=EchoClient(),
             )
         self.assertIsNone(export.call_args.kwargs["limit"], "no cap may hide the named page")
+
+
+class PartialPageTests(ReuseRunBase):
+    """A long page goes to the model in parts. A part that fails must not cost the parts that worked."""
+
+    def setUp(self):
+        super().setUp()
+        # Each entry's body is its own request.
+        limit = patch.object(static_translate.translator, "MAX_PART_CHARS", 30)
+        limit.start()
+        self.addCleanup(limit.stop)
+        self.page = topic([entry(1), entry(2), entry(3)])
+
+    def test_the_parts_that_worked_are_written_and_only_the_failed_part_is_asked_for_again(self):
+        fields = static_translate.i18n_fields
+        failing = EchoClient(fail_when=lambda part: any("entry 2" in text for text in part.values()))
+        self.assertNotEqual(self.run_translate([self.page], failing), 0, "the page still counts as failed")
+
+        artifact = self.artifact(self.page)
+        self.assertEqual(artifact["entries"][0]["html"], PREFIX + "<p>Body of entry 1.</p>")
+        self.assertEqual(artifact["entries"][2]["html"], PREFIX + "<p>Body of entry 3.</p>", "a part after the failed one is still asked for")
+        self.assertEqual(artifact["entries"][1]["html"], "<p>Body of entry 2.</p>", "the English stands in")
+        self.assertNotIn("entries[1].html", artifact[fields.FIELD_RECORD_KEY]["fields"])
+
+        again = EchoClient()
+        self.assertEqual(self.run_translate([self.page], again), 0)
+        self.assertEqual(self.sent(again), ["<p>Body of entry 2.</p>"])
+        self.assertTrue(fields.is_complete(self.artifact(self.page), self.page["source"], TOPIC_FIELDS, 1))
+
+    def test_a_page_whose_every_part_failed_writes_nothing(self):
+        self.assertNotEqual(self.run_translate([self.page], EchoClient(fail_when=lambda part: True)), 0)
+        self.assertFalse((self.root / self.page["artifact_path"]).exists())
+
+    def test_the_parts_finished_before_the_api_limit_are_written(self):
+        limited = LimitedClient(allowed=2)
+        self.run_translate([self.page], limited)
+        record = self.artifact(self.page)[static_translate.i18n_fields.FIELD_RECORD_KEY]["fields"]
+        self.assertEqual(sorted(record), ["entries[0].title", "summary", "title"], "the two requests that were answered")
+        self.assertEqual(len(limited.calls), 3, "the run stops at the refused request")
 
 
 class LanguageLoopTests(unittest.TestCase):
