@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (A recap bundle counts a story as late by the runs the previous bundle read, not by when it was built)
+
+- **Decision:** Each daily and weekly input bundle records `runs_through`, the `run_at` of the newest feed run it read. The next bundle takes a story as a late arrival when no run up to that time carried it. A bundle written before the field existed is still cut at its `generated_at`.
+- **Context / Problem:** A feed run stamps `run_at` when it starts and reaches `main` 10 to 20 minutes later. The recap routine builds its bundle in that gap on most days (the 2026-12-05 bundle was built at 22:15:32 UTC; the run stamped 22:09:12 was pushed at 22:22:49). The cutoff was the build time, so a story first carried by that run was missing from the bundle that could not read it and "not late" for the next one. Measured over 2026-11-30 to 2026-12-05: 19 judged keeps were in neither adjacent bundle and in no recap, 12 of them X posts, because the X watch run lands just before the recap.
+- **Options considered:** Subtract a fixed margin from the build time (rejected: the gap is not fixed, and a margin re-offers stories the previous bundle did read). Make the recap routine wait for the hourly run to land (rejected: it delays the recap that the 23:00 UTC email waits for, and still races the next run).
+- **Impact:** `pipeline/deck_bundle.py` (`runs_through`, `previous_bundle_cutoff` replaces `previous_bundle_generated_at`), both recap bundle builders, `docs/generated/db-schema.md`. The 2026-12-05 daily and 2026-W49 weekly bundles get the field by hand, from the run index and the commit times, so the next bundles recover what those two could not read. Rebuilding the 2026-12-06 bundle that way adds three stories and gives it its only `must_consider` entry.
+- **Rollback:** Revert the commit; the cutoff is the build time again.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.
