@@ -73,8 +73,7 @@ jobs:
           .venv/bin/pip install -r requirements.txt
 
       # Detect a recap that is due and not on main, and recover it (merge the
-      # routine's recap pull request, or start the routine again) before the
-      # send. When it stays missing the owner is emailed, the send step still
+      # routine's recap pull request) before the send. When it stays missing the owner is emailed, the send step still
       # runs (its own guards never repeat an edition), and the last step fails
       # the run.
       - name: Make sure the recap is published
@@ -84,12 +83,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          # Optional API trigger of each recap routine (claude.ai/code/routines).
-          # Unset = the guard cannot start the routine and only waits.
-          RECAP_ROUTINE_FIRE_URL_DAILY: ${{ vars.RECAP_ROUTINE_FIRE_URL_DAILY }}
-          RECAP_ROUTINE_FIRE_TOKEN_DAILY: ${{ secrets.RECAP_ROUTINE_FIRE_TOKEN_DAILY }}
-          RECAP_ROUTINE_FIRE_URL_WEEKLY: ${{ vars.RECAP_ROUTINE_FIRE_URL_WEEKLY }}
-          RECAP_ROUTINE_FIRE_TOKEN_WEEKLY: ${{ secrets.RECAP_ROUTINE_FIRE_TOKEN_WEEKLY }}
           # The owner alert when the digest is held.
           EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}

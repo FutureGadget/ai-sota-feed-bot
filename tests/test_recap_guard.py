@@ -91,14 +91,6 @@ class MissingRecapTest(unittest.TestCase):
         self._publish("weekly", "2026-W49")
         self.assertIsNone(guard.missing_recap("weekly", saturday_us_send, self.tmp))
 
-    def test_a_weekly_routine_run_writes_the_missing_week_only_until_sunday(self) -> None:
-        w49 = guard.Recap("weekly", "2026-W49")
-        self.assertTrue(guard.routine_targets(w49, datetime(2026, 12, 4, 23, 15, tzinfo=UTC)))
-        self.assertTrue(guard.routine_targets(w49, datetime(2026, 12, 6, 23, 59, tzinfo=UTC)))
-        # On Monday the routine would write W50 under W49's deadline.
-        self.assertFalse(guard.routine_targets(w49, datetime(2026, 12, 7, 0, 0, tzinfo=UTC)))
-        self.assertTrue(guard.routine_targets(DAILY, datetime(2026, 12, 7, 0, 0, tzinfo=UTC)))
-
     def test_latest_recap(self) -> None:
         self.assertIsNone(guard.latest_recap("daily", self.tmp))
         for day in ("2026-12-04", "2026-12-05"):
@@ -174,28 +166,19 @@ class AssessTest(unittest.TestCase):
 
 
 class NextStepTest(unittest.TestCase):
-    def step(self, assessed, **kw) -> guard.Step:
-        opts = {"elapsed_minutes": 0, "fire_after_minutes": 15, "can_fire": True, "fired": False}
-        return guard.next_step(assessed, **{**opts, **kw})
-
     def test_an_adoptable_pull_request_is_merged_before_anything_else(self) -> None:
         good, bad = pull_request(number=2), pull_request(number=1)
-        step = self.step([(bad, guard.Verdict("reject", "conflict")), (good, guard.Verdict("adopt", "ok"))], elapsed_minutes=60)
+        step = guard.next_step([(bad, guard.Verdict("reject", "conflict")), (good, guard.Verdict("adopt", "ok"))])
         self.assertEqual((step.action, step.pr), ("merge", good))
 
-    def test_a_pull_request_still_in_checks_holds_the_routine_back(self) -> None:
-        step = self.step([(pull_request(), guard.Verdict("wait", "checks_pending"))], elapsed_minutes=60)
-        self.assertEqual((step.action, step.reason), ("wait", "pr_698_checks_pending"))
+    def test_a_pull_request_still_in_checks_is_waited_for(self) -> None:
+        step = guard.next_step([(pull_request(), guard.Verdict("wait", "checks_pending"))])
+        self.assertEqual(step, guard.Step("wait", "pr_698_checks_pending"))
 
-    def test_the_routine_is_fired_once_after_the_grace_period(self) -> None:
-        self.assertEqual(self.step([], elapsed_minutes=14).action, "wait")
-        self.assertEqual(self.step([], elapsed_minutes=15), guard.Step("fire", "no_pull_request"))
-        self.assertEqual(self.step([], elapsed_minutes=40, fired=True), guard.Step("wait", "routine_fired"))
-        self.assertEqual(self.step([], elapsed_minutes=40, can_fire=False), guard.Step("wait", "no_pull_request"))
-
-    def test_a_rejected_pull_request_does_not_stop_a_fresh_routine_run(self) -> None:
+    def test_nothing_to_adopt_waits_and_says_why(self) -> None:
+        self.assertEqual(guard.next_step([]), guard.Step("wait", "no_pull_request"))
         rejected = [(pull_request(), guard.Verdict("reject", "checks_failed"))]
-        self.assertEqual(self.step(rejected, elapsed_minutes=20), guard.Step("fire", "pr_698_checks_failed"))
+        self.assertEqual(guard.next_step(rejected), guard.Step("wait", "pr_698_checks_failed"))
 
 
 class FakeHub:
@@ -232,11 +215,8 @@ class World:
         self.time = datetime(2026, 12, 5, 23, 0, tzinfo=UTC)
         self.published = False
         self.prs: list[guard.PullRequest] = []
-        self.fired: list[guard.Recap] = []
         self.alerts: list[tuple] = []
-        self.publish_after_fire_minutes: float | None = None
-        self.fire_configured = True
-        self.fire_results: list[bool] = []
+        self.publish_at: datetime | None = None
         self.hub = FakeHub(self)
 
     def missing(self, kind: str, now: datetime) -> guard.Recap | None:
@@ -244,14 +224,8 @@ class World:
 
     def sleep(self, seconds: float) -> None:
         self.time += timedelta(seconds=seconds)
-        if self.fired and self.publish_after_fire_minutes is not None:
-            if self.time >= self.fired_at + timedelta(minutes=self.publish_after_fire_minutes):
-                self.published = True
-
-    def fire(self, recap: guard.Recap) -> bool:
-        self.fired.append(recap)
-        self.fired_at = self.time
-        return self.fire_results.pop(0) if self.fire_results else True
+        if self.publish_at is not None and self.time >= self.publish_at:
+            self.published = True
 
     def run(self) -> int:
         return guard.ensure(
@@ -261,8 +235,6 @@ class World:
             sync=lambda: None,
             missing=self.missing,
             latest=lambda kind: DAILY,
-            fire=self.fire,
-            fire_ready=lambda kind: self.fire_configured,
             alert=lambda *a: self.alerts.append(a) or True,
             now=lambda: self.time,
             sleep=self.sleep,
@@ -279,13 +251,13 @@ class EnsureTest(unittest.TestCase):
         world = World()
         world.published = True
         self.assertEqual(world.run(), 0)
-        self.assertEqual((world.hub.merged, world.hub.deploys, world.fired, world.alerts), ([], 0, [], []))
+        self.assertEqual((world.hub.merged, world.hub.deploys, world.alerts), ([], 0, []))
 
     def test_the_stuck_pull_request_is_merged_and_deployed(self) -> None:
         world = World()
         world.prs = [pull_request(draft=True)]
         self.assertEqual(world.run(), 0)
-        self.assertEqual((world.hub.merged, world.hub.deploys, world.fired, world.alerts), ([698], 1, [], []))
+        self.assertEqual((world.hub.merged, world.hub.deploys, world.alerts), ([698], 1, []))
 
     def test_waits_for_checks_then_merges(self) -> None:
         world = World()
@@ -299,28 +271,24 @@ class EnsureTest(unittest.TestCase):
 
         world.sleep = sleep
         self.assertEqual(world.run(), 0)
-        self.assertEqual((world.hub.merged, world.fired), ([698], []))
+        self.assertEqual(world.hub.merged, [698])
 
-    def test_no_output_fires_the_routine_once_and_waits_for_it(self) -> None:
+    def test_a_routine_that_publishes_late_is_waited_for(self) -> None:
         world = World()
-        world.publish_after_fire_minutes = 25
+        world.publish_at = world.time + timedelta(minutes=40)
         self.assertEqual(world.run(), 0)
-        self.assertEqual(world.fired, [DAILY])
-        self.assertEqual(world.fired_at, datetime(2026, 12, 5, 23, 15, tzinfo=UTC))
-        self.assertEqual((world.hub.deploys, world.alerts), (0, []))
+        self.assertEqual(world.time, datetime(2026, 12, 5, 23, 40, tzinfo=UTC))
+        self.assertEqual((world.hub.merged, world.hub.deploys, world.alerts), ([], 0, []))
 
     def test_gives_up_after_the_wait_holds_the_email_and_alerts_the_owner(self) -> None:
         world = World()
-        world.fire_configured = False
         self.assertEqual(world.run(), 1)
-        self.assertEqual(world.fired, [])
         self.assertEqual(len(world.alerts), 1)
         recap, reason, waited = world.alerts[0]
         self.assertEqual((recap, reason, round(waited)), (DAILY, "no_pull_request", 75))
 
     def test_a_merge_that_fails_once_is_tried_again(self) -> None:
         world = World()
-        world.fire_configured = False
         world.prs = [pull_request()]
         world.hub.merge_errors = [subprocess.CalledProcessError(1, "gh", stderr="Base branch was modified")]
         self.assertEqual(world.run(), 0)
@@ -328,19 +296,11 @@ class EnsureTest(unittest.TestCase):
 
     def test_a_merge_that_keeps_failing_stops_after_three_attempts(self) -> None:
         world = World()
-        world.fire_configured = False
         world.prs = [pull_request()]
         world.hub.merge_errors = [subprocess.CalledProcessError(1, "gh", stderr="not mergeable")] * 99
         self.assertEqual(world.run(), 1)
         self.assertEqual(world.hub.merge_attempts, guard.ATTEMPTS)
         self.assertEqual(world.alerts[0][1], "pr_698_merge_failed")
-
-    def test_a_refused_routine_start_is_tried_again(self) -> None:
-        world = World()
-        world.fire_results = [False, True]
-        world.publish_after_fire_minutes = 20
-        self.assertEqual(world.run(), 0)
-        self.assertEqual(len(world.fired), 2)
 
     def test_the_send_waits_for_the_deploy_that_holds_the_recap(self) -> None:
         world = World()
@@ -359,7 +319,6 @@ class EnsureTest(unittest.TestCase):
 
     def test_unexpected_github_output_is_survived_and_the_owner_is_told(self) -> None:
         world = World()
-        world.fire_configured = False
         world.hub.open_recap_prs = mock.Mock(side_effect=ValueError("Expecting value"))
         self.assertEqual(world.run(), 1)
         self.assertEqual(world.alerts[0][1], "github_unreachable")
@@ -376,7 +335,7 @@ class EnsureTest(unittest.TestCase):
 
         code = guard.ensure(
             "daily", world.hub, dict(guard.DEFAULTS), sync=sync, missing=world.missing,
-            latest=lambda kind: DAILY, fire=world.fire, fire_ready=lambda kind: False, alert=lambda *a: True,
+            latest=lambda kind: DAILY, alert=lambda *a: True,
             now=lambda: world.time, sleep=world.sleep,
         )
         self.assertEqual((code, world.hub.merged), (0, [698]))
@@ -388,43 +347,6 @@ class EnsureTest(unittest.TestCase):
         world.hub.deploy = mock.Mock(side_effect=subprocess.CalledProcessError(1, "gh", stderr="boom"))
         self.assertEqual(world.run(), 0)
         self.assertEqual(world.hub.merged, [698])
-
-
-class FireRoutineTest(unittest.TestCase):
-    def setUp(self) -> None:
-        silence = contextlib.redirect_stdout(io.StringIO())
-        silence.__enter__()
-        self.addCleanup(silence.__exit__, None, None, None)
-
-    ENV = {
-        "RECAP_ROUTINE_FIRE_URL_DAILY": "https://api.anthropic.com/v1/claude_code/routines/trig_x/fire",
-        "RECAP_ROUTINE_FIRE_TOKEN_DAILY": "token",
-    }
-
-    def test_not_configured_means_it_cannot_fire(self) -> None:
-        with mock.patch.dict(guard.os.environ, {}, clear=True):
-            self.assertFalse(guard.can_fire("daily"))
-        with mock.patch.dict(guard.os.environ, self.ENV, clear=True):
-            self.assertTrue(guard.can_fire("daily"))
-            self.assertFalse(guard.can_fire("weekly"))
-
-    def test_posts_to_the_routines_own_endpoint(self) -> None:
-        with mock.patch.dict(guard.os.environ, self.ENV, clear=True), \
-                mock.patch.object(guard.requests, "post", return_value=mock.Mock(status_code=200)) as post:
-            self.assertTrue(guard.fire_routine(DAILY))
-        (url,), kwargs = post.call_args
-        self.assertEqual(url, self.ENV["RECAP_ROUTINE_FIRE_URL_DAILY"])
-        self.assertEqual(kwargs["headers"]["Authorization"], "Bearer token")
-        self.assertEqual(kwargs["headers"]["anthropic-beta"], guard.FIRE_BETA)
-        self.assertIn("daily recap: 2026-12-05", kwargs["json"]["text"])
-
-    def test_a_refused_fire_is_reported_not_raised(self) -> None:
-        with mock.patch.dict(guard.os.environ, self.ENV, clear=True), \
-                mock.patch.object(guard.requests, "post", return_value=mock.Mock(status_code=429)):
-            self.assertFalse(guard.fire_routine(DAILY))
-        with mock.patch.dict(guard.os.environ, self.ENV, clear=True), \
-                mock.patch.object(guard.requests, "post", side_effect=guard.requests.ConnectionError("down")):
-            self.assertFalse(guard.fire_routine(DAILY))
 
 
 if __name__ == "__main__":
