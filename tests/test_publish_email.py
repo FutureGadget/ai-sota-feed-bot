@@ -124,6 +124,20 @@ class DailyEmailRenderingTest(unittest.TestCase):
         self.assertIn('href="https://www.llm-digest.com/ko/weekly?', footer)
         self.assertNotIn('href="https://www.llm-digest.com/weekly?', footer)
 
+    def test_a_card_from_a_news_search_names_the_publisher_not_the_search(self) -> None:
+        recap = json.loads(json.dumps(self.recap))
+        recap["categories"][0]["articles"][0].update(source="hackernews_ai", publisher_name="BigGo Finance")
+        _, body = email.render_daily(self.cfg, recap, [])
+        card = body[body.index("Agent identity access model"):body.index("Hardware-isolated agent harness")]
+        self.assertIn("BigGo Finance", card)
+        self.assertNotIn("Hacker News AI", card)
+
+    def test_the_text_part_does_not_print_the_forward_link(self) -> None:
+        _, body = email.render_daily(self.cfg, self.recap, [])
+        text = design.html_to_text(body)
+        self.assertIn("Forward it", text)
+        self.assertNotIn("mailto:", text)
+
 
 class WeeklyEmailStoryLinkTest(unittest.TestCase):
     def test_a_card_without_a_story_page_links_to_its_source(self) -> None:
@@ -151,6 +165,36 @@ class WeeklyEmailStoryLinkTest(unittest.TestCase):
         self.assertIn(f'href="https://www.llm-digest.com/story/{stored}?utm_source=email&amp;utm_content=story&amp;', body)
         self.assertIn('href="https://example.com/pool-only"', body)
         self.assertNotIn(f'/story/{email.story_sid("https://example.com/pool-only")}', body)
+
+    def weekly(self, locale: str = "en", **week) -> tuple[str, str]:
+        cfg = {
+            "provider": "resend",
+            "site_base": "https://www.llm-digest.com",
+            "utm_source": "email",
+            "weekly": {"articles_per_category": 3, "max_favorites": 0},
+        }
+        base = {
+            "week": "2026-W36", "start": "2026-09-05", "end": "2026-09-11",
+            "title": "What happened in AI this week", "highlights": ["One useful thing happened."], "categories": [],
+        }
+        return email.render_weekly(cfg, {**base, **week}, [], [], locale=locale)
+
+    def test_the_weekly_forward_message_says_this_week_in_every_language(self) -> None:
+        from urllib.parse import unquote
+
+        for locale in email.LOCALES:
+            with self.subTest(locale=locale):
+                _, body = self.weekly(locale)
+                forward = unquote(body[body.index("mailto:?subject="):].split('"')[0])
+                daily = email._t(locale, "share_body", url="U", sub="S").split("U")[0]
+                weekly = email._t(locale, "share_body_weekly", url="U", sub="S").split("U")[0]
+                self.assertNotEqual(daily, weekly)
+                self.assertIn(weekly, forward)
+                self.assertNotIn(daily, forward)
+
+    def test_a_subject_drops_the_full_stop_of_any_script_before_the_separator(self) -> None:
+        subject, _ = self.weekly("zh-tw", highlights=["模型權重已公開。"])
+        self.assertNotIn("。", subject)
 
 
 class WeeklySkillLabEmailTest(unittest.TestCase):
