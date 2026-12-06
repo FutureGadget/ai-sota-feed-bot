@@ -443,19 +443,6 @@
         "lang": "en"
       },
       {
-        "id": "pb-enforce-data-flow-at-send-time",
-        "href": "/playbook/2026-11-17",
-        "localized_href": "/ru/playbook/2026-11-17",
-        "day": "2026-11-17",
-        "title": "Check data provenance and recipient rights when the send happens",
-        "area": "Safety",
-        "effort": "high",
-        "problem": "Each agent can obey its own tool permissions while the team still leaks private data, for example an attacker's ticket that routes a database summary to an email sender.",
-        "apply": "Have the runtime, not the model, tag content with its source and confidentiality label, and keep those labels attached across handoffs. At every outbound tool such as email or webhook, block the send unless the recipient may receive every label in the payload. Scope read tools to the requester's own records.",
-        "result": "Cross-agent exfiltration chains fail at the send step, even when the orchestrator is fooled into making the request.",
-        "lang": "en"
-      },
-      {
         "id": "pb-unread-message-guard-for-peer-agents",
         "href": "/playbook/2026-11-17",
         "localized_href": "/ru/playbook/2026-11-17",
@@ -560,19 +547,6 @@
         "lang": "en"
       },
       {
-        "id": "pb-let-agent-write-one-program",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/ru/playbook/2026-11-10",
-        "day": "2026-11-10",
-        "title": "Let the agent express a bulk workflow as one program, not per-node tool calls",
-        "area": "Tool use",
-        "effort": "high",
-        "problem": "Bulk edits like replacing a brand color across thousands of nodes force a model round trip per decision.",
-        "apply": "Expose the document API to a sandboxed script. Have the agent write one program that inspects, decides and applies the changes, and start execution while it streams.",
-        "result": "Framer reports the rebuilt harness is up to 33% cheaper and 20% faster.",
-        "lang": "en"
-      },
-      {
         "id": "pb-test-mcp-per-harness",
         "href": "/playbook/2026-11-03",
         "localized_href": "/ru/playbook/2026-11-03",
@@ -635,6 +609,32 @@
         "problem": "A coding-agent CLI that feels fast in a terminal can be costly when every workflow job starts it in a fresh container.",
         "apply": "Benchmark candidate CLIs on start-up time, time per turn, memory and image size in your own CI, then weigh that against task success separately.",
         "result": "You pick a harness whose per-job overhead fits your pipeline instead of guessing.",
+        "lang": "en"
+      },
+      {
+        "id": "pb-pin-tool-versions",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/ru/playbook/2026-11-03",
+        "day": "2026-11-03",
+        "title": "Re-validate tool definitions when a tool updates, not just at install",
+        "area": "Safety",
+        "effort": "medium",
+        "problem": "Agent frameworks keep trusting a tool after a software update changes what it does.",
+        "apply": "Pin tool descriptions and schemas by hash, and require re-approval or a diff review whenever an MCP server or tool changes them.",
+        "result": "A silently modified tool can no longer inject new behavior into an agent that approved the old one.",
+        "lang": "en"
+      },
+      {
+        "id": "pb-audit-prompt-cache-integration",
+        "href": "/playbook/2026-10-27",
+        "localized_href": "/ru/playbook/2026-10-27",
+        "day": "2026-10-27",
+        "title": "Audit your agent's prompt-cache integration for silent misses",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Prompt caching can be enabled yet never hit, so you pay full price with no error to tell you.",
+        "apply": "Log the cached-token count the provider returns on each agent call, and alert when it stays near zero. Keep the system prompt, tool schemas, and early history byte-stable, and put changing content last.",
+        "result": "Cache misses show up in monitoring instead of on the invoice, and stable prefixes start getting reused.",
         "lang": "en"
       }
     ],

@@ -108,11 +108,24 @@ day in their own time zone, and the pick needs no stored state
   pool; a card whose premiere is still ahead waits for its day.
 
 The pools are the cards of the newest editions (24 at most) and every published
-concept (30 at most), `lesson` in `config/home_sections.yaml`. The lesson shows
-on the default view only, like the zone and the index. On a translated home
-page a card is in that language when its edition's translation is current for
-every card, a concept when its own translation is current; otherwise it is
-English and marked as English.
+concept (30 at most), `lesson` in `config/home_sections.yaml`. A card tagged
+with more effort than `lesson.max_effort` (`medium`) stays out of the pool:
+the label says "today", so a high-effort card is never the pick. It still
+shows in the Playbook section and on `/playbook`. The lesson shows on the
+default view only, like the zone and the index. On a translated home page a
+card is in that language when its edition's translation is current for every
+card, a concept when its own translation is current; otherwise it is English
+and marked as English.
+
+A concept's translation carries its `title`, not its `question`
+(`pipeline/i18n_fields.py`). The translated question is therefore the
+translated title, and only for a concept whose question is its title. A
+concept that words the two differently stays English on a translated page,
+here and in the Foundations section.
+
+Screenshots: `docs/assets/home-lesson-2026-12-07/` (`en-desktop-light.jpg`,
+`ko-desktop-dark.jpg`, `en-phone-dark.jpg`, `ko-phone-light.jpg`;
+`before-en-desktop-light.jpg` is the same page before the change).
 
 ## The "Also new" index in the rail
 

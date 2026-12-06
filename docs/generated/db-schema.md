@@ -1064,9 +1064,10 @@ the pools the rail's "Today's lesson" picks from (`lessonOfTheDay` in
   publication rules as the `playbook` section), newest edition first, cards in
   edition order, at most 24: `{id (the card's own id), href, localized_href?,
   day (the edition date), title, area, effort, problem, apply, result, lang?}`.
-  A card without an id or with an empty text field is skipped. An edition's
-  cards are translated only when its translation is current and complete for
-  every card, else all of them are English with `"lang": "en"`.
+  A card without an id or with an empty text field is skipped, and so is a
+  card whose `effort` is above `lesson.max_effort` (`medium`: no `high` card).
+  An edition's cards are translated only when its translation is current and
+  complete for every card, else all of them are English with `"lang": "en"`.
 - `concepts` - every published Foundations concept, most recently updated
   first (ties by slug), at most 30: `{id, href, localized_href?, question,
   summary, day (the concept's updated day), lang?}`, the text as the

@@ -499,7 +499,7 @@ class SeedTest(FixtureTestCase):
 
 class LessonTest(FixtureTestCase):
     def build(self, locale: str = DEFAULT, **caps) -> dict:
-        return home_sections.build(locale, self.data, self.web, lesson_config={"techniques": 24, "concepts": 30, **caps})
+        return home_sections.build(locale, self.data, self.web, lesson_config={"techniques": 24, "concepts": 30, "max_effort": "medium", **caps})
 
     def test_techniques_are_the_newest_editions_cards_in_edition_order(self) -> None:
         techniques = self.build()["lesson"]["techniques"]
@@ -512,6 +512,20 @@ class LessonTest(FixtureTestCase):
         })
         self.assertEqual((techniques[6]["area"], techniques[6]["effort"]), ("", ""), "a card without tags still teaches")
         self.assertEqual([t["id"] for t in self.build(techniques=3)["lesson"]["techniques"]], ["card-0", "card-1", "card-2"])
+
+    def test_a_card_heavier_than_the_effort_cap_is_left_out(self) -> None:
+        path = self.data / "playbook/2026-12-01.json"
+        edition = json.loads(path.read_text(encoding="utf-8"))
+        edition["cards"][1]["effort"] = "high"
+        edition["cards"][2]["effort"] = "medium"
+        _write(path, edition)
+
+        def ids(**caps) -> list[str]:
+            return [t["id"] for t in self.build(**caps)["lesson"]["techniques"] if t["day"] == "2026-12-01"]
+
+        self.assertEqual(ids(),["card-0", "card-2", "card-3", "card-4"])
+        self.assertEqual(ids(max_effort="low"), ["card-0", "card-3", "card-4"])
+        self.assertEqual(ids(max_effort="high"), ["card-0", "card-1", "card-2", "card-3", "card-4"])
 
     def test_concepts_are_every_published_concept_most_recently_updated_first(self) -> None:
         concepts = self.build()["lesson"]["concepts"]
@@ -543,6 +557,20 @@ class LessonTest(FixtureTestCase):
         self.assertEqual((concepts[0]["question"], concepts[0]["summary"]), ("왜 컨텍스트?", "한 줄 답."))
         self.assertNotIn("lang", concepts[0])
         self.assertEqual(concepts[1]["lang"], "en")
+
+    def test_a_question_that_is_not_the_title_has_no_translation(self) -> None:
+        # A translation carries the title; a question worded differently was never translated.
+        path = self.data / "foundations/index.json"
+        index = json.loads(path.read_text(encoding="utf-8"))
+        index["concepts"]["context"]["question"] = "Why does context need a lifecycle?"
+        _write(path, index)
+        _write(self.data / f"i18n/{KO}/foundations/context.json", {
+            "locale": KO, "source_hash": render.i18n_source_hash(index["concepts"]["context"]),
+            "title": "왜 컨텍스트?", "question": "Why does context need a lifecycle?", "summary": "한 줄 답.",
+        })
+        concept = self.build(KO)["lesson"]["concepts"][0]
+        self.assertEqual((concept["question"], concept["lang"]), ("Why does context need a lifecycle?", "en"))
+        self.assertEqual(self.section(self.build(KO), "foundations")["items"][0]["lang"], "en")
 
     def test_an_empty_pool_is_left_out_and_so_is_an_empty_lesson(self) -> None:
         empty = self.root / "empty"

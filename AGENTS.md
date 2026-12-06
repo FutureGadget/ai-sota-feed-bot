@@ -649,6 +649,7 @@ See `docs/status/home-section-metrics.md`.
   - `home_sections.yaml` - the home sections: their order, each one's rhythm
     (`period_days`), whether it collapses once stale, item counts and the comment
     cap, and `lesson`, the sizes of the rail lesson's technique and concept pools
+    and the heaviest effort a technique may carry (`max_effort`)
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)

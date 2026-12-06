@@ -546,7 +546,13 @@ BUILDERS: dict[str, Callable[[Context, dict], Section | None]] = {
 # each with the `day` it premieres from.
 
 
-def _techniques(ctx: Context, count: int) -> list[dict]:
+# The Playbook's effort tags, lightest first.
+EFFORTS = ("low", "medium", "high")
+
+
+def _techniques(ctx: Context, count: int, max_effort: str) -> list[dict]:
+    """The newest cards a reader can start on today: none tagged above ``max_effort``."""
+    too_heavy = EFFORTS[EFFORTS.index(max_effort) + 1:]
     out: list[dict] = []
     for day, source, _ in _editions(ctx, "playbook", "date", DAY):
         if len(out) >= count:
@@ -555,6 +561,8 @@ def _techniques(ctx: Context, count: int) -> list[dict]:
         for original, shown in edition.cards:
             ident = original.get("id")
             if not isinstance(ident, str) or not ident or not all(shown.values()):
+                continue
+            if text(original.get("effort")).lower() in too_heavy:
                 continue
             out.append({
                 "id": ident, **_playbook_links(ctx, day), "day": day, "title": shown["title"],
@@ -574,7 +582,10 @@ def _lesson_concepts(ctx: Context, count: int) -> list[dict]:
 
 def lesson(ctx: Context, caps: dict) -> dict:
     """The lesson pools; a pool with nothing in it is left out."""
-    pools = (("techniques", _techniques(ctx, caps["techniques"])), ("concepts", _lesson_concepts(ctx, caps["concepts"])))
+    pools = (
+        ("techniques", _techniques(ctx, caps["techniques"], caps["max_effort"])),
+        ("concepts", _lesson_concepts(ctx, caps["concepts"])),
+    )
     return {name: items for name, items in pools if items}
 
 
@@ -593,9 +604,11 @@ def load_config(path: Path = CONFIG_PATH) -> list[dict]:
 
 
 def load_lesson_config(path: Path = CONFIG_PATH) -> dict:
-    """How many techniques and concepts the lesson pools hold."""
+    """How many techniques and concepts the lesson pools hold, and the heaviest effort a technique may carry."""
     caps = _read_config(path).get("lesson") or {}
-    return {pool: int(caps[pool]) for pool in ("techniques", "concepts")}
+    if caps.get("max_effort") not in EFFORTS:
+        raise ValueError(f"config/home_sections.yaml: lesson.max_effort must be one of {EFFORTS}")
+    return {"techniques": int(caps["techniques"]), "concepts": int(caps["concepts"]), "max_effort": caps["max_effort"]}
 
 
 def build(

@@ -440,18 +440,6 @@
         "result": "Artificial Analysis의 지표에서 출력 토큰 수가 약 32,000개로 제한된 엔드포인트는 HLE-250에서 22~29%의 점수를 기록했으며, 이는 기준 엔드포인트의 55%보다 낮은 수치입니다. 문자열 인수를 숫자로 전송한 두 엔드포인트는 BFCL에서 50~51%의 점수를 기록했으며, 이는 기준 엔드포인트의 59%보다 낮은 수치입니다."
       },
       {
-        "id": "pb-enforce-data-flow-at-send-time",
-        "href": "/playbook/2026-11-17",
-        "localized_href": "/ko/playbook/2026-11-17",
-        "day": "2026-11-17",
-        "title": "데이터 전송 시 데이터 출처 및 수신자 권한을 확인하십시오.",
-        "area": "Safety",
-        "effort": "high",
-        "problem": "각 에이전트는 자체 도구 권한을 따를 수 있지만, 팀 전체가 개인 데이터를 유출할 수도 있습니다. 예를 들어 공격자가 데이터베이스 요약을 이메일 발신자에게 전송하는 티켓이 생성될 수 있습니다.",
-        "apply": "모델이 아닌 런타임에서 콘텐츠에 출처와 기밀성 레이블을 태그하고, 이러한 레이블을 모든 전달 과정에서 유지하도록 합니다. 이메일이나 웹훅과 같은 모든 발신 도구에서 수신자가 페이로드의 모든 레이블을 수신할 수 없는 경우 전송을 차단합니다. 읽기 도구의 범위를 요청자 자신의 레코드로 제한합니다.",
-        "result": "에이전트 간 데이터 유출 체인은 오케스트레이터가 요청을 하도록 속더라도 전송 단계에서 실패합니다."
-      },
-      {
         "id": "pb-unread-message-guard-for-peer-agents",
         "href": "/playbook/2026-11-17",
         "localized_href": "/ko/playbook/2026-11-17",
@@ -548,18 +536,6 @@
         "result": "권한이 없는 사용자는 파생된 메모를 통해 임원 데이터를 더 이상 검색할 수 없습니다. 벤치마크 린터를 다시 실행하여 누출률이 0%인지 확인하십시오."
       },
       {
-        "id": "pb-let-agent-write-one-program",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/ko/playbook/2026-11-10",
-        "day": "2026-11-10",
-        "title": "에이전트가 노드별 도구 호출이 아닌, 대량 워크플로를 하나의 프로그램으로 표현하도록 하십시오.",
-        "area": "Tool use",
-        "effort": "high",
-        "problem": "수천 개의 노드에 걸쳐 브랜드 색상을 바꾸는 것과 같은 대량 편집 작업은 각 결정마다 모델의 왕복 통신을 필요로 합니다.",
-        "apply": "샌드박스 환경에서 스크립트가 문서 API 사용할 수 있도록 노출합니다. 에이전트가 문서를 검사하고, 변경 사항을 판단하고 적용하는 프로그램을 하나 작성하고, 스트리밍 방식으로 실행을 시작하도록 합니다.",
-        "result": "프레이머는 재설계된 하네스가 최대 33% 저렴하고 20% 더 빠르다고 보고했습니다."
-      },
-      {
         "id": "pb-test-mcp-per-harness",
         "href": "/playbook/2026-11-03",
         "localized_href": "/ko/playbook/2026-11-03",
@@ -618,6 +594,31 @@
         "problem": "터미널에서 빠르게 작동하는 것처럼 느껴지는 코딩 에이전트 CLI 라도 워크플로 작업마다 새 컨테이너에서 실행될 때는 비용이 많이 들 수 있습니다.",
         "apply": "자체 CI 환경에서 후보 CLI의 시작 시간, 턴당 소요 시간, 메모리 사용량 및 이미지 크기 Benchmark 다음, 이를 작업 성공률과 별도로 비교 평가하십시오.",
         "result": "추측하는 대신, 작업당 오버헤드가 파이프라인에 적합한 하네스를 선택합니다."
+      },
+      {
+        "id": "pb-pin-tool-versions",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/ko/playbook/2026-11-03",
+        "day": "2026-11-03",
+        "title": "도구가 업데이트될 때, 설치 시뿐만 아니라 도구 정의도 다시 검증해야 합니다.",
+        "area": "Safety",
+        "effort": "medium",
+        "problem": "에이전트 프레임워크는 소프트웨어 업데이트로 인해 도구의 동작 방식이 변경된 후에도 해당 도구를 계속 신뢰합니다.",
+        "apply": "해시값을 기준으로 고정 도구 설명 및 스키마를 지정하고, MCP 서버 또는 도구가 이를 변경할 때마다 재승인 또는 차이점 검토를 요구합니다.",
+        "result": "조용히 수정된 도구는 이전 동작을 승인한 에이전트에 더 이상 새로운 동작을 주입할 수 없습니다."
+      },
+      {
+        "id": "pb-audit-prompt-cache-integration",
+        "href": "/playbook/2026-10-27",
+        "localized_href": "/ko/playbook/2026-10-27",
+        "day": "2026-10-27",
+        "title": "Audit your agent's prompt-cache integration for silent misses",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Prompt caching can be enabled yet never hit, so you pay full price with no error to tell you.",
+        "apply": "Log the cached-token count the provider returns on each agent call, and alert when it stays near zero. Keep the system prompt, tool schemas, and early history byte-stable, and put changing content last.",
+        "result": "Cache misses show up in monitoring instead of on the invoice, and stable prefixes start getting reused.",
+        "lang": "en"
       }
     ],
     "concepts": [
