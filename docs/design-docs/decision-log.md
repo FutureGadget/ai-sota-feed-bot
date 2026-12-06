@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-07 (Yesterday's unjudged card takes a judgment that arrives after midnight)
+
+- **Decision:** When a run stamps yesterday's ledger file, each card admitted unjudged first takes the judgment its story has since gained, then its reader labels and score. A same-day run already worked in that order.
+- **Context / Problem:** `stamp_previous_day` only stamped labels. A card admitted unjudged before 00:00 UTC and judged after it kept `judge_score: None`. Reproduced on one story the judge later scored 0.20 (a drop): judged the same day the card held `judge_score 0.2`, verdict `drop`, reader score 0.4104; judged the next day it held no judge score, verdict `unjudged`, reader score 0.513. The Brief's judge floor passes a card with no judge score, so such a story could hold a seat for the rest of its 24 hours. The trigger is a judge outage or timeout that spans midnight; the four retained ledgers hold no unjudged card.
+- **Impact:** `pipeline/brief_ledger.py` (`_take_late_judgment`, used by `_update_item` and `stamp_previous_day`).
+- **Rollback:** Revert the commit.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.
