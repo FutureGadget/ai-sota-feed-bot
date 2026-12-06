@@ -42,8 +42,8 @@ class FakeFetch:
 def signals(stars: FakeFetch, upvotes: FakeFetch) -> tuple[traction.Signal, ...]:
     by_field = {signal.field: signal for signal in traction.SIGNALS}
     return (
-        dataclasses.replace(by_field["github_stars"], fetch=stars),
-        dataclasses.replace(by_field["hf_upvotes"], fetch=upvotes),
+        dataclasses.replace(by_field["github_stars"], fetch=traction.one_per_request(stars)),
+        dataclasses.replace(by_field["hf_upvotes"], fetch=traction.one_per_request(upvotes)),
     )
 
 
@@ -100,16 +100,16 @@ class RefreshTest(unittest.TestCase):
         store = {"version": 1, "items": {}}
         stats = self.refresh(store, [REPO, PAPER, "https://example.com/post", f"{REPO}/"])
         self.assertEqual(store["items"], {
-            REPO: {"github_stars": 894, "checked_at": NOW.isoformat()},
-            PAPER: {"hf_upvotes": 37, "checked_at": NOW.isoformat()},
+            REPO: {"github_stars": 894, "checked_at": {"github_stars": NOW.isoformat()}},
+            PAPER: {"hf_upvotes": 37, "checked_at": {"hf_upvotes": NOW.isoformat()}},
         })
         self.assertEqual((self.stars.calls, self.upvotes.calls), (["someone/tool"], ["2612.05071"]))
-        self.assertEqual(stats, {"due": 2, "read": 2, "failed": 0, "stored": 2})
+        self.assertEqual(stats, {"due": 2, "read": 2, "failed": 0, "requests": 2, "stored": 2})
 
     def test_a_read_younger_than_the_refresh_interval_is_not_repeated(self):
         store = {"version": 1, "items": {
-            REPO: {"github_stars": 10, "checked_at": ago(traction.REFRESH_HOURS - 0.1)},
-            PAPER: {"checked_at": ago(traction.REFRESH_HOURS)},
+            REPO: {"github_stars": 10, "checked_at": {"github_stars": ago(traction.REFRESH_HOURS - 0.1)}},
+            PAPER: {"checked_at": {"hf_upvotes": ago(traction.REFRESH_HOURS)}},
         }}
         stats = self.refresh(store, [REPO, PAPER])
         self.assertEqual(self.stars.calls, [])
@@ -121,13 +121,13 @@ class RefreshTest(unittest.TestCase):
         self.upvotes.answers = {}
         store = {"version": 1, "items": {}}
         self.refresh(store, [PAPER])
-        self.assertEqual(store["items"][PAPER], {"checked_at": NOW.isoformat()})
+        self.assertEqual(store["items"][PAPER], {"checked_at": {"hf_upvotes": NOW.isoformat()}})
         self.upvotes.calls.clear()
         self.refresh(store, [PAPER])
         self.assertEqual(self.upvotes.calls, [], "nothing known is not asked again within the interval")
 
     def test_a_failed_read_leaves_the_entry_for_the_next_run_and_the_rest_continue(self):
-        old = {"github_stars": 12, "checked_at": ago(5)}
+        old = {"github_stars": 12, "checked_at": {"github_stars": ago(5)}}
         self.stars.answers["someone/tool"] = urllib.error.HTTPError(REPO, 403, "rate limited", {}, None)
         store = {"version": 1, "items": {REPO: dict(old)}}
         stats = self.refresh(store, [REPO, PAPER, "https://github.com/other/thing"])
@@ -138,20 +138,117 @@ class RefreshTest(unittest.TestCase):
 
     def test_the_request_cap_takes_the_oldest_reads_first(self):
         urls = [f"https://github.com/someone/r{n}" for n in range(5)]
-        store = {"version": 1, "items": {url: {"checked_at": ago(4 + n)} for n, url in enumerate(urls)}}
+        store = {"version": 1, "items": {url: {"checked_at": {"github_stars": ago(4 + n)}} for n, url in enumerate(urls)}}
         store["items"].pop(urls[2])
         stats = self.refresh(store, urls, max_requests=3)
         self.assertEqual(self.stars.calls, ["someone/r2", "someone/r4", "someone/r3"])
-        self.assertEqual((stats["due"], stats["read"]), (5, 3))
+        self.assertEqual((stats["due"], stats["read"], stats["requests"]), (5, 3, 3))
 
     def test_entries_read_more_than_ten_days_ago_are_dropped(self):
         store = {"version": 1, "items": {
-            "https://github.com/a/old": {"github_stars": 5, "checked_at": ago(24 * traction.KEEP_DAYS + 1)},
-            "https://github.com/a/kept": {"github_stars": 5, "checked_at": ago(24 * traction.KEEP_DAYS - 1)},
+            "https://github.com/a/old": {"github_stars": 5, "checked_at": {"github_stars": ago(24 * traction.KEEP_DAYS + 1)}},
+            "https://github.com/a/kept": {"github_stars": 5, "checked_at": {
+                "github_stars": ago(24 * traction.KEEP_DAYS + 1), "hf_upvotes": ago(24 * traction.KEEP_DAYS - 1),
+            }},
         }}
         stats = self.refresh(store, [])
         self.assertEqual(list(store["items"]), ["https://github.com/a/kept"])
         self.assertEqual(stats["stored"], 1)
+
+
+def atom(*entries: tuple[str, str | None, str | None]) -> bytes:
+    body = "".join(
+        f"<entry><id>http://arxiv.org/abs/{paper}</id>"
+        + (f"<arxiv:comment>{comment}</arxiv:comment>" if comment is not None else "")
+        + (f"<arxiv:journal_ref>{ref}</arxiv:journal_ref>" if ref is not None else "")
+        + "</entry>"
+        for paper, comment, ref in entries
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom" '
+        f'xmlns:arxiv="http://arxiv.org/schemas/atom">{body}</feed>'
+    ).encode()
+
+
+class VenueTest(unittest.TestCase):
+    def test_comments_that_report_an_acceptance_count_as_one(self):
+        for comment in (
+            "Accepted to AAAI-27 (AI Alignment Track)",
+            "Accepted at the AAAI 2027 Workshop on Agentic Software Engineering",
+            "IAAI2027 Accepted",
+            "Published at the 43rd International Conference on Machine Learning",
+            "7 pages, 3 figures. Accepted for publication at the 2026 China Automation Congress",
+            "To appear in EMNLP 2026",
+        ):
+            with self.subTest(comment=comment):
+                self.assertEqual(traction.venue_accepted(comment, None), 1)
+
+    def test_comments_without_an_acceptance_count_as_zero(self):
+        for comment in (
+            "Preprint, to be update when accepted",
+            "Submitted to ICML 2027",
+            "Under review",
+            "15 pages, 11 figures, 7 tables. Project page: https://example.org",
+            "",
+            None,
+        ):
+            with self.subTest(comment=comment):
+                self.assertEqual(traction.venue_accepted(comment, None), 0)
+
+    def test_a_journal_reference_is_an_acceptance(self):
+        self.assertEqual(traction.venue_accepted("Under review", "Proc. ICML 2026, pp. 1-12"), 1)
+        self.assertEqual(traction.venue_accepted(None, "  "), 0)
+
+    def test_the_feed_answers_for_the_papers_it_returns_only(self):
+        body = atom(
+            ("2612.05071v2", "Accepted to AAAI-27", None),
+            ("2612.06298v1", "Under review", None),
+            ("2612.00001v1", None, "J. Mach. Learn. Res. 27 (2026)"),
+            ("2612.99999v1", "Accepted to X", None),
+        )
+        self.assertEqual(
+            traction.parse_arxiv_feed(body, ["2612.05071", "2612.06298", "2612.00001", "2612.12345"]),
+            {"2612.05071": 1, "2612.06298": 0, "2612.00001": 1},
+        )
+
+    def test_papers_are_read_fifty_to_a_request_three_seconds_apart_and_a_paper_left_out_is_retried(self):
+        papers = [f"2612.{n:05d}" for n in range(120)]
+        urls = [f"https://arxiv.org/abs/{paper}v1" for paper in papers]
+        calls: list[list[str]] = []
+        waits: list[float] = []
+
+        def fetch(keys: list[str]) -> dict[str, int]:
+            calls.append(list(keys))
+            return {key: 1 for key in keys if key != "2612.00007"}
+
+        venue = dataclasses.replace(next(s for s in traction.SIGNALS if s.field == "arxiv_accepted"), fetch=fetch)
+        store = {"version": 1, "items": {}}
+        stats = traction.refresh(store, urls, NOW, signals=(venue,), sleep=waits.append, clock=lambda: 0.0)
+        self.assertEqual([len(c) for c in calls], [50, 50, 20])
+        self.assertEqual(waits, [3.0, 3.0])
+        self.assertEqual((stats["requests"], stats["read"], stats["failed"]), (3, 119, 1))
+        self.assertNotIn(urls[7], store["items"])
+        self.assertEqual(store["items"][urls[8]], {"arxiv_accepted": 1, "checked_at": {"arxiv_accepted": NOW.isoformat()}})
+        calls.clear()
+        traction.refresh(store, urls, NOW + timedelta(hours=23), signals=(venue,), sleep=waits.append, clock=lambda: 0.0)
+        self.assertEqual(calls, [["2612.00007"]], "only the paper left out is asked again within a day")
+        calls.clear()
+        traction.refresh(store, urls, NOW + timedelta(hours=24), signals=(venue,), sleep=waits.append, clock=lambda: 0.0)
+        self.assertEqual(sum(len(c) for c in calls), 120)
+
+    def test_one_paper_url_is_read_for_upvotes_and_for_venue_on_their_own_intervals(self):
+        upvotes = FakeFetch({"2612.05071": 37})
+        venue_calls: list[list[str]] = []
+        venue = dataclasses.replace(
+            next(s for s in traction.SIGNALS if s.field == "arxiv_accepted"),
+            fetch=lambda keys: venue_calls.append(list(keys)) or {k: 1 for k in keys},
+        )
+        both = (signals(FakeFetch(), upvotes)[1], venue)
+        store = {"version": 1, "items": {}}
+        traction.refresh(store, [PAPER], NOW, signals=both, sleep=lambda _: None)
+        self.assertEqual({k: v for k, v in store["items"][PAPER].items() if k != "checked_at"}, {"hf_upvotes": 37, "arxiv_accepted": 1})
+        traction.refresh(store, [PAPER], NOW + timedelta(hours=4), signals=both, sleep=lambda _: None)
+        self.assertEqual((len(upvotes.calls), len(venue_calls)), (2, 1))
 
 
 class FetchTest(unittest.TestCase):
@@ -168,7 +265,7 @@ class FetchTest(unittest.TestCase):
 
 class CardTractionTest(unittest.TestCase):
     def test_a_card_takes_every_known_count_and_hacker_news_points_by_url_from_any_source(self):
-        store = {"items": {REPO: {"github_stars": 894, "checked_at": NOW.isoformat()}}}
+        store = {"items": {REPO: {"github_stars": 894, "checked_at": {"github_stars": NOW.isoformat()}}}}
         hn = {"items": {
             "4601": {"url": f"{REPO}/", "points": 152, "comments": 50},
             "4602": {"url": "https://example.com/unread"},

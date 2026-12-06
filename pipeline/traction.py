@@ -2,29 +2,33 @@
 
 Every reader label is read from the story's own text, which its author
 controls. ``traction`` is what readers outside the story did with it: Hacker
-News points, GitHub stars, Hugging Face paper upvotes. The reader score counts
-a story from an open-submission route at a fraction until one of these numbers
-reaches its threshold (``config/reader_rank.yaml`` ``score.vouch``).
+News points, GitHub stars, Hugging Face paper upvotes, and whether a venue
+accepted the paper (``arxiv_accepted``). The reader score counts a story from
+an open-submission route at a fraction until one of these numbers reaches its
+threshold (``config/reader_rank.yaml`` ``score.vouch``).
 
     python pipeline/traction.py refresh     # run by run_full.sh, fail-open
 
 Refresh reads the cards in today's and yesterday's Brief ledgers. For each
-signal in ``SIGNALS`` that applies to a card's URL, it fetches when the stored
-read is missing or ``REFRESH_HOURS`` old or more, at most ``MAX_REQUESTS``
-requests per run, oldest read first. A failed request leaves the entry as it
-was, so it is retried next run. Then each card takes its ``traction``
+signal in ``SIGNALS`` that applies to a card's URL, it fetches when that
+signal's stored read is missing or its ``refresh_hours`` old, at most
+``MAX_REQUESTS`` HTTP requests per run, oldest read first. A signal can read
+several keys in one request (the arXiv API takes 50 ids) and can space its
+requests apart. A failed request, or a key the answer leaves out, keeps the
+entry as it was, so it is retried next run. Then each card takes its ``traction``
 (``card_traction``) and a card whose vouch factor moved is rescored
 (``brief_ledger.set_traction``). Hacker News points are not fetched here:
 they come from ``data/processed/hn_signal.json`` (``pipeline/hn_signal.py``).
 
 Store: ``data/processed/traction.json``
 
-    {"version": 1, "items": {"<normalized url>": {"github_stars": 894,
-                                                  "checked_at": "<iso>"}}}
+    {"version": 1, "items": {"<normalized url>": {
+        "hf_upvotes": 37, "arxiv_accepted": 1,
+        "checked_at": {"hf_upvotes": "<iso>", "arxiv_accepted": "<iso>"}}}}
 
-An entry without a value is a successful read of "nothing known" (an arXiv
-paper with no Hugging Face page). Entries read more than ``KEEP_DAYS`` ago
-are dropped.
+A signal with a ``checked_at`` and no value is a successful read of "nothing
+known" (an arXiv paper with no Hugging Face page). Entries whose newest read
+is more than ``KEEP_DAYS`` old are dropped.
 """
 
 from __future__ import annotations
@@ -33,8 +37,10 @@ import argparse
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -66,17 +72,40 @@ GITHUB_RESERVED = frozenset({
 })
 _GITHUB_NAME = re.compile(r"^[A-Za-z0-9_.-]+$")
 _ARXIV_PATH = re.compile(r"^/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/?$")
+_ARXIV_ENTRY_ID = re.compile(r"/abs/(\d{4}\.\d{4,5})(?:v\d+)?$")
+ARXIV_API = "https://export.arxiv.org/api/query?id_list={ids}&max_results={n}"
+ATOM = "{http://www.w3.org/2005/Atom}"
+ARXIV_NS = "{http://arxiv.org/schemas/atom}"
+_ACCEPTED = re.compile(r"\b(?:accepted|published|to appear)\b", re.I)
+# "to be updated when accepted": the word follows a condition, not a decision.
+_CONDITIONAL = re.compile(r"\b(?:when|if|once|until|after|before|unless|not|not yet|pending)\s+(?:\w+\s+){0,3}$", re.I)
+
+Fetch = Callable[[list], "dict[str, int | None]"]
 
 
 @dataclass(frozen=True)
 class Signal:
-    """One fetched number: the ``traction`` key it fills, how a URL names what to
-    look up, and the read. ``fetch`` returns None when the thing has no such
-    number (HTTP 404) and raises when the read failed."""
+    """One fetched number.
+
+    ``field`` is the ``traction`` key it fills and ``key`` names what a URL
+    looks up. ``fetch`` reads up to ``batch`` keys in one HTTP request and
+    returns a value for each key it read: an int, or None for a read of
+    nothing known (HTTP 404). A key it leaves out was not read, and a raise
+    fails the whole request; either way the key is retried next run. A key is
+    read again ``refresh_hours`` after its last read, and one signal's
+    requests are at least ``spacing_seconds`` apart.
+    """
 
     field: str
     key: Callable[[str], "str | None"]
-    fetch: Callable[[str], "int | None"]
+    fetch: Fetch
+    batch: int = 1
+    refresh_hours: float = REFRESH_HOURS
+    spacing_seconds: float = 0.0
+
+
+def one_per_request(read: Callable[[str], "int | None"]) -> Fetch:
+    return lambda keys: {key: read(key) for key in keys}
 
 
 def github_repo(url: str) -> str | None:
@@ -102,16 +131,21 @@ def arxiv_id(url: str) -> str | None:
     return match.group(1) if match else None
 
 
-def _get_json(url: str, headers: dict[str, str] | None = None) -> Any:
-    """The parsed body, or None on HTTP 404. Any other failure raises."""
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})})
+def _get(url: str, headers: dict[str, str] | None = None) -> bytes | None:
+    """The body, or None on HTTP 404. Any other failure raises."""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:  # noqa: S310 - fixed https hosts
-            return json.loads(resp.read().decode("utf-8"))
+            return resp.read()
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return None
         raise
+
+
+def _get_json(url: str, headers: dict[str, str] | None = None) -> Any:
+    body = _get(url, {"Accept": "application/json", **(headers or {})})
+    return None if body is None else json.loads(body.decode("utf-8"))
 
 
 def _count(data: Any, field: str) -> int | None:
@@ -129,9 +163,35 @@ def fetch_hf_upvotes(paper: str) -> int | None:
     return _count(_get_json(f"https://huggingface.co/api/papers/{paper}"), "upvotes")
 
 
+def venue_accepted(comment: Any, journal_ref: Any) -> int:
+    """1 when the paper has a journal reference or its comment says a venue accepted or published it."""
+    if str(journal_ref or "").strip():
+        return 1
+    text = str(comment or "")
+    return int(any(not _CONDITIONAL.search(text[: m.start()]) for m in _ACCEPTED.finditer(text)))
+
+
+def parse_arxiv_feed(body: bytes, papers: list[str]) -> dict[str, int]:
+    """``venue_accepted`` for each of ``papers`` the arXiv API answer holds."""
+    wanted = set(papers)
+    out: dict[str, int] = {}
+    for entry in ET.fromstring(body).findall(f"{ATOM}entry"):
+        match = _ARXIV_ENTRY_ID.search((entry.findtext(f"{ATOM}id") or "").strip())
+        if match and match.group(1) in wanted:
+            out[match.group(1)] = venue_accepted(entry.findtext(f"{ARXIV_NS}comment"), entry.findtext(f"{ARXIV_NS}journal_ref"))
+    return out
+
+
+def fetch_arxiv_accepted(papers: list[str]) -> dict[str, int]:
+    body = _get(ARXIV_API.format(ids=",".join(papers), n=len(papers)), {"Accept": "application/atom+xml"})
+    return {} if body is None else parse_arxiv_feed(body, papers)
+
+
 SIGNALS: tuple[Signal, ...] = (
-    Signal("github_stars", github_repo, fetch_github_stars),
-    Signal("hf_upvotes", arxiv_id, fetch_hf_upvotes),
+    Signal("github_stars", github_repo, one_per_request(fetch_github_stars)),
+    Signal("hf_upvotes", arxiv_id, one_per_request(fetch_hf_upvotes)),
+    # A comment rarely changes once posted, and the arXiv API asks for one request every 3 seconds.
+    Signal("arxiv_accepted", arxiv_id, fetch_arxiv_accepted, batch=50, refresh_hours=24, spacing_seconds=3.0),
 )
 
 
@@ -151,6 +211,11 @@ def save_store(store: dict[str, Any], path: Path = STORE_PATH) -> None:
     tmp.replace(path)
 
 
+def _checks(entry: Any) -> dict[str, Any]:
+    checks = entry.get("checked_at") if isinstance(entry, dict) else None
+    return checks if isinstance(checks, dict) else {}
+
+
 def refresh(
     store: dict[str, Any],
     urls: Iterable[str],
@@ -158,42 +223,73 @@ def refresh(
     *,
     signals: tuple[Signal, ...] = SIGNALS,
     max_requests: int = MAX_REQUESTS,
+    sleep: Callable[[float], None] = time.sleep,
+    clock: Callable[[], float] = time.monotonic,
 ) -> dict[str, int]:
-    """Read the signals that are due for ``urls`` into ``store`` in place; return counts for the log line."""
+    """Read the signals that are due for ``urls`` into ``store`` in place; return counts for the log line.
+
+    ``due``, ``read`` and ``failed`` count lookups (a signal for a key);
+    ``requests`` counts HTTP requests.
+    """
     items = store["items"]
-    due: list[tuple[str, str, list[tuple[Signal, str]]]] = []
     by_stored = {brief_ledger.normalize_url(url): url for url in urls}
     by_stored.pop("", None)
+    # signal index -> key -> (oldest read, stored urls)
+    due: list[dict[str, tuple[str, list[str]]]] = [{} for _ in signals]
     for stored, url in by_stored.items():
-        lookups = [(signal, key) for signal in signals if (key := signal.key(url))]
-        if not lookups:
-            continue
-        checked = brief_ledger.parse_ts((items.get(stored) or {}).get("checked_at"))
-        if checked is None or now - checked >= timedelta(hours=REFRESH_HOURS):
-            due.append((checked.isoformat() if checked else "", stored, lookups))
-    due.sort(key=lambda entry: entry[0])
+        checks = _checks(items.get(stored))
+        for index, signal in enumerate(signals):
+            key = signal.key(url)
+            if not key:
+                continue
+            checked = brief_ledger.parse_ts(checks.get(signal.field))
+            if checked is not None and now - checked < timedelta(hours=signal.refresh_hours):
+                continue
+            since, stored_urls = due[index].get(key, (None, []))
+            stamp = checked.isoformat() if checked else ""
+            due[index][key] = (stamp if since is None else min(since, stamp), [*stored_urls, stored])
 
-    stats = {"due": len(due), "read": 0, "failed": 0}
-    requests = 0
-    for _, stored, lookups in due:
-        if requests + len(lookups) > max_requests:
-            break
-        values: dict[str, Any] = {}
+    requests: list[tuple[str, int, list[str]]] = []
+    for index, signal in enumerate(signals):
+        keys = sorted(due[index], key=lambda k: due[index][k][0])
+        for start in range(0, len(keys), max(1, signal.batch)):
+            batch = keys[start : start + max(1, signal.batch)]
+            requests.append((due[index][batch[0]][0], index, batch))
+    requests.sort(key=lambda request: request[0])
+
+    stats = {"due": sum(len(keys) for keys in due), "read": 0, "failed": 0, "requests": 0}
+    last_request: dict[int, float] = {}
+    for _, index, keys in requests[: max(0, max_requests)]:
+        signal = signals[index]
+        if index in last_request:
+            wait = signal.spacing_seconds - (clock() - last_request[index])
+            if wait > 0:
+                sleep(wait)
+        last_request[index] = clock()
+        stats["requests"] += 1
         try:
-            for signal, key in lookups:
-                requests += 1
-                value = signal.fetch(key)
-                if value is not None:
-                    values[signal.field] = value
-        except Exception:  # one unreachable read must not stop the rest
-            stats["failed"] += 1
+            values = signal.fetch(keys)
+        except Exception:  # one unreachable request must not stop the rest
+            stats["failed"] += len(keys)
             continue
-        items[stored] = {**values, "checked_at": now.isoformat()}
-        stats["read"] += 1
+        for key in keys:
+            if key not in values:
+                stats["failed"] += 1
+                continue
+            for stored in due[index][key][1]:
+                entry = items.setdefault(stored, {})
+                if values[key] is None:
+                    entry.pop(signal.field, None)
+                else:
+                    entry[signal.field] = values[key]
+                entry["checked_at"] = {**_checks(entry), signal.field: now.isoformat()}
+            stats["read"] += 1
 
     cutoff = now - timedelta(days=KEEP_DAYS)
-    for key in [k for k, entry in items.items() if (brief_ledger.parse_ts(entry.get("checked_at")) or now) < cutoff]:
-        del items[key]
+    for stored in list(items):
+        reads = [ts for ts in map(brief_ledger.parse_ts, _checks(items[stored]).values()) if ts]
+        if not reads or max(reads) < cutoff:
+            del items[stored]
     stats["stored"] = len(items)
     return stats
 

@@ -12,9 +12,9 @@ each judged story (``pipeline/reader_labels.py``) and ``reader_score``
   vouch factor from the article's ``source_role``, ``url`` and ``traction``. The
   article takes its ``traction`` from the same stores as a Brief card
   (``traction.card_traction``). Only a story the Brief held has fetched
-  GitHub stars or Hugging Face upvotes, so an open-route article the Brief
-  never held is vouched for by its Hacker News points alone, and counts as
-  unvouched without them.
+  GitHub stars, Hugging Face upvotes or venue acceptance, so an open-route
+  article the Brief never held is vouched for by its Hacker News points or a
+  known publisher alone, and counts as unvouched without them.
 * ``order`` puts labelled articles first, by ``reader_score``, then the
   unlabelled ones, newest first.
 * ``must_consider`` is the top of that order: labelled, ``job`` not ``noise``,

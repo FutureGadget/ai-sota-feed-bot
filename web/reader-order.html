@@ -74,7 +74,7 @@
     <li>Up to three Changed stories take a place first, then up to four New stories about agent work. Proven stories fill the rest.</li>
     <li>A fifth New story gets in only when it clearly beats the Proven story it would replace.</li>
     <li>One X account holds one place. A story the quality gate scored under 0.6 holds none.</li>
-    <li>A story from a site anyone can post to (Hacker News, arXiv, Papers with Code) counts at half until readers outside it pick it up: 10 points on Hacker News, 100 GitHub stars or 10 upvotes on Hugging Face.</li>
+    <li>A story from a site anyone can post to (Hacker News, arXiv, Papers with Code) counts at half until something outside it vouches for it: 10 points on Hacker News, 100 GitHub stars, 10 upvotes on Hugging Face, acceptance at a venue, or a publisher's own site the editor lists.</li>
     <li>A story scoring under 0.25 holds no place, so on a thin day the Brief ends before twelve.</li>
     <li>The Brief is shown by score. The lead is never a paper or a video.</li>
     <li>Every other story follows by score. A story without labels comes after those, newest first. While a place is free, the newest of them takes it.</li>
@@ -157,6 +157,7 @@
         var n = t[w[0]];
         return '<span class="ro-q">' + esc(n.toLocaleString('en-US') + ' ' + (n === 1 ? w[1] : w[2])) + '</span>';
       });
+      if (t.arxiv_accepted === 1) parts.push('<span class="ro-q">accepted at a venue</span>');
       var vouch = it.reader && Number(it.reader.vouch);
       if (vouch > 0 && vouch < 1) {
         parts.push('<span class="ro-q ro-held">' + esc('counted at ' + (FRACTION_WORDS[vouch] || Math.round(vouch * 100) + '%') + ': no outside pickup yet') + '</span>');

@@ -60,6 +60,7 @@ class ReaderOrderPageTest(unittest.TestCase):
         self.assertIn("it.reader_seat === 'ranked'", html, "the page ends the Brief where the home page does")
         for signal in ("hn_points", "github_stars", "hf_upvotes"):
             self.assertIn(f"'{signal}'", html)
+        self.assertIn("accepted at a venue", html)
 
     def test_nothing_of_the_comparison_remains(self) -> None:
         html = PAGE.read_text(encoding="utf-8")

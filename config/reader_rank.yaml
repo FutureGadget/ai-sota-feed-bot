@@ -152,7 +152,11 @@ score:
   # replay of those days at 0.5, with the seat floor at 0.25, unvouched new
   # papers fell to 0.16 to 0.19 and a Show HN repository with 3 points and 8
   # stars to 0.22, under the floor, while the paper with 37 upvotes kept its
-  # 0.36 and its seat. `roles: []` or `unvouched: 1` turns the rule off.
+  # 0.36 and its seat. `arxiv_accepted` is 1 when the paper's arXiv journal
+  # reference is set or its comment says a venue accepted or published it:
+  # 16 of the 98 papers in those ledgers, including both measurement papers
+  # the owner valued ("Cancellation Is Not Reclamation", "Are They Really
+  # Multi-Agent?"). `roles: []` or `unvouched: 1` turns the rule off.
   #
   # `publishers` is the owner's list of publishers whose own name vouches for
   # an article that arrives through an open route: the article's host is the
@@ -164,7 +168,7 @@ score:
   vouch:
     roles: [community, research, aggregator]
     publishers: [aboutamazon.com, microsoft.github.io, risemsr.github.io, scale.com, fin.ai]
-    signals: {hn_points: 10, github_stars: 100, hf_upvotes: 10}
+    signals: {hn_points: 10, github_stars: 100, hf_upvotes: 10, arxiv_accepted: 1}
     unvouched: 0.5
 
 # The composed reader order. lib/reader-order.js owns the rule and builds the

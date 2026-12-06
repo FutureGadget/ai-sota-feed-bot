@@ -93,7 +93,7 @@ def vouch_cfg(**vouch) -> dict:
     cfg["score"]["vouch"] = {
         "roles": ["community", "research", "aggregator"],
         "publishers": ["scale.com", "microsoft.github.io"],
-        "signals": {"hn_points": 10, "github_stars": 100, "hf_upvotes": 10},
+        "signals": {"hn_points": 10, "github_stars": 100, "hf_upvotes": 10, "arxiv_accepted": 1},
         "unvouched": 0.5,
         **vouch,
     }
@@ -116,7 +116,7 @@ class VouchTest(unittest.TestCase):
             with self.subTest(signal=signal):
                 self.assertEqual(reader_rank.vouch_factor({"source_role": "community", "traction": {signal: threshold}}, VOUCH), 1.0)
                 self.assertEqual(reader_rank.vouch_factor({"source_role": "community", "traction": {signal: threshold - 1}}, VOUCH), 0.5)
-        under_all = {"hn_points": 9, "github_stars": 99, "hf_upvotes": 9}
+        under_all = {"hn_points": 9, "github_stars": 99, "hf_upvotes": 9, "arxiv_accepted": 0}
         self.assertEqual(reader_rank.vouch_factor({"source_role": "research", "traction": under_all}, VOUCH), 0.5)
         self.assertEqual(reader_rank.vouch_factor({"source_role": "research", "traction": {**under_all, "github_stars": 894}}, VOUCH), 1.0)
 
