@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (A signup joins the digest segment even when the contact already exists)
+
+- **Decision:** When the provider answers a signup's create with "already exists", the handler joins the contact to the digest segment before it reports success. A member's join answers 409 and counts as done. A join that fails for another reason fails the signup with 502.
+- **Context / Problem:** Since the per-language segments were dropped (#631) there is one digest segment, and the existing-contact path joined a segment only when another edition segment existed, which is never. A storyline follow or a watchlist alert creates the contact in the followers segment only. Reproduced with a stubbed provider: such a reader's digest signup returned `200 {"ok":true}` and made no segment call, so the reader was told it worked and got no digest.
+- **Options considered:** Look the contact up first and join only when it is not a member (rejected: one more provider call on every repeat signup to save one that is harmless). Also clear `unsubscribed` and send the welcome email on this path (not done: with no confirmation step, a third party could re-subscribe a reader who opted out; that needs a decision on double opt-in).
+- **Impact:** `api/subscribe.js`. A repeat signup by a subscriber makes one more provider call. A reader who unsubscribed and signs up again is still unsubscribed at the provider, and a follower who signs up gets no welcome email.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.

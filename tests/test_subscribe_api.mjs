@@ -155,14 +155,35 @@ test('a Korean signup joins the one segment on the Korean topics', async () => {
   });
 });
 
-test('a leftover per-language segment secret is ignored, and a returning reader is never moved between segments', async () => {
+test('a leftover per-language segment secret is ignored, and a returning reader is never moved out of the digest segment', async () => {
   await withEnv({ ...KO_TOPICS, EMAIL_SEGMENT_ID_KO: 'seg-ko', EMAIL_SEGMENT_ID_EN_US: undefined }, async () => {
     const created = await invokeCapturing({ email: 'reader@example.com', locale: 'ko' }, [new Response('{}', { status: 201 })]);
     assert.deepEqual(created.calls[0].segments, [{ id: 'seg-en' }]);
     const { calls, impl } = recordingFetch([new Response('{}', { status: 409 })]);
     const res = await invoke({ email: 'reader@example.com', locale: 'en' }, impl);
     assert.equal(res.statusCode, 200);
-    assert.ok(calls.every((c) => !c.url.includes('/segments/')), 'no segment join or leave');
+    assert.ok(calls.every((c) => c.method !== 'DELETE'), 'no segment leave');
+    assert.ok(calls.every((c) => !c.url.includes('seg-ko')), 'the leftover segment is never used');
+  });
+});
+
+test('a contact that exists without the digest (a storyline follower) joins the digest segment on signup', async () => {
+  // A follow creates the contact in the followers segment only, so the
+  // signup's create answers 409.
+  await withEnv({ EMAIL_SEGMENT_ID: 'seg-en' }, async () => {
+    const { calls, impl } = recordingFetch([new Response('{}', { status: 409 }), new Response('{}', { status: 201 })]);
+    const res = await invoke({ email: 'follower@example.com' }, impl);
+    assert.equal(res.statusCode, 200);
+    const joined = calls.filter((c) => c.method === 'POST' && c.url.endsWith('/contacts/follower%40example.com/segments/seg-en'));
+    assert.equal(joined.length, 1, 'the signup joins the digest segment');
+  });
+});
+
+test('a signup is refused when an existing contact cannot join the digest segment', async () => {
+  await withEnv({ EMAIL_SEGMENT_ID: 'seg-en' }, async () => {
+    const { impl } = recordingFetch([new Response('{}', { status: 409 }), new Response('{}', { status: 500 })]);
+    const res = await invoke({ email: 'follower@example.com' }, impl);
+    assert.equal(res.statusCode, 502, 'the reader is not told it worked');
   });
 });
 
