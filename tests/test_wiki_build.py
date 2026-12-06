@@ -134,7 +134,7 @@ class WikiBuildTest(unittest.TestCase):
         )
         (self.wiki / "obstacles" / "agent-evaluation.md").write_text(marked, encoding="utf-8")
         node = self.compile_ok()["nodes"]["agent-evaluation"]
-        self.assertEqual(node["summary"], "Agents must be graded on what they did, with a cheap judge (how).")
+        self.assertEqual(node["summary"], "Agents must be graded on what they\ndid, with a cheap judge (how).")
         tldr = next(section["html"] for section in node["sections"] if section["heading"] == "TL;DR")
         self.assertIn("<em>did</em>", tldr)
         self.assertIn('<a href="https://example.com/how">how</a>', tldr)
