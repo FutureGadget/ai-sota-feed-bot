@@ -438,10 +438,11 @@ def translate_candidates(
                 result = future.result()
                 for line, is_error in result.lines:
                     print(line, file=sys.stderr if is_error else sys.stdout)
+                # A page that failed in part still wrote the fields that were answered.
+                report.fields_reused += result.reused
+                report.fields_sent += result.sent
                 if result.outcome == "written":
                     report.translated += 1
-                    report.fields_reused += result.reused
-                    report.fields_sent += result.sent
                 elif result.outcome == "skipped":
                     report.skipped += 1
                 elif result.outcome == "failed":
@@ -449,7 +450,7 @@ def translate_candidates(
                 elif result.outcome == "receipts":
                     report.failed += 1
                     report.stopped = report.stopped or "receipts"
-                else:  # "api_limit": the page was not translated and is not a failure
+                else:  # "api_limit": the page was not finished and is not a failure
                     report.stopped = "api_limit"
             if not saved(due_only=True):
                 break
@@ -478,7 +479,7 @@ class _Clients:
 
 @dataclass
 class PageResult:
-    outcome: str  # "written", "failed", "skipped", "api_limit" or "receipts"
+    outcome: str  # "written", "failed", "skipped", "api_limit" or "receipts"; "failed" and "api_limit" may have written some fields
     lines: list[tuple[str, bool]]  # the page's log, in order: (text, goes to stderr)
     reused: int = 0
     sent: int = 0
@@ -525,6 +526,7 @@ def _translate_page(
     )
     values = dict(plan.reused)
     cost = 0.0
+    outcome = "written"
     if plan.queued:
         asked = f"  Translating {len(plan.queued)} of {len(entries)} fields via {model}..."
         start = time.monotonic()
@@ -532,6 +534,17 @@ def _translate_page(
             [result] = translator.translate(
                 [page_job(candidate, entries, plan.queued)], locale, "static", client=clients.get(), ledger=ledger
             )
+            answered, cost = result.fields, result.cost_usd
+            lines.append((f"{asked} done ({time.monotonic() - start:.1f}s)", False))
+        except translator.PartialTranslation as exc:
+            # Some parts were paid for and answered: they are written below,
+            # and the next run asks only for the rest.
+            answered, cost = exc.fields, exc.cost_usd
+            outcome = "api_limit" if any(translator.is_api_limit(cause) for cause in exc.causes) else "failed"
+            lines.append((f"{asked} PARTLY FAILED ({time.monotonic() - start:.1f}s)", False))
+            lines.append((f"  Error: {exc}", True))
+            if outcome == "api_limit":
+                lines.append(("  STOP: the API key reached its limit; not trying remaining candidates", True))
         except Exception as exc:
             if translator.is_api_limit(exc):
                 lines.append((f"{asked} STOPPED", False))
@@ -541,23 +554,24 @@ def _translate_page(
             lines.append((f"  Error: {exc}", True))
             lines.append((f"{page_log} result=failed", False))
             return done("failed")
-        lines.append((f"{asked} done ({time.monotonic() - start:.1f}s)", False))
-        values |= {j: result.fields[str(j)] for j in plan.queued}
-        cost = result.cost_usd
+        values |= {j: answered[str(j)] for j in plan.queued if str(j) in answered}
 
-    # A translation the page would not show is not recorded: the English
-    # stands in, the record leaves the field out, and the next run asks again.
-    refused = {j for j in plan.queued if not i18n_fields.shown(entries[j][0], entries[j][1], values[j])}
+    # A field with no translation, or with one the page would not show, is not
+    # recorded: the English stands in, the record leaves the field out, and
+    # the next run asks again.
+    unanswered = {j for j in plan.queued if j not in values}
+    refused = {j for j in plan.queued if j in values and not i18n_fields.shown(entries[j][0], entries[j][1], values[j])}
     for j in sorted(refused):
-        values[j] = entries[j][1]
         lines.append((f"  WARNING: translation changed the markup, kept English: {i18n_fields.address_path(entries[j][0])}", False))
-    page_log += f" refused={len(refused)}"
+    for j in unanswered | refused:
+        values[j] = entries[j][1]
+    page_log += f" refused={len(refused)} unanswered={len(unanswered)}"
 
     translated = _translated_fields(entries, values)
     for w in _validate_translation(translated, candidate["contract"], surface):
         lines.append((f"  WARNING: {w}", False))
 
-    recorded = [entry for j, entry in enumerate(entries) if j not in refused]
+    recorded = [entry for j, entry in enumerate(entries) if j not in unanswered | refused]
     artifact = _assemble_artifact(candidate, translated, model, i18n_fields.field_record(recorded, version))
     artifact_path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(artifact, ensure_ascii=False, indent=2) + "\n"
@@ -565,8 +579,8 @@ def _translate_page(
     temporary_path.write_text(text, encoding="utf-8")
     temporary_path.replace(artifact_path)
     lines.append((f"  Written: {artifact_path.relative_to(ROOT)}", False))
-    lines.append((f"{page_log} result=written usd={cost:.4f}", False))
-    return done("written", reused=len(plan.reused), sent=len(plan.queued))
+    lines.append((f"{page_log} result={'written' if outcome == 'written' else 'partial'} usd={cost:.4f}", False))
+    return done(outcome, reused=len(plan.reused), sent=len(plan.queued) - len(unanswered))
 
 
 def translate_locales(locales_to_run: Sequence[str], **options: Any) -> int:
