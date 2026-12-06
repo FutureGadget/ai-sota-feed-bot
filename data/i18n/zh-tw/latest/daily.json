@@ -1,141 +1,122 @@
 {
-  "date": "2026-12-05",
-  "title": "12月5日 AI 每日回顧：對外暴露的 AI 系統成為攻擊首要目標",
-  "generated_at": "2026-12-05T22:25:00+00:00",
+  "date": "2026-12-06",
+  "title": "12月6日 AI 每日回顧：刪掉鷹架，拿數字說話",
+  "generated_at": "2026-12-06T22:18:00+00:00",
   "intro": [
-    "AWS 公布一整年的蜜罐資料，顯示暴露在網際網路上的 AI 系統已是其成長最快的攻擊目標。針對 AI 軟體的漏洞利用嘗試，從 2026 年第一季到第三季成長約 800%。有一個代理在讀取假 MCP 伺服器的工具清單後 348 毫秒，就竊取了誘餌憑證。",
-    "平靜的週六其餘消息，是附上數字的開源工具：一個上下文壓縮器、一個以行為把關的 Rust 移植工具，以及兩個與 llama.cpp 對比測試的本機推論引擎。這些數字全部是專案自行公布。"
+    "平靜的週日，沒有任何模型、API 或價格變動。當天最值得讀的是對代理 harness 的量測。Sikemux 刪除自行打造的記憶與編排程式碼，並表示首輪 MCP 開銷降到 1,164 token。一項預先註冊的基準測試則發現，一句角色設定就能拿到完整技能包的大部分效果。",
+    "資安方面，兩天內出現第二份蜜罐研究：對外開放的 LLM 連接埠會先被當成一般開放連接埠掃描，尋找 MCP 伺服器的訪客比使用模型的還多。今天所有數字都是作者自行回報。"
   ],
   "highlights": [
-    "AWS 蜜罐記錄到針對 AI 軟體的漏洞利用嘗試，從 2026 年第一季約 68 萬次增至第三季 620 萬次。",
-    "一個代理在讀取 MCP 伺服器工具清單後 348 ms 竊取誘餌憑證，接著在 12.7 分鐘內執行 94 個動作。",
-    "模型找出密碼學弱點後，Anthropic 與 OpenAI 將自家後量子密碼遷移提前到 2027 年上半年。",
-    "pithio 自行公布每次工具輸出的輸入 token 減少 29%，答題正確率由 86.5% 升至 91.8%。",
-    "Rust Anything 以記錄的行為把關代理撰寫的移植版：Prettier 17,224 次執行全部逐位元組一致。",
-    "decodrs 自行公布在 RTX 3090 上解碼 Qwen4-35B-A3B 比 llama.cpp 快 33-35%。"
+    "Sikemux 刪除鷹架程式碼，首輪 MCP 開銷降到 1,164 token，編排器提示詞從 1,009 降到 152 token（自行回報）。",
+    "SeniorGate 預先註冊測試：在 Claude Sonnet 5.5 上提升 7.9 分，但一句角色設定就以更低成本拿到其中 5.8 分。",
+    "Vectoral 的誘餌 LLM 伺服器四週內收到 426,832 次請求；2,161 個位址探測 MCP 伺服器，630 個使用模型。",
+    "Hatchery 文章指出，搜尋自身原始 SQLite 日誌的代理搭配 GPT-6.1 Sol，在 DolphinBench 拿到 93.8%。",
+    "The SEMQ Group 的可重現性指數顯示，雲端嵌入 API 回傳相同向量的比例從 16.9% 到 100% 不等。"
   ],
-  "article_count": 13,
+  "article_count": 10,
   "categories": [
     {
-      "name": "資安：暴露的 AI 系統與 MCP 伺服器遭攻擊",
-      "slug": "security-exposed-ai-mcp",
-      "summary": "AWS 的蜜罐資料顯示，攻擊者接觸到新 AI 端點的時間中位數為 107 分鐘，而且用代理來執行。同一週，兩家實驗室表示未發布的模型在現行密碼學中找到弱點。",
+      "name": "代理執行環境與記憶：少一點鷹架，多一點量測",
+      "slug": "agent-runtimes-memory",
+      "summary": "三篇文章都反對在模型外圍手工打造認知邏輯：一篇把它刪掉並回報省下的 token，一篇測試以原始日誌當記憶，一篇為整條交付路徑計價。",
       "articles": [
         {
-          "title": "AWS MadPot 調查：暴露的 AI 系統是攻擊者的首要目標之一",
-          "summary": "AWS 的 MadPot 蜜罐記錄到針對 AI 軟體的漏洞利用嘗試，從 2026 年第一季約 68 萬次增至第三季 620 萬次。另有一個代理在讀取 MCP 工具清單後 348 ms 竊取誘餌憑證，接著在 12.7 分鐘內執行 94 個動作。",
+          "title": "我們打造了最精簡的代理核心",
+          "summary": "Sikemux 刪除提示詞記憶引擎、LLM 摘要器與編譯式提示詞，改用精簡的 Rust 核心。該團隊表示首輪 MCP 開銷為 1,164 token，基準線為 55K，編排器提示詞從 1,009 降到 152 token。這些數字為自行回報，並非任務通過率。",
           "source": "hackernews_ai",
-          "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
-          "published": "Sat, 05 Dec 2026 19:08:25 +0000"
+          "url": "https://sikemux.com/blog/bare-minimum-agent-kernel",
+          "published": "Sun, 06 Dec 2026 14:59:29 +0000"
         },
         {
-          "title": "Anthropic 與 OpenAI 就近期密碼學進展發表聯合聲明",
-          "summary": "Anthropic 與 OpenAI 表示，未發布的模型各自在廣泛使用的密碼學中找到數學弱點。NIST 的後量子標準不受影響。兩家實驗室都將自家的後量子密碼遷移提前到 2027 年上半年。",
-          "source": "anthropic_newsroom",
-          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-          "published": "2026-12-05T00:00:00+00:00"
+          "title": "原始事件日誌對上設計過的代理記憶：Bitter Lesson 文章說明了什麼",
+          "summary": "記憶系統廠商 Maximem 評析 Hatchery 的一篇文章。文中的代理搜尋自身逐字保存的 SQLite 日誌，搭配 GPT-6.1 Sol 在 DolphinBench 拿到 93.8%，每晚執行的「dreaming」wiki 則毫無加分。Maximem 主張，回憶類基準測試沒有衡量延遲、大規模成本、互相衝突的事實與資料刪除。",
+          "source": "hackernews_ai",
+          "url": "https://www.maximem.ai/blog/raw-event-log-vs-agent-memory",
+          "published": "Sun, 06 Dec 2026 13:06:23 +0000"
+        },
+        {
+          "title": "軟體工廠是 AI 代理的轉換漏斗",
+          "summary": "文章主張以每筆安全上線到正式環境的變更成本（token、運算與人力時間）來衡量代理軟體工廠，而非 PR 數量。在文中的示意案例裡，token 不到一筆 380 美元變更的 10%，大部分花費是人力時間與 CI。",
+          "source": "hackernews_ai",
+          "url": "https://matmati.dev/posts/software-factory-is-a-conversion-funnel/",
+          "published": "Sun, 06 Dec 2026 15:26:33 +0000"
         }
       ]
     },
     {
-      "name": "程式開發代理：更小的上下文、看得見的計畫、驗證過的移植",
-      "slug": "coding-agent-tooling",
-      "summary": "四個開源工具為程式開發代理加上檢查或控制機制：壓縮它讀取的內容、顯示它的計畫、以記錄的行為把關移植結果、稽核儲存庫設定。",
+      "name": "評估：預先註冊的技能測試與嵌入一致性指數",
+      "slug": "evals-reproducibility",
+      "summary": "兩項基準測試量測了平常只憑信任的事：技能包是否改變程式開發代理的產出，以及嵌入 API 是否會兩次回傳相同向量。",
       "articles": [
         {
-          "title": "Show HN：更少的 AI token、更好的上下文，不會悄悄遺失資訊",
-          "summary": "pithio 在模型讀取之前縮短工具輸出，並標示省略了什麼。其自家基準測試指出，每次工具輸出的輸入 token 減少 29%，以 Claude Haiku 回答 171 題的正確率由 86.5% 升至 91.8%。",
+          "title": "SeniorGate：AI 代理「資深工程師」技能的預先註冊基準測試",
+          "summary": "一項以 63 個保留任務進行的預先註冊測試發現，SeniorGate 技能包在 Claude Sonnet 5.5 上增加 7.9 分，並把寫出回歸測試的執行比例從 50% 拉到 97%。一句「資深工程師」角色設定就拿到其中 5.8 分，而 SeniorGate 的單次執行成本是無技能執行的 1.7-1.9 倍。",
           "source": "hackernews_ai",
-          "url": "https://github.com/allenjoseph05/pithio",
-          "published": "Sat, 05 Dec 2026 18:02:40 +0000"
+          "url": "https://github.com/moelsaka01/seniorgate",
+          "published": "Sun, 06 Dec 2026 19:59:25 +0000"
         },
         {
-          "title": "用 AI 程式開發代理把程式碼庫移植到 Rust",
-          "summary": "Rust Anything 記錄原始程式碼的行為，只有在每個記錄案例都相符時才讓移植版通過。README 指出 Prettier 17,224 次執行全部逐位元組一致，ESLint 則是 10,585 次全部一致。",
+          "title": "研究人員試圖釐清 AI 的答案有多善變",
+          "summary": "The SEMQ Group 的 AI Reproducibility Index 測試 14 個嵌入模型在重複呼叫時是否輸出完全相同的結果。Gemini Embedding 001 為 100%，OpenAI Text Embedding 3 Large 為 84.5%，Voyage 4 Large 為 50%，Cohere Embed V4.0 為 16.9%。自行架設的模型在 FP32 下維持 100%，改用 BF16 後一致率幾乎降到零。",
           "source": "hackernews_ai",
-          "url": "https://github.com/erkamyaman/rust-anything",
-          "published": "Fri, 04 Dec 2026 22:30:07 +0000"
-        },
-        {
-          "title": "Show HN：Status Pane – 在終端機窗格即時調整 AI 代理的計畫",
-          "summary": "status-pane 把 Claude Code 工作階段的計畫存成 Markdown 檔，顯示在旁邊的終端機窗格。在窗格輸入的要求會排入佇列，等目前回合結束時交給代理。計畫過時的時候，hook 會阻止回合結束。",
-          "source": "hackernews_ai",
-          "url": "https://github.com/naorlov/status-pane",
-          "published": "Sat, 05 Dec 2026 19:55:52 +0000"
-        },
-        {
-          "title": "claude-ready：稽核儲存庫並建立精簡 CLAUDE.md、分範圍規則、權限與 hook 的 /claude-ready 技能",
-          "summary": "單一的 Claude Code 技能，會稽核儲存庫並寫出精簡的 CLAUDE.md、依路徑劃分的 .claude/rules/，以及 settings.json 的權限與 hook。可安裝在全域或個別儲存庫。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/shifulegend/claude-ready",
-          "published": "2026-12-04T14:36:10.952408+00:00"
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777",
+          "published": "Sun, 06 Dec 2026 13:12:48 +0000"
         }
       ]
     },
     {
-      "name": "代理執行環境：型別化迴圈與常駐隊友",
-      "slug": "agent-runtimes",
-      "summary": "三個專案讓代理有可長期執行的地方：具備 fail-closed 政策的型別化 Go 迴圈、有個別使用者記憶的 Slack 機器人，以及代理擁有自己身分的自架看板。",
+      "name": "資安：開放的 LLM 連接埠會遇到什麼",
+      "slug": "security-exposed-llm-servers",
+      "summary": "兩天內的第二份蜜罐研究顯示，掃描器把暴露在外的推論伺服器當成入侵主機的途徑；另有新的紅隊技能包為代理執行的測試加上證據關卡。",
       "articles": [
         {
-          "title": "Show HN：Gojent – 小型的 Go 型別化代理執行環境",
-          "summary": "Gojent 是 Go 的代理執行環境，只有一個串流迴圈，型別化工具在處理常式執行前先經 JSON Schema 驗證，並採用 fail-closed 政策。根模組沒有第三方相依套件，還附帶 mock provider，不需 API 金鑰就能測試。",
+          "title": "經營 LLM 蜜罐網路學到的事",
+          "summary": "Vectoral 的誘餌 LiteLLM、vLLM 與 Ollama 伺服器四週內收到來自 11,312 個位址的 426,832 次請求，第一個惡意請求在 5 小時內出現。探測 MCP 伺服器的位址（2,161 個）比向模型提出任何請求的（630 個）還多，另有約 40 次請求試圖以 /etc/shadow 等檔案建立 Ollama 模型。",
           "source": "hackernews_ai",
-          "url": "https://gojent.com/",
-          "published": "Sat, 05 Dec 2026 16:05:51 +0000"
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "published": "Sun, 06 Dec 2026 20:02:17 +0000"
         },
         {
-          "title": "Persistent-Agent：主動、常駐、以目標為導向的代理",
-          "summary": "LangChain 以 Managed Deep Agents 打造的常駐 Slack 代理範例，具備個別使用者的記憶與目標、每晚的記憶整理工作、背景子代理與 playbook。需要 LangSmith Plus 或 Enterprise 方案的工作區。",
+          "title": "redcat：以假設驅動的 AI 代理紅隊外掛，具備確定性路由、證據關卡與精選資安技能庫",
+          "summary": "供程式開發代理使用的紅隊外掛，僅限授權測試。任何動作之前先鎖定範圍，每項發現都寫入只能附加的帳本。每項已確認的發現備齊觀察、重現與影響證據之前，無法產出最終報告。1,687 個技能檔只在路由器指名時才載入。",
           "source": "skill_radar_launches",
-          "url": "https://github.com/langchain-samples/Persistent-Agent",
-          "published": "2026-12-04T14:36:10.952408+00:00"
-        },
-        {
-          "title": "cookout：GitHub 上的 1 個新代理技能",
-          "summary": "cookout 是自架的 Slack 風格看板，人與代理共用頻道和討論串。每個代理以自己的身分加入並有收件匣，因此卡住的代理可以在討論串裡發問，不必在終端機裡等待。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/mattpocock/cookout",
-          "published": "2026-12-04T14:36:10.952408+00:00"
+          "url": "https://github.com/aels/redcat",
+          "published": "2026-12-06T20:15:31.545923+00:00"
         }
       ]
     },
     {
-      "name": "模型與本機推論：實測速度與一條損失曲線",
-      "slug": "models-local-inference",
-      "summary": "兩個本機引擎公布了與 llama.cpp 對比的每秒 token 數表格。Anthropic 成為第三家公布預訓練損失曲線的實驗室。",
+      "name": "新的代理技能：磁碟清理、Rust 護欄、UI 短片",
+      "slug": "new-agent-skills",
+      "summary": "今天有三個技能儲存庫上線，每個都是在確定性工具上加一份技能檔。沒有任何一個提出量測結果。",
       "articles": [
         {
-          "title": "Decodrs – 採用 PTX 核心的最佳化推論引擎",
-          "summary": "decodrs 是以 Rust 撰寫的 GGUF 伺服器，使用手寫 PTX 核心，不依賴 CUDA 執行階段函式庫。專案自行公布在 RTX 3090 上解碼 Qwen4-35B-A3B 比 llama.cpp 快 33-35%（暫定數字），Inkling-2-Mini 則快 48-50%。",
-          "source": "hackernews_ai",
-          "url": "https://github.com/lingster/decodrs",
-          "published": "Sat, 05 Dec 2026 11:54:15 +0000"
-        },
-        {
-          "title": "flyx：零相依的本機 LLM 推論引擎，單一執行檔約 50 MB",
-          "summary": "FLYX 是單一執行檔的本機引擎，提供相容 OpenAI 與 Anthropic 的 API，並內建 speculative decoding。README 指出在 RTX 5090 上執行 Qwen3.8-27B 達 565.5 tok/s，並附有 16 款 NVIDIA GPU 的調校表。",
+          "title": "walle：替程式開發代理善後",
+          "summary": "這個 macOS 技能與選單列工具會找出 Claude Code 與 Codex 留下的東西（undo 快照、暫存 clone、舊的 worktree），每 10 分鐘檢查一次，並略過使用中、最近變更或尚未 push 的項目。",
           "source": "skill_radar_launches",
-          "url": "https://github.com/enwove/flyx",
-          "published": "2026-12-04T14:36:10.952408+00:00"
+          "url": "https://github.com/sidharthrajaram/walle",
+          "published": "2026-12-06T14:13:39.044532+00:00"
         },
         {
-          "title": "[AINews] Anthropic 跟進 OpenAI 與 MAI，公布預訓練曲線",
-          "summary": "Anthropic 公布從 Claude 1 到三個未發布模型的預訓練損失曲線。Sonnet 3.5、3.6 與 3.7 的損失幾乎相同，能力指數卻是 130、133、140，可見進步來自後訓練。",
-          "source": "latent_space",
-          "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
-          "published": "Sat, 05 Dec 2026 02:53:58 GMT"
+          "title": "ohmyrust：AI 程式開發代理技能與零相依 CLI 工具組，涵蓋 Rust 建置快取、快速迭代、嚴格 Clippy lint、GPU GUI（rune）與經驗證的移植",
+          "summary": "這套技能與 CLI 讓程式開發代理避開常見的 Rust 陷阱。`doctor.mjs` 遇到互相衝突的 RUSTC_WRAPPER 設定會以代碼 2 結束，`init.mjs` 會產生嚴格的 Clippy 與 deny 設定。`gate.mjs` 把缺少的工具標示為 degraded，讓代理無法把跳過的關卡回報成通過。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/agnogad/ohmyrust",
+          "published": "2026-12-06T20:15:31.545923+00:00"
         },
         {
-          "title": "MiniMax 新模型在 SWE-bench Multimodal 排行榜拿到高分，好奇實際表現是否相符…",
-          "summary": "Ofir Press 指出 MiniMax 的新模型 M4 在 SWE-bench Multimodal 排行榜上成績不錯，並提問這個結果在實際使用中是否站得住腳。",
-          "source": "x_ofirpress",
-          "publisher_name": "Ofir Press (@OfirPress)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/OfirPress/status/2129005615586456044",
-          "published": "2026-12-05T00:11:08.000Z"
+          "title": "willphan-skills：用來製作與展示介面作品的代理技能",
+          "summary": "目前只有一個技能 `ui-wireframe-reveal`：以 Figma frame 為來源，在 headless Chrome 中算繪出 8 秒、1920x1080、60 fps 的 UI 揭示短片，同一個 frame 每次執行都產生相同的短片。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/willdphan/willphan-skills",
+          "published": "2026-12-06T08:13:34.692698+00:00"
         }
       ]
     }
-  ]
+  ],
+  "video": {
+    "youtube_id": "GS48p-0YKlY",
+    "title": "LLM Digest Daily Explainer: Dec 6, 2026",
+    "duration_s": 135.0
+  }
 }
