@@ -36,6 +36,9 @@ python .agents/skills/daily-summary/scripts/build_daily_input.py
 #   --include-dropped         (debugging: keep judge-dropped items)
 #   --no-pool                 (skip judged keeps that never reached a feed
 #                              edition; added by default)
+#   --no-traction             (offline: skip reading GitHub stars, Hugging
+#                              Face upvotes and venue acceptance; read by
+#                              default)
 ```
 This writes `data/daily/input/latest.json` (and `input/<date>.json`) — the
 day's unique, deduped articles. **This is your reading material.**

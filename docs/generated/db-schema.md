@@ -387,8 +387,10 @@ accumulated ranked pool (calendar ranges):
   `vouch` when under 1) and `reader_score`, computed as on a Brief ledger
   card with the vouch factor of the article's `source_role` and `traction`,
   plus the row's `story_key` and, when it had none, the row's `judge_score`.
-  An article the stores know carries `traction` as a Brief card does; only a
-  story the Brief held has fetched stars, upvotes or venue acceptance.
+  An article the stores know carries `traction` as a Brief card does. The
+  builders first read the due stars, upvotes and venue acceptance, in memory,
+  for the articles that need a vouch, so an article the Brief never held has
+  them too (`--no-traction` skips the reads).
   `articles` are ordered by `reader_score`, then newest first, with unlabelled
   articles after the labelled ones, newest first. `must_consider` lists the
   top of that order (`{url, title, source, reader_score, reasons}`: labelled,
@@ -396,7 +398,9 @@ accumulated ranked pool (calendar ranges):
   `composition.judge_floor` or unjudged, one per `event_group` or `story_key`,
   one per X account; sizes in `config/decks.yaml` `reader_order`). The
   `reader_order` block reports `rubric`, `labelled`, `unlabelled`,
-  `event_groups`, `pool_days`, `errors` and `build_seconds`. When the join
+  `event_groups`, `pool_days`, `errors` and `build_seconds`, plus `traction`
+  when the reads ran (`due`, `read`, `failed`, `requests` and `stored`, or
+  `error` when they failed as a whole). When the join
   fails, `must_consider` is `[]`, articles carry no reader fields and come
   newest first, and `reader_order.errors` says why. The Playbook, wiki and
   Foundations bundles carry `must_consider` from the importance packet

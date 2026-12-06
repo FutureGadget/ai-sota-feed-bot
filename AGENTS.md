@@ -227,8 +227,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     bundles: joins each article to its judged pool row and to the traction
     stores (`traction`), sets `reader` and `reader_score` with
     `reader_rank.card_fields` and the article's vouch factor (the Brief
-    ledger's function; an open-route article the Brief never held has only
-    HN points to vouch for it), orders by `reader_score` (unlabelled last, newest first) and
+    ledger's function; with `refresh_traction`, on in both builders and off
+    with `--no-traction`, it first reads the due stars, upvotes and venue
+    acceptance in memory for the articles that `reader_rank.needs_vouch`,
+    never saving `traction.json`), orders by `reader_score` (unlabelled last, newest first) and
     lists `must_consider` from the top (no `noise`, the reader judge floor,
     one per `event_group`/`story_key` and per X account; sizes in
     `config/decks.yaml` `reader_order`). `rank_bundle` is the one call both
@@ -343,7 +345,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     requests a run; `card_traction` joins them with the HN points; `refresh` stamps
     `traction` on today's and yesterday's ledger cards through
     `brief_ledger.set_traction`, which rescores a card whose vouch factor
-    moved. Fail-open step in `run_full.sh`, uses `GITHUB_TOKEN` when set
+    moved. Fail-open step in `run_full.sh`, uses `GITHUB_TOKEN` when set.
+    The hourly run is the store's only writer; the recap builders call
+    `refresh` on an in-memory copy (`deck_reader.read_vouch_traction`)
   - `setwise.py` - setwise comparison scoring: deterministic groups, ranked
     groups to pairs, Bradley-Terry strengths, AUC. Offline only, used by
     `scripts/setwise_eval.py`
@@ -948,7 +952,10 @@ the reader order, `lib/reader-order.js`; spec
   publisher's own site (`score.vouch.publishers`, the owner's list; read from
   the URL, never stored). The hourly run stamps `traction` (`pipeline/traction.py`,
   after the edition build) and rescores the card, so a new open-route card is
-  admitted at the unvouched score and lifted later. An offline replay
+  admitted at the unvouched score and lifted later. The recap bundle
+  builders read the due signals at build time for the articles that need a
+  vouch, in memory only: never save `traction.json` from a bundle build, or
+  a second writer conflicts with the hourly run's commits. An offline replay
   (`pipeline/brief_replay.py`) has no traction history, so it scores every
   open-route card as unvouched; compare replays with each other, not with the
   served Brief.

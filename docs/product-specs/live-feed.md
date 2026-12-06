@@ -314,6 +314,13 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   HTTP requests a run, oldest read first. Hacker News re-reads a story hourly
   on its first day (`pipeline/hn_signal.py`). Each
   run logs `traction due=.. read=.. failed=.. requests=.. stored=.. stamped=.. rescored=..`.
+  The daily and weekly recap bundles read the same signals when they are
+  built, under the same refresh intervals, for the articles whose score
+  traction can change (an open route, not a known publisher's site), so an
+  article the Brief never held is scored with them too. Those reads stay in
+  memory (`traction.json` has one writer, the hourly run), the bundle's
+  `reader_order.traction` reports their counts, and `--no-traction` skips
+  them (`pipeline/deck_reader.py`).
 - **Stamped once.** The Brief ledger computes the two fields when it admits a
   card whose pool row has labels. A card admitted before its labels existed
   gets them on a later run, the way a late judgment arrives
