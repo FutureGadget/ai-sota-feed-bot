@@ -781,9 +781,10 @@
         if (!res.ok) throw new Error('playbook_http_' + res.status);
         const edition = await res.json();
         renderEdition(edition);
-        // A localized edition is not checked against its English source, so it
-        // never marks the English edition read.
-        if (!LOCALIZED) {
+        // The edition is marked read when the reader saw its current content:
+        // the English page, or a localized page whose reply says so
+        // (`translation_current`, api/playbook.js).
+        if (!LOCALIZED || edition.translation_current === true) {
           document.documentElement.dataset.editorialOpened = `/playbook/${edition.date}`;
           document.dispatchEvent(new CustomEvent('editorial:opened', { detail: { href: `/playbook/${edition.date}` } }));
         }

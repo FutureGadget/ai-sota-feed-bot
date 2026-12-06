@@ -164,12 +164,15 @@ test('a translated page marks its English item read only when the renderer marke
   assert.equal(seen(zh.storage, entry), false, 'a zh-tw path is a localized path too');
 });
 
-test('a localized playbook shell event never marks the English edition', async () => {
+test('a localized playbook shell marks the edition only by its own event, never by its path', async () => {
+  // The shell sends the event once it has shown the edition's current content
+  // (ui/templates/playbook.html checks the reply's translation_current).
   const entry = item('pb', { id: 'playbook:2026-12-01', section: 'playbook', href: '/playbook/2026-12-01' });
   for (const pathname of ['/ko/playbook', '/zh-tw/playbook']) {
     const page = await runPage({ catalog: catalog(entry), pathname });
+    assert.equal(seen(page.storage, entry), false, `${pathname}: opening the page marks nothing`);
     page.fire('document', 'editorial:opened', { detail: { href: '/playbook/2026-12-01' } });
-    assert.equal(seen(page.storage, entry), false, pathname);
+    assert.equal(seen(page.storage, entry), true, `${pathname}: the shell's event marks the edition`);
   }
 });
 
