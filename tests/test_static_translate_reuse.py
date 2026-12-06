@@ -295,6 +295,29 @@ class ReuseRunTests(ReuseRunBase):
         self.assertIsNone(export.call_args.kwargs["limit"], "no cap may hide the named page")
 
 
+class UnrecordedArtifactTests(unittest.TestCase):
+    """An artifact with no field record was translated whole, before records. It is done
+    unless it still holds English where the page shows a sentence."""
+
+    SENTENCE = "Agents remember across sessions by writing notes they read back later."
+
+    def setUp(self):
+        self.source = {"title": "Agent memory", "summary": self.SENTENCE, "entries": [{"title": "MCP", "html": "<p>Body.</p>"}]}
+
+    def complete(self, **translated) -> bool:
+        artifact = {"title": "에이전트 메모리", "summary": "번역된 요약.", "entries": [{"title": "MCP", "html": "<p>본문.</p>"}], **translated}
+        return static_translate.i18n_fields.is_complete(artifact, self.source, TOPIC_FIELDS, 1)
+
+    def test_a_whole_translation_is_complete(self):
+        self.assertTrue(self.complete())
+
+    def test_a_name_that_is_the_same_in_both_languages_does_not_reopen_the_page(self):
+        self.assertTrue(self.complete(title="Agent memory"), "a short field may be a name")
+
+    def test_an_english_sentence_left_in_the_artifact_reopens_the_page(self):
+        self.assertFalse(self.complete(summary=self.SENTENCE))
+
+
 class PartialPageTests(ReuseRunBase):
     """A long page goes to the model in parts. A part that fails must not cost the parts that worked."""
 
