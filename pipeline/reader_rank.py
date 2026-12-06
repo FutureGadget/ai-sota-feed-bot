@@ -220,6 +220,13 @@ def _known_publisher(url: Any, publishers: list[str]) -> bool:
     return bool(host) and any(host == domain or host.endswith("." + domain) for domain in publishers)
 
 
+def needs_vouch(card: dict[str, Any], cfg: dict[str, Any]) -> bool:
+    """True when only ``traction`` can lift the card's vouch factor: its ``source_role`` is in
+    ``score.vouch.roles`` and its ``url`` is not on a known publisher's own site."""
+    vouch = cfg["score"]["vouch"]
+    return str(card.get("source_role") or "") in vouch["roles"] and not _known_publisher(card.get("url"), vouch["publishers"])
+
+
 def vouch_factor(card: dict[str, Any], cfg: dict[str, Any]) -> float:
     """1.0 unless the story came from an open-submission route and nothing outside it vouches for it.
 
@@ -229,11 +236,9 @@ def vouch_factor(card: dict[str, Any], cfg: dict[str, Any]) -> float:
     ``traction`` signal at or above its threshold in ``score.vouch.signals``.
     Without one the factor is ``score.vouch.unvouched``.
     """
+    if not needs_vouch(card, cfg):
+        return 1.0
     vouch = cfg["score"]["vouch"]
-    if str(card.get("source_role") or "") not in vouch["roles"]:
-        return 1.0
-    if _known_publisher(card.get("url"), vouch["publishers"]):
-        return 1.0
     traction = card.get("traction") if isinstance(card.get("traction"), dict) else {}
     for signal, threshold in vouch["signals"].items():
         value = traction.get(signal)

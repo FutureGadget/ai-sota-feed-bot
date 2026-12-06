@@ -163,6 +163,13 @@ class VouchTest(unittest.TestCase):
             reader_rank.validate_config(vouch_cfg(publishers=["scale.com", "scale.com"]))
         reader_rank.validate_config(vouch_cfg(publishers=["microsoft.github.io", "developer.apple.com", "stripe.dev"]))
 
+    def test_only_an_open_route_story_off_a_known_publishers_site_needs_a_vouch(self):
+        # Catches a lookup list that spends requests on stories whose score traction cannot change.
+        self.assertTrue(reader_rank.needs_vouch({"source_role": "community", "url": "https://github.com/me/tool"}, VOUCH))
+        self.assertFalse(reader_rank.needs_vouch({"source_role": "release", "url": "https://github.com/org/repo"}, VOUCH))
+        self.assertFalse(reader_rank.needs_vouch({"source_role": "community", "url": "https://labs.scale.com/x"}, VOUCH))
+        self.assertFalse(reader_rank.needs_vouch({"source_role": "community", "url": "https://github.com/me/tool"}, vouch_cfg(roles=[])))
+
     def test_the_rule_is_off_with_no_roles_or_a_factor_of_one(self):
         for cfg in (vouch_cfg(roles=[]), vouch_cfg(unvouched=1)):
             reader_rank.validate_config(cfg)

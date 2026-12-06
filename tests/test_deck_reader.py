@@ -134,6 +134,87 @@ class VouchTest(unittest.TestCase):
                 self.assertEqual(vouched["reader_score"], curated["reader_score"])
 
 
+def _snapshot(path: Path) -> bytes | None:
+    return path.read_bytes() if path.exists() else None
+
+
+class RefreshTractionTest(unittest.TestCase):
+    """A recap article the Brief never held gets its stars read when the bundle is built."""
+
+    OPEN = "https://github.com/me/tool"
+    CURATED = "https://github.com/org/release"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.pool = Path(tmp.name) / "pool"
+        row = {"reader": labels(job="new", measured=0.9, actionable=0.5), "judge_score": 0.85}
+        write_pool(self.pool, "2026-12-04", {url: {"url": url, **row} for url in (self.OPEN, self.CURATED)})
+        self.store_path = Path(tmp.name) / "traction.json"
+        self.store_path.write_text(json.dumps({"version": 1, "items": {}}))
+        self.requested: list[str] = []
+
+    def articles(self):
+        return [
+            article(self.OPEN, source="hackernews_ai", source_role="community", judge_score=0.85),
+            article(self.CURATED, source="org_releases", source_role="release", judge_score=0.85),
+        ]
+
+    def fake_get(self, stars=None, error=None):
+        def get(url, headers=None):
+            self.requested.append(url)
+            if error:
+                raise error
+            return json.dumps({"stargazers_count": stars}).encode()
+
+        return get
+
+    def rank(self, get, **kwargs):
+        repo_store = _snapshot(deck_reader.traction.STORE_PATH)
+        with patch.object(deck_reader.traction, "_get", side_effect=get):
+            ranked, _, diag = deck_reader.rank_bundle(
+                "daily", self.articles(), START, END, pool_dir=self.pool, cfg=CFG,
+                traction_store=deck_reader.traction.load_store(self.store_path), hn_store=NO_HN, **kwargs,
+            )
+        self.assertEqual(_snapshot(deck_reader.traction.STORE_PATH), repo_store, "the hourly run is the store's only writer")
+        self.assertEqual(json.loads(self.store_path.read_text()), {"version": 1, "items": {}})
+        return {a["url"]: a for a in ranked}, diag
+
+    def test_an_open_route_article_with_no_stored_read_is_looked_up_and_scored_at_full(self):
+        # Catches a recap scoring a 5,000-star repository as unvouched because the Brief never held it.
+        by_url, diag = self.rank(self.fake_get(stars=5000), refresh_traction=True)
+        self.assertEqual(by_url[self.OPEN]["traction"], {"github_stars": 5000})
+        self.assertNotIn("vouch", by_url[self.OPEN]["reader"])
+        self.assertEqual(by_url[self.OPEN]["reader_score"], by_url[self.CURATED]["reader_score"])
+        self.assertEqual((diag["traction"]["read"], diag["traction"]["requests"]), (1, 1))
+
+    def test_a_curated_route_article_is_not_looked_up(self):
+        # Catches spending the unauthenticated GitHub limit on release URLs whose score cannot move.
+        self.rank(self.fake_get(stars=5000), refresh_traction=True)
+        self.assertEqual(self.requested, ["https://api.github.com/repos/me/tool"])
+
+    def test_a_failed_lookup_still_yields_a_labelled_ordered_bundle(self):
+        # Catches a network error discarding the reader join.
+        by_url, diag = self.rank(self.fake_get(error=OSError("rate limited")), refresh_traction=True)
+        self.assertEqual((diag["labelled"], diag["errors"]), (2, []))
+        self.assertEqual(diag["traction"]["failed"], 1)
+        self.assertEqual(by_url[self.OPEN]["reader"]["vouch"], READER_CFG["score"]["vouch"]["unvouched"])
+        self.assertNotIn("traction", by_url[self.OPEN])
+
+    def test_an_error_in_the_refresh_itself_is_recorded_and_the_join_still_runs(self):
+        with patch.object(deck_reader.traction, "refresh", side_effect=RuntimeError("store broken")):
+            by_url, diag = self.rank(self.fake_get(stars=5000), refresh_traction=True)
+        self.assertEqual(diag["traction"], {"error": "RuntimeError: store broken"})
+        self.assertEqual((diag["labelled"], diag["errors"]), (2, []))
+        self.assertEqual(by_url[self.OPEN]["reader"]["vouch"], READER_CFG["score"]["vouch"]["unvouched"])
+
+    def test_off_by_default_nothing_is_fetched(self):
+        # Catches a test or offline caller reaching the network.
+        _, diag = self.rank(self.fake_get(stars=5000))
+        self.assertEqual(self.requested, [])
+        self.assertNotIn("traction", diag)
+
+
 class MustConsiderTest(unittest.TestCase):
     def picks(self, articles, deck="weekly"):
         return deck_reader.must_consider(deck_reader.order(articles), deck, CFG, READER_CFG)
