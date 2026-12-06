@@ -81,8 +81,6 @@ jobs:
         id: recovery
         if: ${{ !inputs.dry_run }}
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: .venv/bin/python scripts/persist_static_i18n.py recover
 
       - name: Run full publish

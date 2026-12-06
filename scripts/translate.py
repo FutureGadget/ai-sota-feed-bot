@@ -18,6 +18,10 @@ Usage:
     # Every non-English language in config/locales.json, one after another:
     python scripts/translate.py --limit 400 --days 2 --max-minutes 30
 
+    # In CI, push the run's checkpoint after every page (the run id comes from
+    # `persist_static_i18n.py prepare`):
+    python scripts/translate.py --limit 400 --checkpoint actions-123-1
+
 Prerequisites:
     - Anthropic credentials in the environment (workload identity in CI)
 
@@ -25,7 +29,9 @@ A page whose artifact records the English each field came from sends only the
 fields whose English changed; the rest are reused (see "Field reuse" below).
 Spend is metered in USD by the ledger shared with the live feed
 (data/i18n/translation_spend.json). Each page is saved as soon as it is
-translated, so a stop at the API limit keeps everything done so far.
+translated, so a stop at the API limit keeps everything done so far. With
+--checkpoint it is also pushed to the run's checkpoint branch, so a runner that
+dies keeps every finished page.
 """
 
 from __future__ import annotations
@@ -389,7 +395,7 @@ class RunReport:
     skipped: int = 0  # paid output unavailable
     fields_reused: int = 0
     fields_sent: int = 0
-    stopped: str = ""  # "api_limit", "time_budget", or "" when every candidate was tried
+    stopped: str = ""  # "api_limit", "time_budget", "receipts", "checkpoint", or "" when every candidate was tried
 
     @property
     def not_tried(self) -> int:
@@ -424,9 +430,14 @@ def translate_candidates(
     include_fresh: bool,
     days: int | None = None,
     max_minutes: float | None = None,
+    checkpoint_run: str | None = None,
     client=None,
 ) -> RunReport:
-    """Translate one language's candidates and write artifact files."""
+    """Translate one language's candidates and write artifact files.
+
+    With ``checkpoint_run`` (a run ``persist_static_i18n.py prepare`` started),
+    the run's checkpoint is pushed after every page that reached the API.
+    """
     report = RunReport()
     if surfaces is None:
         # Recap routines write their own Korean recaps; only an explicit
@@ -484,6 +495,19 @@ def translate_candidates(
     print(f"translate_static_spend locale={locale} usd_spent={ledger.spent:.4f}")
     model = translator.model_for("static")
     deadline = None if max_minutes is None else time.monotonic() + max_minutes * 60
+
+    def saved() -> bool:
+        """Push the checkpoint. False stops the run: nothing more is paid for that could be lost."""
+        if checkpoint_run is None:
+            return True
+        try:
+            persistence.checkpoint(ROOT, checkpoint_run)
+        except persistence.PersistenceError as exc:
+            print(f"  STOP: the checkpoint was not saved: {exc}", file=sys.stderr)
+            report.failed += 1
+            report.stopped = "checkpoint"
+            return False
+        return True
 
     for i, candidate in enumerate(items, 1):
         surface = candidate["surface"]
@@ -548,6 +572,9 @@ def translate_candidates(
                 print(f"  Error: {exc}", file=sys.stderr)
                 print(f"{page_log} result=failed")
                 report.failed += 1
+                # The failed page's calls are in the ledger.
+                if not saved():
+                    break
                 continue
             print(f" done ({time.monotonic() - start:.1f}s)")
             values |= {j: result.fields[str(j)] for j in plan.queued}
@@ -568,6 +595,8 @@ def translate_candidates(
         report.translated += 1
         report.fields_reused += len(plan.reused)
         report.fields_sent += len(plan.queued)
+        if not saved():
+            break
 
     print(f"translate_static_locale_done locale={locale} {report.log_fields()} usd_spent={ledger.spent:.4f}")
     if report.translated > 0:
@@ -580,7 +609,8 @@ def translate_locales(locales_to_run: Sequence[str], **options: Any) -> int:
 
     A language that fails, even with an unexpected error, does not stop the
     next one; the run still exits 1. Reaching the API limit stops the run,
-    since every later language would be refused too.
+    since every later language would be refused too, and so does a checkpoint
+    that cannot be saved.
     """
     total = RunReport()
     code = 0
@@ -593,7 +623,7 @@ def translate_locales(locales_to_run: Sequence[str], **options: Any) -> int:
             continue
         total.add(report)
         code |= report.exit_code
-        if report.stopped == "api_limit":
+        if report.stopped in ("api_limit", "checkpoint"):
             break
     print(f"\ntranslate_static_run_done locales={','.join(locales_to_run)} {total.log_fields()}")
     return code
@@ -635,6 +665,10 @@ def parse_args() -> argparse.Namespace:
         help="Start no new page in a language after this many minutes (default: no limit)",
     )
     parser.add_argument(
+        "--checkpoint", dest="checkpoint_run", metavar="RUN_ID",
+        help="Push this run's checkpoint branch after every page (see scripts/persist_static_i18n.py prepare)",
+    )
+    parser.add_argument(
         "--include-fresh", action="store_true",
         help="Also translate fresh pages, and send every field instead of reusing stored translations",
     )
@@ -656,6 +690,7 @@ def main() -> int:
         include_fresh=args.include_fresh,
         days=args.days,
         max_minutes=args.max_minutes,
+        checkpoint_run=args.checkpoint_run,
     )
 
 

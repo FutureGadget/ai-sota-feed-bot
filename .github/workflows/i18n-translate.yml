@@ -88,12 +88,12 @@ jobs:
           git remote set-url origin \
             https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
 
+      # Publishes every checkpoint branch an earlier run left behind.
       - name: Recover pending paid outputs
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: .venv/bin/python scripts/persist_static_i18n.py recover
 
-      # One checkpoint covers every language of the run. Without a locale input
+      # One checkpoint branch (i18n-checkpoint/<run id>) covers every language
+      # of the run and exists before the first paid call. Without a locale input
       # both scripts read the languages from config/locales.json.
       - name: Refresh main before spending
         id: prepare
@@ -105,13 +105,14 @@ jobs:
             args+=(--locale "$INPUT_LOCALE")
           fi
           .venv/bin/python scripts/persist_static_i18n.py prepare \
-            --checkpoint "$RUNNER_TEMP/static-i18n/checkpoint.json" \
             --run-id "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             "${args[@]}"
 
       # Languages run one after another; one that fails does not stop the next,
-      # and the step still fails when any page failed. The scheduled values are
-      # explained in docs/how-to/translation-budget-and-quota.md.
+      # and the step still fails when any page failed. Every page is pushed to
+      # the checkpoint branch as soon as it is written, so a runner that dies
+      # here loses the page in progress and nothing else. The scheduled values
+      # are explained in docs/how-to/translation-budget-and-quota.md.
       - name: Translate static pages
         env:
           INPUT_LOCALE: ${{ inputs.locale }}
@@ -125,7 +126,7 @@ jobs:
           else
             limit=400 days=2 minutes=30
           fi
-          args=(--limit "$limit")
+          args=(--limit "$limit" --checkpoint "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
           if [ -n "$INPUT_LOCALE" ]; then
             args+=(--locale "$INPUT_LOCALE")
           fi
@@ -140,31 +141,24 @@ jobs:
           fi
           .venv/bin/python scripts/translate.py "${args[@]}"
 
-      # Save outputs and both ledger versions before rendering or publishing.
-      # This also runs after partial failures/cancellation. Recovery is required
-      # before a later run can enter the paid step.
+      # The last push of the checkpoint branch, before rendering or publishing.
+      # It also runs after partial failures and cancellation, and it refuses a
+      # change outside the run's translation files.
       - name: Checkpoint paid outputs
+        id: save
         if: ${{ always() && steps.prepare.outcome == 'success' }}
         run: |
           .venv/bin/python scripts/persist_static_i18n.py checkpoint \
-            --checkpoint "$RUNNER_TEMP/static-i18n/checkpoint.json"
+            --run-id "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
 
-      - name: Save paid translation outputs
-        id: save
-        if: ${{ always() && steps.prepare.outcome == 'success' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: static-i18n-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/static-i18n/checkpoint.json
-          if-no-files-found: error
-          retention-days: 90
-
+      # Deletes the checkpoint branch once main holds the outputs. A branch that
+      # stays is published by the next run's recovery step.
       - name: Publish saved outputs
         id: publish
         if: ${{ always() && steps.save.outcome == 'success' }}
         run: |
           .venv/bin/python scripts/persist_static_i18n.py publish \
-            --checkpoint "$RUNNER_TEMP/static-i18n/checkpoint.json"
+            --run-id "actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
 
       # GITHUB_TOKEN pushes do not trigger deploy-cloudflare.yml; start it so
       # the translated pages and data reach the live site.

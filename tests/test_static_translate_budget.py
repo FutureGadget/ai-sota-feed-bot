@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -18,6 +21,7 @@ import persist_static_i18n as persistence  # noqa: E402
 import translate as static_translate  # noqa: E402
 import translator  # noqa: E402
 from claude_fakes import PREFIX, EchoClient, LimitedClient  # noqa: E402
+from test_static_i18n_persistence import GIT_LOCATION_VARIABLES  # noqa: E402
 
 
 def _candidate(ident: str, text: str, **extra) -> dict:
@@ -159,6 +163,113 @@ class StaticTranslateTests(unittest.TestCase):
         self.assertEqual(client.calls, [])
         self.assertFalse((self.root / candidate["artifact_path"]).exists())
         self.assertFalse((self.root / "data/i18n/translation_spend.json").exists())
+
+
+class RunnerDied(BaseException):
+    """Ends the process the way a lost runner does: no handler, no later step."""
+
+
+class DyingClient(EchoClient):
+    """An EchoClient whose process dies when request number ``at`` is sent."""
+
+    def __init__(self, at: int):
+        super().__init__()
+        self.at = at
+
+    def create(self, **kwargs):
+        if len(self.calls) + 1 == self.at:
+            raise RunnerDied()
+        return super().create(**kwargs)
+
+
+class CheckpointedRunTests(unittest.TestCase):
+    """--checkpoint: a real local Git remote stands in for GitHub."""
+
+    RUN = "actions-123-1"
+
+    def setUp(self):
+        environment = patch.dict(os.environ)
+        environment.start()
+        self.addCleanup(environment.stop)
+        for name in GIT_LOCATION_VARIABLES:
+            os.environ.pop(name, None)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.remote = self.root / "origin.git"
+        self.git(self.root, "init", "--bare", "--initial-branch=main", str(self.remote))
+        self.runner = self.clone("runner")
+        for path in ("data/i18n/translation_spend.json", "web/index.json"):
+            (self.runner / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.runner / path).write_text("{}\n")
+        self.git(self.runner, "add", "data", "web")
+        self.git(self.runner, "commit", "-m", "base")
+        self.git(self.runner, "push", "origin", "HEAD:main")
+        persistence.prepare(self.runner, self.RUN, ["ko"])
+        for stack in (
+            patch.object(static_translate, "ROOT", self.runner),
+            patch.object(static_translate, "_rebuild_playbook_i18n_index"),
+        ):
+            stack.start()
+            self.addCleanup(stack.stop)
+
+    def git(self, root, *args):
+        result = subprocess.run(["git", "-C", str(root), *args], text=True, capture_output=True)
+        if result.returncode:
+            self.fail(result.stderr)
+        return result.stdout
+
+    def clone(self, name):
+        root = self.root / name
+        self.git(self.root, "clone", str(self.remote), str(root))
+        self.git(root, "config", "user.name", "Offline Test")
+        self.git(root, "config", "user.email", "test@example.invalid")
+        return root
+
+    def translate(self, pages, client):
+        with patch.object(static_translate.exporter, "build_export", return_value={"items": pages}):
+            return static_translate.translate_candidates(
+                locale="ko", surfaces=None, target_id=None, limit=10, dry_run=False,
+                include_fresh=False, checkpoint_run=self.RUN, client=client,
+            )
+
+    def on_main(self, path):
+        return json.loads(self.git(self.remote, "show", f"main:{path}"))
+
+    def test_a_runner_that_dies_mid_run_loses_only_the_page_in_progress(self):
+        pages = [_candidate(name, f"Text {name}") for name in "abc"]
+        with self.assertRaises(RunnerDied):
+            self.translate(pages, DyingClient(at=3))
+        shutil.rmtree(self.runner)
+
+        publish = persistence.publish
+        with patch.object(persistence, "publish", side_effect=lambda at, saved: publish(at, saved, render=lambda _: None)):
+            persistence.recover_pending(self.clone("next"))
+
+        self.assertEqual(self.on_main(pages[0]["artifact_path"])["title"], PREFIX + "Text a")
+        self.assertEqual(self.on_main(pages[1]["artifact_path"])["title"], PREFIX + "Text b")
+        self.assertEqual(len(self.on_main("data/i18n/translation_spend.json")["history"]), 2)
+        self.assertIn(self.RUN, self.on_main(persistence.RECEIPTS)["static_runs"])
+        listed = self.git(self.remote, "ls-tree", "-r", "--name-only", "main")
+        self.assertNotIn(pages[2]["artifact_path"], listed)
+
+    def test_a_failed_page_still_checkpoints_what_it_spent(self):
+        page = _candidate("a", "Text a")
+        report = self.translate([page], EchoClient(fail_when=lambda fields: True))
+        self.assertEqual(report.failed, 1)
+        saved = persistence.read_checkpoint(
+            self.runner, self.git(self.remote, "rev-parse", persistence.CHECKPOINT_BRANCHES + self.RUN).strip()
+        )
+        spent = json.loads(saved["files"]["data/i18n/translation_spend.json"]["after"])
+        self.assertEqual(len(spent["history"]), 2)  # the request and its one retry
+
+    def test_a_checkpoint_that_cannot_be_saved_stops_the_run(self):
+        pages = [_candidate(name, f"Text {name}") for name in "abc"]
+        client = EchoClient()
+        with patch.object(persistence, "checkpoint", side_effect=persistence.PersistenceError("push refused")):
+            report = self.translate(pages, client)
+        self.assertEqual(len(client.calls), 1)
+        self.assertEqual((report.stopped, report.exit_code), ("checkpoint", 1))
 
 
 if __name__ == "__main__":

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-import io
 import json
 import os
 import shutil
@@ -11,8 +10,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import urllib.error
-import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -21,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import persist_static_i18n as persistence  # noqa: E402
 
 AT = "2026-10-09T03:08:29+00:00"
+RUN = "actions-123-1"
 ARTIFACT = "data/i18n/ko/storyline/claude-5-5.json"
 FEED_CARDS = "data/i18n/ko/feed/cards.json"
 LEDGER = persistence.LEDGER
@@ -67,9 +65,8 @@ def ledger_plus(usd, key="static/x"):
 
 def bundle(usd=0.25):
     return {
-        "version": 1, "run_id": "actions-123-1", "locale": "ko", "started_at": AT,
+        "version": 3, "run_id": "actions-123-1", "locales": ["ko"], "started_at": AT,
         "base_commit": "0" * 40,
-        "checkpoint_complete": True,
         "files": {
             LEDGER: {"before": encoded(BASE), "after": encoded(ledger_plus(usd))},
             ARTIFACT: {"before": None, "after": encoded({"source_hash": "a" * 64, "title": "클로드"})},
@@ -158,8 +155,7 @@ class LedgerMergeTests(unittest.TestCase):
 
     def test_one_checkpoint_carries_every_language_of_the_run(self):
         saved = bundle()
-        del saved["locale"]
-        saved.update(version=2, locales=["ko", "ru", "zh-tw"])
+        saved["locales"] = ["ko", "ru", "zh-tw"]
         ru = "data/i18n/ru/topic/agent-memory.json"
         saved["files"][ru] = {"before": None, "after": encoded({"title": "Память агента"})}
         self.assertTrue(persistence.apply_bundle(self.root, saved))
@@ -187,24 +183,16 @@ class LedgerMergeTests(unittest.TestCase):
         self.assertEqual(self.read(LEDGER)["usd"], 4.1875)
 
     def test_lost_output_receipt_blocks_only_the_billed_source_version(self):
-        saved = bundle()
-        del saved["files"][ARTIFACT]
-        saved["lost_outputs"] = {ARTIFACT: "a" * 64}
-        persistence.apply_bundle(self.root, saved)
+        write(self.root, RECEIPTS, {"static_runs": {"actions-123-1": {"lost_outputs": {ARTIFACT: "a" * 64}}}})
         self.assertEqual(persistence.lost_output_run(self.root, ARTIFACT, "a" * 64), "actions-123-1")
         self.assertIsNone(persistence.lost_output_run(self.root, ARTIFACT, "b" * 64))
 
     def test_lost_payload_receipt_survives_metadata_only_source_changes(self):
-        saved = bundle()
-        del saved["files"][ARTIFACT]
-        saved["lost_outputs"] = {ARTIFACT: "a" * 64}
-        saved["lost_payloads"] = {ARTIFACT: "c" * 64}
-        persistence.apply_bundle(self.root, saved)
+        write(self.root, RECEIPTS, {"static_runs": {"actions-123-1": {
+            "lost_outputs": {ARTIFACT: "a" * 64}, "lost_payloads": {ARTIFACT: "c" * 64},
+        }}})
         self.assertEqual(persistence.lost_output_run(self.root, ARTIFACT, "b" * 64, "c" * 64), "actions-123-1")
         self.assertIsNone(persistence.lost_output_run(self.root, ARTIFACT, "b" * 64, "d" * 64))
-        saved["lost_payloads"] = {"../secret.json": "c" * 64}
-        with self.assertRaisesRegex(persistence.PersistenceError, "unexpected lost output path"):
-            persistence.validate_bundle(saved)
 
     def test_partial_manual_reconciliation_is_reported_not_charged_twice(self):
         saved = bundle()
@@ -213,36 +201,12 @@ class LedgerMergeTests(unittest.TestCase):
             persistence.apply_bundle(self.root, saved)
         self.assertEqual(self.read(LEDGER), ledger_plus(0.25))
 
-    def test_incomplete_checkpoint_cannot_publish_or_acknowledge_usage(self):
+    def test_a_checkpoint_of_another_version_is_refused(self):
         saved = bundle()
-        saved["checkpoint_complete"] = False
-        with self.assertRaisesRegex(persistence.PersistenceError, "incomplete"):
+        saved["version"] = 2
+        with self.assertRaisesRegex(persistence.PersistenceError, "unsupported"):
             persistence.apply_bundle(self.root, saved)
         self.assertFalse((self.root / RECEIPTS).exists())
-
-
-class GitHubReadTests(unittest.TestCase):
-    def test_artifact_redirect_does_not_forward_github_token(self):
-        redirect = urllib.error.HTTPError(
-            "https://api.github.com/", 302, "Found",
-            {"Location": "https://storage.example.invalid/checkpoint.zip"}, io.BytesIO(b""),
-        )
-        with (
-            patch.dict(os.environ, {"GH_TOKEN": "offline-test-token"}, clear=True),
-            patch.object(persistence.urllib.request, "build_opener") as opener,
-            patch.object(persistence.urllib.request, "urlopen", return_value=io.BytesIO(b"zip")) as download,
-        ):
-            opener.return_value.open.side_effect = redirect
-            self.assertEqual(persistence._github("owner/repo", "actions/artifacts/1/zip", binary=True), b"zip")
-            request = opener.return_value.open.call_args.args[0]
-            self.assertEqual(request.get_header("Authorization"), "Bearer offline-test-token")
-            download.assert_called_once_with("https://storage.example.invalid/checkpoint.zip", timeout=30)
-
-    def test_repository_path_is_validated_before_a_network_read(self):
-        with patch.dict(os.environ, {"GH_TOKEN": "offline"}), patch.object(persistence.urllib.request, "build_opener") as opener:
-            with self.assertRaises(persistence.PersistenceError):
-                persistence._github("../../outside", "actions/runs")
-            opener.assert_not_called()
 
 
 class FeedRecoveryGateTests(unittest.TestCase):
@@ -317,13 +281,29 @@ class GitPublicationTests(unittest.TestCase):
         self.git(self.feed, "push", "origin", "main")
         self.git(self.root, "clone", str(self.remote), str(self.static))
         self.identity(self.static)
-        self.saved_path = self.root / "checkpoint.json"
-        persistence.prepare(self.static, self.saved_path, "actions-123-1", ["ko"])
+        persistence.prepare(self.static, RUN, ["ko"])
         for path, change in bundle()["files"].items():
             target = self.static / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(change["after"], encoding="utf-8")
-        self.saved = persistence.checkpoint(self.static, self.saved_path)
+        self.saved = persistence.read_checkpoint(self.static, persistence.checkpoint(self.static, RUN))
+
+    def clone(self, name):
+        """A new checkout of the remote: another runner."""
+        root = self.root / name
+        self.git(self.root, "clone", str(self.remote), str(root))
+        self.identity(root)
+        return root
+
+    def checkpoints(self):
+        """The run ids with a checkpoint branch on the remote."""
+        refs = self.git(self.remote, "for-each-ref", "--format=%(refname)", persistence.CHECKPOINT_BRANCHES).stdout
+        return [ref.removeprefix(persistence.CHECKPOINT_BRANCHES) for ref in refs.split()]
+
+    def recover(self, root):
+        publish = persistence.publish
+        with patch.object(persistence, "publish", side_effect=lambda at, saved: publish(at, saved, render=self.render)):
+            persistence.recover_pending(root)
 
     def git(self, root, *args, check=True):
         result = subprocess.run(["git", "-C", str(root), *args], text=True, capture_output=True)
@@ -368,21 +348,20 @@ class GitPublicationTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("CONFLICT (content): Merge conflict in data/i18n/translation_spend.json", result.stdout)
         self.assertNotEqual(self.git(self.remote, "show", f"main:{ARTIFACT}", check=False).returncode, 0)
-        self.assertTrue(self.saved_path.exists())
+        self.assertEqual(self.checkpoints(), [RUN])
 
     def test_new_publisher_preserves_feed_and_output_and_charges_once(self):
         self.advance_feed()
-        with patch.object(persistence.urllib.request, "urlopen", side_effect=AssertionError("no network")):
-            persistence.publish(self.static, self.saved, render=self.render)
-            persistence.publish(self.static, self.saved, render=lambda _: self.fail("replay rendered twice"))
+        persistence.publish(self.static, self.saved, render=self.render)
+        persistence.publish(self.static, self.saved, render=lambda _: self.fail("replay rendered twice"))
         self.assertEqual(self.latest(LEDGER)["usd"], 4.375)  # base + feed 0.125 + static 0.25
         self.assertEqual([h["surface"] for h in self.latest(LEDGER)["history"]], ["feed", "feed", "static"])
         self.assertEqual(self.latest(FEED_CARDS), {"run": "feed-0.0"})
         self.assertIn("actions-123-1", self.latest(RECEIPTS)["static_runs"])
         self.assertEqual(self.latest("web/rendered.json")["feed"], "fresh-feed")
         self.assertEqual(self.latest(ARTIFACT)["title"], "클로드")
-        self.assertEqual(json.loads(self.saved_path.read_text()), self.saved)
         self.assertTrue((self.static / ARTIFACT).exists())
+        self.assertEqual(self.checkpoints(), [])
 
     def test_push_race_rebuilds_on_fresh_main_without_new_translation(self):
         self.advance_feed()
@@ -403,112 +382,85 @@ class GitPublicationTests(unittest.TestCase):
         self.advance_feed()
         with self.assertRaises(RuntimeError):
             persistence.publish(self.static, self.saved, render=lambda _: (_ for _ in ()).throw(RuntimeError("render failed")))
-        self.assertEqual(json.loads(self.saved_path.read_text()), self.saved)
+        self.assertEqual(self.checkpoints(), [RUN])
         self.assertEqual(self.latest(LEDGER)["usd"], 4.125)
         persistence.publish(self.static, self.saved, render=self.render)
         self.assertEqual(self.latest(LEDGER)["usd"], 4.375)
 
     def test_prepare_refuses_dirty_checkout_instead_of_discarding_outputs(self):
         with self.assertRaisesRegex(persistence.PersistenceError, "dirty checkout"):
-            persistence.prepare(self.static, self.root / "other.json", "actions-456-1", ["ko"])
+            persistence.prepare(self.static, "actions-456-1", ["ko"])
         self.assertTrue((self.static / ARTIFACT).exists())
 
     def test_prepare_refreshes_a_stale_trigger_sha_before_spending(self):
         self.advance_feed()
-        fresh = self.root / "fresh"
-        self.git(self.root, "clone", str(self.remote), str(fresh))
+        fresh = self.clone("fresh")
         self.git(fresh, "checkout", "--detach", self.saved["base_commit"])
-        persistence.prepare(fresh, self.root / "fresh.json", "actions-456-1", ["ko"])
+        persistence.prepare(fresh, "actions-456-1", ["ko"])
         self.assertEqual(json.loads((fresh / LEDGER).read_text())["usd"], 4.125)
 
+    def test_prepare_refuses_to_replace_another_runs_checkpoint(self):
+        with self.assertRaisesRegex(persistence.PersistenceError, "already has a checkpoint"):
+            persistence.prepare(self.clone("again"), RUN, ["ko"])
+        self.assertEqual(self.git(self.remote, "rev-parse", persistence.CHECKPOINT_BRANCHES + RUN).stdout.strip(),
+                         self.git(self.static, "rev-parse", persistence.CHECKPOINT_BRANCHES + RUN).stdout.strip())
+
     def test_a_run_over_several_languages_checkpoints_each_and_only_those(self):
-        fresh = self.root / "languages"
-        self.git(self.root, "clone", str(self.remote), str(fresh))
-        saved_path = self.root / "languages.json"
-        persistence.prepare(fresh, saved_path, "actions-789-1", ["ko", "ru"])
+        fresh = self.clone("languages")
+        persistence.prepare(fresh, "actions-789-1", ["ko", "ru"])
         for path in ("data/i18n/ko/topic/a.json", "data/i18n/ru/topic/a.json"):
             write(fresh, path, {"title": path})
-        saved = persistence.checkpoint(fresh, saved_path)
+        saved = persistence.read_checkpoint(fresh, persistence.checkpoint(fresh, "actions-789-1"))
         self.assertEqual(sorted(saved["files"]), ["data/i18n/ko/topic/a.json", "data/i18n/ru/topic/a.json"])
         self.assertEqual(saved["locales"], ["ko", "ru"])
 
         write(fresh, "data/i18n/zh-tw/topic/a.json", {"title": "outside the run"})
         with self.assertRaisesRegex(persistence.PersistenceError, "unexpected static translation change"):
-            persistence.checkpoint(fresh, saved_path)
+            persistence.checkpoint(fresh, "actions-789-1")
 
-    def test_recovery_restores_checkpoint_before_another_paid_run(self):
+    def test_a_run_that_dies_after_a_page_is_published_by_the_next_run(self):
+        # The runner is gone: no final checkpoint step, no publish step.
+        shutil.rmtree(self.static)
         self.advance_feed()
-        archive = io.BytesIO()
-        with zipfile.ZipFile(archive, "w") as zipped:
-            zipped.writestr("checkpoint.json", encoded(self.saved))
+        self.recover(self.clone("next"))
+        self.assertEqual(self.latest(ARTIFACT)["title"], "클로드")
+        self.assertEqual(self.latest(LEDGER)["usd"], 4.375)  # base + feed 0.125 + static 0.25
+        self.assertIn(RUN, self.latest(RECEIPTS)["static_runs"])
+        self.assertEqual(self.checkpoints(), [])
 
-        def github(_, suffix, **kwargs):
-            if "workflows/" in suffix:
-                if "page=2" in suffix:
-                    return {"workflow_runs": []}
-                return {"workflow_runs": [{"id": 123, "run_attempt": 1}]}
-            if "runs/123/artifacts" in suffix:
-                return {"artifacts": [{"name": "static-i18n-123-1", "id": 4, "expired": False}]}
-            if "artifacts/4/zip" in suffix:
-                return archive.getvalue()
-            self.fail(suffix)
+    def test_a_run_that_dies_before_its_first_page_does_not_block_the_next_run(self):
+        persistence.publish(self.static, self.saved, render=self.render)
+        dead = self.clone("dead")
+        persistence.prepare(dead, "actions-124-1", ["ko"])
+        shutil.rmtree(dead)
+        self.assertEqual(self.checkpoints(), ["actions-124-1"])
+        main = self.git(self.remote, "rev-parse", "main").stdout
 
-        original_publish = persistence.publish
-        with patch.object(persistence, "_github", side_effect=github), patch.object(
-            persistence, "publish", side_effect=lambda root, saved: original_publish(root, saved, render=self.render)
-        ):
-            persistence.recover_pending(self.static, "owner/repo", "456")
-        self.assertEqual(self.latest(LEDGER)["usd"], 4.375)
+        self.recover(self.clone("next"))
 
-    def test_missing_checkpoint_after_paid_step_blocks_further_charges(self):
-        def github(_, suffix, **kwargs):
-            if "workflows/" in suffix:
-                return {"workflow_runs": [{"id": 123, "run_attempt": 1}]}
-            if "/artifacts" in suffix:
-                return {"artifacts": []}
-            return {"jobs": [{"steps": [
-                {"name": "Translate static pages", "conclusion": "success"},
-                {"name": persistence.CHECKPOINT_STEP, "conclusion": "failure"},
-            ]}]}
+        self.assertEqual(self.git(self.remote, "rev-parse", "main").stdout, main)
+        self.assertEqual(self.checkpoints(), [])
 
-        with patch.object(persistence, "_github", side_effect=github):
-            with self.assertRaisesRegex(persistence.PersistenceError, "no recovery checkpoint"):
-                persistence.recover_pending(self.static, "owner/repo", "456")
+    def test_recovery_replays_oldest_first(self):
+        # The later run's branch sorts first by name.
+        persistence.prepare(self.clone("later"), "actions-100-1", ["ko"])
+        with patch.object(persistence, "publish") as replay:
+            persistence.recover_pending(self.clone("next"))
+        self.assertEqual([call.args[1]["run_id"] for call in replay.call_args_list], [RUN, "actions-100-1"])
 
-    def test_expired_unpublished_checkpoint_blocks_further_charges(self):
-        def github(_, suffix, **kwargs):
-            if "workflows/" in suffix:
-                return {"workflow_runs": [{"id": 123, "run_attempt": 1}]}
-            return {"artifacts": [{"name": "static-i18n-123-1", "id": 4, "expired": True}]}
+    def test_a_checkpoint_that_cannot_be_published_stops_recovery_before_any_publish(self):
+        other = self.clone("other")
+        persistence.prepare(other, "actions-789-1", ["ko"])
+        write(other, "data/i18n/ko/feed/cards.json", {"run": "not a static page"})
+        with self.assertRaises(persistence.PersistenceError):
+            persistence.checkpoint(other, "actions-789-1")
+        main = self.git(self.remote, "rev-parse", "main").stdout
 
-        with patch.object(persistence, "_github", side_effect=github):
-            with self.assertRaisesRegex(persistence.PersistenceError, "expired"):
-                persistence.recover_pending(self.static, "owner/repo", "456")
+        with self.assertRaisesRegex(persistence.PersistenceError, "unexpected checkpoint path"):
+            self.recover(self.clone("next"))
 
-    def test_recovery_replays_oldest_first_until_an_acknowledged_run(self):
-        write(self.feed, RECEIPTS, {"static_runs": {"actions-100-1": {"sha256": "known"}}})
-        self.commit(self.feed, "acknowledged frontier")
-        self.git(self.feed, "push", "origin", "main")
-        archives = {}
-        for ident in (123, 125):
-            saved = copy.deepcopy(self.saved)
-            saved["run_id"] = f"actions-{ident}-1"
-            archive = io.BytesIO()
-            with zipfile.ZipFile(archive, "w") as zipped:
-                zipped.writestr("checkpoint.json", encoded(saved))
-            archives[ident] = archive.getvalue()
-
-        def github(_, suffix, **kwargs):
-            if "workflows/" in suffix:
-                return {"workflow_runs": [{"id": ident, "run_attempt": 1} for ident in (125, 123, 100)]}
-            if "/zip" in suffix:
-                return archives[int(suffix.split("/")[2])]
-            ident = int(suffix.split("/")[2])
-            return {"artifacts": [{"name": f"static-i18n-{ident}-1", "id": ident, "expired": False}]}
-
-        with patch.object(persistence, "_github", side_effect=github), patch.object(persistence, "publish") as replay:
-            persistence.recover_pending(self.static, "owner/repo", "456")
-        self.assertEqual([call.args[1]["run_id"] for call in replay.call_args_list], ["actions-123-1", "actions-125-1"])
+        self.assertEqual(self.git(self.remote, "rev-parse", "main").stdout, main)
+        self.assertEqual(sorted(self.checkpoints()), [RUN, "actions-789-1"])
 
 
 if __name__ == "__main__":
