@@ -934,6 +934,16 @@ published to R2. The build reads
   JS-rendering crawler produces one pageview per fresh `distinct_id`).
   `reader_definition` states the rule that produced the file. See
   `docs/status/north-star-metric.md`.
+- `data/metrics/home_sections.json` - `{generated_at, reader_definition,
+  sections, weeks: [...]}`, one row per completed ISO week that had a home
+  section event: `week_start`, `non_reader_events` (section events from ids
+  under the north-star pageview floor, left out of every count) and
+  `sections.<id>` with `view_readers`, `click_readers`, `clicks`, `collapses`
+  (`collapsed: true` only) and `index_clicks` for each of `storylines`,
+  `radar`, `weekly`, `playbook`, `map`, `foundations`, `community`. Written
+  by `pipeline/home_section_metrics.py sync`, which replaces the last 4
+  completed weeks and keeps older rows. See
+  `docs/status/home-section-metrics.md`.
 
 ## Ops
 - `data/health/source_health.json` — per-source reliability scores

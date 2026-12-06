@@ -48,7 +48,7 @@ snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 |---|---|---|
 | `feed-full-publish.yml` | cron-job.org external ticker (every hour) | `run_full.sh` — the production pipeline |
 | `feed-ops-summary.yml` | daily 12:30 UTC | `skills/ops-daily-summary/` health snapshot, including the latest Brief ledger admission/rejection block |
-| `feedback-sync.yml` | daily 12:45 UTC | PostHog → `feedback.py sync-posthog`, `auto_tune.py sync-ctr` + `apply`, `north_star_metric.py sync` + `summary` (the one metric — see below) |
+| `feedback-sync.yml` | daily 12:45 UTC | PostHog → `feedback.py sync-posthog`, `auto_tune.py sync-ctr` + `apply`, `north_star_metric.py sync` + `summary` (the one metric - see below), `home_section_metrics.py sync` + `summary` (home section reach) |
 | `email-digest.yml` | cron-job.org, one job per send time: the original daily 23:00 UTC + weekly Fri 23:00 UTC (→ 08:00 KST; Korean and English readers on that time, incl. everyone from before the choice), and the English US-morning daily 11:30 UTC + weekly Sat 12:00 UTC (`inputs.slot=us`), **paused** until a fourth Resend segment exists for `EMAIL_SEGMENT_ID_EN_US` (the free plan caps segments at 3) | `publish/publish_email.py` — finishable daily brief to the subscriber list, rendered from the **curated `/daily` recap** (`data/daily/latest.json`), NOT the raw feed (secrets-gated; the newsletter provider owns the list). Runs on its OWN schedule after the recap agent routines, NOT the two-hour feed pipeline. Weekly recap is exec-plan v2.2 Phase 4. Daily runs then send storyline follow alerts (`publish/publish_follows.py`, non-blocking step). Before the send, `publish/recap_guard.py` makes sure the due recap is on `main`: it merges the routine's recap pull request, waits for the deploy that holds the recap, and after 75 minutes without the recap emails the owner and fails the run (the sender still mails a recap that was never sent) |
 | `models-refresh.yml` | GitHub `schedule:` every 6h (02/08/14/20 UTC) | `pipeline/collect_models.py collect` - joins LMArena (keyless) + Artificial Analysis (secrets-gated, no-ops without `AA_API_KEY`; paginated v2 Free endpoint) into `data/models/latest.json` for the Model Release Radar (`/models`). Exits 1 on a permanent AA error (401/403/404/410) or when the artifact is >48h old |
 | `model-prices-refresh.yml` | GitHub schedule every 15 minutes | `pipeline/model_pricing.py` - OpenRouter catalog and provider offers into `data/models/pricing.json`; static rendering joins benchmark and pricing snapshots for `/models` and `/models/compare` |
@@ -138,6 +138,15 @@ week** (`MIN_PAGEVIEWS_PER_WEEK`); single-page hits are recorded separately as
 `scroll_depth`/`$web_vitals` filter: a JS-rendering crawler produces those
 too, and counting them as readers inflated `total_readers` 15x in October 2026
 (see the 2026-10-31 ADR).
+
+**Home section reach:** `pipeline/home_section_metrics.py sync` counts the
+home page section events (`home_section_view`, `home_section_click`,
+`home_section_collapse`, `home_index_click`) per week and section into
+`data/metrics/home_sections.json`, with the same reader (2 pageviews in the
+week) and the same PostHog read. Three full weeks after `release_date`
+(`config/home_section_metrics.yaml`), the ops summary lists sections readers
+saw and never clicked; the owner decides whether they leave the home page.
+See `docs/status/home-section-metrics.md`.
 
 ## Repository Structure Index
 - `collectors/collect.py` — single ingestion job (RSS/sitemap/arXiv/GitHub
@@ -364,6 +373,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   - `feedback.py`, `auto_tune.py` — reader feedback loop + source weight tuning
   - `north_star_metric.py` — weekly returning readers rollup (the one metric;
     PostHog `page_view` → `data/metrics/weekly_returning_readers.json`)
+  - `home_section_metrics.py` - home section reach per week and section
+    (views, clicking readers, clicks, collapses, index clicks) →
+    `data/metrics/home_sections.json`, plus `review_sections`, the
+    seen-never-clicked review after `release_date`
   - `push_notify.py` - Web Push sender, run after each deploy by
     `push-notify.yml`: detects front-page, Watchlist, followed-storyline and
     recap events from the deployed checkout (the home feed through the real
@@ -600,6 +613,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     and opinion gates, the release tier utilities, and the flood-guard quotas
     (daily; per role and per source per six hours, both skipping `changed`
     and `proven` stories)
+  - `home_section_metrics.yaml` - `release_date` of the home section
+    modules (null until they ship) and `review_after_weeks`, read by
+    `pipeline/home_section_metrics.py` and `ops_daily_summary.py`
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -706,7 +722,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
 - `data/` — generated runtime artifacts (committed by bots; see Data Artifacts)
 - `docs/` — living documentation:
   - `docs/status/` — operational snapshots (`current-system-state.md`,
-    `git-hygiene.md`, `tuning-governance.md`, `north-star-metric.md`)
+    `git-hygiene.md`, `tuning-governance.md`, `north-star-metric.md`,
+    `home-section-metrics.md`)
   - `docs/how-to/` — playbooks (source/filter debugging, PostHog setup)
   - `docs/deploy/` — Cloudflare deployment notes (see also
     `MIGRATION-CLOUDFLARE.md` at the repo root)
@@ -867,7 +884,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
 - `data/feedback/` — `events.jsonl`, `ctr_clicks.json`, `source_adjustments.json`
 - `data/metrics/` — `weekly_returning_readers.json`: durable weekly history for
   the north-star metric (`pipeline/north_star_metric.py`). Schema/rationale:
-  `docs/status/north-star-metric.md`
+  `docs/status/north-star-metric.md`. `home_sections.json`: weekly home
+  section reach (`pipeline/home_section_metrics.py`,
+  `docs/status/home-section-metrics.md`)
 - `data/health/` — `source_health.json`, `circuit_breaker.json`,
   `alerts_state.json`, `ingest_runs.jsonl`
 - `data/email/state.json` — email-digest send cursor (high-water marks for
