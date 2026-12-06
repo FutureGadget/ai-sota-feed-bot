@@ -1,0 +1,182 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/llm-judge-reliability",
+  "source_hash": "bcaef44fa399525103acc47b8b831c81bcff33fd71c321b45a55b351a749a19c",
+  "translated_at": "2026-12-06T08:29:19.412813+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "llm-judge-reliability",
+  "title": "Можно ли доверять оценке LLM-as-judge?",
+  "question": "Can you trust an LLM-as-judge score?",
+  "summary": "LLM-судья — это измерительный инструмент со своими смещениями, а не эталон истины. Проверять его нужно так же, как агента, которого он оценивает, а для траекторий агента с проверяемыми свидетельствами стоит рассмотреть детерминированный оценщик.",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-11-20",
+  "latest_evidence_added": "2026-11-20",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если вы оцениваете трейсы агента с помощью LLM-судьи, оценка — это не факт об агенте. Это агент, пропущенный через вторую модель со своими типичными сбоями. Прежде чем встраивать судью в CI-гейтинг или дашборд, выясните, не отдаёт ли он предпочтение определённой позиции, длине, языку или направлению числовой шкалы в рубрике, и сохраняется ли согласие, когда он видит сжатое или делегированное представление того же запуска.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Точность LLM-as-judge на отложенной выборке необходима, но недостаточна. У судей есть систематические смещения по позиции, длине, языку и направлению числового якоря, которые сырая точность скрывает. Судья, прошедший бенчмарк, всё равно может пропустить сбой, ради выявления которого и существует оценка.</p>\n<p>Глубже лежат ещё два пробела. Судья оценивает правдоподобие ответа, а не то, заслужила ли его траектория. Кроме того, его вердикт зависит от того, какое представление траектории он читает: в Verification Transport измерили около 31% ошибочных суждений, когда выполнение пересекало границы делегирования и композиции инструментов. Относитесь к судье как к тестируемому компоненту, давайте ему данные о происхождении (provenance), а там, где свидетельства проверяемы, используйте детерминированный оценщик, который тоже нужно аудировать.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Судья — это классификатор с промптом вместо цикла обучения, а классификаторы ошибаются так, что одно агрегированное значение точности этого не показывает. Дизайны судей образуют спектр:</p>\n<ul><li><strong>Промптируемая передовая LLM:</strong> гибкая, дорогая, с неочевидными смещениями.</li><li><strong>Небольшой дообученный классификатор</strong> (энкодер или дистиллированная LLM), обученный на продакшен-разметке: дешёвый, быстрый, более узкий, и качество его не выше качества разметки.</li><li><strong>Детерминированная проверка</strong> записанной траектории: точна там, где свидетельства проверяемы, и слепа ко всему, что не предусмотрено её правилом.</li></ul>\n<p>Всем трём нужно то же, что и агенту: отложенная тестовая выборка, собранная из реальных сбоев, а не из случаев, на которых настраивали оценщик.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>LLM-судья выдаёт вердикт на основе ответа, рубрики и часто второго ответа для сравнения. Поскольку вердикт — это выход модели, он наследует артефакты уровня модели:</p>\n<ul><li><strong>Смещение по позиции:</strong> предпочтение кандидата, показанного первым. Согласованность порядка у BabelJudge упала до 0,480 на суахили, почти до случайного уровня.</li><li><strong>Смещение в пользу многословия:</strong> предпочтение более длинного текста как признака основательности.</li><li><strong>Деградация при сдвиге распределения:</strong> потеря калибровки за пределами языка или домена, на которые судья настроен.</li><li><strong>Смещение по направлению якоря:</strong> оценка по числовым привычкам («5 — это хорошо»), а не по словам рубрики, из-за чего инверсия шкалы меняет вердикты.</li></ul>\n<p>Траектории агента добавляют проблему представления. В продакшене одно выполнение попадает к судье как сырые вызовы инструментов, составной макро-инструмент, сводка субагента или сжатая история. Каждое представление скрывает разные свидетельства, поэтому один и тот же запуск может получить разные вердикты. Прямая верификация склонна переключаться на неверный вердикт; протоколы, опирающиеся на свидетельства, склонны воздерживаться от решения, что выглядит как меньшее число ошибок, но надёжнее не делает. Восстановление provenance позволило исправить большинство сбоев.</p>\n<p>Детерминированная оценка траектории убирает судью там, где свидетельства проверяемы. GroundEval оценивает записанную траекторию по эталону, который известен системе: проверил ли агент, прежде чем утверждать отсутствие (<strong>Silence</strong>), рассуждал ли только на основе свидетельств, доступных в тот момент (<strong>Perspective</strong>), и использовал ли реальный причинный механизм (<strong>Counterfactual</strong>). Так выявляется беглый, но необоснованный ответ, который судья по финальному тексту не заметит.</p>\n<p>У детерминированных проверок есть своё слепое пятно: правило, читающее не то поле, пропускает реальные исходы. Проверка атак в AgentDojo пропустила 11,9% запусков, в которых агент выполнил действие атакующего.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<p>Прежде чем доверять вердиктам судьи, проведите такие проверки:</p>\n<ul><li><strong>Тест со сменой порядка.</strong> Запускайте каждое попарное сравнение в обоих порядках и учитывайте только совпадающие вердикты.</li><li><strong>Проверка разворотом шкалы.</strong> Переоцените выборку с инвертированными якорями; если вердикты меняются сильнее собственного шума повторных прогонов судьи, в продакшене усредняйте оба направления.</li><li><strong>Проверки многословия и срезов.</strong> Отслеживайте связь длины с вердиктом; сообщайте надёжность по языкам или доменам, а не общей цифрой.</li><li><strong>Отложенная выборка из реальных сбоев.</strong> Берите сбои из продакшена, которые видела ваша команда, а не случаи, которые судья очевидно решает верно.</li><li><strong>Стабильность и согласие с людьми.</strong> Несколько раз переоценивайте одинаковые входы; сравнивайте с человеческой разметкой метрикой с поправкой на случайное согласие.</li><li><strong>Судите продакшен-представление с provenance.</strong> Оценивайте то представление траектории, которое верификатор увидит после делегирования или сжатия, и прикладывайте сырой лог вызовов инструментов, из которого оно получено.</li><li><strong>Перепроверяйте любого более дешёвого судью.</strong> Тестируйте энкодеры, дистиллированные модели или модели принятия решений на той же выборке; настраивайте пороги, измеряйте калибровку и перезапускайте при каждой смене модели, промпта или рубрики.</li><li><strong>Предпочитайте детерминированные оценщики, затем аудируйте их.</strong> Там, где свидетельства проверяемы, оценивайте траекторию по эталону и периодически сверяйте вердикты проверяющего с реально совершёнными действиями.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>Культ агрегированной точности:</strong> общая цифра скрывает провал в одном срезе.</li><li><strong>Слепота к порядку и якорям:</strong> никто не проверяет, меняется ли вердикт при перестановке позиций или инверсии шкалы.</li><li><strong>Валидация только на бенчмарке:</strong> судья никогда не видит продакшен-сбой, ради которого существует оценка.</li><li><strong>Судьи по принципу «настроил и забыл»:</strong> нет повторной валидации после смены агента, промпта или модели-судьи.</li><li><strong>Слепота к абстракции:</strong> валидация на сырых трейсах, а оценка сжатых или делегированных сводок.</li><li><strong>Воздержание, принятое за точность:</strong> протокол, который отказывается выносить решение, выглядит надёжным, но ничего не оценивает.</li><li><strong>Оценка ответа, а не пути:</strong> доверие к беглому ответу без проверки свидетельств в траектории.</li><li><strong>Слепое доверие проверяющему:</strong> вердикт автоматического бенчмарка принимают за доказательство, не сверяя его с действиями.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>См. <a href=\"/topic/agent-evaluation\">оценку агентов</a> — об оценке траекторий агентов, <a href=\"/topic/llm-as-judge\">LLM-as-judge</a> — о паттерне оценки моделью, который разбирает эта страница, и <a href=\"/foundations/benchmark-production-reliability-gap\">предсказывает ли высокий результат на бенчмарке надёжность в продакшене?</a> — о том, предсказывает ли сам бенчмарк поведение в реальных условиях.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "scale-reversal-judge-bias-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges",
+      "note": "Inverts a rubric's score anchors (1 = best instead of 5 = best) without changing the criteria and checks whether judges give consistent scores. Across five meta-evaluation benchmarks and seven open and proprietary judges, violations are widespread, and raw reversal agreement is misleading until normalized against each judge's own run-to-run noise. Averaging scores over both anchor directions reduces the dependence without hurting agreement with human ratings.",
+      "added": "2026-11-20",
+      "url": "http://arxiv.org/abs/2611.25588v1",
+      "sid": "d59766235f01efbf"
+    },
+    {
+      "id": "verification-transport-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Verifier Judgments Survive Abstraction? Measuring Verification Transport for LLM Agent Evaluation",
+      "note": "Shows the same frozen agent execution, viewed through composed tools, delegation, or a compacted history, changes verifier verdicts. Across four benchmarks, seven verifier backbones, four protocols, and three boundaries, judgment failure reaches about 31% under macro abstraction plus delegation. Direct verification flips to wrong verdicts; evidence-grounded protocols abstain instead. Restoring execution provenance recovers 85.5% of failures.",
+      "added": "2026-11-20",
+      "url": "http://arxiv.org/abs/2611.18471v1",
+      "sid": "a44ee00fea440f11"
+    },
+    {
+      "id": "agentdojo-verdict-audit-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Did the Attack Really Work? Auditing, Re-running, and Sealing AI-Agent Security Findings with .sova",
+      "note": "Audits AgentDojo's automated attack-success checks against the tool calls agents actually made. Agreement is 97.7% on 19,381 runs, but the checker scored 433 runs as no attack where the agent paid the attacker or took the decisive action: 11.9% of real attacks. A reply-text check also counted warnings as attacks. Preprint, not peer reviewed; the author's company builds the audit tool.",
+      "added": "2026-11-20",
+      "url": "https://zenodo.org/records/24321025",
+      "sid": "cd759e6684ea23fc"
+    },
+    {
+      "id": "google-cloud-audit-llm-evaluators-2026",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Who judges the judge? Three helpful ways to audit your LLM evaluators",
+      "note": "Google Cloud's audit recipe: measure score variance across repeated passes on identical inputs, compare against human experts with chance-corrected metrics, and use at least two judge models on decomposed criteria, flagging divergence. Cites prior work that swapping option order can flip a verdict over 75% of the time. Gives no thresholds or pass counts.",
+      "added": "2026-10-21",
+      "url": "https://cloud.google.com/blog/topics/consulting/three-ways-to-audit-your-llm-evaluators",
+      "sid": "4e6e796fa0c5bfc0"
+    },
+    {
+      "id": "hamel-decision-model-evals-2026",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "How To Use Decision Models for Evals",
+      "note": "Tests six small decision models on 98 apartment-leasing agent traces (61 failures) with five-fold cross-validation. Tuning the default 0.50 threshold recovers performance; the cheapest model scored F1 0.79 at 0.82 cents per 100 runs versus 0.87 at 3.72 cents. Calibration must be measured: one group predicted 8% failure but 60% failed. Small, single dataset.",
+      "added": "2026-10-21",
+      "url": "https://hamel.dev/blog/posts/decision-model-evals",
+      "sid": "58b479d20c57cce8"
+    },
+    {
+      "id": "groundeval-2026-judge-free-agent-evaluation",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "GroundEval: A Deterministic Replacement for LLM-as-Judge in Stateful Agent Evaluation",
+      "note": "In a case study, two frontier LLM judges scored a plausible agent response 0.85 or higher while the recorded trajectory showed the agent never retrieved the artifact its answer depended on; GroundEval scored it 0.000. Replaces the judge with a deterministic scorer over grounded, time-bounded, access-controlled evidence on three tracks: Silence, Perspective, and Counterfactual. The authors' case studies suggest the failure is common, not exceptional.",
+      "added": "2026-07-10",
+      "url": "https://arxiv.org/abs/2606.22737"
+    },
+    {
+      "id": "babeljudge-2026-judge-bias",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "BabelJudge: Measuring LLM-as-a-Judge Reliability Across Languages and Agent Trajectories",
+      "note": "Builds gold-labeled pairs by perturbing known-good answers (no human annotation) and measures position bias, verbosity bias, order inconsistency, and cross-lingual degradation in a Qwen2.5-7B-Instruct judge. Raw accuracy (0.835 Hindi vs. 0.660 Swahili) understates the gap: bias-penalized reliability falls from 0.714 to 0.550, and order consistency collapses to 0.480 under slot swaps, near random. One judge model tested.",
+      "added": "2026-06-28",
+      "url": "http://arxiv.org/abs/2606.22329v1"
+    },
+    {
+      "id": "encoder-decoder-safety-judges-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Encoders Suffice? A Systematic Comparison of Encoder and Decoder Safety Judges for LLM Adversarial Evaluation",
+      "note": "Benchmarks fine-tuned encoder classifiers against LLM-based judges for detecting harmful outputs across several attack techniques, testing whether a much cheaper, lower-latency judge architecture can substitute for an LLM judge without a major accuracy loss. Safety-classification setting only; no headline figure is recorded here.",
+      "added": "2026-06-28",
+      "url": "http://arxiv.org/abs/2606.25782v1"
+    },
+    {
+      "id": "langchain-fireworks-trace-judge-2026",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Building a 100x Cheaper Trace Judge with Fireworks",
+      "note": "LangChain and Fireworks fine-tuned a small open model on production trace labels and matched frontier-judge performance at roughly 1/100th the cost. Vendor-reported, on their own narrow trace-grading task. Shows a judge's behavior can be distilled and re-validated rather than locked to whichever frontier model wrote the first version.",
+      "added": "2026-06-28",
+      "url": "https://www.langchain.com/blog/building-a-100x-cheaper-trace-judge-with-fireworks"
+    },
+    {
+      "id": "linear-sales-email-eval-miss-2026",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Why most AI evals would miss the Linear sales email failure",
+      "note": "Practitioner postmortem on a real production failure that a typical eval suite and judge would have scored as a pass. Single incident, no rates; shows judge accuracy on a benchmark does not guarantee the judge catches the failure that actually matters.",
+      "added": "2026-06-28",
+      "url": "https://tenureai.dev/writing/why-most-ai-evals-would-miss-the-linear-sales-email-failure"
+    },
+    {
+      "id": "llm-judge-reliability-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "For agent builders, an LLM-as-judge score is an output of a measurement instrument with its own bias profile, not a ground-truth label, so the judge needs the same validation discipline as the agent it grades.",
+      "added": "2026-06-28"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "llm-as-judge",
+      "title": "LLM-as-judge: model-graded evaluation of traces and outputs"
+    }
+  ],
+  "related_playbook_cards": [
+    "pb-audit-llm-judges-for-position-and-language-bias"
+  ],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "6fe359305a7241d5",
+      "summary": "1619a7de6ad4d9bb",
+      "sections[0].html": "d1e23aa29348e639",
+      "sections[1].html": "a65d4849c0009a2f",
+      "sections[2].html": "d149ba860afdcd4c",
+      "sections[3].html": "63be7cb3b5f401d5",
+      "sections[4].html": "26f9220806619b8c",
+      "sections[5].html": "bd46cb5e3dfe33c8",
+      "sections[6].html": "a28e4d20dee5110c"
+    }
+  }
+}

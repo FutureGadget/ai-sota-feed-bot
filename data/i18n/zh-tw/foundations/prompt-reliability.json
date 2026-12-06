@@ -1,0 +1,130 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/prompt-reliability",
+  "source_hash": "6c447977db9c3951825a11a4266b0610013dccfb9af010ede5b36af590489f2c",
+  "translated_at": "2026-12-06T09:02:45.532941+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "prompt-reliability",
+  "title": "什麼讓提示詞可靠？",
+  "question": "What makes a prompt reliable?",
+  "summary": "可靠的提示詞能減少歧義、約束輸出，並讓失敗情況可以被衡量。",
+  "status": "active",
+  "cluster": "prompting",
+  "cluster_label": "Prompting and instruction following",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-06-25",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>可靠的提示詞是介面，而不是散文。如果某個代理步驟很重要，就應把提示詞寫成一份合約：定義該步驟的角色、可用的輸入、必要的輸出形式、決策規則，以及你將測試的失敗行為。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>好的提示詞會減少模型後續生成內容中的歧義，同時保留解決任務所需的資訊。指示設定目標，範例展示局部模式，schema 約束輸出通道，而評估則告訴你這份合約在模型、上下文與資料變動後是否依然成立。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>應把每個重要的提示詞視為一個小型 API。輸入是你傳入的上下文，實作是模型學到的分布，輸出合約則是下游程式或人類所使用的內容。當提示詞讓期望的生成結果比相近的錯誤結果更容易出現，並以具代表性的案例驗證該行為時，可靠性就會提升。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>自迴歸語言模型會根據前面的 token 來預測下一個 token。因此，提示詞不只是指示，更是後續所有 token 的條件環境。清楚的任務描述、範例、分隔符號與輸出 schema，都會改變哪些生成結果較有可能出現。</p>\n<p>四種技巧有效的根本原因相同：它們都縮小了模型認為可能的生成範圍：</p>\n<ul><li><strong>少樣本範例</strong>直接在上下文中放入模式；GPT-3 的少樣本結果顯示，不需梯度更新就能以這種方式指定任務。</li><li><strong>思維鏈範例</strong>在最終答案之前展示中間表示，有助於處理多步驟問題。</li><li><strong>自我一致性</strong>在模型能透過多條取樣路徑得到相同答案時有幫助。</li><li><strong>長上下文不會自動成為可靠的上下文</strong>——「Lost in the Middle」顯示，當相關資訊埋在上下文中段時，會更難被利用。</li></ul>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>可以把模型想成在可能的下一個 token 路徑之間分配機率質量。含糊的提示詞會把機率質量分散到許多看似合理的回應上：解釋、拒絕、部分答案、錯誤格式、隱含假設。可靠的提示詞則把機率質量集中在可接受的區域附近。</p>\n<p>範例就像局部座標：它們向模型展示你想要哪一種對應關係。schema 會縮小輸出的子空間。分隔符號能減少指示、檢索文字與使用者資料之間的意外混淆。評估則用來估計，在你真正關心的各種案例中，機率質量是否仍停留在正確的區域。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<p>在雕琢措辭之前，先寫好提示詞合約：</p>\n<ul><li>明確指定任務、輸入欄位、模型必須忽略的內容、輸出 schema，以及證據不足時該怎麼做。</li><li>將易變或不受信任的內容放在清楚的分隔符號之後。</li><li>讓關鍵指示靠近它所管轄的工作，尤其在上下文很長時。</li></ul>\n<p>對於代理系統，應為提示詞搭配一組小型評估集，涵蓋順利成功的案例、資訊缺漏的案例、對抗性或無關的上下文，以及格式穩定性檢查。每次只改變提示詞的一個面向，再對照合約比較輸出。如果下游程式需要解析答案，schema 的遵循就是正確性的一部分，而不只是格式上的修飾。</p>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>照抄提示詞技巧：借用某個巧妙的說法，卻沒有測試它是否真的改變了你任務上的行為。</li><li>上下文堆砌：不斷加入更多檢索文字，直到關鍵證據更難被找到。</li><li>隱藏的合約：期待輸出 JSON、引用或工具參數，卻沒有明確寫出這些約束。</li><li>缺少負面案例：只測試簡單的範例，導致提示詞在遇到第一個含糊的正式環境輸入之前看起來都很可靠。</li><li>安全性混淆：依賴提示詞措辭來控制不受信任的指示，而不是使用沙箱、權限與輸出驗證。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>可使用<a href=\"/topic/agent-evaluation\">代理評估</a>來測試提示詞的修改是否有幫助，使用<a href=\"/topic/context-compaction\">上下文壓縮</a>來讓工作集保持可用，並在提示詞包含不受信任的文字或工具輸出時參考<a href=\"/topic/prompt-injection\">提示詞注入</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "brown-2020-language-models",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Language Models are Few-Shot Learners",
+      "note": "Shows that task behavior can be specified through instructions and examples in context, without gradient updates.",
+      "added": "2026-06-25",
+      "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+      "id": "wei-2022-chain-of-thought",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "note": "Reports that exemplars with intermediate reasoning improve performance on arithmetic, commonsense, and symbolic reasoning tasks.",
+      "added": "2026-06-25",
+      "url": "https://arxiv.org/abs/2201.11903"
+    },
+    {
+      "id": "wang-2022-self-consistency",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "note": "Shows that sampling multiple reasoning paths and selecting a consistent answer can improve reasoning benchmark accuracy.",
+      "added": "2026-06-25",
+      "url": "https://arxiv.org/abs/2203.11171"
+    },
+    {
+      "id": "liu-2023-lost-in-the-middle",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "note": "Finds that long-context models can perform worse when relevant information appears in the middle of the context.",
+      "added": "2026-06-25",
+      "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+      "id": "prompt-reliability-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "For agent builders, prompt reliability should be treated as an interface and evaluation problem, not a copywriting problem.",
+      "added": "2026-06-25"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    },
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "fcb73738eef00bd0",
+      "summary": "1fb67fc15e90d254",
+      "sections[0].html": "1cd3b7a8cc566af6",
+      "sections[1].html": "f028d5006b61642b",
+      "sections[2].html": "7bd9756e02f4b2d6",
+      "sections[3].html": "6b90eaa947c381f3",
+      "sections[4].html": "dba1799ee8f15cfd",
+      "sections[5].html": "89bef25d27285e74",
+      "sections[6].html": "e79897c651ce1a9e",
+      "sections[7].html": "5dbc9ef150e23d15"
+    }
+  }
+}

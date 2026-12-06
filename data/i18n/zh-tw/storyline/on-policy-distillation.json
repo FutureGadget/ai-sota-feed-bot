@@ -1,0 +1,158 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/storyline/on-policy-distillation",
+  "source_hash": "b9b8d10f04137006922e952197af58b2360c68ad8540feb94fa730ab7afae406",
+  "translated_at": "2026-12-06T08:49:42.924993+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "on-policy-distillation",
+  "label": "On-Policy Distillation",
+  "item_count": 5,
+  "day_count": 4,
+  "source_count": 3,
+  "first_seen": "2026-11-08T15:22:47+00:00",
+  "last_updated": "2026-11-25T17:27:31+00:00",
+  "generated_at": "2026-11-28T00:13:36.099102+00:00",
+  "sources": [
+    "arxiv_agent_systems_research",
+    "arxiv_cs_cl",
+    "arxiv_cs_lg"
+  ],
+  "days": [
+    {
+      "date": "2026-11-08",
+      "items": [
+        {
+          "title": "How Much Training-Inference Mismatch Can On-Policy Distillation Tolerate?",
+          "url": "http://arxiv.org/abs/2611.11450v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "On-policy distillation (OPD) trains a student language model on its own responses, guided by a fixed teacher. Generating these responses is expensive, so systems use quantized inference and asynchronous rollouts to reduce the cost. Both, however, introduce training-inference mism",
+          "sid": "0fc8668945f28662",
+          "published": "2026-11-08T15:22:47+00:00",
+          "editor_note": "提出成本問題：低成本的量化 rollout 或非同步 rollout 是否會破壞 OPD 訓練。"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "items": [
+        {
+          "title": "Agentic-OPD: Recovering Forgotten Agent Capabilities via On-Policy Distillation for Agentic Tasks",
+          "url": "http://arxiv.org/abs/2611.12799v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "Reinforcement learning is now the mainstream paradigm for training LLMs on agentic tasks, yet standard practice keeps only the best-validation checkpoint and discards the rest. We show that this is lossy: in GRPO trai...",
+          "why_it_matters": "Matches feed focus: agentic.",
+          "sid": "43d2f07b8fa119c1",
+          "published": "2026-11-09T18:07:42+00:00",
+          "editor_note": "將 OPD 引入代理 RL，把被捨棄的 GRPO checkpoint 當作遺失技能的來源。"
+        },
+        {
+          "title": "Which Successes Make Good References? Action-Sequence Alignment for Multi-Turn On-Policy Distillation",
+          "url": "http://arxiv.org/abs/2611.13135v1",
+          "source": "arxiv_agent_systems_research",
+          "type": "paper",
+          "summary_1line": "On-policy distillation (OPD) reduces train-inference distribution mismatch by supervising a student on its own trajectories. For multi-turn tool-use agents, conditioning the teacher on a validated same-task successful...",
+          "why_it_matters": "Matches feed focus: agent, eval.",
+          "sid": "9d2ae92f0e830442",
+          "published": "2026-11-09T19:18:25+00:00",
+          "editor_note": "探討哪些成功的軌跡適合作為多輪工具使用代理的教師參考。"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "items": [
+        {
+          "title": "Coding Agent Memory Post-Training II: Unlocking the Memory Potential of Pre-trained File Operations for Long-Horizon Tasks via On-Policy Distillation",
+          "url": "http://arxiv.org/abs/2611.14009v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "Language-model agents increasingly tackle long-horizon tasks whose interaction histories exceed the model's active context. They must therefore decide what to write down and what to read back, and when to do either. R...",
+          "why_it_matters": "Matches feed focus: agentic.",
+          "sid": "bd9e024b04419d57",
+          "published": "2026-11-10T12:49:24+00:00",
+          "editor_note": "將 OPD 應用於程式碼代理的記憶：教導代理在長任務中何時寫入與讀取檔案。"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "items": [
+        {
+          "title": "Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents",
+          "url": "http://arxiv.org/abs/2611.34756v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "Introduces CARE-OPD, a prefix-replay method for on-policy distillation of long-horizon agents that reports 59.5% task success on SWE-bench Verified while cutting training time by 45% versus asynchronous online OPD.",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "ef3d8c76b471800a",
+          "published": "2026-11-25T17:27:31+00:00",
+          "editor_note": "以前綴重放（prefix replay）降低長時程代理的 rollout 成本，並附上 SWE-bench Verified 的數據。"
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "On Nov 8 an arXiv paper measured how much quantized or asynchronous rollout mismatch on-policy distillation (OPD) tolerates. Over Nov 9-10, three papers pushed OPD into agent training: recovering skills lost to best-checkpoint GRPO selection, picking teacher reference trajectories for multi-turn tool use, and training coding-agent file-memory habits.",
+    "stale": false,
+    "whats_new": "Nov 25: CARE-OPD, an arXiv paper, replays trajectory prefixes during on-policy distillation of long-horizon agents and reports 59.5% on SWE-bench Verified with 45% less training time than asynchronous online OPD.",
+    "why_it_matters": "OPD is becoming a standard agent post-training step, and rollout generation is its dominant cost; CARE-OPD and the mismatch study both target that cost directly.",
+    "take_for_builders": "If you distill long-horizon or coding agents on-policy, benchmark prefix replay against your async online OPD before buying more rollout compute; CARE-OPD's 45% saving is self-reported and unreplicated.",
+    "status": {
+      "state": "Active research thread",
+      "tone": "rising",
+      "changed": "2026-11-25",
+      "detail": "A cluster of arXiv papers adapting OPD to agents and cutting its rollout cost; no independent replication yet."
+    },
+    "beats": [
+      {
+        "kicker": "ROLLOUT COST",
+        "tone": "launch",
+        "headline": "Study tests how much training-inference mismatch OPD tolerates",
+        "summary": "Quantized inference and asynchronous rollouts cut OPD's generation cost but make student samples drift from the trained policy.",
+        "sids": [
+          "0fc8668945f28662"
+        ]
+      },
+      {
+        "kicker": "AGENT TURN",
+        "tone": "turn",
+        "headline": "OPD moves into agent RL, tool-use trajectories, and coding-agent memory",
+        "summary": "Three papers in two days apply OPD to multi-turn agents rather than single-response students.",
+        "sids": [
+          "43d2f07b8fa119c1",
+          "9d2ae92f0e830442",
+          "bd9e024b04419d57"
+        ]
+      },
+      {
+        "kicker": "NOW",
+        "tone": "now",
+        "headline": "CARE-OPD claims 45% faster agent distillation via prefix replay",
+        "sids": [
+          "ef3d8c76b471800a"
+        ]
+      }
+    ],
+    "open_questions": [
+      "What quantization level or rollout staleness does the mismatch study find safe for OPD students?",
+      "Does any group release code that reproduces Agentic-OPD's capability recovery on a different agent benchmark?",
+      "Does action-sequence alignment for choosing teacher references beat using any successful trajectory on a public tool-use benchmark?",
+      "Does CARE-OPD's 59.5% SWE-bench Verified result and 45% training-time cut hold when a third party reruns it?",
+      "Is prefix replay compatible with quantized rollouts, or do the two cost savings conflict?"
+    ],
+    "generated_at": "2026-11-27T00:12:25Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "days[0].items[0].editor_note": "76b3cbd82687cbea",
+      "days[1].items[0].editor_note": "8a1d99ece2e29f14",
+      "days[1].items[1].editor_note": "3f36c11243eed3c3",
+      "days[2].items[0].editor_note": "3618d3e7afaa4258",
+      "days[3].items[0].editor_note": "4a4829d0ca280fa1"
+    }
+  }
+}

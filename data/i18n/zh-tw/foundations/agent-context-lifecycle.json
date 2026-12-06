@@ -1,0 +1,127 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-context-lifecycle",
+  "source_hash": "98a0bd25c9225760440ad764974e6bd464dcaf3ce57b7354757539bc7541d7d4",
+  "translated_at": "2026-12-06T08:55:32.111647+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-context-lifecycle",
+  "title": "為什麼增加更多上下文有時反而會損害代理？",
+  "question": "Why does adding more context sometimes hurt an agent?",
+  "summary": "多數正式環境中的代理失敗，根源在於未經管理的上下文，而非推理能力不足。將上下文視為一個生命週期，依序進行架構設計、擷取、範圍界定、預先預測與壓縮，能讓 token 成本維持線性而非二次成長，同時不必犧牲準確度。",
+  "status": "active",
+  "cluster": "memory",
+  "cluster_label": "Memory and context",
+  "updated": "2026-10-23",
+  "latest_evidence_added": "2026-10-23",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>代理在長時間執行或較大型的任務中失敗時，通常的解法是重新調整上下文中的內容，而不是讓它推理得更好。單靠摘要器只處理了五階段生命週期中的一個階段，往往是以可靠性換取較低的 token 數量，並未解決根本原因。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>正式環境中的代理失敗大多來自未經管理的上下文，而非推理能力不足。應把上下文視為需要架構設計、擷取、界定範圍、預先預測與壓縮的對象，而不是填滿後才截斷的日誌。</p>\n<ul><li>單純累積會使 token 成本隨輪數呈二次成長。</li><li>單純摘要能讓成本變成線性，但超過某個門檻後會遺失事實。</li><li>依據必須保留的內容進行驗證的壓縮，能在維持線性成本的同時避免準確度下降。</li></ul>\n<p>保留多少上下文是一項可靠性參數：一項裁剪研究發現，預算在 25% 以下時，失敗機率比預算在 50% 以上時高出近 11 倍。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>應把上下文視為工作集，而不是逐字紀錄。有五項決策會影響其形態：</p>\n<ol><li><strong>架構</strong>——以何種結構承載（扁平日誌或結構化事實儲存庫）。</li><li><strong>擷取</strong>——什麼內容可以進入，以及以何種形式進入。</li><li><strong>範圍界定</strong>——哪些內容與當前步驟相關，而非與整個工作階段相關。</li><li><strong>預先預測</strong>——在需要之前預先擷取哪些內容。</li><li><strong>壓縮</strong>——如何在縮減內容的同時，不遺失所保留事實的來源。</li></ol>\n<p>直接跳到第 5 步是常見的錯誤。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>成本呈二次成長。</strong>每一輪都會重新傳送或對累積的歷史進行注意力運算，因此每輪成本持續上升，整個工作階段的總成本與輪數的平方成正比。</p>\n<p><strong>摘要具有損失性，且存在斷崖。</strong>壓縮歷史能讓成本趨於線性，但每次處理都可能丟失具體數字、精確事實以及事實的來源。效能在遺失過多之前都能維持，之後便會急遽下降。解法是依據必須保留的內容檢查壓縮結果，而這項檢查唯有在架構、擷取與範圍界定已先限制壓縮器可能遺失的內容時才有效。</p>\n<p><strong>框架（harness）的選擇看起來像能力限制。</strong>OpenAI 的 ARC-AGI-3 報告顯示，預設的 harness 在每一步之後都會丟棄模型的私有推理，使模型每輪都從零開始。跨輪保留推理，並以摘要取代硬性截斷後，GPT-5.6 Sol 從 13.3% 提升至 38.3%，輸出 token 減少約 6 倍（廠商自行回報）。從零重啟與硬性截斷，正是生命週期觀點所預測會表現不佳的未管理模式。</p>\n<p><strong>裁掉對的 token 勝過裁掉最多的 token。</strong>在保留協定的裁剪研究中，以時間近度、相關性與摘要為基礎的策略節省了約 60% 的 token，但任務成功率僅達 66.6-77.3%。保留互動協定所依賴狀態的裁剪達到 92.2%；加上自適應預算下限後達到 96.0%，同時仍節省 56%。失敗開始激增的預算門檻會隨工作流程複雜度上升，因此以簡單工作流程調校出的下限，對複雜工作流程會配置不足。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>先選定上下文結構。</strong>在撰寫摘要器之前，先決定採用工作階段日誌還是結構化事實儲存庫；這個選擇決定了日後哪些內容可以復原。</li><li><strong>監看每輪的 token 成本。</strong>每輪邊際成本上升，是單純累積最早出現的徵兆。</li><li><strong>以必要事實測試壓縮。</strong>檢查下游步驟所依賴的特定事實是否能被召回，而不是摘要讀起來是否通順。</li><li><strong>跨輪傳遞推理。</strong>優先採用回應串接或保留狀態，而不是重播原始歷史。</li><li><strong>依門檻進行摘要；視窗填滿時不要硬性截斷</strong>最舊的訊息。</li><li><strong>保留預算維持在 50% 以上。</strong>若必須更低，應使用感知協定的裁剪，而非僅依時間近度或相關性。</li><li><strong>依工作流程複雜度類別設定下限</strong>，而不是所有代理共用單一門檻。</li><li><strong>同時衡量延遲、token 成本與召回率</strong>；LongMemEval 與 LoCoMo 的分數無法反映正式環境的成本。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>把「加一個摘要器」當成完整解法，卻任由擷取與範圍界定不受管控。</li><li>將召回基準測試的勝出視為已可上線的證明。</li><li>把二次成長的成本視為可用快取或批次處理解決的部署與服務問題。</li><li>在輪次之間丟棄推理，並把由此造成的從零重啟歸咎於模型。</li><li>把自行回報、使用自家 harness 的分數躍升當成經過驗證的能力提升。</li><li>只為了節省 token 而最佳化裁剪：節省幅度最高的策略，任務成功率反而最低。</li><li>對複雜度不同的工作流程使用同一個固定的保留上下文下限。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<ul><li><a href=\"/topic/agent-memory\">/topic/agent-memory</a>——代理為何會在步驟與工作階段之間遺忘。</li><li><a href=\"/topic/agent-cost\">/topic/agent-cost</a>——token 成本為何會隨代理行為而變動。</li><li><code>context-compaction-safety</code>——壓縮破壞的是安全限制，而非召回。</li></ul>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "langchain-2026-context-engineering-retrieval",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Context Engineering for AI Agents Starts with Retrieval",
+      "note": "LangChain's Deep Agents harness gates what enters context: read_file returns 100 lines by default, tool results over about 20,000 tokens are offloaded to a file with a path and preview, and subagents each read one retrieved file and return only key facts and a source URL. Retrieved text is treated as untrusted. Vendor engineering write-up; reports configuration values, not benchmark results.",
+      "added": "2026-10-23",
+      "url": "https://www.langchain.com/blog/context-engineering-starts-with-retrieval",
+      "sid": "b0133c74d1515b7b"
+    },
+    {
+      "id": "gaggar-2026-protocol-preserving-context-trimming",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails",
+      "note": "Compares five trimming strategies. Recency, relevance, and summarization saved about 60% of tokens but reached only 66.6-77.3% task success. Protocol-aware trimming reached 92.2%; adaptive budget guardrails reached 96.0% success and 1.0% cascading failure at 56.0% savings. Retained budgets at or below 25% raised failure odds 10.92-fold versus 50% or more (p < 0.001); safe thresholds rose with workflow complexity. Single-author study on its own workflow suite, so treat odds ratios as directional.",
+      "added": "2026-09-23",
+      "url": "http://arxiv.org/abs/2609.16461v1",
+      "sid": "a3b54d5a91acaa5a"
+    },
+    {
+      "id": "openai-2026-arc-agi-3-retained-reasoning-compaction",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "How enabling two settings tripled our scores on the ARC-AGI-3 benchmark",
+      "note": "GPT-5.6 Sol went from 13.3% to 38.3% on the ARC-AGI-3 public set after two harness settings: retained reasoning (chaining previous_response_id so reasoning carries across turns) and compaction (summarizing dialogue state instead of hard-truncating past roughly 175K characters). Output tokens per game fell about 6x. Vendor-reported on OpenAI's own harness, not an independently verified leaderboard entry.",
+      "added": "2026-07-31",
+      "url": "https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores",
+      "sid": "265c6a0134aba9b6"
+    },
+    {
+      "id": "menlo-context-lifecycle-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Agentic Context Management: Solving Agent Memory and Cost by Treating Them as Lifecycle and Architecture Problems",
+      "note": "Splits context management into five primitives: architecting, ingesting, scoping, anticipating, compacting. Naive accumulation grows session token cost quadratically with turns; plain summarization flattens it to linear but hits an accuracy cliff as facts and provenance drop. Only compaction validated against what must survive avoids both. The reference implementation (Maximem Synap) reports 92% on LongMemEval and 93.2% on LoCoMo; the authors note those benchmarks ignore latency, token efficiency, and context-rot resistance.",
+      "added": "2026-07-24",
+      "url": "http://arxiv.org/abs/2607.21503",
+      "sid": "fae52c3b17c1c504"
+    },
+    {
+      "id": "agent-context-lifecycle-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "Lifecycle framing vs. single-stage fixes",
+      "note": "Editorial synthesis: a summarizer alone addresses only the compacting stage of the five-stage lifecycle. Ingestion and scoping stay unmanaged, which is why teams that bolt on summarization as their only context-cost fix keep hitting the same accuracy cliff.",
+      "added": "2026-07-24"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-memory",
+      "title": "Agents forget across steps and sessions"
+    },
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    }
+  ],
+  "related_playbook_cards": [
+    "pb-context-lifecycle-not-storage"
+  ],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "a6f39f8b248a7dfb",
+      "summary": "c6f07fb856ec611b",
+      "sections[0].html": "ca88a015a405249b",
+      "sections[1].html": "38a86250695270cf",
+      "sections[2].html": "30a302cab4610a97",
+      "sections[3].html": "c8d8ef7a0bf35eba",
+      "sections[4].html": "79674adec72488e4",
+      "sections[5].html": "bf6a7cde26329520",
+      "sections[6].html": "f71a801a04faffbc"
+    }
+  }
+}

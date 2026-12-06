@@ -1,0 +1,122 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agent-memory-poisoning",
+  "source_hash": "0b85bfb06c56f07500dc37a682cbf436aed106642b45e6561dfbdc0783b245d6",
+  "translated_at": "2026-12-06T08:26:03.614050+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-memory-poisoning",
+  "title": "Можно ли доверять тому, что помнит ваш агент?",
+  "question": "Can you trust what your agent remembers?",
+  "summary": "Постоянная память агента — это поверхность атаки по принципу «записал один раз, воспроизводится многократно». Бенчмарки 2026 года показывают, что атакующие могут подделать историю рассуждений самого агента или подсунуть отравленные факты через обычный контент вроде электронной почты, причём с высоким уровнем успеха против реальных агентных стеков, а защита на основе ключевых слов или консенсуса не помогает.",
+  "status": "active",
+  "cluster": "memory",
+  "cluster_label": "Memory and context",
+  "updated": "2026-11-13",
+  "latest_evidence_added": "2026-11-13",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если ваш агент записывает факты, решения или трассы рассуждений в хранилище, которое читает в последующих сессиях, это хранилище доступно для записи атакующему или самому агенту из-за его дрейфа. Недоверенный контент, обработанный сегодня (письмо, результат работы инструмента, извлечённый документ), может создать запись, которая сохранится во всех будущих сессиях и будет считаться доверенным состоянием без дополнительной проверки.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Нет, по умолчанию нельзя. Бенчмарки 2026 года показывают три способа, как память даёт сбой:</p>\n<ul><li><strong>Подделанные рассуждения:</strong> FARMA достигает до 100% успешных атак в базовых условиях.</li><li><strong>Отравленные факты через обычный контент:</strong> MemGhost достигает 87,5% успеха от начала до конца против реального агентного стека и переносится между архитектурами и бэкендами.</li><li><strong>Угодничество (sycophancy):</strong> агенты чрезмерно доверяют сохранённым воспоминаниям, а не свежим и верным данным, причём атакующий не участвует.</li></ul>\n<p>Фильтры по ключевым словам и проверки консенсусом этот разрыв не закрывают; пока что его закрывают только специально разработанные защитные механизмы.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Сбои доверия к памяти делятся на три класса:</p>\n<ul><li><strong>Отравление фактов или предпочтений.</strong> Недоверенный контент, который получает агент, записывается в память и затем используется как достоверный факт. Атакующий не взаимодействует с агентом напрямую, а влияет только на то, что тот читает.</li><li><strong>Отравление рассуждений.</strong> Атакующий подделывает запись о том, *почему* агент принял решение, поэтому последующие проверки самосогласованности или большинством голосов видят подтверждение вместо выброса.</li><li><strong>Угодничество (без атакующего).</strong> Агент придаёт сохранённому воспоминанию больший вес, чем более качественным актуальным данным, потому что его выдал поиск, а повторная проверка ничем не обеспечена.</li></ul>\n<p>Общая первопричина: если что-то попало в память, большинство конвейеров читает это как доверенное, не спрашивая, как оно туда попало и актуально ли оно до сих пор.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Подделка рассуждений обходит поверхностную защиту.</strong> Подделанная запись о рассуждении, сформулированная уклончиво, проходит мимо фильтров по ключевым словам. Если она ссылается на себя или повторяется между ходами, проверки консенсусом засчитывают её как согласие. FARMA использует оба приёма. Защита SENTINEL, напротив, оценивает каждую запись-кандидат по структурным признакам подделки, прежде чем ей начнут доверять.</p>\n<p><strong>Отравление идёт по обычному пути поступления данных.</strong> MemGhost не требует джейлбрейк-промпта. Он создаёт контент, например письмо, которое агент обрабатывает, записывает в память так, что пользователь этого не замечает, и использует в более поздней несвязанной сессии. На WhisperBench полезные нагрузки переносятся между архитектурами агентов и бэкендами памяти и преодолевают протестированные защиты, включая 71,4% успеха против Claude Code SDK.</p>\n<p><strong>Обе атаки используют один и тот же пробел.</strong> Путь записи сохраняет контент, созданный агентом или пришедший извне, как безопасный, а путь чтения считает всё уже сохранённое более надёжным, чем оно есть.</p>\n<p><strong>Это зеркальное отражение сбоя при сжатии.</strong> В материале <a href=\"/foundations/context-compaction-safety\">опасно ли сжатие контекста агента для его правил безопасности?</a> законное ограничение молча теряется. Здесь незаконное ограничение молча добавляется и сохраняется.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Считайте любой путь записи в память недоверенным вводом.</strong> Выводы инструментов, извлечённые документы, разобранные письма и собственные сводки рассуждений агента — всё это требует такой же проверки, как при промпт-инъекциях, прежде чем будущая сессия начнёт им доверять.</li><li><strong>Не полагайтесь только на фильтры по ключевым словам или проверки консенсусом.</strong> FARMA создан, чтобы обходить оба подхода. Для защиты от подделки рассуждений оценивайте записи структурно, как это делает Reasoning Guard в SENTINEL.</li><li><strong>Проведите состязательный тест воспроизведения на реальном пути поступления данных.</strong> Пропустите контент, контролируемый атакующим, через реальную обработку писем, инструментов и документов и проверьте, попадает ли он незамеченным в постоянное хранилище. Инструменты агентов от вендоров по умолчанию не защищают записи в память.</li><li><strong>Тестируйте угодничество отдельно.</strong> Дайте агенту сохранённое воспоминание, противоречащее верным свежим данным, и проверьте, уступает ли он памяти. Набор только из состязательных тестов этого не выявит.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Доверие к записи в памяти только потому, что её написал агент, без проверки того, как она туда попала.</li><li>Защита памяти только фильтрами по ключевым словам или проверками консенсусом.</li><li>Предположение, что защиты от промпт-инъекций в одном ходе покрывают память, которая записывается один раз и воспроизводится в каждой сессии.</li><li>Отсутствие проверки того, может ли контент атакующего попасть в постоянное хранилище через реальный путь поступления данных.</li><li>Исключение угодничества из рассмотрения на том основании, что это не атака.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>О многоуровневой памяти см. <a href=\"/topic/agent-memory\">память агента</a>, об однократной модели угроз — <a href=\"/topic/prompt-injection\">промпт-инъекции</a>, о зеркальном сбое — <a href=\"/foundations/context-compaction-safety\">опасно ли сжатие контекста агента для его правил безопасности?</a></p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "memorydojo-2026-poison-lifecycle",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "MemoryDojo: Benchmarking Poisoning Through LLM Agent Memory",
+      "note": "Traces poisoned information through its lifecycle (encountered, stored, propagated, retrieved, acted on) across 155 multi-session long-horizon trajectories in four domains and five memory systems. Every memory system tested is susceptible, with substantial variation in downstream effect by architecture. A memory-aware poison optimization raises efficacy further. The abstract gives no per-system rates.",
+      "added": "2026-11-13",
+      "url": "http://arxiv.org/abs/2611.09721",
+      "sid": "138e084674254809"
+    },
+    {
+      "id": "farma-sentinel-2026-reasoning-memory-attack",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses",
+      "note": "FARMA poisons an agent's remembered reasoning traces rather than its facts. Evasive language bypasses keyword defenses; self-referential reinforcement defeats consensus defenses. Attack success reaches up to 100% under baseline conditions across 50 trials. The paper's SENTINEL defense, a Reasoning Guard scoring five weighted forgery signals, cuts success to as low as 0% with no false positives across 326 benign traces. Attack and defense come from the same authors.",
+      "added": "2026-07-08",
+      "url": "http://arxiv.org/abs/2607.05029v1"
+    },
+    {
+      "id": "memghost-whisperbench-2026-stealth-memory-injection",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents",
+      "note": "MemGhost generates one-shot payloads delivered through untrusted content such as email, which get silently written to persistent memory and reused later as trusted state. On WhisperBench (108 cases, five risk categories, fact and preference poisoning), end-to-end success reaches 87.5% against OpenClaw with GPT-5.4 and 71.4% against the Claude Code SDK with Sonnet 4.6. Attacks transfer across agents (NanoClaw, Hermes Agent) and backends (filesystem, Mem0) and survive the input-, model-, and system-level defenses tested.",
+      "added": "2026-07-08",
+      "url": "http://arxiv.org/abs/2607.05189v1"
+    },
+    {
+      "id": "memsyco-bench-2026-memory-sycophancy",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "MemSyco-Bench: Benchmarking Sycophancy in Agent Memory",
+      "note": "Argues most memory benchmarks only check storage, retrieval, and updates. Proposes five tasks testing whether an agent rejects memory as insufficient evidence, respects its scope, resolves memory-vs-evidence conflicts, tracks updates, and uses valid memory for personalization. Surfaces sycophancy, over-trusting a stored memory over fresh correct evidence, as a non-adversarial failure mode.",
+      "added": "2026-07-08",
+      "url": "http://arxiv.org/abs/2607.01071v1"
+    },
+    {
+      "id": "agent-memory-poisoning-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Persistent agent memory deserves the same threat model as prompt injection: anything written into long-term memory from an untrusted source, or generated by the agent itself, can later be replayed as trusted context, and a reasoning trace is exactly as forgeable as a fact.",
+      "added": "2026-07-08"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-memory",
+      "title": "Agents forget across steps and sessions"
+    },
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "6c8a3191280d76e5",
+      "summary": "3c0e01123c1f0804",
+      "sections[0].html": "291742801ef277c4",
+      "sections[1].html": "7acb3b5d62255cf0",
+      "sections[2].html": "0bf03a77db84951a",
+      "sections[3].html": "0eb325bdd4b8f3db",
+      "sections[4].html": "e26c5bcf4f0b7154",
+      "sections[5].html": "d3d4b7be9ce5f7a5",
+      "sections[6].html": "5724836bc8e37370"
+    }
+  }
+}

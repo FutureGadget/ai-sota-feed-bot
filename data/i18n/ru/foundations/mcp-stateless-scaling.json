@@ -1,0 +1,103 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/mcp-stateless-scaling",
+  "source_hash": "4177a1a5b3c97ecd36b24474ff9bde04841d7b4a1b6e2428586f0c6af9b704b1",
+  "translated_at": "2026-12-06T08:29:51.094943+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "mcp-stateless-scaling",
+  "title": "Почему MCP стал stateless и что это меняет для масштабирования шлюзов агентных инструментов",
+  "question": "Why did MCP go stateless, and what does that change for scaling agent tool gateways?",
+  "summary": "В спецификации MCP от 2026-07-28 убран заголовок рукопожатия сессии, привязывавший клиента к одному экземпляру сервера, поэтому теперь любой узел шлюза может обработать любой запрос. Это тот же компромисс в пользу отсутствия состояния, который позволил HTTP масштабироваться горизонтально, только применённый к вызовам инструментов агентами.",
+  "status": "active",
+  "cluster": "tool-use",
+  "cluster_label": "Tool use and agents",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-08-19",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>От версии MCP, на которую вы ориентируетесь, зависит, хватит ли обычного балансировщика нагрузки перед парком шлюзов MCP или понадобятся sticky-маршрутизация и общее хранилище сессий. <strong>Спецификация 2026-07-28 убрала на уровне протокола необходимость в привязке клиента к экземпляру</strong>. Если ваш шлюз или клиентская библиотека по-прежнему предполагают рукопожатие сессии, вы тянете за собой сложность масштабирования, которой спецификация больше не требует.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Раньше MCP начинался с рукопожатия: сервер выдавал заголовок <code>Mcp-Session-Id</code>, клиент возвращал его в каждом вызове, и каждый вызов должен был попасть на выдавший его экземпляр. Спецификация 2026-07-28 это убрала. Версия протокола и возможности клиента теперь передаются в параметре <code>_meta</code> каждого запроса, поэтому любой узел может обработать любой вызов. В той же редакции добавлены управляемые расширения (SEP-2133), а авторизация сдвинута в сторону стандартных OAuth 2.0/OpenID Connect.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Это выбор между сессиями с состоянием и stateless-HTTP.</p>\n<ul><li><strong>С состоянием:</strong> последующие вызовы должны попадать на экземпляр, который хранит состояние сессии. Клиентов приходится закреплять (sticky-сессии) или реплицировать состояние в общее хранилище, а при отказе экземпляра его сессии теряются.</li><li><strong>Без состояния:</strong> каждый запрос несёт всё, что нужно обработчику. Балансировщик распределяет нагрузку по доступной ёмкости, и следующий вызов может принять любой исправный экземпляр.</li></ul>\n<p>MCP перешёл от первого подхода ко второму, так что парки шлюзов могут вести себя как обычные горизонтально масштабируемые веб-сервисы.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>До изменения связующим звеном был идентификатор сессии. Согласованные возможности и версия протокола хранились только на экземпляре, выдавшем ID, поэтому только он мог правильно интерпретировать последующие вызовы.</p>\n<p>Теперь каждый запрос заново указывает версию протокола и возможности в <code>_meta</code>. Обработка вызова больше не зависит от того, какой экземпляр обработал предыдущий. «Stateless» относится только к протоколу: реализация инструмента по-прежнему может хранить состояние, например соединение с базой данных или кэш. Просто протокол перестаёт требовать привязки сервера от запроса к запросу.</p>\n<p>В той же редакции вышли ещё два изменения, не связанные с отсутствием состояния:</p>\n<ul><li><strong>Управляемые расширения (SEP-2133).</strong> Каждая возможность получает идентификатор в формате обратного DNS, собственный репозиторий и мейнтейнеров, а также свой цикл релизов. Клиент и сервер согласуют поддержку через карту возможностей <code>extensions</code>, а не через повышение версии ядра.</li><li><strong>Усиление авторизации.</strong> Шесть SEP приводят спецификацию в соответствие с паттернами OAuth 2.0 и OpenID Connect. Они не меняют того, как конкретный шлюз проверяет входящие учётные данные.</li></ul>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Уберите инфраструктуру привязки сессий, когда и клиенты, и серверы будут работать с 2026-07-28 или новее.</strong> Оставляйте sticky-правила, только если они нужны чему-то помимо MCP.</li><li><strong>Сначала проверьте версии библиотек.</strong> Прежде чем отказываться от маршрутизации с привязкой, убедитесь, что ваши клиентские и серверные библиотеки согласуют параметры через <code>_meta</code>, а не через оставшийся заголовок <code>Mcp-Session-Id</code>.</li><li><strong>Читайте согласованную карту <code>extensions</code>.</strong> Совпадение версии ядра не означает, что собеседник поддерживает конкретное расширение.</li><li><strong>Проверяйте авторизацию шлюза отдельно.</strong> Обновление версии протокола не улучшает входящую аутентификацию.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Отказ от sticky-маршрутизации, пока библиотека всё ещё использует старое рукопожатие, из-за чего незаметно ломаются сессии из нескольких вызовов.</li><li>Путаница между stateless-протоколом и stateless-инструментами: состояние на уровне инструментов остаётся решением приложения.</li><li>Восприятие SEP по авторизации как улучшения защиты учётных данных вашего шлюза.</li><li>Предположение о поддержке расширений на основании совпадающей версии ядра.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>О том, как развивалось внедрение протокола, — в разделе <a href=\"/topic/mcp\">MCP</a>, а о сбоях при вызове инструментов, которые это изменение масштабирования не решает, — в разделе <a href=\"/topic/tool-use\">использование инструментов</a>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "story-4daf9a3fc6b23a4c-azure-api-management-ai-gateway",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Azure API Management Adds Dedicated AI Gateway Tier, Governing Models and MCP Tools",
+      "note": "Within days of the spec change, Azure API Management shipped a dedicated AI Gateway tier fronting multiple model providers and MCP servers behind one MCP-aware control plane. Signals that vendors are building on stateless MCP routing; no performance data.",
+      "added": "2026-08-19",
+      "sid": "4daf9a3fc6b23a4c"
+    },
+    {
+      "id": "aws-agentcore-mcp-2026-07-28-spec",
+      "kind": "story",
+      "tier": "source story",
+      "title": "How AgentCore Gateway supports the MCP 2026-07-28 spec",
+      "note": "AWS describes the spec's three changes: the `Mcp-Session-Id` handshake removed, with protocol version and client capabilities carried in each request's `_meta` parameter; governed extensions (SEP-2133) with reverse-DNS ids and independent release cadence; six SEPs aligning authorization with OAuth 2.0/OIDC. Gateway credential mechanisms (IAM/SigV4, OAuth/JWT) are unaffected. AgentCore operators enable the new version with one `UpdateGateway` call, no redeploy. Vendor write-up.",
+      "added": "2026-08-08",
+      "sid": "b734d716b0d66f96"
+    },
+    {
+      "id": "mcp-statelessness-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "The scaling implication mirrors HTTP: a stateful protocol needs sticky routing or a shared session store, both of which complicate load balancing and turn a lost instance into a dropped session. A stateless protocol lets any instance serve any request. That is plausibly why AWS could ship spec support as a configuration change rather than a re-architecture.",
+      "added": "2026-08-08"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "mcp",
+      "title": "Model Context Protocol: a standard interface for agent tools"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "32159656496893e7",
+      "summary": "be90630a96e8e915",
+      "sections[0].html": "06908672a5877bfd",
+      "sections[1].html": "a1a981c5061c05d0",
+      "sections[2].html": "3cc05109c43dd49a",
+      "sections[3].html": "a4d204017b73479b",
+      "sections[4].html": "90fce874c1df92dc",
+      "sections[5].html": "7773967fa1a0150d",
+      "sections[6].html": "04708d703b56fb66"
+    }
+  }
+}

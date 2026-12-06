@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까? | LLM Digest</title>
-  <meta name="description" content="CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?" />
+  <title>CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까? — Agent Builder Foundations | LLM Digest</title>
+  <meta name="description" content="에이전트 지침 파일이 커지는 이유는 규칙을 추가하는 비용은 낮은 반면, 근거가 사라진 규칙을 안전하게 삭제했다고 증명하는 일은 조합 폭발 문제가 되기 때문이다. 남은 규칙은 시간이 지나 낡고, 에이전트는 낡은 지침을 그대로 따르며 도구 호출을 추가로 소모하지만 파일을 고치지는 않는다." />
   <link rel="canonical" href="https://www.llm-digest.com/ko/foundations/agent-instruction-file-growth" />
   <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/foundations/agent-instruction-file-growth" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/foundations/agent-instruction-file-growth" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/foundations/agent-instruction-file-growth" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/foundations/agent-instruction-file-growth" />
   <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/foundations/agent-instruction-file-growth" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -17,24 +19,25 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?" />
-  <meta property="og:description" content="CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?" />
+  <meta property="og:description" content="에이전트 지침 파일이 커지는 이유는 규칙을 추가하는 비용은 낮은 반면, 근거가 사라진 규칙을 안전하게 삭제했다고 증명하는 일은 조합 폭발 문제가 되기 때문이다. 남은 규칙은 시간이 지나 낡고, 에이전트는 낡은 지침을 그대로 따르며 도구 호출을 추가로 소모하지만 파일을 고치지는 않는다." />
   <meta property="og:url" content="https://www.llm-digest.com/ko/foundations/agent-instruction-file-growth" />
   <meta property="og:image" content="https://www.llm-digest.com/og/foundations-agent-instruction-file-growth-ko.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/foundations-agent-instruction-file-growth-ko.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?" />
-  <meta name="twitter:description" content="CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?", "description": "Agent instruction files grow because appending a rule is cheap while proving a deletion safe becomes combinatorial once its rationale is lost. The rules that stay then go stale: agents follow outdated guidance, pay extra tool calls, and never…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/foundations/agent-instruction-file-growth", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Foundations", "item": "https://www.llm-digest.com/foundations"}, {"@type": "ListItem", "position": 3, "name": "CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?", "item": "https://www.llm-digest.com/foundations/agent-instruction-file-growth"}]}]}</script>
+  <meta name="twitter:description" content="에이전트 지침 파일이 커지는 이유는 규칙을 추가하는 비용은 낮은 반면, 근거가 사라진 규칙을 안전하게 삭제했다고 증명하는 일은 조합 폭발 문제가 되기 때문이다. 남은 규칙은 시간이 지나 낡고, 에이전트는 낡은 지침을 그대로 따르며 도구 호출을 추가로 소모하지만 파일을 고치지는 않는다." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?", "description": "에이전트 지침 파일이 커지는 이유는 규칙을 추가하는 비용은 낮은 반면, 근거가 사라진 규칙을 안전하게 삭제했다고 증명하는 일은 조합 폭발 문제가 되기 때문이다. 남은 규칙은 시간이 지나 낡고, 에이전트는 낡은 지침을 그대로 따르며 도구 호출을 추가로 소모하지만 파일을 고치지는 않는다.", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/foundations/agent-instruction-file-growth", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Foundations", "item": "https://www.llm-digest.com/foundations"}, {"@type": "ListItem", "position": 3, "name": "CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?", "item": "https://www.llm-digest.com/foundations/agent-instruction-file-growth"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-card" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-thirty" />
   <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
-  <script defer src="/site-chrome.js?v=20261204-push-card"></script>
-  <script defer src="/subscribe-inline.js?v=20261204-push-card"></script>
+  <script defer src="/ui-text-ko.js?v=0eb6f0b345"></script>
+  <script defer src="/site-chrome.js?v=20261205-thirty"></script>
+  <script defer src="/subscribe-inline.js?v=20261205-thirty"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -43,7 +46,7 @@
   </script>
   <style>
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
-    body { margin: 0; line-height: 1.5; overflow-x: clip; background: var(--bg); color: var(--fg); }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
     a { color: var(--accent); }
@@ -54,11 +57,11 @@
     main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
     header { margin-bottom: 1rem; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
     /* Quiet instrument nav — no Oat gray fills, hairline only. */
     menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
     menu a[role="button"], .archive select, menu .menu-share {
-      font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em;
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
       padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
       text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
@@ -66,42 +69,42 @@
       border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
     menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
     .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
-      font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
       text-transform: none; color: var(--muted); }
     .archive select { text-transform: none; letter-spacing: 0.02em; }
     .muted { color: var(--muted); }
-    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: 1.25; }
-    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 0.98rem; }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
     .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
     .intro p { margin: 0 0 0.75rem; }
     .intro p:last-child { margin-bottom: 0; }
     .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
-    .tldr-label { text-transform: none; letter-spacing: 0; font-size: 0.78rem;
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
       font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
     .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
-    .tldr li { font-size: 0.95rem; line-height: 1.45; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
     .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
-    .toc a { font-size: 0.9rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
       border-radius: 999px; text-decoration: none; }
     .toc a:hover { border-color: var(--accent); }
     .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
     .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
-    .cat h2 .count { font-size: 0.85rem; color: var(--muted); font-weight: 400;
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
       white-space: nowrap; flex-shrink: 0; }
     .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
     .articles { display: flex; flex-direction: column; gap: 0.7rem; }
     article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
-    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: 1.35; }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
     article h3 a { text-decoration: none; }
     article h3 a:hover { text-decoration: underline; }
     .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
-    .badge { font-size: 0.72rem; padding: 0.1rem 0.5rem; font-weight: 500;
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 999px; color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
-    .art-summary { margin: 0.1rem 0 0; font-size: 0.95rem; }
-    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8rem; font-weight:600; color:var(--accent); } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.92rem; line-height:1.7; color:var(--fg); }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
     /* .archive styled in header menu styles above */
     /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
        panel (no rounded card). Daily/weekly pages tint it with their own wash. */
@@ -111,10 +114,10 @@
       background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
     .subscribe-cta p { margin: 0; }
     .subscribe-cta p strong { font-family: var(--font-display);
-      font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.01em; }
-    .subscribe-cta p .muted { font-size: 0.93rem; }
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -123,11 +126,11 @@
     .story-lead p { margin: 0; }
     .story-img { width: 160px; height: 112px; object-fit: cover;
       border-radius: 9px; border: 1px solid var(--border); }
-    .story-summary { font-size: 1.02rem; line-height: 1.55; margin: 0; }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
     .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
     .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
-    .story-actions a, .story-actions button { font-family: inherit; font-size: 0.92rem;
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
       min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
       background: var(--card); color: var(--fg); cursor: pointer; }
@@ -167,97 +170,97 @@
     }
     .covered { margin: 0 0 1.6rem; }
     .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
-    .covered li { margin: 0.25rem 0; font-size: 0.95rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
     body { font-family:var(--font-sans); }
     main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
     code {
       font-family: var(--font-mono); font-size: 0.85em;
       padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
       border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
-    #meta { font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
     .foundations-hero { margin:2.3rem 0 1.8rem; }
     .foundations-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .foundations-headline { margin:0; max-width:25ch; font-family:var(--font-display);
-      font-weight:700; letter-spacing:-.045em; line-height:.97; font-size:clamp(2.45rem,6vw,4.1rem); }
-    .foundations-thesis { max-width:48rem; margin:1rem 0 0; font-size:1.02rem; line-height:1.65; }
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.45rem,6vw,4.1rem) * var(--display-scale, 1)); }
+    .foundations-thesis { max-width:48rem; margin:1rem 0 0; font-size:1.02rem; line-height:calc(1.65 + var(--lead, 0)); }
     .foundations-readout { margin:1rem 0 0; font-family:var(--font-mono);
-      font-size:.72rem; letter-spacing:.04em; color:var(--muted); }
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
     .foundations-readout .on { color:var(--signal); }
     .foundations-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     .foundation-cluster { margin:2.2rem 0 0; border-top:2px solid var(--fg); }
     .foundation-cluster h2 { margin:.7rem 0 .35rem; font-family:var(--font-display);
-      font-size:1.5rem; line-height:1.1; }
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
     .foundation-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; }
     .foundation-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem;
       padding:1rem 0; border-bottom:1px solid var(--border); }
     .foundation-card h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.35rem; line-height:1.1; }
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
     .foundation-card h3 a { color:inherit; text-decoration:none; }
     .foundation-card h3 a:hover { color:var(--accent); }
-    .foundation-card p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.55; }
+    .foundation-card p { margin:0; color:var(--muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-card-meta { align-self:start; font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--accent); white-space:nowrap; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--accent); white-space:nowrap; }
 
-    .foundation-lead { max-width:46rem; margin:.4rem 0 0; font-size:1.16rem; line-height:1.55; }
+    .foundation-lead { max-width:46rem; margin:.4rem 0 0; font-size:1.16rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-lead p { margin:0; }
     .foundation-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.3rem 2rem;
       margin:1.5rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
     .foundation-xlabel { display:block; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
       margin:0 0 .55rem; }
     .foundation-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.45rem; }
-    .foundation-xlinks li { font-size:.94rem; line-height:1.4; }
+    .foundation-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-xlinks a { text-decoration:none; font-weight:600; }
     .foundation-xlinks a:hover { text-decoration:underline; }
 
     .foundation-section { display:grid; grid-template-columns:minmax(10rem,.34fr) minmax(0,1.66fr);
       gap:.4rem 2.2rem; padding:1.55rem 0; border-bottom:1px solid var(--border); }
     .foundation-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
-    .foundation-rail { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:1.4; }
+    .foundation-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-prose { min-width:0; max-width:46rem; }
-    .foundation-prose p { margin:0 0 .9rem; font-size:1rem; line-height:1.67; }
+    .foundation-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.67 + var(--lead, 0)); }
     .foundation-prose p:last-child { margin-bottom:0; }
     .foundation-prose ul, .foundation-prose ol:not(.foundation-new-list) { margin:.1rem 0 0; padding-left:1.1rem; }
-    .foundation-prose li { margin:.45rem 0; line-height:1.58; }
+    .foundation-prose li { margin:.45rem 0; line-height:calc(1.58 + var(--lead, 0)); }
     .foundation-prose strong { font-weight:650; }
     .foundation-evidence .foundation-rail { color:var(--muted); }
     .foundation-evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.7rem; }
-    .foundation-evidence-list li { font-size:.92rem; line-height:1.45; }
+    .foundation-evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
     .foundation-evidence-list a { text-decoration:none; font-weight:650; }
     .foundation-evidence-list a:hover { text-decoration:underline; }
     .foundation-evidence-kind { display:inline-flex; margin:0 .45rem 0 0; font-family:var(--font-mono);
-      font-size: 0.78rem; color:var(--accent); letter-spacing: 0; text-transform: none; }
+      font-size: .8125rem; color:var(--accent); letter-spacing: 0; text-transform: none; }
     .foundation-evidence-tier { display:inline; color:var(--muted); font-family:var(--font-mono);
-      font-size:.7rem; margin-left:.35rem; }
+      font-size:.75rem; margin-left:.35rem; }
     .foundation-evidence-list li { scroll-margin-top:5rem; padding:.2rem 0; }
     .foundation-evidence-list li:target { background:var(--brief-wash);
       box-shadow:-.7rem 0 0 var(--brief-wash), .7rem 0 0 var(--brief-wash); }
-    .foundation-evidence-list p { margin:.3rem 0 0; color:var(--fg); font-size:.9rem; line-height:1.55; }
+    .foundation-evidence-list p { margin:.3rem 0 0; color:var(--fg); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-evidence-meta { display:block; margin:.15rem 0 0; font-family:var(--font-mono);
-      font-size:.68rem; color:var(--muted); }
+      font-size:.75rem; color:var(--muted); }
     .foundation-evidence-meta a { font-weight:400; color:var(--muted); text-decoration:underline; }
     .foundation-new-list, .foundations-recent ol { margin:0; padding:0; list-style:none;
       display:flex; flex-direction:column; gap:.45rem; }
     .foundation-new-list li, .foundations-recent li { display:grid; grid-template-columns:6.6rem minmax(0,1fr);
-      gap:.8rem; font-size:.94rem; line-height:1.4; }
+      gap:.8rem; font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-new-list time, .foundations-recent time { font-family:var(--font-mono);
-      font-size:.7rem; color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+      font-size:.75rem; color:var(--muted); padding-top:.18rem; white-space:nowrap; }
     .foundation-new-list a, .foundations-recent a { font-weight:600; text-decoration:none; }
     .foundation-new-list a:hover, .foundations-recent a:hover { text-decoration:underline; }
     .foundations-recent { margin:1.6rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border);
       background:var(--brief-wash); border-radius: 12px; }
     .foundations-recent h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.3rem; line-height:1.1; }
-    .fr-concept { display:block; font-family:var(--font-mono); font-size: 0.78rem;
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .fr-concept { display:block; font-family:var(--font-mono); font-size: .8125rem;
       letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
-      .foundations-headline { font-size:2.65rem; }
+      .foundations-headline { font-size:calc(2.65rem * var(--display-scale, 1)); }
       .foundation-new-list li, .foundations-recent li { grid-template-columns:1fr; gap:.1rem; }
       .foundation-card { grid-template-columns:1fr; gap:.45rem; }
       .foundation-card-meta { white-space:normal; }
@@ -270,10 +273,10 @@
   <main>
     <header class="site-chrome" data-site-section="/foundations">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
+          <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
         </div>
       </div>
       <div class="site-page-heading">
@@ -281,55 +284,56 @@
         <p id="meta" class="muted">Evidence-tiered mechanisms for agent builders</p>
       </div>
       <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/ko/" data-site-destination="/">라이브 피드</a>
+        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
+        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
+        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
+        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
+        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
         <a href="/map" data-site-destination="/map">Agent Know-How</a>
         <a href="/foundations" data-site-destination="/foundations" aria-current="page">Foundations</a>
         <a href="/models" data-site-destination="/models">Model Radar</a>
         <a href="/skills" data-site-destination="/skills">Skill Radar</a>
         <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
       </nav>
-      <div class="site-actions-fallback" aria-label="Page actions">
-        <a href="/api/foundations?slug=agent-instruction-file-growth">View as JSON</a>
-        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/foundations/agent-instruction-file-growth" data-share-title="CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?">Share this page</button>
-        <a class="site-language-action" href="/foundations/agent-instruction-file-growth" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span aria-hidden="true">🌐</span><span>EN</span></a>
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      <div class="site-actions-fallback" aria-label="페이지 작업">
+        <a href="/api/foundations?slug=agent-instruction-file-growth">JSON으로 보기</a>
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/foundations/agent-instruction-file-growth" data-share-title="CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?" data-copied-label="링크를 복사했습니다">이 페이지 공유</button>
+        <a class="site-language-action" href="/foundations/agent-instruction-file-growth" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ru/foundations/agent-instruction-file-growth" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a> <a class="site-language-action" href="/zh-tw/foundations/agent-instruction-file-growth" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
 
     </header>
 
     <section id="recap">
-      <section class="foundations-hero"><p class="foundations-kicker">Agent foundations</p><h2 class="foundations-headline">CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?</h2><p class="foundations-readout"><span class="on">Concept</span><span class="sep">·</span>Memory and context<span class="sep">·</span>math intuition<span class="sep">·</span>4 sources<span class="sep">·</span>updated 2026-11-11</p></section>
+      <section class="foundations-hero"><p class="foundations-kicker">Agent foundations</p><h2 class="foundations-headline">CLAUDE.md(또는 AGENTS.md)는 왜 늘어나기만 하고 줄어들지 않을까?</h2><p class="foundations-readout"><span class="on">Concept</span><span class="sep">·</span>Memory and context<span class="sep">·</span>math intuition<span class="sep">·</span>5 sources<span class="sep">·</span>updated 2026-12-04</p></section>
       <!-- range is included in the custom hero -->
       <!-- intro is inside the foundation concept hero -->
-      <div class="foundation-concept"><div class="foundation-lead"><p>If your CLAUDE.md, AGENTS.md, or system prompt only gains rules, trying harder to prune will not fix it. Once nobody remembers why a rule was added, proving it safe to remove becomes a combinatorial check nobody runs. The rules that survive then go stale, and agents follow them anyway while task success hides the cost. Write the why with each rule, and test that the file still matches the code.</p></div>
+      <div class="foundation-concept"><div class="foundation-lead"><p>CLAUDE.md, AGENTS.md, 시스템 프롬프트에 규칙이 쌓이기만 한다면, 더 열심히 정리하려는 것만으로는 해결되지 않는다. 규칙을 왜 추가했는지 아무도 기억하지 못하게 되면, 삭제가 안전하다는 것을 증명하는 일은 아무도 수행하지 않는 조합 검사가 된다. 살아남은 규칙은 낡아 가지만 에이전트는 그래도 따르고, 작업 성공률은 그 비용을 가린다. 규칙마다 이유를 함께 적고, 파일이 코드와 여전히 일치하는지 테스트해야 한다.</p></div>
 <aside class="foundation-xlinks"><div><span class="foundation-xlabel">Related map topics</span><ul><li><a href="/topic/agent-memory">Agents forget across steps and sessions</a></li><li><a href="/topic/context-compaction">Context compaction: summarize, compress, and curate the working set</a></li></ul></div></aside>
-<section class="foundation-section foundation-new"><div class="foundation-rail">What's new in the evidence</div><div class="foundation-prose"><ol class="foundation-new-list"><li><time datetime="2026-11-11">Nov 11, 2026</time><a href="#ev-stale-instruction-files-2026-documentation-debt">When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents</a></li><li><time datetime="2026-08-15">Aug 15, 2026</time><a href="#ev-chakrabarti-2026-catastrophic-remembering-theory">Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding</a></li><li><time datetime="2026-08-15">Aug 15, 2026</time><a href="#ev-chakrabarti-2026-catastrophic-remembering-benchmark">Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding</a></li></ol></div></section>
-<section class="foundation-section"><div class="foundation-rail">Short answer</div><div class="foundation-prose"><p>Appending an instruction costs one line. Safely deleting one requires proving it will not reintroduce the failure it was added to prevent. Once that reason is forgotten, the proof means reasoning about how the instruction interacts with every other instruction in the file, a cost that grows exponentially with file size. Nobody pays it, so the file only grows. Writing the rationale as a comment next to each rule is the one intervention shown to reverse this. Surviving rules also rot: agents act on a stale path or command and never fix the file.</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">Builder model</div><div class="foundation-prose"><p>Model an instruction file as an append-only log with hidden debt, not a document you tidy now and then. Every rule added without its *why* is a future deletion decision that gets more expensive as the file grows. &quot;Clean sweep&quot; rewrites reset the size but not the asymmetry, so growth resumes on the next commit. The fix has to change the cost of deletion, not the current size.</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">Mechanism</div><div class="foundation-prose"><p><strong>Append is cheap; verified delete is exponential.</strong> Adding instruction <code>|D|+1</code> is O(1). Removing an old instruction whose purpose is lost means checking whether any subset of the other instructions depends on it, which is O(2^|D|) in the worst case. The rational default becomes &quot;leave it in.&quot;</p>
-<p><strong>Real repositories show the signature.</strong> The catastrophic-remembering study tracked 247,694 instruction lifetimes and found files growing +226% over their lifetime, adding a net +4.9 instructions per commit. The older an instruction is, the less likely anyone removes it.</p>
-<p><strong>The bottleneck is the missing rationale, not the count.</strong> A comment stating what an instruction guards against turns &quot;why is this here&quot; from a reconstruction-by-testing problem into a fact you can read and re-check. In the paper&#x27;s controlled test, rationale comments cut excess instructions from +211.3% to +1.4% over the known-optimal set and improved real-world instruction-following by up to 23.1%. The comments change whether the agent follows instructions correctly, not just file size.</p>
-<p><strong>Kept rules go stale, and agents obey them.</strong> In a 732-trajectory study, agents followed a stale instruction whenever it was relevant to the task, sometimes even with the correct path visible elsewhere. They usually recovered from the immediate failure, so the task still passed, but none repaired the file. A stale test command cost about a third more tool calls on every run.</p>
-<p><strong>It generalizes beyond CLAUDE.md.</strong> Any accreting instruction surface an agent or team treats as authoritative, such as system prompts, runbooks, or review checklists, has the same asymmetry.</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">Math intuition</div><div class="foundation-prose"><p>&quot;Safe to delete&quot; means checking instruction A&#x27;s effect across every combination of the other instructions still present, because instruction B might only matter *because* A exists. A set of size <code>n</code> has <code>2^n</code> subsets, so the check grows exponentially:</p>
-<ul><li>10 instructions: 1,024 combinations.</li><li>30 instructions: over a billion.</li></ul>
-<p>Neither a person nor an agent can run that check without a stated reason for each instruction. A rationale comment replaces the exponential search over hidden interactions with a linear read of stated dependencies: for each rule, is the reason it was added still true?</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">How to apply</div><div class="foundation-prose"><ul><li><strong>Write the why next to every new rule</strong> in CLAUDE.md, AGENTS.md, or a system prompt: the failure it prevents or the constraint it enforces. Brevity and better organization were not the measured fix; rationale comments were.</li><li><strong>Delete rules whose stated reason is stale first.</strong> A documented rationale turns a combinatorial guess into one fact-check.</li><li><strong>Track net instructions added per commit</strong> on any file agents read as instructions. Steady upward drift with no deletions is the growth signature.</li><li><strong>Treat old, undocumented rules as your highest-risk debt.</strong> Deletion likelihood falls with age, so the longer an unexplained rule survives, the less likely it is ever reconsidered.</li><li><strong>Check instruction files against the code in CI.</strong> Assert that every path and command the file names still exists or runs; a stale rule costs every later session.</li><li><strong>Delete a stale rule you cannot fix right away.</strong> Removal prevented most obsolete-path operations; only correction prevented all.</li></ul></div></section>
-<section class="foundation-section"><div class="foundation-rail">Failure modes</div><div class="foundation-prose"><ul><li>Deleting an old, undocumented rule on a hunch, triggering the regression it silently prevented and making the team afraid to delete anything again.</li><li>Fixing for shorter instructions instead of documented reasons.</li><li>Judging an instruction file by task success, which hides the extra tool calls a stale rule adds.</li><li>Expecting the agent to repair a stale rule it tripped over; none did.</li><li>Citing the 99.3% bloat reduction or 23.1% gain as replicated results rather than one preprint&#x27;s figures.</li><li>Confusing this with session context bloat: this is a persistent file growing across commits, not a conversation growing turn by turn.</li></ul></div></section>
-<section class="foundation-section"><div class="foundation-rail">Related</div><div class="foundation-prose"><p>See <a href="/topic/agent-memory">agent memory</a> for how agents retain and lose information, and <a href="/topic/context-compaction">context compaction</a> for shrinking context without losing what matters. <code>agent-context-lifecycle</code> covers the sibling problem of a single session&#x27;s context cost growing quadratically.</p></div></section>
-<section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 4 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-stale-instruction-files-2026-documentation-debt"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.09802" target="_blank" rel="noopener">When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-11">added Nov 11, 2026</time> · <a href="/story/569b9613f4d348fe">in the feed</a></span><p>Three real stale AGENTS.md/CLAUDE.md instructions (a test command, a code location, an add-a-component procedure), each left stale, corrected, or removed, over 22 maintenance tasks and 732 trajectories from two models. Agents followed stale guidance when it was task-relevant, sometimes despite correct information elsewhere. The stale test command cost Claude Sonnet 5.5 about two extra tool calls per run, a third more; other cases showed no detectable difference. No agent repaired the file. Correcting removed all obsolete-path operations; removing prevented most.</p></li><li id="ev-chakrabarti-2026-catastrophic-remembering-theory"><span class="foundation-evidence-kind">Theory</span><a href="http://arxiv.org/abs/2608.11095" target="_blank" rel="noopener">Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding</a><span class="foundation-evidence-tier">theory/paper-backed</span><span class="foundation-evidence-meta"><time datetime="2026-08-15">added Aug 15, 2026</time></span><p>Names &#x27;catastrophic remembering&#x27;, the inverse of catastrophic forgetting, and traces it to a cost asymmetry. Appending an instruction to a prompt of |D| instructions is O(1). Once the rationale is lost, proving a deletion causes no regression costs O(2^|D|) in the worst case, because the instruction can interact with any subset of the others. Single-author preprint (submitted 2026-08-11), not yet independently replicated.</p></li><li id="ev-chakrabarti-2026-catastrophic-remembering-benchmark"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2608.11095" target="_blank" rel="noopener">Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-08-15">added Aug 15, 2026</time> · <a href="/story/ffff9fe41413e4ac">in the feed</a></span><p>Tracks 247,694 instruction lifetimes in 1,867 repositories: instruction files grow +226% over their lifetime, +4.9 net instructions per commit, and deletion hazard falls with age (log-hazard -0.032/commit). In synthetic &#x27;verifiable worlds&#x27; built by inverting IFEval, rationale comments cut excess instructions from +211.3% to +1.4% (a 99.3% reduction) and improved WildIFEval instruction-following by up to 23.1%. Single-author preprint; numbers not yet independently replicated.</p></li><li id="ev-agent-instruction-file-growth-editorial-synthesis"><span class="foundation-evidence-kind">Editorial</span>Single-paper caveat and relation to session context growth<span class="foundation-evidence-tier">editorial inference</span><span class="foundation-evidence-meta"><time datetime="2026-08-15">added Aug 15, 2026</time></span><p>Editorial synthesis: the cost-asymmetry mechanism and the direction of the fix are worth acting on before replication; treat the exact percentages as one paper&#x27;s figures. This differs from agent-context-lifecycle, which covers a live session&#x27;s context cost growing turn by turn. Here a persistent instruction file grows across commit history because deletions become unverifiable once a rule&#x27;s reason is lost.</p></li></ol></section></div>
+<section class="foundation-section foundation-new"><div class="foundation-rail">What's new in the evidence</div><div class="foundation-prose"><ol class="foundation-new-list"><li><time datetime="2026-12-04">Dec 4, 2026</time><a href="#ev-sharma-2026-instruction-file-adoption">The Exponential Rise of Agent Instruction Files</a></li><li><time datetime="2026-11-11">Nov 11, 2026</time><a href="#ev-stale-instruction-files-2026-documentation-debt">When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents</a></li><li><time datetime="2026-08-15">Aug 15, 2026</time><a href="#ev-chakrabarti-2026-catastrophic-remembering-theory">Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding</a></li></ol></div></section>
+<section class="foundation-section"><div class="foundation-rail">Short answer</div><div class="foundation-prose"><p>지침을 추가하는 데는 한 줄이면 된다. 안전하게 삭제하려면 그 지침이 막으려던 실패가 다시 나타나지 않는다는 것을 증명해야 한다. 이유를 잊고 나면 이 증명은 해당 지침이 파일 안의 다른 모든 지침과 어떻게 상호작용하는지 따져 보는 일이 되고, 그 비용은 파일 크기에 따라 지수적으로 커진다. 아무도 이 비용을 치르지 않으므로 파일은 커지기만 한다. 각 규칙 옆에 근거를 주석으로 적는 것이 이 흐름을 되돌리는 것으로 확인된 유일한 개입이다. 남아 있는 규칙도 낡는다. 에이전트는 낡은 경로나 명령을 따라 동작하고 파일을 고치지 않는다.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">Builder model</div><div class="foundation-prose"><p>지침 파일은 가끔 정리하는 문서가 아니라, 숨은 부채를 안은 추가 전용 로그로 모델링해야 한다. *이유* 없이 추가한 규칙은 모두 미래의 삭제 결정이며, 파일이 커질수록 그 비용은 더 비싸진다. &quot;전면 정리&quot; 식 재작성은 크기만 되돌릴 뿐 비대칭은 그대로여서 다음 커밋부터 다시 커진다. 해법은 현재 크기가 아니라 삭제 비용을 바꾸는 것이어야 한다.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">Mechanism</div><div class="foundation-prose"><p><strong>추가는 저렴하고, 검증된 삭제는 지수적이다.</strong> 지침 <code>|D|+1</code>을 추가하는 비용은 O(1)이다. 목적을 잃은 기존 지침을 제거하려면 나머지 지침의 어떤 부분집합이 그 지침에 의존하는지 확인해야 하며, 최악의 경우 O(2^|D|)다. 그래서 합리적인 기본 선택은 &quot;그냥 둔다&quot;가 된다.</p>
+<p><strong>실제 저장소에서도 같은 양상이 나타난다.</strong> catastrophic-remembering 연구는 247,694개의 지침 수명을 추적해, 파일이 수명 동안 +226% 커지고 커밋당 순 +4.9개의 지침이 늘어난다는 것을 확인했다. 지침이 오래될수록 누군가 제거할 가능성은 낮아진다.</p>
+<p><strong>병목은 개수가 아니라 근거의 부재다.</strong> 지침이 무엇을 막는지 적은 주석은 &quot;이게 왜 여기 있지&quot;라는 문제를 테스트로 역추적해야 하는 문제에서, 읽고 다시 확인할 수 있는 사실로 바꾼다. 논문의 통제 실험에서 근거 주석은 알려진 최적 집합 대비 초과 지침을 +211.3%에서 +1.4%로 줄였고, 실제 지침 준수는 최대 23.1% 개선했다. 이 주석은 파일 크기뿐 아니라 에이전트가 지침을 올바르게 따르는지 여부도 바꾼다.</p>
+<p><strong>남겨 둔 규칙은 낡고, 에이전트는 그것을 따른다.</strong> 732개 궤적 연구에서 에이전트는 낡은 지침이 작업과 관련 있을 때마다 이를 따랐고, 올바른 경로가 다른 곳에 보이는데도 따르는 경우가 있었다. 대개 당장의 실패에서는 회복해 작업은 통과했지만, 파일을 고친 에이전트는 없었다. 낡은 테스트 명령은 매 실행마다 도구 호출을 약 3분의 1 더 소모하게 했다.</p>
+<p><strong>이제 에이전트도 파일을 작성한다.</strong> 지침 파일이 있는 스타 상위 52개 저장소에서, 이 파일에 대한 AI 작성 커밋 비율은 2025년 후반 6%에서 1년 뒤 22%로 올랐다. 에이전트에는 규칙이 유지되었는지 확인하는 장치가 없으므로, 검사가 뒷받침하지 않는 한 추가된 규칙은 강제되지 않는 텍스트일 뿐이다.</p>
+<p><strong>CLAUDE.md에만 해당하는 문제가 아니다.</strong> 시스템 프롬프트, 런북, 리뷰 체크리스트처럼 에이전트나 팀이 권위 있는 것으로 취급하며 계속 쌓이는 지침 영역에는 모두 같은 비대칭이 있다.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">Math intuition</div><div class="foundation-prose"><p>&quot;삭제해도 안전하다&quot;는 것은 지침 A의 영향을 남아 있는 나머지 지침의 모든 조합에 대해 확인한다는 뜻이다. 지침 B는 A가 존재하기 *때문에* 의미가 있을 수도 있기 때문이다. 크기 <code>n</code>인 집합에는 <code>2^n</code>개의 부분집합이 있으므로 검사량은 지수적으로 늘어난다.</p>
+<ul><li>지침 10개: 1,024개 조합.</li><li>지침 30개: 10억 개 이상.</li></ul>
+<p>사람이든 에이전트든 지침마다 명시된 이유가 없으면 이 검사를 수행할 수 없다. 근거 주석은 숨은 상호작용에 대한 지수적 탐색을, 명시된 의존성을 선형으로 읽는 작업으로 바꾼다. 각 규칙에 대해 추가된 이유가 여전히 참인지만 확인하면 된다.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">How to apply</div><div class="foundation-prose"><ul><li><strong>새 규칙마다 이유를 옆에 적는다.</strong> CLAUDE.md, AGENTS.md, 시스템 프롬프트에서 해당 규칙이 막는 실패나 강제하는 제약을 적는다. 측정으로 효과가 확인된 해법은 간결함이나 더 나은 구성이 아니라 근거 주석이었다.</li><li><strong>명시된 이유가 낡은 규칙부터 삭제한다.</strong> 문서화된 근거는 조합 추측을 한 번의 사실 확인으로 바꾼다.</li><li><strong>에이전트가 지침으로 읽는 파일마다 커밋당 순 추가 지침 수를 추적한다.</strong> 삭제 없이 꾸준히 늘어나는 추세가 비대화의 징후다.</li><li><strong>오래되고 문서화되지 않은 규칙을 가장 위험한 부채로 본다.</strong> 삭제 가능성은 나이가 들수록 떨어지므로, 설명 없는 규칙이 오래 살아남을수록 다시 검토될 가능성은 낮아진다.</li><li><strong>CI에서 지침 파일을 코드와 대조해 검사한다.</strong> 파일에 적힌 모든 경로와 명령이 여전히 존재하거나 실행되는지 단언한다. 낡은 규칙은 이후 모든 세션에 비용을 부과한다.</li><li><strong>에이전트가 작성한 파일 수정도 코드처럼 리뷰하고,</strong> 근거 없이 들어온 새 규칙은 반려한다.</li><li><strong>기계적으로 검사할 수 있는 규칙은 검사로 바꿔</strong> 에이전트가 작업하는 동안 실행하고, 판단이 필요한 규칙만 산문으로 남긴다.</li><li><strong>바로 고칠 수 없는 낡은 규칙은 삭제한다.</strong> 제거만으로도 오래된 경로를 대상으로 한 작업 대부분을 막았고, 모두 막은 것은 수정뿐이었다.</li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Failure modes</div><div class="foundation-prose"><ul><li>근거 없는 오래된 규칙을 감으로 삭제했다가, 그 규칙이 조용히 막고 있던 회귀를 일으켜 팀이 다시는 무엇도 지우지 못하게 되는 것.</li><li>문서화된 이유 대신 더 짧은 지침을 목표로 고치는 것.</li><li>작업 성공 여부로 지침 파일을 평가해, 낡은 규칙이 더하는 추가 도구 호출을 가리는 것.</li><li>에이전트가 걸려 넘어진 낡은 규칙을 직접 고쳐 주리라 기대하는 것. 고친 에이전트는 없었다.</li><li>99.3% 비대화 감소나 23.1% 개선을 재현된 결과가 아니라 하나의 프리프린트 수치로 인용하는 것.</li><li>세션 컨텍스트 비대화와 혼동하는 것. 여기서 다루는 것은 대화가 턴마다 길어지는 문제가 아니라, 커밋을 거치며 커지는 영속 파일이다.</li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Related</div><div class="foundation-prose"><p>에이전트가 정보를 유지하고 잃는 방식은 <a href="/topic/agent-memory">에이전트 메모리</a>, 중요한 내용을 잃지 않으면서 컨텍스트를 줄이는 방법은 <a href="/topic/context-compaction">컨텍스트 압축</a>을 참고. <code>agent-context-lifecycle</code>은 단일 세션의 컨텍스트 비용이 제곱으로 늘어나는 관련 문제를 다룬다.</p></div></section>
+<section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 5 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-sharma-2026-instruction-file-adoption"><span class="foundation-evidence-kind">Benchmark</span><a href="https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html" target="_blank" rel="noopener">The Exponential Rise of Agent Instruction Files</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-04">added Dec 4, 2026</time> · <a href="/story/513a74769bddb766">in the feed</a></span><p>GitHub code-search counts, forks and archived repositories excluded: AGENTS.md files grew from about 20,000 in August 2025 to 1.4 million on 2026-11-27 (719,000 at a repository root); CLAUDE.md reached 1.1 million. 52 of the 100 most-starred repositories carry an instruction file. Excluding one outlier project, declared AI-written commits to those files rose from 6% in Q4 2025 to 22% in October-November 2026, a lower bound. Researcher&#x27;s blog post, not peer reviewed.</p></li><li id="ev-stale-instruction-files-2026-documentation-debt"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.09802" target="_blank" rel="noopener">When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-11">added Nov 11, 2026</time> · <a href="/story/569b9613f4d348fe">in the feed</a></span><p>Three real stale AGENTS.md/CLAUDE.md instructions (a test command, a code location, an add-a-component procedure), each left stale, corrected, or removed, over 22 maintenance tasks and 732 trajectories from two models. Agents followed stale guidance when it was task-relevant, sometimes despite correct information elsewhere. The stale test command cost Claude Sonnet 5.5 about two extra tool calls per run, a third more; other cases showed no detectable difference. No agent repaired the file. Correcting removed all obsolete-path operations; removing prevented most.</p></li><li id="ev-chakrabarti-2026-catastrophic-remembering-theory"><span class="foundation-evidence-kind">Theory</span><a href="http://arxiv.org/abs/2608.11095" target="_blank" rel="noopener">Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding</a><span class="foundation-evidence-tier">theory/paper-backed</span><span class="foundation-evidence-meta"><time datetime="2026-08-15">added Aug 15, 2026</time></span><p>Names &#x27;catastrophic remembering&#x27;, the inverse of catastrophic forgetting, and traces it to a cost asymmetry. Appending an instruction to a prompt of |D| instructions is O(1). Once the rationale is lost, proving a deletion causes no regression costs O(2^|D|) in the worst case, because the instruction can interact with any subset of the others. Single-author preprint (submitted 2026-08-11), not yet independently replicated.</p></li><li id="ev-chakrabarti-2026-catastrophic-remembering-benchmark"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2608.11095" target="_blank" rel="noopener">Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-08-15">added Aug 15, 2026</time> · <a href="/story/ffff9fe41413e4ac">in the feed</a></span><p>Tracks 247,694 instruction lifetimes in 1,867 repositories: instruction files grow +226% over their lifetime, +4.9 net instructions per commit, and deletion hazard falls with age (log-hazard -0.032/commit). In synthetic &#x27;verifiable worlds&#x27; built by inverting IFEval, rationale comments cut excess instructions from +211.3% to +1.4% (a 99.3% reduction) and improved WildIFEval instruction-following by up to 23.1%. Single-author preprint; numbers not yet independently replicated.</p></li><li id="ev-agent-instruction-file-growth-editorial-synthesis"><span class="foundation-evidence-kind">Editorial</span>Single-paper caveat and relation to session context growth<span class="foundation-evidence-tier">editorial inference</span><span class="foundation-evidence-meta"><time datetime="2026-08-15">added Aug 15, 2026</time></span><p>Editorial synthesis: the cost-asymmetry mechanism and the direction of the fix are worth acting on before replication; treat the exact percentages as one paper&#x27;s figures. This differs from agent-context-lifecycle, which covers a live session&#x27;s context cost growing turn by turn. Here a persistent instruction file grows across commit history because deletions become unverifiable once a rule&#x27;s reason is lost.</p></li></ol></section></div>
     </section>
 
     <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
+      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
     </footer>
   </main>
   <script>
@@ -337,12 +341,6 @@
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        var btn = document.getElementById('themeToggle');
-        if (btn) {
-          btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-          btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-          btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-        }
       }
       var btn = document.getElementById('themeToggle');
       if (btn) {
@@ -368,7 +366,7 @@
           }
           var done = function () {
             var label = share.textContent;
-            share.textContent = '✓ Link copied';
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
             share.classList.add('copied');
             setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
           };
@@ -380,7 +378,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

@@ -1,0 +1,170 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/speculative-decoding",
+  "source_hash": "20608fd7ead3a444edc6ade8e271d56e20dfc2ad7a2f09dcde976b1565650b4c",
+  "translated_at": "2026-12-06T08:31:39.610607+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "speculative-decoding",
+  "title": "Как спекулятивное декодирование ускоряет инференс LLM?",
+  "question": "How does speculative decoding speed up LLM inference?",
+  "summary": "Спекулятивное декодирование дёшево набрасывает черновик из нескольких токенов, а затем проверяет их за один параллельный проход через целевую модель. Это сокращает задержку декодирования и не меняет распределение выходных данных, если догадки черновика достаточно хороши, чтобы окупить затраты.",
+  "status": "active",
+  "cluster": "operations",
+  "cluster_label": "Cost, latency, and operations",
+  "updated": "2026-12-04",
+  "latest_evidence_added": "2026-12-04",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Декодирование занимает основную часть реального времени работы агента, и по умолчанию оно строго последовательное: на вход один токен, один полный прямой проход, на выходе один токен — и так для каждого токена в каждом ходе. Спекулятивное декодирование — единственный рычаг снижения задержки, который сокращает эти последовательные затраты, не трогая веса модели, не требуя сквозного переобучения и не жертвуя качеством ответов. Поэтому его стоит понимать как механизм, о котором можно рассуждать, а не как флаг сервинга, который включаешь наудачу.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Дешёвый процесс-черновик предлагает несколько токенов вперёд относительно того места, до которого целевая модель реально дошла в декодировании. Затем целевая модель проверяет все эти догадки за один прямой проход, а не по одной. Токены, которые целевая модель выдала бы и сама, принимаются бесплатно; первая догадка, с которой она не согласна, отбрасывается, и с этого места токен корректно сэмплируется заново. Математика принятия и отклонения гарантирует, что итоговый выход имеет в точности то же распределение, что и при работе одной целевой модели. Ускорение появляется оттого, что последовательная зависимость превращается в параллельную проверку, а не оттого, что модель аппроксимируется.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>При типичных для сервинга размерах батча декодирование упирается в пропускную способность памяти, а не в вычисления: большая часть шага декодирования уходит на прогон весов модели через GPU, при этом FLOPs остаются в избытке. Спекулятивное декодирование тратит этот запас вычислений. Проверка нескольких токенов черновика за один прямой проход стоит примерно столько же реального времени, сколько обычное получение одного токена: узкое место — обращения к памяти — почти не растёт, а дополнительные параллельные вычисления почти бесплатны. Так продолжается, пока батч не вырастет настолько, что загрузит чип целиком.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>Один цикл декодирования состоит из трёх шагов:</p>\n<ul><li><strong>Черновик.</strong> Дешёвый процесс — гораздо меньшая отдельная модель или лёгкая голова, обученная вместе с целевой моделью, — авторегрессивно предлагает несколько токенов-кандидатов вперёд от текущей позиции.</li><li><strong>Проверка.</strong> Целевая модель делает один прямой проход сразу по всем токенам черновика и получает вероятности следующего токена во всех позициях одновременно. Именно это и даёт параллелизм: прямой проход трансформера по своей природе параллелен по позициям — последовательным всегда было только пошаговое *сэмплирование* токенов.</li><li><strong>Принятие или отклонение.</strong> Кандидаты просматриваются слева направо. Токен черновика принимается с вероятностью <code>min(1, p_target(x) / q_draft(x))</code>. На первом токене, не прошедшем проверку, все последующие токены черновика отбрасываются, а эта позиция пересэмплируется из скорректированного остаточного распределения, после чего с неё начинается следующий цикл черновика.</li></ul>\n<p>Инженерные достижения, сделавшие этот приём стандартом сервинга (EAGLE и его преемник EAGLE-3, который теперь работает в vLLM на AMD Instinct с ускорением по пропускной способности примерно в 2 раза), почти целиком относятся к шагу с черновиком. Вместо независимо обученной малой модели они обучают лёгкую голову авторегрессивно предсказывать признаки следующего скрытого состояния самой целевой модели. Поскольку черновик строится на внутреннем состоянии целевой модели, а не на отдельно обученном приближении, его догадки гораздо лучше совпадают с реальным выбором целевой модели. Благодаря этому доля принятых токенов растёт достаточно, чтобы окупить дополнительный проход проверки.</p>\n<p><strong>У черновика есть цена по памяти.</strong> Черновик со слоями внимания держит собственный KV-кэш рядом с кэшем целевой модели. vLLM теперь планирует его как отдельную группу кэша, а скользящее окно черновика в 2048 токенов не даёт этому кэшу расти вместе с контекстом.</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>Обоснование корректности — модифицированная схема отбраковочной выборки. Для распределения черновика <code>q</code> и целевого распределения <code>p</code> токен <code>x</code> из черновика принимается с вероятностью <code>min(1, p(x)/q(x))</code>. При отклонении токен пересэмплируется из остаточного распределения <code>max(0, p(x) - q(x))</code> после нормировки. Сумма ветки принятия и ветки «отклонить и пересэмплировать» по всем возможным токенам в точности воспроизводит <code>p(x)</code> независимо от того, чему равно <code>q</code>: черновик может плохо угадывать, и математика всё равно работает, просто принятие случается реже. Черновик — это *бесплатная информация*, но никогда не *другая информация*: плохой черновик стоит скорости, но не корректности.</p>\n<p>Обоснование скорости следует из описанной выше модели с упором в память. Если один шаг декодирования занимает время <code>T</code>, в основном не зависящее от небольшого роста вычислений, то проверка <code>k</code> токенов черновика за один шаг всё равно стоит примерно <code>T</code>, а не <code>k · T</code>. Принятие в среднем <code>α · k</code> токенов за шаг проверки (<code>α</code> — доля принятых токенов) превращает <code>α · k</code> последовательных шагов в один, поэтому достижимое ускорение примерно равно <code>1 + α · k</code> — пока размер батча не вырастет настолько, что GPU упрётся в вычисления и допущение «<code>T</code> независимо от <code>k</code>» перестанет выполняться.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li>Измеряйте долю принятых токенов на собственном трафике, прежде чем верить заявленному вендором множителю пропускной способности. Структурированный вывод (код, JSON, аргументы вызова инструментов) принимается заметно чаще, чем свободный текст.</li><li>Для вывода, ограниченного грамматикой, пусть грамматика сама предлагает вынужденные токены. Grammar-as-a-Draft увеличил среднюю длину принятой последовательности с 2,06 до 5,43 на JSON; сначала проведите оценку качества вывода, потому что метод не строго lossless.</li><li>Предпочитайте голову-черновик на уровне признаков, обученную вместе с целевой моделью (подход EAGLE), готовой малой модели в роли черновика: вся экономика приёма определяется долей принятых токенов.</li><li>Измеряйте сквозную задержку и стоимость токена при реальной конкурентности, а не токены в секунду при одном размере батча: выигрыш уменьшается с ростом конкурентности, когда GPU переходит от упора в память к упору в вычисления.</li><li>Закладывайте в бюджет KV-кэш черновика. Предпочитайте черновик со скользящим окном и сравнивайте, сколько токенов контекста вмещает развёртывание с ним и без него; одно развёртывание vLLM выиграло 15–19%.</li><li>Относитесь к множителям вендоров (2x, 15x) как к потолкам, зависящим от нагрузки и железа, а не как к числу, которое достанется вам автоматически; проверяйте на трафике декодирования своего агента.</li><li>Сертифицируйте выкатку по каждому запросу, а не по агрегированной точности. Сравнивайте при batch-invariant ядрах, где любое расхождение реально, либо с порогом переупорядочивания, измеренным минимум на трёх репликах.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>Предположение, что ускорение бесплатно при любом батче.</strong> При высокой конкурентности вычисления проверки конкурируют с батчем; выигрыш уменьшается или исчезает, когда декодирование упирается в вычисления.</li><li><strong>Несоответствие черновика и целевой модели.</strong> Посторонняя малая модель или голова, обученная под другой чекпойнт, резко снижает долю принятых токенов, и декодирование может стать медленнее, чем без спекуляции.</li><li><strong>Восприятие громких множителей как гарантированных.</strong> Совместно спроектированный бенчмарк отражает одну модель, один размер батча и один ускоритель; у вас выигрыш часто будет заметно меньше.</li><li><strong>Обвинение спекуляции в шуме от батчей.</strong> В одном исследовании на vLLM она изменила около 1,5–1,8% оценённых ответов — не больше, чем переупорядочивание тех же запросов. При batch-invariant ядрах она в точности воспроизвела эталонный текст. Большее расхождение там — это баг принятия/отклонения.</li><li><strong>Чтение длины принятой последовательности как ускорения.</strong> Между ними стоят вычисления черновика, планирование и конкурентность.</li><li><strong>Называть lossless любой вариант.</strong> Грамматические черновики, принимаемые с вероятностью 1, могут сдвигать распределение выходных данных.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>О текущих новостях по вендорам и железу — в теме <a href=\"/topic/speculative-decoding\">спекулятивное декодирование</a>, а о том, почему строго последовательный цикл декодирования, на который нацелен этот приём, вообще занимает основную часть реального времени агента, — в теме <a href=\"/topic/agent-latency\">задержка агента</a>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "vllm-dspark-dflash2-draft-kv-2026",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+      "note": "Draft models for Kimi K3.1 Pro (DSpark) and Muse Spark Open (DFlash2), each proposing seven tokens. Kimi acceptance length: 5.566 on GSM8K, 4.16 on SPEED-Bench coding. Muse's largest single-trial throughput gain was 3.53x. The draft's KV cache is a serving cost: a 2,048-token sliding-window draft in its own vLLM cache group let the deployment hold 15% more KV tokens on prefill and 19% on decode than a draft sharing the target's attention design. Vendor-reported.",
+      "added": "2026-12-04",
+      "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+      "sid": "7614136c26e5a116"
+    },
+    {
+      "id": "grammar-as-a-draft-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Grammar-as-a-Draft: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs",
+      "note": "Merges grammar-forced tokens (the only legal next token) into the draft row and accepts them without computing logits. On a JSON benchmark on TPU v7x, mean acceptance length rises from 2.06 to 5.43 with an MTP drafter, decoding 2.66-2.81x faster at batch 1 and 1.14-1.70x at batch 64. Caveat from the authors: accepting grammar drafts with probability 1 can shift the output distribution relative to grammar-masked decoding.",
+      "added": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.28349",
+      "sid": "b6559df505fa2a9e"
+    },
+    {
+      "id": "exact-on-paper-serving-flips-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests",
+      "note": "Serves one 4B model in vLLM and grades 3,380 requests per configuration. With default kernels, exact features including speculative decoding flip 1.47-1.78% of graded outcomes, none above the 1.72% floor from merely reordering requests. With batch-invariant kernels, speculative decoding reproduces the reference text on every request. A gate comparing a single replica pair rejected an unchanged configuration.",
+      "added": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.29663",
+      "sid": "3515c9dc9a088b85"
+    },
+    {
+      "id": "leviathan-2023-speculative-decoding",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "note": "Introduces speculative decoding and proves the accept/reject scheme reproduces the target model's output distribution exactly, so the speedup carries no quality trade-off.",
+      "added": "2026-07-15",
+      "url": "https://arxiv.org/abs/2211.17192"
+    },
+    {
+      "id": "chen-2023-speculative-sampling",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+      "note": "Independently formalizes speculative sampling with the same modified-rejection-sampling correctness argument as Leviathan et al.",
+      "added": "2026-07-15",
+      "url": "https://arxiv.org/abs/2302.01318"
+    },
+    {
+      "id": "li-2024-eagle",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+      "note": "Drafts from the target model's own hidden-state features with a lightweight head instead of an independent small model. Higher acceptance rates made speculation a practical serving default.",
+      "added": "2026-07-15",
+      "url": "https://arxiv.org/abs/2401.15077"
+    },
+    {
+      "id": "vllm-eagle3-amd-instinct-2026",
+      "kind": "story",
+      "tier": "source story",
+      "title": "EAGLE-3 Speculative Decoding on AMD Instinct GPUs: Training and Serving with vLLM and AMD Quark",
+      "note": "EAGLE-3 in a real vLLM serving stack on AMD Instinct GPUs: 2.00x throughput on Kimi-K2.5 and 1.79x on MiniMax-M2.5. Shows the pattern ships across accelerator vendors. Vendor-reported.",
+      "added": "2026-07-15",
+      "sid": "f0c08e4beff850db"
+    },
+    {
+      "id": "modal-decagon-specdec-2026",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Achieve state-of-the-art inference latencies with speculative decoding",
+      "note": "Modal and Decagon production write-up treating speculative decoding as workload-specific draft/target tuning, not a flip-a-switch default.",
+      "added": "2026-07-15",
+      "sid": "62173e9d865bdec2"
+    },
+    {
+      "id": "nvidia-dflash-blackwell-2026",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer",
+      "note": "DFlash on NVIDIA Blackwell reports up to 15x when the draft/verify pair is co-designed with the accelerator. A vendor ceiling number, not a typical one; compare roughly 1.8-2x in less specialized stacks.",
+      "added": "2026-07-15",
+      "sid": "99bd515fd5fd8083"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "speculative-decoding",
+      "title": "Speculative decoding: draft cheaply, verify in parallel"
+    },
+    {
+      "slug": "agent-latency",
+      "title": "Agent loops multiply per-call latency into slow, expensive runs"
+    },
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "f5c896f0f1e259aa",
+      "summary": "31cac09a7cce45bd",
+      "sections[0].html": "d0d4d86ee9bcc397",
+      "sections[1].html": "0dfb1910e878ced2",
+      "sections[2].html": "2845345705bd88c5",
+      "sections[3].html": "c728eae26ffcebca",
+      "sections[4].html": "babc5f37a441c39b",
+      "sections[5].html": "e8ba97d70f8e1eb6",
+      "sections[6].html": "1cc5356cb8a7381c",
+      "sections[7].html": "26ea3b9eb3a05743"
+    }
+  }
+}

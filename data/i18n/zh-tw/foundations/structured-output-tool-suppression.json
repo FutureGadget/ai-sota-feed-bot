@@ -1,0 +1,98 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/structured-output-tool-suppression",
+  "source_hash": "051f9299d6b5a1ecc77ea55ba2e36424c5388d04c1a94d430a22bac81794a994",
+  "translated_at": "2026-12-06T09:03:46.089444+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "structured-output-tool-suppression",
+  "title": "為何強制結構化輸出會讓我的代理停止呼叫工具？",
+  "question": "Why does forcing structured output make my agent stop calling tools?",
+  "summary": "同時啟用 JSON Schema 限制與工具呼叫時，開放權重模型可能悄悄停止呼叫工具：schema 會被編譯成 token 遮罩，使工具呼叫的 token 無法被產生，而分別測試這兩項能力的檢查都能通過。",
+  "status": "active",
+  "cluster": "tool-use",
+  "cluster_label": "Tool use and agents",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-07-03",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>如果代理需要呼叫工具，同時又必須回傳符合 JSON Schema 的輸出，這兩項限制可能互相衝突。在數個開放權重模型系列上，同時啟用兩者會讓模型悄悄不再呼叫工具，但沒有 schema 時它能正常呼叫工具，沒有工具時也能正常產生有效的 JSON。系統不會報錯，下游「是否為有效 JSON」的檢查也不會發現問題。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>工具呼叫與 JSON Schema 限制各自單獨運作都沒問題，但同時使用時，多個開放權重模型會出現工具抑制（Tool Suppression）：輸出符合 schema，卻沒有任何工具呼叫。原因在解碼器，而非模型的推理：schema 會被編譯成一套文法，在每個步驟遮罩哪些 token 合法，而這個遮罩可能使工具呼叫的 token 無法被產生。目前有一種免訓練的修正方式：將工具呼叫與 schema 強制執行分成兩個獨立階段。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>應將工具呼叫與結構化輸出視為同一個解碼流程上的兩項限制，而不是能在不同測試套件中分別驗證的兩個功能。以文法為基礎的 schema 強制執行並非抑制不允許的 token，而是直接移除它們。如果某個工具呼叫序列不在 schema 的文法中，模型就沒有路徑能輸出它，不論模型原本會如何選擇。這個錯誤隱藏在兩項各自看似正確的能力背後。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>受限解碼會移除選項。</strong>Schema 強制執行會將 JSON Schema 編譯成文法（通常是有限狀態或下推結構）。在每個步驟，下一個 token 的分布都會被遮罩，只保留能讓輸出維持在合法路徑上的 token。這正是結構化輸出成為保證而非請求的原因。</p>\n<p><strong>聯合限制可能讓工具呼叫無路可走。</strong>Constraint Tax 研究在多個開放權重模型系列中重現了這個現象：兩項限制同時啟用時，編譯後的文法會讓工具呼叫的 token 無法被產生，而不只是機率變低。這種抑制只出現在聯合解碼時。</p>\n<p><strong>解釋屬於假說。</strong>論文提出的 Constraint Priority Inversion 概念，即在多重限制下 schema 的滿足會凌駕於動作選擇之上，只是對行為的描述，並非經過驗證的內部機制。token 遮罩的發現才是已確立的部分。</p>\n<p><strong>解耦可避開衝突。</strong>Transparent Two-Pass Execution 先在不受限制的情況下產生推理與工具呼叫，再於第二階段套用 schema 來格式化或驗證回應。工具呼叫得以恢復，結構化輸出的保證也得以保留，且無需重新訓練。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>測試組合情境。</strong>新增一個測試案例，在啟用正式環境 schema 或回應格式限制的情況下執行工具呼叫，而不是只有兩套各自通過的測試。</li><li><strong>留意靜默抑制。</strong>回應符合 schema，但在明顯應該呼叫工具的情況下卻沒有任何工具呼叫，就是這個問題的特徵。它不會拋出例外，也不會提高錯誤率。</li><li><strong>不要用提示詞繞過。</strong>要求模型「記得使用工具」，無法解鎖解碼器在結構上封鎖的 token。</li><li><strong>先解耦再重新訓練。</strong>在微調或放棄結構化輸出之前，先讓工具選擇與工具呼叫在不受限制下執行，再另外強制執行 schema。</li><li><strong>在模型、SDK 或部署與服務堆疊升級後重新檢查。</strong>這種交互作用屬於部署與服務堆疊的細節，即使提示詞與 schema 都沒變，也可能改變。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>在不同測試套件中分別驗證工具呼叫與結構化輸出，使這種失效無法被發現。</li><li>直到有人注意到下游缺少工具活動，才發現抑制問題。</li><li>在解碼器沒有通往工具呼叫 token 的合法路徑時，仍改寫提示詞或 few-shot 範例來鼓勵使用工具。</li><li>把 Constraint Priority Inversion 當作已證實的原因，而非論文提出的假說。</li><li>用微調來修正解碼階段的交互作用，而兩階段設置在推論時就能解決。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>工具整合的失效模式請見 <a href=\"/topic/tool-use\">tool use</a>，標準化工具介面請見 <a href=\"/topic/mcp\">MCP</a>，聯合能力測試為何應納入評估套件，請見 <a href=\"/topic/agent-evaluation\">agent evaluation</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "constrainttax-2026-tool-suppression",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints",
+      "note": "With Tool Calling and JSON Schema constraints enabled together, multiple open-weight model families stop invoking tools while keeping high schema compliance; each capability works when tested alone. Traces the cause to schema grammars compiled into token masks that make tool-call tokens unreachable. Proposes Constraint Priority Inversion as a behavioral hypothesis, not a verified internal mechanism. Training-free Transparent Two-Pass Execution (unconstrained tool calls, then schema enforcement) restores tool invocation.",
+      "added": "2026-07-03",
+      "url": "http://arxiv.org/abs/2606.25605v1"
+    },
+    {
+      "id": "structured-output-tool-suppression-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "For agent builders, tool calling and structured output are usually validated as separate features. The combination needs its own explicit test, because a model can pass both checks in isolation and still go silent on tools once both constraints are active together.",
+      "added": "2026-07-03"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    },
+    {
+      "slug": "mcp",
+      "title": "Model Context Protocol: a standard interface for agent tools"
+    },
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "8fef2a26955cc7c4",
+      "summary": "bca550c7dd2239de",
+      "sections[0].html": "6454a100bdafa951",
+      "sections[1].html": "978eb25c6606293b",
+      "sections[2].html": "fb0d38a92a1a5b1f",
+      "sections[3].html": "0e73da71daf42de3",
+      "sections[4].html": "ea78bb175766eb8d",
+      "sections[5].html": "f420f37b93cd2981",
+      "sections[6].html": "c5ef7d9457207ec9"
+    }
+  }
+}

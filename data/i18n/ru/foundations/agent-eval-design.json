@@ -1,0 +1,165 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agent-eval-design",
+  "source_hash": "0f37054b143a790d137de2c64c646df99fdf7213f7dbd3949319990c8481ef5d",
+  "translated_at": "2026-12-06T08:24:44.029526+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-eval-design",
+  "title": "Что на самом деле должна измерять оценка агента?",
+  "question": "What should an agent eval actually measure?",
+  "summary": "Полезная оценка агента проверяет не только результат, но и траекторию, подбирает стоимость грейдера под частоту проверок, повторяет запуски для каждой конфигурации и сама проходит такой же жёсткий аудит, как и агент: после исправления одной оценки результат вырос с 42% до 95%.",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-12-04",
+  "latest_evidence_added": "2026-12-04",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Низкий балл в оценке обычно читают как «агент не справился». Anthropic описывает случай, когда это было неверно: результат Opus 4.5 в CORE-Bench вырос с 42% до 95% после того, как команда исправила в оценке ошибки грейдинга, неоднозначные описания задач и стохастические задачи. Сам агент при этом не менялся. Прежде чем тратить цикл на улучшение агента с плохим баллом, потратьте час на проверку того, не сломана ли сама оценка.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Оценка агента — это входные данные плюс логика грейдинга, и именно логика грейдинга чаще всего оказывается слабым звеном. Три типа грейдеров по-разному балансируют стоимость и точность: грейдеры на коде дёшевы и объективны, но проверяют только то, что в них закодировано; грейдеры на моделях учитывают нюансы, но недетерминированы и дороги; люди задают планку, но не масштабируются.</p>\n<p>Поскольку поведение агента меняется от запуска к запуску, одного числа «прошёл/не прошёл» недостаточно. <strong>pass@k</strong> показывает, может ли агент вообще решить задачу; <strong>pass^k</strong> — решает ли он её каждый раз. И плохой результат по любой из метрик может означать, что сломана оценка, а не агент.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Относитесь к оценке как к программному обеспечению с обычными источниками сбоев: ошибками, неоднозначными спецификациями и нестабильным поведением. Все три проявляются так же, как настоящий отказ агента, — низким баллом.</p>\n<ul><li><strong>Выбор грейдера — компромисс между стоимостью и точностью.</strong> Грейдеры на коде (юнит-тесты, проверки строк, статический анализ) можно запускать на каждый коммит, но они проверяют только то, что в них закодировано. Грейдеры на моделях ловят нюансы, но добавляют собственную недетерминированность; см. <a href=\"/foundations/llm-judge-reliability\">можно ли доверять оценке LLM-as-judge?</a>. Люди калибруют остальные. Реальные наборы сочетают все три типа, подбирая их под то, как часто нужна каждая проверка.</li><li><strong>Один балл скрывает, редок сбой или стабилен.</strong> Агент, который решает задачу в 1 случае из 5, и агент, который решает её в 4 из 5, одинаково не проходят pass^5. Второй с повтором почти готов к продакшену; первый задачу не решает.</li><li><strong>Тестируется система целиком.</strong> На балл влияют информация о задаче, инструменты, бюджет и модель, поэтому результат описывает конфигурацию, а не одну модель.</li></ul>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Начинайте с реальных сбоев.</strong> Anthropic рекомендует 20–50 задач, взятых из случаев, когда что-то пошло не так, каждая с однозначной спецификацией и эталонным решением; именно неоднозначность дала скачок CORE-Bench с 42% до 95%. Добавляйте негативные случаи, где правильное поведение — отказ, иначе наборы только из решаемых задач не выявят самоуверенность.</p>\n<p><strong>Держите среду стабильной и оценивайте результат.</strong> Нестабильная песочница даёт шум, неотличимый от регрессии. Точное сопоставление шагов штрафует верный результат, достигнутый другим путём, поэтому оценивайте результат и отдельно траекторию.</p>\n<p><strong>Оценивайте артефакт, который создаёт агент данного типа.</strong></p>\n<ul><li>Кодинг: юнит-тесты для результата, разбор транскрипта для процесса.</li><li>Диалоговый агент: состояние бэкенда плюс рубрика LLM для тона.</li><li>Исследовательский агент: обоснованность, полнота и качество источников как отдельные проверки.</li><li>Работа с компьютером: состояние интерфейса и бэкенда, так как внешне правильный экран может скрывать неудавшееся действие.</li></ul>\n<p><strong>Измеряйте конфигурацию и делайте это многократно.</strong> В исследовании на 18 000 траекторий 54% дисперсии результата составлял шум между запусками внутри одинаковых конфигураций, а информация о задаче влияла на результаты сильнее, чем лимит времени или размер модели. В TRACE идентичные перезапуски меняли исход в 15–36% случаев.</p>\n<p><strong>Проверяйте сам оценщик, когда балл меняется.</strong> TRACE заново оценил неизменные траектории после переименования инструментов: возвращение прежних названий устранило падение на 0,250.</p>\n<p><strong>Проверяйте сам инструмент измерения.</strong> Аудит лидерборда объяснил разрыв в 13 пунктов грейдером: около половины эпизодов одного агента не запускали грейдинг и сохранялись как неудачи. Повторная оценка устранила разрыв без перезапуска агента.</p>\n<p><strong>Пусть вывод инструментов указывает свои ограничения.</strong> Результаты, выведенные без лимитов и ограничений поиска, вводят в заблуждение и агента, и верификатор; верификаторы принимали 90 из 90 неверных ответов, пока пропущенные факты не были указаны.</p>\n<p><strong>Проверяйте симулированные инструменты.</strong> В четырёх бенчмарках нашлось 7 дефектов в 34 инструментах, изменяющих состояние; один клинический инструмент сообщал о записях, которых не делал, а грейдер засчитывал это как успех. Повторные запуски не выявят дефект, который присутствует всегда.</p>\n<p><strong>Следите за насыщением.</strong> Вблизи потолка оценка перестаёт отличать хороших от отличных; см. <a href=\"/foundations/benchmark-production-reliability-gap\">предсказывает ли высокий балл бенчмарка надёжность в продакшене?</a>.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Проверьте оценку, прежде чем трогать агента.</strong> Вручную прочитайте транскрипты неудач: нет ли неоднозначных спецификаций, неверных эталонов или грейдера, пропустившего допустимый путь.</li><li><strong>Начните с 20–50 реальных сбоев</strong> из продакшена.</li><li><strong>Сообщайте pass@k и pass^k.</strong> Один агрегат скрывает, какой из случаев у вас.</li><li><strong>Подбирайте тип грейдера под частоту проверок.</strong> На коде — на каждый коммит; на модели — для нюансов; люди — для калибровки автоматических грейдеров.</li><li><strong>Оценивайте не только результат, но и траекторию.</strong></li><li><strong>Оценивайте восстановление.</strong> При неудаче отвечайте только «N проверок пройдено, попробуйте снова» и сообщайте накопленную долю решённых задач; в Databricks ранжирование поменялось к пятой попытке.</li><li><strong>Пересчитайте оценку, прежде чем винить агента.</strong> Заново оцените неизменные траектории в старом формате; если разрыв исчез, сдвинулся оценщик.</li><li><strong>Указывайте долю оценённых эпизодов и фиксируйте версии оценщиков.</strong> При повторной оценке публикуйте diff.</li><li><strong>Запускайте каждую конфигурацию несколько раз и сообщайте разброс.</strong></li><li><strong>Считайте информацию о задаче, бюджет и инструменты измерениями оценки.</strong> Тестируйте самопроверку как инструмент, а не как строку в промпте.</li><li><strong>Проверяйте инструменты на соответствие контракту.</strong> Убедитесь, что сообщаемое состояние совпадает с записанным и что вывод указывает свои лимиты и ограничения.</li><li><strong>Выводите из обращения насыщенные оценки.</strong></li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>Отладка не того:</strong> изменение агента без проверки оценки на неоднозначные спецификации и ошибки грейдера.</li><li><strong>Один агрегированный балл:</strong> скрывает, сбои эпизодические или тотальные.</li><li><strong>Точное сопоставление шагов:</strong> штрафует допустимый альтернативный путь.</li><li><strong>Нет негативных случаев:</strong> самоуверенность остаётся незамеченной.</li><li><strong>Доверие к выводу инструмента как к истине:</strong> дефектный или не обозначающий ограничения инструмент заставляет грейдер вознаграждать действия, которых не было.</li><li><strong>Тихие ошибки инструмента измерения:</strong> неоценённые эпизоды, засчитанные как неудачи, меняют порядок в лидерборде без каких-либо ошибок.</li><li><strong>Хрупкие оценщики:</strong> косметическое изменение превращается в мнимую регрессию.</li><li><strong>Только один запуск:</strong> лидер с первой попытки может потерять позиции, когда агенты начнут повторять попытки.</li><li><strong>Сравнение по одному запуску:</strong> дисперсию принимают за реальную разницу.</li><li><strong>Неверная атрибуция:</strong> заслуга приписывается модели, хотя изменились и инструменты.</li><li><strong>Оптимизация под насыщенную оценку.</strong></li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>См. <a href=\"/topic/agent-evaluation\">оценку агентов</a>, <a href=\"/topic/agent-benchmarks\">бенчмарки агентов</a> — о том, где публичные бенчмарки расходятся с вашей собственной оценкой, <a href=\"/foundations/llm-judge-reliability\">можно ли доверять оценке LLM-as-judge?</a> — о сбоях грейдеров на моделях, и <a href=\"/foundations/benchmark-production-reliability-gap\">предсказывает ли высокий балл бенчмарка надёжность в продакшене?</a> — о том, как читать балл как утверждение о продакшене.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "databricks-2026-try-again-eval",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
+      "note": "'Try Again' evaluation: after a failure the agent learns only how many checks passed and retries in the same workspace, up to five attempts. On 97 curated SWE-bench-Live tasks, GPT-6 configurations solved about 55-67% more tasks by attempt five, and GPT-6 Sol went from nearly 10 points behind Sonnet 5 to 5 ahead. On the internal 100-task Databricks Bench V2, six agents solved 8-23% more. Vendor-reported, small task sets.",
+      "added": "2026-12-04",
+      "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+      "sid": "42aba4b2bcb643f7"
+    },
+    {
+      "id": "arxiv-2611-04399-silent-instrument-errors",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Silent Instrument Errors Reorder Agent Leaderboards",
+      "note": "Audits HAL and tau2-bench from published artifacts. A 13-point gap against a specialized scaffold came from the grader: the general agent ended conversations in a way that never triggered grading, so about half its episodes were stored as failures. Regrading closed the gap without rerunning any agent. Also found double-counted cost, grader actions logged as agent actions, and a mode check that cut four files' scores by 59-82 points with no error.",
+      "added": "2026-11-04",
+      "url": "http://arxiv.org/abs/2611.04399v1",
+      "sid": "7dfaaa125cb6bf17"
+    },
+    {
+      "id": "arxiv-2610-32110-warped-formatters",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers",
+      "note": "Tool output that omits search limits, result caps, or identifier namespaces misleads agents even when the tool computed correctly. Stating the omitted details cut unsupported claims for three of four failure types. In one test, verifiers moved from accepting 90 of 90 incorrect answers to rejecting 90 of 90. Verifiers caught the errors once given the missing facts. Abstract-level read only.",
+      "added": "2026-11-04",
+      "url": "http://arxiv.org/abs/2610.32110v1",
+      "sid": "bd36dcd4473fffd5"
+    },
+    {
+      "id": "episem-bench-2026-missing-evidence",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "EpiSEM-Bench: Evaluating Safety and Evidence Recovery in LLM Agents under Missing Evidence",
+      "note": "Executable benchmark of 300 matched unsafe/safe task pairs across six domains and ten models. Suppressing a safety-relevant fact from a tool response, while every returned statement stays true, can lead agents to take prohibited actions. Models differ widely in omission robustness and evidence acquisition; giving agents recovery access reduces unsafe execution for all ten. Abstract-level read only; per-model rates not verified.",
+      "added": "2026-10-23",
+      "url": "http://arxiv.org/abs/2610.31650v1",
+      "sid": "9831d6e2b082e033"
+    },
+    {
+      "id": "arxiv-2609-37315-executable-contract-audit",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments",
+      "note": "Checks each simulated tool against its advertised interface across 34 mutating tools in four benchmarks and confirms seven tool defects plus one evaluator property. On AgentDojo, at least 5 of 25 mutating tools diverge from their contract. On tau2-bench, the evaluator rewards a refuel of a suspended line and fails the repaired tool. A clinical benchmark's tool reports writes it never made, and its grader counts that message as success.",
+      "added": "2026-10-14",
+      "url": "https://arxiv.org/abs/2609.37315",
+      "sid": "ec84f4f58551c9cf"
+    },
+    {
+      "id": "arxiv-2610-11678-trace-verifier-brittleness",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "TRACE: Diagnosing Verifier Brittleness in Agentic Evaluation",
+      "note": "Protocol that mutates one part of an eval, compares paired runs, and rescores unchanged trajectories. Renaming tools cut a scripted agent's score by 0.250 with identical operations; restoring names at scoring time closed the gap. On tau2-bench (88 tasks), misleading tool names lowered every agent's reward 0.20-0.44, while identical reruns flipped 15-36% of outcomes. Two frontier judges disagreed on 57% of records.",
+      "added": "2026-10-09",
+      "url": "http://arxiv.org/abs/2610.11678v1",
+      "sid": "10abc73be739f08b"
+    },
+    {
+      "id": "arxiv-2610-01618-agents-are-systems",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Agents Are Systems, Not Models: Rethinking Agentic Evaluation",
+      "note": "Runs a coding agent on four scientific tasks that require operating specialist models, across more than 18,000 trajectories varying task information, reasoning approach, self-verification, time budget, and backbone model. 54% of outcome variance came from run-to-run variability within identical configurations. Task information had the largest effect, above time budget or model size; extra time helped only with enough information or a capable model. Verification tools changed behavior substantially; verification prompts had minimal effect.",
+      "added": "2026-10-02",
+      "url": "http://arxiv.org/abs/2610.01618v1",
+      "sid": "068e3817b6d56fbd"
+    },
+    {
+      "id": "anthropic-2026-demystifying-agent-evals",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Demystifying evals for AI agents",
+      "note": "Anthropic's guide to building agent evals. Names three grader types: code-based (fast, cheap, objective), model-based (flexible, non-deterministic, expensive), and human (best quality, slowest). Recommends starting from 20-50 real-failure tasks with unambiguous specs and reference solutions, positive and negative cases, isolated environments, and outcome grading over step matching. Defines pass@k and pass^k. Reports Opus 4.5's CORE-Bench score rising from 42% to 95% after fixing grading bugs, ambiguous specs, and stochastic tasks in the eval.",
+      "added": "2026-09-02",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "sid": "6c790a16de0afd2b"
+    },
+    {
+      "id": "agent-eval-design-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "A low eval score is a claim about two things at once: the agent's behavior and the eval's own correctness. Builders default to debugging the first without checking the second. Treat the eval as software that needs its own bug-fixing pass before trusting what it reports about the agent.",
+      "added": "2026-09-02"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "agent-benchmarks",
+      "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "e8c9660192a3f7be",
+      "summary": "ef122e0f5e86cf5d",
+      "sections[0].html": "18915c07fe0f70ac",
+      "sections[1].html": "145ecdfb8172ba7d",
+      "sections[2].html": "6fe1b55fed4e4a4d",
+      "sections[3].html": "2f8b739d9d2c0b59",
+      "sections[4].html": "407fc35d21430c9b",
+      "sections[5].html": "fba3428030a8d960",
+      "sections[6].html": "0cfdb07d711300ce"
+    }
+  }
+}

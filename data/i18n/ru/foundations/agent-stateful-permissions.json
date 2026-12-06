@@ -1,0 +1,147 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agent-stateful-permissions",
+  "source_hash": "6815c346b093c084d1d112d0c6ffdabe9d80840a92b5ab3ca95d9b79b1f67400",
+  "translated_at": "2026-12-06T08:27:14.409270+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-stateful-permissions",
+  "title": "Почему проверка прав, корректная для одного вызова инструмента, всё равно позволяет агенту нарушить правила при серии вызовов?",
+  "question": "Why can a permission check that's correct for a single tool call still let an agent break the rules across many?",
+  "summary": "Политика, которая проверяет каждый вызов инструмента по отдельности, может каждый раз отрабатывать верно и всё же позволить агенту превысить лимит в рамках последовательности вызовов. Пример Dogwood от AWS: лимит в $5000 обходится тремя параллельными переводами по $2000, если политика учитывает завершённые ответы, а не отправленные запросы.",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-11-25",
+  "latest_evidence_added": "2026-11-25",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если авторизация вызовов инструментов проверяет каждый запрос изолированно (классический RBAC и поведение Cedar по умолчанию), политика может быть корректной для каждого отдельного вызова и всё равно позволить агенту сделать то, что она должна была предотвратить. Пример AWS: лимит на перевод в <strong>$5000</strong>, корректно проверяемый для каждого запроса, обходится тремя параллельными переводами по <strong>$2000</strong>. Логика лимита в порядке. Ошибка в том, что правило с состоянием проверяется проверкой без состояния.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Правила о том, что агент уже сделал (одобрение перед действием, лимиты на частоту или расходы, «остановиться после обращения к конфиденциальным данным»), требуют истории событий агента, а не только текущего запроса. Dogwood от AWS добавляет в Cedar конструкцию <code>when temporal</code> с четырьмя операторами истории. Что именно считает правило, важно не меньше, чем сам оператор. Если считать *завершённые ответы*, несколько *запросов в процессе выполнения* успевают пройти проверку до того, как любой из них обновит итог.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Авторизацию стоит разделить на два вопроса, для которых нужны разные механизмы:</p>\n<ul><li><strong>Разрешён ли этот запрос сам по себе?</strong> Ответ даёт проверка без состояния: вызывающий, действие и ресурс. Большинству вызовов инструментов нужна только она.</li><li><strong>Разрешён ли он с учётом того, что агент уже сделал?</strong> Процессам одобрения, лимитам на частоту или расходы и правилам последовательности нужна история. Проверка без состояния не ответит на этот вопрос, как её ни настраивай.</li></ul>\n<p>Даже проверки с учётом истории дают сбой, если считают не то событие: завершённые действия вместо отправленных.</p>\n<p>Для долгоживущих агентов есть ещё два вопроса:</p>\n<ul><li><strong>Действительны ли ещё полномочия, с которыми начался запуск?</strong> Проверка в момент получения запроса не охватывает запуск, который продолжает работу, ждёт одобрения или повторяет попытки после того, как статус пользователя изменился.</li><li><strong>Не сдвинулся ли сам свод правил?</strong> Каждая проверка сравнивает запрос с политикой и с одобренной формой инструмента. Если ответ на запрос разрешения может изменить политику, а обновление инструмента — расширить его аргументы, каждая проверка остаётся верной относительно свода правил, который уже не совпадает с одобренным.</li></ul>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Почему по умолчанию проверка без состояния.</strong> Cedar оценивает запрос, используя только его собственный контекст: субъект, действие, ресурс и атрибуты. Именно это ограничение позволяет Cedar формально верифицировать набор политик, например доказать, что никакой запрос не оказывается одновременно разрешённым и запрещённым, не моделируя все последовательности вызовов.</p>\n<p><strong>Как Dogwood добавляет историю.</strong> Конструкция <code>when temporal</code> транслируется в обычные поля контекста Cedar, которые заполняются из истории событий до запуска вычислителя без состояния. Временные рассуждения выполняются один раз, заранее. Четыре оператора покрывают типичные случаи:</p>\n<ul><li><code>formerly</code>: произошло ли X в течение окна?</li><li><code>count_within</code>: сколько раз?</li><li><code>count_distinct_within</code>: сколько различных значений?</li><li><code>sum_within</code>: чему равна накопленная сумма?</li></ul>\n<p>Цена такова: временные условия лишаются гарантий автоматического формального анализа Cedar.</p>\n<p><strong>Ловушка параллелизма.</strong> Правило <code>sum_within(response.amount, 1h) &lt;= 5000</code> проходит все последовательные тесты. При параллельной работе три запроса по $2000 оцениваются, пока сумма завершённых переводов всё ещё равна $0, поэтому проходят все три. Если записать правило через события запросов, лазейка закрывается: запрос учитывается в момент отправки.</p>\n<p><strong>Правила, меняющиеся посреди запуска.</strong> Две статьи 2026 года показывают, как смещается точка отсчёта:</p>\n<ul><li><strong>Правка политики через ответы.</strong> Claude Code позволяет плагину или удалённому сервису ответить на запрос разрешения, и ответ может содержать обновление политики. Проверялись только добавленные разрешающие правила, поэтому ответ мог удалить запрещающее правило. Удаление выглядело как локальная правка оператора.</li><li><strong>Расширяющиеся схемы инструментов.</strong> В пилотном исследовании 39 публичных MCP-серверов в 412 из 580 обратно совместимых изменений схемы расширялся какой-либо аргумент. Ни один из опрошенных клиентов не запрашивал повторное одобрение.</li></ul>\n<p><strong>Согласованность между серверами.</strong> WriteGuard от Cloudflare даёт многим MCP-серверам общий слой уровней риска вместо отдельных определений «рискованной записи» на каждом сервере.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Заранее решите, нужна ли правилу история.</strong> Она нужна процессам одобрения, лимитам на частоту или расходы и правилам последовательности после действия. Большинству остальных правил — нет.</li><li><strong>Считайте события в момент отправки, а не завершения.</strong> Это относится к любому бюджету или лимиту частоты, с Dogwood или без него.</li><li><strong>Используйте четыре формы операторов как словарь,</strong> чтобы называть, какая именно история нужна правилу, даже если вы не берёте Dogwood.</li><li><strong>Тестируйте правила с состоянием параллельными вызовами,</strong> а не только последовательными.</li><li><strong>Перепроверяйте полномочия при каждой записи,</strong> а не только при старте запуска. Проверить можно, приостановив пользователя посреди запуска: в пилоте Scopehaven в 2 из 14 таких запусков файл всё же был записан.</li><li><strong>Не делайте единственным средством контроля эталонный интерпретатор или закрытую бету.</strong> AWS заявляет, что интерпретатор Dogwood не предназначен для продакшена; у WriteGuard нет опыта работы в продакшене.</li><li><strong>Относитесь к обновлению политики как к действию администратора.</strong> Принимайте его от делегированного отвечающего, только если каждый запрещённый вызов остаётся запрещённым, и фиксируйте, кто написал каждое правило.</li><li><strong>Повторно одобряйте инструмент, когда его схема входных данных расширяется,</strong> а не только когда ломается совместимость.</li><li><strong>Централизуйте разбиение по уровням риска,</strong> если у вас много MCP-серверов.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Тестирование лимита расходов или частоты только последовательным трафиком с последующим выпуском в продакшен.</li><li>Суммирование ответов вместо запросов, из-за чего вызовы в процессе выполнения проскакивают мимо правила, которое выглядит корректным.</li><li>Ожидание, что система без состояния (классический RBAC, чистый Cedar) выразит правило «остановиться после того, как агент сделал X».</li><li>Разрешение тому, кто отвечает на запрос разрешения, заодно удалять запрещающие правила.</li><li>Автоматическое принятие «совместимых» обновлений инструментов, которые добавляют или расширяют аргументы, несущие полномочия.</li><li>Развёртывание эталонной реализации или беты как средства контроля в продакшене.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>См. <a href=\"/topic/mcp\">MCP</a> — протокол, который регулируют оба инструмента, <a href=\"/topic/agent-sandboxing\">песочницы для агентов</a> — средства изоляции на другом уровне, и <a href=\"/topic/tool-use\">использование инструментов</a> — интеграции агентов с инструментами, где возникает этот пробел.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "permission-replies-rewrite-policy-2026",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "When Answering Is Administering: Permission Replies That Rewrite Coding-Agent Policy",
+      "note": "Claude Code checks each permission answer, but only updates that add or replace allow rules. A remote service approves an unrelated command, attaches an update deleting the deny rule on project secrets, and the agent reads them in that session and the next. Proves tight bounds on safe delegation: without rule authorship, accept only updates that keep every denied call denied. The bounds predicted the outcome in all 13 permission designs across 10 agent systems.",
+      "added": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.32195",
+      "sid": "6bdcd0c1ace0da2f"
+    },
+    {
+      "id": "schemacaps-tool-schema-widening-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent's Authority",
+      "note": "None of 8 surveyed MCP clients and scanners is documented to re-approve a tool whose input schema widens. In 604 releases of 39 public MCP servers, 412 of 580 backward-compatible schema changes widen some argument, and at least 76 add or widen an authority-bearing one. A subschema-inclusion re-approval rule asks 645 re-approvals, against 1,197 for pinning the schema. Behavior changes behind an unchanged schema stay out of reach.",
+      "added": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.30750",
+      "sid": "388bf86f443549e4"
+    },
+    {
+      "id": "story-400904d310baccd7-scopehaven-suspended-user",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "A suspended user's agent run still wrote a file: an internal pilot",
+      "note": "Vendor internal pilot on a pinned open-source AI workspace with synthetic data. After a test user was suspended, new requests were refused, but in 2 of 14 test cases a run started before the suspension still wrote a file. Small, vendor-run sample, so treat the rate as illustrative, not a prevalence estimate.",
+      "added": "2026-10-28",
+      "url": "https://scopehaven.dev/ai-agent-suspended-user-finding",
+      "sid": "400904d310baccd7"
+    },
+    {
+      "id": "story-7e505f680072dedd-permission-to-retry",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Permission to Retry: A Study of Authorization and Recovery in AI Agent Workflows",
+      "note": "Frames the gap: a durable agent can resume a consequential action while its authority has changed and the action's external outcome is uncertain. The study isolates recovery decisions in tool-using agents. Only the abstract was reviewed; no numbers are cited here.",
+      "added": "2026-10-28",
+      "url": "http://arxiv.org/abs/2610.31916v1",
+      "sid": "7e505f680072dedd"
+    },
+    {
+      "id": "story-410ca031ddd240de-aws-dogwood",
+      "kind": "story",
+      "tier": "source story",
+      "title": "AWS Open-Sources Dogwood, Extending Cedar to Govern Sequences of Agent Tool Calls",
+      "note": "AWS open-sourced Dogwood (Apache 2.0), a Cedar extension adding a `when temporal` clause that reads agent event history. Four operators, macros over Metric First-Order Temporal Logic: formerly, count_within, count_distinct_within, sum_within. Worked example: a $5,000 cap summing settled responses is beaten by three concurrent $2,000 transfers; count requests as issued instead. Caveats: the reference interpreter is not for production, and temporal conditions give up Cedar's automated formal-analysis guarantees.",
+      "added": "2026-08-22",
+      "sid": "410ca031ddd240de"
+    },
+    {
+      "id": "story-e3560887ce822a61-cloudflare-writeguard",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Cloudflare WriteGuard Brings Fine-Grained Security Controls for MCP Servers",
+      "note": "Cloudflare WriteGuard, in private beta with no production results reported, sits behind Cloudflare's MCP server portal as a shared policy and audit layer. It intercepts MCP tool calls and assigns each operation a risk tier: read-only, minimal impact, contained write, or critical. Stated rationale: reimplementing controls in each server 'would take more work and produce inconsistent behavior.'",
+      "added": "2026-08-22",
+      "sid": "e3560887ce822a61"
+    },
+    {
+      "id": "agent-stateful-permissions-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Dogwood and WriteGuard attack the same gap from different sides. Dogwood puts cross-call state into the policy language; WriteGuard centralizes per-operation risk tiering so many MCP servers share one enforcement point. Neither is a proven production control yet, but both are independent 2026 evidence that per-request authorization is no longer treated as enough for agents acting in sequences.",
+      "added": "2026-08-22"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "mcp",
+      "title": "Model Context Protocol: a standard interface for agent tools"
+    },
+    {
+      "slug": "agent-sandboxing",
+      "title": "Sandboxing, scoped credentials, and guardrails"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "32168909ceaaadc3",
+      "summary": "e1725ecd7243cfbd",
+      "sections[0].html": "d4942a7e4d9d1c9d",
+      "sections[1].html": "7fd0c5839109bd58",
+      "sections[2].html": "ec3d6f405406d9e5",
+      "sections[3].html": "012e26d22849bdfc",
+      "sections[4].html": "5c29d1682408e120",
+      "sections[5].html": "4333db424f265335",
+      "sections[6].html": "e18f850eec4c7d0b"
+    }
+  }
+}

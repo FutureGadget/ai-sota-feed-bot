@@ -1,0 +1,126 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/rag-retrieval-scaling",
+  "source_hash": "735cca4efd5eb2384f443ca776d543117073e6ac7704181544e3054a82c49c80",
+  "translated_at": "2026-12-06T08:31:16.561408+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "rag-retrieval-scaling",
+  "title": "Почему точность RAG падает по мере роста базы знаний и что это исправляет?",
+  "question": "Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?",
+  "summary": "Наивный векторный поиск top-k считает каждый фрагмент независимым ближайшим соседом, поэтому с ростом базы знаний на вопросы, для ответа на которые нужно объединить несколько фрагментов, всё труднее ответить за один проход. Решение структурное (графы, агентный повторный поиск, заранее подготовленные представления под задачу), а не увеличение k.",
+  "status": "active",
+  "cluster": "retrieval",
+  "cluster_label": "Retrieval and grounding",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-08-05",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Демо RAG на нескольких сотнях документов может выглядеть убедительно, а затем с каждым месяцем работать всё хуже по мере роста базы знаний: поиск никогда не был той частью, которая масштабируется. Если промахи в продакшене сосредоточены на вопросах, где нужно сопоставить два и более факта, дело не в промпте и не в размере модели. Плоский поиск по сходству top-k упёрся в структурный потолок, и исправлять это нужно до генерации.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Наивный RAG выполняет один независимый поиск top-k по сходству на каждый запрос. С ростом корпуса шансы на то, что все факты, нужные для вопроса по нескольким документам, попадут в это единственное окно, снижаются. Три структурных решения атакуют проблему с разных сторон:</p>\n<ul><li><strong>Графовый поиск (GraphRAG/KG-RAG):</strong> заранее вычислить сущности и связи, чтобы запрос обходил ссылки.</li><li><strong>Агентный RAG:</strong> спланировать, найти, проверить покрытие и при необходимости искать снова.</li><li><strong>Сжатие с учётом задачи:</strong> заранее подготовить сводки под конкретные задачи на нескольких уровнях детализации и направлять каждый запрос на один из них.</li></ul>\n<p>Каждое из решений переносит работу по структурированию на этап до поиска по сходству.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Плоский векторный RAG отвечает на вопрос «какой один фрагмент больше всего похож на этот запрос», а не «какой набор фрагментов вместе даёт ответ». Вопрос, для которого нужен один фрагмент, остаётся надёжным при любом размере корпуса. Если нужны два-три фрагмента, все они должны попасть в одно окно top-k, а это труднее, когда за k мест конкурирует всё больше отвлекающих фрагментов.</p>\n<p>Три решения — это разные рычаги воздействия на эту проблему:</p>\n<ul><li><strong>GraphRAG:</strong> «один поиск по плоским фрагментам» превращается в «обход заранее построенной структуры».</li><li><strong>Агентный RAG:</strong> «один поиск» превращается в «поиск, проверка, повторный поиск».</li><li><strong>Сжатие с учётом задачи:</strong> «поиск по сырому корпусу во время запроса» превращается в «поиск по меньшему, заранее переработанному индексу под конкретную задачу».</li></ul>\n<p>Их можно комбинировать; выбирать только одно необязательно.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Базовый подход.</strong> Стандартный RAG (Lewis et al., 2020) строит эмбеддинг запроса, извлекает k ближайших фрагментов и генерирует ответ на их основе. Генератор видит только то, что нашёл поиск по сходству, и не может запросить больше.</p>\n<p><strong>GraphRAG</strong> (Edge et al., 2024) нацелен на вопросы по всему корпусу, например «каковы основные темы в этих документах», где ответа нет ни в одном отдельном фрагменте. Он офлайн строит граф сущностей и связей, кластеризует его на сообщества и заранее готовит сводку для каждого сообщества. Запрос объединяет релевантные сводки сообществ, а не надеется, что всё нужное окажется в одном векторном совпадении.</p>\n<p><strong>Агентный RAG</strong> превращает поиск в цикл: спланировать, что нужно, найти, проверить, покрывает ли контекст вопрос, и если нет — искать снова (возможно, с переформулировкой). Если проход упустил один из трёх нужных фактов, у него есть второй шанс, а не молчаливая генерация по неполному контексту.</p>\n<p><strong>Сжатие с учётом задачи</strong> (паттерн AWS «Beyond RAG») заранее сжимает базу знаний в представления под конкретные задачи на нескольких уровнях детализации, кеширует их и направляет каждый запрос на уровень с достаточным контекстом для его типа задачи. Оно обменивает затраты на построение индекса и риск устаревания на меньшую стоимость запроса и потолок качества, не зависящий от удачи с top-k.</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>Возьмём вопрос, для которого нужно <code>m</code> фактов, каждый в своём фрагменте, корпус из <code>n</code> фрагментов и бюджет поиска <code>k</code>. Шанс каждого нужного фрагмента попасть в окно top-k снижается по мере роста <code>n</code> относительно <code>k</code>. Если эти шансы примерно независимы, вероятность того, что *все* <code>m</code> фрагментов попадут вместе, примерно равна их произведению.</p>\n<ul><li>Вопросы с одним фактом деградируют с ростом корпуса медленно.</li><li>Вопросы с тремя-четырьмя фактами деградируют намного быстрее, потому что пропуск любого из них ломает ответ.</li></ul>\n<p>Поэтому RAG ухудшается не равномерно с размером корпуса. Первыми не справляются многошаговые вопросы по нескольким документам — именно на них нацелено каждое структурное решение.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Сначала охарактеризуйте сбои.</strong> Промахи на вопросах с одним фактом указывают на качество чанкинга или эмбеддингов. Промахи на вопросах с несколькими фактами — это структурная проблема покрытия.</li><li><strong>Не просто увеличивайте <code>k</code>.</strong> Это добавляет отвлекающие фрагменты, но не повышает шансы, что нужная комбинация попадёт вместе.</li><li><strong>Промахи по всему корпусу или между документами:</strong> сначала попробуйте заранее построенную структуру в стиле GraphRAG.</li><li><strong>Промахи, где «второй, переформулированный запрос нашёл бы нужное»:</strong> используйте агентный цикл «найти и проверить» и закладывайте дополнительную задержку и стоимость на каждый запрос.</li><li><strong>Проблема в стоимости или задержке при масштабе:</strong> используйте предварительное сжатие с учётом задачи; оно окупается, только если типы задач достаточно стабильны для предвычисления.</li><li><strong>Дообучайте только для узких, повторяющихся распределений запросов,</strong> где индекс обходится дороже, чем закладывание знаний в веса. В любом случае держите eval на покрытие многошаговых запросов; дообучение не устраняет структурный пробел поиска.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>Увеличение <code>k</code> без изменения структуры:</strong> больше конкурирующих фрагментов, покрытие не лучше, а релевантные фрагменты вытесняются из эффективного внимания генератора.</li><li><strong>Граф, построенный один раз и не обновляемый:</strong> изменившиеся сущности и связи незаметно искажают обход.</li><li><strong>Агентный цикл без условия остановки и eval на покрытие:</strong> неограниченное число раундов поиска и легко упускаемый налог на стоимость и задержку.</li><li><strong>Уровни сжатия в кеше без инвалидации:</strong> устаревшие сводки выдаются с высокой уверенностью, что хуже промаха кеша с откатом к свежему поиску.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>О базовом поиске (векторные и графовые индексы) см. <a href=\"/topic/vector-kb\">/topic/vector-kb</a>, а о том, почему ответ надёжен лишь настолько, насколько надёжно найденное, — <a href=\"/topic/grounding\">/topic/grounding</a>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "lewis-2020-rag",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "note": "Introduces the RAG mechanism this space builds on: a dense retriever fetches the top-k passages by vector similarity, and the generator conditions on them. Retrieval and generation are separate stages, so the generator can only use what similarity search surfaced.",
+      "added": "2026-08-05",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "id": "edge-2024-graphrag",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "note": "Shows flat top-k retrieval fails on questions that connect facts across many documents, such as query-focused summarization over a whole corpus. Builds an entity/relationship graph and community summaries offline so a query traverses structure instead of depending on one chunk's vector coming back as the top hit.",
+      "added": "2026-08-05",
+      "url": "https://arxiv.org/abs/2404.16130"
+    },
+    {
+      "id": "story-355c8cf2c3a4e36a-agentic-rag-survey",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Towards Trustworthy and Cost-Efficient Data Integration: From Naïve RAG to Agentic RAG",
+      "note": "Survey tracing naive RAG to GraphRAG/KG-RAG to Agentic RAG from a data-integration angle. In Agentic RAG a multi-agent loop plans, retrieves, refines, and re-reasons instead of taking one retrieval pass as final, in response to accuracy and cost problems in enterprise deployments.",
+      "added": "2026-08-05",
+      "sid": "355c8cf2c3a4e36a"
+    },
+    {
+      "id": "story-46be0149e39dc713-aws-takc",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Beyond RAG: Task-aware knowledge compression for enterprise AI on AWS",
+      "note": "Vendor post reporting that flat RAG hits a ceiling on analytical tasks spanning hundreds of documents. Describes pre-compressing a knowledge base into task-specific representations at multiple fidelity tiers and routing each query to the tier with enough context, moving structuring work from query time to index time. No independent benchmark.",
+      "added": "2026-08-05",
+      "sid": "46be0149e39dc713"
+    },
+    {
+      "id": "rag-scaling-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "One fix does not cover every degradation mode",
+      "note": "Editorial synthesis: graph structure, an agentic retrieve-and-check loop, and task-aware pre-compression are not interchangeable. They target different symptoms (missing cross-document links, under-coverage on complex questions, per-query cost), and a system can need more than one. No source here claims one fix supersedes the others.",
+      "added": "2026-08-05"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "vector-kb",
+      "title": "External knowledge base: vector and graph retrieval"
+    },
+    {
+      "slug": "grounding",
+      "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "99c807d2e9d413eb",
+      "summary": "a78c3c08ab69ff78",
+      "sections[0].html": "2271a8bd7377a03c",
+      "sections[1].html": "00f5be37d12f4ab1",
+      "sections[2].html": "c9754ce822866af0",
+      "sections[3].html": "8a9ada2d70ed018b",
+      "sections[4].html": "4623f66719768e4a",
+      "sections[5].html": "3bce802b06d96ad3",
+      "sections[6].html": "6175dea3e4c911e4",
+      "sections[7].html": "8dd44de1fd049aff"
+    }
+  }
+}

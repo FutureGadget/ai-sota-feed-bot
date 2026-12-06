@@ -1,0 +1,99 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-skill-regressions",
+  "source_hash": "adb14e86ed70ec56805d58894f60d345a327d960674c5f30c64395deee772689",
+  "translated_at": "2026-12-06T08:58:36.901888+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-skill-regressions",
+  "title": "為什麼可重複使用的技能有時反而讓代理表現更差？",
+  "question": "Why do reusable skills sometimes make an agent worse?",
+  "summary": "若以平均任務成功率的提升來評分程序性技能，會掩蓋其代價：表現最好的技能主要是靠減少對代理原本就能解決的任務造成退步而勝出，而不是解決更多任務；而且大多數退步都可追溯到技能改變了原本不該觸及的行為。",
+  "status": "active",
+  "cluster": "tool-use",
+  "cluster_label": "Tool use and agents",
+  "updated": "2026-12-04",
+  "latest_evidence_added": "2026-12-04",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>如果發布一項程序性技能（一種注入代理上下文的逐步操作手冊），卻只追蹤平均任務成功率，就可能在毫無察覺的情況下發布一個淨退步的版本。一項技能修好了十個任務，卻悄悄弄壞代理原本能通過的八個任務，從總體數字來看像是明顯的進步，但實際上有八位使用者眼睜睜看著原本能用的功能失效。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>平均成功率的提升掩蓋了技能是一把雙面刃。將結果拆分為退步（原本通過、現在失敗的任務）與殘餘失敗（無論有無技能都從未通過的任務），可以看出最好的技能多半是靠減少退步而勝出，而不是解決更多任務。退步集中在三種特定機制，而同樣的三個面向：程序性指引、grounding 與驗證，也解釋了大部分尚未解決的問題。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>應將技能視為對代理整體上下文的變更，而不是只在被呼叫時才執行的子程式。放在上下文中的技能，可能改變從未呼叫它的任務上的行為，覆寫代理解讀自身輸入的方式，並悄悄關閉代理原本就會執行的檢查。如果只衡量「任務是否通過」，這些問題都不會顯現，因為通過與失敗的計數無法區分一個原本就壞掉的任務，與一個剛被自己的變更弄壞的任務。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>有效的做法是把每一項結果變化拆成<strong>退步</strong>（沒有技能時能解決、有技能時失敗）與<strong>殘餘失敗</strong>（兩種情況下都失敗）。這樣就能區分「技能沒有幫助」與「技能弄壞了原本能用的功能」。Regression Tax 研究針對近 6,000 次執行進行了這項分析，並發現大多數退步背後有三種機制：</p>\n<ul><li><strong>技能描述滲透（Skill description osmosis）</strong>：技能存在於上下文中，就會改變行為，即使在從未呼叫它的回合也是如此。</li><li><strong>Grounding 位移（Grounding displacement）</strong>：所規定的程序覆寫了代理解讀實際輸入的方式，使其遵循配方而非證據。</li><li><strong>驗證位移（Verification displacement）</strong>：程序自行定義「完成」的標準，並抑制代理原本會執行的檢查。</li></ul>\n<p><strong>消融測試能找出值得佔用上下文的技能。</strong>Uber 會在有無各項高使用率技能的情況下重播真實提示詞，並由盲評評審選出較佳答案，同時對照兩次相同執行所得的雜訊範圍來判讀。最大的進步來自那些提供代理自己找不到之內容的技能，例如內部文件或執行資料倉儲查詢的方式。Uber 也會測試移除文字，因為隨著模型進步，更多文字可能反而降低效能。</p>\n<p>殘餘失敗從另一個角度呈現了同樣的失衡：技能過度投入於程序性指引（最少出問題的階段），而對 grounding 與驗證（多數剩餘失敗的起點）支援不足。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>評分要看兩個數字，而不是一個。</strong>對每個候選技能，分別衡量新解決的任務，以及原本通過、現在失敗的任務；發布前切勿將兩者合併為單一的成功率差值。</li><li><strong>依三種已命名的模式稽核失敗。</strong>當任務退步時，在改寫程序本身之前，先檢查技能是否改變了未被呼叫的回合上的行為（滲透）、覆寫了輸入的解讀（grounding 位移），或抑制了輸出檢查（驗證位移）。</li><li><strong>撰寫 grounding 與驗證步驟時，要與程序一樣明確。</strong>如果技能詳列了各個步驟，卻讓「檢查輸入」與「檢查輸出」保持隱含，這種形式最可能取代的正是這些檢查。</li><li><strong>保留技能前先做消融測試。</strong>在有無該技能的情況下重播真實提示詞，進行盲評，並先衡量兩次相同執行之間的差異；落在該範圍內的進步屬於雜訊。</li><li><strong>文字也要做消融。</strong>每次模型升級後，移除技能的部分內容重新測試。</li><li><strong>在乾淨的遠端環境中執行技能評估。</strong>Uber 的做法抓到了依賴作者檔案路徑、快取文件或作業系統工具的技能。</li><li><strong>技能每次變更時，都要重新測試原本通過的任務。</strong>如果技能更新只針對目標任務評估，就永遠不會發現該範圍之外任務的退步。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>以整體成功率的提升來評分技能，讓原本已解決任務上的退步被新任務的進步所掩蓋。</li><li>假設技能只在代理實際呼叫時才影響行為，忽略了技能僅僅存在於上下文中所產生的滲透效應。</li><li>把每個退步都當成程序撰寫問題，反覆修改步驟，但研究發現 grounding 與驗證的缺口才是多數剩餘失敗的成因。</li><li>因為技能曾經有幫助就保留它；較新的模型可能在沒有它時表現更好。</li><li>發布技能更新時沒有重新執行代理原本通過的任務集，導致新的退步悄悄上線。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>將代理連接到真實工具時更廣泛的失敗模式，請見<a href=\"/topic/tool-use\">工具使用</a>；至於為何流暢、看似有把握的輸出，並不代表代理的檢查仍在運作，請見<a href=\"/topic/agent-reliability\">代理可靠性</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "uber-2026-skill-evals-ablation",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Uber Evals 1M Agent Skill Invocations a Month",
+      "note": "Uber's marketplace holds over 5,000 skills with more than 1 million invocations in a month. Skills are tested by ablation: real prompts replayed with and without the skill, a blind judge picking the better answer, read against a per-skill noise band from identical runs. For a warehouse-query skill, sessions without it made 13% more tool calls, had six times the tool errors, took 31% longer, and lost 87% of comparisons. Uber also tests removing words. Company-reported.",
+      "added": "2026-12-04",
+      "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills",
+      "sid": "ec0ca61f13f2fc36"
+    },
+    {
+      "id": "regression-tax-2026-skills",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents",
+      "note": "Nearly 6,000 runs across two office-automation benchmarks and three harness stacks, with and without a procedural skill. Splits outcomes into regressions (solved without the skill, failed with it) and residual failures. The best skills win mainly by regressing less. Names three regression causes: description osmosis, grounding displacement, verification displacement. Reports direction and mechanism, not per-mechanism percentages.",
+      "added": "2026-07-29",
+      "url": "http://arxiv.org/abs/2607.22520v1",
+      "sid": "89a606f362d88b4e"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    },
+    {
+      "slug": "agent-reliability",
+      "title": "Agents give fluent, confident-looking output even when it's wrong"
+    }
+  ],
+  "related_playbook_cards": [
+    "pb-skills-regression-tax"
+  ],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "ba8693cd6143b670",
+      "summary": "ab06ac246c26df1d",
+      "sections[0].html": "6a9bcd2f3398ba68",
+      "sections[1].html": "5de71f465e50f827",
+      "sections[2].html": "e79372ea551eeba6",
+      "sections[3].html": "e51254fc26bb5978",
+      "sections[4].html": "09d93075aacf15b8",
+      "sections[5].html": "69eeaa302fa936e3",
+      "sections[6].html": "1ecf29f96f4b62ec"
+    }
+  }
+}

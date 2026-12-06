@@ -1,0 +1,122 @@
+{
+  "locale": "ko",
+  "source_path": "/storyline/vision-transformers",
+  "source_hash": "2d188744e6894ed907af808636ffa240cedcab621db141a72a1718b39c6477d8",
+  "translated_at": "2026-12-06T07:46:29.751161+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "vision-transformers",
+  "label": "Vision Transformers",
+  "item_count": 3,
+  "day_count": 3,
+  "source_count": 2,
+  "first_seen": "2026-11-10T15:18:00+00:00",
+  "last_updated": "2026-11-25T18:30:28+00:00",
+  "generated_at": "2026-11-30T00:12:18.997888+00:00",
+  "sources": [
+    "arxiv_cs_ai",
+    "arxiv_cs_lg"
+  ],
+  "days": [
+    {
+      "date": "2026-11-10",
+      "items": [
+        {
+          "title": "Joint Quantization and Dynamic Partitioning for Context-Aware Edge Vision Transformers",
+          "url": "http://arxiv.org/abs/2611.14196v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "Deploying vision transformer models across connected and automated vehicles (CAVs) requires joint management of computation and Vehicle-to-Vehicle (V2V) communication. Static split-inference methods use fixed partitio...",
+          "why_it_matters": "Matches feed focus: eval.",
+          "sid": "ed6de29f41dd37b8",
+          "published": "2026-11-10T15:18:00+00:00",
+          "editor_note": "배포 관점에서 스레드를 시작한다. 변화하는 V2V 링크 환경에서 차량 간에 ViT 추론을 나누어 처리하는 문제를 다룬다."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "items": [
+        {
+          "title": "Anchors That Move Without Collapsing: Exclusive-Region Anchor Routing for Vision Transformers",
+          "url": "http://arxiv.org/abs/2611.27855v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "Anchor tokens let a vision transformer exchange global information through a few summaries, but nothing forces different anchors to summarise different things. On one shared backbone we show that a Perceiver-style pathway and an AnchorFormer pathway collapse to a single summary,",
+          "sid": "c44857b0b632029b",
+          "published": "2026-11-20T17:04:16+00:00",
+          "editor_note": "공유 백본에서는 Perceiver 방식과 AnchorFormer의 앵커가 하나의 요약으로 수렴해 버린다는 점을 보이고, 이를 해결하기 위해 배타적 영역 라우팅을 제안한다."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "items": [
+        {
+          "title": "Focus Only on What's Important: Training-Free Focus Maps for Frozen Vision Transformers in Long-Video Object Segmentation",
+          "url": "http://arxiv.org/abs/2611.34863v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "Proposes a training-free focus-map method for a frozen DINOv3 ViT in the Cutie video segmenter, reporting a +2.76 J&F gain over ALGM on LVOS V2 at 16% fewer counted encoder FLOPs, with no wall-clock speedup.",
+          "sid": "7077bee25dbcf228",
+          "published": "2026-11-25T18:30:28+00:00",
+          "editor_note": "고정된 인코더에서의 효율성 결과를 추가하되 한계를 분명히 밝힌다. 계산된 FLOPs는 줄었지만 실제 실행 시간(wall-clock)은 빨라지지 않았다."
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "This is a loose research thread, not one event: three independent arXiv papers over two weeks on making vision transformers cheaper or better-behaved. It opened with split inference for ViTs across connected vehicles, then turned to how anchor tokens summarise global context.",
+    "stale": false,
+    "whats_new": "A training-free focus-map method for a frozen DINOv3 ViT reports +2.76 J&F over ALGM on LVOS V2 with 16% fewer counted encoder FLOPs, but no wall-clock speedup.",
+    "why_it_matters": "Each paper trims ViT compute in a different place (quantization and partitioning, token routing, frozen-encoder focus), but FLOP savings in research rarely become latency savings on real serving hardware.",
+    "take_for_builders": "Before adopting a ViT efficiency trick from these papers, benchmark latency on your own serving stack; the newest one reports FLOP savings with no wall-clock gain.",
+    "status": {
+      "state": "Developing · research thread",
+      "tone": "neutral",
+      "changed": "2026-11-25",
+      "detail": "Three unrelated papers share a model family, with no common lab, benchmark, or release behind them."
+    },
+    "beats": [
+      {
+        "kicker": "EDGE SPLIT",
+        "tone": "launch",
+        "headline": "Quantization plus dynamic partitioning for ViTs split across vehicles",
+        "summary": "Targets the static split-inference partitions that ignore changing V2V link conditions.",
+        "sids": [
+          "ed6de29f41dd37b8"
+        ]
+      },
+      {
+        "kicker": "ARCHITECTURE",
+        "tone": "rising",
+        "headline": "Anchor tokens collapse to one summary unless routed to exclusive regions",
+        "sids": [
+          "c44857b0b632029b"
+        ]
+      },
+      {
+        "kicker": "LATEST",
+        "tone": "now",
+        "headline": "Training-free focus maps cut counted FLOPs on a frozen ViT, not wall-clock time",
+        "sids": [
+          "7077bee25dbcf228"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Does the focus-map method deliver a measured wall-clock speedup on any hardware?",
+      "Does exclusive-region anchor routing hold up beyond the single shared backbone it was tested on?",
+      "Is code released for any of the three methods?"
+    ],
+    "generated_at": "2026-11-29T00:12:22Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "days[0].items[0].editor_note": "7c56bf3d461ce9d2",
+      "days[1].items[0].editor_note": "0702dafc5218e557",
+      "days[2].items[0].editor_note": "2ef0e5cad859cd9c"
+    }
+  }
+}

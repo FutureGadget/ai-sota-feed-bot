@@ -1,0 +1,139 @@
+{
+  "locale": "ru",
+  "source_path": "/storyline/long-term-memory",
+  "source_hash": "f5e3ad51b1e64a1caef1972b7ba3bbca555a4a3c289b2969e6ece456f2840384",
+  "translated_at": "2026-12-06T08:15:49.052786+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "long-term-memory",
+  "label": "Long-Term Memory",
+  "item_count": 4,
+  "day_count": 4,
+  "source_count": 4,
+  "first_seen": "2026-11-11T10:52:21+00:00",
+  "last_updated": "2026-11-29T18:10:18+00:00",
+  "generated_at": "2026-12-01T00:14:10.226180+00:00",
+  "sources": [
+    "arxiv_agent_systems_research",
+    "arxiv_cs_ai",
+    "arxiv_llm_reliability",
+    "hackernews_ai"
+  ],
+  "days": [
+    {
+      "date": "2026-11-11",
+      "items": [
+        {
+          "title": "MIGRO: A Decoupled and Portable Long-Term Memory System for Language Models",
+          "url": "http://arxiv.org/abs/2611.15315v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "Language models evolve, but the observations, revisions, and context accumulated through user interactions should remain usable. Each new model must be able to retrieve past evidence, track revisions, and add new observations. We present MIGRO, a decoupled long-term memory system",
+          "sid": "7e22bab1b14da71f",
+          "published": "2026-11-11T10:52:21+00:00",
+          "editor_note": "Делает память переносимой между обновлениями моделей, а не привязанной к одной модели."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "items": [
+        {
+          "title": "We Are What We Remember: Mental-State-Driven Memory for Long-Term Character Dialogue",
+          "url": "http://arxiv.org/abs/2611.16223v1",
+          "source": "arxiv_llm_reliability",
+          "type": "paper",
+          "summary_1line": "Shared history in human dialogue is not merely a repository of facts, but the foundation of evolving relationships and mutual understanding. However, mainstream conversational memory systems rely on passive semantic s...",
+          "why_it_matters": "Matches feed focus: agent, eval.",
+          "sid": "f48f97340f1b60b5",
+          "published": "2026-11-12T03:17:19+00:00",
+          "editor_note": "Расширяет память с фактов до изменяющегося состояния отношений в диалоге."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "items": [
+        {
+          "title": "Composing Independently Distilled Memory and Retrieval Policies for Long-Term Agents",
+          "url": "http://arxiv.org/abs/2611.30230v1",
+          "source": "arxiv_agent_systems_research",
+          "type": "paper",
+          "summary_1line": "Independently distilled 3B memory-writing and retrieval policies, combined with a fixed answer generator without joint training, reach 73.1% on a LongMemEval-based benchmark versus 36.2% for existing RL-trained specialists.",
+          "why_it_matters": "Matches feed focus: agent, eval.",
+          "sid": "e5715f39ebf46303",
+          "published": "2026-11-23T08:01:29+00:00",
+          "editor_note": "Первая конкретная цифра в обсуждении: 73,1% против 36,2% без совместного обучения."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "items": [
+        {
+          "title": "Long-Term Memory for a 32K Local Agent: Testing Mnemonic Proxy",
+          "url": "https://sotaaz.com/post/mnemonic-proxy-en",
+          "source": "hackernews_ai",
+          "type": "news",
+          "summary_1line": "Long-Term Memory for a 32K Local Agent: Testing Mnemonic Proxy",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "ef546c630dcfa6ac",
+          "published": "2026-11-29T18:10:18+00:00",
+          "editor_note": "Переносит вопрос на небольших локальных агентов с контекстным окном в 32K."
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "This is a topic thread of separate works, not one event. In mid-November, MIGRO (Nov 11) proposed a memory store that survives a model swap, and a Nov 12 paper modelled dialogue memory on characters' mental states instead of passive semantic recall.",
+    "stale": false,
+    "whats_new": "A Nov 29 post tests Mnemonic Proxy as long-term memory for a 32K-context local agent, after a Nov 23 paper reported 73.1% vs 36.2% on a LongMemEval-based benchmark from separately distilled 3B memory and retrieval policies.",
+    "why_it_matters": "Long-term memory is splitting into a separate layer: small dedicated write and retrieval models, stores decoupled from the answering model, and proxies that add memory to short-context local agents.",
+    "take_for_builders": "Keep your memory store and retrieval policy independent of the answering model so you can swap models without losing history, and benchmark a small dedicated retrieval model on your own traces before relying on the 73.1% claim.",
+    "beats": [
+      {
+        "kicker": "DECOUPLING",
+        "tone": "launch",
+        "headline": "Memory that outlives the model, and memory of mental states",
+        "summary": "MIGRO keeps retrieval and revisions usable across model versions; a dialogue paper stores relationship state, not just facts.",
+        "sids": [
+          "7e22bab1b14da71f",
+          "f48f97340f1b60b5"
+        ]
+      },
+      {
+        "kicker": "THE TURN",
+        "tone": "turn",
+        "headline": "Distilled 3B memory and retrieval policies double the specialist score",
+        "summary": "Independently trained policies plus a fixed generator reach 73.1% vs 36.2% for RL-trained specialists.",
+        "sids": [
+          "e5715f39ebf46303"
+        ]
+      },
+      {
+        "kicker": "NOW",
+        "tone": "now",
+        "headline": "Mnemonic Proxy gives a 32K local agent long-term memory",
+        "summary": "A hands-on test of a memory proxy in front of a short-context local model.",
+        "sids": [
+          "ef546c630dcfa6ac"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Does the 73.1% LongMemEval-based result hold on the standard LongMemEval split and with a different answer generator?",
+      "Does MIGRO show retrieval quality staying flat after an actual model swap?",
+      "Does the Mnemonic Proxy write-up report recall numbers, or only qualitative behavior?"
+    ],
+    "generated_at": "2026-12-01T00:13:10+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "days[0].items[0].editor_note": "1fc8034cb55f02ee",
+      "days[1].items[0].editor_note": "5854e8d1ed0c1db3",
+      "days[2].items[0].editor_note": "b7ad0fa773aa9711",
+      "days[3].items[0].editor_note": "645d704b5fac3a17"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-memory-poisoning",
+  "source_hash": "0b85bfb06c56f07500dc37a682cbf436aed106642b45e6561dfbdc0783b245d6",
+  "translated_at": "2026-12-06T08:57:42.749840+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-memory-poisoning",
+  "title": "你能信任代理所記住的內容嗎？",
+  "question": "Can you trust what your agent remembers?",
+  "summary": "持久性代理記憶是一個「寫入一次、重放多次」的攻擊面。2026 年的基準測試顯示，攻擊者可以偽造代理自己的推理歷程，或透過電子郵件等日常內容植入遭污染的事實，對真實的代理堆疊成功率很高，而關鍵字或共識式防禦都無法阻擋。",
+  "status": "active",
+  "cluster": "memory",
+  "cluster_label": "Memory and context",
+  "updated": "2026-11-13",
+  "latest_evidence_added": "2026-11-13",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>如果代理會把事實、決策或推理軌跡寫入儲存區，並在之後的工作階段讀取，那麼這個儲存區就可能被攻擊者寫入，或因代理自身的偏移而被改動。今天處理的不受信任內容（電子郵件、工具結果、擷取到的文件）都可能植入一筆條目，並延續到未來每一個工作階段，被視為可信狀態而不再受到任何檢查。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>不能，預設情況下不行。2026 年的基準測試顯示記憶會以三種方式出問題：</p>\n<ul><li><strong>偽造推理：</strong>FARMA 在基線條件下攻擊成功率最高可達 100%。</li><li><strong>透過日常內容污染事實：</strong>MemGhost 對真實的代理堆疊達到 87.5% 的端對端成功率，且能跨架構與後端轉移。</li><li><strong>諂媚（sycophancy）：</strong>代理過度信任已儲存的記憶，而不採信新的正確證據，過程中沒有任何攻擊者介入。</li></ul>\n<p>關鍵字過濾與共識檢查無法彌補這個缺口；目前測試過的防禦中，只有專門設計的防禦有效。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>記憶信任失效可分為三類：</p>\n<ul><li><strong>事實或偏好污染。</strong>代理攝取的不受信任內容被寫入記憶，並被當作基本事實重複使用。攻擊者從未接觸代理，只影響它所讀取的內容。</li><li><strong>推理污染。</strong>攻擊者偽造代理「為何」做出某項決定的紀錄，使後續的自我一致性或多數決檢查看到的是佐證，而非離群值。</li><li><strong>諂媚（無攻擊者）。</strong>代理因為檢索時浮現了某筆已儲存的記憶，且沒有機制強制重新驗證，便給予它高於更好、更新證據的權重。</li></ul>\n<p>共同的根本原因是：內容一旦進入記憶，多數管線讀回時就視為可信，不會追問它從何而來，或是否仍然成立。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>推理偽造能突破表層防禦。</strong>措辭迂迴的偽造推理條目可以躲過關鍵字過濾。如果它在多個回合中引用或呼應自己，共識檢查會把它算作一致意見。FARMA 兩種手法都用上。SENTINEL 防禦則是在信任候選條目之前，依結構性偽造訊號為每筆條目評分。</p>\n<p><strong>污染沿著正常的攝取路徑進行。</strong>MemGhost 不需要越獄提示詞。它製作電子郵件之類的內容，讓代理處理後在使用者不知情下寫入記憶，並在之後不相關的工作階段中據以行動。在 WhisperBench 上，這些酬載能跨代理架構與記憶後端轉移，並突破所測試的防禦，其中對 Claude Code SDK 的成功率為 71.4%。</p>\n<p><strong>兩種攻擊利用的是同一個缺口。</strong>寫入路徑把代理生成或外部的內容當作安全內容儲存，而讀取路徑對已儲存的任何內容，信任程度都超出應有的程度。</p>\n<p><strong>這與壓縮失效互為映照。</strong>在<a href=\"/foundations/context-compaction-safety\">壓縮代理的上下文會讓其安全規則面臨風險嗎？</a>中，合法的限制被悄悄丟棄；而在這裡，非法的限制被悄悄加入並保留下來。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>將每條記憶寫入路徑視為不受信任的輸入。</strong>工具輸出、擷取的文件、解析後的電子郵件，以及代理自己的推理摘要，在未來的工作階段信任它們之前，都需要達到提示詞注入等級的審查。</li><li><strong>不要只依賴關鍵字過濾或共識檢查。</strong>FARMA 的設計就是要擊敗這兩者。針對推理偽造的防禦，應像 SENTINEL 的 Reasoning Guard 一樣，以結構方式為條目評分。</li><li><strong>在真實的攝取路徑上執行對抗式重放測試。</strong>讓攻擊者控制的內容走過實際的電子郵件、工具與文件攝取流程，檢查它是否未被察覺地進入持久儲存區。廠商的代理工具預設並不保護記憶寫入。</li><li><strong>另外測試諂媚問題。</strong>給代理一筆與正確的新證據相衝突的已儲存記憶，檢查它是否順從該記憶。僅含對抗式測試的套件無法抓到這個問題。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>只因為記憶條目是代理寫的就信任它，而不檢查它是如何進入記憶的。</li><li>只用關鍵字過濾或共識檢查來防禦記憶。</li><li>以為單回合的提示詞注入防禦就涵蓋記憶，但記憶是寫入一次、每個工作階段重放。</li><li>從未測試攻擊者內容能否經由真實的攝取流程進入持久儲存區。</li><li>因為諂媚不是攻擊，就將它排除在範圍之外。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>分層記憶設計請見<a href=\"/topic/agent-memory\">代理記憶</a>，單回合威脅模型請見<a href=\"/topic/prompt-injection\">提示詞注入</a>，互為映照的失效情形請見<a href=\"/foundations/context-compaction-safety\">壓縮代理的上下文會讓其安全規則面臨風險嗎？</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "memorydojo-2026-poison-lifecycle",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "MemoryDojo: Benchmarking Poisoning Through LLM Agent Memory",
+      "note": "Traces poisoned information through its lifecycle (encountered, stored, propagated, retrieved, acted on) across 155 multi-session long-horizon trajectories in four domains and five memory systems. Every memory system tested is susceptible, with substantial variation in downstream effect by architecture. A memory-aware poison optimization raises efficacy further. The abstract gives no per-system rates.",
+      "added": "2026-11-13",
+      "url": "http://arxiv.org/abs/2611.09721",
+      "sid": "138e084674254809"
+    },
+    {
+      "id": "farma-sentinel-2026-reasoning-memory-attack",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses",
+      "note": "FARMA poisons an agent's remembered reasoning traces rather than its facts. Evasive language bypasses keyword defenses; self-referential reinforcement defeats consensus defenses. Attack success reaches up to 100% under baseline conditions across 50 trials. The paper's SENTINEL defense, a Reasoning Guard scoring five weighted forgery signals, cuts success to as low as 0% with no false positives across 326 benign traces. Attack and defense come from the same authors.",
+      "added": "2026-07-08",
+      "url": "http://arxiv.org/abs/2607.05029v1"
+    },
+    {
+      "id": "memghost-whisperbench-2026-stealth-memory-injection",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents",
+      "note": "MemGhost generates one-shot payloads delivered through untrusted content such as email, which get silently written to persistent memory and reused later as trusted state. On WhisperBench (108 cases, five risk categories, fact and preference poisoning), end-to-end success reaches 87.5% against OpenClaw with GPT-5.4 and 71.4% against the Claude Code SDK with Sonnet 4.6. Attacks transfer across agents (NanoClaw, Hermes Agent) and backends (filesystem, Mem0) and survive the input-, model-, and system-level defenses tested.",
+      "added": "2026-07-08",
+      "url": "http://arxiv.org/abs/2607.05189v1"
+    },
+    {
+      "id": "memsyco-bench-2026-memory-sycophancy",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "MemSyco-Bench: Benchmarking Sycophancy in Agent Memory",
+      "note": "Argues most memory benchmarks only check storage, retrieval, and updates. Proposes five tasks testing whether an agent rejects memory as insufficient evidence, respects its scope, resolves memory-vs-evidence conflicts, tracks updates, and uses valid memory for personalization. Surfaces sycophancy, over-trusting a stored memory over fresh correct evidence, as a non-adversarial failure mode.",
+      "added": "2026-07-08",
+      "url": "http://arxiv.org/abs/2607.01071v1"
+    },
+    {
+      "id": "agent-memory-poisoning-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Persistent agent memory deserves the same threat model as prompt injection: anything written into long-term memory from an untrusted source, or generated by the agent itself, can later be replayed as trusted context, and a reasoning trace is exactly as forgeable as a fact.",
+      "added": "2026-07-08"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-memory",
+      "title": "Agents forget across steps and sessions"
+    },
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "6c8a3191280d76e5",
+      "summary": "3c0e01123c1f0804",
+      "sections[0].html": "291742801ef277c4",
+      "sections[1].html": "7acb3b5d62255cf0",
+      "sections[2].html": "0bf03a77db84951a",
+      "sections[3].html": "0eb325bdd4b8f3db",
+      "sections[4].html": "e26c5bcf4f0b7154",
+      "sections[5].html": "d3d4b7be9ce5f7a5",
+      "sections[6].html": "5724836bc8e37370"
+    }
+  }
+}

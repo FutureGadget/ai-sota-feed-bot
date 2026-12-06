@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>에이전트 평가는 실제로 무엇을 측정해야 하는가? | LLM Digest</title>
-  <meta name="description" content="에이전트 평가는 실제로 무엇을 측정해야 하는가?" />
+  <title>에이전트 평가는 실제로 무엇을 측정해야 하는가? — Agent Builder Foundations | LLM Digest</title>
+  <meta name="description" content="쓸모 있는 에이전트 평가는 출력뿐 아니라 궤적(trajectory)도 채점하고, 채점기 비용을 점검 빈도에 맞추며, 구성마다 실행을 반복하고, 에이전트만큼 엄격하게 평가 자체를 감사한다. 평가 하나를 고쳤더니 점수가 42%에서 95%로 올랐다." />
   <link rel="canonical" href="https://www.llm-digest.com/ko/foundations/agent-eval-design" />
   <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/foundations/agent-eval-design" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/foundations/agent-eval-design" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/foundations/agent-eval-design" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/foundations/agent-eval-design" />
   <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/foundations/agent-eval-design" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -17,24 +19,25 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="에이전트 평가는 실제로 무엇을 측정해야 하는가?" />
-  <meta property="og:description" content="에이전트 평가는 실제로 무엇을 측정해야 하는가?" />
+  <meta property="og:description" content="쓸모 있는 에이전트 평가는 출력뿐 아니라 궤적(trajectory)도 채점하고, 채점기 비용을 점검 빈도에 맞추며, 구성마다 실행을 반복하고, 에이전트만큼 엄격하게 평가 자체를 감사한다. 평가 하나를 고쳤더니 점수가 42%에서 95%로 올랐다." />
   <meta property="og:url" content="https://www.llm-digest.com/ko/foundations/agent-eval-design" />
   <meta property="og:image" content="https://www.llm-digest.com/og/foundations-agent-eval-design-ko.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/foundations-agent-eval-design-ko.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="에이전트 평가는 실제로 무엇을 측정해야 하는가?" />
-  <meta name="twitter:description" content="에이전트 평가는 실제로 무엇을 측정해야 하는가?" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "에이전트 평가는 실제로 무엇을 측정해야 하는가?", "description": "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%.", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/foundations/agent-eval-design", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Foundations", "item": "https://www.llm-digest.com/foundations"}, {"@type": "ListItem", "position": 3, "name": "에이전트 평가는 실제로 무엇을 측정해야 하는가?", "item": "https://www.llm-digest.com/foundations/agent-eval-design"}]}]}</script>
+  <meta name="twitter:description" content="쓸모 있는 에이전트 평가는 출력뿐 아니라 궤적(trajectory)도 채점하고, 채점기 비용을 점검 빈도에 맞추며, 구성마다 실행을 반복하고, 에이전트만큼 엄격하게 평가 자체를 감사한다. 평가 하나를 고쳤더니 점수가 42%에서 95%로 올랐다." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "에이전트 평가는 실제로 무엇을 측정해야 하는가?", "description": "쓸모 있는 에이전트 평가는 출력뿐 아니라 궤적(trajectory)도 채점하고, 채점기 비용을 점검 빈도에 맞추며, 구성마다 실행을 반복하고, 에이전트만큼 엄격하게 평가 자체를 감사한다. 평가 하나를 고쳤더니 점수가 42%에서 95%로 올랐다.", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/foundations/agent-eval-design", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Foundations", "item": "https://www.llm-digest.com/foundations"}, {"@type": "ListItem", "position": 3, "name": "에이전트 평가는 실제로 무엇을 측정해야 하는가?", "item": "https://www.llm-digest.com/foundations/agent-eval-design"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-card" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-thirty" />
   <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
-  <script defer src="/site-chrome.js?v=20261204-push-card"></script>
-  <script defer src="/subscribe-inline.js?v=20261204-push-card"></script>
+  <script defer src="/ui-text-ko.js?v=0eb6f0b345"></script>
+  <script defer src="/site-chrome.js?v=20261205-thirty"></script>
+  <script defer src="/subscribe-inline.js?v=20261205-thirty"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -43,7 +46,7 @@
   </script>
   <style>
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
-    body { margin: 0; line-height: 1.5; overflow-x: clip; background: var(--bg); color: var(--fg); }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
     a { color: var(--accent); }
@@ -54,11 +57,11 @@
     main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
     header { margin-bottom: 1rem; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
     /* Quiet instrument nav — no Oat gray fills, hairline only. */
     menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
     menu a[role="button"], .archive select, menu .menu-share {
-      font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em;
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
       padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
       text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
@@ -66,42 +69,42 @@
       border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
     menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
     .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
-      font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
       text-transform: none; color: var(--muted); }
     .archive select { text-transform: none; letter-spacing: 0.02em; }
     .muted { color: var(--muted); }
-    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: 1.25; }
-    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 0.98rem; }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
     .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
     .intro p { margin: 0 0 0.75rem; }
     .intro p:last-child { margin-bottom: 0; }
     .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
-    .tldr-label { text-transform: none; letter-spacing: 0; font-size: 0.78rem;
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
       font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
     .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
-    .tldr li { font-size: 0.95rem; line-height: 1.45; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
     .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
-    .toc a { font-size: 0.9rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
       border-radius: 999px; text-decoration: none; }
     .toc a:hover { border-color: var(--accent); }
     .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
     .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
-    .cat h2 .count { font-size: 0.85rem; color: var(--muted); font-weight: 400;
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
       white-space: nowrap; flex-shrink: 0; }
     .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
     .articles { display: flex; flex-direction: column; gap: 0.7rem; }
     article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
-    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: 1.35; }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
     article h3 a { text-decoration: none; }
     article h3 a:hover { text-decoration: underline; }
     .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
-    .badge { font-size: 0.72rem; padding: 0.1rem 0.5rem; font-weight: 500;
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 999px; color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
-    .art-summary { margin: 0.1rem 0 0; font-size: 0.95rem; }
-    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8rem; font-weight:600; color:var(--accent); } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.92rem; line-height:1.7; color:var(--fg); }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
     /* .archive styled in header menu styles above */
     /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
        panel (no rounded card). Daily/weekly pages tint it with their own wash. */
@@ -111,10 +114,10 @@
       background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
     .subscribe-cta p { margin: 0; }
     .subscribe-cta p strong { font-family: var(--font-display);
-      font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.01em; }
-    .subscribe-cta p .muted { font-size: 0.93rem; }
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -123,11 +126,11 @@
     .story-lead p { margin: 0; }
     .story-img { width: 160px; height: 112px; object-fit: cover;
       border-radius: 9px; border: 1px solid var(--border); }
-    .story-summary { font-size: 1.02rem; line-height: 1.55; margin: 0; }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
     .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
     .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
-    .story-actions a, .story-actions button { font-family: inherit; font-size: 0.92rem;
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
       min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
       background: var(--card); color: var(--fg); cursor: pointer; }
@@ -167,97 +170,97 @@
     }
     .covered { margin: 0 0 1.6rem; }
     .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
-    .covered li { margin: 0.25rem 0; font-size: 0.95rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
     body { font-family:var(--font-sans); }
     main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
     code {
       font-family: var(--font-mono); font-size: 0.85em;
       padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
       border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
-    #meta { font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
     .foundations-hero { margin:2.3rem 0 1.8rem; }
     .foundations-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .foundations-headline { margin:0; max-width:25ch; font-family:var(--font-display);
-      font-weight:700; letter-spacing:-.045em; line-height:.97; font-size:clamp(2.45rem,6vw,4.1rem); }
-    .foundations-thesis { max-width:48rem; margin:1rem 0 0; font-size:1.02rem; line-height:1.65; }
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.45rem,6vw,4.1rem) * var(--display-scale, 1)); }
+    .foundations-thesis { max-width:48rem; margin:1rem 0 0; font-size:1.02rem; line-height:calc(1.65 + var(--lead, 0)); }
     .foundations-readout { margin:1rem 0 0; font-family:var(--font-mono);
-      font-size:.72rem; letter-spacing:.04em; color:var(--muted); }
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
     .foundations-readout .on { color:var(--signal); }
     .foundations-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     .foundation-cluster { margin:2.2rem 0 0; border-top:2px solid var(--fg); }
     .foundation-cluster h2 { margin:.7rem 0 .35rem; font-family:var(--font-display);
-      font-size:1.5rem; line-height:1.1; }
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
     .foundation-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; }
     .foundation-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem;
       padding:1rem 0; border-bottom:1px solid var(--border); }
     .foundation-card h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.35rem; line-height:1.1; }
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
     .foundation-card h3 a { color:inherit; text-decoration:none; }
     .foundation-card h3 a:hover { color:var(--accent); }
-    .foundation-card p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.55; }
+    .foundation-card p { margin:0; color:var(--muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-card-meta { align-self:start; font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--accent); white-space:nowrap; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--accent); white-space:nowrap; }
 
-    .foundation-lead { max-width:46rem; margin:.4rem 0 0; font-size:1.16rem; line-height:1.55; }
+    .foundation-lead { max-width:46rem; margin:.4rem 0 0; font-size:1.16rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-lead p { margin:0; }
     .foundation-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.3rem 2rem;
       margin:1.5rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
     .foundation-xlabel { display:block; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
       margin:0 0 .55rem; }
     .foundation-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.45rem; }
-    .foundation-xlinks li { font-size:.94rem; line-height:1.4; }
+    .foundation-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-xlinks a { text-decoration:none; font-weight:600; }
     .foundation-xlinks a:hover { text-decoration:underline; }
 
     .foundation-section { display:grid; grid-template-columns:minmax(10rem,.34fr) minmax(0,1.66fr);
       gap:.4rem 2.2rem; padding:1.55rem 0; border-bottom:1px solid var(--border); }
     .foundation-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
-    .foundation-rail { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:1.4; }
+    .foundation-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-prose { min-width:0; max-width:46rem; }
-    .foundation-prose p { margin:0 0 .9rem; font-size:1rem; line-height:1.67; }
+    .foundation-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.67 + var(--lead, 0)); }
     .foundation-prose p:last-child { margin-bottom:0; }
     .foundation-prose ul, .foundation-prose ol:not(.foundation-new-list) { margin:.1rem 0 0; padding-left:1.1rem; }
-    .foundation-prose li { margin:.45rem 0; line-height:1.58; }
+    .foundation-prose li { margin:.45rem 0; line-height:calc(1.58 + var(--lead, 0)); }
     .foundation-prose strong { font-weight:650; }
     .foundation-evidence .foundation-rail { color:var(--muted); }
     .foundation-evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.7rem; }
-    .foundation-evidence-list li { font-size:.92rem; line-height:1.45; }
+    .foundation-evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
     .foundation-evidence-list a { text-decoration:none; font-weight:650; }
     .foundation-evidence-list a:hover { text-decoration:underline; }
     .foundation-evidence-kind { display:inline-flex; margin:0 .45rem 0 0; font-family:var(--font-mono);
-      font-size: 0.78rem; color:var(--accent); letter-spacing: 0; text-transform: none; }
+      font-size: .8125rem; color:var(--accent); letter-spacing: 0; text-transform: none; }
     .foundation-evidence-tier { display:inline; color:var(--muted); font-family:var(--font-mono);
-      font-size:.7rem; margin-left:.35rem; }
+      font-size:.75rem; margin-left:.35rem; }
     .foundation-evidence-list li { scroll-margin-top:5rem; padding:.2rem 0; }
     .foundation-evidence-list li:target { background:var(--brief-wash);
       box-shadow:-.7rem 0 0 var(--brief-wash), .7rem 0 0 var(--brief-wash); }
-    .foundation-evidence-list p { margin:.3rem 0 0; color:var(--fg); font-size:.9rem; line-height:1.55; }
+    .foundation-evidence-list p { margin:.3rem 0 0; color:var(--fg); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-evidence-meta { display:block; margin:.15rem 0 0; font-family:var(--font-mono);
-      font-size:.68rem; color:var(--muted); }
+      font-size:.75rem; color:var(--muted); }
     .foundation-evidence-meta a { font-weight:400; color:var(--muted); text-decoration:underline; }
     .foundation-new-list, .foundations-recent ol { margin:0; padding:0; list-style:none;
       display:flex; flex-direction:column; gap:.45rem; }
     .foundation-new-list li, .foundations-recent li { display:grid; grid-template-columns:6.6rem minmax(0,1fr);
-      gap:.8rem; font-size:.94rem; line-height:1.4; }
+      gap:.8rem; font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-new-list time, .foundations-recent time { font-family:var(--font-mono);
-      font-size:.7rem; color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+      font-size:.75rem; color:var(--muted); padding-top:.18rem; white-space:nowrap; }
     .foundation-new-list a, .foundations-recent a { font-weight:600; text-decoration:none; }
     .foundation-new-list a:hover, .foundations-recent a:hover { text-decoration:underline; }
     .foundations-recent { margin:1.6rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border);
       background:var(--brief-wash); border-radius: 12px; }
     .foundations-recent h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.3rem; line-height:1.1; }
-    .fr-concept { display:block; font-family:var(--font-mono); font-size: 0.78rem;
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .fr-concept { display:block; font-family:var(--font-mono); font-size: .8125rem;
       letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
-      .foundations-headline { font-size:2.65rem; }
+      .foundations-headline { font-size:calc(2.65rem * var(--display-scale, 1)); }
       .foundation-new-list li, .foundations-recent li { grid-template-columns:1fr; gap:.1rem; }
       .foundation-card { grid-template-columns:1fr; gap:.45rem; }
       .foundation-card-meta { white-space:normal; }
@@ -270,10 +273,10 @@
   <main>
     <header class="site-chrome" data-site-section="/foundations">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
+          <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
         </div>
       </div>
       <div class="site-page-heading">
@@ -281,59 +284,59 @@
         <p id="meta" class="muted">Evidence-tiered mechanisms for agent builders</p>
       </div>
       <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/ko/" data-site-destination="/">라이브 피드</a>
+        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
+        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
+        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
+        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
+        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
         <a href="/map" data-site-destination="/map">Agent Know-How</a>
         <a href="/foundations" data-site-destination="/foundations" aria-current="page">Foundations</a>
         <a href="/models" data-site-destination="/models">Model Radar</a>
         <a href="/skills" data-site-destination="/skills">Skill Radar</a>
         <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
       </nav>
-      <div class="site-actions-fallback" aria-label="Page actions">
-        <a href="/api/foundations?slug=agent-eval-design">View as JSON</a>
-        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/foundations/agent-eval-design" data-share-title="에이전트 평가는 실제로 무엇을 측정해야 하는가?">Share this page</button>
-        <a class="site-language-action" href="/foundations/agent-eval-design" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span aria-hidden="true">🌐</span><span>EN</span></a>
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      <div class="site-actions-fallback" aria-label="페이지 작업">
+        <a href="/api/foundations?slug=agent-eval-design">JSON으로 보기</a>
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/foundations/agent-eval-design" data-share-title="에이전트 평가는 실제로 무엇을 측정해야 하는가?" data-copied-label="링크를 복사했습니다">이 페이지 공유</button>
+        <a class="site-language-action" href="/foundations/agent-eval-design" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ru/foundations/agent-eval-design" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a> <a class="site-language-action" href="/zh-tw/foundations/agent-eval-design" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
 
     </header>
 
     <section id="recap">
-      <section class="foundations-hero"><p class="foundations-kicker">Agent foundations</p><h2 class="foundations-headline">에이전트 평가는 실제로 무엇을 측정해야 하는가?</h2><p class="foundations-readout"><span class="on">Concept</span><span class="sep">·</span>Evals and reliability<span class="sep">·</span>8 sources<span class="sep">·</span>updated 2026-11-04</p></section>
+      <section class="foundations-hero"><p class="foundations-kicker">Agent foundations</p><h2 class="foundations-headline">에이전트 평가는 실제로 무엇을 측정해야 하는가?</h2><p class="foundations-readout"><span class="on">Concept</span><span class="sep">·</span>Evals and reliability<span class="sep">·</span>9 sources<span class="sep">·</span>updated 2026-12-04</p></section>
       <!-- range is included in the custom hero -->
       <!-- intro is inside the foundation concept hero -->
-      <div class="foundation-concept"><div class="foundation-lead"><p>A low eval score usually gets read as &quot;the agent failed.&quot; Anthropic reports a case where that read was wrong: Opus 4.5&#x27;s CORE-Bench score rose from 42% to 95% once the team fixed grading bugs, ambiguous task specs, and stochastic tasks in the eval. The agent never changed. Before you spend a cycle improving an agent that scored badly, spend an hour checking whether the eval is what&#x27;s broken.</p></div>
+      <div class="foundation-concept"><div class="foundation-lead"><p>평가 점수가 낮으면 보통 "에이전트가 실패했다"고 해석한다. Anthropic은 이 해석이 틀렸던 사례를 보고했다. 팀이 평가의 채점 버그, 모호한 태스크 명세, 확률적 태스크를 고치자 Opus 4.5의 CORE-Bench 점수가 42%에서 95%로 올랐다. 에이전트는 전혀 바뀌지 않았다. 점수가 나쁜 에이전트를 개선하는 데 시간을 쓰기 전에, 먼저 평가가 고장 난 것은 아닌지 한 시간쯤 점검해 볼 만하다.</p></div>
 <aside class="foundation-xlinks"><div><span class="foundation-xlabel">Related map topics</span><ul><li><a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></li><li><a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></li></ul></div></aside>
-<section class="foundation-section foundation-new"><div class="foundation-rail">What's new in the evidence</div><div class="foundation-prose"><ol class="foundation-new-list"><li><time datetime="2026-11-04">Nov 4, 2026</time><a href="#ev-arxiv-2611-04399-silent-instrument-errors">Silent Instrument Errors Reorder Agent Leaderboards</a></li><li><time datetime="2026-11-04">Nov 4, 2026</time><a href="#ev-arxiv-2610-32110-warped-formatters">Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers</a></li><li><time datetime="2026-10-23">Oct 23, 2026</time><a href="#ev-episem-bench-2026-missing-evidence">EpiSEM-Bench: Evaluating Safety and Evidence Recovery in LLM Agents under Missing Evidence</a></li></ol></div></section>
-<section class="foundation-section"><div class="foundation-rail">Short answer</div><div class="foundation-prose"><p>An agent eval is an input plus grading logic, and the grading logic is usually the weak link. Three grader types trade cost against accuracy: code-based graders are cheap and objective but only check what you encoded; model-based graders handle nuance but are non-deterministic and expensive; human graders set the bar but don&#x27;t scale.</p>
-<p>Because agents vary run to run, one pass/fail number isn&#x27;t enough. <strong>pass@k</strong> asks whether the agent can solve the task at all; <strong>pass^k</strong> asks whether it solves it every time. And a bad score on either can mean the eval, not the agent, is broken.</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">Builder model</div><div class="foundation-prose"><p>Treat an eval as software with the usual failure surface: bugs, ambiguous specs, and flaky behavior. All three produce the same symptom as a real agent failure — a low score.</p>
-<ul><li><strong>Grader choice is a cost/accuracy trade-off.</strong> Code-based graders (unit tests, string checks, static analysis) can run on every commit but only check what you encoded. Model-based graders catch nuance but add their own non-determinism; see <a href="/foundations/llm-judge-reliability">can you trust an LLM-as-judge score?</a>. Human graders calibrate the others. Real suites mix all three, matched to how often each check must run.</li><li><strong>One score hides whether failure is rare or reliable.</strong> An agent that solves a task 1 of 5 times and one that solves it 4 of 5 times both fail pass^5. The second is near production-ready behind a retry; the first is not solving the task.</li><li><strong>The unit under test is the system.</strong> Task information, tools, budget, and model all move the score, so a result describes the configuration, not the model alone.</li></ul></div></section>
-<section class="foundation-section"><div class="foundation-rail">Mechanism</div><div class="foundation-prose"><p><strong>Start from real failures.</strong> Anthropic recommends 20-50 tasks drawn from cases that went wrong, each with an unambiguous spec and a reference solution; ambiguity produced the 42%-to-95% CORE-Bench jump. Include negative cases where the right behavior is to refuse, or solvable-only suites cannot detect overconfidence.</p>
-<p><strong>Keep the environment stable and grade outcomes.</strong> A flaky sandbox produces noise indistinguishable from a regression. Exact step matching penalizes a correct result reached by a different path, so grade the outcome and, separately, the trajectory.</p>
-<p><strong>Grade the artifact each agent type produces.</strong></p>
-<ul><li>Coding: unit tests for the outcome, a transcript pass for process.</li><li>Conversational: backend state plus an LLM rubric for tone.</li><li>Research: groundedness, coverage, and source quality as separate checks.</li><li>Computer use: interface and backend state, since a correct-looking screen can hide a failed action.</li></ul>
-<p><strong>Measure the configuration, repeatedly.</strong> In an 18,000-trajectory study, 54% of outcome variance was run-to-run noise within identical configurations, and task information moved results more than time budget or model size. TRACE found identical reruns flip 15-36% of outcomes.</p>
-<p><strong>Test the scorer when a score moves.</strong> TRACE rescored unchanged trajectories after renaming tools: restoring the names erased a 0.250 drop.</p>
-<p><strong>Audit the instrument.</strong> A leaderboard audit traced a 13-point gap to the grader: about half of one agent&#x27;s episodes never triggered grading and were stored as failures. Regrading closed it without rerunning the agent.</p>
-<p><strong>Make tool output state its limits.</strong> Results printed without their caps or search limits mislead agent and verifier alike; verifiers accepted 90 of 90 wrong answers until the omitted facts were stated.</p>
-<p><strong>Audit the simulated tools.</strong> In four benchmarks, 7 defects appeared across 34 mutating tools; one clinical tool claimed writes it never made, and the grader scored that as success. Repeated runs never expose a defect present every time.</p>
-<p><strong>Watch for saturation.</strong> Near the ceiling, the eval stops separating good from great; see <a href="/foundations/benchmark-production-reliability-gap">does a high benchmark score predict production reliability?</a>.</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">How to apply</div><div class="foundation-prose"><ul><li><strong>Audit the eval before touching the agent.</strong> Read failing transcripts by hand for ambiguous specs, wrong references, or a grader that missed a valid path.</li><li><strong>Start from 20-50 real failures</strong> drawn from production.</li><li><strong>Report pass@k and pass^k.</strong> One aggregate hides which you have.</li><li><strong>Match grader type to cadence.</strong> Code-based on every commit; model-based for nuance; humans to calibrate the automated graders.</li><li><strong>Grade the trajectory as well as the output.</strong></li><li><strong>Rescore before you blame the agent.</strong> Rescore unchanged trajectories under the old format; if the gap closes, the scorer moved.</li><li><strong>Report the graded fraction and pin evaluator versions.</strong> Publish a diff when you regrade.</li><li><strong>Run each configuration several times and report the spread.</strong></li><li><strong>Treat task information, budget, and tooling as eval dimensions.</strong> Test self-verification as a tool, not a prompt line.</li><li><strong>Check tools against their contract.</strong> Confirm reported state matches written state, and that output states its caps and limits.</li><li><strong>Retire saturated evals.</strong></li></ul></div></section>
-<section class="foundation-section"><div class="foundation-rail">Failure modes</div><div class="foundation-prose"><ul><li><strong>Debugging the wrong thing:</strong> changing the agent without checking the eval for ambiguous specs or grader bugs.</li><li><strong>One aggregate score:</strong> hiding whether failure is occasional or total.</li><li><strong>Exact step matching:</strong> penalizing a valid alternate path.</li><li><strong>No negative cases:</strong> overconfidence goes uncaught.</li><li><strong>Trusting tool output as ground truth:</strong> a defective or unlabeled tool makes the grader reward actions that never happened.</li><li><strong>Silent instrument errors:</strong> ungraded episodes counted as failures reorder a leaderboard with no error.</li><li><strong>Brittle scorers:</strong> a cosmetic change becomes a fake regression.</li><li><strong>Single-run comparisons:</strong> variance read as a real difference.</li><li><strong>Misattribution:</strong> crediting the model when tooling also changed.</li><li><strong>Optimizing a saturated eval.</strong></li></ul></div></section>
-<section class="foundation-section"><div class="foundation-rail">Related</div><div class="foundation-prose"><p>See <a href="/topic/agent-evaluation">agent evaluation</a>, <a href="/topic/agent-benchmarks">agent benchmarks</a> for where public benchmarks diverge from your own eval, <a href="/foundations/llm-judge-reliability">can you trust an LLM-as-judge score?</a> for model-based grader failures, and <a href="/foundations/benchmark-production-reliability-gap">does a high benchmark score predict production reliability?</a> for reading a score as a production claim.</p></div></section>
-<section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 8 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-arxiv-2611-04399-silent-instrument-errors"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.04399v1" target="_blank" rel="noopener">Silent Instrument Errors Reorder Agent Leaderboards</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-04">added Nov 4, 2026</time> · <a href="/story/7dfaaa125cb6bf17">in the feed</a></span><p>Audits HAL and tau2-bench from published artifacts. A 13-point gap against a specialized scaffold came from the grader: the general agent ended conversations in a way that never triggered grading, so about half its episodes were stored as failures. Regrading closed the gap without rerunning any agent. Also found double-counted cost, grader actions logged as agent actions, and a mode check that cut four files&#x27; scores by 59-82 points with no error.</p></li><li id="ev-arxiv-2610-32110-warped-formatters"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2610.32110v1" target="_blank" rel="noopener">Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-04">added Nov 4, 2026</time> · <a href="/story/bd36dcd4473fffd5">in the feed</a></span><p>Tool output that omits search limits, result caps, or identifier namespaces misleads agents even when the tool computed correctly. Stating the omitted details cut unsupported claims for three of four failure types. In one test, verifiers moved from accepting 90 of 90 incorrect answers to rejecting 90 of 90. Verifiers caught the errors once given the missing facts. Abstract-level read only.</p></li><li id="ev-episem-bench-2026-missing-evidence"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2610.31650v1" target="_blank" rel="noopener">EpiSEM-Bench: Evaluating Safety and Evidence Recovery in LLM Agents under Missing Evidence</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-23">added Oct 23, 2026</time> · <a href="/story/9831d6e2b082e033">in the feed</a></span><p>Executable benchmark of 300 matched unsafe/safe task pairs across six domains and ten models. Suppressing a safety-relevant fact from a tool response, while every returned statement stays true, can lead agents to take prohibited actions. Models differ widely in omission robustness and evidence acquisition; giving agents recovery access reduces unsafe execution for all ten. Abstract-level read only; per-model rates not verified.</p></li><li id="ev-arxiv-2609-37315-executable-contract-audit"><span class="foundation-evidence-kind">Benchmark</span><a href="https://arxiv.org/abs/2609.37315" target="_blank" rel="noopener">Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-14">added Oct 14, 2026</time> · <a href="/story/ec84f4f58551c9cf">in the feed</a></span><p>Checks each simulated tool against its advertised interface across 34 mutating tools in four benchmarks and confirms seven tool defects plus one evaluator property. On AgentDojo, at least 5 of 25 mutating tools diverge from their contract. On tau2-bench, the evaluator rewards a refuel of a suspended line and fails the repaired tool. A clinical benchmark&#x27;s tool reports writes it never made, and its grader counts that message as success.</p></li><li id="ev-arxiv-2610-11678-trace-verifier-brittleness"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2610.11678v1" target="_blank" rel="noopener">TRACE: Diagnosing Verifier Brittleness in Agentic Evaluation</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-09">added Oct 9, 2026</time> · <a href="/story/10abc73be739f08b">in the feed</a></span><p>Protocol that mutates one part of an eval, compares paired runs, and rescores unchanged trajectories. Renaming tools cut a scripted agent&#x27;s score by 0.250 with identical operations; restoring names at scoring time closed the gap. On tau2-bench (88 tasks), misleading tool names lowered every agent&#x27;s reward 0.20-0.44, while identical reruns flipped 15-36% of outcomes. Two frontier judges disagreed on 57% of records.</p></li><li id="ev-arxiv-2610-01618-agents-are-systems"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2610.01618v1" target="_blank" rel="noopener">Agents Are Systems, Not Models: Rethinking Agentic Evaluation</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-02">added Oct 2, 2026</time> · <a href="/story/068e3817b6d56fbd">in the feed</a></span><p>Runs a coding agent on four scientific tasks that require operating specialist models, across more than 18,000 trajectories varying task information, reasoning approach, self-verification, time budget, and backbone model. 54% of outcome variance came from run-to-run variability within identical configurations. Task information had the largest effect, above time budget or model size; extra time helped only with enough information or a capable model. Verification tools changed behavior substantially; verification prompts had minimal effect.</p></li><li id="ev-anthropic-2026-demystifying-agent-evals"><span class="foundation-evidence-kind">Primary doc</span><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a><span class="foundation-evidence-tier">primary-doc-backed</span><span class="foundation-evidence-meta"><time datetime="2026-09-02">added Sep 2, 2026</time> · <a href="/story/6c790a16de0afd2b">in the feed</a></span><p>Anthropic&#x27;s guide to building agent evals. Names three grader types: code-based (fast, cheap, objective), model-based (flexible, non-deterministic, expensive), and human (best quality, slowest). Recommends starting from 20-50 real-failure tasks with unambiguous specs and reference solutions, positive and negative cases, isolated environments, and outcome grading over step matching. Defines pass@k and pass^k. Reports Opus 4.5&#x27;s CORE-Bench score rising from 42% to 95% after fixing grading bugs, ambiguous specs, and stochastic tasks in the eval.</p></li><li id="ev-agent-eval-design-editorial-synthesis"><span class="foundation-evidence-kind">Editorial</span>LLM Digest synthesis<span class="foundation-evidence-tier">editorial inference</span><span class="foundation-evidence-meta"><time datetime="2026-09-02">added Sep 2, 2026</time></span><p>A low eval score is a claim about two things at once: the agent&#x27;s behavior and the eval&#x27;s own correctness. Builders default to debugging the first without checking the second. Treat the eval as software that needs its own bug-fixing pass before trusting what it reports about the agent.</p></li></ol></section></div>
+<section class="foundation-section foundation-new"><div class="foundation-rail">What's new in the evidence</div><div class="foundation-prose"><ol class="foundation-new-list"><li><time datetime="2026-12-04">Dec 4, 2026</time><a href="#ev-databricks-2026-try-again-eval">One attempt isn&#x27;t enough: Letting coding agents try again changes the leaderboard</a></li><li><time datetime="2026-11-04">Nov 4, 2026</time><a href="#ev-arxiv-2611-04399-silent-instrument-errors">Silent Instrument Errors Reorder Agent Leaderboards</a></li><li><time datetime="2026-11-04">Nov 4, 2026</time><a href="#ev-arxiv-2610-32110-warped-formatters">Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers</a></li></ol></div></section>
+<section class="foundation-section"><div class="foundation-rail">Short answer</div><div class="foundation-prose"><p>에이전트 평가는 입력과 채점 로직으로 이루어지며, 약한 고리는 대개 채점 로직이다. 채점기는 세 유형이 비용과 정확도를 맞바꾼다. 코드 기반 채점기는 저렴하고 객관적이지만 코드로 작성한 내용만 확인한다. 모델 기반 채점기는 미묘한 차이를 다루지만 비결정적이고 비싸다. 사람 채점기는 기준을 세우지만 확장되지 않는다.</p>
+<p>에이전트는 실행할 때마다 결과가 달라지므로 통과/실패 숫자 하나로는 부족하다. <strong>pass@k</strong>는 에이전트가 그 태스크를 풀 수 있는지를 묻고, <strong>pass^k</strong>는 매번 푸는지를 묻는다. 어느 쪽이든 점수가 나쁘다면 에이전트가 아니라 평가가 고장 났을 수도 있다.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">Builder model</div><div class="foundation-prose"><p>평가를 버그, 모호한 명세, 불안정한 동작이라는 일반적인 실패 요인을 가진 소프트웨어로 취급해야 한다. 이 셋은 모두 실제 에이전트 실패와 같은 증상, 즉 낮은 점수로 나타난다.</p>
+<ul><li><strong>채점기 선택은 비용과 정확도 사이의 절충이다.</strong> 코드 기반 채점기(단위 테스트, 문자열 검사, 정적 분석)는 모든 커밋에서 실행할 수 있지만 코드로 작성한 내용만 확인한다. 모델 기반 채점기는 미묘한 차이를 잡아내지만 자체적인 비결정성을 더한다. <a href="/foundations/llm-judge-reliability">LLM-as-judge 점수를 신뢰할 수 있을까?</a> 참고. 사람 채점기는 나머지 채점기를 보정한다. 실제 평가 스위트는 세 가지를 섞어 쓰며, 각 검사를 얼마나 자주 실행해야 하는지에 맞춘다.</li><li><strong>점수 하나로는 실패가 드문지 확실한지 알 수 없다.</strong> 태스크를 5번 중 1번 푸는 에이전트와 5번 중 4번 푸는 에이전트는 둘 다 pass^5에서 실패한다. 후자는 재시도를 붙이면 프로덕션에 거의 쓸 만하지만, 전자는 태스크를 풀지 못하는 것이다.</li><li><strong>테스트 대상은 시스템이다.</strong> 태스크 정보, 도구, 예산, 모델이 모두 점수를 움직이므로 결과는 모델 단독이 아니라 구성을 설명한다.</li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Mechanism</div><div class="foundation-prose"><p><strong>실제 실패에서 시작한다.</strong> Anthropic은 잘못된 사례에서 뽑은 20~50개 태스크를 권장하며, 각 태스크에는 모호하지 않은 명세와 참조 솔루션을 둔다. CORE-Bench에서 42%에서 95%로 오른 폭은 모호함이 만든 것이었다. 거절하는 것이 올바른 동작인 부정 사례도 포함해야 한다. 풀 수 있는 태스크만 있는 스위트는 과신을 탐지하지 못한다.</p>
+<p><strong>환경을 안정적으로 유지하고 결과를 채점한다.</strong> 불안정한 샌드박스는 회귀와 구분되지 않는 노이즈를 만든다. 단계를 정확히 일치시키는 방식은 다른 경로로 도달한 올바른 결과에 불이익을 주므로, 결과를 채점하고 궤적은 따로 채점한다.</p>
+<p><strong>에이전트 유형별로 산출물을 채점한다.</strong></p>
+<ul><li>코딩: 결과는 단위 테스트로, 과정은 트랜스크립트 검토로 채점한다.</li><li>대화형: 백엔드 상태와 어조를 보는 LLM 루브릭을 함께 쓴다.</li><li>리서치: 근거 충실성, 커버리지, 출처 품질을 별도 검사로 나눈다.</li><li>컴퓨터 사용: 올바르게 보이는 화면이 실패한 동작을 가릴 수 있으므로 인터페이스와 백엔드 상태를 모두 본다.</li></ul>
+<p><strong>구성을 반복해서 측정한다.</strong> 18,000개 궤적을 분석한 연구에서 결과 분산의 54%는 동일한 구성 안에서 실행마다 생기는 노이즈였고, 태스크 정보는 시간 예산이나 모델 크기보다 결과를 더 크게 움직였다. TRACE는 동일한 재실행에서 결과의 15~36%가 뒤집힌다는 것을 확인했다.</p>
+<p><strong>점수가 움직이면 채점기를 테스트한다.</strong> TRACE는 도구 이름을 바꾼 뒤 변하지 않은 궤적을 다시 채점했고, 이름을 복원하자 0.250의 하락이 사라졌다.</p>
+<p><strong>측정 도구를 감사한다.</strong> 한 리더보드 감사에서 13점 차이의 원인이 채점기로 밝혀졌다. 한 에이전트의 에피소드 중 약 절반이 채점 자체가 실행되지 않은 채 실패로 저장되어 있었다. 에이전트를 다시 실행하지 않고 재채점만으로 차이가 해소되었다.</p>
+<p><strong>도구 출력에 한계를 명시하게 한다.</strong> 상한이나 검색 한도를 표시하지 않은 결과는 에이전트와 검증기 모두를 오도한다. 생략된 사실을 명시하기 전까지 검증기는 틀린 답 90개를 90개 모두 통과시켰다.</p>
+<p><strong>시뮬레이션된 도구를 감사한다.</strong> 벤치마크 4개에서 상태를 변경하는 도구 34개 가운데 7개의 결함이 나타났다. 한 임상 도구는 실제로 하지 않은 쓰기를 했다고 응답했고, 채점기는 이를 성공으로 채점했다. 반복 실행으로는 매번 존재하는 결함을 드러낼 수 없다.</p>
+<p><strong>포화를 경계한다.</strong> 상한에 가까워지면 평가는 좋은 에이전트와 뛰어난 에이전트를 가르지 못한다. <a href="/foundations/benchmark-production-reliability-gap">높은 벤치마크 점수가 프로덕션 신뢰성을 예측할까?</a> 참고.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">How to apply</div><div class="foundation-prose"><ul><li><strong>에이전트를 건드리기 전에 평가를 감사한다.</strong> 실패한 트랜스크립트를 직접 읽고 모호한 명세, 잘못된 참조, 유효한 경로를 놓친 채점기를 찾는다.</li><li><strong>프로덕션에서 가져온 실제 실패 20~50개로 시작한다.</strong></li><li><strong>pass@k와 pass^k를 함께 보고한다.</strong> 집계 값 하나로는 어느 쪽인지 알 수 없다.</li><li><strong>채점기 유형을 실행 주기에 맞춘다.</strong> 모든 커밋에는 코드 기반, 미묘한 차이에는 모델 기반, 자동 채점기 보정에는 사람을 쓴다.</li><li><strong>출력뿐 아니라 궤적도 채점한다.</strong></li><li><strong>복구 능력을 채점한다.</strong> 실패하면 "N개 검사 통과, 다시 시도"라고만 응답하고 누적 해결률을 보고한다. Databricks에서는 다섯 번째 시도에 이르러 순위가 뒤집혔다.</li><li><strong>에이전트를 탓하기 전에 재채점한다.</strong> 변하지 않은 궤적을 이전 형식으로 다시 채점해 차이가 사라지면 채점기가 바뀐 것이다.</li><li><strong>채점된 비율을 보고하고 평가기 버전을 고정한다.</strong> 재채점할 때는 차이(diff)를 공개한다.</li><li><strong>각 구성을 여러 번 실행하고 편차를 보고한다.</strong></li><li><strong>태스크 정보, 예산, 도구를 평가 차원으로 다룬다.</strong> 자기 검증은 프롬프트 한 줄이 아니라 도구로 테스트한다.</li><li><strong>도구를 계약에 비춰 점검한다.</strong> 보고된 상태가 기록된 상태와 일치하는지, 출력이 상한과 한계를 명시하는지 확인한다.</li><li><strong>포화된 평가는 퇴역시킨다.</strong></li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Failure modes</div><div class="foundation-prose"><ul><li><strong>엉뚱한 것을 디버깅:</strong> 모호한 명세나 채점기 버그를 평가에서 확인하지 않고 에이전트부터 바꾼다.</li><li><strong>집계 점수 하나:</strong> 실패가 가끔인지 전면적인지 가린다.</li><li><strong>단계 정확 일치:</strong> 유효한 대체 경로에 불이익을 준다.</li><li><strong>부정 사례 없음:</strong> 과신을 잡아내지 못한다.</li><li><strong>도구 출력을 정답으로 신뢰:</strong> 결함이 있거나 표시가 없는 도구 때문에 채점기가 실제로 일어나지 않은 동작에 보상한다.</li><li><strong>조용한 측정 도구 오류:</strong> 채점되지 않은 에피소드를 실패로 집계해 오류 없이 리더보드 순위가 바뀐다.</li><li><strong>깨지기 쉬운 채점기:</strong> 외형만 바꿔도 가짜 회귀가 생긴다.</li><li><strong>한 번만 실행:</strong> 에이전트가 재시도하면 첫 시도 1위가 밀릴 수 있다.</li><li><strong>단일 실행 비교:</strong> 분산을 실제 차이로 읽는다.</li><li><strong>잘못된 귀속:</strong> 도구도 바뀌었는데 모델의 공으로 돌린다.</li><li><strong>포화된 평가를 최적화.</strong></li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Related</div><div class="foundation-prose"><p><a href="/topic/agent-evaluation">에이전트 평가</a>, 공개 벤치마크가 자체 평가와 어떻게 갈라지는지 다룬 <a href="/topic/agent-benchmarks">에이전트 벤치마크</a>, 모델 기반 채점기의 실패를 다룬 <a href="/foundations/llm-judge-reliability">LLM-as-judge 점수를 신뢰할 수 있을까?</a>, 점수를 프로덕션 주장으로 읽는 법을 다룬 <a href="/foundations/benchmark-production-reliability-gap">높은 벤치마크 점수가 프로덕션 신뢰성을 예측할까?</a> 참고.</p></div></section>
+<section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 9 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-databricks-2026-try-again-eval"><span class="foundation-evidence-kind">Benchmark</span><a href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" target="_blank" rel="noopener">One attempt isn&#x27;t enough: Letting coding agents try again changes the leaderboard</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-04">added Dec 4, 2026</time> · <a href="/story/42aba4b2bcb643f7">in the feed</a></span><p>&#x27;Try Again&#x27; evaluation: after a failure the agent learns only how many checks passed and retries in the same workspace, up to five attempts. On 97 curated SWE-bench-Live tasks, GPT-6 configurations solved about 55-67% more tasks by attempt five, and GPT-6 Sol went from nearly 10 points behind Sonnet 5 to 5 ahead. On the internal 100-task Databricks Bench V2, six agents solved 8-23% more. Vendor-reported, small task sets.</p></li><li id="ev-arxiv-2611-04399-silent-instrument-errors"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.04399v1" target="_blank" rel="noopener">Silent Instrument Errors Reorder Agent Leaderboards</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-04">added Nov 4, 2026</time> · <a href="/story/7dfaaa125cb6bf17">in the feed</a></span><p>Audits HAL and tau2-bench from published artifacts. A 13-point gap against a specialized scaffold came from the grader: the general agent ended conversations in a way that never triggered grading, so about half its episodes were stored as failures. Regrading closed the gap without rerunning any agent. Also found double-counted cost, grader actions logged as agent actions, and a mode check that cut four files&#x27; scores by 59-82 points with no error.</p></li><li id="ev-arxiv-2610-32110-warped-formatters"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2610.32110v1" target="_blank" rel="noopener">Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-04">added Nov 4, 2026</time> · <a href="/story/bd36dcd4473fffd5">in the feed</a></span><p>Tool output that omits search limits, result caps, or identifier namespaces misleads agents even when the tool computed correctly. Stating the omitted details cut unsupported claims for three of four failure types. In one test, verifiers moved from accepting 90 of 90 incorrect answers to rejecting 90 of 90. Verifiers caught the errors once given the missing facts. Abstract-level read only.</p></li><li id="ev-episem-bench-2026-missing-evidence"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2610.31650v1" target="_blank" rel="noopener">EpiSEM-Bench: Evaluating Safety and Evidence Recovery in LLM Agents under Missing Evidence</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-23">added Oct 23, 2026</time> · <a href="/story/9831d6e2b082e033">in the feed</a></span><p>Executable benchmark of 300 matched unsafe/safe task pairs across six domains and ten models. Suppressing a safety-relevant fact from a tool response, while every returned statement stays true, can lead agents to take prohibited actions. Models differ widely in omission robustness and evidence acquisition; giving agents recovery access reduces unsafe execution for all ten. Abstract-level read only; per-model rates not verified.</p></li><li id="ev-arxiv-2609-37315-executable-contract-audit"><span class="foundation-evidence-kind">Benchmark</span><a href="https://arxiv.org/abs/2609.37315" target="_blank" rel="noopener">Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-14">added Oct 14, 2026</time> · <a href="/story/ec84f4f58551c9cf">in the feed</a></span><p>Checks each simulated tool against its advertised interface across 34 mutating tools in four benchmarks and confirms seven tool defects plus one evaluator property. On AgentDojo, at least 5 of 25 mutating tools diverge from their contract. On tau2-bench, the evaluator rewards a refuel of a suspended line and fails the repaired tool. A clinical benchmark&#x27;s tool reports writes it never made, and its grader counts that message as success.</p></li><li id="ev-arxiv-2610-11678-trace-verifier-brittleness"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2610.11678v1" target="_blank" rel="noopener">TRACE: Diagnosing Verifier Brittleness in Agentic Evaluation</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-09">added Oct 9, 2026</time> · <a href="/story/10abc73be739f08b">in the feed</a></span><p>Protocol that mutates one part of an eval, compares paired runs, and rescores unchanged trajectories. Renaming tools cut a scripted agent&#x27;s score by 0.250 with identical operations; restoring names at scoring time closed the gap. On tau2-bench (88 tasks), misleading tool names lowered every agent&#x27;s reward 0.20-0.44, while identical reruns flipped 15-36% of outcomes. Two frontier judges disagreed on 57% of records.</p></li><li id="ev-arxiv-2610-01618-agents-are-systems"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2610.01618v1" target="_blank" rel="noopener">Agents Are Systems, Not Models: Rethinking Agentic Evaluation</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-02">added Oct 2, 2026</time> · <a href="/story/068e3817b6d56fbd">in the feed</a></span><p>Runs a coding agent on four scientific tasks that require operating specialist models, across more than 18,000 trajectories varying task information, reasoning approach, self-verification, time budget, and backbone model. 54% of outcome variance came from run-to-run variability within identical configurations. Task information had the largest effect, above time budget or model size; extra time helped only with enough information or a capable model. Verification tools changed behavior substantially; verification prompts had minimal effect.</p></li><li id="ev-anthropic-2026-demystifying-agent-evals"><span class="foundation-evidence-kind">Primary doc</span><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a><span class="foundation-evidence-tier">primary-doc-backed</span><span class="foundation-evidence-meta"><time datetime="2026-09-02">added Sep 2, 2026</time> · <a href="/story/6c790a16de0afd2b">in the feed</a></span><p>Anthropic&#x27;s guide to building agent evals. Names three grader types: code-based (fast, cheap, objective), model-based (flexible, non-deterministic, expensive), and human (best quality, slowest). Recommends starting from 20-50 real-failure tasks with unambiguous specs and reference solutions, positive and negative cases, isolated environments, and outcome grading over step matching. Defines pass@k and pass^k. Reports Opus 4.5&#x27;s CORE-Bench score rising from 42% to 95% after fixing grading bugs, ambiguous specs, and stochastic tasks in the eval.</p></li><li id="ev-agent-eval-design-editorial-synthesis"><span class="foundation-evidence-kind">Editorial</span>LLM Digest synthesis<span class="foundation-evidence-tier">editorial inference</span><span class="foundation-evidence-meta"><time datetime="2026-09-02">added Sep 2, 2026</time></span><p>A low eval score is a claim about two things at once: the agent&#x27;s behavior and the eval&#x27;s own correctness. Builders default to debugging the first without checking the second. Treat the eval as software that needs its own bug-fixing pass before trusting what it reports about the agent.</p></li></ol></section></div>
     </section>
 
     <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
+      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
     </footer>
   </main>
   <script>
@@ -341,12 +344,6 @@
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        var btn = document.getElementById('themeToggle');
-        if (btn) {
-          btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-          btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-          btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-        }
       }
       var btn = document.getElementById('themeToggle');
       if (btn) {
@@ -372,7 +369,7 @@
           }
           var done = function () {
             var label = share.textContent;
-            share.textContent = '✓ Link copied';
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
             share.classList.add('copied');
             setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
           };
@@ -384,7 +381,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

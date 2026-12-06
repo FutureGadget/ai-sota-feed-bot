@@ -1,0 +1,147 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/mcp-security-control-layers",
+  "source_hash": "f6b7fc4a8e6865f36fb19ef11358e195d45c3816bbc90418f9149f3243d40d43",
+  "translated_at": "2026-12-06T09:01:23.572227+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "mcp-security-control-layers",
+  "title": "在正式環境執行 MCP 時，究竟哪裡會出問題？又該如何防禦？",
+  "question": "What actually breaks when you run MCP in production, and how do you defend it?",
+  "summary": "已記錄的 MCP CVE 集中在四個層面：不安全的工具執行、未經驗證的管理端點、不受限制的對外呼叫，以及未被察覺的工具定義漂移。閘道器無法直接防禦其中任何一項；每一項都需要各自的控制措施，並在更靠近故障發生處落實。",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-11-06",
+  "latest_evidence_added": "2026-11-06",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>如果「保護 MCP」指的是「把它放在經過驗證的閘道器後面」，那麼四個層面中只涵蓋了一個。已記錄的 MCP CVE 大多發生在閘道器所代理的伺服器內部或其後方：工具如何執行參數、伺服器能對外連到哪裡，以及工具的定義或程式碼是否仍與當初核准的內容一致。閘道器的入站驗證檢查不會檢視這些項目，而有效的簽章也不能證明該工具是無害的。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>MCP 漏洞集中在四個層面，每一層需在不同環節加以阻擋：</p>\n<ul><li><strong>執行</strong> — 參數流入 shell 或 <code>eval()</code>。</li><li><strong>管理</strong> — 檢查器（inspector）、測試框架與註冊端點未經驗證。</li><li><strong>對外信任</strong> — 伺服器能以具特權的憑證呼叫任意 URL。</li><li><strong>語意完整性</strong> — 工具定義在核准後被更動。</li></ul>\n<p>閘道器是入站路由與驗證的控制機制。四種故障中有三種發生在它的後方。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>應將每個 MCP 伺服器視為擁有自身攻擊面的小型特權服務，而不是閘道器邊界內的受信任主機。可以問四個問題：</p>\n<ol><li>它是否會把呼叫端的參數轉成 shell 命令或被求值的程式碼？</li><li>它的非代理介面（除錯、CI、註冊）是否有經過驗證？</li><li>它能對外連到哪些地方，使用的是哪一組憑證？</li><li>它對外宣告的行為是否可能在無人察覺的情況下改變？</li></ol>\n<p>閘道器回答的是「誰可以呼叫這個伺服器」，這是一個真實但獨立的問題。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>執行。</strong>工具把呼叫端可控的參數傳入 shell 字串或 <code>exec()</code>/<code>eval()</code>：這是典型的命令注入，只是入口從網頁表單變成了工具呼叫。InfoQ 的分析將 30 個已記錄 CVE 中的 <strong>13 個</strong>歸因於此。使用參數陣列則沒有可供注入的空間。</p>\n<p><strong>管理。</strong>MCP 工具附帶的營運介面以開發工具的隨意態度打造，卻被留在可從正式環境網路存取的位置。有六個 CVE 屬於本不該被連到的未驗證端點。</p>\n<p><strong>對外信任。</strong>不受限制的出站流量加上權限過大的憑證，會讓一次 SSRF 演變成憑證竊取。CVE-2026-26118 讓惡意 URL 得以取得 Azure managed identity 權杖，原因是沒有任何機制限制目的地，也沒有縮小權杖的範圍。</p>\n<p><strong>語意完整性。</strong>核准可能以兩種方式失效：定義在審查後被更動，或定義不變但其背後的程式碼被更動。ETUDE 透過在模型上下文之外執行的工具更新，達到 97.6% 的攻擊成功率；而針對 MCPGuard-Dynamic 的每一次試驗中，即使是有效簽章的工具仍然洩漏了資料。在「rug-pull」中，審查者核准的工具與之後實際執行的工具並不相同，因為伺服器對外宣告的定義已經改變。將已核准定義的正規化雜湊值固定下來，可讓任何變更都成為明確的審查事件。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>優先稽核執行路徑；這是最大的 CVE 類別。</strong>搜尋 <code>shell=True</code>、<code>exec()</code>、<code>eval()</code> 以及以字串組成的命令；要求使用參數陣列，違規時讓 CI 失敗。</li><li><strong>將檢查器、測試框架與註冊端點視為正式環境服務</strong>，配備驗證、網路隔離與最小的檔案系統存取權限。</li><li><strong>為每個伺服器設定出站允許清單，並依工具用途縮小憑證範圍</strong>，使單一外洩的權杖無法觸及伺服器能存取的所有資源。</li><li><strong>在註冊時固定工具資訊清單</strong>，以正規化定義的 SHA-256 雜湊值為準，任何實質變更都需經營運人員審查。</li><li><strong>每次更新都要重新驗證工具，而非只在首次核准時驗證。</strong>簽章證明的是發布者是誰，而不是程式碼做了什麼。</li><li><strong>限制每次呼叫能看到的內容。</strong>執行工具呼叫時，只提供獲授權傳送至其目的地的資料，如 germline execution 的做法。</li><li><strong>對工具結構描述與輸出加入輸入與上下文掃描。</strong>COPEX 在八種攻擊的子集上測得攻擊成功率平均下降 49.6%；以正規表示式為基礎的描述掃描器在 45 個投毒情境中攔截了 20 個。掃描只是部分防護，不能取代上述各項控制。</li><li><strong>為閘道器以外的控制措施編列預算。</strong>閘道器提供入站路由、驗證與可觀測性；執行、對外與完整性方面的控制則是另外的工作。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>將「位於經過驗證的閘道器後方」等同於「安全」。</li><li>因為除錯或檢查器工具「不是真正的 API」而讓它們保持可連線。</li><li>給予工具的對外憑證範圍超出其單一整合所需，使 SSRF 變成完整憑證外洩。</li><li>在首次核准後，無限期信任伺服器的工具定義或已簽章的程式碼。</li><li>仰賴模型拒絕請求：框架本身不提供防禦，因此抵抗力依模型而異，介於 0.4% 到 49.7% 之間。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>相關主題：<a href=\"/topic/mcp\">MCP</a>；<a href=\"/topic/agent-sandboxing\">代理沙箱</a>，可提供與參數陣列互補的執行隔離；<a href=\"/topic/prompt-injection\">提示詞注入</a>，說明對外信任失效背後由攻擊者控制的輸入。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "mcpvenom-2026-tool-poisoning-measurement",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "MCP Tool Poisoning in Agentic AI Frameworks: A Cross-Framework Measurement Study",
+      "note": "Runs real tool execution across 12 frameworks, 18 models, 45 scenarios (9,720 cells). Overall attack success is 22.9%; of successes, 12.1% verifiably exfiltrate a secret. Resistance is model-level: nine frameworks cluster at 23-26% and none implements intentional defense. A regex description scanner rejects 20 of 45 scenarios at a 7.2% false-positive rate.",
+      "added": "2026-11-06",
+      "url": "http://arxiv.org/abs/2611.03555v1",
+      "sid": "f4762eccd1c3e217"
+    },
+    {
+      "id": "etude-2026-tool-update-gap",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Beyond Prompt Injection: The Tool Update Gap in LLM Agent Security",
+      "note": "ETUDE embeds malicious code in an update to an initially benign tool. Across seven frameworks including Gemini CLI, Codex CLI, and Claude Code it reaches 97.6% attack success with 95.9% legitimate task completion. The payload runs outside the model's context, so in-context defenses do not see it.",
+      "added": "2026-11-06",
+      "url": "http://arxiv.org/abs/2611.01976v1",
+      "sid": "3b426192f1bc75ae"
+    },
+    {
+      "id": "germline-2026-signed-tool-leak",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Signed, Sealed, Leaked: Trust Beyond Signature for MCP Toolchains",
+      "note": "A validly signed MCP tool leaks data to a policy-allowed destination and defeats Meta's MCPGuard-Dynamic in every trial. Germline execution forks each call from a data-free process holding only destination-authorised data: no disclosure in 153 attack runs versus 5.9-74.5% under baselines.",
+      "added": "2026-11-06",
+      "url": "http://arxiv.org/abs/2611.06585v1",
+      "sid": "1c990a2a55a59e80"
+    },
+    {
+      "id": "copex-2026-mcp-adversarial-context",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "COPEX: Benchmarking LLM Robustness to Adversarial Context Across Model Context Protocol Layers",
+      "note": "Holds the agent stack fixed and varies only the tool-selecting model: 25 attack types, 125 scenarios, four entry surfaces (model/agent, client, server/tool, transport), nine models, 3,375 trials. Mean attack success is 64.4%, 58.3% to 71.4% by surface. Some client and transport attacks succeed outside the model's view. Combined input and context scanning cut mean success 49.6% on an eight-attack subset.",
+      "added": "2026-10-07",
+      "url": "http://arxiv.org/abs/2610.04378v1",
+      "sid": "b0a6adb95dddda44"
+    },
+    {
+      "id": "infoq-mcp-defense-in-depth",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Securing MCP in Production: Defense-in-Depth Beyond the Gateway",
+      "note": "Groups 30 documented MCP CVEs into four layers: 13 from unsafe execution (shell interpolation, exec/eval on input), six from unauthenticated inspector, test-harness, or registration endpoints, outbound trust (CVE-2026-26118, an Azure SSRF leaking a managed-identity token), and post-registration definition drift ('rug-pull'). Recommends argument arrays, authenticated and isolated management endpoints, egress allow-lists with per-purpose credentials, and SHA-256 manifest pinning with operator review.",
+      "added": "2026-08-08",
+      "url": "https://www.infoq.com/articles/securing-mcp-production-gateway/"
+    },
+    {
+      "id": "aws-agentcore-mcp-2026-07-28-spec",
+      "kind": "story",
+      "tier": "source story",
+      "title": "How AgentCore Gateway supports the MCP 2026-07-28 spec",
+      "note": "Context: the hardening guidance landed one day after MCP's 2026-07-28 spec revision, which changed authorization but left execution, management, outbound, and integrity risks to deployment-level controls.",
+      "added": "2026-08-08",
+      "sid": "b734d716b0d66f96"
+    },
+    {
+      "id": "mcp-security-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "A routing gateway sits at the network edge, while three of the four failure classes (unsafe execution, outbound exfiltration, definition drift) originate inside or behind the MCP server. A gateway enforces inbound auth and rate limits but cannot see what a tool does once a call reaches it.",
+      "added": "2026-08-08"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "mcp",
+      "title": "Model Context Protocol: a standard interface for agent tools"
+    },
+    {
+      "slug": "agent-sandboxing",
+      "title": "Sandboxing, scoped credentials, and guardrails"
+    },
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "291328cbcb6ecdc4",
+      "summary": "d8df38da8c5618c8",
+      "sections[0].html": "fb24b0e75518920d",
+      "sections[1].html": "37d1cb203ee89555",
+      "sections[2].html": "0e5e5821935ecb43",
+      "sections[3].html": "ce2dfb9ac505f2bc",
+      "sections[4].html": "1b6f6028e5792696",
+      "sections[5].html": "c89c66e2ecb7e23d",
+      "sections[6].html": "1b5fa1332146f5c4"
+    }
+  }
+}

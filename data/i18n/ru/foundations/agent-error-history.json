@@ -1,0 +1,129 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agent-error-history",
+  "source_hash": "7b1bcd014528a8b4c0a45e4b9ad6f7142d1538f810c35cd7b709191e8d2204bd",
+  "translated_at": "2026-12-06T08:24:19.601304+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-error-history",
+  "title": "Нужно ли убирать ошибки агента из его истории?",
+  "question": "Should you clean an agent's mistakes out of its history?",
+  "summary": "Нет, пока последствия ошибки остаются в мире. Контролируемые исследования 2026 года показывают, что история, отредактированная так, чтобы выглядеть чистой, может снизить восстановление ниже уровня без всякой правки, а сохранённый неудачный вызов помогает восстановиться лучше, чем удалённый.",
+  "status": "active",
+  "cluster": "tool-use",
+  "cluster_label": "Tool use and agents",
+  "updated": "2026-11-27",
+  "latest_evidence_added": "2026-11-27",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Когда агент делает неверный вызов инструмента, возникает соблазн привести журнал в порядок: удалить неудачный обмен или переписать шаг так, будто всё прошло успешно. Не делайте ни того, ни другого, пока состояние мира не соответствует истории. Следующее действие агента зависит от того, что история <em>утверждает</em>, а утверждение об успехе при неисправленном побочном эффекте заставляет агента перестать проверять.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Оставляйте ошибку видимой и указывайте, что о ней известно на самом деле. В исследовании 2026 года с замороженным состоянием правдивая заметка рядом с сохранённой ошибкой подняла восстановление с 51% до 66%. Переписывание того же шага в корректно выполненное действие снизило восстановление с 50% до 44%, то есть ниже уровня, когда историю не трогали. Второе исследование показало, что удаление неудачного вызова перед повторной попыткой вызывает у некоторых моделей преждевременную остановку. Чистая история помогает только тогда, когда чист и сам мир.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>История агента и его окружение — это две записи об одних и тех же событиях, и они могут расходиться.</p>\n<ul><li><strong>История</strong> — то, что, согласно журналу, произошло: вызовы, подтверждения, заметки.</li><li><strong>Мир</strong> — то, что действительно сохранилось: записанные строки, изменённые файлы, отправленные сообщения.</li></ul>\n<p>Любая правка истории — это утверждение о мире:</p>\n<ul><li><strong>Аннотация</strong> («шаг 4 записал неверное значение; оно всё ещё там») сохраняет согласованность между ними.</li><li><strong>Переписывание</strong> (замена плохого шага правильным) утверждает, что исправление произошло.</li><li><strong>Удаление</strong> (отбрасывание неудачного обмена) утверждает, что ничего не произошло.</li></ul>\n<p>Переписывание и удаление безопасны, только если утверждение истинно. Сжатие контекста, циклы исправления и передача задач субагентам — всё это такие правки, обычно без проверки.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Подтверждение весит больше, чем факты.</strong> Модель продолжает работу, считая журнал достоверным рассказом о собственном прошлом. Шаг, записанный как выполненный, у неё нет причин перепроверять. В части исследования с замороженным состоянием на AppWorld подтверждение успеха записи в базу данных, эффект которой отсутствовал, снизило успешность выполнения всей задачи с 45% до 28%. То же подтверждение повысило успешность с 38% до 49%, когда эффект был на месте. Текст одинаковый, результат противоположный, и решает его состояние мира.</p>\n<p><strong>Верного содержания недостаточно.</strong> Обе правки в AgentCE-Bench добавляли в историю правильное значение. Заметка подавала его как открытое исправление и помогала. Выполненное действие подавало его как завершённую работу и вредило. Важно утверждение, которое делает правка, а не то, появился ли правильный ответ.</p>\n<p><strong>Удаление читается как «делать нечего».</strong> Новый ход пользователя, сохранявший неудачный обмен, позволил избежать тяжёлого сбоя с остановкой, который наблюдался у моделей Llama при удалении обмена, и добавил 10–14 пунктов на явных ошибках ToolMaze. Но эта форма оказалась лучшей не для всех моделей.</p>\n<p><strong>Частичные результаты попадают в историю как истина.</strong> Инструмент, возвращающий усечённые или неполные данные, не вызывает ошибки, поэтому агент принимает их сразу и строит на них дальнейшую работу. Исследование RetryRealistic называет это тихим поглощением: сбои с частичными данными повышали долю запусков с выдумкой до 38%, тогда как жёсткие отказы приводили к честным неудачам.</p>\n<p><strong>Агенты редко сами действуют на основании противоречащих данных.</strong> Полный разбор 95 неудачных мультиагентных запусков показал, что свидетельства против ошибки уже были в траектории в 72% из них, а в 88% таких случаев остались неиспользованными. Поэтому явная заметка работает лучше, чем расчёт на то, что модель заметит сама.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Сверяйте состояние до переписывания.</strong> Шаг исправления сначала чинит мир (отменяет запись, повторяет вызов), проверяет чтением и только потом фиксирует успех.</li><li><strong>Аннотируйте вместо удаления.</strong> Оставьте неудачный вызов и добавьте правдивую заметку: что пытались сделать, что сейчас в мире, что остаётся нерешённым.</li><li><strong>Делайте тихие сбои видимыми.</strong> Проверяйте каждый структурированный результат инструмента на соответствие ожидаемой форме (число строк, обязательные поля, маркеры усечения) и добавляйте корректирующую заметку вместо жёсткой блокировки. Такой монитор снизил долю выдумок с 17,3% до 10,8%.</li><li><strong>Формируйте подтверждения по наблюдаемому состоянию.</strong> Записывайте успех записи после того, как чтение подтвердило эффект, а не когда вернулся вызов.</li><li><strong>Переносите открытые ошибки через сжатие и передачу.</strong> Считайте «неисправленные побочные эффекты» значимым контекстом наряду с закреплёнными ограничениями; сводка «запись обновлена» должна быть правдой.</li><li><strong>Доставляйте ошибки новым ходом, сохраняющим неудачный обмен</strong>, затем проверяйте этот выбор для каждой модели. Передавайте типизированный вид сбоя, если обвязка его знает.</li><li><strong>Сверяйте убеждения с окружением в контрольных точках.</strong> В исследовании траекторий сбои возникали в среднем на 18% выполнения.</li><li><strong>Тестируйте.</strong> Заморозьте промежуточное состояние задачи с известной неверной записью, примените свой компактор или шаг исправления и измерьте, исправит ли свежая модель оставшиеся цели.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Переписывание неудачного шага как успешного, чтобы «не путать» модель, пока плохая запись сохраняется.</li><li>Удаление неудачных вызовов инструментов ради экономии токенов, из-за чего модель не видит причин повторять попытку.</li><li>Сводки при передаче, выдающие намерение («установить цену 40») за результат.</li><li>Доверие к возвращаемому значению инструмента как к доказательству эффекта.</li><li>Предположение, что один формат доставки ошибок работает на всех моделях.</li><li>Ожидание, что исправления доставки поймают тихое повреждение данных; исследование доставки не выявило там выигрыша. Тихие сбои требуют проверки самого результата.</li><li>Удаление цепочки рассуждений (chain-of-thought) ради экономии токенов; это повысило долю выдумок на 8,3 пункта.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>См. <a href=\"/foundations/context-compaction-safety\">подвергает ли сжатие контекста агента риску его правила безопасности?</a> о сводках, которые теряют или выдумывают правила, <a href=\"/topic/tool-use\">использование инструментов</a> о надёжности вызовов и <a href=\"/topic/agent-reliability\">надёжность агентов</a>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "retryrealistic-2026-tools-fail-agents-fabricate",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents",
+      "note": "Injects 9 fault types into 8 real tools (filesystem, SQLite, HTTP, shell) over 2,100 runs of four agents. Recovery is correct in only 19-68% of runs, and 6-26% end in a confident fabrication. Fault type matters more than model: partial-data faults drive fabrication up to 38%, hard denials drive honest failure. A monitor that checks structured tool outputs and issues corrective directives raises correct recovery from 45.6% to 56.3% and cuts fabrication from 17.3% to 10.8%.",
+      "added": "2026-11-27",
+      "url": "http://arxiv.org/abs/2611.28341",
+      "sid": "aab56d32e7581342"
+    },
+    {
+      "id": "history-vs-world-2026-cleaning-hurts",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Cleaning an Agent's History Hurts When the World Still Holds the Error",
+      "note": "Freezes an agent mid-task with its exact world state, edits history or world, and lets a receiver model continue. On AgentCE-Bench, a truthful note beside the preserved error raises recovery from 51% to 66%; rewriting the step as a completed correct action lowers it from 50% to 44%. On AppWorld, a success receipt for a write whose effect is absent cuts task success from 45% to 28%, and raises it from 38% to 49% once the effect is present.",
+      "added": "2026-11-13",
+      "url": "http://arxiv.org/abs/2611.14654",
+      "sid": "567d8273d9c1fb0d"
+    },
+    {
+      "id": "error-delivery-2026-same-error-different-recovery",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior",
+      "note": "Holds error text fixed and varies placement, guidance, retained history, and turn structure across 13 open models (3B-70B), with pre-registered plans. A new user turn that retains the failed exchange avoids a severe stopping failure seen in Llama models when the exchange is removed. On ToolMaze it raises success on explicit errors by 14.2 points (7-8B) and 10.5 points (32-70B). No measurable gain on 24 tasks with silent corruption. A client given the exact fault kind does better still.",
+      "added": "2026-11-13",
+      "url": "http://arxiv.org/abs/2611.11581",
+      "sid": "41573f419013b0c4"
+    },
+    {
+      "id": "trajectory-study-2026-where-errors-enter",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Dependable Long-Horizon LLM Agents: A Trajectory-Centered Empirical Study of Where Errors Enter and Which Controls Reach Them",
+      "note": "Full-trajectory annotation of 95 failed runs from six multi-agent systems (Who&When and MAD corpora). Faults enter early, at a median 0.18 of the run. In 72% of failed runs the trajectory already held evidence against the error; in 88% of those no agent acted on it. Something flagged a deviation in 31% of runs, but no response removed the deviated state. Restoring the agent's own state would have sufficed in 35 of 95 runs.",
+      "added": "2026-11-13",
+      "url": "http://arxiv.org/abs/2611.13254",
+      "sid": "94045c979b35ebe7"
+    },
+    {
+      "id": "agent-error-history-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "The four studies measure different things: history edits against a frozen world, error delivery to open models, post-hoc annotation of multi-agent failures, and fault injection into real tools. Together they support one harness rule: the transcript is a claim about the world, so any step that writes it (tool result, repair, compaction, handoff) must match the world or keep the error visible. Each is a single-paper result on specific benchmarks, not replicated.",
+      "added": "2026-11-13"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    },
+    {
+      "slug": "agent-reliability",
+      "title": "Agents give fluent, confident-looking output even when it's wrong"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "ae7b7662d611e69a",
+      "summary": "3498af813a3ce8f4",
+      "sections[0].html": "6da432b2aa10da5f",
+      "sections[1].html": "d3ad792e61324976",
+      "sections[2].html": "fb0e800f22db87f5",
+      "sections[3].html": "9ca5a645a294af50",
+      "sections[4].html": "9cb353fdf4d7c7eb",
+      "sections[5].html": "b4e796edad3f0eae",
+      "sections[6].html": "604b8abcaf99d9c9"
+    }
+  }
+}

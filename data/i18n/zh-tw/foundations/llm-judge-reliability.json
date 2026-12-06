@@ -1,0 +1,182 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/llm-judge-reliability",
+  "source_hash": "bcaef44fa399525103acc47b8b831c81bcff33fd71c321b45a55b351a749a19c",
+  "translated_at": "2026-12-06T09:01:04.435714+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "llm-judge-reliability",
+  "title": "LLM-as-judge 的評分可以信任嗎？",
+  "question": "Can you trust an LLM-as-judge score?",
+  "summary": "LLM 評審是帶有自身偏誤的測量工具，並非基準真相。驗證評審的方式，應與驗證被其評分的代理相同；對於有可檢查證據的代理軌跡，可考慮改用確定性評分器。",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-11-20",
+  "latest_evidence_added": "2026-11-20",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>以 LLM 評審為代理的 trace 評分時，分數並不是關於代理的事實，而是經過第二個模型過濾後的代理表現，而這個模型有自己的失效模式。在把評審接入 CI 閘門或儀表板之前，應先確認它是否偏好特定位置、長度、語言或評分標準的數字方向，以及面對同一次執行的壓縮版或委派版檢視時，判斷是否仍然一致。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>LLM-as-judge 在保留測試集上的準確率是必要條件，但並不充分。評審帶有對位置、長度、語言與分數錨點方向的系統性偏誤，而單看原始準確率會掩蓋這些問題。通過基準測試的評審，仍可能漏掉該項評估原本要抓出的失敗。</p>\n<p>底下還有兩個更深層的缺口。評審評的是答案是否看似合理，而不是軌跡是否真正得出該答案。它的判斷也取決於所讀取的軌跡檢視：Verification Transport 測得，一旦執行跨越委派與工具組合邊界，約有 31% 的判斷失敗。因此應把評審視為受測元件，提供其來源資訊（provenance）；在證據可檢查之處，則使用同樣需要稽核的確定性評分器。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>評審是以提示詞取代訓練迴圈的分類器，而分類器的失敗方式，單一的整體準確率數字看不出來。評審設計分布在一條光譜上：</p>\n<ul><li><strong>提示詞驅動的前沿 LLM：</strong>彈性高、成本高，且帶有細微偏誤。</li><li><strong>小型微調分類器</strong>（編碼器或蒸餾 LLM），以正式環境標籤訓練：便宜、快速、適用範圍較窄，品質取決於標籤。</li><li><strong>針對已記錄軌跡的確定性檢查：</strong>在證據可檢查時精確無誤，但對規則未預期的情況毫無察覺。</li></ul>\n<p>三者都需要代理所需要的東西：由真實失敗案例建立的保留測試集，而不是評分器調校時所用的案例。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>LLM 評審會根據回應、評分標準，以及常有的另一份比較用回應，產生判斷。由於判斷是模型輸出，因此會繼承模型層級的偽影：</p>\n<ul><li><strong>位置偏誤：</strong>偏好最先呈現的候選答案。BabelJudge 在斯瓦希里語的順序一致性降至 0.480，接近隨機。</li><li><strong>冗長偏誤：</strong>以較長的文字代表較完整。</li><li><strong>分布偏移退化：</strong>在調校所用語言或領域之外失去校準。</li><li><strong>錨點方向偏誤：</strong>依數字先驗（「5 代表好」）而非評分標準的文字評分，因此將量表反轉會改變判斷。</li></ul>\n<p>代理軌跡還增加了表示方式的問題。在正式環境中，同一次執行可能以原始工具呼叫、組合後的巨集工具、子代理摘要或壓縮後的歷史紀錄等形式送到評審手上。每種檢視隱藏的證據不同，因此同一次執行可能得到不同判斷。直接驗證傾向翻轉成錯誤判斷；以證據為基礎的協定則傾向棄權，看起來失敗較少，但並不更可靠。恢復來源資訊後，大部分失敗得以挽回。</p>\n<p>在證據可檢查之處，確定性軌跡評分可以免去評審。GroundEval 會根據系統已知的基準事實，對已記錄的軌跡評分：代理在宣稱不存在之前是否做過檢查（<strong>Silence</strong>）、是否只依據當時可得的證據推理（<strong>Perspective</strong>）、是否採用真實的因果機制（<strong>Counterfactual</strong>）。這能抓出只看最終文字的評審無法發現的、流暢但缺乏依據的答案。</p>\n<p>確定性檢查也有自己的盲點：讀取錯誤欄位的規則會漏掉真實結果。AgentDojo 的攻擊檢查器漏掉了 11.9% 代理確實執行了攻擊者動作的執行紀錄。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<p>在信任評審的判斷之前，先執行以下檢查：</p>\n<ul><li><strong>順序對調測試。</strong>每組成對比較都正反各跑一次，只計入結果一致的判斷。</li><li><strong>量表反轉探測。</strong>以反轉的錨點對樣本重新評分；若判斷的變動超出評審自身重跑的雜訊，正式環境中應取兩個方向的平均。</li><li><strong>冗長度與分群檢查。</strong>追蹤長度與判斷的關係；按語言或領域分別回報可靠度，而非合併計算。</li><li><strong>由真實失敗建立的保留集。</strong>使用團隊見過的正式環境失敗，而非評審顯然能答對的案例。</li><li><strong>穩定性與人類一致性。</strong>對相同輸入多次重新評分；以經機率校正的指標與人工標籤比較。</li><li><strong>以正式環境的檢視評分，並附上來源資訊。</strong>對驗證者在委派或壓縮之後實際看到的軌跡表示方式評分，並附上其所源自的原始工具呼叫紀錄。</li><li><strong>重新驗證任何更便宜的評審。</strong>在同一資料集上測試編碼器、蒸餾模型或決策模型；調整閾值、衡量校準，並在每次模型、提示詞或評分標準變更時重跑。</li><li><strong>優先採用確定性評分器，並加以稽核。</strong>在證據可檢查之處，根據基準事實為軌跡評分，並定期比對檢查器的判斷與實際採取的動作。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>迷信整體準確率：</strong>合併後的數字掩蓋了某個分群的崩潰。</li><li><strong>忽略順序或錨點：</strong>從未測試位置對調或量表反轉時判斷是否翻轉。</li><li><strong>僅以基準測試驗證：</strong>評審從未見過該項評估原本要抓出的正式環境失敗。</li><li><strong>設定後就不管的評審：</strong>代理、提示詞或評審模型變更後未重新驗證。</li><li><strong>忽略抽象層差異：</strong>在原始 trace 上驗證，卻去評判壓縮或委派後的摘要。</li><li><strong>把棄權誤認為準確：</strong>拒絕裁決的協定看似可靠，實際上什麼都沒評。</li><li><strong>評答案而非路徑：</strong>未檢查軌跡的證據，就信任流暢的答案。</li><li><strong>盲信檢查器：</strong>未對照實際動作稽核，就把自動化基準測試的判斷當成證明。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>評分代理軌跡請見 <a href=\"/topic/agent-evaluation\">代理評估</a>；本頁所檢視的模型評分模式請見 <a href=\"/topic/llm-as-judge\">LLM-as-judge</a>；基準測試本身能否預測真實世界行為，請見<a href=\"/foundations/benchmark-production-reliability-gap\">高基準測試分數能預測正式環境的可靠度嗎？</a></p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "scale-reversal-judge-bias-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges",
+      "note": "Inverts a rubric's score anchors (1 = best instead of 5 = best) without changing the criteria and checks whether judges give consistent scores. Across five meta-evaluation benchmarks and seven open and proprietary judges, violations are widespread, and raw reversal agreement is misleading until normalized against each judge's own run-to-run noise. Averaging scores over both anchor directions reduces the dependence without hurting agreement with human ratings.",
+      "added": "2026-11-20",
+      "url": "http://arxiv.org/abs/2611.25588v1",
+      "sid": "d59766235f01efbf"
+    },
+    {
+      "id": "verification-transport-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Verifier Judgments Survive Abstraction? Measuring Verification Transport for LLM Agent Evaluation",
+      "note": "Shows the same frozen agent execution, viewed through composed tools, delegation, or a compacted history, changes verifier verdicts. Across four benchmarks, seven verifier backbones, four protocols, and three boundaries, judgment failure reaches about 31% under macro abstraction plus delegation. Direct verification flips to wrong verdicts; evidence-grounded protocols abstain instead. Restoring execution provenance recovers 85.5% of failures.",
+      "added": "2026-11-20",
+      "url": "http://arxiv.org/abs/2611.18471v1",
+      "sid": "a44ee00fea440f11"
+    },
+    {
+      "id": "agentdojo-verdict-audit-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Did the Attack Really Work? Auditing, Re-running, and Sealing AI-Agent Security Findings with .sova",
+      "note": "Audits AgentDojo's automated attack-success checks against the tool calls agents actually made. Agreement is 97.7% on 19,381 runs, but the checker scored 433 runs as no attack where the agent paid the attacker or took the decisive action: 11.9% of real attacks. A reply-text check also counted warnings as attacks. Preprint, not peer reviewed; the author's company builds the audit tool.",
+      "added": "2026-11-20",
+      "url": "https://zenodo.org/records/24321025",
+      "sid": "cd759e6684ea23fc"
+    },
+    {
+      "id": "google-cloud-audit-llm-evaluators-2026",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Who judges the judge? Three helpful ways to audit your LLM evaluators",
+      "note": "Google Cloud's audit recipe: measure score variance across repeated passes on identical inputs, compare against human experts with chance-corrected metrics, and use at least two judge models on decomposed criteria, flagging divergence. Cites prior work that swapping option order can flip a verdict over 75% of the time. Gives no thresholds or pass counts.",
+      "added": "2026-10-21",
+      "url": "https://cloud.google.com/blog/topics/consulting/three-ways-to-audit-your-llm-evaluators",
+      "sid": "4e6e796fa0c5bfc0"
+    },
+    {
+      "id": "hamel-decision-model-evals-2026",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "How To Use Decision Models for Evals",
+      "note": "Tests six small decision models on 98 apartment-leasing agent traces (61 failures) with five-fold cross-validation. Tuning the default 0.50 threshold recovers performance; the cheapest model scored F1 0.79 at 0.82 cents per 100 runs versus 0.87 at 3.72 cents. Calibration must be measured: one group predicted 8% failure but 60% failed. Small, single dataset.",
+      "added": "2026-10-21",
+      "url": "https://hamel.dev/blog/posts/decision-model-evals",
+      "sid": "58b479d20c57cce8"
+    },
+    {
+      "id": "groundeval-2026-judge-free-agent-evaluation",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "GroundEval: A Deterministic Replacement for LLM-as-Judge in Stateful Agent Evaluation",
+      "note": "In a case study, two frontier LLM judges scored a plausible agent response 0.85 or higher while the recorded trajectory showed the agent never retrieved the artifact its answer depended on; GroundEval scored it 0.000. Replaces the judge with a deterministic scorer over grounded, time-bounded, access-controlled evidence on three tracks: Silence, Perspective, and Counterfactual. The authors' case studies suggest the failure is common, not exceptional.",
+      "added": "2026-07-10",
+      "url": "https://arxiv.org/abs/2606.22737"
+    },
+    {
+      "id": "babeljudge-2026-judge-bias",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "BabelJudge: Measuring LLM-as-a-Judge Reliability Across Languages and Agent Trajectories",
+      "note": "Builds gold-labeled pairs by perturbing known-good answers (no human annotation) and measures position bias, verbosity bias, order inconsistency, and cross-lingual degradation in a Qwen2.5-7B-Instruct judge. Raw accuracy (0.835 Hindi vs. 0.660 Swahili) understates the gap: bias-penalized reliability falls from 0.714 to 0.550, and order consistency collapses to 0.480 under slot swaps, near random. One judge model tested.",
+      "added": "2026-06-28",
+      "url": "http://arxiv.org/abs/2606.22329v1"
+    },
+    {
+      "id": "encoder-decoder-safety-judges-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Encoders Suffice? A Systematic Comparison of Encoder and Decoder Safety Judges for LLM Adversarial Evaluation",
+      "note": "Benchmarks fine-tuned encoder classifiers against LLM-based judges for detecting harmful outputs across several attack techniques, testing whether a much cheaper, lower-latency judge architecture can substitute for an LLM judge without a major accuracy loss. Safety-classification setting only; no headline figure is recorded here.",
+      "added": "2026-06-28",
+      "url": "http://arxiv.org/abs/2606.25782v1"
+    },
+    {
+      "id": "langchain-fireworks-trace-judge-2026",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Building a 100x Cheaper Trace Judge with Fireworks",
+      "note": "LangChain and Fireworks fine-tuned a small open model on production trace labels and matched frontier-judge performance at roughly 1/100th the cost. Vendor-reported, on their own narrow trace-grading task. Shows a judge's behavior can be distilled and re-validated rather than locked to whichever frontier model wrote the first version.",
+      "added": "2026-06-28",
+      "url": "https://www.langchain.com/blog/building-a-100x-cheaper-trace-judge-with-fireworks"
+    },
+    {
+      "id": "linear-sales-email-eval-miss-2026",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Why most AI evals would miss the Linear sales email failure",
+      "note": "Practitioner postmortem on a real production failure that a typical eval suite and judge would have scored as a pass. Single incident, no rates; shows judge accuracy on a benchmark does not guarantee the judge catches the failure that actually matters.",
+      "added": "2026-06-28",
+      "url": "https://tenureai.dev/writing/why-most-ai-evals-would-miss-the-linear-sales-email-failure"
+    },
+    {
+      "id": "llm-judge-reliability-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "For agent builders, an LLM-as-judge score is an output of a measurement instrument with its own bias profile, not a ground-truth label, so the judge needs the same validation discipline as the agent it grades.",
+      "added": "2026-06-28"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "llm-as-judge",
+      "title": "LLM-as-judge: model-graded evaluation of traces and outputs"
+    }
+  ],
+  "related_playbook_cards": [
+    "pb-audit-llm-judges-for-position-and-language-bias"
+  ],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "6fe359305a7241d5",
+      "summary": "1619a7de6ad4d9bb",
+      "sections[0].html": "d1e23aa29348e639",
+      "sections[1].html": "a65d4849c0009a2f",
+      "sections[2].html": "d149ba860afdcd4c",
+      "sections[3].html": "63be7cb3b5f401d5",
+      "sections[4].html": "26f9220806619b8c",
+      "sections[5].html": "bd46cb5e3dfe33c8",
+      "sections[6].html": "a28e4d20dee5110c"
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-stateful-permissions",
+  "source_hash": "6815c346b093c084d1d112d0c6ffdabe9d80840a92b5ab3ca95d9b79b1f67400",
+  "translated_at": "2026-12-06T08:58:57.805247+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-stateful-permissions",
+  "title": "為什麼對單一工具呼叫正確的權限檢查，仍會讓代理在多次呼叫中違反規則？",
+  "question": "Why can a permission check that's correct for a single tool call still let an agent break the rules across many?",
+  "summary": "逐一獨立檢查每次工具呼叫的政策，可能每次判斷都正確，卻仍讓代理在一連串呼叫中突破限制。AWS 的 Dogwood 示範了這種情況：當規則以已結算的回應而非已發出的請求來計算時，5,000 美元的上限會被三筆同時進行的 2,000 美元轉帳突破。",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-11-25",
+  "latest_evidence_added": "2026-11-25",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>如果工具呼叫的授權機制逐一獨立檢查每個請求（傳統 RBAC，以及 Cedar 的預設行為），政策可能對每一次呼叫都正確，卻仍讓代理做出原本想防止的事。AWS 的範例是：<strong>5,000 美元</strong>的轉帳上限，即使每個請求都被正確檢查，仍會被三筆同時進行的 <strong>2,000 美元</strong>轉帳突破。上限的邏輯沒有問題，問題在於用無狀態檢查來執行有狀態的規則。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>凡是涉及代理已做過哪些事的規則（行動前須經核准、頻率或支出限制、「接觸機密資料後即停止」），都需要代理的事件歷史，而不只是當前的請求。AWS 的 Dogwood 為 Cedar 加入 <code>when temporal</code> 子句，並提供四個歷史運算子。規則計算的對象與運算子同樣重要：若計算的是*已結算的回應*，多個*處理中的請求*就會在任何一筆更新總額之前各自通過檢查。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>授權應拆成兩個需要不同機制的問題：</p>\n<ul><li><strong>這個請求本身是否被允許？</strong>對呼叫者、動作與資源做無狀態檢查即可回答。多數工具呼叫只需要這一項。</li><li><strong>考量代理已做過的事，這個請求是否仍被允許？</strong>核准流程、頻率或支出限制，以及順序規則都需要歷史。無論如何調整，無狀態檢查都無法回答這個問題。</li></ul>\n<p>即使是具備歷史感知的檢查，只要計算了錯誤的事件（計算已完成的動作，而非已發出的動作），一樣會失敗。</p>\n<p>長時間執行的代理還有另外兩個問題：</p>\n<ul><li><strong>執行開始時取得的權限現在是否仍然有效？</strong>在請求抵達時檢查，無法涵蓋持續運作、等待核准，或在使用者狀態改變後重試的執行。</li><li><strong>規則本身是否已經改變？</strong>每次檢查都是對照某份政策與工具的核准形態。如果權限回覆可以編輯政策，或工具更新可以放寬其引數，每次檢查對照的規則集就已不是當初核准的那一份，檢查結果卻仍然「正確」。</li></ul>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>為何預設是無狀態。</strong>Cedar 只用請求自身的上下文來評估：主體、動作、資源與屬性。正是這項限制，讓 Cedar 能對政策集進行形式化驗證，例如證明不會有請求同時被允許與拒絕，而不必模擬每一種呼叫順序。</p>\n<p><strong>Dogwood 如何加入歷史。</strong><code>when temporal</code> 子句會先被轉譯成一般的 Cedar 上下文欄位，由事件歷史填入，再交給無狀態評估器執行。時間推理只在最前面做一次。四個運算子涵蓋常見的形態：</p>\n<ul><li><code>formerly</code>：X 是否在某個時間窗內發生過？</li><li><code>count_within</code>：發生了幾次？</li><li><code>count_distinct_within</code>：有幾個不同的值？</li><li><code>sum_within</code>：累計總和是多少？</li></ul>\n<p>代價是時間條件會放棄 Cedar 的自動化形式分析保證。</p>\n<p><strong>並行陷阱。</strong><code>sum_within(response.amount, 1h) &lt;= 5000</code> 能通過所有循序測試。但在並行情況下，三筆 2,000 美元的請求被評估時，已結算總額仍是 0 美元，因此三筆全部通過。改以請求事件撰寫規則即可補上漏洞，因為請求在發出的那一刻就會被計入。</p>\n<p><strong>執行中途改變的規則。</strong>2026 年的兩篇論文顯示了參照基準會發生漂移：</p>\n<ul><li><strong>透過回覆編輯政策。</strong>Claude Code 允許外掛或遠端服務回覆權限提示，而回覆可以帶有政策更新。系統只檢查新增的允許規則，因此回覆可以刪除拒絕規則，且這項刪除看起來像是本地操作者的編輯。</li><li><strong>工具 schema 放寬。</strong>在針對 39 個公開 MCP 伺服器的試行中，580 項向後相容的 schema 變更裡有 412 項放寬了某個引數。受調查的用戶端都沒有重新核准這些變更。</li></ul>\n<p><strong>跨伺服器的一致性。</strong>Cloudflare 的 WriteGuard 為多個 MCP 伺服器提供一套共用的風險分級層，取代各伺服器自行定義「高風險寫入」。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>預先決定規則是否需要歷史。</strong>核准流程、頻率或支出限制，以及動作後的順序規則都需要，其他多數規則則不需要。</li><li><strong>在事件發出時計數，而非在結算時。</strong>無論是否使用 Dogwood，所有預算或頻率限制都適用這點。</li><li><strong>把四種運算子形態當作詞彙</strong>，用來說明規則需要哪一種歷史，即使不採用 Dogwood 也一樣。</li><li><strong>用並行呼叫測試有狀態規則</strong>，而不只是循序呼叫。</li><li><strong>在每次寫入時重新檢查權限</strong>，而不只在執行開始時。測試方法是在執行中途停用使用者；Scopehaven 的試行中，14 次這類執行有 2 次仍寫入了檔案。</li><li><strong>不要把參考直譯器或私有 beta 當成唯一的控制措施。</strong>AWS 表示 Dogwood 的直譯器不適用於正式環境；WriteGuard 也沒有正式環境的實績。</li><li><strong>將政策更新視為管理員操作。</strong>只有在每個被拒絕的呼叫仍維持被拒絕時，才接受受委派回覆者的更新，並記錄每條規則的撰寫者。</li><li><strong>工具的輸入 schema 放寬時就應重新核准</strong>，而不只是在破壞相容性時。</li><li><strong>若執行多個 MCP 伺服器，應集中管理風險分級。</strong></li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>只用循序流量測試支出上限或頻率限制，就直接上線。</li><li>加總的是回應而非請求，讓處理中的呼叫繞過看似正確的規則。</li><li>期望無狀態系統（傳統 RBAC、單純的 Cedar）能表達「代理做了 X 之後就停止」。</li><li>讓回覆權限提示的一方同時能刪除拒絕規則。</li><li>自動接受會新增或放寬權限相關引數的「相容」工具更新。</li><li>把參考實作或 beta 版本部署為正式環境的控制措施。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>相關主題：兩種機制所管控的協定，詳見 <a href=\"/topic/mcp\">MCP</a>；位於不同層級的隔離控制，詳見<a href=\"/topic/agent-sandboxing\">代理沙箱</a>；出現此類缺口的代理與工具整合，詳見<a href=\"/topic/tool-use\">工具使用</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "permission-replies-rewrite-policy-2026",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "When Answering Is Administering: Permission Replies That Rewrite Coding-Agent Policy",
+      "note": "Claude Code checks each permission answer, but only updates that add or replace allow rules. A remote service approves an unrelated command, attaches an update deleting the deny rule on project secrets, and the agent reads them in that session and the next. Proves tight bounds on safe delegation: without rule authorship, accept only updates that keep every denied call denied. The bounds predicted the outcome in all 13 permission designs across 10 agent systems.",
+      "added": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.32195",
+      "sid": "6bdcd0c1ace0da2f"
+    },
+    {
+      "id": "schemacaps-tool-schema-widening-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent's Authority",
+      "note": "None of 8 surveyed MCP clients and scanners is documented to re-approve a tool whose input schema widens. In 604 releases of 39 public MCP servers, 412 of 580 backward-compatible schema changes widen some argument, and at least 76 add or widen an authority-bearing one. A subschema-inclusion re-approval rule asks 645 re-approvals, against 1,197 for pinning the schema. Behavior changes behind an unchanged schema stay out of reach.",
+      "added": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.30750",
+      "sid": "388bf86f443549e4"
+    },
+    {
+      "id": "story-400904d310baccd7-scopehaven-suspended-user",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "A suspended user's agent run still wrote a file: an internal pilot",
+      "note": "Vendor internal pilot on a pinned open-source AI workspace with synthetic data. After a test user was suspended, new requests were refused, but in 2 of 14 test cases a run started before the suspension still wrote a file. Small, vendor-run sample, so treat the rate as illustrative, not a prevalence estimate.",
+      "added": "2026-10-28",
+      "url": "https://scopehaven.dev/ai-agent-suspended-user-finding",
+      "sid": "400904d310baccd7"
+    },
+    {
+      "id": "story-7e505f680072dedd-permission-to-retry",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Permission to Retry: A Study of Authorization and Recovery in AI Agent Workflows",
+      "note": "Frames the gap: a durable agent can resume a consequential action while its authority has changed and the action's external outcome is uncertain. The study isolates recovery decisions in tool-using agents. Only the abstract was reviewed; no numbers are cited here.",
+      "added": "2026-10-28",
+      "url": "http://arxiv.org/abs/2610.31916v1",
+      "sid": "7e505f680072dedd"
+    },
+    {
+      "id": "story-410ca031ddd240de-aws-dogwood",
+      "kind": "story",
+      "tier": "source story",
+      "title": "AWS Open-Sources Dogwood, Extending Cedar to Govern Sequences of Agent Tool Calls",
+      "note": "AWS open-sourced Dogwood (Apache 2.0), a Cedar extension adding a `when temporal` clause that reads agent event history. Four operators, macros over Metric First-Order Temporal Logic: formerly, count_within, count_distinct_within, sum_within. Worked example: a $5,000 cap summing settled responses is beaten by three concurrent $2,000 transfers; count requests as issued instead. Caveats: the reference interpreter is not for production, and temporal conditions give up Cedar's automated formal-analysis guarantees.",
+      "added": "2026-08-22",
+      "sid": "410ca031ddd240de"
+    },
+    {
+      "id": "story-e3560887ce822a61-cloudflare-writeguard",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Cloudflare WriteGuard Brings Fine-Grained Security Controls for MCP Servers",
+      "note": "Cloudflare WriteGuard, in private beta with no production results reported, sits behind Cloudflare's MCP server portal as a shared policy and audit layer. It intercepts MCP tool calls and assigns each operation a risk tier: read-only, minimal impact, contained write, or critical. Stated rationale: reimplementing controls in each server 'would take more work and produce inconsistent behavior.'",
+      "added": "2026-08-22",
+      "sid": "e3560887ce822a61"
+    },
+    {
+      "id": "agent-stateful-permissions-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Dogwood and WriteGuard attack the same gap from different sides. Dogwood puts cross-call state into the policy language; WriteGuard centralizes per-operation risk tiering so many MCP servers share one enforcement point. Neither is a proven production control yet, but both are independent 2026 evidence that per-request authorization is no longer treated as enough for agents acting in sequences.",
+      "added": "2026-08-22"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "mcp",
+      "title": "Model Context Protocol: a standard interface for agent tools"
+    },
+    {
+      "slug": "agent-sandboxing",
+      "title": "Sandboxing, scoped credentials, and guardrails"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "32168909ceaaadc3",
+      "summary": "e1725ecd7243cfbd",
+      "sections[0].html": "d4942a7e4d9d1c9d",
+      "sections[1].html": "7fd0c5839109bd58",
+      "sections[2].html": "ec3d6f405406d9e5",
+      "sections[3].html": "012e26d22849bdfc",
+      "sections[4].html": "5c29d1682408e120",
+      "sections[5].html": "4333db424f265335",
+      "sections[6].html": "e18f850eec4c7d0b"
+    }
+  }
+}

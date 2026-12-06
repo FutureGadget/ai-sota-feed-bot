@@ -1,0 +1,162 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-memory-evaluation",
+  "source_hash": "0461936ebeece7c155a2bfca8d4a1f4daa6aca4cb8fc0d40c44f5a7a0caa01ac",
+  "translated_at": "2026-12-06T08:57:25.725914+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-memory-evaluation",
+  "title": "為 AI 代理加上記憶，真的會讓它更好嗎？",
+  "question": "Does adding memory to an agent actually make it better?",
+  "summary": "2026 年的多項獨立評估一致指出，代理記憶並非通用的勝利：增益依模型不同，從 16 個百分點到零不等；正確的記憶得分可能低於沒有記憶；而悄悄過時的記憶會使準確率崩跌。保留來源出處、經過測試的寫入，以及讀取時的前提檢查，可以降低這些損害。",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-12-02",
+  "latest_evidence_added": "2026-12-02",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>因為記憶系統「應該有幫助」就上線，是一場賭注，而非已被證實的收益。2026 年有三項獨立評估衡量了記憶對任務表現的實際影響，結果沒有一項發現一致的增益。同樣的準則擷取技術，讓一個模型的任務完成率提升 16 個百分點，另一個模型卻毫無增益。如果沒有在自己的模型與任務上，以無記憶對照組衡量過記憶系統，就無從得知上線的是哪一種結果。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>不，不會自動變好。記憶的成效取決於這些評估揭露的三件事：</p>\n<ul><li><strong>檢索問題仍未解決。</strong>Agent Memory Leaderboard 的最高分為 58.02（滿分 100）。</li><li><strong>正確的記憶也可能扭曲推理。</strong>在 MemTrapBench 上，所有受測框架的表現都低於無記憶，最佳者也落後超過 10%。</li><li><strong>增益由模型決定。</strong>ALTK-Evolve 在同一基準測試上，對八個模型測得的增益從 +16.1 到 +0.0 個百分點不等。</li></ul>\n<ul><li><strong>正確的記憶會過時。</strong>當資料與 API 悄悄變動時，StaleWorld 的檢索準確率從 0.834 降至 0.184。</li></ul>\n<p>應把記憶視為一種介入手段，針對每個模型與任務進行 A/B 測試。寫入要設置關卡，讀取筆記時也要重新檢查其前提。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>記憶系統的結果可歸為四種，每一種需要不同的檢查：</p>\n<ul><li><strong>有幫助，幅度由模型決定。</strong>同樣的準則記憶讓 gpt-oss-120b 提升 +16.1pp，Claude Opus 4.6 卻只提升 +4.1pp。對任務本就表現強的模型，記憶可補足的空間較小。</li><li><strong>沒有可測量的效果。</strong>GLM-5 的 0.0pp 屬於飽和情況：模型本來就具備該能力，記憶只增加了 token 開銷與複雜度，沒有回報。</li><li><strong>實際造成損害。</strong>即使記憶被完美儲存與檢索，仍可能扭曲當前任務的推理，MemTrapBench 測試的每個框架都低於無記憶基線。</li><li><strong>原本正確，之後過時。</strong>根據昨天資料庫得出的筆記，今天可能已經錯誤，而且沒有任何通知。在 StaleWorld 中，帶有先前記憶的代理在每一個發生漂移的回合都提交了過時的答案。</li></ul>\n<p>召回準確率檢查（「有沒有檢索到正確的事實？」）只涵蓋機制層面，無法抓出後兩種情況：檢索到的記憶與儲存的內容一致，代理的表現卻仍然變差。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>標準化的衡量揭示了上限。</strong>Agent Memory Leaderboard 只讓記憶系統負責 Add 與 Search，Answer 與 Eval 則由平台掌控，因此沒有任何提交能調整自己的評分。69 份完成的提交中，最佳者得分為 58.02（滿分 100）。</p>\n<p><strong>檢索到的內容可能使無關的推理產生偏差。</strong>MemTrapBench 設計了兩種陷阱，它們能通過「有沒有檢索到正確事實」的檢查，卻仍然失敗：</p>\n<ul><li><strong>推理固著：</strong>模型過度依賴檢索到的先前做法。</li><li><strong>信念扭曲：</strong>檢索到的事實滲入無關的推理。</li></ul>\n<p>有效的緩解方法 AdaptiveMem，會在推論時告訴模型要辨識並忽略造成偏差的記憶。</p>\n<p><strong>無法驗證的經驗教訓造成損害。</strong>經驗記憶從成功／失敗標籤中提煉出教訓，再在沒有執行軌跡的情況下提供使用，代理因此無法檢驗錯誤的教訓。有兩種修正方式：</p>\n<ul><li><strong>讀取時：</strong>WikiTrace 將每則教訓連結到其執行軌跡，讓代理在教訓含糊、互相衝突或來自失敗時重新閱讀。</li><li><strong>寫入時：</strong>Falsification-Gated Self-Evolution 只在通過遷移、證偽與回歸探測後才提交教訓，將有害更新壓低到 3.6%。</li></ul>\n<p><strong>儲存的狀態比其前提更長命。</strong>依據某個資料庫或 API 狀態寫成的筆記，在該狀態改變後仍會被提供使用。StaleWorld 測得在悄悄漂移後，檢索準確率崩跌 65 個百分點。Derivation-Certificate Memory 會將唯讀的前提檢查與每則筆記一起儲存，並在讀取時重新執行，把損失控制在 10 個百分點。當來源事實被更正時，修復必須涵蓋由它推導出的每個結論；由 LLM 歸因的來源出處涵蓋了 95-100% 的這類過時結論。</p>\n<p><strong>準則只對缺乏該行為的模型有幫助。</strong>ALTK-Evolve 從代理自身的執行軌跡中挖掘準則並重新注入。其增益取決於可提升空間：確實有能力缺口的模型獲得增益，而已達上限的模型無論準則劑量如何調整都毫無增益。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>在自己的模型與任務上，以無記憶對照組進行衡量。</strong>同一機制的增益從 +16.1pp 到 0.0pp 不等，代表他人的結果對自己的情況參考價值有限。</li><li><strong>不要只看召回準確率。</strong>應加入檢查，確認檢索到的記憶是否會改變與它原本無關之任務上的行為；正確的檢索仍可能讓代理表現更差。</li><li><strong>依模型調整記憶內容的份量。</strong>對部分模型而言，精簡的核心加上針對性檢索，表現優於完整的準則集；即使記憶有幫助，「更多記憶」也不是安全的預設。</li><li><strong>把排行榜名次當作起點。</strong>目前公開的最佳分數是 58.02/100，且跨賽道比較明確無效，因此名列前茅不代表能套用到自己的任務。</li><li><strong>更換模型後重新測試。</strong>記憶的成效因模型而異，因此升級或更換模型會使先前的記憶 A/B 結果失效。</li><li><strong>保留每則教訓的來源出處。</strong>把執行軌跡 ID 與結果和教訓存在一起，讓代理或你能夠檢驗它。</li><li><strong>以回歸探測把關記憶寫入。</strong>在提交前，先將候選教訓放入暫時狀態，重播已封存的任務。</li><li><strong>隨每則筆記儲存前提，並在讀取時重新檢查。</strong>像「這筆記錄是否仍保有此值？」這類唯讀查詢可以抓出悄悄的漂移；在 StaleWorld 上，經前提檢查的修復比 TTL 高出 19 個百分點。</li><li><strong>以連續序列評估，而非每次重置。</strong>在同一個工作階段中連續執行任務；DeepSeek v4 Pro 損失了 5.9pp，這是逐任務評估所隱藏的。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>依據他人的數字上線：</strong>僅憑廠商的排名或論文的整體主張就採用記憶層，卻沒有在自己的模型與任務上設置無記憶對照組。</li><li><strong>只做召回驗證：</strong>只檢查正確的事實有沒有回來，卻忽略正確的內容仍可能扭曲推理並降低任務表現。</li><li><strong>假設增益在升級後依然成立：</strong>預期某個模型上的記憶增益在更換後仍然維持，但已飽和的模型從同一機制中可能毫無增益。</li><li><strong>成功即寫入的記憶：</strong>直接依據單一回合的成功／失敗標籤提交教訓，沒有回歸檢查，也沒有連結回執行軌跡。</li><li><strong>所有模型用同一劑量：</strong>對每個模型都給予完整內容，在沒有效益之處徒增 token 開銷。</li><li><strong>世界改變後仍信任記憶：</strong>未重新檢查筆記所依據的事實就提供使用，使悄悄的資料變動演變成充滿自信的錯誤行動。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>關於該保存什麼以及如何召回，詳見<a href=\"/topic/agent-memory\">代理記憶</a>；關於衡量代理的執行軌跡（而不只是最終答案）是否有效，詳見<a href=\"/topic/agent-evaluation\">代理評估</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "staleworld-2026-derivation-certificate-memory",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift",
+      "note": "StaleWorld: 787 AppWorld tasks where databases and APIs change between episodes with no signal. After drift, memory-backed retrieval accuracy fell from 0.834 to 0.184, and agents with prior memory submitted stale answers on 100% of drifted answer episodes. Derivation-Certificate Memory stores read-only premise checks with each note and re-runs them at read time: loss held to 10 points, all 537 stale certificates rejected, 0 of 3,271 noise false alarms, 25.7% cheaper than memoryless re-solving.",
+      "added": "2026-12-02",
+      "url": "http://arxiv.org/abs/2611.40585",
+      "sid": "41f4145198fd2b3e"
+    },
+    {
+      "id": "memory-lineage-2026-stale-state-repair",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory",
+      "note": "When a source fact is corrected, conclusions derived from it stay in memory and mislead later answers. In a controlled testbed, LLM-attributed material-support provenance reached 95-100% of stale conclusions while covering only about half of structural descendants; matched-random graphs with the same edge budget reached about two-thirds. On public lookup chains, post-repair accuracy landed within 0.02 of oracle path repair. Repair needs the support behind each conclusion, not the full lineage.",
+      "added": "2026-12-02",
+      "url": "http://arxiv.org/abs/2611.35443",
+      "sid": "1da85df485389820"
+    },
+    {
+      "id": "no-reset-2026-persistent-session-eval",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "No Reset: Evaluating and Training Persistent Agents on Task Sequences",
+      "note": "Sequential GAIA2 and SWE-Bench Pro: up to 40 tasks in one session with history, memory, and files carried over, tasks and graders unchanged. Opus 4.6 and GPT-5.4 stay near their independent baselines; DeepSeek v4 Pro loses 5.9pp on average. Every model changes behavior, with up to 60% fewer output tokens and less exploration, and carries unchecked assumptions forward. Sequential RL cuts the SWE-Bench Pro gap to 6.0pp versus 21.9 for single-task RL.",
+      "added": "2026-12-02",
+      "url": "http://arxiv.org/abs/2611.41417",
+      "sid": "8bfaf06bd0bd34ec"
+    },
+    {
+      "id": "wikitrace-2026-evidence-linked-memory",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents",
+      "note": "Names memory-induced degradation: an agent fails a task it solves without memory because it follows a wrong lesson or misapplies a valid one. Cause: lessons are inferred from pass/fail labels and served without their source trajectory. WikiTrace links each lesson to a success/failure summary and the raw trajectory, and the agent descends those links when a lesson is underspecified, conflicts, or came from a failed task. Outperforms prior memory methods and insights-alone on five agentic benchmarks.",
+      "added": "2026-11-11",
+      "url": "http://arxiv.org/abs/2611.14320",
+      "sid": "6b202536a684fb26"
+    },
+    {
+      "id": "fgse-2026-falsification-gated-memory",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents",
+      "note": "Treats each candidate lesson as a hypothesis with a precondition, behavior change, expected effect, and verifier. It is applied only in temporary state and tested on target-transfer, falsification, and archived-regression probes before being committed, refined, or rejected. Reports 39.8 WebArena success and 78.8 AppWorld completion, with regression damage at 1.3% and harmful committed updates at 3.6%.",
+      "added": "2026-11-11",
+      "url": "http://arxiv.org/abs/2611.14326",
+      "sid": "99e35db5c56c4bd6"
+    },
+    {
+      "id": "aml-2026-first-cycle-results",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Agent Memory Leaderboard — first public results (Text Memory)",
+      "note": "First cycle: 136 registered teams, 69 memory frameworks completed evaluation across Open-Source and Commercial Products tracks. Fixed boundary: the memory system implements Add/Search, the platform runs Answer/Eval. Text Memory spans fact recall, multi-hop, temporal, governance, personalization, rule execution, safety, and privacy. Top Commercial entry MemoraX scored 58.02; MemOS 45.89 and NTES-MEMORY-SMART 44.21. Scores are not comparable across tracks. A second cycle was scheduled for September 20, 2026.",
+      "added": "2026-08-26",
+      "url": "https://agentmemoryleaderboard.ai/leaderboard/academic/textual"
+    },
+    {
+      "id": "memtrapbench-2026-cognitive-traps",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use",
+      "note": "Tests reasoning fixation and belief distortion: a memory stored and retrieved correctly still reshapes the model's reasoning on the current task and lowers performance. Across two model families and five memory frameworks, every memory strategy underperformed a no-memory baseline, the strongest still dropping more than 10%. The authors' inference-time fix, AdaptiveMem, tells the model to recognize and avoid the trap, mitigating the drop while holding or improving standard memory-benchmark scores.",
+      "added": "2026-08-26",
+      "url": "https://arxiv.org/abs/2608.20202"
+    },
+    {
+      "id": "ibm-2026-altk-evolve-memory-dosing",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "How Much Memory Does Your Agent Actually Need? (ALTK-Evolve)",
+      "note": "IBM Research extracts behavioral guidelines from an agent's own successful and failed trajectories and reinjects them at inference, measured on AppWorld (585 tasks, 9 apps) across eight models. Task Goal Completion gains vary by model: gpt-oss-120b +16.1pp from a curated subset at +5% tokens; DeepSeek-V3.2 +9.5pp (+16.1pp Scenario Goal Completion) from the full set; Claude Opus 4.6 +4.1pp; GLM-5 0.0pp, already saturated. Research blog post from the method's authors.",
+      "added": "2026-08-26",
+      "url": "https://huggingface.co/blog/ibm-research/altk-evolve-hmm"
+    },
+    {
+      "id": "agent-memory-evaluation-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Three independently run 2026 evaluations, none citing the others, attack the same assumption from different angles: the best system on a standardized leaderboard scores under 60/100; correctly retrieved memory can make a model worse than no memory; and one mechanism's gain swings from 16 points to zero by model. The shared conclusion — measure memory's effect per model and task, never assume it — is LLM Digest's synthesis.",
+      "added": "2026-08-26"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-memory",
+      "title": "Agents forget across steps and sessions"
+    },
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "4c6763060fb92d25",
+      "summary": "1221df06de927671",
+      "sections[0].html": "c85c0ef01e869bcb",
+      "sections[1].html": "600acdc0682ae396",
+      "sections[2].html": "1b298dd79d059370",
+      "sections[3].html": "fbacc627baa2d1c4",
+      "sections[4].html": "1c3db47c2b86a74f",
+      "sections[5].html": "86936a22ee19db7e",
+      "sections[6].html": "ab2b7306ac49d5ca"
+    }
+  }
+}

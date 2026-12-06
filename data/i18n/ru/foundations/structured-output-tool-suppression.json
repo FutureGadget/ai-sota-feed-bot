@@ -1,0 +1,98 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/structured-output-tool-suppression",
+  "source_hash": "051f9299d6b5a1ecc77ea55ba2e36424c5388d04c1a94d430a22bac81794a994",
+  "translated_at": "2026-12-06T08:31:54.340410+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "structured-output-tool-suppression",
+  "title": "Почему принудительный структурированный вывод заставляет агента перестать вызывать инструменты?",
+  "question": "Why does forcing structured output make my agent stop calling tools?",
+  "summary": "Если одновременно включить ограничения JSON Schema и вызов инструментов, открытые модели могут незаметно перестать вызывать инструменты: схема компилируется в маску токенов, из-за которой токены вызова инструмента становятся недостижимыми. При этом такая проблема проходит любые тесты, которые проверяют обе возможности по отдельности.",
+  "status": "active",
+  "cluster": "tool-use",
+  "cluster_label": "Tool use and agents",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-07-03",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если ваш агент вызывает инструменты и при этом должен возвращать вывод, соответствующий JSON Schema, эти два ограничения могут вступить в конфликт. В нескольких семействах моделей с открытыми весами включение обоих ограничений приводит к тому, что модель тихо перестаёт вызывать инструменты, хотя без схемы она вызывает их нормально, а без инструментов нормально выдаёт валидный JSON. Ошибок нет. Проверка на стороне потребителя вроде «это валидный JSON?» ничего не замечает.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Вызов инструментов и ограничения JSON Schema по отдельности работают. Вместе же в нескольких моделях с открытыми весами возникает подавление инструментов (Tool Suppression): вывод соответствует схеме, но вызовов инструментов нет. Причина в декодере, а не в рассуждении модели: схема компилируется в грамматику, которая маскирует токены, допустимые на каждом шаге, и эта маска может сделать токены вызова инструмента недостижимыми. Есть решение без дообучения: выполнять вызов инструментов и применение схемы в отдельных проходах.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Вызов инструментов и структурированный вывод стоит рассматривать как два ограничения одного процесса декодирования, а не как две функции, которые можно проверять в отдельных наборах тестов. Применение схемы на основе грамматики не отговаривает модель от недопустимых токенов, а убирает их. Если последовательности вызова инструмента нет в грамматике схемы, у модели нет пути, чтобы её выдать, что бы она выбрала в иной ситуации. Ошибка прячется за двумя возможностями, каждая из которых по отдельности выглядит корректной.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Ограниченное декодирование убирает варианты.</strong> Применение схемы компилирует JSON Schema в грамматику (часто это конечный автомат или автомат с магазинной памятью). На каждом шаге распределение следующего токена маскируется так, чтобы остались только токены, удерживающие вывод на допустимом пути. Именно поэтому структурированный вывод становится гарантией, а не просьбой.</p>\n<p><strong>Совместные ограничения могут не оставить пути к вызову инструмента.</strong> Исследование Constraint Tax воспроизводит это в нескольких семействах моделей с открытыми весами: когда активны оба ограничения, скомпилированная грамматика делает токены вызова инструмента недостижимыми, а не просто маловероятными. Подавление проявляется только при совместном декодировании.</p>\n<p><strong>Интерпретация — это гипотеза.</strong> Идея авторов статьи Constraint Priority Inversion о том, что при нескольких ограничениях соответствие схеме доминирует над выбором действия, предлагается как поведенческое объяснение, а не подтверждённый внутренний механизм. Надёжно установлен только факт маскирования токенов.</p>\n<p><strong>Разделение обходит конфликт.</strong> Transparent Two-Pass Execution генерирует рассуждение и вызовы инструментов без ограничений, а затем применяет схему во втором проходе, который форматирует или проверяет ответ. Вызов инструментов возвращается, гарантия структурированного вывода сохраняется, а переобучение не требуется.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Тестируйте комбинацию.</strong> Добавьте случай, в котором вызов инструментов проверяется при активной продакшен-схеме или ограничении формата ответа, а не два набора тестов, каждый из которых проходит по отдельности.</li><li><strong>Ищите тихое подавление.</strong> Признак — ответ, соответствующий схеме, без единого вызова инструмента там, где он явно был нужен. Ошибки он не вызовет и долю ошибок не повысит.</li><li><strong>Не пытайтесь обойти это промптом.</strong> Просьба к модели «не забывать использовать инструменты» не откроет токен, который декодер структурно блокирует.</li><li><strong>Разделяйте этапы до переобучения.</strong> Выполняйте выбор инструмента и его вызовы без ограничений, а схему применяйте отдельно — прежде чем заниматься дообучением или отказываться от структурированного вывода.</li><li><strong>Перепроверяйте после обновления модели, SDK или стека сервинга.</strong> Это взаимодействие — деталь стека сервинга, и оно может измениться без каких-либо правок промпта или схемы.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Проверка вызова инструментов и структурированного вывода в отдельных наборах тестов, где эта ошибка невидима.</li><li>Обнаружение подавления только тогда, когда кто-то замечает отсутствие вызовов инструментов дальше по цепочке.</li><li>Переписывание промптов или few-shot-примеров ради стимулирования использования инструментов, когда у декодера нет допустимого пути к токену вызова инструмента.</li><li>Ссылка на Constraint Priority Inversion как на доказанную причину, а не на гипотезу авторов статьи.</li><li>Дообучение ради исправления взаимодействия на этапе декодирования, которое двухпроходная схема решает на инференсе.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>См. <a href=\"/topic/tool-use\">использование инструментов</a> — о типичных сбоях интеграции инструментов, <a href=\"/topic/mcp\">MCP</a> — о стандартизированных интерфейсах инструментов, и <a href=\"/topic/agent-evaluation\">оценку агентов</a> — о том, почему тесты на совместную работу возможностей должны входить в набор оценок.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "constrainttax-2026-tool-suppression",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints",
+      "note": "With Tool Calling and JSON Schema constraints enabled together, multiple open-weight model families stop invoking tools while keeping high schema compliance; each capability works when tested alone. Traces the cause to schema grammars compiled into token masks that make tool-call tokens unreachable. Proposes Constraint Priority Inversion as a behavioral hypothesis, not a verified internal mechanism. Training-free Transparent Two-Pass Execution (unconstrained tool calls, then schema enforcement) restores tool invocation.",
+      "added": "2026-07-03",
+      "url": "http://arxiv.org/abs/2606.25605v1"
+    },
+    {
+      "id": "structured-output-tool-suppression-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "For agent builders, tool calling and structured output are usually validated as separate features. The combination needs its own explicit test, because a model can pass both checks in isolation and still go silent on tools once both constraints are active together.",
+      "added": "2026-07-03"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    },
+    {
+      "slug": "mcp",
+      "title": "Model Context Protocol: a standard interface for agent tools"
+    },
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "8fef2a26955cc7c4",
+      "summary": "bca550c7dd2239de",
+      "sections[0].html": "6454a100bdafa951",
+      "sections[1].html": "978eb25c6606293b",
+      "sections[2].html": "fb0d38a92a1a5b1f",
+      "sections[3].html": "0e73da71daf42de3",
+      "sections[4].html": "ea78bb175766eb8d",
+      "sections[5].html": "f420f37b93cd2981",
+      "sections[6].html": "c5ef7d9457207ec9"
+    }
+  }
+}

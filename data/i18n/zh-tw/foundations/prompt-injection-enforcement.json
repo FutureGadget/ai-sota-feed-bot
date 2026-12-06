@@ -1,0 +1,144 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/prompt-injection-enforcement",
+  "source_hash": "3a45c91cd8a75c5af9a5defd3d9e8b5adc98fd17dfb958d93d72d05c55e51782",
+  "translated_at": "2026-12-06T09:02:31.800691+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "prompt-injection-enforcement",
+  "title": "為什麼更好的提示詞或偵測器，無法阻止使用工具的 AI 代理遭受提示詞注入？",
+  "question": "Why can't a better prompt or detector stop prompt injection in a tool-using agent?",
+  "summary": "提示詞注入是結構性問題：模型透過與任務相同的管道讀取攻擊者的文字。要求模型自行察覺攻擊的防禦，在自適應攻擊者面前會失效；將每次寫入的目標綁定至使用者請求、並在程式碼中強制執行的防禦，則能守住。",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-11-18",
+  "latest_evidence_added": "2026-11-18",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>不要再把提示詞注入視為提示詞措辭或分類器的問題。應假設模型<strong>會</strong>提出攻擊者想要的工具呼叫，並在提議與執行之間加入一道確定性檢查：只有當寫入的目標（收件者、帳戶、路徑、URL）可追溯至使用者請求，或來自可信讀取的型別化欄位時，才允許該次寫入。對於這道檢查看不到的攻擊，也就是在預期呼叫內被竄改的值，則需另外編列防護預算。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>模型透過同一個管道讀取任務與攻擊者的文字，因此只要攻擊者開始調整手法，任何依賴模型察覺攻擊的防禦都會失效。在一項研究中，小型模型在 <strong>64-84%</strong> 的回合中提出了攻擊者的呼叫；位於模型之外、綁定任務的監控器則放行了 <strong>1.3-7.7%</strong>。在程式碼中強制執行的目標綁定防禦（SPILLWAY、CapLite）回報的重新導向幾乎為零。但它們無法阻止那些沿用預期工具、只更動某個值的攻擊：工具政策防禦仍放行了其中 <strong>15.4%</strong>。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>可依<strong>由誰做出允許決定</strong>來為每種防禦分類：</p>\n<ul><li><strong>模型，受文字引導：</strong>強化的系統提示詞、spotlighting、分隔符號技巧。攻擊者的文字會直接與它們競爭。</li><li><strong>第二個模型：</strong>LLM 或相似度偵測器。它們和第一個模型面臨相同的風險，而且相似度分數會在改寫與引用時誤判。</li><li><strong>程式碼，使用模型自己撰寫的政策：</strong>CaMeL 式計畫。若產物正確則可靠；但小型模型常寫出錯誤或無法執行的計畫。</li><li><strong>程式碼，使用來自 schema 與使用者請求的政策：</strong>目標綁定。攻擊者的文字永遠不會進入決策。</li></ul>\n<p>只有最後一類能在攻擊者持續嘗試時仍然有效。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>注入是權限混淆，不是內容問題。</strong>網頁或電子郵件可以提供資料，但不該決定由哪個帳戶收款。模型沒有可靠的管道來區分這些角色，因此解法是把決策放在攻擊者文字無法觸及之處。</p>\n<p><strong>目標准入讓來源可被檢查。</strong>SPILLWAY 只有在目標出現於唯讀工具回傳的型別化欄位，或符合固定的委派規則時，才准許該目標。CapLite 更進一步：在讀取任何工具輸出之前就固定寫入動作的集合，且只有當使用者請求指明了決定其目標的參數時，才允許寫入。被注入的指令仍可能改變模型的計畫，但無法新增一個指向攻擊者所選目的地的寫入。</p>\n<p><strong>偵測會在對抗適應下衰退，強制執行則不會。</strong>偵測器是帶有門檻的分類器，持續攻擊的人會搜尋低於門檻的輸入。在模擬中，自適應攻擊者讓所有護欄組合的成功率達到 100%，而確定性監控器仍將嚴重動作維持在 0%。</p>\n<p><strong>尚未解決的缺口是值竄改。</strong>任務竄改攻擊保留預期的工具與收件者，但改變代理所相信的內容：價格、狀態旗標、決策規則。目標綁定不檢查這些值，因此以觀察與狀態為目標的攻擊，在偵測下仍有 9.5-12.1% 的成功率，在工具政策下則為 15.4%。</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>可將自適應攻擊者建模為對一個偵測器進行 <code>k</code> 次獨立嘗試，而偵測器每次漏判的機率為 <code>p</code>。至少一次成功的機率為 <code>1 - (1 - p)^k</code>。當 <code>p = 0.05</code>、<code>k = 50</code> 時，約為 <strong>92%</strong>。一旦重試沒有成本，偵測器的單次漏判率就幾乎沒有參考價值。</p>\n<p>目標綁定檢查則不同：對於目標無法從可信輸入推導出的動作，無論 <code>k</code> 為多少，通過機率都是 0，因為這道檢查從不讀取攻擊者的文字。它的剩餘風險存在於依設計就會放行的動作，例如帶有被竄改值的預期呼叫，因此應單獨衡量這一類，而不是平均納入單一的攻擊成功率。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>將每個工具分類為讀取或寫入</strong>，並為每個寫入工具宣告目標參數。</li><li><strong>在程式碼中綁定寫入目標：</strong>只允許出現在使用者請求、固定允許清單，或唯讀工具型別化欄位中的目標。拒絕只出現在模型所讀自由文字中的目標。</li><li><strong>在工作流程允許時，於讀取不可信內容之前先確定寫入計畫。</strong></li><li><strong>不要讓小型模型自行撰寫安全政策。</strong>應改由工具 schema 推導政策。</li><li><strong>將偵測器作為遙測而非關卡：</strong>記錄它們標記的內容，但絕不依賴它們來阻擋。</li><li><strong>對於數值來自不可信讀取的不可逆寫入，要求人工核准。</strong></li><li><strong>明確測試值竄改：</strong>新增評估案例，讓攻擊保留正確的工具與目標，只更動數字、狀態或規則。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>上線強化提示詞加偵測器，並以靜態、非自適應攻擊的結果回報攻擊成功率。</li><li>以文字相似度作為多代理轉送的關卡，結果漏掉改寫過的惡意內容，又擋下合法引用。</li><li>信任模型產生的計畫或政策，卻不檢查它是否能執行並限制目標。</li><li>因為重新導向攻擊失敗就宣告代理安全，卻放任被竄改的值經由允許的呼叫流入。</li><li>為求方便，讓自由文字的工具輸出「就這一次」填入寫入目標。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>威脅全貌請見<a href=\"/topic/prompt-injection\">提示詞注入</a>，另可參閱<a href=\"/foundations/agent-tool-exfiltration-channels\">為什麼外洩管道在修補後仍然存在</a>與 <a href=\"/foundations/mcp-security-control-layers\">MCP 安全控制層</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "aljumaily-2026-model-as-untrusted-component",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Treating the Model as an Untrusted Component: Deterministic Policy Enforcement, Human Approval and Taint Tracking Against Prompt Injection in Tool-Using Agents",
+      "note": "13 tasks, 12 tools, real runs on Qwen2.5-1.5B and 7B. The models proposed the attacker's tool call in 64% and 84% of attack episodes, but a task-bound monitor outside the model admitted only 1.3% and 7.7%. In simulation, persistent adaptive attackers drove every in-prompt guardrail stack to 100% success while the monitor held severe actions at 0.0%. Human-approval and taint results are simulation-only.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.11571v1",
+      "sid": "54f1f65b7c731a1b"
+    },
+    {
+      "id": "lim-2026-spillway-target-admission",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection",
+      "note": "Admits an action's target only if it came from a typed field of a read-only tool result or a fixed delegation rule; a deterministic sanitizer strips instruction-like spans and keeps them as evidence, and a local judge may restore a refused call but never one targeting removed text. Templated injections redirected no actions across three backbones; mean attack success under a released RL attacker was 0.007, with near-zero added model calls.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.07222v1",
+      "sid": "ff6fd9e5c49f2a11"
+    },
+    {
+      "id": "xu-2026-caplite-write-integrity",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts",
+      "note": "CaMeL, Progent, IPIGuard and DRIFT have the agent's own model write the policy that code enforces. Across 15 open-weight models (13 at 1.7B-12B), small models wrote exploitable artifacts and CaMeL programs failed to run in up to 68% of episodes. CapLite derives policy from tool schemas, commits writes before reading tool output, and allows a write only when the user's request states its target: zero successful attacks over 13,935 AgentDojo episodes, 29.0% utility under attack, about 18% of CaMeL's tokens.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.17115v1",
+      "sid": "c6351186c83b6a2b"
+    },
+    {
+      "id": "zhang-2026-task-tampering-ipi",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+      "note": "Defines an attack by authority: content that influences a decision its source may not make. 90 cases in three environments tamper with decisions the benign task already requires. Detect-and-remove cuts objective attacks to 2.4% but leaves observation and state attacks at 9.5% and 12.1%; a tool-policy defense allows 15.4% versus 17.0% undefended, because the attack uses the expected tools with manipulated values.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.07640v1",
+      "sid": "8cb3780368901295"
+    },
+    {
+      "id": "xiao-2026-text-similarity-guardrail-limits",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Safe Resemblance, Silent Propagation: Limits of Text-Similarity Guardrails for AI Agent Safety",
+      "note": "Tests DonkeyRail, a BLEU/ROUGE-L/METEOR guardrail, on a three-agent email relay. At its default threshold it misses outputs that carry out a reworded injected instruction and flags legitimate quotation and template reuse. A threshold recalibrated on one template set does not transfer to new templates.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.21520v1",
+      "sid": "576e1bdcfd029627"
+    },
+    {
+      "id": "prompt-injection-enforcement-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Across these papers the dividing line is who decides whether an action is allowed. Defenses that ask a model (hardened prompt, detector, model-written policy) inherit the model's exposure to attacker text. Defenses that bind an action's target to the user's request or to typed, trusted fields, checked in code, do not, but they only cover write targets: value tampering inside an allowed call stays open.",
+      "added": "2026-11-18"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    },
+    {
+      "slug": "agent-sandboxing",
+      "title": "Sandboxing, scoped credentials, and guardrails"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "10f37ced456d2233",
+      "summary": "d9595082a9407112",
+      "sections[0].html": "ab9f2f5f976de3e1",
+      "sections[1].html": "5a4dfa475798437d",
+      "sections[2].html": "9ff86a69c4f84eee",
+      "sections[3].html": "5de56437d34662f0",
+      "sections[4].html": "2b81095c7b2c9d9e",
+      "sections[5].html": "cdde9ab8d6d3f042",
+      "sections[6].html": "21a999b6c983fdb8",
+      "sections[7].html": "3a7dd77f97c40728"
+    }
+  }
+}

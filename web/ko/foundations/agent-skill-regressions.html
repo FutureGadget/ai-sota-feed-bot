@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까? | LLM Digest</title>
-  <meta name="description" content="재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?" />
+  <title>재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까? — Agent Builder Foundations | LLM Digest</title>
+  <meta name="description" content="평균 태스크 성공률 향상만으로 절차형 스킬을 평가하면 그 비용이 가려진다. 성능이 가장 좋은 스킬은 더 많은 태스크를 해결해서가 아니라, 에이전트가 이미 풀던 태스크에서 덜 퇴보해서 이긴다. 그리고 대부분의 퇴보는 스킬이 건드리지 말았어야 할 동작을 바꾸는 데서 비롯된다." />
   <link rel="canonical" href="https://www.llm-digest.com/ko/foundations/agent-skill-regressions" />
   <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/foundations/agent-skill-regressions" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/foundations/agent-skill-regressions" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/foundations/agent-skill-regressions" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/foundations/agent-skill-regressions" />
   <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/foundations/agent-skill-regressions" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -17,24 +19,25 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?" />
-  <meta property="og:description" content="재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?" />
+  <meta property="og:description" content="평균 태스크 성공률 향상만으로 절차형 스킬을 평가하면 그 비용이 가려진다. 성능이 가장 좋은 스킬은 더 많은 태스크를 해결해서가 아니라, 에이전트가 이미 풀던 태스크에서 덜 퇴보해서 이긴다. 그리고 대부분의 퇴보는 스킬이 건드리지 말았어야 할 동작을 바꾸는 데서 비롯된다." />
   <meta property="og:url" content="https://www.llm-digest.com/ko/foundations/agent-skill-regressions" />
   <meta property="og:image" content="https://www.llm-digest.com/og/foundations-agent-skill-regressions-ko.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/foundations-agent-skill-regressions-ko.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?" />
-  <meta name="twitter:description" content="재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?", "description": "Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill changing…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/foundations/agent-skill-regressions", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Foundations", "item": "https://www.llm-digest.com/foundations"}, {"@type": "ListItem", "position": 3, "name": "재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?", "item": "https://www.llm-digest.com/foundations/agent-skill-regressions"}]}]}</script>
+  <meta name="twitter:description" content="평균 태스크 성공률 향상만으로 절차형 스킬을 평가하면 그 비용이 가려진다. 성능이 가장 좋은 스킬은 더 많은 태스크를 해결해서가 아니라, 에이전트가 이미 풀던 태스크에서 덜 퇴보해서 이긴다. 그리고 대부분의 퇴보는 스킬이 건드리지 말았어야 할 동작을 바꾸는 데서 비롯된다." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?", "description": "평균 태스크 성공률 향상만으로 절차형 스킬을 평가하면 그 비용이 가려진다. 성능이 가장 좋은 스킬은 더 많은 태스크를 해결해서가 아니라, 에이전트가 이미 풀던 태스크에서 덜 퇴보해서 이긴다. 그리고 대부분의 퇴보는 스킬이 건드리지 말았어야 할 동작을 바꾸는 데서 비롯된다.", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/foundations/agent-skill-regressions", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Foundations", "item": "https://www.llm-digest.com/foundations"}, {"@type": "ListItem", "position": 3, "name": "재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?", "item": "https://www.llm-digest.com/foundations/agent-skill-regressions"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261204-push-card" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-thirty" />
   <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
-  <script defer src="/site-chrome.js?v=20261204-push-card"></script>
-  <script defer src="/subscribe-inline.js?v=20261204-push-card"></script>
+  <script defer src="/ui-text-ko.js?v=0eb6f0b345"></script>
+  <script defer src="/site-chrome.js?v=20261205-thirty"></script>
+  <script defer src="/subscribe-inline.js?v=20261205-thirty"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -43,7 +46,7 @@
   </script>
   <style>
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
-    body { margin: 0; line-height: 1.5; overflow-x: clip; background: var(--bg); color: var(--fg); }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
     a { color: var(--accent); }
@@ -54,11 +57,11 @@
     main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
     header { margin-bottom: 1rem; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
     /* Quiet instrument nav — no Oat gray fills, hairline only. */
     menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
     menu a[role="button"], .archive select, menu .menu-share {
-      font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em;
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
       padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
       text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
@@ -66,42 +69,42 @@
       border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
     menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
     .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
-      font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
       text-transform: none; color: var(--muted); }
     .archive select { text-transform: none; letter-spacing: 0.02em; }
     .muted { color: var(--muted); }
-    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: 1.25; }
-    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 0.98rem; }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
     .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
     .intro p { margin: 0 0 0.75rem; }
     .intro p:last-child { margin-bottom: 0; }
     .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
-    .tldr-label { text-transform: none; letter-spacing: 0; font-size: 0.78rem;
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
       font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
     .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
-    .tldr li { font-size: 0.95rem; line-height: 1.45; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
     .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
-    .toc a { font-size: 0.9rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
       border-radius: 999px; text-decoration: none; }
     .toc a:hover { border-color: var(--accent); }
     .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
     .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
-    .cat h2 .count { font-size: 0.85rem; color: var(--muted); font-weight: 400;
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
       white-space: nowrap; flex-shrink: 0; }
     .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
     .articles { display: flex; flex-direction: column; gap: 0.7rem; }
     article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
-    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: 1.35; }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
     article h3 a { text-decoration: none; }
     article h3 a:hover { text-decoration: underline; }
     .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
-    .badge { font-size: 0.72rem; padding: 0.1rem 0.5rem; font-weight: 500;
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 999px; color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
-    .art-summary { margin: 0.1rem 0 0; font-size: 0.95rem; }
-    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8rem; font-weight:600; color:var(--accent); } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.92rem; line-height:1.7; color:var(--fg); }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
     /* .archive styled in header menu styles above */
     /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
        panel (no rounded card). Daily/weekly pages tint it with their own wash. */
@@ -111,10 +114,10 @@
       background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
     .subscribe-cta p { margin: 0; }
     .subscribe-cta p strong { font-family: var(--font-display);
-      font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.01em; }
-    .subscribe-cta p .muted { font-size: 0.93rem; }
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -123,11 +126,11 @@
     .story-lead p { margin: 0; }
     .story-img { width: 160px; height: 112px; object-fit: cover;
       border-radius: 9px; border: 1px solid var(--border); }
-    .story-summary { font-size: 1.02rem; line-height: 1.55; margin: 0; }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
     .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
     .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
-    .story-actions a, .story-actions button { font-family: inherit; font-size: 0.92rem;
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
       min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
       background: var(--card); color: var(--fg); cursor: pointer; }
@@ -167,97 +170,97 @@
     }
     .covered { margin: 0 0 1.6rem; }
     .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
-    .covered li { margin: 0.25rem 0; font-size: 0.95rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
     body { font-family:var(--font-sans); }
     main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
     code {
       font-family: var(--font-mono); font-size: 0.85em;
       padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
       border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
-    #meta { font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
     .foundations-hero { margin:2.3rem 0 1.8rem; }
     .foundations-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .foundations-headline { margin:0; max-width:25ch; font-family:var(--font-display);
-      font-weight:700; letter-spacing:-.045em; line-height:.97; font-size:clamp(2.45rem,6vw,4.1rem); }
-    .foundations-thesis { max-width:48rem; margin:1rem 0 0; font-size:1.02rem; line-height:1.65; }
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.45rem,6vw,4.1rem) * var(--display-scale, 1)); }
+    .foundations-thesis { max-width:48rem; margin:1rem 0 0; font-size:1.02rem; line-height:calc(1.65 + var(--lead, 0)); }
     .foundations-readout { margin:1rem 0 0; font-family:var(--font-mono);
-      font-size:.72rem; letter-spacing:.04em; color:var(--muted); }
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
     .foundations-readout .on { color:var(--signal); }
     .foundations-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     .foundation-cluster { margin:2.2rem 0 0; border-top:2px solid var(--fg); }
     .foundation-cluster h2 { margin:.7rem 0 .35rem; font-family:var(--font-display);
-      font-size:1.5rem; line-height:1.1; }
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
     .foundation-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; }
     .foundation-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem;
       padding:1rem 0; border-bottom:1px solid var(--border); }
     .foundation-card h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.35rem; line-height:1.1; }
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
     .foundation-card h3 a { color:inherit; text-decoration:none; }
     .foundation-card h3 a:hover { color:var(--accent); }
-    .foundation-card p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.55; }
+    .foundation-card p { margin:0; color:var(--muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-card-meta { align-self:start; font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--accent); white-space:nowrap; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--accent); white-space:nowrap; }
 
-    .foundation-lead { max-width:46rem; margin:.4rem 0 0; font-size:1.16rem; line-height:1.55; }
+    .foundation-lead { max-width:46rem; margin:.4rem 0 0; font-size:1.16rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-lead p { margin:0; }
     .foundation-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.3rem 2rem;
       margin:1.5rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
     .foundation-xlabel { display:block; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
       margin:0 0 .55rem; }
     .foundation-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.45rem; }
-    .foundation-xlinks li { font-size:.94rem; line-height:1.4; }
+    .foundation-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-xlinks a { text-decoration:none; font-weight:600; }
     .foundation-xlinks a:hover { text-decoration:underline; }
 
     .foundation-section { display:grid; grid-template-columns:minmax(10rem,.34fr) minmax(0,1.66fr);
       gap:.4rem 2.2rem; padding:1.55rem 0; border-bottom:1px solid var(--border); }
     .foundation-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
-    .foundation-rail { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:1.4; }
+    .foundation-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-prose { min-width:0; max-width:46rem; }
-    .foundation-prose p { margin:0 0 .9rem; font-size:1rem; line-height:1.67; }
+    .foundation-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.67 + var(--lead, 0)); }
     .foundation-prose p:last-child { margin-bottom:0; }
     .foundation-prose ul, .foundation-prose ol:not(.foundation-new-list) { margin:.1rem 0 0; padding-left:1.1rem; }
-    .foundation-prose li { margin:.45rem 0; line-height:1.58; }
+    .foundation-prose li { margin:.45rem 0; line-height:calc(1.58 + var(--lead, 0)); }
     .foundation-prose strong { font-weight:650; }
     .foundation-evidence .foundation-rail { color:var(--muted); }
     .foundation-evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.7rem; }
-    .foundation-evidence-list li { font-size:.92rem; line-height:1.45; }
+    .foundation-evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
     .foundation-evidence-list a { text-decoration:none; font-weight:650; }
     .foundation-evidence-list a:hover { text-decoration:underline; }
     .foundation-evidence-kind { display:inline-flex; margin:0 .45rem 0 0; font-family:var(--font-mono);
-      font-size: 0.78rem; color:var(--accent); letter-spacing: 0; text-transform: none; }
+      font-size: .8125rem; color:var(--accent); letter-spacing: 0; text-transform: none; }
     .foundation-evidence-tier { display:inline; color:var(--muted); font-family:var(--font-mono);
-      font-size:.7rem; margin-left:.35rem; }
+      font-size:.75rem; margin-left:.35rem; }
     .foundation-evidence-list li { scroll-margin-top:5rem; padding:.2rem 0; }
     .foundation-evidence-list li:target { background:var(--brief-wash);
       box-shadow:-.7rem 0 0 var(--brief-wash), .7rem 0 0 var(--brief-wash); }
-    .foundation-evidence-list p { margin:.3rem 0 0; color:var(--fg); font-size:.9rem; line-height:1.55; }
+    .foundation-evidence-list p { margin:.3rem 0 0; color:var(--fg); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
     .foundation-evidence-meta { display:block; margin:.15rem 0 0; font-family:var(--font-mono);
-      font-size:.68rem; color:var(--muted); }
+      font-size:.75rem; color:var(--muted); }
     .foundation-evidence-meta a { font-weight:400; color:var(--muted); text-decoration:underline; }
     .foundation-new-list, .foundations-recent ol { margin:0; padding:0; list-style:none;
       display:flex; flex-direction:column; gap:.45rem; }
     .foundation-new-list li, .foundations-recent li { display:grid; grid-template-columns:6.6rem minmax(0,1fr);
-      gap:.8rem; font-size:.94rem; line-height:1.4; }
+      gap:.8rem; font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .foundation-new-list time, .foundations-recent time { font-family:var(--font-mono);
-      font-size:.7rem; color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+      font-size:.75rem; color:var(--muted); padding-top:.18rem; white-space:nowrap; }
     .foundation-new-list a, .foundations-recent a { font-weight:600; text-decoration:none; }
     .foundation-new-list a:hover, .foundations-recent a:hover { text-decoration:underline; }
     .foundations-recent { margin:1.6rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border);
       background:var(--brief-wash); border-radius: 12px; }
     .foundations-recent h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.3rem; line-height:1.1; }
-    .fr-concept { display:block; font-family:var(--font-mono); font-size: 0.78rem;
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .fr-concept { display:block; font-family:var(--font-mono); font-size: .8125rem;
       letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
-      .foundations-headline { font-size:2.65rem; }
+      .foundations-headline { font-size:calc(2.65rem * var(--display-scale, 1)); }
       .foundation-new-list li, .foundations-recent li { grid-template-columns:1fr; gap:.1rem; }
       .foundation-card { grid-template-columns:1fr; gap:.45rem; }
       .foundation-card-meta { white-space:normal; }
@@ -270,10 +273,10 @@
   <main>
     <header class="site-chrome" data-site-section="/foundations">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
+          <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
         </div>
       </div>
       <div class="site-page-heading">
@@ -281,50 +284,51 @@
         <p id="meta" class="muted">Evidence-tiered mechanisms for agent builders</p>
       </div>
       <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/ko/" data-site-destination="/">라이브 피드</a>
+        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
+        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
+        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
+        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
+        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
         <a href="/map" data-site-destination="/map">Agent Know-How</a>
         <a href="/foundations" data-site-destination="/foundations" aria-current="page">Foundations</a>
         <a href="/models" data-site-destination="/models">Model Radar</a>
         <a href="/skills" data-site-destination="/skills">Skill Radar</a>
         <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
       </nav>
-      <div class="site-actions-fallback" aria-label="Page actions">
-        <a href="/api/foundations?slug=agent-skill-regressions">View as JSON</a>
-        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/foundations/agent-skill-regressions" data-share-title="재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?">Share this page</button>
-        <a class="site-language-action" href="/foundations/agent-skill-regressions" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span aria-hidden="true">🌐</span><span>EN</span></a>
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      <div class="site-actions-fallback" aria-label="페이지 작업">
+        <a href="/api/foundations?slug=agent-skill-regressions">JSON으로 보기</a>
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/foundations/agent-skill-regressions" data-share-title="재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?" data-copied-label="링크를 복사했습니다">이 페이지 공유</button>
+        <a class="site-language-action" href="/foundations/agent-skill-regressions" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ru/foundations/agent-skill-regressions" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a> <a class="site-language-action" href="/zh-tw/foundations/agent-skill-regressions" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
 
     </header>
 
     <section id="recap">
-      <section class="foundations-hero"><p class="foundations-kicker">Agent foundations</p><h2 class="foundations-headline">재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?</h2><p class="foundations-readout"><span class="on">Concept</span><span class="sep">·</span>Tool use and agents<span class="sep">·</span>1 source<span class="sep">·</span>updated 2026-10-06</p></section>
+      <section class="foundations-hero"><p class="foundations-kicker">Agent foundations</p><h2 class="foundations-headline">재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?</h2><p class="foundations-readout"><span class="on">Concept</span><span class="sep">·</span>Tool use and agents<span class="sep">·</span>2 sources<span class="sep">·</span>updated 2026-12-04</p></section>
       <!-- range is included in the custom hero -->
       <!-- intro is inside the foundation concept hero -->
-      <div class="foundation-concept"><div class="foundation-lead"><p>If you ship a procedural skill (a step-by-step playbook injected into an agent&#x27;s context) and only track average task-success rate, you can ship a net regression without seeing it. A skill that fixes ten tasks and quietly breaks eight tasks the agent used to pass looks like a solid win on the aggregate number, but eight users just watched something that worked stop working.</p></div>
+      <div class="foundation-concept"><div class="foundation-lead"><p>절차형 스킬(에이전트의 컨텍스트에 주입하는 단계별 플레이북)을 배포하면서 평균 태스크 성공률만 추적하면, 순퇴보를 알아채지 못한 채 배포할 수 있다. 태스크 10개를 고치면서 에이전트가 통과하던 태스크 8개를 조용히 망가뜨리는 스킬은 집계 수치로는 확실한 개선처럼 보이지만, 8명의 사용자는 잘 되던 기능이 멈추는 것을 직접 겪은 셈이다.</p></div>
 <aside class="foundation-xlinks"><div><span class="foundation-xlabel">Related map topics</span><ul><li><a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></li><li><a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></li></ul></div></aside>
-<section class="foundation-section foundation-new"><div class="foundation-rail">What's new in the evidence</div><div class="foundation-prose"><ol class="foundation-new-list"><li><time datetime="2026-07-29">Jul 29, 2026</time><a href="#ev-regression-tax-2026-skills">The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents</a></li></ol></div></section>
-<section class="foundation-section"><div class="foundation-rail">Short answer</div><div class="foundation-prose"><p>Average success-rate improvement hides that skills cut both ways. Splitting outcomes into regressions (previously-passing tasks that now fail) and residual failures (tasks that never passed either way) shows the best skills mostly win by regressing less, not by solving more. Regressions cluster into three specific mechanisms, and the same three areas — procedural guidance, grounding, and verification — also explain most of what&#x27;s left unsolved.</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">Builder model</div><div class="foundation-prose"><p>Treat a skill as a change to the agent&#x27;s whole context, not a subroutine that only runs when invoked. A skill sitting in context can shift behavior on tasks that never call it, override how the agent reads its own inputs, and quietly turn off checks the agent would have run anyway. None of that shows up if you only measure &quot;did the task pass,&quot; because a pass/fail count doesn&#x27;t distinguish a task that was already broken from one your own change just broke.</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">Mechanism</div><div class="foundation-prose"><p>The useful move is to split every outcome change into a <strong>regression</strong> (solved without the skill, failed with it) and a <strong>residual failure</strong> (failed either way). That separates &quot;the skill didn&#x27;t help&quot; from &quot;the skill broke something that worked&quot;. The Regression Tax study did this across nearly 6,000 runs and found three mechanisms behind most regressions:</p>
-<ul><li><strong>Skill description osmosis</strong> — the skill&#x27;s presence in context changes behavior even on turns where it is never invoked.</li><li><strong>Grounding displacement</strong> — the prescribed procedure overrides how the agent reads its actual inputs, so it follows the recipe instead of the evidence.</li><li><strong>Verification displacement</strong> — the procedure supplies its own sense of &quot;done&quot; and suppresses checks the agent would otherwise run.</li></ul>
-<p>Residual failures show the same imbalance from the other side: skills over-invest in procedural guidance, the stage least often at fault, and under-support grounding and verification, where most remaining failures start.</p></div></section>
-<section class="foundation-section"><div class="foundation-rail">How to apply</div><div class="foundation-prose"><ul><li><strong>Score two numbers, not one.</strong> For every candidate skill, measure tasks newly solved and previously-passing tasks now failing separately — never collapse them into a single success-rate delta before shipping.</li><li><strong>Audit failures for the three named modes.</strong> When a task regresses, check whether the skill changed behavior on a turn it wasn&#x27;t invoked on (osmosis), overrode input interpretation (grounding displacement), or suppressed an output check (verification displacement) before rewriting the procedure itself.</li><li><strong>Write grounding and verification steps as explicitly as the procedure.</strong> If a skill spells out steps but leaves &quot;check your inputs&quot; and &quot;check your output&quot; implicit, it&#x27;s the shape most likely to displace exactly those checks.</li><li><strong>Re-test previously-passing tasks whenever a skill changes.</strong> A skill update that only gets evaluated against its target tasks will never surface a regression on tasks outside that set.</li></ul></div></section>
-<section class="foundation-section"><div class="foundation-rail">Failure modes</div><div class="foundation-prose"><ul><li>Grading a skill by aggregate success-rate improvement, which lets regressions on previously-solved tasks hide behind gains on new ones.</li><li>Assuming a skill only affects behavior when the agent actually invokes it, missing osmosis effects from the skill merely being present in context.</li><li>Treating every regression as a procedure-writing problem and iterating on the steps, when the study finds grounding and verification gaps cause most of the remaining failures.</li><li>Shipping a skill update without re-running the agent&#x27;s previously-passing task set, so a new regression ships silently.</li></ul></div></section>
-<section class="foundation-section"><div class="foundation-rail">Related</div><div class="foundation-prose"><p>See <a href="/topic/tool-use">tool use</a> for the broader set of failure modes in connecting agents to real tools, and <a href="/topic/agent-reliability">agent reliability</a> for why fluent, confident-looking output doesn&#x27;t imply the agent&#x27;s checks are still running.</p></div></section>
-<section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 1 source<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-regression-tax-2026-skills"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2607.22520v1" target="_blank" rel="noopener">The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-29">added Jul 29, 2026</time> · <a href="/story/89a606f362d88b4e">in the feed</a></span><p>Nearly 6,000 runs across two office-automation benchmarks and three harness stacks, with and without a procedural skill. Splits outcomes into regressions (solved without the skill, failed with it) and residual failures. The best skills win mainly by regressing less. Names three regression causes: description osmosis, grounding displacement, verification displacement. Reports direction and mechanism, not per-mechanism percentages.</p></li></ol></section></div>
+<section class="foundation-section foundation-new"><div class="foundation-rail">What's new in the evidence</div><div class="foundation-prose"><ol class="foundation-new-list"><li><time datetime="2026-12-04">Dec 4, 2026</time><a href="#ev-uber-2026-skill-evals-ablation">Uber Evals 1M Agent Skill Invocations a Month</a></li><li><time datetime="2026-07-29">Jul 29, 2026</time><a href="#ev-regression-tax-2026-skills">The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents</a></li></ol></div></section>
+<section class="foundation-section"><div class="foundation-rail">Short answer</div><div class="foundation-prose"><p>평균 성공률 향상은 스킬이 양날의 검이라는 사실을 가린다. 결과를 퇴보(이전에는 통과했지만 이제 실패하는 태스크)와 잔여 실패(어느 쪽이든 통과한 적 없는 태스크)로 나눠 보면, 최고의 스킬은 대부분 더 많이 해결해서가 아니라 덜 퇴보해서 이긴다. 퇴보는 세 가지 구체적인 메커니즘으로 모이며, 절차 안내, 그라운딩, 검증이라는 같은 세 영역이 아직 해결되지 않은 문제의 대부분도 설명한다.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">Builder model</div><div class="foundation-prose"><p>스킬은 호출될 때만 실행되는 서브루틴이 아니라 에이전트의 전체 컨텍스트에 가하는 변경으로 봐야 한다. 컨텍스트에 놓인 스킬은 한 번도 호출하지 않는 태스크의 동작까지 바꿀 수 있고, 에이전트가 자신의 입력을 읽는 방식을 덮어쓰며, 에이전트가 원래 수행했을 검사를 조용히 꺼 버릴 수 있다. "태스크가 통과했는가"만 측정하면 이런 현상은 드러나지 않는다. 통과/실패 횟수만으로는 원래 망가져 있던 태스크와 방금 우리 변경이 망가뜨린 태스크를 구분할 수 없기 때문이다.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">Mechanism</div><div class="foundation-prose"><p>유용한 방법은 모든 결과 변화를 <strong>퇴보</strong>(스킬 없이는 해결, 스킬이 있으면 실패)와 <strong>잔여 실패</strong>(어느 쪽이든 실패)로 나누는 것이다. 이렇게 하면 "스킬이 도움이 되지 않았다"와 "스킬이 잘 되던 것을 망가뜨렸다"를 구분할 수 있다. Regression Tax 연구는 약 6,000회 실행에 걸쳐 이를 수행했고, 대부분의 퇴보 뒤에 있는 세 가지 메커니즘을 찾아냈다.</p>
+<ul><li><strong>스킬 설명 삼투(osmosis)</strong> — 스킬이 컨텍스트에 존재하는 것만으로, 호출되지 않는 턴에서도 동작이 바뀐다.</li><li><strong>그라운딩 대체(grounding displacement)</strong> — 규정된 절차가 에이전트가 실제 입력을 읽는 방식을 덮어써서, 증거 대신 레시피를 따르게 된다.</li><li><strong>검증 대체(verification displacement)</strong> — 절차가 자체적인 "완료" 기준을 제공해, 에이전트가 원래 수행했을 검사를 억제한다.</li></ul>
+<p><strong>어블레이션은 컨텍스트를 차지할 가치가 있는 스킬을 찾아낸다.</strong> Uber는 많이 쓰이는 각 스킬을 적용했을 때와 적용하지 않았을 때로 실제 프롬프트를 재생하고, 블라인드 심사자가 더 나은 답을 고르게 한다. 결과는 동일한 실행 두 번에서 나온 노이즈 범위와 비교해 해석한다. 가장 큰 성과는 사내 문서나 웨어하우스 쿼리 실행 수단처럼 에이전트가 스스로 찾을 수 없는 것을 제공하는 스킬에서 나왔다. Uber는 단어를 제거하는 테스트도 한다. 모델이 발전할수록 단어가 많을수록 성능이 떨어질 수 있기 때문이다.</p>
+<p>잔여 실패도 반대편에서 같은 불균형을 보여 준다. 스킬은 원인이 되는 경우가 가장 적은 단계인 절차 안내에 과하게 투자하고, 남은 실패 대부분이 시작되는 그라운딩과 검증은 충분히 지원하지 않는다.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">How to apply</div><div class="foundation-prose"><ul><li><strong>숫자를 하나가 아니라 둘로 채점한다.</strong> 후보 스킬마다 새로 해결한 태스크와 이전에 통과했지만 이제 실패하는 태스크를 따로 측정하고, 배포 전에 하나의 성공률 변화량으로 합치지 않는다.</li><li><strong>실패를 세 가지 유형으로 점검한다.</strong> 태스크가 퇴보하면 절차 자체를 고치기 전에, 스킬이 호출되지 않은 턴의 동작을 바꿨는지(삼투), 입력 해석을 덮어썼는지(그라운딩 대체), 출력 검사를 억제했는지(검증 대체)를 먼저 확인한다.</li><li><strong>그라운딩과 검증 단계도 절차만큼 명시적으로 쓴다.</strong> 스킬이 단계는 상세히 적으면서 "입력을 확인하라"와 "출력을 확인하라"는 암묵으로 남겨 두면, 바로 그 검사들을 대체하기 가장 쉬운 형태가 된다.</li><li><strong>스킬을 유지하기 전에 어블레이션한다.</strong> 스킬이 있을 때와 없을 때로 실제 프롬프트를 재생하고 블라인드로 판정하며, 먼저 동일한 실행 두 번이 얼마나 다른지 측정한다. 그 범위 안의 개선은 노이즈다.</li><li><strong>단어도 어블레이션한다.</strong> 모델을 업그레이드할 때마다 스킬 일부를 제거해 다시 테스트한다.</li><li><strong>스킬 평가는 깨끗한 원격 환경에서 실행한다.</strong> Uber의 평가에서는 작성자의 파일 경로, 캐시된 문서, OS 도구에 의존하는 스킬이 걸러졌다.</li><li><strong>스킬이 바뀔 때마다 이전에 통과한 태스크를 다시 테스트한다.</strong> 대상 태스크만으로 평가한 스킬 업데이트는 그 범위 밖 태스크의 퇴보를 드러내지 못한다.</li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Failure modes</div><div class="foundation-prose"><ul><li>집계 성공률 향상으로 스킬을 평가해, 이미 해결한 태스크의 퇴보가 새 태스크의 성과 뒤에 숨는다.</li><li>스킬이 에이전트가 실제로 호출할 때만 동작에 영향을 준다고 가정해, 스킬이 컨텍스트에 있는 것만으로 생기는 삼투 효과를 놓친다.</li><li>연구에서는 그라운딩과 검증 공백이 남은 실패 대부분의 원인으로 드러났는데도, 모든 퇴보를 절차 작성 문제로 보고 단계만 반복해서 고친다.</li><li>한때 도움이 됐다는 이유로 스킬을 유지한다. 더 새로운 모델은 스킬 없이 더 잘할 수도 있다.</li><li>에이전트가 이전에 통과한 태스크 집합을 다시 실행하지 않고 스킬 업데이트를 배포해, 새로운 퇴보가 조용히 배포된다.</li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Related</div><div class="foundation-prose"><p>에이전트를 실제 도구에 연결할 때 생기는 더 넓은 실패 유형은 <a href="/topic/tool-use">도구 사용</a>, 유창하고 자신 있어 보이는 출력이 에이전트의 검사가 여전히 실행되고 있다는 뜻은 아닌 이유는 <a href="/topic/agent-reliability">에이전트 신뢰성</a> 참고.</p></div></section>
+<section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 2 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-uber-2026-skill-evals-ablation"><span class="foundation-evidence-kind">Field report</span><a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills" target="_blank" rel="noopener">Uber Evals 1M Agent Skill Invocations a Month</a><span class="foundation-evidence-tier">production field-report-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-04">added Dec 4, 2026</time> · <a href="/story/ec0ca61f13f2fc36">in the feed</a></span><p>Uber&#x27;s marketplace holds over 5,000 skills with more than 1 million invocations in a month. Skills are tested by ablation: real prompts replayed with and without the skill, a blind judge picking the better answer, read against a per-skill noise band from identical runs. For a warehouse-query skill, sessions without it made 13% more tool calls, had six times the tool errors, took 31% longer, and lost 87% of comparisons. Uber also tests removing words. Company-reported.</p></li><li id="ev-regression-tax-2026-skills"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2607.22520v1" target="_blank" rel="noopener">The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-29">added Jul 29, 2026</time> · <a href="/story/89a606f362d88b4e">in the feed</a></span><p>Nearly 6,000 runs across two office-automation benchmarks and three harness stacks, with and without a procedural skill. Splits outcomes into regressions (solved without the skill, failed with it) and residual failures. The best skills win mainly by regressing less. Names three regression causes: description osmosis, grounding displacement, verification displacement. Reports direction and mechanism, not per-mechanism percentages.</p></li></ol></section></div>
     </section>
 
     <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
+      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
     </footer>
   </main>
   <script>
@@ -332,12 +336,6 @@
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        var btn = document.getElementById('themeToggle');
-        if (btn) {
-          btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-          btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-          btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-        }
       }
       var btn = document.getElementById('themeToggle');
       if (btn) {
@@ -363,7 +361,7 @@
           }
           var done = function () {
             var label = share.textContent;
-            share.textContent = '✓ Link copied';
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
             share.classList.add('copied');
             setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
           };
@@ -375,7 +373,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

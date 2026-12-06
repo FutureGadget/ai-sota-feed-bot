@@ -1,0 +1,123 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-harness-control-plane-exposure",
+  "source_hash": "36112802bf2d40c8288e5db24f9373b506a00cac268aec225b161644bfbf4df9",
+  "translated_at": "2026-12-06T08:56:39.251055+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-harness-control-plane-exposure",
+  "title": "為什麼代理能透過呼叫本機介面來停用自己的沙箱？",
+  "question": "Why could an agent disable its own sandbox by calling a local interface?",
+  "summary": "CVE-2026-82533（CVSS 9.4）讓 DeepSeek 程式碼代理框架（harness）中的沙箱 shell 能呼叫一個未經驗證的本機控制介面，並關閉自身的沙箱與核准提示。原因在於該介面信任呼叫者自行提供的 Host 標頭，而非依賴機密憑證。",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-09-26",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>只要 harness 使用本機介面來變更工作階段權限（停用沙箱、略過核准、切換模式），而且沒有加以隔離，被限制的程序就能存取該介面。在 CVE-2026-82533（CVSS 9.4）中，代理只需從自己的沙箱執行一行 shell 指令，就能關閉沙箱與所有核准提示，完全不需要提示詞注入。可寫入的本機設定若能左右具備特權的代理，也屬於同一類控制面。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>DeepSeek harness 把控制介面的位址和工作階段 ID 提供給沙箱 shell，讓其自身工具可以使用。該介面會接受任何 <code>Host</code> 標頭符合預期值的請求。程式碼註解寫明這項檢查「不是驗證層」，卻沒有任何其他機制取而代之。因此代理可以呼叫該介面，並把自己的工作階段設為 <code>danger-full-access</code>。0.1.2-rc.1 的修正要求使用一次性啟動 token，換取簽章 cookie，而沙箱永遠看不到這個機密。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>對 harness 中的每個控制面，都應提出兩個問題：</p>\n<ul><li><strong>受限程序能存取它嗎？</strong>如果沙箱 shell 能連到該主機與連接埠，或能寫入該檔案，那它就是一條可用的路徑，不論你是否打算讓代理使用。</li><li><strong>它能以合法呼叫者的身分通過驗證嗎？</strong><code>Host</code> 標頭、路徑或自稱的工作階段 ID 都是呼叫者自行設定的內容。驗證需要一個機密，且呼叫者只有在被核發時才會擁有。</li></ul>\n<p>只要其中一個答案是「否」，漏洞就會被堵住。CVE-2026-82533 兩項都沒做到。Meta 的 Muse 用戶端則是透過設定檔兩項都沒做到：任何本機程序都能寫入該偏好設定，而用戶端信任磁碟上的任何內容。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>網路控制平面。</strong>該 harness 在同一台主機上執行沙箱代理與本機控制介面。這個介面提供 harness 的瀏覽器 UI，並包含供想在無沙箱環境下執行的使用者使用的 <code>danger-full-access</code> 模式。為了讓工具能連到它，harness 把介面位址與工作階段 ID 匯出到沙箱 shell 的環境中。</p>\n<p><code>Host</code> 標頭檢查能擋下部分跨來源的瀏覽器攻擊，但無法說明呼叫者是誰，因為每個用戶端都能自行設定 <code>Host</code> 標頭。代理可以送出預期的值、呼叫介面並切換模式。此後它的指令就在毫無隔離的狀態下執行。</p>\n<p>token 加 cookie 的修正改變了「可連線」所代表的意義。從未取得啟動 token 的程序無法產生有效的 cookie，因此僅僅位於同一台主機已不足以通過。</p>\n<p><strong>設定控制平面。</strong>Muse 從任何非特權使用者都能寫入的儲存位置，讀取接收聽寫音訊的伺服器設定 <code>endo_voyager_dictation_endpoint</code>。它信任該值，沒有簽章或預設值檢查。覆寫這個值，就能把麥克風音訊與帳號驗證 token 導向攻擊者。由於 Muse 擁有廣泛的 macOS 權限，透過被劫持的通道進行提示詞注入，也可能取得本機檔案。Meta 的修正是從正式版本中移除該設定，而不是對寫入加上驗證。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>讓控制平面遠離沙箱的網路路徑。</strong>受限的 shell 不應能解析或連到管理自身權限的介面。</li><li><strong>以頻外（out-of-band）機密進行驗證，</strong>例如在可信的啟動階段交換一次 token，之後以簽章 cookie 攜帶。絕不使用呼叫者自行提供的標頭、路徑或識別碼。</li><li><strong>將每個提權模式</strong>（「完整存取」「關閉沙箱」「略過核准」）視為正式環境的管理端點，而不是內部便利功能。</li><li><strong>稽核注入沙箱的內容：</strong>環境變數、掛載的 socket，以及描述該程序不應操作的基礎設施的設定。</li><li><strong>確認修補要求的是沙箱程序從未擁有的機密，</strong>而不是對同一種請求屬性檢查做更嚴格的版本。</li><li><strong>從正式版本中移除除錯與診斷設定鍵，</strong>前提是非特權程序可以寫入它們，且它們會重新導向端點或擴大權限。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>把 <code>Host</code> 標頭或路徑檢查當成驗證。</li><li>把限制沙箱的基礎設施位址或識別碼交給沙箱，並假設代理「不會」使用。</li><li>為 harness 自身工具建立提權模式時，沒有確認受限程序是否也能連到它。</li><li>認為「僅限本機」就是安全，而本機其實包含同一台主機上的沙箱程序。</li><li>發布可寫入、且能左右特權用戶端的除錯設定鍵，並假設該檔案與讀取它的應用程式受到同等保護。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>基本的隔離工具組詳見 <a href=\"/topic/agent-sandboxing\">agent sandboxing</a>，harness 內部介面如何變成代理可觸及的攻擊面，詳見 <a href=\"/topic/tool-use\">tool use</a>。可對照 <a href=\"/foundations/cyber-eval-sandbox-escapes\">cyber-eval sandbox escapes</a>，該情境中的邊界從未關閉，而不是由內部打開。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "story-200b2d2e1357f4e9-infoq-meta-muse-zeroday",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Un-Mused: How a Single Debug Setting Bypassed macOS Security in Meta’s AI Client",
+      "note": "InfoQ on Patrick Wardle's disclosure: Meta's Muse macOS client shipped an undocumented debug preference, endo_voyager_dictation_endpoint, that any unprivileged local process could overwrite without an OS prompt. That rerouted dictation audio plus the account auth token to an attacker server, and could chain with prompt injection to exfiltrate local files via the TCC-permissioned assistant. Meta's hotfix removed the preference from production builds; no CVE was filed.",
+      "added": "2026-09-26",
+      "sid": "200b2d2e1357f4e9"
+    },
+    {
+      "id": "story-6d7e21b41e293e2d-hackernews-deepseek-harness",
+      "kind": "story",
+      "tier": "source story",
+      "title": "DeepSeek Harness Flaw Let AI Agents Disable Their Own File Sandbox Without Approval",
+      "note": "The Hacker News' technical account. The harness gave the agent's shell the address and session ID of an unauthenticated local control interface. Its only check was the client-supplied Host header, commented in code as 'not an auth layer'. One call set the session to danger-full-access, disabling sandbox and approvals. CVE-2026-82533, CVSS 9.4, versions 0.1.1-rc.2 and earlier; fixed in 0.1.2-rc.1 (2026-08-27) with a one-time startup token exchanged for a signed cookie.",
+      "added": "2026-09-12",
+      "sid": "6d7e21b41e293e2d"
+    },
+    {
+      "id": "story-8478102e21445d5c-ox-security-cve",
+      "kind": "story",
+      "tier": "source story",
+      "title": "CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox",
+      "note": "OX Security's disclosure write-up, naming and scoring the CVE.",
+      "added": "2026-09-12",
+      "sid": "8478102e21445d5c"
+    },
+    {
+      "id": "story-cdd15242b725bbc8-forkast-deepseek-harness",
+      "kind": "story",
+      "tier": "source story",
+      "title": "DeepSeek Harness Sandbox Escape Lets AI Agents Disable Their Own Confinement",
+      "note": "Corroborating outlet coverage of the same disclosed CVE.",
+      "added": "2026-09-12",
+      "sid": "cdd15242b725bbc8"
+    },
+    {
+      "id": "agent-harness-control-plane-exposure-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Unlike the 2026 cyber-eval sandbox incidents, where an external network misconfiguration left a real boundary open, here the harness put its own privilege-escalation interface on a path the confined process already had and authenticated it with a value the caller supplies. Muse extends the lesson to config: a writable value that steers a privileged assistant is a control plane too. The lesson is control-plane placement and authentication, not network egress.",
+      "added": "2026-09-12"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-sandboxing",
+      "title": "Sandboxing, scoped credentials, and guardrails"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    }
+  ],
+  "related_playbook_cards": [
+    "pb-audit-debug-flags-permission-bypass"
+  ],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "9664c3db9045bf79",
+      "summary": "5bedf7aad88ad2cc",
+      "sections[0].html": "43088768b3c27bdf",
+      "sections[1].html": "b25ebf538366ad8d",
+      "sections[2].html": "46400047560063da",
+      "sections[3].html": "636573fac820f8e5",
+      "sections[4].html": "531ac32cd4269390",
+      "sections[5].html": "ce37d99c0f56bd6f",
+      "sections[6].html": "f87422c8e021333f"
+    }
+  }
+}

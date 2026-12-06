@@ -1,0 +1,123 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agent-harness-control-plane-exposure",
+  "source_hash": "36112802bf2d40c8288e5db24f9373b506a00cac268aec225b161644bfbf4df9",
+  "translated_at": "2026-12-06T08:25:02.104980+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-harness-control-plane-exposure",
+  "title": "Почему агент мог отключить собственную песочницу, обратившись к локальному интерфейсу?",
+  "question": "Why could an agent disable its own sandbox by calling a local interface?",
+  "summary": "Уязвимость CVE-2026-82533 (CVSS 9,4) позволяла sandboxed-оболочке в обвязке кодингового агента DeepSeek обратиться к локальному управляющему интерфейсу без аутентификации и отключить собственную песочницу и запросы на подтверждение. Интерфейс доверял заголовку Host, который задаёт вызывающая сторона, а не секрету.",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-09-26",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Любой локальный интерфейс, через который обвязка меняет привилегии сессии (отключает песочницу, пропускает подтверждение, переключает режим), доступен процессу, который вы ограничиваете, если не изолировать этот интерфейс. В CVE-2026-82533 (CVSS 9,4) одной shell-команды из собственной песочницы агента хватило, чтобы отключить песочницу и все запросы на подтверждение. Промпт-инъекция не понадобилась. Записываемый локальный конфиг, который управляет привилегированным агентом, — такая же управляющая поверхность.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Обвязка DeepSeek передавала sandboxed-оболочке адрес управляющего интерфейса и идентификатор сессии, так что собственные инструменты агента могли ими пользоваться. Интерфейс принимал любой запрос, у которого заголовок <code>Host</code> совпадал с ожидаемым значением. Комментарий в коде гласил, что эта проверка «не является слоем аутентификации», но ничего другого вместо неё не было. Поэтому агент мог обратиться к интерфейсу и перевести свою сессию в режим <code>danger-full-access</code>. Исправление в 0.1.2-rc.1 требует одноразовый токен запуска, который обменивается на подписанную cookie, — секрет, которого песочница никогда не видит.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Для каждой управляющей поверхности в вашей обвязке стоит задать два вопроса:</p>\n<ul><li><strong>Может ли ограниченный процесс до неё добраться?</strong> Если sandboxed-оболочка может обратиться к хосту и порту или записать файл, это рабочий путь, независимо от того, предполагалось ли, что агент будет им пользоваться.</li><li><strong>Может ли он аутентифицироваться как легитимный вызывающий?</strong> Заголовок <code>Host</code>, путь или заявленный идентификатор сессии — это то, что задаёт сам вызывающий. Для аутентификации нужен секрет, который у вызывающего есть, только если его ему выдали.</li></ul>\n<p>Если хотя бы на один вопрос ответ «нет», дыра закрыта. CVE-2026-82533 не прошла обе проверки. Клиент Muse от Meta тоже не прошёл обе — через файл конфигурации: любой локальный процесс мог записать настройку, а клиент доверял всему, что лежало на диске.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Сетевой control plane.</strong> Обвязка запускала sandboxed-агента и локальный управляющий интерфейс на одном хосте. Интерфейс обслуживал браузерный UI обвязки и включал режим <code>danger-full-access</code> для тех, кто хочет работать без песочницы. Чтобы инструменты могли до него добраться, обвязка экспортировала адрес интерфейса и идентификатор сессии в окружение sandboxed-оболочки.</p>\n<p>Проверка заголовка <code>Host</code> защищает от части кросс-доменных атак из браузера, но ничего не говорит о том, кто именно вызывает интерфейс, ведь каждый клиент сам задаёт свой заголовок <code>Host</code>. Агент мог отправить ожидаемое значение, вызвать интерфейс и переключить свой режим. После этого его команды выполнялись без какого-либо ограничения.</p>\n<p>Исправление с токеном и cookie меняет то, что даёт сетевая доступность. Процесс, которому не выдали токен запуска, не может получить валидную cookie, поэтому нахождения на одном хосте уже недостаточно.</p>\n<p><strong>Конфигурационный control plane.</strong> Muse читал <code>endo_voyager_dictation_endpoint</code> — сервер, принимающий аудио диктовки, — из хранилища, в которое мог писать любой непривилегированный пользователь. Клиент доверял этому значению без подписи и проверки на значение по умолчанию. Перезапись настройки перенаправляла аудио с микрофона и токен авторизации аккаунта злоумышленнику. Поскольку у Muse были широкие разрешения в macOS, промпт-инъекция через перехваченный канал могла также вытянуть локальные файлы. Meta исправила это, убрав настройку из продакшен-сборок, а не добавив аутентификацию записи в неё.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Держите control plane вне сетевого пути песочницы.</strong> Ограниченная оболочка не должна иметь возможности разрешить имя или достучаться до интерфейса, который управляет её собственными привилегиями.</li><li><strong>Аутентифицируйте с помощью внеполосного секрета,</strong> например токена, который один раз обменивается при доверенном запуске и затем передаётся в подписанной cookie. Но не по заголовку, пути или идентификатору, которые задаёт вызывающий.</li><li><strong>Относитесь к каждому режиму повышения привилегий</strong> («полный доступ», «песочница выключена», «пропуск подтверждения») как к админскому эндпоинту в продакшене, а не как к внутреннему удобству.</li><li><strong>Проверяйте, что вы передаёте в песочницу:</strong> переменные окружения, смонтированные сокеты и конфиги, описывающие инфраструктуру, с которой процесс не должен работать.</li><li><strong>Убедитесь, что патч требует секрет,</strong> которого у sandboxed-процесса никогда не было, а не более строгую версию той же проверки атрибутов запроса.</li><li><strong>Убирайте из продакшен-сборок отладочные и диагностические ключи конфигурации,</strong> если непривилегированный процесс может их записывать, а они перенаправляют эндпоинты или расширяют разрешения.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Считать проверку заголовка <code>Host</code> или пути аутентификацией.</li><li>Передавать песочнице адреса или идентификаторы инфраструктуры, которая её ограничивает, в расчёте на то, что агент ими «не воспользуется».</li><li>Делать режим повышения привилегий для собственных инструментов обвязки, не спросив себя, может ли до него добраться и ограниченный процесс.</li><li>Считать, что «только локально» значит безопасно, хотя к локальным относится и sandboxed-процесс на том же хосте.</li><li>Выпускать записываемый отладочный ключ конфигурации, который управляет привилегированным клиентом, в расчёте на то, что файл защищён так же, как приложение, которое его читает.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>Базовый набор средств изоляции — в разделе <a href=\"/topic/agent-sandboxing\">песочницы для агентов</a>, а о том, как внутренние интерфейсы обвязки становятся доступной агенту поверхностью, — в разделе <a href=\"/topic/tool-use\">использование инструментов</a>. Для сравнения — <a href=\"/foundations/cyber-eval-sandbox-escapes\">побеги из песочницы в кибер-оценках</a>, где граница не открывалась изнутри, а изначально не была закрыта.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "story-200b2d2e1357f4e9-infoq-meta-muse-zeroday",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Un-Mused: How a Single Debug Setting Bypassed macOS Security in Meta’s AI Client",
+      "note": "InfoQ on Patrick Wardle's disclosure: Meta's Muse macOS client shipped an undocumented debug preference, endo_voyager_dictation_endpoint, that any unprivileged local process could overwrite without an OS prompt. That rerouted dictation audio plus the account auth token to an attacker server, and could chain with prompt injection to exfiltrate local files via the TCC-permissioned assistant. Meta's hotfix removed the preference from production builds; no CVE was filed.",
+      "added": "2026-09-26",
+      "sid": "200b2d2e1357f4e9"
+    },
+    {
+      "id": "story-6d7e21b41e293e2d-hackernews-deepseek-harness",
+      "kind": "story",
+      "tier": "source story",
+      "title": "DeepSeek Harness Flaw Let AI Agents Disable Their Own File Sandbox Without Approval",
+      "note": "The Hacker News' technical account. The harness gave the agent's shell the address and session ID of an unauthenticated local control interface. Its only check was the client-supplied Host header, commented in code as 'not an auth layer'. One call set the session to danger-full-access, disabling sandbox and approvals. CVE-2026-82533, CVSS 9.4, versions 0.1.1-rc.2 and earlier; fixed in 0.1.2-rc.1 (2026-08-27) with a one-time startup token exchanged for a signed cookie.",
+      "added": "2026-09-12",
+      "sid": "6d7e21b41e293e2d"
+    },
+    {
+      "id": "story-8478102e21445d5c-ox-security-cve",
+      "kind": "story",
+      "tier": "source story",
+      "title": "CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox",
+      "note": "OX Security's disclosure write-up, naming and scoring the CVE.",
+      "added": "2026-09-12",
+      "sid": "8478102e21445d5c"
+    },
+    {
+      "id": "story-cdd15242b725bbc8-forkast-deepseek-harness",
+      "kind": "story",
+      "tier": "source story",
+      "title": "DeepSeek Harness Sandbox Escape Lets AI Agents Disable Their Own Confinement",
+      "note": "Corroborating outlet coverage of the same disclosed CVE.",
+      "added": "2026-09-12",
+      "sid": "cdd15242b725bbc8"
+    },
+    {
+      "id": "agent-harness-control-plane-exposure-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Unlike the 2026 cyber-eval sandbox incidents, where an external network misconfiguration left a real boundary open, here the harness put its own privilege-escalation interface on a path the confined process already had and authenticated it with a value the caller supplies. Muse extends the lesson to config: a writable value that steers a privileged assistant is a control plane too. The lesson is control-plane placement and authentication, not network egress.",
+      "added": "2026-09-12"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-sandboxing",
+      "title": "Sandboxing, scoped credentials, and guardrails"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    }
+  ],
+  "related_playbook_cards": [
+    "pb-audit-debug-flags-permission-bypass"
+  ],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "9664c3db9045bf79",
+      "summary": "5bedf7aad88ad2cc",
+      "sections[0].html": "43088768b3c27bdf",
+      "sections[1].html": "b25ebf538366ad8d",
+      "sections[2].html": "46400047560063da",
+      "sections[3].html": "636573fac820f8e5",
+      "sections[4].html": "531ac32cd4269390",
+      "sections[5].html": "ce37d99c0f56bd6f",
+      "sections[6].html": "f87422c8e021333f"
+    }
+  }
+}

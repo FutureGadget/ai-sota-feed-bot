@@ -1,0 +1,129 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agent-instruction-file-growth",
+  "source_hash": "d2fb177e993fd7a63c807f40b6975b82968b6a3d1a581a008c24cd5dd2467d08",
+  "translated_at": "2026-12-06T08:25:23.528346+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-instruction-file-growth",
+  "title": "Почему CLAUDE.md (или AGENTS.md) только растёт и никогда не сокращается?",
+  "question": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
+  "summary": "Файлы инструкций для агентов растут, потому что добавить правило дёшево, а доказать безопасность удаления после потери обоснования — комбинаторная задача. Оставшиеся правила устаревают: агенты следуют неактуальным указаниям, тратят лишние вызовы инструментов и никогда не исправляют файл.",
+  "status": "active",
+  "cluster": "memory",
+  "cluster_label": "Memory and context",
+  "updated": "2026-12-04",
+  "latest_evidence_added": "2026-12-04",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если в вашем CLAUDE.md, AGENTS.md или системном промпте только прибавляются правила, более усердная чистка не поможет. Когда никто не помнит, зачем добавили правило, доказательство безопасности его удаления превращается в комбинаторную проверку, которую никто не запускает. Выжившие правила устаревают, а агенты всё равно им следуют, и успешное выполнение задач скрывает цену этого. Записывайте причину рядом с каждым правилом и проверяйте, что файл по-прежнему соответствует коду.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Добавить инструкцию стоит одной строки. Безопасно удалить её — значит доказать, что это не вернёт сбой, ради предотвращения которого она появилась. Когда причина забыта, такое доказательство требует рассуждать о взаимодействии инструкции со всеми остальными в файле, а эта цена растёт экспоненциально с размером файла. Никто её не платит, поэтому файл только растёт. Единственное вмешательство, которое, как показано, обращает этот процесс вспять, — писать обоснование комментарием рядом с каждым правилом. Оставшиеся правила к тому же гниют: агенты действуют по устаревшему пути или команде и никогда не исправляют файл.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Файл инструкций стоит рассматривать как журнал только для добавления со скрытым долгом, а не как документ, который время от времени приводят в порядок. Каждое правило, добавленное без своего *почему*, — это будущее решение об удалении, которое дорожает по мере роста файла. Полные перезаписи («генеральная уборка») сбрасывают размер, но не асимметрию, поэтому рост возобновляется со следующим коммитом. Решение должно менять стоимость удаления, а не текущий размер.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Добавление дёшево, проверенное удаление — экспоненциально.</strong> Добавление инструкции <code>|D|+1</code> — это O(1). Удаление старой инструкции с утраченной целью означает проверку, зависит ли от неё какое-либо подмножество остальных инструкций, а это O(2^|D|) в худшем случае. Рациональным выбором по умолчанию становится «оставить как есть».</p>\n<p><strong>Реальные репозитории показывают эту закономерность.</strong> Исследование catastrophic-remembering отследило 247 694 жизненных циклов инструкций и обнаружило, что файлы вырастают на +226% за время существования, добавляя в среднем +4,9 инструкции на коммит. Чем старше инструкция, тем меньше вероятность, что её кто-то удалит.</p>\n<p><strong>Узкое место — отсутствие обоснования, а не количество.</strong> Комментарий о том, от чего защищает инструкция, превращает вопрос «зачем это здесь» из задачи реконструкции через тестирование в факт, который можно прочитать и перепроверить. В контролируемом эксперименте статьи комментарии с обоснованием сократили избыток инструкций относительно заведомо оптимального набора с +211,3% до +1,4% и улучшили следование инструкциям в реальных задачах до 23,1%. Комментарии влияют на то, правильно ли агент следует инструкциям, а не только на размер файла.</p>\n<p><strong>Сохранённые правила устаревают, и агенты им подчиняются.</strong> В исследовании 732 траекторий агенты следовали устаревшей инструкции всякий раз, когда она была релевантна задаче, иногда даже при том, что верный путь был виден в другом месте. Обычно они справлялись с возникшим сбоем, поэтому задача всё равно проходила, но ни один не исправил файл. Устаревшая команда запуска тестов добавляла около трети лишних вызовов инструментов при каждом запуске.</p>\n<p><strong>Теперь файл пишут и агенты.</strong> В 52 репозиториях с наибольшим числом звёзд, где есть файл инструкций, доля заявленных коммитов в него, написанных ИИ, выросла с 6% в конце 2025 года до 22% год спустя. Агент ничем не проверяет, что правило сохранено, поэтому каждое добавленное правило — это непроверяемый текст, если его не подкрепляет проверка.</p>\n<p><strong>Это обобщается за пределы CLAUDE.md.</strong> Любая накапливающая поверхность инструкций, которую агент или команда считает авторитетной, — системные промпты, ранбуки, чек-листы ревью — имеет ту же асимметрию.</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>«Безопасно удалять» значит проверить влияние инструкции A при каждой комбинации остальных присутствующих инструкций, поскольку инструкция B может иметь значение только *потому что* существует A. У множества размера <code>n</code> есть <code>2^n</code> подмножеств, поэтому проверка растёт экспоненциально:</p>\n<ul><li>10 инструкций: 1024 комбинации.</li><li>30 инструкций: более миллиарда.</li></ul>\n<p>Ни человек, ни агент не могут выполнить такую проверку без заявленной причины для каждой инструкции. Комментарий с обоснованием заменяет экспоненциальный перебор скрытых взаимодействий линейным чтением заявленных зависимостей: для каждого правила — остаётся ли верной причина, по которой оно было добавлено?</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Пишите причину рядом с каждым новым правилом</strong> в CLAUDE.md, AGENTS.md или системном промпте: какой сбой оно предотвращает или какое ограничение обеспечивает. Измеренным решением были не краткость и не лучшая организация, а комментарии с обоснованием.</li><li><strong>Сначала удаляйте правила, чья заявленная причина устарела.</strong> Документированное обоснование превращает комбинаторное гадание в одну проверку факта.</li><li><strong>Отслеживайте число чистых добавлений инструкций на коммит</strong> в любом файле, который агенты читают как инструкции. Устойчивый рост без удалений — признак этого явления.</li><li><strong>Считайте старые недокументированные правила самым рискованным долгом.</strong> Вероятность удаления падает с возрастом, поэтому чем дольше живёт необъяснённое правило, тем меньше шансов, что его когда-нибудь пересмотрят.</li><li><strong>Проверяйте файлы инструкций относительно кода в CI.</strong> Убеждайтесь, что каждый путь и команда, названные в файле, по-прежнему существуют или выполняются: устаревшее правило обходится дорого в каждой последующей сессии.</li><li><strong>Проверяйте правки файла, написанные агентами, как код,</strong> и отклоняйте новое правило, пришедшее без обоснования.</li><li><strong>Превращайте механически проверяемые правила в проверки,</strong> которые выполняются во время работы агента; в виде прозы оставляйте только правила, требующие суждения.</li><li><strong>Удаляйте устаревшее правило, которое нельзя сразу исправить.</strong> Удаление предотвратило большинство операций с устаревшими путями; все предотвратило только исправление.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Удаление старого недокументированного правила наугад, из-за чего возникает регрессия, которую оно молча предотвращало, и команда боится удалять что-либо снова.</li><li>Попытки сделать инструкции короче вместо того, чтобы документировать причины.</li><li>Оценка файла инструкций по успешности выполнения задач, которая скрывает лишние вызовы инструментов из-за устаревшего правила.</li><li>Ожидание, что агент исправит устаревшее правило, о которое споткнулся: ни один не исправил.</li><li>Ссылки на сокращение раздувания на 99,3% или прирост на 23,1% как на воспроизведённые результаты, а не на цифры одного препринта.</li><li>Путаница с раздуванием контекста сессии: здесь речь о постоянном файле, растущем от коммита к коммиту, а не о диалоге, растущем шаг за шагом.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>О том, как агенты сохраняют и теряют информацию, читайте в разделе <a href=\"/topic/agent-memory\">память агента</a>, а о сжатии контекста без потери важного — в разделе <a href=\"/topic/context-compaction\">сжатие контекста</a>. Материал <code>agent-context-lifecycle</code> посвящён смежной проблеме: стоимость контекста одной сессии растёт квадратично.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "sharma-2026-instruction-file-adoption",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "The Exponential Rise of Agent Instruction Files",
+      "note": "GitHub code-search counts, forks and archived repositories excluded: AGENTS.md files grew from about 20,000 in August 2025 to 1.4 million on 2026-11-27 (719,000 at a repository root); CLAUDE.md reached 1.1 million. 52 of the 100 most-starred repositories carry an instruction file. Excluding one outlier project, declared AI-written commits to those files rose from 6% in Q4 2025 to 22% in October-November 2026, a lower bound. Researcher's blog post, not peer reviewed.",
+      "added": "2026-12-04",
+      "url": "https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html",
+      "sid": "513a74769bddb766"
+    },
+    {
+      "id": "stale-instruction-files-2026-documentation-debt",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents",
+      "note": "Three real stale AGENTS.md/CLAUDE.md instructions (a test command, a code location, an add-a-component procedure), each left stale, corrected, or removed, over 22 maintenance tasks and 732 trajectories from two models. Agents followed stale guidance when it was task-relevant, sometimes despite correct information elsewhere. The stale test command cost Claude Sonnet 5.5 about two extra tool calls per run, a third more; other cases showed no detectable difference. No agent repaired the file. Correcting removed all obsolete-path operations; removing prevented most.",
+      "added": "2026-11-11",
+      "url": "http://arxiv.org/abs/2611.09802",
+      "sid": "569b9613f4d348fe"
+    },
+    {
+      "id": "chakrabarti-2026-catastrophic-remembering-theory",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding",
+      "note": "Names 'catastrophic remembering', the inverse of catastrophic forgetting, and traces it to a cost asymmetry. Appending an instruction to a prompt of |D| instructions is O(1). Once the rationale is lost, proving a deletion causes no regression costs O(2^|D|) in the worst case, because the instruction can interact with any subset of the others. Single-author preprint (submitted 2026-08-11), not yet independently replicated.",
+      "added": "2026-08-15",
+      "url": "http://arxiv.org/abs/2608.11095"
+    },
+    {
+      "id": "chakrabarti-2026-catastrophic-remembering-benchmark",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding",
+      "note": "Tracks 247,694 instruction lifetimes in 1,867 repositories: instruction files grow +226% over their lifetime, +4.9 net instructions per commit, and deletion hazard falls with age (log-hazard -0.032/commit). In synthetic 'verifiable worlds' built by inverting IFEval, rationale comments cut excess instructions from +211.3% to +1.4% (a 99.3% reduction) and improved WildIFEval instruction-following by up to 23.1%. Single-author preprint; numbers not yet independently replicated.",
+      "added": "2026-08-15",
+      "url": "http://arxiv.org/abs/2608.11095",
+      "sid": "ffff9fe41413e4ac"
+    },
+    {
+      "id": "agent-instruction-file-growth-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "Single-paper caveat and relation to session context growth",
+      "note": "Editorial synthesis: the cost-asymmetry mechanism and the direction of the fix are worth acting on before replication; treat the exact percentages as one paper's figures. This differs from agent-context-lifecycle, which covers a live session's context cost growing turn by turn. Here a persistent instruction file grows across commit history because deletions become unverifiable once a rule's reason is lost.",
+      "added": "2026-08-15"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-memory",
+      "title": "Agents forget across steps and sessions"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "f26c9f78f01885ba",
+      "summary": "8c6aad21bc002fdd",
+      "sections[0].html": "cd25d9f2101c8342",
+      "sections[1].html": "b93d88dfd2ee5cdc",
+      "sections[2].html": "2b820b452d0c83e5",
+      "sections[3].html": "4618818d1891f3e4",
+      "sections[4].html": "94efc2b55f0c2e8d",
+      "sections[5].html": "e77e4dc9d2db68be",
+      "sections[6].html": "650c95fa1d2565bb",
+      "sections[7].html": "ef231cf9e68bafe7"
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/rag-retrieval-scaling",
+  "source_hash": "735cca4efd5eb2384f443ca776d543117073e6ac7704181544e3054a82c49c80",
+  "translated_at": "2026-12-06T09:03:04.552322+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "rag-retrieval-scaling",
+  "title": "為何 RAG 的準確度會隨知識庫成長而下降？該如何解決？",
+  "question": "Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?",
+  "summary": "單純的 top-k 向量檢索把每個 chunk 視為獨立的最近鄰命中結果，因此知識庫愈大，需要結合多個 chunk 才能回答的問題就愈難一次答對。解法在於結構面（圖結構、代理式重新檢索、預先計算的任務視圖），而不是調大 k。",
+  "status": "active",
+  "cluster": "retrieval",
+  "cluster_label": "Retrieval and grounding",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-08-05",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>RAG 示範在幾百份文件上看起來很可靠，但隨著知識庫成長，表現卻逐月變差，原因在於檢索從來就不是能隨規模擴展的部分。如果正式環境中的失誤集中在需要把兩項以上事實串起來的問題，這就不是提示詞或模型大小的問題。扁平的 top-k 相似度搜尋已經碰到結構上的天花板，解法應該放在生成之前。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>單純的 RAG 每次查詢只做一次獨立的 top-k 相似度查找。語料庫變大後，跨文件問題所需的每一項事實都剛好落在這個視窗內的機率會下降。三種結構性解法分別從不同面向處理這個問題：</p>\n<ul><li><strong>圖檢索（GraphRAG/KG-RAG）：</strong>預先計算實體與關係，讓查詢沿著連結走訪。</li><li><strong>代理式 RAG：</strong>規劃、檢索、檢查涵蓋範圍，必要時再次檢索。</li><li><strong>任務感知壓縮：</strong>預先計算多種保真度層級的任務專用摘要，並將每次查詢路由到其中一層。</li></ul>\n<p>這些做法都是把結構化的工作移到相似度搜尋之前。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>扁平的向量 RAG 回答的是「哪個單一 chunk 與這個問題最相似」，而不是「哪一組 chunk 合起來能回答問題」。只需一個 chunk 的問題，無論語料庫多大都能維持可靠。需要兩、三個 chunk 的問題，則要求它們全部落在同一個 top-k 視窗內，而隨著更多干擾 chunk 爭奪 k 個名額，這會變得更困難。</p>\n<p>這三種解法是針對這個問題的不同著力點：</p>\n<ul><li><strong>GraphRAG：</strong>把「對扁平 chunk 搜尋一次」變成「走訪預先計算的結構」。</li><li><strong>代理式 RAG：</strong>把「搜尋一次」變成「搜尋、檢查、再搜尋」。</li><li><strong>任務感知壓縮：</strong>把「查詢時搜尋原始語料庫」變成「搜尋更小、經過預先消化的任務專用索引」。</li></ul>\n<p>這些做法可以組合使用，不必只選其中一種。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>基準做法。</strong>標準 RAG（Lewis et al., 2020）會對查詢做嵌入，檢索 k 個最近的段落，並以這些段落作為生成的條件。生成器只能看到相似度搜尋找出的內容，無法要求更多。</p>\n<p><strong>GraphRAG</strong>（Edge et al., 2024）針對橫跨整個語料庫的問題，例如「這些文件的主要主題是什麼」，這類問題沒有任何單一 chunk 是答案。它會離線建立實體與關係圖，將其分群為社群，並為每個社群預先計算摘要。查詢時會結合相關的社群摘要，而不是寄望單一向量命中就包含所有內容。</p>\n<p><strong>代理式 RAG</strong>把檢索變成迴圈：規劃需要什麼、檢索、檢查上下文是否涵蓋問題，若未涵蓋就再次檢索（可能會重新改寫查詢）。如果某一輪漏掉三項必要事實中的一項，還有第二次機會，而不是在上下文不完整的情況下悄悄地生成答案。</p>\n<p><strong>任務感知壓縮</strong>（AWS 的「Beyond RAG」模式）會把知識庫預先壓縮成多種保真度層級的任務專用表示，加以快取，並將每次查詢路由到上下文足以應付其任務型態的層級。它以索引建置成本與資料過時風險，換取較低的單次查詢成本，以及不依賴 top-k 運氣的上限。</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>假設一個問題需要 <code>m</code> 項事實，各自位於不同的 chunk，語料庫有 <code>n</code> 個 chunk，檢索預算為 <code>k</code>。當 <code>n</code> 相對於 <code>k</code> 變大時，每個必要 chunk 落入 top-k 視窗的機率都會下降。如果這些機率大致上互相獨立，那麼 *所有* <code>m</code> 個 chunk 同時命中的機率，大致上就是它們的乘積。</p>\n<ul><li>單一事實的問題會隨語料庫成長而緩慢退化。</li><li>三到四項事實的問題退化得快得多，因為漏掉任何一項都會讓答案出錯。</li></ul>\n<p>因此，RAG 並不會隨語料庫規模均勻地下降。多跳、跨文件的問題最先失敗，而這正是各項結構性解法所針對的目標。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>先分析失敗的特徵。</strong>單一事實問題的失誤，指向 chunking 或嵌入品質的問題；多事實問題的失誤，則是結構上的涵蓋問題。</li><li><strong>不要只是調高 <code>k</code>。</strong>這只會增加干擾項，卻無法提高正確組合同時命中的機率。</li><li><strong>整個語料庫或跨文件的失誤：</strong>先嘗試 GraphRAG 式的預先計算結構。</li><li><strong>「第二次改寫查詢就能找到」的失誤：</strong>使用代理式的檢索與檢查迴圈，並為每次查詢額外增加的延遲與成本預留預算。</li><li><strong>痛點是大規模下的成本或延遲：</strong>使用任務感知的預先壓縮，但只有在任務型態夠穩定、可預先計算時才划算。</li><li><strong>只針對狹窄且重複的查詢分布進行微調</strong>，也就是建立索引的成本高於把知識寫入權重的情況。無論哪種做法，都要保留多跳涵蓋範圍的評估；微調無法修補結構性的檢索缺口。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>調高 <code>k</code> 卻不重整結構：</strong>競爭的 chunk 變多，涵蓋範圍沒有改善，相關 chunk 還會被擠出生成器的有效注意力範圍。</li><li><strong>圖建好後從未更新：</strong>實體與關係已變動，卻會悄悄地讓走訪走向錯誤方向。</li><li><strong>代理式迴圈沒有停止條件或涵蓋範圍評估：</strong>檢索輪數無上限，並帶來容易被忽略的成本與延遲負擔。</li><li><strong>快取壓縮層級卻沒有失效機制：</strong>過時的摘要會被高信心地提供，比快取未命中後退回即時檢索更糟。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>檢索基準做法（向量索引與圖索引）請見 <a href=\"/topic/vector-kb\">/topic/vector-kb</a>，而答案的可信度取決於所檢索內容的原因，請見 <a href=\"/topic/grounding\">/topic/grounding</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "lewis-2020-rag",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "note": "Introduces the RAG mechanism this space builds on: a dense retriever fetches the top-k passages by vector similarity, and the generator conditions on them. Retrieval and generation are separate stages, so the generator can only use what similarity search surfaced.",
+      "added": "2026-08-05",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "id": "edge-2024-graphrag",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "note": "Shows flat top-k retrieval fails on questions that connect facts across many documents, such as query-focused summarization over a whole corpus. Builds an entity/relationship graph and community summaries offline so a query traverses structure instead of depending on one chunk's vector coming back as the top hit.",
+      "added": "2026-08-05",
+      "url": "https://arxiv.org/abs/2404.16130"
+    },
+    {
+      "id": "story-355c8cf2c3a4e36a-agentic-rag-survey",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Towards Trustworthy and Cost-Efficient Data Integration: From Naïve RAG to Agentic RAG",
+      "note": "Survey tracing naive RAG to GraphRAG/KG-RAG to Agentic RAG from a data-integration angle. In Agentic RAG a multi-agent loop plans, retrieves, refines, and re-reasons instead of taking one retrieval pass as final, in response to accuracy and cost problems in enterprise deployments.",
+      "added": "2026-08-05",
+      "sid": "355c8cf2c3a4e36a"
+    },
+    {
+      "id": "story-46be0149e39dc713-aws-takc",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Beyond RAG: Task-aware knowledge compression for enterprise AI on AWS",
+      "note": "Vendor post reporting that flat RAG hits a ceiling on analytical tasks spanning hundreds of documents. Describes pre-compressing a knowledge base into task-specific representations at multiple fidelity tiers and routing each query to the tier with enough context, moving structuring work from query time to index time. No independent benchmark.",
+      "added": "2026-08-05",
+      "sid": "46be0149e39dc713"
+    },
+    {
+      "id": "rag-scaling-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "One fix does not cover every degradation mode",
+      "note": "Editorial synthesis: graph structure, an agentic retrieve-and-check loop, and task-aware pre-compression are not interchangeable. They target different symptoms (missing cross-document links, under-coverage on complex questions, per-query cost), and a system can need more than one. No source here claims one fix supersedes the others.",
+      "added": "2026-08-05"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "vector-kb",
+      "title": "External knowledge base: vector and graph retrieval"
+    },
+    {
+      "slug": "grounding",
+      "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "99c807d2e9d413eb",
+      "summary": "a78c3c08ab69ff78",
+      "sections[0].html": "2271a8bd7377a03c",
+      "sections[1].html": "00f5be37d12f4ab1",
+      "sections[2].html": "c9754ce822866af0",
+      "sections[3].html": "8a9ada2d70ed018b",
+      "sections[4].html": "4623f66719768e4a",
+      "sections[5].html": "3bce802b06d96ad3",
+      "sections[6].html": "6175dea3e4c911e4",
+      "sections[7].html": "8dd44de1fd049aff"
+    }
+  }
+}

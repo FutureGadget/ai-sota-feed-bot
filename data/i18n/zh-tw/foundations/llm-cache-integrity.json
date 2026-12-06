@@ -1,0 +1,119 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/llm-cache-integrity",
+  "source_hash": "3f2a95a470cf47ab30037357391e0aca7b5e1ace640370dcea123c5e4d300360",
+  "translated_at": "2026-12-06T09:00:43.866860+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "llm-cache-integrity",
+  "title": "為什麼 LLM 快取會無聲失效？",
+  "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
+  "summary": "提示詞快取與 KV 快取無論是否真正運作，都會回報成功。設定錯誤的提示詞快取會在不知不覺中增加成本；處理不當的 KV 快取曾外洩其他租戶的資料。應以實際量測的命中率與 canary 來驗證快取行為，而不是依賴狀態碼。",
+  "status": "active",
+  "cluster": "operations",
+  "cluster_label": "Cost, latency, and operations",
+  "updated": "2026-11-27",
+  "latest_evidence_added": "2026-11-27",
+  "audience": "strong-software-engineer",
+  "math_depth": "none",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>快取接線錯誤時，仍然會回傳 200 OK。在一項針對 120 個提示詞快取 pull request 的研究中，多數整合錯誤都是<strong>無聲失效</strong>：應用程式運作正常，帳單卻持續增加。在另一端，某個推論引擎的快取錯誤在沒有任何錯誤訊息的情況下，把其他客戶的資料回傳給了使用者。快取行為應該是需要量測的對象，而不是想當然的假設。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>LLM 快取會對重複的提示詞前綴重用已儲存的運算結果。服務供應商快取的是前綴；推論引擎則依每個請求快取注意力狀態（即 KV 快取）。這兩層都能省下運算，也都可能在不報錯的情況下出錯。成本面的錯誤會浪費金錢，隔離面的錯誤則會外洩資料。兩種情況的解法都是對快取行為做明確檢查。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>需要區分兩個層級與兩種失效類型。</p>\n<ul><li><strong>提示詞快取（供應商 API）：</strong>由開發者標記或安排固定的前綴。失效的後果是省不到成本。</li><li><strong>KV 快取（推論引擎）：</strong>伺服器為每個請求保存注意力狀態。失效的後果是內容錯誤或外洩。</li></ul>\n<p>第一層由開發者的程式碼負責。第二層則由代管服務供應商或部署與服務堆疊負責，自行代管時除外。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>提示詞快取只有在快取前綴逐位元組完全相同，且符合各供應商特定規則（例如最小長度與明確標記）時才會命中。提示詞開頭附近的時間戳記、工具清單順序變動或缺少標記，都會導致比對失敗。請求仍會成功，只是按全額計費。各供應商的用量欄位也不同，因此讀取時可能誤算快取讀取量。</p>\n<p>代理流量使命中率成為最主要的成本因素。在 vLLM 重播 Claude Code 工作階段的測試中，中位數為 142K token 的單次回合裡，超過 96% 是伺服器已經見過的前綴，命中率每提高一個百分點約可帶來 10% 的吞吐量。一旦未命中，整個前綴都得重新計算，因此命中率小幅下降，就會表現為難以解釋的大幅容量損失。</p>\n<p>KV 快取錯誤屬於狀態交接錯誤。Cloudflare 的事件起因於提示詞超過了 prefill 資源池的容量。引擎以佔位符取代，並向 decode 節點送出「傳輸完成」，而 decode 節點信任了這則訊息。結果它對仍保存著先前請求資料的快取頁面進行了注意力運算。成功訊息取代了經過驗證的內容。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>針對快取命中率設定警示。</strong>記錄每次呼叫中已快取與未快取的輸入 token，並在部署後比率下降時發出警示。對於代理流量，命中率下降一個百分點就應警示。</li><li><strong>保持前綴穩定。</strong>將系統提示詞與工具定義以固定順序放在最前面，時間戳記與各使用者專屬資料則放在最後。</li><li><strong>測試各供應商的規則。</strong>在相信節省成本的估算之前，先確認最小長度、標記，以及用量的回報方式。</li><li><strong>在共用推論環境中執行 canary。</strong>以長提示詞送出獨特標記，再確認它不會出現在其他租戶或工作階段的輸出中。</li><li><strong>自行代管時，讓資源池大小與上下文長度相符</strong>，並讓超長請求以錯誤失敗。</li><li><strong>KV 資源池的大小要以工作階段保留為考量</strong>，而不只是容量：它必須在工作階段的下一個回合到來時，仍保有該階段的前綴。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>誤以為「已啟用」就等於「正常運作」。</strong>沒有命中率指標，壞掉的快取是看不見的。</li><li><strong>信任 prefill 與 decode 之間的傳輸完成訊號</strong>，卻不檢查 token 數量。</li><li><strong>只測試短提示詞。</strong>Cloudflare 的錯誤只在超過 681,280 個 token 時才會出現。</li><li><strong>把某個供應商的快取設定照搬到另一個供應商。</strong></li><li><strong>過早逐出閒置的代理工作階段。</strong>在 vLLM 的測試中，1.8 TB 的 DRAM 資源池保存的 KV 不到一小時，因此暫停更久的工作階段必須付出完整 prefill 的成本。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>成本控制請參閱 <code>/topic/agent-cost</code>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "vllm-2026-agentic-kv-cache-nvme",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe",
+      "note": "vLLM team, 42 runs of Kimi-K3 on AgentX traces replaying real Claude Code sessions. The median turn is 142K input tokens, over 96% of them an already-seen prefix. Raising KV cache hit rate by one point (95% to 96%) gave about 10% more throughput. A 1.8 TB DRAM pool held only 23-47 minutes of KV; a same-size NVMe pool matched its throughput within 1% at 48-96 sessions.",
+      "added": "2026-11-27",
+      "url": "https://vllm.ai/blog/2026-11-23-skip-the-dram-tier",
+      "sid": "fa08bb9c21c2e185"
+    },
+    {
+      "id": "arxiv-2610-34817-cachelint",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Silent and Costly: Characterizing and Detecting Prompt-Caching Mis-Integration in LLM Agents",
+      "note": "Empirical study of 120 prompt-caching pull requests from 10 open-source agent systems (ICSE 2027). Mis-integrations are request-side misconfiguration or read-side usage miscount, and most fail silently with no runtime error. The CacheLint static checker reaches 0.71 precision and 0.78 recall on the 120 labeled cases, and found 32 mis-integrations across 571 projects at 0.86 precision. It led to 18 upstream fixes, one in Anthropic's official SDK.",
+      "added": "2026-10-30",
+      "url": "https://arxiv.org/abs/2610.34817",
+      "sid": "acf14c1d41e7a5ef"
+    },
+    {
+      "id": "cloudflare-2026-kv-cache-exposure",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang",
+      "note": "Cloudflare postmortem. From Aug 27 to Sep 9, 2026, 155 GLM-5.3 responses to prompts over 681,280 tokens contained other customers' data. The model's 1,048,576-token context exceeded the 681,280-token prefill KV pool. In disaggregated prefill/decode mode, SGLang replaced the oversized prompt with a placeholder instead of aborting, so decode attended over stale cache pages. Fixed by sizing the pool to about 2.04M tokens and rejecting early.",
+      "added": "2026-10-30",
+      "url": "https://blog.cloudflare.com/kv-cache-exposure-remediation",
+      "sid": "89893d5f73c77515"
+    },
+    {
+      "id": "llm-cache-integrity-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Both incidents share one shape: a cache layer whose success signal does not prove correct behavior. The cost bug returns a normal response at full price; the isolation bug returns a normal response with the wrong content. Neither trips an alert unless you measure the cache's effect directly.",
+      "added": "2026-10-30"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "cost-controls",
+      "title": "Cost controls: budgets, metering, and per-task attribution"
+    },
+    {
+      "slug": "scalability",
+      "title": "Agent infrastructure buckles under concurrency, not just load"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "e3184f4bb089d032",
+      "summary": "cea484ab99d4cd12",
+      "sections[0].html": "cd087c60c95bd2aa",
+      "sections[1].html": "b193755605c424f2",
+      "sections[2].html": "e77c8dca37a946e0",
+      "sections[3].html": "dea101fad3995d96",
+      "sections[4].html": "27850a2d5a268182",
+      "sections[5].html": "cf90db78400d4cfb",
+      "sections[6].html": "3fdf8c1911bd7698"
+    }
+  }
+}

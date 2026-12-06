@@ -1,0 +1,119 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/llm-cache-integrity",
+  "source_hash": "3f2a95a470cf47ab30037357391e0aca7b5e1ace640370dcea123c5e4d300360",
+  "translated_at": "2026-12-06T08:28:58.894927+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "llm-cache-integrity",
+  "title": "Почему кеши LLM отказывают молча?",
+  "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
+  "summary": "Кеши промптов и KV-кеши сообщают об успехе независимо от того, работают они или нет. Неправильно настроенное кеширование промптов незаметно тратит деньги, а некорректная работа с KV-кешем однажды привела к утечке данных других арендаторов. Поведение кеша нужно проверять по измеренным попаданиям и canary-запросам, а не по кодам статуса.",
+  "status": "active",
+  "cluster": "operations",
+  "cluster_label": "Cost, latency, and operations",
+  "updated": "2026-11-27",
+  "latest_evidence_added": "2026-11-27",
+  "audience": "strong-software-engineer",
+  "math_depth": "none",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Неправильно подключённый кеш всё равно возвращает 200 OK. В исследовании 120 pull request'ов с кешированием промптов большинство ошибок интеграции <strong>проходили молча</strong>: приложение работало, а счёт рос. На другом конце спектра ошибка в кеше одного движка инференса возвращала данные других клиентов без всякой ошибки. Поведение кеша нужно измерять, а не предполагать.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Кеширование в LLM повторно использует сохранённые вычисления для повторяющегося префикса промпта. Провайдеры кешируют сам префикс, а движки инференса — состояние внимания (KV-кеш) для каждого запроса. Оба слоя пропускают часть работы, и оба могут ошибаться, не выдавая сбоя. Ошибки на стороне стоимости приводят к лишним расходам, ошибки изоляции — к утечке данных. В обоих случаях решение одно: явная проверка поведения кеша.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Нужно различать два слоя и два типа сбоев.</p>\n<ul><li><strong>Кеш промптов (API провайдера):</strong> вы размечаете или упорядочиваете стабильный префикс. Сбой означает потерянную экономию.</li><li><strong>KV-кеш (движок инференса):</strong> сервер хранит состояние внимания для каждого запроса. Сбой означает неверное или утёкшее содержимое.</li></ul>\n<p>Первый слой находится в зоне ответственности вашего кода. Второй — в зоне ответственности хостинг-провайдера или стека сервинга, если только вы не размещаете модель сами.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>Кеширование промптов срабатывает, только если кешируемый префикс совпадает побайтово и соответствует правилам провайдера, например по минимальной длине и явным маркерам. Временная метка, изменённый порядок списка инструментов или отсутствующий маркер в начале промпта нарушают совпадение. Запрос при этом выполняется успешно, но по полной цене. Кроме того, поля с данными об использовании у разных провайдеров различаются, поэтому чтения из кеша при разборе могут быть посчитаны неверно.</p>\n<p>При агентной нагрузке доля попаданий становится главным фактором стоимости. В воспроизведении сессий Claude Code в vLLM более 96% типичного хода в 142 тыс. токенов составлял префикс, который сервер уже видел, и каждый пункт доли попаданий давал около 10% пропускной способности. Промах заставляет пересчитывать весь префикс, поэтому небольшое падение доли попаданий оборачивается большой необъяснимой потерей мощности.</p>\n<p>Ошибки KV-кеша — это ошибки передачи состояния. Инцидент в Cloudflare возник, когда промпт превысил размер пула prefill. Движок подставил заглушку и отправил узлу decode сообщение «передача завершена», а узел decode ему поверил. Он обращался к страницам кеша, в которых всё ещё лежали данные предыдущих запросов. Сообщение об успехе заменило проверенное содержимое.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Настройте оповещения по доле попаданий в кеш.</strong> Логируйте для каждого вызова кешированные и некешированные входные токены и оповещайте, если после деплоя их соотношение падает. При агентной нагрузке оповещайте о падении на один пункт.</li><li><strong>Держите префикс стабильным.</strong> Ставьте системный промпт и определения инструментов в начало в фиксированном порядке, а временные метки и пользовательские данные — в конец.</li><li><strong>Проверяйте правила каждого провайдера.</strong> Прежде чем доверять оценке экономии, проверьте минимальную длину, маркеры и способ учёта использования.</li><li><strong>Запускайте canary на общем инференсе.</strong> Отправьте уникальный маркер с длинным промптом и убедитесь, что он нигде не появляется в выводе других арендаторов или сессий.</li><li><strong>Согласуйте размер пула с длиной контекста</strong>, если размещаете модель сами, и добейтесь, чтобы запросы чрезмерной длины завершались ошибкой.</li><li><strong>Рассчитывайте пул KV с учётом удержания сессий</strong>, а не только ёмкости: он должен всё ещё хранить префикс сессии, когда придёт её следующий ход.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>Считать, что «включено» значит «работает».</strong> Без метрик доли попаданий сломанный кеш незаметен.</li><li><strong>Доверять сигналу о завершении передачи</strong> между prefill и decode без проверки числа токенов.</li><li><strong>Тестировать только короткие промпты.</strong> Ошибка в Cloudflare проявлялась только выше 681 280 токенов.</li><li><strong>Копировать настройку кеша одного провайдера для другого.</strong></li><li><strong>Слишком рано вытеснять простаивающие сессии агентов.</strong> Пул DRAM объёмом 1,8 ТБ удерживал в запусках vLLM менее часа KV, поэтому сессии с более длинной паузой платят за полный prefill.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>Об управлении расходами см. <code>/topic/agent-cost</code>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "vllm-2026-agentic-kv-cache-nvme",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe",
+      "note": "vLLM team, 42 runs of Kimi-K3 on AgentX traces replaying real Claude Code sessions. The median turn is 142K input tokens, over 96% of them an already-seen prefix. Raising KV cache hit rate by one point (95% to 96%) gave about 10% more throughput. A 1.8 TB DRAM pool held only 23-47 minutes of KV; a same-size NVMe pool matched its throughput within 1% at 48-96 sessions.",
+      "added": "2026-11-27",
+      "url": "https://vllm.ai/blog/2026-11-23-skip-the-dram-tier",
+      "sid": "fa08bb9c21c2e185"
+    },
+    {
+      "id": "arxiv-2610-34817-cachelint",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Silent and Costly: Characterizing and Detecting Prompt-Caching Mis-Integration in LLM Agents",
+      "note": "Empirical study of 120 prompt-caching pull requests from 10 open-source agent systems (ICSE 2027). Mis-integrations are request-side misconfiguration or read-side usage miscount, and most fail silently with no runtime error. The CacheLint static checker reaches 0.71 precision and 0.78 recall on the 120 labeled cases, and found 32 mis-integrations across 571 projects at 0.86 precision. It led to 18 upstream fixes, one in Anthropic's official SDK.",
+      "added": "2026-10-30",
+      "url": "https://arxiv.org/abs/2610.34817",
+      "sid": "acf14c1d41e7a5ef"
+    },
+    {
+      "id": "cloudflare-2026-kv-cache-exposure",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang",
+      "note": "Cloudflare postmortem. From Aug 27 to Sep 9, 2026, 155 GLM-5.3 responses to prompts over 681,280 tokens contained other customers' data. The model's 1,048,576-token context exceeded the 681,280-token prefill KV pool. In disaggregated prefill/decode mode, SGLang replaced the oversized prompt with a placeholder instead of aborting, so decode attended over stale cache pages. Fixed by sizing the pool to about 2.04M tokens and rejecting early.",
+      "added": "2026-10-30",
+      "url": "https://blog.cloudflare.com/kv-cache-exposure-remediation",
+      "sid": "89893d5f73c77515"
+    },
+    {
+      "id": "llm-cache-integrity-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Both incidents share one shape: a cache layer whose success signal does not prove correct behavior. The cost bug returns a normal response at full price; the isolation bug returns a normal response with the wrong content. Neither trips an alert unless you measure the cache's effect directly.",
+      "added": "2026-10-30"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "cost-controls",
+      "title": "Cost controls: budgets, metering, and per-task attribution"
+    },
+    {
+      "slug": "scalability",
+      "title": "Agent infrastructure buckles under concurrency, not just load"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "e3184f4bb089d032",
+      "summary": "cea484ab99d4cd12",
+      "sections[0].html": "cd087c60c95bd2aa",
+      "sections[1].html": "b193755605c424f2",
+      "sections[2].html": "e77c8dca37a946e0",
+      "sections[3].html": "dea101fad3995d96",
+      "sections[4].html": "27850a2d5a268182",
+      "sections[5].html": "cf90db78400d4cfb",
+      "sections[6].html": "3fdf8c1911bd7698"
+    }
+  }
+}

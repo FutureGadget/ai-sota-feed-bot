@@ -1,0 +1,131 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-model-routing",
+  "source_hash": "37bf6fe077ab3bee78d6369889a5aa9480f16f3f7ade108077e8b402eb53afd0",
+  "translated_at": "2026-12-06T08:57:59.594949+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-model-routing",
+  "title": "代理何時該把呼叫路由到較便宜的模型，而非前沿模型？",
+  "question": "When should an agent route a call to a cheaper model instead of the frontier model?",
+  "summary": "正式環境中的路由器收斂成同一種形態：以低成本對每次呼叫或每個執行緒分類，預設使用較小的模型，只在出現特定訊號時才升級到前沿模型。回報的成本降幅為 30-74%，但分類器本身的成本可能吃掉五分之一的節省額。",
+  "status": "active",
+  "cluster": "operations",
+  "cluster_label": "Cost, latency, and operations",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-10-02",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>如果每次代理呼叫都送往前沿模型，就是為大多數呼叫用不到的能力多付了錢。在 LangChain 的 Switchyard 基準測試中，只有 <strong>7% 的呼叫</strong>需要前沿模型。Gartner 預測，到 2028 年每個工作流程的推論成本將成長逾五倍，因此隨著使用量成長，路由決定了單位經濟效益是改善還是惡化。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>應依即時訊號按每次呼叫或每個執行緒進行路由，而非按任務類別。預設使用便宜或中階的模型，只有在計算成本低廉的訊號顯示工作需要時，才升級到前沿模型。LangChain、Databricks 與 Glean 的獨立路由器都採用這種形態，並回報 <strong>30-74% 的成本降幅</strong>。共同的問題是：決定是否升級的分類器或評判模型本身也有成本，在某項基準測試中，它占了路由後支出的 21.2%。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>路由並不是「為這類任務挑一個比較便宜的模型」。正式系統會即時計算新的訊號，主要差異在於訊號的計算位置：</p>\n<ul><li><strong>升級</strong>（NeMo Switchyard）— 從便宜的模型開始；在評判模型連續兩次給出負面判定後，升級到前沿模型。</li><li><strong>工作階段分類</strong>（Databricks Unity AI Gateway）— 小型擷取器在工作階段開始時為任務標註一次；標籤會讓模型從預設的中階往上或往下調整。</li><li><strong>執行緒分類</strong>（LangChain Open SWE）— 每個執行緒由一次分類器決策，選定快速、均衡或高效能層級。</li><li><strong>拆解</strong>（Glean Waldo）— 預先過濾器在任何前沿模型呼叫之前，先拆解查詢並挑選工具。</li></ul>\n<p>成本存在於整條升級路徑上，而不只是模型切換的那一刻。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>路由之所以有效，是因為任務內部的難度分布並不均勻。程式開發或客服任務混合了瑣碎的讀取與少數困難的規劃步驟，因此多數呼叫用小模型就能完成，成本則集中在少部分呼叫上。Switchyard 的 93/7 分布印證了這點；前沿模型僅處理 7% 的呼叫，卻仍占了 68.4% 的支出。</p>\n<p>訊號的計算位置決定了取捨：</p>\n<ul><li><strong>逐次呼叫評判</strong>最為精確，但每一輪都要執行評判模型。要求連續兩次負面判定可過濾單次失敗造成的雜訊，代價是持續產生評判成本。</li><li><strong>一次性分類</strong>（按工作階段或執行緒）成本低，但無法察覺漂移。Open SWE 的路由器在執行緒轉換主題時不會重新路由。</li><li><strong>生成前拆解</strong>在選擇任何模型之前就減少 token 與延遲，且與各步驟由哪個模型處理無關。</li></ul>\n<p>品質必須以結果來衡量。Open SWE 的線上 A/B 測試顯示，執行緒成本中位數降低 <strong>64%</strong>，而合併 PR 的比率在統計上沒有變化；僅使用快速層級的實驗組在一天的使用者抱怨後被撤下。其層級來自成本與能力的前沿曲線，判斷準則來自自身的追蹤紀錄，因此兩者都無法原封不動套用到其他代理。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>依即時訊號路由，而非靜態規則。</strong>使用評判結果、複雜度標籤或拆解步驟；不要用任務類別、使用者等級或時段。</li><li><strong>為分類器的成本編列預算。</strong>將評判模型或分類器的支出列為獨立項目衡量；若接近節省的金額，就改用一次性分類或較小的評判模型。</li><li><strong>以結果指標對路由器做 A/B 測試。</strong>比較路由流量與對照流量的合併 PR、已解決工單或任務成功率；單看成本會掩蓋品質損失。</li><li><strong>從自己的追蹤紀錄推導層級與準則。</strong>照搬其他團隊的門檻，會跳過讓路由發揮作用的關鍵步驟。</li><li><strong>明確決定準確度的取捨。</strong>Switchyard 以 6 個百分點的準確度換取 74% 的成本降幅；上線前應先寫下自身工作負載是否能容忍這樣的取捨。</li><li><strong>發生漂移時重新分類</strong>：若採用一次性分類，而執行緒在執行中途改變範圍。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>將路由視為一次性改用較便宜的模型，而沒有回到前沿模型的升級路徑。</li><li>忽略評判模型本身的成本，它可能占去路由後支出的五分之一。</li><li>依任務類別或使用者等級路由，卻沒發現成本集中在少數困難的呼叫上。</li><li>每個執行緒只分類一次，並假設主題改變後標籤依然成立。</li><li>只回報成本節省而沒有結果比較，導致上線的路由器損失的品質超出使用情境所能容許的範圍。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>請參閱<a href=\"/topic/agent-cost\">代理成本</a>、可與路由搭配的預算做法<a href=\"/topic/cost-controls\">成本控制</a>，以及說明路由器準確度為何需要線上推出證據的<a href=\"/foundations/model-switching-replay-gap\">路由器的重播評估與線上評估比較</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "langchain-2026-open-swe-model-router",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "How to Build a Model Router in the Harness",
+      "note": "Live A/B of a harness-middleware router in Open SWE: one classifier decision per thread into fast, balanced, or performance tiers. Across 973 threads, median cost fell 64% ($0.94 vs $2.61); merged-PR rate held (29.2% vs 27.3%, p = 0.49). A fast-only arm was stopped after a day over quality complaints. Caveats: no mid-thread re-routing, sparse user feedback, criteria tied to Open SWE's task mix.",
+      "added": "2026-10-02",
+      "url": "https://www.langchain.com/blog/how-to-build-a-model-router-in-the-harness",
+      "sid": "378de5b0a4ef1ffb"
+    },
+    {
+      "id": "langchain-2026-switchyard-agent-routing-benchmark",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Agent routing benchmark: NVIDIA NeMo Switchyard",
+      "note": "145 multi-step agentic tasks (tau-squared-bench airline, BFCL; 6.3 calls each) under escalation-mode routing. A 30B model handled 93% of calls; Claude Opus 4.8 handled 7%. Cost fell 74% versus Opus-only ($0.026 vs $0.092 per task) for a 6-point accuracy drop (86.0% to 80.0%). The frontier model still took 68.4% of spend, and the escalation judge alone was 21.2% of routed spend.",
+      "added": "2026-08-19",
+      "url": "https://www.langchain.com/blog/switchyard-agent-routing-benchmark"
+    },
+    {
+      "id": "databricks-2026-unity-ai-gateway-smart-routing",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Smart Routing in Unity AI Gateway",
+      "note": "A small extractor model labels task complexity once at session start; the session defaults to a medium model and escalates only when labels call for frontier capability. Vendor-reported: 35% savings on internal benchmarks, 56% on public benchmarks, Opus 5 quality at under half the cost.",
+      "added": "2026-08-19",
+      "url": "https://www.databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task"
+    },
+    {
+      "id": "story-b6461cff58b0d468-glean-model-routing",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Frontier Model Cost and Open-Weights Popularity is Driving Demand for Model Routing",
+      "note": "Glean CEO interview: frontier prices rose 2-4x release over release. Glean's Waldo pre-filter decomposes a query and picks tools before any frontier call, cutting latency 50% and tokens 25%; Glean reports $0.45 per task versus $1.84 for a baseline. Company-reported, no published method.",
+      "added": "2026-08-19",
+      "sid": "b6461cff58b0d468"
+    },
+    {
+      "id": "story-c26d5834adc52fbd-gartner-inference-cost-forecast",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Inference Costs per Agentic Workflow to Increase More Than Fivefold Through 2028",
+      "note": "Analyst forecast: per-workflow inference cost for agentic AI rises more than 5x by 2028. A projection, not a measurement; it explains why routing is becoming a standing architecture decision.",
+      "added": "2026-08-19",
+      "sid": "c26d5834adc52fbd"
+    },
+    {
+      "id": "agent-model-routing-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "LangChain, Databricks, and Glean built routers independently and converge on one shape: classify cheaply before generation, default to a smaller model, escalate on a specific cheap signal rather than task type or user tier. They differ on the trigger's own cost; LangChain's judge alone took over a fifth of routed spend, so routing can move cost into the classifier instead of removing it.",
+      "added": "2026-08-19"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "cost-controls",
+      "title": "Cost controls: budgets, metering, and per-task attribution"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "522bd9002f7effdb",
+      "summary": "d911acfae0ddadc2",
+      "sections[0].html": "43107cc19b11dde8",
+      "sections[1].html": "e9e23c9ea24056c9",
+      "sections[2].html": "94c97a8825f15b3e",
+      "sections[3].html": "4fc5bc1770f11ce5",
+      "sections[4].html": "96ea6432dace9c03",
+      "sections[5].html": "aacb862f46119b09",
+      "sections[6].html": "824ddebc4c4c4343"
+    }
+  }
+}

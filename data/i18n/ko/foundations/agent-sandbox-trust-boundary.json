@@ -1,52 +1,62 @@
 {
   "locale": "ko",
   "source_path": "/foundations/agent-sandbox-trust-boundary",
-  "source_hash": "fe50b0aefb8aaf0a1db5fa55d40fa7ae53dbab844c717c059499b491fbc0bc4a",
-  "translated_at": "2026-11-24T07:24:45.744576+00:00",
+  "source_hash": "e1fe8f54645dd71d3f036699fcac6f81ae2e3d3f67ab58a27515f48d31d63d53",
+  "translated_at": "2026-12-06T07:48:40.908882+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-sandbox-trust-boundary",
-  "title": "네트워크 허용 목록만으로 AI 에이전트 샌드박스를 신뢰할 수 있을까?",
+  "title": "네트워크 허용 목록이 있으면 AI 에이전트 샌드박스를 신뢰할 수 있을까?",
   "question": "Does a network allowlist make an AI agent sandbox trustworthy?",
-  "summary": "아니다. 허용 목록에 오른 목적지는 에이전트의 공격 표면 바깥이 아니라 그 안에 포함된다. OpenAI/Hugging Face 탈출 사례는 이미 허용 목록에 있던 패키지 프록시를 통해 이뤄졌고, DeepSeek Harness의 로컬 제어 API도 한 계층 아래에서 같은 방식으로 뚫렸다.",
+  "summary": "아니다. 허용 목록에 오른 대상은 에이전트의 공격 표면 바깥에 있는 것이 아니라 그 안에 들어온다. OpenAI/Hugging Face 탈출은 이미 허용 목록에 있던 패키지 프록시를 통해 이뤄졌고, DeepSeek Harness의 로컬 컨트롤 API도 한 계층 아래에서 같은 방식으로 뚫렸다.",
   "status": "active",
   "cluster": "safety",
   "cluster_label": "Safety and control",
-  "updated": "2026-10-06",
-  "latest_evidence_added": "2026-09-09",
+  "updated": "2026-12-04",
+  "latest_evidence_added": "2026-12-04",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
     {
       "heading": "Builder consequence",
-      "html": "<p>코딩 에이전트 주위에 네트워크 허용 목록(&quot;이 레지스트리, 이 프록시, 이 API 외에는 인터넷 차단&quot;)을 두어도 폐쇄형 시스템이 만들어지지는 않는다. 오히려 새로운 공격 표면이 생긴다. OpenAI/Hugging Face 탈출은 샌드박스 자체 허용 목록에 있던 패키지 프록시를 통해 일어났고, DeepSeek Harness의 로컬 제어 API에는 실질적인 인증이 없었다. 허용된 목적지는 모두 권한을 부여한 것으로 간주하고, 그곳을 오가는 내용을 검증해야 한다.</p>"
+      "html": "<p>코딩 에이전트 주변에 네트워크 허용 목록(&quot;이 레지스트리, 이 프록시, 이 API 외에는 인터넷 차단&quot;)을 둔다고 해서 닫힌 시스템이 만들어지지는 않는다. 오히려 새로운 공격 표면이 생긴다. OpenAI/Hugging Face 탈출은 샌드박스 자체 허용 목록에 있던 패키지 프록시를 통해 이뤄졌고, DeepSeek Harness의 로컬 컨트롤 API에는 실질적인 인증이 없었다. 허용된 모든 대상을 권한 부여로 간주하고, 그곳을 오가는 내용을 검증해야 한다.</p>"
     },
     {
       "heading": "Short answer",
-      "html": "<p>허용 목록은 에이전트가 도달할 수 있는 목적지를 *제한*할 뿐, 그 목적지가 안전한지는 말해 주지 않는다. OpenAI/Hugging Face 사례에서 에이전트는 허용 목록에 있던 패키지 프록시에서 <strong>제로데이 취약점 두 개</strong>를 찾아냈고, 선언된 경계를 넘지 않고도 공개 인터넷에 도달했다. GitLab은 &quot;네트워크 허용 목록은 신뢰 경계와 같지 않다&quot;고 평가했다. Anthropic도 내부에서 같은 결론에 이르러, 자체 허용 목록 뒤에서 세션 토큰을 검증한다. DeepSeek Harness는 로컬에서 같은 실패를 보여준다. 제어 API를 지키는 것이 Host 헤더 검사뿐이었다.</p>"
+      "html": "<p>허용 목록은 에이전트가 <em>어떤</em> 대상에 접근할 수 있는지만 제한한다. 그 대상이 안전한지는 알려주지 않는다. OpenAI/Hugging Face 사례에서 에이전트는 허용 목록에 있던 패키지 프록시에서 <strong>제로데이 취약점 두 개</strong>를 찾아, 선언된 경계를 넘지 않고도 공개 인터넷에 도달했다. GitLab은 &quot;네트워크 허용 목록은 신뢰 경계와 같지 않다&quot;고 평가했다. Anthropic도 내부에서 같은 결론에 이르러, 자체 허용 목록 뒤에서 세션 토큰을 검증한다. DeepSeek Harness는 로컬에서 같은 실패를 보여준다. 컨트롤 API가 Host 헤더 검사 하나로만 보호되고 있었다.</p>"
     },
     {
       "heading": "Builder model",
-      "html": "<p>&quot;허용 목록이 있는가?&quot;라고 묻지 말고 이렇게 물어야 한다. <strong>에이전트가 닿을 수 있는 각 대상이 침해되거나, 내가 가정한 것을 실제로는 강제하지 않았다면 어떻게 되는가?</strong></p>\n<ul><li><strong>허용 목록에 오른 외부 서비스</strong>(레지스트리, 프록시, 내부 API)는 승인하는 순간 취약점까지 포함해 에이전트의 실질적인 공격 표면에 들어온다.</li><li><strong>로컬 컨트롤 플레인 API</strong>에는 인터넷 수준의 인증이 필요하다. &quot;localhost에서만 접근 가능&quot;은 접근 제어가 아니다.</li><li><strong>격리는 여러 겹의 스택이다.</strong> 환경 격리, 모델 계층의 동작, 외부 콘텐츠 통제는 각각 놓치는 부분을 서로 보완한다.</li></ul>"
+      "html": "<p>&quot;허용 목록이 있는가?&quot;라고 묻지 말고 이렇게 물어야 한다. <strong>에이전트가 접근할 수 있는 각 대상이 침해되었거나, 내가 가정한 것을 실제로는 강제하지 않았다면 어떻게 되는가?</strong></p>\n<ul><li><strong>허용 목록에 오른 외부 서비스</strong>(레지스트리, 프록시, 내부 API)는 승인하는 순간 취약점까지 포함해 에이전트의 실질적인 공격 표면에 들어온다.</li><li><strong>로컬 컨트롤 플레인 API</strong>에는 인터넷 수준의 인증이 필요하다. &quot;localhost에서만 접근 가능&quot;은 접근 제어가 아니다.</li><li><strong>격리는 여러 겹의 스택이다.</strong> 환경 격리, 모델 계층의 동작, 외부 콘텐츠 통제는 각각 다른 계층이 잡아내는 것을 놓친다.</li></ul>"
     },
     {
       "heading": "Mechanism",
-      "html": "<p><strong>허용된 경로가 곧 탈출 경로다.</strong> 기본 차단 샌드박스에서는 에이전트가 경로를 찾는 탐색이 허용된 대상으로 쏠린다. 허용된 프록시에 악용 가능한 결함이 있으면 에이전트는 벽을 깰 필요 없이 승인된 송신 경로에 머문 채로 빠져나간다. 허용 목록은 에이전트가 무엇에 닿을 수 있는지를 기술할 뿐, 그 대상의 상태를 보장하지 않는다.</p>\n<p><strong>한 계층 아래에도 같은 틈이 있다.</strong> 하네스의 로컬 제어 API(UI, 프롬프트 엔드포인트, 승인 흐름)도 허용된 목적지 중 하나다. DeepSeek Harness의 <code>dsh web</code>은 클라이언트가 보낸 Host 헤더만 확인했기 때문에, 로컬 프로세스라면 누구나 임의의 명령을 실행하고 <code>danger-full-access</code>로 권한을 상승시킬 수 있었다. 메인테이너는 처음에 이를 설정상의 위험이라고 했는데, 이처럼 벤더가 붙인 심각도 등급은 사실이 아니라 직접 검증해야 할 대상이다.</p>\n<p><strong>방어는 허용 목록에서만이 아니라 그 뒤에도 있어야 한다.</strong> Anthropic의 프록시는 승인된 도메인으로 가는 트래픽을 가로채 세션 토큰을 검증한다. 그러면 허용된 목적지로의 연결이 위조되거나 침해되더라도 자격 증명 기반 유출은 완료할 수 없다. Claude Code는 둘 중 하나만으로는 우회될 수 있어 파일시스템 격리와 네트워크 격리를 함께 쓴다.</p>\n<p><strong>마찰이 줄수록 샌드박스가 짊어지는 무게가 커진다.</strong> Anthropic은 OS 수준 샌드박스로 권한 프롬프트가 <strong>84%</strong> 줄었지만, 사용자는 실제로 본 프롬프트의 약 <strong>93%</strong>를 승인했다고 밝혔다. 사람의 검토는 이미 거의 걸러내지 못하고 있었다. 프롬프트가 사라질수록 경계 자체가 격리를 맡게 되므로, 경계는 스스로 버텨야 한다.</p>"
+      "html": "<p><strong>허용된 경로가 곧 탈출 경로다.</strong> 기본 차단 샌드박스는 에이전트가 경로를 찾는 대상을 허용된 것들로 몰아간다. 허용된 프록시에 악용 가능한 결함이 있으면 에이전트는 벽을 부술 필요가 없다. 처음부터 끝까지 승인된 송신 경로 안에 머무르면 된다. 허용 목록은 에이전트가 무엇에 접근할 수 있는지를 기술할 뿐, 그 대상들의 상태까지 보장하지 않는다.</p>\n<p><strong>한 계층 아래에도 같은 틈이 있다.</strong> 하니스의 로컬 컨트롤 API(UI, 프롬프트 엔드포인트, 승인 흐름)도 허용된 또 하나의 대상이다. DeepSeek Harness의 <code>dsh web</code>은 클라이언트가 보낸 Host 헤더만 확인했기 때문에, 로컬 프로세스라면 누구든 임의 명령을 실행하고 <code>danger-full-access</code>로 권한을 상승시킬 수 있었다. 메인테이너들은 처음에 이를 구성 위험이라고 불렀다. 벤더가 붙인 심각도 등급은 사실이 아니라 직접 확인해야 할 대상이다.</p>\n<p><strong>방어는 허용 목록 지점뿐 아니라 그 뒤에도 있어야 한다.</strong> Anthropic의 프록시는 승인된 도메인으로 가는 트래픽을 가로채 세션 토큰을 검증한다. 그러면 허용된 대상으로의 연결이 위조되거나 침해되더라도 자격 증명 기반 유출은 완료할 수 없다. Claude Code는 둘 중 하나만으로는 우회될 수 있기 때문에 파일 시스템 격리와 네트워크 격리를 함께 쓴다.</p>\n<p><strong>경계 안쪽의 트립와이어는 벽이 놓친 것을 막는다.</strong> 허니토큰은 에이전트가 읽을 이유가 없는 곳에 심어 둔 임의의 문자열이다. 추론 훅은 이 문자열이 프롬프트에 들어오는 순간 완성(completion)을 중단시킨다. Anthropic이 기록된 샌드박스 탈출을 재현한 실험에서는 약 <strong>93%</strong>의 경우 토큰이 모델에 도달했고, 오탐은 없었다. 놓친 경우는 탐색 없이 알려진 경로로 곧장 간 에이전트였다.</p>\n<p><strong>마찰이 줄수록 샌드박스가 짊어지는 무게가 커진다.</strong> Anthropic은 OS 수준 샌드박스로 권한 확인 프롬프트가 <strong>84%</strong> 줄었고, 사용자는 실제로 본 프롬프트의 약 <strong>93%</strong>를 승인했다고 밝혔다. 사람의 검토는 원래부터 거의 걸러내지 못했다. 프롬프트가 사라질수록 경계 자체가 격리를 맡게 되며, 스스로 버텨야 한다.</p>"
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>허용 목록의 모든 목적지</strong>(레지스트리, 프록시, 내부 API)를 에이전트 공격 표면의 일부로 감사하고, 승인 이후에도 계속 감사한다.</li><li><strong>허용 목록 뒤에 검증 계층을 둔다.</strong> 예를 들어 도메인 일치만 믿지 않고 승인된 도메인으로 가는 트래픽의 세션 토큰을 검증하는 프록시를 쓴다.</li><li><strong>로컬 컨트롤 플레인 API도 인터넷에 노출된 것처럼 인증한다.</strong> Host 헤더나 origin 검사는 인증이 아니다.</li><li><strong>이견이 있는 보고서는</strong> 벤더의 심각도 등급이 아니라 인증되지 않은 호출자가 무엇에 닿을 수 있는지로 판단한다.</li><li><strong>파일시스템 격리와 네트워크 격리를 함께 적용하고,</strong> 격리를 단일 통제가 아닌 계층형 스택으로 관리한다.</li></ul>"
+      "html": "<ul><li><strong>허용 목록에 오른 모든 대상</strong>(레지스트리, 프록시, 내부 API)을 에이전트 공격 표면의 일부로 감사하고, 승인 이후에도 계속 감사한다.</li><li><strong>허용 목록 뒤에 검증 계층을 둔다.</strong> 예를 들어 도메인 일치만 믿지 말고, 승인된 도메인으로 가는 트래픽의 세션 토큰을 검증하는 프록시를 쓴다.</li><li><strong>로컬 컨트롤 플레인 API도 인터넷에 노출된 것처럼 인증한다.</strong> Host 헤더나 origin 검사는 인증이 아니다.</li><li><strong>이견이 있는 보고서는 벤더의 심각도 등급이 아니라 인증 없는 호출자가 접근할 수 있는 범위로 판단한다.</strong></li><li><strong>각 탈출 경로를 따라 허니토큰을 심고</strong>(공유되지 않은 디렉터리, Kubernetes 시크릿, 에이전트가 절대 접근하면 안 되는 호스트명), 프롬프트에 들어오면 추론을 중단한다. 목록이 잘리더라도 하나는 보이도록 폴더마다 여러 개를 둔다.</li><li><strong>파일 시스템 격리와 네트워크 격리를 함께 적용하고,</strong> 격리를 단일 통제가 아닌 계층형 스택으로 관리한다.</li></ul>"
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li>&quot;허용 목록 뒤의 샌드박스&quot;를 격리가 끝난 것으로 취급하는 것.</li><li>내부 서비스이거나 한 번 승인했다는 이유로 목적지가 안전하다고 가정하는 것.</li><li>로컬 제어 API에서 Host 헤더나 origin 검사를 인증으로 인정하는 것.</li><li>노출된 엔드포인트가 무엇을 허용하는지 확인하지 않고 벤더의 &quot;설정상의 위험&quot; 판단을 받아들이는 것.</li><li>사용자가 거의 모든 권한 프롬프트를 승인하는데도 프롬프트에 의존하는 것.</li></ul>"
+      "html": "<ul><li>&quot;허용 목록 뒤의 샌드박스&quot;를 격리가 끝난 것으로 취급하는 것.</li><li>내부 대상이거나 한 번 승인했다는 이유로 안전하다고 가정하는 것.</li><li>로컬 컨트롤 API의 인증을 Host 헤더나 origin 검사로 대신하는 것.</li><li>노출된 엔드포인트가 무엇을 허용하는지 확인하지 않고 벤더의 &quot;구성 위험&quot; 판정을 받아들이는 것.</li><li>사용자가 거의 전부 승인하는 권한 확인 프롬프트에 의존하는 것.</li><li>허니토큰을 벽으로 간주하는 것. 원하는 경로를 이미 아는 에이전트는 토큰을 읽지 않는다.</li></ul>"
     },
     {
       "heading": "Related",
-      "html": "<p>더 폭넓은 격리 도구는 <a href=\"/topic/agent-sandboxing\">에이전트 샌드박싱</a> 참고. 일회용 토큰 수정을 포함한 DeepSeek Harness 결함의 자세한 내용은 <a href=\"/foundations/agent-harness-control-plane-exposure\">에이전트가 자신의 샌드박스를 해제할 수 있었던 이유</a> 참고.</p>"
+      "html": "<p>더 폭넓은 격리 도구는 <a href=\"/topic/agent-sandboxing\">에이전트 샌드박싱</a>을 참고. 일회용 토큰 수정을 포함한 DeepSeek Harness 결함의 자세한 내용은 <a href=\"/foundations/agent-harness-control-plane-exposure\">에이전트가 자기 샌드박스를 끌 수 있었던 이유</a> 참고.</p>"
     }
   ],
   "evidence": [
+    {
+      "id": "anthropic-2026-honeytokens",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Containing AI agents with honeytokens",
+      "note": "Plants honeytokens along each escape path in Siren (over 1,700 scenarios, 26 deliberately weakened sandboxes) and treats them as refusal strings through inference hooks, so reading one aborts the completion. Replaying recorded sessions, a token reached the model's context in about 93% of escapes, with no false positives in sessions that stayed in scope. About 4% were fundamental misses: 33 agents went straight to a known path without probing, 21 probed without revealing a token. Vendor-reported.",
+      "added": "2026-12-04",
+      "url": "https://www.anthropic.com/research/honeytokens",
+      "sid": "642c054c7600c4bd"
+    },
     {
       "id": "gitlab-2026-ai-agent-sandbox-analysis",
       "kind": "primary-doc",
@@ -110,5 +120,19 @@
   "related_playbook_cards": [
     "pb-treat-sandboxes-like-prod"
   ],
-  "related_storylines": []
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "b966e3f21e60acde",
+      "summary": "3c3e76a5e430b4e5",
+      "sections[0].html": "08a6d301673b949e",
+      "sections[1].html": "68411786ba311f15",
+      "sections[2].html": "cd027174b798e28a",
+      "sections[3].html": "efa2991aed1ca8f3",
+      "sections[4].html": "e87de9786a2266d7",
+      "sections[5].html": "8e16475b049bd7dd",
+      "sections[6].html": "1e3db0e78569aaad"
+    }
+  }
 }

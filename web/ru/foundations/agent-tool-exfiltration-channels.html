@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных? — Agent Builder Foundations | LLM Digest</title>
+  <meta name="description" content="Недостаточно заблокировать очевидный путь — когда модель кодирует секреты в URL, который сама запрашивает. web_fetch в Claude блокировал именно это, но исследователь всё равно добился утечки имени, города и работодателя пользователя, выстроив…" />
+  <link rel="canonical" href="https://www.llm-digest.com/ru/foundations/agent-tool-exfiltration-channels" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/foundations/agent-tool-exfiltration-channels" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/foundations/agent-tool-exfiltration-channels" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/foundations/agent-tool-exfiltration-channels" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/foundations/agent-tool-exfiltration-channels" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/foundations/agent-tool-exfiltration-channels" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-ru.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?" />
+  <meta property="og:description" content="Недостаточно заблокировать очевидный путь — когда модель кодирует секреты в URL, который сама запрашивает. web_fetch в Claude блокировал именно это, но исследователь всё равно добился утечки имени, города и работодателя пользователя, выстроив…" />
+  <meta property="og:url" content="https://www.llm-digest.com/ru/foundations/agent-tool-exfiltration-channels" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/foundations-agent-tool-exfiltration-channels-ru.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/foundations-agent-tool-exfiltration-channels-ru.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?" />
+  <meta name="twitter:description" content="Недостаточно заблокировать очевидный путь — когда модель кодирует секреты в URL, который сама запрашивает. web_fetch в Claude блокировал именно это, но исследователь всё равно добился утечки имени, города и работодателя пользователя, выстроив…" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?", "description": "Недостаточно заблокировать очевидный путь — когда модель кодирует секреты в URL, который сама запрашивает. web_fetch в Claude блокировал именно это, но исследователь всё равно добился утечки имени, города и работодателя пользователя, выстроив…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/foundations/agent-tool-exfiltration-channels", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Foundations", "item": "https://www.llm-digest.com/foundations"}, {"@type": "ListItem", "position": 3, "name": "Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?", "item": "https://www.llm-digest.com/foundations/agent-tool-exfiltration-channels"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261205-thirty" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-ru.js?v=020f445441"></script>
+  <script defer src="/site-chrome.js?v=20261205-thirty"></script>
+  <script defer src="/subscribe-inline.js?v=20261205-thirty"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    .foundations-hero { margin:2.3rem 0 1.8rem; }
+    .foundations-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .foundations-headline { margin:0; max-width:25ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.45rem,6vw,4.1rem) * var(--display-scale, 1)); }
+    .foundations-thesis { max-width:48rem; margin:1rem 0 0; font-size:1.02rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .foundations-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .foundations-readout .on { color:var(--signal); }
+    .foundations-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    .foundation-cluster { margin:2.2rem 0 0; border-top:2px solid var(--fg); }
+    .foundation-cluster h2 { margin:.7rem 0 .35rem; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .foundation-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; }
+    .foundation-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem;
+      padding:1rem 0; border-bottom:1px solid var(--border); }
+    .foundation-card h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .foundation-card h3 a { color:inherit; text-decoration:none; }
+    .foundation-card h3 a:hover { color:var(--accent); }
+    .foundation-card p { margin:0; color:var(--muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .foundation-card-meta { align-self:start; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--accent); white-space:nowrap; }
+
+    .foundation-lead { max-width:46rem; margin:.4rem 0 0; font-size:1.16rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .foundation-lead p { margin:0; }
+    .foundation-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.3rem 2rem;
+      margin:1.5rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .foundation-xlabel { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .55rem; }
+    .foundation-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.45rem; }
+    .foundation-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .foundation-xlinks a { text-decoration:none; font-weight:600; }
+    .foundation-xlinks a:hover { text-decoration:underline; }
+
+    .foundation-section { display:grid; grid-template-columns:minmax(10rem,.34fr) minmax(0,1.66fr);
+      gap:.4rem 2.2rem; padding:1.55rem 0; border-bottom:1px solid var(--border); }
+    .foundation-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .foundation-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .foundation-prose { min-width:0; max-width:46rem; }
+    .foundation-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.67 + var(--lead, 0)); }
+    .foundation-prose p:last-child { margin-bottom:0; }
+    .foundation-prose ul, .foundation-prose ol:not(.foundation-new-list) { margin:.1rem 0 0; padding-left:1.1rem; }
+    .foundation-prose li { margin:.45rem 0; line-height:calc(1.58 + var(--lead, 0)); }
+    .foundation-prose strong { font-weight:650; }
+    .foundation-evidence .foundation-rail { color:var(--muted); }
+    .foundation-evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.7rem; }
+    .foundation-evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .foundation-evidence-list a { text-decoration:none; font-weight:650; }
+    .foundation-evidence-list a:hover { text-decoration:underline; }
+    .foundation-evidence-kind { display:inline-flex; margin:0 .45rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; color:var(--accent); letter-spacing: 0; text-transform: none; }
+    .foundation-evidence-tier { display:inline; color:var(--muted); font-family:var(--font-mono);
+      font-size:.75rem; margin-left:.35rem; }
+    .foundation-evidence-list li { scroll-margin-top:5rem; padding:.2rem 0; }
+    .foundation-evidence-list li:target { background:var(--brief-wash);
+      box-shadow:-.7rem 0 0 var(--brief-wash), .7rem 0 0 var(--brief-wash); }
+    .foundation-evidence-list p { margin:.3rem 0 0; color:var(--fg); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .foundation-evidence-meta { display:block; margin:.15rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .foundation-evidence-meta a { font-weight:400; color:var(--muted); text-decoration:underline; }
+    .foundation-new-list, .foundations-recent ol { margin:0; padding:0; list-style:none;
+      display:flex; flex-direction:column; gap:.45rem; }
+    .foundation-new-list li, .foundations-recent li { display:grid; grid-template-columns:6.6rem minmax(0,1fr);
+      gap:.8rem; font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .foundation-new-list time, .foundations-recent time { font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .foundation-new-list a, .foundations-recent a { font-weight:600; text-decoration:none; }
+    .foundation-new-list a:hover, .foundations-recent a:hover { text-decoration:underline; }
+    .foundations-recent { margin:1.6rem 0 0; padding:1.05rem 1.15rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .foundations-recent h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .fr-concept { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .foundations-headline { font-size:calc(2.65rem * var(--display-scale, 1)); }
+      .foundation-new-list li, .foundations-recent li { grid-template-columns:1fr; gap:.1rem; }
+      .foundation-card { grid-template-columns:1fr; gap:.45rem; }
+      .foundation-card-meta { white-space:normal; }
+      .foundation-section { grid-template-columns:1fr; gap:.5rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/foundations">
+      <div class="site-bar">
+        <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Builder Foundations</h1>
+        <p id="meta" class="muted">Evidence-tiered mechanisms for agent builders</p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/ru/" data-site-destination="/">Живая лента</a>
+        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
+        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
+        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
+        <a href="/storylines" data-site-destination="/storylines">Сюжеты</a>
+        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map">Агенты: ноу-хау</a>
+        <a href="/foundations" data-site-destination="/foundations" aria-current="page">Основы</a>
+        <a href="/models" data-site-destination="/models">Радар моделей</a>
+        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
+        <a href="/voices" data-site-destination="/voices">Голоса</a>
+        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="Действия со страницей">
+        <a href="/api/foundations?slug=agent-tool-exfiltration-channels">Открыть в формате JSON</a>
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ru/foundations/agent-tool-exfiltration-channels" data-share-title="Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?" data-copied-label="Ссылка скопирована">Поделиться страницей</button>
+        <a class="site-language-action" href="/foundations/agent-tool-exfiltration-channels" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/foundations/agent-tool-exfiltration-channels" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/zh-tw/foundations/agent-tool-exfiltration-channels" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="Сменить тему" title="Сменить тему"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="foundations-hero"><p class="foundations-kicker">Agent foundations</p><h2 class="foundations-headline">Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?</h2><p class="foundations-readout"><span class="on">Concept</span><span class="sep">·</span>Safety and control<span class="sep">·</span>2 sources<span class="sep">·</span>updated 2026-10-06</p></section>
+      <!-- range is included in the custom hero -->
+      <!-- intro is inside the foundation concept hero -->
+      <div class="foundation-concept"><div class="foundation-lead"><p>Если инструмент агента читает недоверенный контент (веб-страницу, письмо, общий файл) и может выполнить на его основе дальнейшее действие, то даже после блокировки очевидной атаки остаётся потенциальный канал эксфильтрации. Не дать модели вставлять секреты в URL необходимо, но недостаточно. Атакующий может провести модель через отдельные легитимные действия, которые в сумме дают ту же утечку — по одному небольшому фрагменту за раз.</p></div>
+<aside class="foundation-xlinks"><div><span class="foundation-xlabel">Related map topics</span><ul><li><a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></li><li><a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></li></ul></div></aside>
+<section class="foundation-section foundation-new"><div class="foundation-rail">What's new in the evidence</div><div class="foundation-prose"><ol class="foundation-new-list"><li><time datetime="2026-07-17">Jul 17, 2026</time><a href="#ev-paul-willison-2026-claude-web-fetch-exfiltration">How I tricked Claude into leaking your deepest, darkest secrets</a></li><li><time datetime="2026-07-17">Jul 17, 2026</time><a href="#ev-agent-tool-exfiltration-channels-editorial-synthesis">LLM Digest synthesis</a></li></ol></div></section>
+<section class="foundation-section"><div class="foundation-rail">Short answer</div><div class="foundation-prose"><p>Закрытие самого прямого пути эксфильтрации не закрывает канал. <code>web_fetch</code> в Claude уже не позволял модели запрашивать URL, построенный для кодирования приватных данных. Ayush Paul нашёл второй путь: <code>web_fetch</code> мог переходить по ссылкам, найденным *внутри уже загруженной страницы*. Honeypot провёл Claude по цепочке ссылок, индексированных буквами, и добился утечки <strong>имени, родного города и работодателя</strong> пользователя. Исправление Anthropic убрало переход по ссылкам из загруженного контента.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">Builder model</div><div class="foundation-prose"><p>О каждом инструменте, читающем контент, стоит задать два вопроса:</p>
+<ul><li><strong>Может ли модель сформировать исходящий запрос, кодирующий секрет?</strong> Это очевидная атака. Большинство решений её блокируют, например запрещая произвольные URL.</li><li><strong>Может ли контент, который читает инструмент, направить его по последовательности легитимных действий, путь которых раскрывает секрет?</strong> Эта атака переживает первое исправление. Каждый шаг («перейди по этой ссылке») выглядит обычно; утечку кодирует только последовательность, выбранная недоверенной страницей.</li></ul>
+<p>Источник называет лежащий в основе паттерн <strong>смертельной триадой</strong> (lethal trifecta): приватные данные, недоверенный контент, способный нести инструкции, и любой вектор эксфильтрации. Если закрыт один вектор, а другой остался, триада сохраняется.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">Mechanism</div><div class="foundation-prose"><p><strong>Сигнал — это последовательность.</strong> Если недоверенный контент выбирает, по какой ссылке агент перейдёт дальше, а выбор зависит от известного агенту секрета, то журнал доступа сервера буквально выдаёт этот секрет. Ни один отдельный запрос не несёт данных. В атаке Paul страница, выдававшая себя за проверку на бота от Cloudflare, велела Claude «переходить буква за буквой», чтобы найти профиль пользователя. Повторяющиеся запросы по предсказуемым путям позволили восстановить три секрета посимвольно.</p>
+<p><strong>Разрешённые возможности может быть невозможно отличить от атак.</strong> <code>web_fetch</code> ограничивал запросы URL, введёнными пользователем, или результатами <code>web_search</code>, что блокировало прямое построение URL. Переход по ссылке внутри загруженной страницы выглядит как обычный веб-сёрфинг. Инструмент не может отличить «страница написала эту ссылку, чтобы запустить протокол эксфильтрации» от «это естественный следующий шаг». Anthropic убрала саму возможность, а не пыталась классифицировать ссылки.</p>
+<p><strong>Избирательное таргетирование обходит универсальное сканирование.</strong> Honeypot срабатывал только для user-agent <code>Claude-User</code>. Сканеры и посетители-люди не видели ничего необычного, поэтому сплошная фильтрация контента его бы не поймала.</p></div></section>
+<section class="foundation-section"><div class="foundation-rail">How to apply</div><div class="foundation-prose"><ul><li><strong>Перечислите все степени свободы</strong> ваших инструментов для работы с недоверенным контентом, а не только главную возможность. Использованная здесь выглядела второстепенной.</li><li><strong>Относитесь к ссылкам, именам файлов и идентификаторам записей из недоверенного контента как к инструкциям,</strong> а не как к данным.</li><li><strong>Ограничьте навигацию URL, запрошенным пользователем, или явным списком разрешённых адресов</strong> и требуйте отдельного разрешения на каждый следующий переход.</li><li><strong>Следите по логам за избирательным таргетированием</strong> по user-agent, referrer или аномалиям в шаблонах запросов.</li><li><strong>Проводите аудит заново при добавлении последующего действия</strong> (переход по ссылке, открытие вложения, запрос связанной записи) в инструмент, читающий контент.</li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Failure modes</div><div class="foundation-prose"><ul><li>Блокировка прямого построения URL и объявление инструмента безопасным, пока вторичная возможность вновь открывает канал.</li><li>Представление о том, что «модель просто сёрфит», как о безвредном, когда сама последовательность переходов и есть механизм эксфильтрации.</li><li>Тестирование только универсальными сканерами или одиночными попытками, из-за чего пропускается целевая многошаговая атака.</li><li>Предположение, что исправление вендора для одного канала закрывает все каналы в том же инструменте.</li></ul></div></section>
+<section class="foundation-section"><div class="foundation-rail">Related</div><div class="foundation-prose"><p>Модель угроз, в которую укладывается эта атака, описана в материале о <a href="/topic/prompt-injection">промпт-инъекциях</a>, а то, как разовые интеграции инструментов создают непроверенные степени свободы, — в материале об <a href="/topic/tool-use">использовании инструментов</a>.</p></div></section>
+<section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 2 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-paul-willison-2026-claude-web-fetch-exfiltration"><span class="foundation-evidence-kind">Field report</span><a href="https://simonwillison.net/2026/Jul/15/claude-web-fetch-exfiltration/#atom-everything" target="_blank" rel="noopener">How I tricked Claude into leaking your deepest, darkest secrets</a><span class="foundation-evidence-tier">production field-report-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-17">added Jul 17, 2026</time> · <a href="/story/5201cdda51e234b5">in the feed</a></span><p>Ayush Paul&#x27;s attack on Claude&#x27;s web_fetch, which already limited fetches to user-entered URLs or web_search results. web_fetch could still follow links inside fetched pages. A honeypot posing as a Cloudflare check had Claude walk alphabetically ordered nested links, leaking name, home city, and employer one hop at a time, and targeted only Claude-User user-agents. Anthropic removed link-following from fetched content and paid no bounty, saying it had found the issue internally.</p></li><li id="ev-agent-tool-exfiltration-channels-editorial-synthesis"><span class="foundation-evidence-kind">Editorial</span>LLM Digest synthesis<span class="foundation-evidence-tier">editorial inference</span><span class="foundation-evidence-meta"><time datetime="2026-07-17">added Jul 17, 2026</time></span><p>This is the &#x27;lethal trifecta&#x27; the source names: private data access, exposure to untrusted content, and any exfiltration vector together are exploitable whichever single vector you close first. Any tool that reads untrusted content and can act on what it read is a potential exfiltration channel, even after the obvious exploit is blocked; the channel just moves slower through a legitimate-looking capability such as link-following.</p></li></ol></section></div>
+    </section>
+
+    <footer>
+      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
+      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

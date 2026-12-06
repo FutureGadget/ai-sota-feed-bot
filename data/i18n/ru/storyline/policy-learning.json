@@ -1,0 +1,134 @@
+{
+  "locale": "ru",
+  "source_path": "/storyline/policy-learning",
+  "source_hash": "138e2facb7fdc93dc0414ad5d5ba972ca2e4e570d102a67c9fc22ffb8c9acbcb",
+  "translated_at": "2026-12-06T08:18:40.539689+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "policy-learning",
+  "label": "Policy Learning",
+  "item_count": 4,
+  "day_count": 3,
+  "source_count": 3,
+  "first_seen": "2026-11-19T12:12:19+00:00",
+  "last_updated": "2026-11-27T18:10:08+00:00",
+  "generated_at": "2026-12-01T00:14:10.226180+00:00",
+  "sources": [
+    "arxiv_cs_ai",
+    "arxiv_cs_cl",
+    "arxiv_llm_reliability"
+  ],
+  "days": [
+    {
+      "date": "2026-11-19",
+      "items": [
+        {
+          "title": "Policy Improvement-Guided Replay for Continual Reinforcement Learning",
+          "url": "http://arxiv.org/abs/2611.25989v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "Continual reinforcement learning (CRL) requires models to acquire new capabilities while retaining performance on previous tasks. A stability-oriented perspective common in conventional continual learning emphasizes knowledge preservation and interference mitigation. Complementin",
+          "sid": "3e8eb23833610c66",
+          "published": "2026-11-19T12:12:19+00:00",
+          "editor_note": "Открывает серию с позиции continual RL: воспроизведение опыта (replay) строится на улучшении политики, а не только на сохранении знаний."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "items": [
+        {
+          "title": "CO-GRAFT: Attributing Reinforcement Learning Gains in Search Agents via Role-Level Policy Grafting",
+          "url": "http://arxiv.org/abs/2611.31185v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "CO-GRAFT is a framework that attributes RL gains in Search-R1 search agents to four functional roles by mixing RL-trained and pre-RL policies, finding query generation contributes at most 15% of the gain.",
+          "why_it_matters": "Matches feed focus: agent, eval.",
+          "sid": "567190b13cf55806",
+          "published": "2026-11-23T18:38:53+00:00",
+          "editor_note": "Первый результат атрибуции для агентов: генерация запросов даёт не более 15% прироста от RL в Search-R1."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "items": [
+        {
+          "title": "Policy Learning via Active Preference Collection with Applications to AI Prompt Routing",
+          "url": "http://arxiv.org/abs/2611.37600v1",
+          "source": "arxiv_llm_reliability",
+          "type": "paper",
+          "summary_1line": "Proposes an active learning method that adaptively selects pairwise human preference comparisons to identify the best AI model per task for routing, reporting tests on simulations and three LLM benchmark datasets.",
+          "why_it_matters": "Matches feed focus: evaluation.",
+          "sid": "85d3d058369ed192",
+          "published": "2026-11-27T15:18:48+00:00",
+          "editor_note": "Переносит тему на маршрутизацию моделей: активный сбор парных предпочтений, чтобы выбирать лучшую модель для каждой задачи."
+        },
+        {
+          "title": "ADEPT: Expert-Guided Policy Learning for Visual Game Agents via Action-Focused Step-Level Supervision",
+          "url": "http://arxiv.org/abs/2611.37849v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "Training visual game agents that map multimodal observations directly to native keyboard-and-mouse actions is challenging: offline imitation suffers from costly data collection, diluted action supervision, and poor ge...",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "0b65d991de4d9ef0",
+          "published": "2026-11-27T18:10:08+00:00",
+          "editor_note": "Распространяет подход на визуальных игровых агентов: размытую офлайн-имитацию заменяет пошаговый контроль действий эксперта."
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "This is a theme thread, not one event: four November arXiv papers that share the phrase \"policy learning\" or \"policy improvement\" across continual RL, search agents, model routing, and game agents. It opened with a general continual-RL replay method and turned agent-specific with CO-GRAFT's role-level attribution of Search-R1's RL gains.",
+    "stale": false,
+    "whats_new": "Two Nov 27 papers apply policy learning to LLM prompt routing, picking the best model per task from actively chosen pairwise preferences, and to visual game agents trained with step-level expert action supervision.",
+    "why_it_matters": "For agent builders, the useful strands are attribution and routing: knowing which agent role RL improved, and which model wins per task, tells you where to spend fine-tuning, eval, and labeling budget.",
+    "take_for_builders": "Before RL-tuning a whole agent or hand-labeling a router, ablate per role and spend preference labels only on the task-model pairs where the ranking is still uncertain.",
+    "beats": [
+      {
+        "kicker": "METHODS",
+        "tone": "launch",
+        "headline": "Continual-RL replay guided by policy improvement",
+        "summary": "A general RL methods paper with no agent-system deployment.",
+        "sids": [
+          "3e8eb23833610c66"
+        ]
+      },
+      {
+        "kicker": "ATTRIBUTION",
+        "tone": "turn",
+        "headline": "CO-GRAFT attributes search-agent RL gains to individual roles",
+        "summary": "Grafting RL-trained and pre-RL policies role by role shows query generation explains at most 15% of Search-R1's gain.",
+        "sids": [
+          "567190b13cf55806"
+        ]
+      },
+      {
+        "kicker": "NOW",
+        "tone": "now",
+        "headline": "Policy learning reaches prompt routing and keyboard-and-mouse game agents",
+        "summary": "One paper learns a per-task model router from active preference queries; another supervises game agents at the action step.",
+        "sids": [
+          "85d3d058369ed192",
+          "0b65d991de4d9ef0"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Does CO-GRAFT's role-level attribution hold for agents beyond Search-R1?",
+      "If query generation explains at most 15% of the gain, which role explains the rest?",
+      "How many pairwise preference labels does the active routing method need to match a fully labeled router on the three LLM benchmarks?",
+      "Will any of these policy-learning methods ship in an open-source agent or routing framework?"
+    ],
+    "generated_at": "2026-12-01T00:13:01+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "days[0].items[0].editor_note": "3cd7357bf51e8e43",
+      "days[1].items[0].editor_note": "d25e1734331d3f8f",
+      "days[2].items[0].editor_note": "3ca7be51d7d1e919",
+      "days[2].items[1].editor_note": "08dde58ce771201f"
+    }
+  }
+}

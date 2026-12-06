@@ -1,0 +1,99 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agentic-code-ci-scaling",
+  "source_hash": "908595e4f158da7815fb013d5ee1042af345197315ba35da2056459f335397b3",
+  "translated_at": "2026-12-06T08:27:45.544648+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agentic-code-ci-scaling",
+  "title": "Почему сгенерированный ИИ код перегружает CI и что на самом деле помогает",
+  "question": "Why does AI-generated code overwhelm your CI system, and what actually fixes it?",
+  "summary": "Объём задач CI в Anthropic за полгода вырос в 25 раз, когда Claude стал писать 80% изменений кода. Узким местом оказался сервис выбора тестов с единственным писателем: три патча мощности дали запас на 70 дней, 29 дней и меньше суток, пока не помогла переработка на основе журнала без сохранения состояния.",
+  "status": "active",
+  "cluster": "operations",
+  "cluster_label": "Cost, latency, and operations",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-09-16",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если агенты пишут всё большую долю вашего кода или результатов пайплайна, инфраструктура не будет масштабироваться линейно вместе с этим ростом. <strong>Объём задач CI в Anthropic вырос в 25 раз за шесть месяцев</strong>, когда Claude стал писать 80% изменений кода. Пайплайн едва не сломался не из-за вычислительных ресурсов, а из-за одного сервиса с единственным писателем, и каждый патч мощности давал меньше времени, чем предыдущий.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Нагрузка от агентов накапливается: инженеры отправляют больше изменений, а каждое изменение порождает больше последующей работы. Сервис, рассчитанный на темп человека, особенно с единственным писателем, сначала замедляется, а затем незаметно начинает выдавать неверные данные, и никто не видит, что запас исчерпан. Патчи мощности дают всё более короткий запас относительно этой кривой. Помогло структурное решение: приём данных без сохранения состояния в режиме append-only, а агрегация вынесена в отдельный слой, который масштабируется горизонтально.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<ul><li><strong>Узкое место — один неразделяемый компонент.</strong> В сервисе выбора тестов Anthropic менять пришлось только listener с единственным писателем; селектор и остальной CI работали нормально.</li><li><strong>При высокой пропускной способности отставание превращается в потерю данных.</strong> Отставание в двадцать минут означало десятки тысяч потерянных результатов, поэтому реальные сбои попадали в основную ветку, а несвязанные тесты выглядели нестабильными.</li><li><strong>Сигнал — сокращающийся запас.</strong> Более мощная машина, затем шардирование, затем принудительные перезапуски: примерно 70 дней, 29 дней, меньше суток. Каждый патч лишь сдвигал узкое место, но не устранял его.</li><li><strong>Разделите приём и агрегацию.</strong> Воркеры без состояния записывают результаты в журнал, а отдельный потребитель сворачивает журнал в историю. Это обходится дороже одного писателя, но масштабирование превращается из перестройки в настройку параметра.</li></ul>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>Анализ влияния изменений на тесты требует истории того, какие тесты затрагивали какой код, и быстрого способа выбрать минимальный набор тестов для изменения. Сбой произошёл при записи этой истории, а не при выборе. Один писатель, применяющий каждый результат, прост и корректен при малом объёме, но его потолок — скорость записи одного процесса, независимо от оборудования в других местах. По мере роста входного потока разрыв между «результат получен» и «результат записан» увеличивается, и все, кто читает эту запись, работают с данными, которые становятся не просто медленными, а всё более неверными.</p>\n<p>Новая архитектура — это общий паттерн. Запись события становится append-only и шардируемой: любой воркер принимает и журналирует любой результат, не храня состояния. Агрегация событий в историю, по которой можно делать запросы, становится отдельным потребителем, который прокручивает журнал вперёд каждые несколько секунд. Приём данных больше не ограничен потолком одного процесса, а отставание агрегации становится настраиваемой границей устаревания вместо неограниченного бэклога.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Найдите компоненты с единственным писателем, чей входной поток растёт вместе с выводом агентов</strong>: listener результатов, писатели векторных индексов, агрегаторы оценок (eval), хранилища меток обратной связи.</li><li><strong>Проектируйте v0 с запасом в 10–20 раз относительно ожидаемого масштаба</strong> — таков заявленный урок Anthropic, потому что вывод, написанный агентами, растёт быстрее штата.</li><li><strong>Относитесь к отставанию как к ошибке корректности.</strong> Настройте алерт на жёсткую границу устаревания, если устаревшее чтение может привести к неверному решению, например к пропуску теста, который должен был выполниться.</li><li><strong>Прекратите патчить на втором-третьем исправлении мощности для одного и того же узкого места.</strong> Сокращающийся запас означает, что ограничением стала архитектура.</li><li><strong>По умолчанию используйте append-only приём плюс отдельную агрегацию</strong> для сервисов, которые должны успевать за объёмом событий, порождаемых агентами.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Наращивание мощности в рамках того же дизайна, когда каждый раунд даёт всё меньший запас.</li><li>Отношение к отставанию агрегации как к метрике производительности, пока downstream-потребители принимают неверные решения на устаревших данных.</li><li>Планирование мощности по штату или скорости выпуска функций, а не по объёму вывода, написанного агентами.</li><li>Расчёт на то, что сервис, работавший до того, как агенты стали писать много кода, продолжит работать по мере роста их доли.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>О работе агентных пайплайнов в масштабе см. <a href=\"/topic/agent-cost\">стоимость агентов</a> и <a href=\"/topic/agent-reliability\">надёжность агентов</a>, а о наблюдаемости, которая выявляет растущее отставание до того, как оно приведёт к необнаруженным сбоям, — <a href=\"/topic/agent-tracing\">трассировку агентов</a>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "anthropic-2026-ci-test-impact-analysis",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Agentic coding is straining CI. Here's how we scaled test impact analysis at Anthropic",
+      "note": "Anthropic's account of its own CI: job volume up 25x in six months, Claude writing 80% of changes, 8x more code per quarter. A single-writer test-selection listener fell behind; 20 minutes of lag left tens of thousands of results unapplied, letting failures merge. Patches lasted about 70 days, 29 days, then under a day. A stateless, journal-based redesign, built by one engineer in three weeks, flattened the backlog. First-party, single-company report.",
+      "added": "2026-09-16",
+      "url": "https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic",
+      "sid": "86abcc6f17fc520e"
+    },
+    {
+      "id": "agentic-code-ci-scaling-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "The numbers are Anthropic's own pipeline. The lesson extends to any stateful aggregation service in an agent-driven critical path, such as a vector-index writer, feedback-label store, or eval-result aggregator: a single-writer or unshardable component whose input rate scales with agent output, not headcount.",
+      "added": "2026-09-16"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "agent-reliability",
+      "title": "Agents give fluent, confident-looking output even when it's wrong"
+    },
+    {
+      "slug": "agent-tracing",
+      "title": "Tracing and trace analysis for agent runs"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "efe2820bf2d0fcda",
+      "summary": "8e9bad9b3545a4f0",
+      "sections[0].html": "0177a46fbb6cc5a3",
+      "sections[1].html": "4ebe99f047771fe9",
+      "sections[2].html": "4f4ebdc401c68624",
+      "sections[3].html": "98650c7d5ceab148",
+      "sections[4].html": "5bd26c6fb346948e",
+      "sections[5].html": "1d510d562b4eb620",
+      "sections[6].html": "b1be44924e9cdeef"
+    }
+  }
+}

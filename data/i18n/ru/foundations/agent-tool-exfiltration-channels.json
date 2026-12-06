@@ -1,0 +1,97 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agent-tool-exfiltration-channels",
+  "source_hash": "9c8ed6f09af592e9bb5234bcc9be73fa118a8d4a42eb44842fe1c01bc8c0aa48",
+  "translated_at": "2026-12-06T08:27:29.643100+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-tool-exfiltration-channels",
+  "title": "Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?",
+  "question": "Why can a tool designed to block exfiltration still leak your data?",
+  "summary": "Недостаточно заблокировать очевидный путь — когда модель кодирует секреты в URL, который сама запрашивает. web_fetch в Claude блокировал именно это, но исследователь всё равно добился утечки имени, города и работодателя пользователя, выстроив цепочку из разрешённой возможности: перехода по ссылкам внутри загруженных страниц.",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-07-17",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если инструмент агента читает недоверенный контент (веб-страницу, письмо, общий файл) и может выполнить на его основе дальнейшее действие, то даже после блокировки очевидной атаки остаётся потенциальный канал эксфильтрации. Не дать модели вставлять секреты в URL необходимо, но недостаточно. Атакующий может провести модель через отдельные легитимные действия, которые в сумме дают ту же утечку — по одному небольшому фрагменту за раз.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Закрытие самого прямого пути эксфильтрации не закрывает канал. <code>web_fetch</code> в Claude уже не позволял модели запрашивать URL, построенный для кодирования приватных данных. Ayush Paul нашёл второй путь: <code>web_fetch</code> мог переходить по ссылкам, найденным *внутри уже загруженной страницы*. Honeypot провёл Claude по цепочке ссылок, индексированных буквами, и добился утечки <strong>имени, родного города и работодателя</strong> пользователя. Исправление Anthropic убрало переход по ссылкам из загруженного контента.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>О каждом инструменте, читающем контент, стоит задать два вопроса:</p>\n<ul><li><strong>Может ли модель сформировать исходящий запрос, кодирующий секрет?</strong> Это очевидная атака. Большинство решений её блокируют, например запрещая произвольные URL.</li><li><strong>Может ли контент, который читает инструмент, направить его по последовательности легитимных действий, путь которых раскрывает секрет?</strong> Эта атака переживает первое исправление. Каждый шаг («перейди по этой ссылке») выглядит обычно; утечку кодирует только последовательность, выбранная недоверенной страницей.</li></ul>\n<p>Источник называет лежащий в основе паттерн <strong>смертельной триадой</strong> (lethal trifecta): приватные данные, недоверенный контент, способный нести инструкции, и любой вектор эксфильтрации. Если закрыт один вектор, а другой остался, триада сохраняется.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Сигнал — это последовательность.</strong> Если недоверенный контент выбирает, по какой ссылке агент перейдёт дальше, а выбор зависит от известного агенту секрета, то журнал доступа сервера буквально выдаёт этот секрет. Ни один отдельный запрос не несёт данных. В атаке Paul страница, выдававшая себя за проверку на бота от Cloudflare, велела Claude «переходить буква за буквой», чтобы найти профиль пользователя. Повторяющиеся запросы по предсказуемым путям позволили восстановить три секрета посимвольно.</p>\n<p><strong>Разрешённые возможности может быть невозможно отличить от атак.</strong> <code>web_fetch</code> ограничивал запросы URL, введёнными пользователем, или результатами <code>web_search</code>, что блокировало прямое построение URL. Переход по ссылке внутри загруженной страницы выглядит как обычный веб-сёрфинг. Инструмент не может отличить «страница написала эту ссылку, чтобы запустить протокол эксфильтрации» от «это естественный следующий шаг». Anthropic убрала саму возможность, а не пыталась классифицировать ссылки.</p>\n<p><strong>Избирательное таргетирование обходит универсальное сканирование.</strong> Honeypot срабатывал только для user-agent <code>Claude-User</code>. Сканеры и посетители-люди не видели ничего необычного, поэтому сплошная фильтрация контента его бы не поймала.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Перечислите все степени свободы</strong> ваших инструментов для работы с недоверенным контентом, а не только главную возможность. Использованная здесь выглядела второстепенной.</li><li><strong>Относитесь к ссылкам, именам файлов и идентификаторам записей из недоверенного контента как к инструкциям,</strong> а не как к данным.</li><li><strong>Ограничьте навигацию URL, запрошенным пользователем, или явным списком разрешённых адресов</strong> и требуйте отдельного разрешения на каждый следующий переход.</li><li><strong>Следите по логам за избирательным таргетированием</strong> по user-agent, referrer или аномалиям в шаблонах запросов.</li><li><strong>Проводите аудит заново при добавлении последующего действия</strong> (переход по ссылке, открытие вложения, запрос связанной записи) в инструмент, читающий контент.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Блокировка прямого построения URL и объявление инструмента безопасным, пока вторичная возможность вновь открывает канал.</li><li>Представление о том, что «модель просто сёрфит», как о безвредном, когда сама последовательность переходов и есть механизм эксфильтрации.</li><li>Тестирование только универсальными сканерами или одиночными попытками, из-за чего пропускается целевая многошаговая атака.</li><li>Предположение, что исправление вендора для одного канала закрывает все каналы в том же инструменте.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>Модель угроз, в которую укладывается эта атака, описана в материале о <a href=\"/topic/prompt-injection\">промпт-инъекциях</a>, а то, как разовые интеграции инструментов создают непроверенные степени свободы, — в материале об <a href=\"/topic/tool-use\">использовании инструментов</a>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "paul-willison-2026-claude-web-fetch-exfiltration",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "How I tricked Claude into leaking your deepest, darkest secrets",
+      "note": "Ayush Paul's attack on Claude's web_fetch, which already limited fetches to user-entered URLs or web_search results. web_fetch could still follow links inside fetched pages. A honeypot posing as a Cloudflare check had Claude walk alphabetically ordered nested links, leaking name, home city, and employer one hop at a time, and targeted only Claude-User user-agents. Anthropic removed link-following from fetched content and paid no bounty, saying it had found the issue internally.",
+      "added": "2026-07-17",
+      "url": "https://simonwillison.net/2026/Jul/15/claude-web-fetch-exfiltration/#atom-everything",
+      "sid": "5201cdda51e234b5"
+    },
+    {
+      "id": "agent-tool-exfiltration-channels-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "This is the 'lethal trifecta' the source names: private data access, exposure to untrusted content, and any exfiltration vector together are exploitable whichever single vector you close first. Any tool that reads untrusted content and can act on what it read is a potential exfiltration channel, even after the obvious exploit is blocked; the channel just moves slower through a legitimate-looking capability such as link-following.",
+      "added": "2026-07-17"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    }
+  ],
+  "related_playbook_cards": [
+    "pb-restrict-web-fetch-link-following"
+  ],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "56054bc2b99eb548",
+      "summary": "d56ca340cb0aa694",
+      "sections[0].html": "e4c1f4a9c31d3cb5",
+      "sections[1].html": "fffac7cf11c68eeb",
+      "sections[2].html": "5dbef575ce77d6d2",
+      "sections[3].html": "1b0049c1d7909f88",
+      "sections[4].html": "62fc42bcf7125fa1",
+      "sections[5].html": "a6caf9ced5d09016",
+      "sections[6].html": "430854d5c67dab03"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-eval-design",
+  "source_hash": "0f37054b143a790d137de2c64c646df99fdf7213f7dbd3949319990c8481ef5d",
+  "translated_at": "2026-12-06T08:56:20.945396+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-eval-design",
+  "title": "代理評估究竟該衡量什麼？",
+  "question": "What should an agent eval actually measure?",
+  "summary": "有用的代理評估不只對輸出評分，也要評估執行軌跡；評分器的成本要配合檢查頻率，每種設定要重複執行，而且評估本身要像代理一樣嚴格審查：修正一項評估後，分數從 42% 升到 95%。",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-12-04",
+  "latest_evidence_added": "2026-12-04",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>評估分數偏低，通常被解讀為「代理失敗了」。Anthropic 回報了一個解讀錯誤的案例：團隊修正評估中的評分錯誤、含糊的任務規格與隨機性任務後，Opus 4.5 在 CORE-Bench 的分數從 42% 升到 95%，而代理本身完全沒有改變。在花時間改進得分不佳的代理之前，不妨先花一小時檢查是不是評估本身出了問題。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>代理評估由輸入與評分邏輯組成，而評分邏輯通常是最弱的一環。三種評分器在成本與準確度之間各有取捨：以程式碼為基礎的評分器成本低且客觀，但只能檢查已編碼的內容；以模型為基礎的評分器能處理細微差異，但具非確定性且成本高；人工評分器能設定標準，但無法擴展。</p>\n<p>由於代理每次執行的結果都不同，單一的通過／失敗數字並不足夠。<strong>pass@k</strong> 衡量代理是否能解出該任務；<strong>pass^k</strong> 則衡量代理是否每次都能解出。而且任一指標的分數偏低，都可能是評估而非代理出了問題。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>應將評估視為軟體，它具有一般軟體常見的失效面：錯誤、含糊的規格與不穩定的行為。這三者造成的症狀都和真正的代理失敗一樣，就是分數偏低。</p>\n<ul><li><strong>評分器的選擇是成本與準確度的取捨。</strong>以程式碼為基礎的評分器（單元測試、字串檢查、靜態分析）可在每次 commit 時執行，但只能檢查已編碼的內容。以模型為基礎的評分器能捕捉細微差異，但會帶來自身的非確定性；請參閱<a href=\"/foundations/llm-judge-reliability\">LLM-as-judge 的分數可以信任嗎？</a>。人工評分器用來校準其他評分器。實際的評測套件會混用三者，並依各項檢查需要執行的頻率來搭配。</li><li><strong>單一分數無法顯示失敗是偶發還是必然。</strong>一個 5 次只解出 1 次的代理，與一個 5 次解出 4 次的代理，都無法通過 pass^5。後者加上重試機制後已接近可上線的表現，前者則是根本沒有解決該任務。</li><li><strong>受測單位是整個系統。</strong>任務資訊、工具、預算與模型都會影響分數，因此結果描述的是整體設定，而非只有模型。</li></ul>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>從真實的失敗出發。</strong>Anthropic 建議從出錯的案例中挑選 20 至 50 個任務，每個任務都有明確的規格與參考解答；CORE-Bench 從 42% 躍升到 95%，原因正是規格含糊。也要納入應該拒絕才是正確行為的負面案例，否則只有可解任務的套件無法偵測過度自信。</p>\n<p><strong>保持環境穩定，並以結果評分。</strong>不穩定的沙箱產生的雜訊，與效能退步難以區分。精確比對步驟會懲罰以不同路徑得到正確結果的代理，因此應對結果評分，並另外對執行軌跡評分。</p>\n<p><strong>針對各類代理產出的成果評分。</strong></p>\n<ul><li>程式開發：以單元測試評估結果，並以逐字稿檢視評估過程。</li><li>對話式：後端狀態加上以 LLM 評分標準評估語氣。</li><li>研究：將依據性、涵蓋範圍與來源品質分開檢查。</li><li>電腦操作：檢查介面與後端狀態，因為看似正確的畫面可能掩蓋失敗的操作。</li></ul>\n<p><strong>重複衡量各種設定。</strong>在一項涵蓋 18,000 條執行軌跡的研究中，結果變異有 54% 來自相同設定下每次執行之間的雜訊，而任務資訊對結果的影響比時間預算或模型大小更大。TRACE 發現，完全相同的重跑會讓 15% 至 36% 的結果翻轉。</p>\n<p><strong>分數變動時，要測試評分器。</strong>TRACE 在重新命名工具後，對未改動的執行軌跡重新評分：還原名稱後，0.250 的下降就消失了。</p>\n<p><strong>審查評量工具本身。</strong>一項排行榜稽核將 13 分的差距追溯到評分器：某個代理約有一半的回合從未觸發評分，卻被記錄為失敗。重新評分後差距消失，且無需重跑代理。</p>\n<p><strong>讓工具輸出載明其限制。</strong>輸出結果若未顯示上限或搜尋限制，會同時誤導代理與驗證器；在補上被省略的事實之前，驗證器接受了 90 個錯誤答案中的全部 90 個。</p>\n<p><strong>審查模擬工具。</strong>在四個基準測試中，34 個會修改狀態的工具共出現 7 項缺陷；其中一個臨床工具宣稱已寫入資料，實際上並未寫入，評分器卻將其評為成功。重複執行無法揭露每次都存在的缺陷。</p>\n<p><strong>留意飽和。</strong>接近上限時，評估就無法區分好與更好；請參閱<a href=\"/foundations/benchmark-production-reliability-gap\">高基準測試分數能預測正式環境的可靠度嗎？</a>。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>先審查評估，再動代理。</strong>手動閱讀失敗的逐字稿，找出含糊的規格、錯誤的參考解答，或漏掉有效路徑的評分器。</li><li><strong>從 20 至 50 個真實失敗開始</strong>，取自正式環境。</li><li><strong>同時回報 pass@k 與 pass^k。</strong>單一彙總數字會掩蓋你屬於哪一種情況。</li><li><strong>讓評分器類型配合執行頻率。</strong>每次 commit 用程式碼評分器；需要細緻判斷時用模型評分器；由人工校準自動化評分器。</li><li><strong>不只對輸出評分，也要評估執行軌跡。</strong></li><li><strong>為復原能力評分。</strong>失敗時只回覆「N 項檢查通過，請再試一次」，並回報累計解題率；Databricks 發現排名在第五次嘗試時翻轉。</li><li><strong>在責怪代理之前先重新評分。</strong>以舊格式對未改動的執行軌跡重新評分；若差距消失，就表示評分器變了。</li><li><strong>回報已評分的比例，並固定評估器版本。</strong>重新評分時要公布差異。</li><li><strong>每種設定執行多次，並回報分散程度。</strong></li><li><strong>將任務資訊、預算與工具視為評估維度。</strong>將自我驗證當作工具來測試，而不是提示詞中的一行指示。</li><li><strong>依合約檢查工具。</strong>確認回報的狀態與實際寫入的狀態一致，且輸出載明其上限與限制。</li><li><strong>淘汰已飽和的評估。</strong></li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>除錯對象錯誤：</strong>沒有檢查評估是否存在含糊規格或評分器錯誤，就直接修改代理。</li><li><strong>只有單一彙總分數：</strong>無法看出失敗是偶發還是全面性的。</li><li><strong>精確比對步驟：</strong>懲罰有效的替代路徑。</li><li><strong>沒有負面案例：</strong>過度自信不會被發現。</li><li><strong>把工具輸出當成真實基準：</strong>有缺陷或未標示限制的工具，會讓評分器獎勵從未發生的操作。</li><li><strong>無聲的評量工具錯誤：</strong>未評分的回合被算作失敗，在沒有任何錯誤訊息的情況下改變排行榜排名。</li><li><strong>脆弱的評分器：</strong>表面上的改動變成假的效能退步。</li><li><strong>只做一次性評估：</strong>首次嘗試的領先者，在代理開始重試後可能落後。</li><li><strong>單次執行比較：</strong>把變異誤認為真正的差異。</li><li><strong>歸因錯誤：</strong>在工具也有變動時，把功勞歸給模型。</li><li><strong>針對已飽和的評估進行最佳化。</strong></li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>請參閱<a href=\"/topic/agent-evaluation\">代理評估</a>；<a href=\"/topic/agent-benchmarks\">代理基準測試</a>，了解公開基準測試與自家評估的差異；<a href=\"/foundations/llm-judge-reliability\">LLM-as-judge 的分數可以信任嗎？</a>，了解以模型為基礎的評分器的失效情形；以及<a href=\"/foundations/benchmark-production-reliability-gap\">高基準測試分數能預測正式環境的可靠度嗎？</a>，了解如何將分數解讀為對正式環境的主張。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "databricks-2026-try-again-eval",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
+      "note": "'Try Again' evaluation: after a failure the agent learns only how many checks passed and retries in the same workspace, up to five attempts. On 97 curated SWE-bench-Live tasks, GPT-6 configurations solved about 55-67% more tasks by attempt five, and GPT-6 Sol went from nearly 10 points behind Sonnet 5 to 5 ahead. On the internal 100-task Databricks Bench V2, six agents solved 8-23% more. Vendor-reported, small task sets.",
+      "added": "2026-12-04",
+      "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+      "sid": "42aba4b2bcb643f7"
+    },
+    {
+      "id": "arxiv-2611-04399-silent-instrument-errors",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Silent Instrument Errors Reorder Agent Leaderboards",
+      "note": "Audits HAL and tau2-bench from published artifacts. A 13-point gap against a specialized scaffold came from the grader: the general agent ended conversations in a way that never triggered grading, so about half its episodes were stored as failures. Regrading closed the gap without rerunning any agent. Also found double-counted cost, grader actions logged as agent actions, and a mode check that cut four files' scores by 59-82 points with no error.",
+      "added": "2026-11-04",
+      "url": "http://arxiv.org/abs/2611.04399v1",
+      "sid": "7dfaaa125cb6bf17"
+    },
+    {
+      "id": "arxiv-2610-32110-warped-formatters",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers",
+      "note": "Tool output that omits search limits, result caps, or identifier namespaces misleads agents even when the tool computed correctly. Stating the omitted details cut unsupported claims for three of four failure types. In one test, verifiers moved from accepting 90 of 90 incorrect answers to rejecting 90 of 90. Verifiers caught the errors once given the missing facts. Abstract-level read only.",
+      "added": "2026-11-04",
+      "url": "http://arxiv.org/abs/2610.32110v1",
+      "sid": "bd36dcd4473fffd5"
+    },
+    {
+      "id": "episem-bench-2026-missing-evidence",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "EpiSEM-Bench: Evaluating Safety and Evidence Recovery in LLM Agents under Missing Evidence",
+      "note": "Executable benchmark of 300 matched unsafe/safe task pairs across six domains and ten models. Suppressing a safety-relevant fact from a tool response, while every returned statement stays true, can lead agents to take prohibited actions. Models differ widely in omission robustness and evidence acquisition; giving agents recovery access reduces unsafe execution for all ten. Abstract-level read only; per-model rates not verified.",
+      "added": "2026-10-23",
+      "url": "http://arxiv.org/abs/2610.31650v1",
+      "sid": "9831d6e2b082e033"
+    },
+    {
+      "id": "arxiv-2609-37315-executable-contract-audit",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments",
+      "note": "Checks each simulated tool against its advertised interface across 34 mutating tools in four benchmarks and confirms seven tool defects plus one evaluator property. On AgentDojo, at least 5 of 25 mutating tools diverge from their contract. On tau2-bench, the evaluator rewards a refuel of a suspended line and fails the repaired tool. A clinical benchmark's tool reports writes it never made, and its grader counts that message as success.",
+      "added": "2026-10-14",
+      "url": "https://arxiv.org/abs/2609.37315",
+      "sid": "ec84f4f58551c9cf"
+    },
+    {
+      "id": "arxiv-2610-11678-trace-verifier-brittleness",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "TRACE: Diagnosing Verifier Brittleness in Agentic Evaluation",
+      "note": "Protocol that mutates one part of an eval, compares paired runs, and rescores unchanged trajectories. Renaming tools cut a scripted agent's score by 0.250 with identical operations; restoring names at scoring time closed the gap. On tau2-bench (88 tasks), misleading tool names lowered every agent's reward 0.20-0.44, while identical reruns flipped 15-36% of outcomes. Two frontier judges disagreed on 57% of records.",
+      "added": "2026-10-09",
+      "url": "http://arxiv.org/abs/2610.11678v1",
+      "sid": "10abc73be739f08b"
+    },
+    {
+      "id": "arxiv-2610-01618-agents-are-systems",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Agents Are Systems, Not Models: Rethinking Agentic Evaluation",
+      "note": "Runs a coding agent on four scientific tasks that require operating specialist models, across more than 18,000 trajectories varying task information, reasoning approach, self-verification, time budget, and backbone model. 54% of outcome variance came from run-to-run variability within identical configurations. Task information had the largest effect, above time budget or model size; extra time helped only with enough information or a capable model. Verification tools changed behavior substantially; verification prompts had minimal effect.",
+      "added": "2026-10-02",
+      "url": "http://arxiv.org/abs/2610.01618v1",
+      "sid": "068e3817b6d56fbd"
+    },
+    {
+      "id": "anthropic-2026-demystifying-agent-evals",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Demystifying evals for AI agents",
+      "note": "Anthropic's guide to building agent evals. Names three grader types: code-based (fast, cheap, objective), model-based (flexible, non-deterministic, expensive), and human (best quality, slowest). Recommends starting from 20-50 real-failure tasks with unambiguous specs and reference solutions, positive and negative cases, isolated environments, and outcome grading over step matching. Defines pass@k and pass^k. Reports Opus 4.5's CORE-Bench score rising from 42% to 95% after fixing grading bugs, ambiguous specs, and stochastic tasks in the eval.",
+      "added": "2026-09-02",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "sid": "6c790a16de0afd2b"
+    },
+    {
+      "id": "agent-eval-design-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "A low eval score is a claim about two things at once: the agent's behavior and the eval's own correctness. Builders default to debugging the first without checking the second. Treat the eval as software that needs its own bug-fixing pass before trusting what it reports about the agent.",
+      "added": "2026-09-02"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "agent-benchmarks",
+      "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "e8c9660192a3f7be",
+      "summary": "ef122e0f5e86cf5d",
+      "sections[0].html": "18915c07fe0f70ac",
+      "sections[1].html": "145ecdfb8172ba7d",
+      "sections[2].html": "6fe1b55fed4e4a4d",
+      "sections[3].html": "2f8b739d9d2c0b59",
+      "sections[4].html": "407fc35d21430c9b",
+      "sections[5].html": "fba3428030a8d960",
+      "sections[6].html": "0cfdb07d711300ce"
+    }
+  }
+}

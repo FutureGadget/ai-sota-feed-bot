@@ -1,0 +1,109 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/model-switching-replay-gap",
+  "source_hash": "dd03fdcddca417d89c40073089da062be81920f9e6f569f918e1de9064fc4121",
+  "translated_at": "2026-12-06T09:01:52.844780+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "model-switching-replay-gap",
+  "title": "能否透過重播已記錄的軌跡來評估 AI 代理的模型路由器？",
+  "question": "Can you evaluate an agent's model router by replaying logged trajectories?",
+  "summary": "不能。在模型切換點對即時執行的 SWE-bench 代理執行分岔後發現，之後有 61-94% 的動作與記錄不一致，僅 3% 的已記錄狀態仍然有效，因此重播評估對每個取決於模型切換的結果都預測錯誤。",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-10-16",
+  "latest_evidence_added": "2026-10-16",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>若以「在已記錄軌跡的某一步換入較便宜的模型，再用其餘記錄檢查結果」的方式評估逐步模型路由器，評分的其實是一段在切換處就已不復存在的執行。Replay Gap 研究發現，即時切換模型後，<strong>之後有 61-94% 的動作會改變</strong>，而重播評分對每個取決於切換的結果都預測錯誤。依據重播數字上線的路由器，實質上等同未經測試。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>不能。重播替換假設無論由哪個模型產生被替換的那一步，軌跡的其餘部分都會以相同方式展開。在切換點對即時代理執行分岔並真正繼續執行，就能推翻這個假設：代理會走上不同的路徑，只有 3% 的已記錄狀態仍可到達，重播評估器正好在最關鍵的時候得出錯誤的結果。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>模型切換是分岔，不是編輯。</p>\n<ul><li><strong>重播把切換視為局部修補。</strong>替換一步，保留之後所有已記錄的步驟，再比對結尾。成本低：不需執行，也不需環境。</li><li><strong>現實會分支。</strong>從切換之後，新模型讀到的是由自己的動作所產生的工具輸出與錯誤，因此之後每一步都不同。兩次執行只共用前綴，之後再無交集。</li></ul>\n<p>解法是分支式 rollout：在切換點對真實軌跡分岔，重建沙箱，讓新模型執行，並與同模型的對照分岔比較。對照組可以區分分歧中有多少來自切換，又有多少來自一般的取樣雜訊。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>代理軌跡是一條由模型輸出、環境回應與下一次模型輸入所組成的鏈。每個輸入都取決於環境對上一個動作的回傳。在第 N 步切換模型後，第 N+1 步的輸入會由不同的工具呼叫、編輯或指令建構而成。下一個輸出因此產生分歧，進而改變下一次環境回應，差異逐步累積。持續讀取原始記錄的重播評估器，是拿被替換的那一步去對照一段已被該切換推翻的後續過程。</p>\n<p>對開發者而言，所量測到的分歧有三項特徵值得注意：</p>\n<ul><li><strong>分歧立即開始。</strong>多數早期切換在分岔後的第一個動作就產生分歧，遠高於同模型對照組的比率。</li><li><strong>執行後段的分歧較小，只是因為剩餘步驟較少</strong>，並不代表後期切換可以安全重播。</li><li><strong>結果翻轉雖少見但確實存在。</strong>每一次由已解決變成未解決、或由未解決變成已解決的翻轉，都出自切換組，對照組則從未發生，因此在重播記錄上衡量最終狀態的準確率，正好會漏掉實際部署會造成的改變。</li></ul>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>調降以重播衡量的路由器準確率的可信度。</strong>在以即時 rollout 確認之前，視為未經驗證。</li><li><strong>以分支式 rollout 評估。</strong>在決策點分岔，讓換入的模型在真實或忠實重建的環境中執行，並評估結果，而不是與記錄做差異比對。</li><li><strong>加入同模型對照組。</strong>沒有對照組，就無法區分取樣雜訊與切換效應。</li><li><strong>若路由器在早期就切換模型，應大量取樣早期切換點</strong>，因為首個動作的分歧在此最高。</li><li><strong>決定哪些歷史要跨過切換點。</strong>接手的模型會模仿所繼承的原始歷史中的習慣；應測試摘要式交接與原始交接的差異，尤其是在較弱模型的歷史交給較強模型時。</li><li><strong>將成本與正確性視為各自獨立的主張。</strong>前沿模型呼叫次數減少，可從記錄中正確量測；成功率不變則需要即時證據。成本面向詳見<a href=\"/foundations/agent-model-routing\">模型路由</a>。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>把重播替換的準確率當成即時正式環境的量測結果來回報。</li><li>假設切換只影響其本身那一步。</li><li>在評估中偏好後期切換點，因為那裡的分歧看起來較小。</li><li>執行切換實驗時沒有同模型對照組，把取樣雜訊誤判為切換造成的影響，或反之。</li><li>把路由器節省的成本視為可以放心上線的證明。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>路由策略本身詳見<a href=\"/foundations/agent-model-routing\">模型路由</a>，而在信任評估分數之前，如何稽核評估的正確性，詳見<a href=\"/foundations/agent-eval-design\">代理評估設計</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "new-model-old-habits-2026",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "New Model, Old Habits: Behavior Transfer under Model Swapping in Multi-Session LLM Agents",
+      "note": "Preprint. Studies multi-session agents that switch LLMs mid-history. The receiving model adopts reasoning and action patterns of the model that wrote the history; transfer is strongest with raw history and substantially reduced by summarization. Proposes DASH (direction- and authorship-aware summarization), which beats raw and naive-summary transfer in repeated swaps. The abstract gives no numbers.",
+      "added": "2026-10-16",
+      "url": "https://arxiv.org/abs/2610.19712",
+      "sid": "5ff62714bccfe1a7"
+    },
+    {
+      "id": "gonuguntla-2026-replay-gap",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "The Replay Gap: Static Evaluation of Model Switching in LLM Agents Scores the Wrong World",
+      "note": "COLM 2026. Forks live SWE-bench trajectories at a model swap, rebuilds the sandbox, and compares against same-model control forks (~900 rollouts). Swaps rewrite 61-94% of post-fork actions; 74-77% of early swaps diverge on the first action versus 6-35% of controls; 3% of logged states stay valid. All five outcome flips occur in swap arms, none in 359 controls. A log-stitching replay evaluator mispredicts every swap-dependent outcome (0.00-0.11 patch similarity).",
+      "added": "2026-09-05",
+      "url": "https://arxiv.org/abs/2608.08239",
+      "sid": "4e6b8920803e5949"
+    },
+    {
+      "id": "model-switching-replay-gap-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "A methodology result about evaluating model routers, not a routing-policy result. It says nothing about which routing policy to use, only that the common way teams check a policy before shipping measures something other than what production will do.",
+      "added": "2026-09-05"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "agent-benchmarks",
+      "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+    },
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "226147bc4bbb4e5b",
+      "summary": "93ecf23f752ef56d",
+      "sections[0].html": "7e44021bb0e71c43",
+      "sections[1].html": "ae75f4af6f640072",
+      "sections[2].html": "42d61d11e127a414",
+      "sections[3].html": "42e32e54091c82fc",
+      "sections[4].html": "885f11887e8c9cbe",
+      "sections[5].html": "1b7db0954717eb8f",
+      "sections[6].html": "5e3072c1c6990290"
+    }
+  }
+}

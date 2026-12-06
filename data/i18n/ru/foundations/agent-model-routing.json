@@ -1,0 +1,131 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/agent-model-routing",
+  "source_hash": "37bf6fe077ab3bee78d6369889a5aa9480f16f3f7ade108077e8b402eb53afd0",
+  "translated_at": "2026-12-06T08:26:19.799966+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-model-routing",
+  "title": "Когда агенту стоит направить вызов на более дешёвую модель вместо передовой?",
+  "question": "When should an agent route a call to a cheaper model instead of the frontier model?",
+  "summary": "Продакшен-роутеры сходятся к одной схеме: дёшево классифицировать каждый вызов или тред, по умолчанию использовать меньшую модель и переходить на передовую только по конкретному сигналу. Заявленное снижение затрат составляет 30–74%, но собственная стоимость классификатора может съесть пятую часть экономии.",
+  "status": "active",
+  "cluster": "operations",
+  "cluster_label": "Cost, latency, and operations",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-10-02",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если каждый вызов агента уходит в передовую модель, вы переплачиваете за возможности, которые большинству вызовов не нужны. В бенчмарке Switchyard от LangChain передовая модель понадобилась лишь для <strong>7% вызовов</strong>. Gartner прогнозирует, что к 2028 году стоимость инференса на один рабочий процесс вырастет более чем в пять раз, так что именно роутинг определяет, улучшится или ухудшится юнит-экономика при росте нагрузки.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Маршрутизируйте каждый вызов или тред по актуальному сигналу, а не по категории задачи. По умолчанию используйте дешёвую или среднюю модель и переходите на передовую, только когда дешёвый в вычислении сигнал показывает, что работе это нужно. Независимые роутеры в LangChain, Databricks и Glean построены по этой схеме и сообщают о <strong>снижении затрат на 30–74%</strong>. Общая оговорка: классификатор или судья, решающий об эскалации, сам стоит денег, и в одном бенчмарке он занял 21,2% расходов на маршрутизируемые вызовы.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Роутинг — это не «выбрать модель подешевле для такого типа задач». Продакшен-системы вычисляют свежий сигнал и различаются главным образом тем, где это делают:</p>\n<ul><li><strong>Эскалация</strong> (NeMo Switchyard) — начать с дешёвой модели; перейти на передовую после двух подряд отрицательных вердиктов судьи.</li><li><strong>Классификация сессии</strong> (Databricks Unity AI Gateway) — небольшой экстрактор один раз размечает задачу в начале сессии; метки повышают или понижают модель относительно средней по умолчанию.</li><li><strong>Классификация треда</strong> (LangChain Open SWE) — одно решение классификатора на тред выбирает быстрый, сбалансированный или производительный уровень.</li><li><strong>Декомпозиция</strong> (Glean Waldo) — предварительный фильтр разбирает запрос и выбирает инструменты до любого вызова передовой модели.</li></ul>\n<p>Стоимость складывается на всём пути эскалации, а не только в момент смены модели.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>Роутинг работает, потому что сложность распределена внутри задачи неравномерно. Задача по программированию или поддержке сочетает тривиальные операции чтения с несколькими сложными шагами планирования, поэтому большинство вызовов решаются на малой модели, а затраты концентрируются в небольшой доле вызовов. Это видно по разбиению 93/7 в Switchyard: передовая модель всё равно потратила 68,4% бюджета на свои 7% вызовов.</p>\n<p>Компромисс определяется тем, где вычисляется сигнал:</p>\n<ul><li><strong>Оценка каждого вызова</strong> — самая точная, но судья запускается на каждом шаге. Требование двух подряд отрицательных вердиктов отфильтровывает случайные единичные сбои, но ценой постоянных расходов на судью.</li><li><strong>Однократная классификация</strong> (на сессию или тред) дёшева, но не замечает дрейфа. Роутер Open SWE не перенаправляет тред, если тема меняется.</li><li><strong>Декомпозиция до генерации</strong> сокращает токены и задержку ещё до выбора модели, независимо от того, какая модель обрабатывает каждый шаг.</li></ul>\n<p>Качество нужно измерять по результату. Живой A/B-тест Open SWE показал <strong>снижение медианной стоимости треда на 64%</strong> при статистически неизменной доле смёрженных PR; вариант только с быстрой моделью сняли через день из-за жалоб пользователей. Его уровни были получены из границы «стоимость — возможности», а критерии — из собственных трейсов, поэтому ни то ни другое нельзя перенести на другого агента без изменений.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Маршрутизируйте по живому сигналу, а не по статическому правилу.</strong> Используйте вердикты судьи, метки сложности или шаг декомпозиции; не категорию задачи, тариф пользователя или время суток.</li><li><strong>Закладывайте в бюджет стоимость классификатора.</strong> Учитывайте расходы на судью или классификатор отдельной строкой; если они приближаются к размеру экономии, перейдите на однократную классификацию или более маленького судью.</li><li><strong>Проводите A/B-тест роутера по метрике результата.</strong> Сравнивайте смёрженные PR, решённые тикеты или успешность задач между маршрутизируемым и контрольным трафиком; одна стоимость скрывает потерю качества.</li><li><strong>Выводите уровни и критерии из собственных трейсов.</strong> Копирование чужих порогов пропускает шаг, на котором и держится роутинг.</li><li><strong>Явно решите, чем жертвовать в точности.</strong> Switchyard обменял 6 пунктов точности на снижение стоимости на 74%; перед запуском запишите, допустимо ли это для вашей нагрузки.</li><li><strong>Переклассифицируйте при дрейфе</strong>, если используется однократная классификация, а треды меняют охват по ходу работы.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Рассматривать роутинг как разовую замену на более дешёвую модель без пути эскалации обратно на передовую.</li><li>Игнорировать собственную стоимость судьи, которая может съесть пятую часть расходов на маршрутизируемые вызовы.</li><li>Маршрутизировать по категории задачи или тарифу пользователя и не замечать, что затраты сосредоточены в нескольких сложных вызовах.</li><li>Классифицировать один раз на тред и считать, что метка остаётся верной после смены темы.</li><li>Сообщать об экономии без сравнения по результату и выпускать роутер, который теряет в качестве больше, чем допускает сценарий.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>См. <a href=\"/topic/agent-cost\">стоимость агентов</a>, <a href=\"/topic/cost-controls\">контроль затрат</a> — о бюджетировании, которое дополняет роутинг, и <a href=\"/foundations/model-switching-replay-gap\">воспроизведение против живой оценки роутеров</a> — о том, почему точность роутера требует подтверждения в живом развёртывании.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "langchain-2026-open-swe-model-router",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "How to Build a Model Router in the Harness",
+      "note": "Live A/B of a harness-middleware router in Open SWE: one classifier decision per thread into fast, balanced, or performance tiers. Across 973 threads, median cost fell 64% ($0.94 vs $2.61); merged-PR rate held (29.2% vs 27.3%, p = 0.49). A fast-only arm was stopped after a day over quality complaints. Caveats: no mid-thread re-routing, sparse user feedback, criteria tied to Open SWE's task mix.",
+      "added": "2026-10-02",
+      "url": "https://www.langchain.com/blog/how-to-build-a-model-router-in-the-harness",
+      "sid": "378de5b0a4ef1ffb"
+    },
+    {
+      "id": "langchain-2026-switchyard-agent-routing-benchmark",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Agent routing benchmark: NVIDIA NeMo Switchyard",
+      "note": "145 multi-step agentic tasks (tau-squared-bench airline, BFCL; 6.3 calls each) under escalation-mode routing. A 30B model handled 93% of calls; Claude Opus 4.8 handled 7%. Cost fell 74% versus Opus-only ($0.026 vs $0.092 per task) for a 6-point accuracy drop (86.0% to 80.0%). The frontier model still took 68.4% of spend, and the escalation judge alone was 21.2% of routed spend.",
+      "added": "2026-08-19",
+      "url": "https://www.langchain.com/blog/switchyard-agent-routing-benchmark"
+    },
+    {
+      "id": "databricks-2026-unity-ai-gateway-smart-routing",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Smart Routing in Unity AI Gateway",
+      "note": "A small extractor model labels task complexity once at session start; the session defaults to a medium model and escalates only when labels call for frontier capability. Vendor-reported: 35% savings on internal benchmarks, 56% on public benchmarks, Opus 5 quality at under half the cost.",
+      "added": "2026-08-19",
+      "url": "https://www.databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task"
+    },
+    {
+      "id": "story-b6461cff58b0d468-glean-model-routing",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Frontier Model Cost and Open-Weights Popularity is Driving Demand for Model Routing",
+      "note": "Glean CEO interview: frontier prices rose 2-4x release over release. Glean's Waldo pre-filter decomposes a query and picks tools before any frontier call, cutting latency 50% and tokens 25%; Glean reports $0.45 per task versus $1.84 for a baseline. Company-reported, no published method.",
+      "added": "2026-08-19",
+      "sid": "b6461cff58b0d468"
+    },
+    {
+      "id": "story-c26d5834adc52fbd-gartner-inference-cost-forecast",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Inference Costs per Agentic Workflow to Increase More Than Fivefold Through 2028",
+      "note": "Analyst forecast: per-workflow inference cost for agentic AI rises more than 5x by 2028. A projection, not a measurement; it explains why routing is becoming a standing architecture decision.",
+      "added": "2026-08-19",
+      "sid": "c26d5834adc52fbd"
+    },
+    {
+      "id": "agent-model-routing-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "LangChain, Databricks, and Glean built routers independently and converge on one shape: classify cheaply before generation, default to a smaller model, escalate on a specific cheap signal rather than task type or user tier. They differ on the trigger's own cost; LangChain's judge alone took over a fifth of routed spend, so routing can move cost into the classifier instead of removing it.",
+      "added": "2026-08-19"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "cost-controls",
+      "title": "Cost controls: budgets, metering, and per-task attribution"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "522bd9002f7effdb",
+      "summary": "d911acfae0ddadc2",
+      "sections[0].html": "43107cc19b11dde8",
+      "sections[1].html": "e9e23c9ea24056c9",
+      "sections[2].html": "94c97a8825f15b3e",
+      "sections[3].html": "4fc5bc1770f11ce5",
+      "sections[4].html": "96ea6432dace9c03",
+      "sections[5].html": "aacb862f46119b09",
+      "sections[6].html": "824ddebc4c4c4343"
+    }
+  }
+}

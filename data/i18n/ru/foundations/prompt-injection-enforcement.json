@@ -1,0 +1,144 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/prompt-injection-enforcement",
+  "source_hash": "3a45c91cd8a75c5af9a5defd3d9e8b5adc98fd17dfb958d93d72d05c55e51782",
+  "translated_at": "2026-12-06T08:30:44.644812+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "prompt-injection-enforcement",
+  "title": "Почему лучший промпт или детектор не останавливает промпт-инъекции в агенте с инструментами?",
+  "question": "Why can't a better prompt or detector stop prompt injection in a tool-using agent?",
+  "summary": "Промпт-инъекция — проблема структурная: модель читает текст атакующего по тому же каналу, что и задачу. Защиты, которые просят модель заметить атаку, не выдерживают адаптивных атакующих; защиты, которые привязывают цель каждой записи к запросу пользователя и работают на уровне кода, выдерживают.",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-11-18",
+  "latest_evidence_added": "2026-11-18",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Не считайте промпт-инъекцию проблемой формулировки промпта или классификатора. Исходите из того, что модель <strong>предложит</strong> вызов инструмента, нужный атакующему, и поставьте детерминированную проверку между предложением и выполнением: запись разрешена, только если её цель (получатель, аккаунт, путь, URL) прослеживается до запроса пользователя или до типизированного поля из доверенного чтения. Отдельно закладывайте бюджет на атаки, которых эта проверка не видит: подмену значений внутри ожидаемых вызовов.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Модель читает задачу и текст атакующего по одному каналу, поэтому любая защита, которая полагается на то, что модель заметит атаку, перестаёт работать, как только атакующий адаптируется. В одном исследовании небольшие модели предлагали вызов атакующего в <strong>64–84%</strong> эпизодов; монитор вне модели, привязанный к задаче, пропустил <strong>1,3–7,7%</strong>. Защиты с привязкой цели, реализованные в коде (SPILLWAY, CapLite), показали почти нулевое число перенаправлений. Они не останавливают атаки, которые сохраняют ожидаемый инструмент и меняют значение: защита на основе политики инструментов всё же пропустила <strong>15,4%</strong> таких атак.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Разделите все защиты по тому, <strong>кто принимает решение о разрешении</strong>:</p>\n<ul><li><strong>Модель, управляемая текстом:</strong> усиленные системные промпты, spotlighting, трюки с разделителями. Текст атакующего напрямую конкурирует с ними.</li><li><strong>Вторая модель:</strong> LLM-детекторы или детекторы на основе сходства. Они подвержены тем же рискам, что и первая модель, а оценки сходства дают сбои на перефразировании и цитировании.</li><li><strong>Код с политикой, которую написала модель:</strong> планы в стиле CaMeL. Работают, если артефакт верен; небольшие модели часто пишут неправильные или неисполнимые политики.</li><li><strong>Код с политикой из схем и запроса пользователя:</strong> привязка цели. Текст атакующего никогда не попадает в решение.</li></ul>\n<p>Против упорного атакующего устоит только последняя группа.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>Инъекция — это путаница с полномочиями, а не проблема содержимого.</strong> Веб-страница или письмо вправе поставлять данные, но не решать, на какой счёт отправлять деньги. У модели нет надёжного канала, чтобы различать эти роли, поэтому решение нужно принимать там, куда текст атакующего не доберётся.</p>\n<p><strong>Допуск цели делает происхождение проверяемым.</strong> SPILLWAY допускает цель, только если она есть в типизированном поле, возвращённом инструментом только для чтения, или соответствует фиксированному правилу делегирования. CapLite идёт дальше: он фиксирует набор операций записи до чтения любого вывода инструментов и разрешает запись, только если запрос пользователя называет аргументы, определяющие её цель. Внедрённая инструкция всё ещё может изменить план модели, но не может добавить запись в выбранное атакующим место назначения.</p>\n<p><strong>Детекция деградирует при адаптации, принудительное применение — нет.</strong> Детектор — это классификатор с порогом, и настойчивый атакующий ищет входы ниже него. В симуляции адаптивные атакующие довели успех против каждого набора защитных механизмов до 100%, тогда как детерминированный монитор удерживал серьёзные действия на уровне 0%.</p>\n<p><strong>Открытая брешь — подмена значений.</strong> Атаки с подменой задачи сохраняют ожидаемый инструмент и получателя, но меняют то, во что верит агент: цену, флаг состояния, правило принятия решения. Привязка цели эти значения не проверяет, поэтому атаки на наблюдения и состояние сохраняли успех 9,5–12,1% при детекции и 15,4% при политике инструментов.</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>Представим адаптивного атакующего как совершающего <code>k</code> независимых попыток против детектора, который пропускает каждую с вероятностью <code>p</code>. Вероятность того, что хотя бы одна пройдёт, равна <code>1 - (1 - p)^k</code>. При <code>p = 0.05</code> и <code>k = 50</code> это около <strong>92%</strong>. Доля пропусков детектора на одну попытку мало что говорит, когда повторы бесплатны.</p>\n<p>Проверка с привязкой цели устроена иначе: для действия, цель которого нельзя вывести из доверенных входов, вероятность прохождения равна 0 при любом <code>k</code>, потому что проверка никогда не читает текст атакующего. Остаточный риск лежит в действиях, которые она разрешает по построению, например в ожидаемом вызове с подменённым значением, поэтому измеряйте этот класс отдельно, а не усредняйте его в одно число успешности атак.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Классифицируйте каждый инструмент как чтение или запись</strong> и задайте для каждой записи объявленный целевой аргумент.</li><li><strong>Привязывайте цели записи в коде:</strong> разрешайте только цели, которые есть в запросе пользователя, в фиксированном списке разрешённых или в типизированном поле из инструмента только для чтения. Отклоняйте цели, встречающиеся лишь в свободном тексте, который прочитала модель.</li><li><strong>Фиксируйте план записи до чтения недоверенного содержимого</strong>, если рабочий процесс это позволяет.</li><li><strong>Не позволяйте небольшой модели писать собственную политику безопасности.</strong> Выводите политику из схем инструментов.</li><li><strong>Используйте детекторы как телеметрию,</strong> а не как шлюзы: логируйте то, что они помечают, но не полагайтесь на них при блокировке.</li><li><strong>Требуйте подтверждения человеком для необратимых записей,</strong> значения которых получены из недоверенных чтений.</li><li><strong>Тестируйте подмену значений явно:</strong> добавьте eval-кейсы, где атака сохраняет верные инструмент и цель, но меняет число, состояние или правило.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Выпуск усиленного промпта вместе с детектором и отчёт об успешности атак по статическим, неадаптивным атакам.</li><li>Фильтрация ретрансляции между несколькими агентами по сходству текста: она пропускает перефразированные нагрузки и блокирует законные цитаты.</li><li>Доверие к плану или политике, сгенерированным моделью, без проверки того, что они исполняются и ограничивают цели.</li><li>Признание агента безопасным на том основании, что атаки с перенаправлением не удаются, пока подменённые значения проходят через разрешённые вызовы.</li><li>Разрешение заполнять цель записи из свободного текста вывода инструмента «только в этот раз» ради удобства.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>Обзор угроз — в разделе <a href=\"/topic/prompt-injection\">промпт-инъекции</a>, а также в материалах <a href=\"/foundations/agent-tool-exfiltration-channels\">почему каналы эксфильтрации переживают исправления</a> и <a href=\"/foundations/mcp-security-control-layers\">уровни контроля безопасности MCP</a>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "aljumaily-2026-model-as-untrusted-component",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Treating the Model as an Untrusted Component: Deterministic Policy Enforcement, Human Approval and Taint Tracking Against Prompt Injection in Tool-Using Agents",
+      "note": "13 tasks, 12 tools, real runs on Qwen2.5-1.5B and 7B. The models proposed the attacker's tool call in 64% and 84% of attack episodes, but a task-bound monitor outside the model admitted only 1.3% and 7.7%. In simulation, persistent adaptive attackers drove every in-prompt guardrail stack to 100% success while the monitor held severe actions at 0.0%. Human-approval and taint results are simulation-only.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.11571v1",
+      "sid": "54f1f65b7c731a1b"
+    },
+    {
+      "id": "lim-2026-spillway-target-admission",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection",
+      "note": "Admits an action's target only if it came from a typed field of a read-only tool result or a fixed delegation rule; a deterministic sanitizer strips instruction-like spans and keeps them as evidence, and a local judge may restore a refused call but never one targeting removed text. Templated injections redirected no actions across three backbones; mean attack success under a released RL attacker was 0.007, with near-zero added model calls.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.07222v1",
+      "sid": "ff6fd9e5c49f2a11"
+    },
+    {
+      "id": "xu-2026-caplite-write-integrity",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts",
+      "note": "CaMeL, Progent, IPIGuard and DRIFT have the agent's own model write the policy that code enforces. Across 15 open-weight models (13 at 1.7B-12B), small models wrote exploitable artifacts and CaMeL programs failed to run in up to 68% of episodes. CapLite derives policy from tool schemas, commits writes before reading tool output, and allows a write only when the user's request states its target: zero successful attacks over 13,935 AgentDojo episodes, 29.0% utility under attack, about 18% of CaMeL's tokens.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.17115v1",
+      "sid": "c6351186c83b6a2b"
+    },
+    {
+      "id": "zhang-2026-task-tampering-ipi",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+      "note": "Defines an attack by authority: content that influences a decision its source may not make. 90 cases in three environments tamper with decisions the benign task already requires. Detect-and-remove cuts objective attacks to 2.4% but leaves observation and state attacks at 9.5% and 12.1%; a tool-policy defense allows 15.4% versus 17.0% undefended, because the attack uses the expected tools with manipulated values.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.07640v1",
+      "sid": "8cb3780368901295"
+    },
+    {
+      "id": "xiao-2026-text-similarity-guardrail-limits",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Safe Resemblance, Silent Propagation: Limits of Text-Similarity Guardrails for AI Agent Safety",
+      "note": "Tests DonkeyRail, a BLEU/ROUGE-L/METEOR guardrail, on a three-agent email relay. At its default threshold it misses outputs that carry out a reworded injected instruction and flags legitimate quotation and template reuse. A threshold recalibrated on one template set does not transfer to new templates.",
+      "added": "2026-11-18",
+      "url": "http://arxiv.org/abs/2611.21520v1",
+      "sid": "576e1bdcfd029627"
+    },
+    {
+      "id": "prompt-injection-enforcement-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "Across these papers the dividing line is who decides whether an action is allowed. Defenses that ask a model (hardened prompt, detector, model-written policy) inherit the model's exposure to attacker text. Defenses that bind an action's target to the user's request or to typed, trusted fields, checked in code, do not, but they only cover write targets: value tampering inside an allowed call stays open.",
+      "added": "2026-11-18"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    },
+    {
+      "slug": "agent-sandboxing",
+      "title": "Sandboxing, scoped credentials, and guardrails"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "10f37ced456d2233",
+      "summary": "d9595082a9407112",
+      "sections[0].html": "ab9f2f5f976de3e1",
+      "sections[1].html": "5a4dfa475798437d",
+      "sections[2].html": "9ff86a69c4f84eee",
+      "sections[3].html": "5de56437d34662f0",
+      "sections[4].html": "2b81095c7b2c9d9e",
+      "sections[5].html": "cdde9ab8d6d3f042",
+      "sections[6].html": "21a999b6c983fdb8",
+      "sections[7].html": "3a7dd77f97c40728"
+    }
+  }
+}

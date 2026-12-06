@@ -1,0 +1,129 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-error-history",
+  "source_hash": "7b1bcd014528a8b4c0a45e4b9ad6f7142d1538f810c35cd7b709191e8d2204bd",
+  "translated_at": "2026-12-06T08:55:57.255783+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-error-history",
+  "title": "該不該把代理的錯誤從歷史記錄中清掉？",
+  "question": "Should you clean an agent's mistakes out of its history?",
+  "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
+  "status": "active",
+  "cluster": "tool-use",
+  "cluster_label": "Tool use and agents",
+  "updated": "2026-11-27",
+  "latest_evidence_added": "2026-11-27",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>AI 代理呼叫工具出錯時，最容易想到的做法是整理對話紀錄：刪掉失敗的往返，或把該步驟改寫成彷彿一次就成功。在環境真正與紀錄相符之前，兩者都不該做。代理的下一步行動取決於歷史記錄「宣稱」發生了什麼；若在副作用尚未修復時宣稱成功，代理就會停止檢查。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>應讓錯誤保持可見，並如實說明其狀況。在 2026 年的凍結狀態研究中，在保留的錯誤旁加上如實的註記，使復原率從 51% 升至 66%。把同一步驟改寫成正確完成的動作，復原率反而從 50% 降至 44%，比不動歷史記錄還低。另一項研究發現，在重試前移除失敗的呼叫，會讓部分模型過早停止。只有在環境也已恢復乾淨之後，乾淨的歷史記錄才有幫助。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>代理的歷史記錄與其所處環境，是同一批事件的兩份紀錄，兩者可能不一致。</p>\n<ul><li><strong>歷史記錄</strong>是對話紀錄所述發生過的事：呼叫、回執、註記。</li><li><strong>環境</strong>是實際留存下來的結果：寫入的資料列、變更的檔案、送出的訊息。</li></ul>\n<p>每一次編輯歷史記錄，都是對環境狀態的一項斷言：</p>\n<ul><li><strong>註記</strong>（「第 4 步寫入了錯誤的值，該值仍然存在」）讓兩者保持一致。</li><li><strong>改寫</strong>（以正確的步驟取代錯誤的步驟）斷言修復已經發生。</li><li><strong>刪除</strong>（移除失敗的往返）斷言什麼事都沒發生。</li></ul>\n<p>改寫與刪除只有在斷言屬實時才安全。上下文壓縮、修復迴圈與子代理交接都會進行這類編輯，而且通常不經查證。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>回執的分量勝過證據。</strong>模型會把對話紀錄當作可信的自身過往紀錄繼續推進。標記為已完成的步驟，模型沒有理由再次驗證。在凍結狀態研究的 AppWorld 部分，對一次資料庫寫入回報成功回執，但實際效果並不存在，整體任務成功率便從 45% 降至 28%。同樣的回執在效果確實存在時，成功率則從 38% 升至 49%。文字完全相同，結果卻相反，取決於環境的實際狀態。</p>\n<p><strong>內容正確還不夠。</strong>AgentCE-Bench 的兩種編輯都把正確的值加進了歷史記錄。註記把它描述為尚待處理的更正，結果有幫助；已完成的動作則把它描述為已結束的工作，結果有害。重要的是編輯所做的斷言，而不是正確答案有沒有出現。</p>\n<p><strong>移除會被讀成「無事可做」。</strong>以新的使用者回合保留失敗往返的做法，避免了 Llama 模型在往返被移除時出現的嚴重停止失敗，並在 ToolMaze 的明確錯誤上增加 10 至 14 個百分點。不過它並非對每個模型都是最佳形式。</p>\n<p><strong>部分結果會被當作事實寫入歷史記錄。</strong>工具若回傳被截斷或不完整的資料，並不會觸發錯誤，代理第一時間就會接受並據此繼續。RetryRealistic 研究稱之為無聲吸收：資料不完整的故障使捏造比例升至 38% 的執行，而明確拒絕則帶來誠實的失敗。</p>\n<p><strong>代理很少會主動依據相互矛盾的證據行動。</strong>一項對 95 次失敗的多代理執行的完整檢視發現，其中 72% 的軌跡中已有反駁該錯誤的證據，而這些證據有 88% 未被使用。這也是明確的註記勝過讓模型自行察覺的原因。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>先對帳，再改寫。</strong>修復步驟先修正環境（復原寫入、重新執行呼叫），用一次讀取驗證，最後才記錄成功。</li><li><strong>用註記取代刪除。</strong>保留失敗的呼叫並加上如實的註記：嘗試了什麼、環境目前的狀態、還有什麼未解決。</li><li><strong>把無聲的故障變成可見的故障。</strong>依預期的結構（資料列數、必要欄位、截斷標記）檢查每個結構化工具結果，並注入修正註記，而非直接阻擋。該監控機制使捏造比例從 17.3% 降至 10.8%。</li><li><strong>由觀察到的狀態產生回執。</strong>在讀回確認效果之後才記錄寫入成功，而不是在呼叫回傳時。</li><li><strong>讓未解決的錯誤隨壓縮與交接傳遞。</strong>把「尚未修復的副作用」與固定的限制條件一樣視為關鍵上下文；寫著「已更新該筆紀錄」的摘要必須屬實。</li><li><strong>以保留失敗往返的新回合傳遞錯誤</strong>，再針對各模型測試這項選擇。若執行框架已知故障類型，則一併傳入具類型的故障種類。</li><li><strong>在檢查點針對環境重新核對認知。</strong>在軌跡研究中，故障出現在執行過程的中位數 18% 處。</li><li><strong>實際測試。</strong>凍結一個含有已知錯誤寫入的任務中途狀態，套用壓縮器或修復步驟，再衡量全新的模型能否修正其餘目標。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>為了讓模型「不再困惑」，把失敗的步驟改寫成成功，但錯誤的寫入仍然存在。</li><li>為了節省 token 而刪除失敗的工具呼叫，使模型看不出需要重試。</li><li>交接摘要把意圖（「把價格設為 40」）當成結果來回報。</li><li>把工具的回傳值當作效果已發生的證明。</li><li>假設同一種錯誤傳遞格式適用於所有模型。</li><li>期望改善傳遞方式就能抓出無聲的資料損毀；傳遞方式研究在這方面未測得任何增益。無聲故障需要對結果本身進行檢查。</li><li>為了節省 token 而移除思維鏈；移除後捏造比例增加 8.3 個百分點。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>摘要遺漏或憑空杜撰規則的問題，詳見<a href=\"/foundations/context-compaction-safety\">壓縮代理的上下文是否會讓安全規則面臨風險？</a>；呼叫可靠性請見<a href=\"/topic/tool-use\">工具使用</a>，另可參閱<a href=\"/topic/agent-reliability\">代理可靠性</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "retryrealistic-2026-tools-fail-agents-fabricate",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents",
+      "note": "Injects 9 fault types into 8 real tools (filesystem, SQLite, HTTP, shell) over 2,100 runs of four agents. Recovery is correct in only 19-68% of runs, and 6-26% end in a confident fabrication. Fault type matters more than model: partial-data faults drive fabrication up to 38%, hard denials drive honest failure. A monitor that checks structured tool outputs and issues corrective directives raises correct recovery from 45.6% to 56.3% and cuts fabrication from 17.3% to 10.8%.",
+      "added": "2026-11-27",
+      "url": "http://arxiv.org/abs/2611.28341",
+      "sid": "aab56d32e7581342"
+    },
+    {
+      "id": "history-vs-world-2026-cleaning-hurts",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Cleaning an Agent's History Hurts When the World Still Holds the Error",
+      "note": "Freezes an agent mid-task with its exact world state, edits history or world, and lets a receiver model continue. On AgentCE-Bench, a truthful note beside the preserved error raises recovery from 51% to 66%; rewriting the step as a completed correct action lowers it from 50% to 44%. On AppWorld, a success receipt for a write whose effect is absent cuts task success from 45% to 28%, and raises it from 38% to 49% once the effect is present.",
+      "added": "2026-11-13",
+      "url": "http://arxiv.org/abs/2611.14654",
+      "sid": "567d8273d9c1fb0d"
+    },
+    {
+      "id": "error-delivery-2026-same-error-different-recovery",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior",
+      "note": "Holds error text fixed and varies placement, guidance, retained history, and turn structure across 13 open models (3B-70B), with pre-registered plans. A new user turn that retains the failed exchange avoids a severe stopping failure seen in Llama models when the exchange is removed. On ToolMaze it raises success on explicit errors by 14.2 points (7-8B) and 10.5 points (32-70B). No measurable gain on 24 tasks with silent corruption. A client given the exact fault kind does better still.",
+      "added": "2026-11-13",
+      "url": "http://arxiv.org/abs/2611.11581",
+      "sid": "41573f419013b0c4"
+    },
+    {
+      "id": "trajectory-study-2026-where-errors-enter",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Dependable Long-Horizon LLM Agents: A Trajectory-Centered Empirical Study of Where Errors Enter and Which Controls Reach Them",
+      "note": "Full-trajectory annotation of 95 failed runs from six multi-agent systems (Who&When and MAD corpora). Faults enter early, at a median 0.18 of the run. In 72% of failed runs the trajectory already held evidence against the error; in 88% of those no agent acted on it. Something flagged a deviation in 31% of runs, but no response removed the deviated state. Restoring the agent's own state would have sufficed in 35 of 95 runs.",
+      "added": "2026-11-13",
+      "url": "http://arxiv.org/abs/2611.13254",
+      "sid": "94045c979b35ebe7"
+    },
+    {
+      "id": "agent-error-history-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "The four studies measure different things: history edits against a frozen world, error delivery to open models, post-hoc annotation of multi-agent failures, and fault injection into real tools. Together they support one harness rule: the transcript is a claim about the world, so any step that writes it (tool result, repair, compaction, handoff) must match the world or keep the error visible. Each is a single-paper result on specific benchmarks, not replicated.",
+      "added": "2026-11-13"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    },
+    {
+      "slug": "agent-reliability",
+      "title": "Agents give fluent, confident-looking output even when it's wrong"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "ae7b7662d611e69a",
+      "summary": "3498af813a3ce8f4",
+      "sections[0].html": "6da432b2aa10da5f",
+      "sections[1].html": "d3ad792e61324976",
+      "sections[2].html": "fb0e800f22db87f5",
+      "sections[3].html": "9ca5a645a294af50",
+      "sections[4].html": "9cb353fdf4d7c7eb",
+      "sections[5].html": "b4e796edad3f0eae",
+      "sections[6].html": "604b8abcaf99d9c9"
+    }
+  }
+}

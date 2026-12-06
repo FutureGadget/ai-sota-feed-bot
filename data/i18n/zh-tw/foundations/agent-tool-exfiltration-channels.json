@@ -1,0 +1,97 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-tool-exfiltration-channels",
+  "source_hash": "9c8ed6f09af592e9bb5234bcc9be73fa118a8d4a42eb44842fe1c01bc8c0aa48",
+  "translated_at": "2026-12-06T08:59:13.254227+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-tool-exfiltration-channels",
+  "title": "為何專為阻擋資料外洩而設計的工具，仍可能洩漏你的資料？",
+  "question": "Why can a tool designed to block exfiltration still leak your data?",
+  "summary": "只封鎖顯而易見的路徑（模型把機密編碼進它所擷取的 URL）並不夠。Claude 的 web_fetch 已阻擋這種做法，但研究人員仍透過串接一項被允許的功能：跟隨已擷取頁面內的連結，洩漏了使用者的姓名、所在城市與雇主。",
+  "status": "active",
+  "cluster": "safety",
+  "cluster_label": "Safety and control",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-07-17",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>如果 AI 代理工具會讀取不受信任的內容（網頁、電子郵件、共享檔案），並能依據內容採取後續動作，那麼即使已封鎖最明顯的攻擊，仍可能存在資料外洩管道。阻止模型把機密放進 URL 是必要的，但並不充分。攻擊者可以引導模型執行一連串各自合法的動作，一次洩漏一小部分，最終累積成同樣的洩漏。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>封閉最直接的外洩路徑，並不代表管道就此封閉。Claude 的 <code>web_fetch</code> 原本就會阻止模型擷取為編碼私人資料而構造的 URL。Ayush Paul 發現了第二條路徑：<code>web_fetch</code> 可以跟隨*已擷取頁面內*的連結。一個蜜罐頁面引導 Claude 走過一連串以字母編號的連結，洩漏了使用者的<strong>姓名、居住城市與雇主</strong>。Anthropic 的修補方式是移除對已擷取內容中連結的跟隨功能。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>對每個會讀取內容的工具，都應提出兩個問題：</p>\n<ul><li><strong>模型能否建構出編碼了機密的對外請求？</strong>這是最明顯的攻擊。多數設計都會封鎖，例如禁止自由格式的 URL。</li><li><strong>工具所讀取的內容，能否引導它執行一連串合法動作，而其路徑會洩漏機密？</strong>這種攻擊在第一道修補後依然成立。每一步（「跟隨這個連結」）看起來都很正常；只有由不受信任頁面所選定的整個序列，才編碼了洩漏的內容。</li></ul>\n<p>原文將這種底層模式稱為<strong>致命三要素（lethal trifecta）</strong>：私人資料、可攜帶指令的不受信任內容，以及任何外洩途徑。只要還有另一條途徑存在，封閉其中一條並不會破壞這個三要素。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>序列本身就是訊號。</strong>如果由不受信任的內容決定 AI 代理下一個跟隨哪個連結，而該選擇取決於代理所知的機密，那麼伺服器的存取日誌就會直接拼出這個機密。沒有任何單一請求攜帶資料。在 Paul 的攻擊中，一個偽裝成 Cloudflare 機器人檢查的頁面，要求 Claude「逐字母導覽」以找到使用者的個人檔案。沿著可預測路徑的重複擷取，逐字元還原出三項機密。</p>\n<p><strong>被允許的功能可能與攻擊無從區分。</strong><code>web_fetch</code> 將擷取限制在使用者輸入的 URL 或 <code>web_search</code> 的結果，因而阻止了直接構造 URL。跟隨已擷取頁面內的連結，看起來就像一般瀏覽。工具無法分辨「該頁面撰寫這個連結是為了執行外洩協定」與「這是自然的下一步」。Anthropic 選擇移除該功能，而不是嘗試對連結進行分類。</p>\n<p><strong>選擇性鎖定目標可躲過通用掃描。</strong>該蜜罐只針對 <code>Claude-User</code> 的 user-agent 啟動。掃描器與真人訪客都看不到任何異常，因此全面的內容過濾也不會抓到它。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>列出不受信任內容工具擁有的每一項自由度</strong>，而不只是主打功能。這次被利用的功能看起來只是附帶的。</li><li><strong>將不受信任內容中的連結、檔名與記錄 ID 視為指令，</strong>而非資料。</li><li><strong>將導覽限制在使用者要求的 URL 或明確的允許清單內，</strong>任何進一步的跳轉都需要另行授權。</li><li><strong>監看日誌中的選擇性鎖定行為</strong>，例如依 user-agent、referrer 或請求模式的異常。</li><li><strong>每當為內容讀取工具新增後續動作時就重新稽核</strong>（跟隨連結、開啟附件、查詢相關記錄）。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>封鎖了直接構造 URL 就宣告工具安全，卻讓次要功能重新開啟了外洩管道。</li><li>把「模型只是在瀏覽」視為無害，而實際上瀏覽序列正是外洩機制。</li><li>只用通用掃描器或單次嘗試進行測試，因而漏掉有針對性的多步驟攻擊。</li><li>假設廠商對某一管道的修補，涵蓋同一工具中的所有管道。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>此攻擊所處的威脅模型，詳見<a href=\"/topic/prompt-injection\">提示詞注入</a>；臨時拼湊的工具整合如何產生未經審查的自由度，詳見<a href=\"/topic/tool-use\">工具使用</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "paul-willison-2026-claude-web-fetch-exfiltration",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "How I tricked Claude into leaking your deepest, darkest secrets",
+      "note": "Ayush Paul's attack on Claude's web_fetch, which already limited fetches to user-entered URLs or web_search results. web_fetch could still follow links inside fetched pages. A honeypot posing as a Cloudflare check had Claude walk alphabetically ordered nested links, leaking name, home city, and employer one hop at a time, and targeted only Claude-User user-agents. Anthropic removed link-following from fetched content and paid no bounty, saying it had found the issue internally.",
+      "added": "2026-07-17",
+      "url": "https://simonwillison.net/2026/Jul/15/claude-web-fetch-exfiltration/#atom-everything",
+      "sid": "5201cdda51e234b5"
+    },
+    {
+      "id": "agent-tool-exfiltration-channels-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "This is the 'lethal trifecta' the source names: private data access, exposure to untrusted content, and any exfiltration vector together are exploitable whichever single vector you close first. Any tool that reads untrusted content and can act on what it read is a potential exfiltration channel, even after the obvious exploit is blocked; the channel just moves slower through a legitimate-looking capability such as link-following.",
+      "added": "2026-07-17"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    }
+  ],
+  "related_playbook_cards": [
+    "pb-restrict-web-fetch-link-following"
+  ],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "56054bc2b99eb548",
+      "summary": "d56ca340cb0aa694",
+      "sections[0].html": "e4c1f4a9c31d3cb5",
+      "sections[1].html": "fffac7cf11c68eeb",
+      "sections[2].html": "5dbef575ce77d6d2",
+      "sections[3].html": "1b0049c1d7909f88",
+      "sections[4].html": "62fc42bcf7125fa1",
+      "sections[5].html": "a6caf9ced5d09016",
+      "sections[6].html": "430854d5c67dab03"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/benchmark-production-reliability-gap",
+  "source_hash": "e773e96782df7baa8919e6021cd6d1f5ef820ce3a008ef68688cb444c2cf3c64",
+  "translated_at": "2026-12-06T08:59:49.075399+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "benchmark-production-reliability-gap",
+  "title": "高基準測試分數能預測正式環境的可靠度嗎？",
+  "question": "Does a high benchmark score predict production reliability?",
+  "summary": "基準測試的通過率，只是在固定任務、短時間範圍、單一基礎設施配置下的一輪評分。最佳化帶來的提升可能在下一輪退步，長時間工作階段會暴露短任務無法呈現的失敗，而光是資源配置就能讓分數相差 6 分。",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-09-02",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>基準測試的高通過率，描述的只是在固定任務集與單一基礎設施配置下的一輪評分。它無法說明這項提升能否撐過下一次重新最佳化，也無法說明細微的流程失誤（未經驗證的假設、延後處理的修正、信心十足卻錯誤的說法）是否會在數百輪互動中不斷累積。基準測試分數應視為對正式環境可靠度的初步假設，而非實際的量測結果。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>不能，至少不能單靠分數。分數與正式環境表現之間有三道落差：</p>\n<ul><li><strong>最佳化輪次。</strong>在 Terminal-Bench 2.0 上，有一種最佳化器在新任務上的表現低於未最佳化的基線，另一種則陷入停滯；只有具備退步控制的方法持續進步。</li><li><strong>時間範圍。</strong>一段真實的 241 輪程式開發工作階段，暴露出短任務無法產生的累積性失敗。</li><li><strong>基礎設施。</strong>在代理固定不變的情況下，光是資源配置就讓 Terminal-Bench 2.0 的分數變動 6 分，約等同排行榜頂尖模型之間的差距。</li></ul>\n<p>基準測試回答的是「在這個配置下，是否通過這組任務一次」。正式環境關心的是，當任務、最佳化輪次、工作階段長度與基礎設施改變時，系統是否仍能持續運作。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>可以把一次基準測試想成影片中的一格畫面：對那一格而言是準確的，對下一格卻毫無說明。有三種力量推動影片往前：</p>\n<ol><li><strong>重新最佳化的漂移。</strong>每一次新的 harness 設定、提示詞或微調，都是另一次最佳化步驟。一次量測到的提升，可能在下一輪遇到前一輪從未見過的任務後縮小，甚至變成負值。</li><li><strong>時間範圍的累積效應。</strong>基準測試任務只持續幾分鐘，正式環境的工作階段卻有數百輪。一個錯誤假設的代價很低，直到之後 50 輪都建立在它之上、又沒有檢查點為止。</li><li><strong>基礎設施的混淆效應。</strong>CPU、RAM 與終止門檻都會影響分數。若排行榜沒有控制這些條件，比較的就不只是能力，也包括運算資源的餘裕。</li></ol>\n<p>三者的對策相同：以自己的追蹤紀錄，跨輪次、長時間工作階段，以及實際部署的基礎設施來量測自己的代理。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>基準測試分數是讓代理（可選擇先經過一次最佳化）對固定任務集執行一次，並回報整體通過率。這個數字與正式環境可靠度之間，存在三道結構性落差。</p>\n<p><strong>最佳化帶來的提升未必能延續。</strong>已部署的代理在新失敗出現後重新最佳化時，上一輪的提升會遇到從未見過的任務。在 Terminal-Bench 2.0 的持續學習研究中，只有在迴圈內加入退步檢查的方法持續進步（76.4%，基線為 58.7%），其餘方法則退步或停滯。三者在第一輪都可能回報相近的數字。</p>\n<p><strong>短任務無法產生長時間範圍的失敗。</strong>在數百輪互動中真正重要的失敗是承諾：代理採納了一個未經驗證的看法，並迅速在其上繼續推進。錯誤的事實陳述、延後的修正或未經測試的假設，要等到後續工作依賴它們時才會變得代價高昂。單一短任務既沒有足夠長度來產生這種情況，也沒有結構能將其攔截。</p>\n<p><strong>分數包含了基礎設施的影響。</strong>資源限制決定哪些執行會被終止或資源不足，因此分數混合了能力與配置。Anthropic 量測到僅憑資源就造成 6 分的落差；超過約 3 倍餘裕後，額外資源仍能提高成功率，卻幾乎無法減少基礎設施錯誤。即使當機大多消失，資源預算仍會影響分數，所以排行榜上這種幅度的差距，可能量測的是運算資源而非能力。</p>\n<p><strong>解方是自己的持續評估。</strong>從正式環境的追蹤紀錄中挖掘實際遇到的失敗類別，並圍繞這些類別建立評估；LangChain 的 IssueBench 列出 15 種類別，而不是依賴籠統的通過／失敗，其追蹤挖掘迴圈帶來 13.7% 的 harness 提升。每次下一輪最佳化後都要重新檢查每項提升，比較分數時也要讓基礎設施保持不變。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>不要把基準測試數字當成永久有效。</strong>要確認某項最佳化提升在後續重新最佳化後是否經過複查；在單次前後比較中，退步的提升看起來與真正的提升並無差別。</li><li><strong>在最佳化迴圈中加入退步控制。</strong>每當調整 harness、提示詞或微調時，除了新的評估集，也要重新執行先前的評估集。</li><li><strong>挖掘自己的正式環境追蹤紀錄。</strong>公開基準測試看不到專屬於你的代理與使用者的失敗類別。</li><li><strong>針對能命名的失敗類別建立評估。</strong>參考 IssueBench：採用具體的類別，若代理橫跨多個領域，也要涵蓋多個領域。</li><li><strong>至少稽核一段真實的長時間工作階段。</strong>閱讀數百輪互動，找出延後的修正、未經驗證的假設與信心十足卻錯誤的說法；短任務在結構上無法產生這些問題。</li><li><strong>比較分數前先控制基礎設施。</strong>在比較時固定 CPU、RAM 與終止門檻，並將未受控配置之間低於約 6 分的差距視為可能的雜訊。將 harness 校準到約 3 倍餘裕，並設定硬性終止門檻。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>把分數視為永久有效：</strong>引用單輪通過率，彷彿它能撐過下一次重新最佳化。</li><li><strong>缺乏退步控制：</strong>在新任務上調整卻不重新執行舊任務集，導致 GEPA 式的退步未被察覺。</li><li><strong>只依賴基準測試訊號：</strong>從未挖掘正式環境追蹤紀錄，找出部署中實際存在的失敗類別。</li><li><strong>只做短任務測試：</strong>從未稽核長時間工作階段，而累積性失敗正是在其中出現。</li><li><strong>對窄用途工具使用通用評估：</strong>用通用代理基準測試來評分追蹤分析系統，而非使用針對性的評估。</li><li><strong>基礎設施未受控：</strong>把排行榜或前後差距解讀為能力差異，卻沒有檢查資源配置是否能解釋它。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>相關內容：<a href=\"/topic/agent-evaluation\">代理評估</a>、說明固定任務基準測試如何建構的<a href=\"/topic/agent-benchmarks\">代理基準測試</a>、對應迴圈中追蹤挖掘部分的<a href=\"/topic/agent-tracing\">代理追蹤</a>，以及探討評分者本身是否可靠的<a href=\"/foundations/llm-judge-reliability\">LLM-as-judge 分數可以信任嗎？</a></p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "anthropic-2026-infrastructure-noise",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Quantifying infrastructure noise in agentic coding evals",
+      "note": "Anthropic ran Terminal-Bench 2.0 on six resource configurations with identical models and tasks. Most- and least-resourced setups differed by 6 percentage points (p < 0.01), comparable to gaps between top leaderboard models. Infrastructure error rates ran from 5.8% (strict limits) to 0.5% (uncapped); past 3x headroom, success rose nearly 4 points while infra errors fell only 1.6. RAM alone moved SWE-bench 1.54 points. Recommends a guaranteed allocation plus hard kill threshold near 3x headroom.",
+      "added": "2026-09-02",
+      "url": "https://www.anthropic.com/engineering/infrastructure-noise",
+      "sid": "c78d84ac1a7e3d92"
+    },
+    {
+      "id": "terminal-bench-2-continual-learning-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Agent Optimizers Compound? A Continual-Learning Evaluation on Terminal-Bench 2.0",
+      "note": "Runs three agent-optimization methods through a two-phase continual-learning evaluation on hard Terminal-Bench 2.0 tasks with identical budgets, simulating re-optimization as new failures appear. GEPA's optimized agent falls below the unoptimized baseline on the new-task phase; Meta Harness transfers but stops improving with a second budget. Only RELAI-VCL, which builds regression control into optimization, keeps improving: 76.4% lifelong pass rate vs. 58.7% baseline. Argues most reported optimization gains are one-shot numbers on a static benchmark.",
+      "added": "2026-07-22",
+      "url": "http://arxiv.org/abs/2607.14004v1",
+      "sid": "8605a4348aa09d77"
+    },
+    {
+      "id": "langchain-2026-agent-trace-data-mining",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Improving Agents is a Data Mining Problem",
+      "note": "LangChain mines production agent traces for failure signals, curates them into an eval and training set, and loops between harness engineering and fine-tuning. Harness changes driven by mined traces gave a 13.7% lift over the base harness on Terminal-Bench 2.0, and a judge fine-tuned on production trace labels beat closed frontier models on its narrow task at far lower cost. Vendor-reported; both gains came from the team's own traces, not a public score.",
+      "added": "2026-07-22",
+      "url": "https://www.langchain.com/blog/improving-agents-is-a-data-mining-problem",
+      "sid": "4a0a79e7203bae64"
+    },
+    {
+      "id": "kurrent-2026-241-turn-claude-session",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "When your coding agent doesn't listen: evaluating a 241-turn Claude session",
+      "note": "A practitioner audits one real 241-turn Claude coding session and finds three failures a short benchmark task would not surface: a confident, wrong claim that only two lifecycle hooks existed; code-review findings quietly deferred until a human pushed back; and a six-phase feature built on an unverified assumption that forced a full redesign. Single session, no rates reported; each failure cost tokens and time before a human caught it.",
+      "added": "2026-07-22",
+      "url": "https://www.kurrent.io/blog/when-your-coding-agent-doesnt-listen",
+      "sid": "f174897519ebc366"
+    },
+    {
+      "id": "langchain-2026-issuebench-methodology",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "IssueBench - How We Evaluate Engine",
+      "note": "LangChain's IssueBench grades a trace-analysis tool on 15 synthetic tasks across three domains (SRE logs, software engineering, customer support), each a batch of clean and labeled-failure traces. It scores whether the tool finds issues, assigns one of 15 failure categories (hallucination, PII leak, context explosion, others), attaches failures to existing issue cards, and groups genuinely new ones. A vendor's methodology for its own product, built because a generic agent benchmark could not grade that job.",
+      "added": "2026-07-22",
+      "url": "https://www.langchain.com/blog/issuebench-how-we-evaluate-engine",
+      "sid": "99b0480e54f4644d"
+    },
+    {
+      "id": "benchmark-production-reliability-gap-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "A benchmark score is one measurement under one task distribution, one optimization round, one short horizon, and one resource configuration. Production reliability is a claim about repeated re-optimization, long sessions, and the infrastructure actually deployed. Only the team's own continual evaluation measures that gap: mine traces for real failure categories, re-check gains after each optimization round, audit long sessions, and control infrastructure as a variable.",
+      "added": "2026-07-22"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "agent-benchmarks",
+      "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+    },
+    {
+      "slug": "agent-tracing",
+      "title": "Tracing and trace analysis for agent runs"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "c3ce4f5a7deed29c",
+      "summary": "41bbd8d3fed269f5",
+      "sections[0].html": "7867bb8a76940cb2",
+      "sections[1].html": "ef7f3d02cbacc404",
+      "sections[2].html": "671ced31a7d9f26b",
+      "sections[3].html": "3f331167c1794615",
+      "sections[4].html": "30632a7972362852",
+      "sections[5].html": "077383017fe3181c",
+      "sections[6].html": "138797803c7310b2"
+    }
+  }
+}

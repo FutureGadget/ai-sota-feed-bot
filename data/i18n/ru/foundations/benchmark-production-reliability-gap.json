@@ -1,0 +1,139 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/benchmark-production-reliability-gap",
+  "source_hash": "e773e96782df7baa8919e6021cd6d1f5ef820ce3a008ef68688cb444c2cf3c64",
+  "translated_at": "2026-12-06T08:28:06.612794+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "benchmark-production-reliability-gap",
+  "title": "Предсказывает ли высокий результат в бенчмарке надёжность в продакшене?",
+  "question": "Does a high benchmark score predict production reliability?",
+  "summary": "Доля пройденных задач в бенчмарке — это один раунд оценки на фиксированном наборе задач, на коротком горизонте и в одной инфраструктурной конфигурации. Выигрыш от оптимизации может исчезнуть уже в следующем раунде, длинные сессии выявляют сбои, которых не видно на коротких задачах, а одна лишь конфигурация ресурсов способна сдвинуть результат на 6 пунктов.",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-09-02",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Высокая доля пройденных задач в бенчмарке описывает один раунд оценки на фиксированном наборе задач в одной инфраструктурной конфигурации. Она не говорит, сохранится ли выигрыш после следующей повторной оптимизации, и не показывает, накапливаются ли за сотни ходов мелкие сбои процесса: непроверенное допущение, отложенное исправление, уверенно высказанное неверное утверждение. Результат в бенчмарке стоит считать начальной гипотезой о надёжности в продакшене, а не её измерением.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Нет, сам по себе — нет. Между результатом и поведением в продакшене лежат три разрыва:</p>\n<ul><li><strong>Раунды оптимизации.</strong> В Terminal-Bench 2.0 один оптимизатор на новых задачах опустился ниже неоптимизированного базового уровня, другой вышел на плато; продолжал улучшаться только метод с контролем регрессий.</li><li><strong>Горизонт.</strong> Реальная кодинговая сессия из 241 хода выявила накапливающиеся сбои, которые короткая задача породить не может.</li><li><strong>Инфраструктура.</strong> При неизменном агенте одна лишь конфигурация ресурсов сдвинула результат в Terminal-Bench 2.0 на 6 пунктов — примерно на разброс между топовыми моделями таблицы лидеров.</li></ul>\n<p>Бенчмарк отвечает на вопрос «прошла ли модель этот набор один раз в этой конфигурации». Продакшен спрашивает, продолжит ли она работать при изменении задач, раундов оптимизации, длины сессий и инфраструктуры.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Запуск бенчмарка похож на один кадр видео: для этого кадра он точен, о следующем молчит. Видео движут вперёд три силы:</p>\n<ol><li><strong>Дрейф при повторной оптимизации.</strong> Каждая новая настройка обвязки, промпт или дообучение — это ещё один шаг оптимизации. Измеренный однажды выигрыш может уменьшиться или стать отрицательным, когда следующий раунд столкнётся с задачами, которых предыдущий не видел.</li><li><strong>Накопление на длинном горизонте.</strong> Задачи бенчмарка занимают минуты, а продакшен-сессии идут сотни ходов. Одно неверное допущение обходится дёшево, пока на нём не выстроят ещё 50 ходов без единой контрольной точки.</li><li><strong>Искажение из-за инфраструктуры.</strong> На результат влияют CPU, RAM и пороги принудительного завершения. Таблица лидеров, которая их не контролирует, сравнивает запас вычислительных ресурсов не меньше, чем возможности моделей.</li></ol>\n<p>Ответ на все три проблемы один: измерять собственного агента по раундам, на длинных сессиях и на той инфраструктуре, где он развёрнут, используя собственные трейсы.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>Результат в бенчмарке — это однократный прогон агента (возможно, после одного шага оптимизации) на фиксированном наборе задач с итоговой долей пройденных. Между этим числом и надёжностью в продакшене лежат три структурных разрыва.</p>\n<p><strong>Выигрыш от оптимизации может не переноситься.</strong> Когда развёрнутого агента переоптимизируют по мере появления новых сбоев, выигрыш предыдущего раунда сталкивается с незнакомыми задачами. В исследовании непрерывного обучения на Terminal-Bench 2.0 продолжал улучшаться только метод с проверкой регрессий внутри цикла (76,4% против базовых 58,7%); остальные деградировали или вышли на плато. При этом в первом раунде все три могли показать похожий результат.</p>\n<p><strong>Короткие задачи не порождают сбоев длинного горизонта.</strong> Сбои, важные на сотнях ходов, — это принятые обязательства: агент усваивает непроверенное убеждение и быстро строит на нём дальше. Неверное фактическое утверждение, отложенное исправление или непроверенное допущение становятся дорогими, только когда на них опирается последующая работа. У одной короткой задачи нет ни длины, чтобы это произвести, ни структуры, чтобы это поймать.</p>\n<p><strong>Результаты включают инфраструктуру.</strong> Лимиты ресурсов определяют, какие запуски будут убиты или обделены, поэтому оценка смешивает возможности модели с конфигурацией. Anthropic измерила разброс в 6 пунктов только из-за ресурсов; при запасе выше примерно 3x дополнительные ресурсы всё ещё повышали успешность, почти не снижая число инфраструктурных ошибок. Бюджет ресурсов сдвигает результат, даже когда сбои в основном исчезли, поэтому разрыв такого размера в таблице лидеров может отражать вычислительные мощности, а не возможности.</p>\n<p><strong>Решение — собственная непрерывная оценка.</strong> Анализируйте продакшен-трейсы, выделяйте реально встречающиеся категории сбоев и стройте вокруг них оценки (evals); IssueBench от LangChain описывает 15 категорий вместо универсального «прошёл/не прошёл», а его цикл анализа трейсов дал прирост обвязки на 13,7%. Перепроверяйте каждый выигрыш после следующего раунда оптимизации и фиксируйте инфраструктуру при сравнении результатов.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Не ссылайтесь на число из бенчмарка как на постоянное.</strong> Спрашивайте, перепроверяли ли выигрыш от оптимизации после последующей переоптимизации: в одном сравнении «до/после» регрессировавший выигрыш выглядит так же, как настоящий.</li><li><strong>Добавьте контроль регрессий в цикл оптимизации.</strong> При каждой настройке обвязки, промпта или дообучения заново прогоняйте предыдущий набор оценок вместе с новым.</li><li><strong>Анализируйте собственные продакшен-трейсы.</strong> Публичный бенчмарк не видит категории сбоев, специфичные для вашего агента и ваших пользователей.</li><li><strong>Стройте оценки для категорий сбоев, которые можете назвать.</strong> Ориентируйтесь на IssueBench: конкретные категории и несколько доменов, если агент работает в нескольких.</li><li><strong>Проверьте хотя бы одну длинную реальную сессию.</strong> Прочитайте сотни ходов в поисках отложенных исправлений, непроверенных допущений и уверенно высказанных неверных утверждений: короткая задача по построению их породить не может.</li><li><strong>Контролируйте инфраструктуру перед сравнением результатов.</strong> Зафиксируйте CPU, RAM и пороги принудительного завершения на время сравнения, а разрыв меньше примерно 6 пунктов между неконтролируемыми конфигурациями считайте возможным шумом. Откалибруйте обвязку примерно на 3x запаса с жёстким порогом завершения.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>Постоянные результаты:</strong> ссылка на долю пройденных задач за один раунд так, будто она переживёт следующую переоптимизацию.</li><li><strong>Нет контроля регрессий:</strong> настройка на новых задачах без повторного прогона старого набора, из-за чего регрессия в стиле GEPA остаётся незамеченной.</li><li><strong>Сигнал только из бенчмарка:</strong> трейсы из продакшена никогда не анализируются на предмет категорий сбоев, которые есть в вашем развёртывании.</li><li><strong>Тестирование только коротких задач:</strong> длинная сессия, где проявляются накапливающиеся сбои, не проверяется никогда.</li><li><strong>Универсальные оценки для узких инструментов:</strong> система анализа трейсов проверяется общим бенчмарком агентов вместо целевой оценки.</li><li><strong>Неконтролируемая инфраструктура:</strong> разрыв в таблице лидеров или «до/после» трактуется как разница в возможностях без проверки, не объясняется ли он конфигурацией ресурсов.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>См. <a href=\"/topic/agent-evaluation\">оценка агентов</a>, <a href=\"/topic/agent-benchmarks\">бенчмарки агентов</a> — о том, как устроены бенчмарки с фиксированными задачами, <a href=\"/topic/agent-tracing\">трассировка агентов</a> — о половине цикла, связанной с анализом трейсов, и <a href=\"/foundations/llm-judge-reliability\">можно ли доверять оценке LLM-as-judge?</a> — о том, надёжен ли сам оценщик.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "anthropic-2026-infrastructure-noise",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "Quantifying infrastructure noise in agentic coding evals",
+      "note": "Anthropic ran Terminal-Bench 2.0 on six resource configurations with identical models and tasks. Most- and least-resourced setups differed by 6 percentage points (p < 0.01), comparable to gaps between top leaderboard models. Infrastructure error rates ran from 5.8% (strict limits) to 0.5% (uncapped); past 3x headroom, success rose nearly 4 points while infra errors fell only 1.6. RAM alone moved SWE-bench 1.54 points. Recommends a guaranteed allocation plus hard kill threshold near 3x headroom.",
+      "added": "2026-09-02",
+      "url": "https://www.anthropic.com/engineering/infrastructure-noise",
+      "sid": "c78d84ac1a7e3d92"
+    },
+    {
+      "id": "terminal-bench-2-continual-learning-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Agent Optimizers Compound? A Continual-Learning Evaluation on Terminal-Bench 2.0",
+      "note": "Runs three agent-optimization methods through a two-phase continual-learning evaluation on hard Terminal-Bench 2.0 tasks with identical budgets, simulating re-optimization as new failures appear. GEPA's optimized agent falls below the unoptimized baseline on the new-task phase; Meta Harness transfers but stops improving with a second budget. Only RELAI-VCL, which builds regression control into optimization, keeps improving: 76.4% lifelong pass rate vs. 58.7% baseline. Argues most reported optimization gains are one-shot numbers on a static benchmark.",
+      "added": "2026-07-22",
+      "url": "http://arxiv.org/abs/2607.14004v1",
+      "sid": "8605a4348aa09d77"
+    },
+    {
+      "id": "langchain-2026-agent-trace-data-mining",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Improving Agents is a Data Mining Problem",
+      "note": "LangChain mines production agent traces for failure signals, curates them into an eval and training set, and loops between harness engineering and fine-tuning. Harness changes driven by mined traces gave a 13.7% lift over the base harness on Terminal-Bench 2.0, and a judge fine-tuned on production trace labels beat closed frontier models on its narrow task at far lower cost. Vendor-reported; both gains came from the team's own traces, not a public score.",
+      "added": "2026-07-22",
+      "url": "https://www.langchain.com/blog/improving-agents-is-a-data-mining-problem",
+      "sid": "4a0a79e7203bae64"
+    },
+    {
+      "id": "kurrent-2026-241-turn-claude-session",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "When your coding agent doesn't listen: evaluating a 241-turn Claude session",
+      "note": "A practitioner audits one real 241-turn Claude coding session and finds three failures a short benchmark task would not surface: a confident, wrong claim that only two lifecycle hooks existed; code-review findings quietly deferred until a human pushed back; and a six-phase feature built on an unverified assumption that forced a full redesign. Single session, no rates reported; each failure cost tokens and time before a human caught it.",
+      "added": "2026-07-22",
+      "url": "https://www.kurrent.io/blog/when-your-coding-agent-doesnt-listen",
+      "sid": "f174897519ebc366"
+    },
+    {
+      "id": "langchain-2026-issuebench-methodology",
+      "kind": "primary-doc",
+      "tier": "primary-doc-backed",
+      "title": "IssueBench - How We Evaluate Engine",
+      "note": "LangChain's IssueBench grades a trace-analysis tool on 15 synthetic tasks across three domains (SRE logs, software engineering, customer support), each a batch of clean and labeled-failure traces. It scores whether the tool finds issues, assigns one of 15 failure categories (hallucination, PII leak, context explosion, others), attaches failures to existing issue cards, and groups genuinely new ones. A vendor's methodology for its own product, built because a generic agent benchmark could not grade that job.",
+      "added": "2026-07-22",
+      "url": "https://www.langchain.com/blog/issuebench-how-we-evaluate-engine",
+      "sid": "99b0480e54f4644d"
+    },
+    {
+      "id": "benchmark-production-reliability-gap-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "A benchmark score is one measurement under one task distribution, one optimization round, one short horizon, and one resource configuration. Production reliability is a claim about repeated re-optimization, long sessions, and the infrastructure actually deployed. Only the team's own continual evaluation measures that gap: mine traces for real failure categories, re-check gains after each optimization round, audit long sessions, and control infrastructure as a variable.",
+      "added": "2026-07-22"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "agent-benchmarks",
+      "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+    },
+    {
+      "slug": "agent-tracing",
+      "title": "Tracing and trace analysis for agent runs"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "c3ce4f5a7deed29c",
+      "summary": "41bbd8d3fed269f5",
+      "sections[0].html": "7867bb8a76940cb2",
+      "sections[1].html": "ef7f3d02cbacc404",
+      "sections[2].html": "671ced31a7d9f26b",
+      "sections[3].html": "3f331167c1794615",
+      "sections[4].html": "30632a7972362852",
+      "sections[5].html": "077383017fe3181c",
+      "sections[6].html": "138797803c7310b2"
+    }
+  }
+}

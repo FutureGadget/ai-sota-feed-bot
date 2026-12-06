@@ -1,0 +1,119 @@
+{
+  "locale": "ru",
+  "source_path": "/storyline/streaming-video",
+  "source_hash": "18789f924e345eb249e9a24187b4a65e8d2bf3f40deb984b93b6e953e5fa7421",
+  "translated_at": "2026-12-06T08:22:02.381827+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "streaming-video",
+  "label": "Streaming Video",
+  "item_count": 3,
+  "day_count": 3,
+  "source_count": 3,
+  "first_seen": "2026-11-12T16:31:54+00:00",
+  "last_updated": "2026-11-30T17:31:44+00:00",
+  "generated_at": "2026-12-02T00:14:50.101777+00:00",
+  "sources": [
+    "arxiv_agent_systems_research",
+    "arxiv_cs_ai",
+    "arxiv_cs_lg"
+  ],
+  "days": [
+    {
+      "date": "2026-11-12",
+      "items": [
+        {
+          "title": "AURA 2.0: From User-Driven Responses to Model-Initiated Conversations in Streaming Video",
+          "url": "http://arxiv.org/abs/2611.17048v1",
+          "source": "arxiv_agent_systems_research",
+          "type": "paper",
+          "summary_1line": "Most AI assistants respond only when prompted, remaining silent even when events in the video stream offer meaningful opportunities for conversation. To move beyond purely user-driven interaction, we present AURA 2.0,...",
+          "why_it_matters": "Matches feed focus: evaluation.",
+          "sid": "2629ba2c887da5dc",
+          "published": "2026-11-12T16:31:54+00:00",
+          "editor_note": "Открывает тему проактивных реплик, которые модель инициирует сама по ходу видеопотока."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "items": [
+        {
+          "title": "ZenAttention: 4-bit Attention Directly on a Quantized KV Cache for Streaming Video Diffusion",
+          "url": "http://arxiv.org/abs/2611.35314v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "In long-video generation, streaming video diffusion models spend up to 58% of denoising time attending to a key-value (KV) cache of past frames at every step. Keeping both the cache and the attention computation in 4-bit precision would save substantial memory and time, yet exist",
+          "sid": "bc060c4d950ab807",
+          "published": "2026-11-25T23:23:32+00:00",
+          "editor_note": "Добавляет аспект стоимости сервинга: KV-кэш кадров занимает основную часть времени шумоподавления, и в статье его квантизуют."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "items": [
+        {
+          "title": "Dynamics-Claw: Harnessing Streaming Video in the Physical 4D World",
+          "url": "http://arxiv.org/abs/2611.41695v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "Dynamics-Claw is an agentic framework that answers questions about streaming egocentric video by tracking objects and their states in a 4D state graph, reporting the best overall accuracy on three benchmarks.",
+          "why_it_matters": "Matches feed focus: agentic, harness, eval.",
+          "sid": "b8fee815584cd18c",
+          "published": "2026-11-30T17:31:44+00:00",
+          "editor_note": "Добавляет агентный фреймворк, который явно хранит состояние объектов во времени, и приводит результаты на бенчмарках."
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "This is a loose research thread, not one developing story: three unrelated arXiv papers from different groups that share the phrase \"streaming video\". It began with AURA 2.0 on Nov 12, an assistant that starts conversations from events in a live video stream instead of waiting for a prompt.",
+    "stale": false,
+    "whats_new": "Dynamics-Claw (Nov 30) answers questions about streaming egocentric video with an agent that tracks objects and their states in a 4D state graph, and reports the best overall accuracy on three benchmarks.",
+    "why_it_matters": "Continuous video input is pushing agents toward persistent state and proactive turns, and pushing serving toward KV-cache cost control, both of which differ from request-response chat.",
+    "take_for_builders": "Treat these as research signals only: if you serve video models, test KV-cache quantization against your quality bar, and wait for released code before planning on proactive or state-graph video agents.",
+    "beats": [
+      {
+        "kicker": "PROACTIVE",
+        "tone": "launch",
+        "headline": "AURA 2.0: the assistant speaks first when the stream shows something",
+        "summary": "Moves video assistants from user-driven replies to model-initiated conversation.",
+        "sids": [
+          "2629ba2c887da5dc"
+        ]
+      },
+      {
+        "kicker": "COST",
+        "tone": "rising",
+        "headline": "ZenAttention runs 4-bit attention on a quantized KV cache for streaming video diffusion",
+        "summary": "Targets the KV cache of past frames, which the paper says takes up to 58% of denoising time.",
+        "sids": [
+          "bc060c4d950ab807"
+        ]
+      },
+      {
+        "kicker": "NOW",
+        "tone": "now",
+        "headline": "Dynamics-Claw keeps a 4D state graph of objects to answer questions about live egocentric video",
+        "sids": [
+          "b8fee815584cd18c"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Does any of these methods ship with released code or weights?",
+      "Does Dynamics-Claw's state-graph approach hold its benchmark lead under independent evaluation?",
+      "How does ZenAttention's 4-bit KV cache affect output quality on long generations?"
+    ],
+    "generated_at": "2026-12-02T00:13:37Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "days[0].items[0].editor_note": "361ede9102d4c012",
+      "days[1].items[0].editor_note": "c95840d4a93fb52f",
+      "days[2].items[0].editor_note": "699021da0e42d879"
+    }
+  }
+}

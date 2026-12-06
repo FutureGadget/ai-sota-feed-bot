@@ -1,0 +1,140 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/storyline/technical-report",
+  "source_hash": "d77e86cf279292344110108eedfb160fcacc772a864679b103cc1f20422d6df5",
+  "translated_at": "2026-12-06T08:53:35.724072+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "technical-report",
+  "label": "Technical Report",
+  "item_count": 4,
+  "day_count": 4,
+  "source_count": 2,
+  "first_seen": "2026-11-18T15:46:14+00:00",
+  "last_updated": "2026-11-30T17:05:10+00:00",
+  "generated_at": "2026-12-02T00:14:50.101777+00:00",
+  "sources": [
+    "arxiv_cs_ai",
+    "arxiv_cs_cl"
+  ],
+  "days": [
+    {
+      "date": "2026-11-18",
+      "items": [
+        {
+          "title": "Clover-35B-A3B-Preview Technical Report",
+          "url": "http://arxiv.org/abs/2611.24636v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "We introduce Clover-35B-A3B-Preview (Clover), a mixture-of-experts diffusion language model with 35 billion total parameters and 3 billion activated parameters, supporting thinking-mode generation. Clover adapts Gated...",
+          "why_it_matters": "Matches feed focus: agent, evaluation.",
+          "sid": "b0b6c263afe6d2d0",
+          "published": "2026-11-18T15:46:14+00:00",
+          "editor_note": "以稀疏擴散語言模型開場，其解碼方式有別於主流的自迴歸模型。"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "items": [
+        {
+          "title": "Beam Model Technical Report",
+          "url": "http://arxiv.org/abs/2611.26358v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "A technical report introducing Beam, a sparse Mixture-of-Experts model with 501.3B total and 23.4B active parameters for coding, reasoning, and agentic tasks, with a 1M-token context window and a large-scale asynchronous RL post-training run.",
+          "why_it_matters": "Matches feed focus: agentic, evaluation.",
+          "sid": "df883eb99e24a75f",
+          "published": "2026-11-19T16:28:23+00:00",
+          "editor_note": "接著談到規模較大的一端：一個面向代理式工作、擁有 501B 參數的稀疏 MoE 模型，支援 1M token 上下文，並採用非同步 RL 後訓練。"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "items": [
+        {
+          "title": "SAG-Mem-1.0 Technical Report",
+          "url": "http://arxiv.org/abs/2611.33124v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "Introduces SAG-Mem, a conversational memory framework that stores full dialogue messages in chunks with a lexical index and no LLM processing, reporting top scores of 83.08 on LoCoMo and 80.20 on LongMemEval.",
+          "why_it_matters": "Matches feed focus: eval.",
+          "sid": "8dc412120c61e17c",
+          "published": "2026-11-24T18:51:29+00:00",
+          "editor_note": "焦點從模型轉向代理記憶：對原始對話進行詞彙檢索，並附上基準測試分數。"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "items": [
+        {
+          "title": "HoloMotion-2 Technical Report",
+          "url": "http://arxiv.org/abs/2611.41643v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "Achieving general purpose humanoid control requires moving beyond rigid, single format tracking interfaces to serve diverse upstream systems, from teleoperators and motion planners to high level embodied agents. This...",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "79513807ce2fade2",
+          "published": "2026-11-30T17:05:10+00:00",
+          "editor_note": "最新一則完全跳脫語言模型，轉向由規劃器與具身代理驅動的人形機器人控制。"
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "This is a loose thread of unrelated arXiv technical reports, not one developing event. It opened Nov 18 with sparse MoE models, the Clover diffusion LM (35B total, 3B active) and Beam (501.3B total, 23.4B active, 1M-token context), then added SAG-Mem-1.0, an agent memory layer built on raw dialogue chunks and a lexical index.",
+    "stale": false,
+    "whats_new": "HoloMotion-2's report (Nov 30) targets general-purpose humanoid control, arguing for interfaces that serve teleoperators, motion planners, and high-level embodied agents rather than one rigid tracking format.",
+    "why_it_matters": "The reports span different serving shapes: sparse MoE models up to 501B, a memory layer that skips LLM calls at write time, and now a humanoid control stack meant to take commands from embodied agents.",
+    "take_for_builders": "Treat these as research reads. If you run agent memory, benchmark SAG-Mem's no-LLM chunk-and-index approach against your summarization pipeline on LoCoMo or LongMemEval before paying for write-time LLM calls.",
+    "beats": [
+      {
+        "kicker": "SPARSE MoE",
+        "tone": "launch",
+        "headline": "Clover and Beam report sparse mixture-of-experts models at two scales",
+        "summary": "Clover is a 35B/3B-active diffusion LM with thinking mode; Beam is a 501.3B/23.4B-active model for coding and agentic tasks with a 1M-token context.",
+        "sids": [
+          "b0b6c263afe6d2d0",
+          "df883eb99e24a75f"
+        ]
+      },
+      {
+        "kicker": "AGENT MEMORY",
+        "tone": "rising",
+        "headline": "SAG-Mem-1.0: agent memory from raw chunks and a lexical index",
+        "summary": "No LLM processing at write time; reported 83.08 on LoCoMo and 80.20 on LongMemEval.",
+        "sids": [
+          "8dc412120c61e17c"
+        ]
+      },
+      {
+        "kicker": "NOW",
+        "tone": "now",
+        "headline": "HoloMotion-2 moves the thread to humanoid control",
+        "summary": "A control interface meant to serve teleoperators, motion planners, and high-level embodied agents.",
+        "sids": [
+          "79513807ce2fade2"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Are the Clover or Beam weights released under a license that permits commercial use?",
+      "Do mainstream inference servers support Clover's diffusion decoding, or does it need a custom runtime?",
+      "Does Beam's 1M-token context hold up on long-context agentic benchmarks run outside the authors' lab?",
+      "Do SAG-Mem's LoCoMo and LongMemEval scores hold up against LLM-summarized memory baselines under independent replication?",
+      "What command interface does HoloMotion-2 expose to high-level embodied agents, and is its code released?"
+    ],
+    "generated_at": "2026-12-02T00:13:38Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "days[0].items[0].editor_note": "ff289371d9cc940b",
+      "days[1].items[0].editor_note": "6da545244548f825",
+      "days[2].items[0].editor_note": "5f1395980da333d0",
+      "days[3].items[0].editor_note": "af4a64eaaa5904bd"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/agent-instruction-file-growth",
+  "source_hash": "d2fb177e993fd7a63c807f40b6975b82968b6a3d1a581a008c24cd5dd2467d08",
+  "translated_at": "2026-12-06T08:57:01.793497+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-instruction-file-growth",
+  "title": "為什麼 CLAUDE.md（或 AGENTS.md）只會變長，從不縮短？",
+  "question": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
+  "summary": "代理指令檔之所以持續膨脹，是因為新增一條規則的成本很低，而一旦失去原本的理由，要證明刪除某條規則是安全的，就會變成組合爆炸的問題。留下來的規則隨後逐漸過時：代理仍會遵循過時的指引、多耗費工具呼叫，且從不修復該檔案。",
+  "status": "active",
+  "cluster": "memory",
+  "cluster_label": "Memory and context",
+  "updated": "2026-12-04",
+  "latest_evidence_added": "2026-12-04",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>如果你的 CLAUDE.md、AGENTS.md 或系統提示詞只增不減，更用力地精簡並無法解決問題。一旦沒人記得某條規則為何加入，要證明它可以安全移除，就成了沒人會執行的組合檢查。留下來的規則因此逐漸過時，代理依然照著執行，而任務成功與否掩蓋了這些成本。每條規則都應寫明原因，並測試檔案內容是否仍與程式碼相符。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>新增一條指令只需一行。要安全刪除一條指令，則必須證明這麼做不會讓當初要防範的失敗重新出現。一旦原因被遺忘，這項證明就得推演該指令與檔案中其他每條指令之間的交互作用，成本會隨檔案大小呈指數成長。沒人願意付出這個成本，檔案便只增不減。在每條規則旁以註解寫下理由，是目前唯一被證實能扭轉此現象的做法。留下來的規則也會腐朽：代理會依據過時的路徑或指令行動，卻從不修正檔案。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>應將指令檔視為帶有隱性債務、只能追加的日誌，而不是偶爾整理一下的文件。每一條沒有附上 *why* 的規則，都是未來的一個刪除決策，且隨著檔案變大而愈來愈昂貴。「大掃除」式的重寫雖能重設檔案大小，卻無法消除這種不對稱，下一次提交後檔案又會繼續膨脹。解法必須改變刪除的成本，而不只是縮減目前的大小。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p><strong>追加成本低，經驗證的刪除則是指數級。</strong>新增第 <code>|D|+1</code> 條指令的成本是 O(1)。要移除一條已不知用途的舊指令，必須檢查其他指令的任何子集是否依賴它，最壞情況下是 O(2^|D|)。理性的預設做法因此變成「留著不動」。</p>\n<p><strong>真實的程式碼庫呈現出這種特徵。</strong>catastrophic-remembering 研究追蹤了 247,694 條指令的生命週期，發現檔案在生命週期內成長 +226%，每次提交平均淨增 +4.9 條指令。指令愈老，愈不可能有人移除。</p>\n<p><strong>瓶頸在於缺少理由，而不是數量。</strong>註解寫明某條指令用來防範什麼，能把「這為什麼在這裡」從靠測試重建的問題，變成可以閱讀並重新查證的事實。在論文的對照實驗中，理由註解使超出已知最佳集合的多餘指令從 +211.3% 降至 +1.4%，並將真實情境下的指令遵循度最多提升 23.1%。這些註解改變的是代理能否正確遵循指令，而不只是檔案大小。</p>\n<p><strong>保留的規則會過時，而代理會照做。</strong>在一項涵蓋 732 條軌跡的研究中，只要過時指令與任務相關，代理就會遵循，有時甚至在其他地方已能看到正確路徑的情況下也是如此。代理通常能從眼前的失敗中恢復，因此任務仍然通過，但沒有任何代理修復該檔案。一條過時的測試指令會使每次執行多耗費約三分之一的工具呼叫。</p>\n<p><strong>現在代理也會寫這個檔案。</strong>在擁有指令檔、星數最高的 52 個儲存庫中，明確標示由 AI 撰寫的提交比例，從 2025 年底的 6% 升至一年後的 22%。代理不會檢查某條規則是否被保留，因此除非有檢查機制支撐，每條新增的規則都只是未經強制執行的文字。</p>\n<p><strong>這不限於 CLAUDE.md。</strong>任何代理或團隊視為權威、持續累積的指令載體，例如系統提示詞、操作手冊或審查檢查清單，都存在同樣的不對稱。</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>「可安全刪除」意味著要檢查指令 A 在其餘所有現存指令的每種組合下的影響，因為指令 B 可能正是*因為* A 存在才有意義。大小為 <code>n</code> 的集合有 <code>2^n</code> 個子集，因此檢查成本呈指數成長：</p>\n<ul><li>10 條指令：1,024 種組合。</li><li>30 條指令：超過 10 億種。</li></ul>\n<p>若沒有為每條指令註明理由，無論是人還是代理都無法執行這項檢查。理由註解把對隱性交互作用的指數級搜尋，換成對已載明依賴關係的線性閱讀：對每條規則而言，當初加入它的理由是否仍然成立？</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>在每條新規則旁寫下原因</strong>，適用於 CLAUDE.md、AGENTS.md 或系統提示詞：說明它防止的失敗，或它強制的限制。實測有效的做法是理由註解，而不是精簡篇幅或改善組織結構。</li><li><strong>先刪除所載理由已過時的規則。</strong>有文件記載的理由，能把組合式的猜測變成一次事實查核。</li><li><strong>追蹤每次提交的淨新增指令數</strong>，適用於任何代理會當作指令讀取的檔案。持續上升而沒有刪除，就是膨脹的特徵。</li><li><strong>將舊的、沒有文件記載的規則視為風險最高的債務。</strong>刪除的可能性隨年資下降，因此一條無從解釋的規則存活得愈久，就愈不可能被重新檢討。</li><li><strong>在 CI 中比對指令檔與程式碼。</strong>斷言檔案中提到的每個路徑與指令仍然存在或能執行；一條過時的規則會讓之後的每個工作階段都付出成本。</li><li><strong>像審查程式碼一樣審查代理對該檔案的修改</strong>，並拒絕沒有附上理由的新規則。</li><li><strong>將可機械化檢查的規則改為檢查機制</strong>，在代理工作時執行；只把需要判斷的規則保留為文字。</li><li><strong>無法立即修正的過時規則應直接刪除。</strong>移除能避免大部分過時路徑的操作；唯有修正才能避免全部。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>憑直覺刪除一條舊的、沒有文件記載的規則，結果觸發它原本默默防止的迴歸問題，使團隊從此不敢再刪任何東西。</li><li>著眼於縮短指令，而不是補上有文件記載的理由。</li><li>以任務成功與否來評斷指令檔，這會掩蓋過時規則額外造成的工具呼叫。</li><li>期待代理修復它所踩到的過時規則；沒有任何代理這麼做。</li><li>把 99.3% 的膨脹減幅或 23.1% 的提升當作已複現的結果，而非單一預印本的數據。</li><li>與工作階段的上下文膨脹混為一談：這裡談的是跨提交持續成長的檔案，而不是逐輪增長的對話。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>關於代理如何保留與遺失資訊，請見<a href=\"/topic/agent-memory\">代理記憶</a>；關於在不遺失重點的前提下縮減上下文，請見<a href=\"/topic/context-compaction\">上下文壓縮</a>。<code>agent-context-lifecycle</code> 則探討相關問題：單一工作階段的上下文成本呈二次方成長。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "sharma-2026-instruction-file-adoption",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "The Exponential Rise of Agent Instruction Files",
+      "note": "GitHub code-search counts, forks and archived repositories excluded: AGENTS.md files grew from about 20,000 in August 2025 to 1.4 million on 2026-11-27 (719,000 at a repository root); CLAUDE.md reached 1.1 million. 52 of the 100 most-starred repositories carry an instruction file. Excluding one outlier project, declared AI-written commits to those files rose from 6% in Q4 2025 to 22% in October-November 2026, a lower bound. Researcher's blog post, not peer reviewed.",
+      "added": "2026-12-04",
+      "url": "https://homes.cs.washington.edu/~reshabh/posts/exponential-rise-of-agent-instruction-files.html",
+      "sid": "513a74769bddb766"
+    },
+    {
+      "id": "stale-instruction-files-2026-documentation-debt",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents",
+      "note": "Three real stale AGENTS.md/CLAUDE.md instructions (a test command, a code location, an add-a-component procedure), each left stale, corrected, or removed, over 22 maintenance tasks and 732 trajectories from two models. Agents followed stale guidance when it was task-relevant, sometimes despite correct information elsewhere. The stale test command cost Claude Sonnet 5.5 about two extra tool calls per run, a third more; other cases showed no detectable difference. No agent repaired the file. Correcting removed all obsolete-path operations; removing prevented most.",
+      "added": "2026-11-11",
+      "url": "http://arxiv.org/abs/2611.09802",
+      "sid": "569b9613f4d348fe"
+    },
+    {
+      "id": "chakrabarti-2026-catastrophic-remembering-theory",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding",
+      "note": "Names 'catastrophic remembering', the inverse of catastrophic forgetting, and traces it to a cost asymmetry. Appending an instruction to a prompt of |D| instructions is O(1). Once the rationale is lost, proving a deletion causes no regression costs O(2^|D|) in the worst case, because the instruction can interact with any subset of the others. Single-author preprint (submitted 2026-08-11), not yet independently replicated.",
+      "added": "2026-08-15",
+      "url": "http://arxiv.org/abs/2608.11095"
+    },
+    {
+      "id": "chakrabarti-2026-catastrophic-remembering-benchmark",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding",
+      "note": "Tracks 247,694 instruction lifetimes in 1,867 repositories: instruction files grow +226% over their lifetime, +4.9 net instructions per commit, and deletion hazard falls with age (log-hazard -0.032/commit). In synthetic 'verifiable worlds' built by inverting IFEval, rationale comments cut excess instructions from +211.3% to +1.4% (a 99.3% reduction) and improved WildIFEval instruction-following by up to 23.1%. Single-author preprint; numbers not yet independently replicated.",
+      "added": "2026-08-15",
+      "url": "http://arxiv.org/abs/2608.11095",
+      "sid": "ffff9fe41413e4ac"
+    },
+    {
+      "id": "agent-instruction-file-growth-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "Single-paper caveat and relation to session context growth",
+      "note": "Editorial synthesis: the cost-asymmetry mechanism and the direction of the fix are worth acting on before replication; treat the exact percentages as one paper's figures. This differs from agent-context-lifecycle, which covers a live session's context cost growing turn by turn. Here a persistent instruction file grows across commit history because deletions become unverifiable once a rule's reason is lost.",
+      "added": "2026-08-15"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-memory",
+      "title": "Agents forget across steps and sessions"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "f26c9f78f01885ba",
+      "summary": "8c6aad21bc002fdd",
+      "sections[0].html": "cd25d9f2101c8342",
+      "sections[1].html": "b93d88dfd2ee5cdc",
+      "sections[2].html": "2b820b452d0c83e5",
+      "sections[3].html": "4618818d1891f3e4",
+      "sections[4].html": "94efc2b55f0c2e8d",
+      "sections[5].html": "e77e4dc9d2db68be",
+      "sections[6].html": "650c95fa1d2565bb",
+      "sections[7].html": "ef231cf9e68bafe7"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/prompt-reliability",
+  "source_hash": "6c447977db9c3951825a11a4266b0610013dccfb9af010ede5b36af590489f2c",
+  "translated_at": "2026-12-06T08:30:57.896878+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "prompt-reliability",
+  "title": "Что делает промпт надёжным?",
+  "question": "What makes a prompt reliable?",
+  "summary": "Надёжные промпты снижают неоднозначность, ограничивают выход модели и делают сбои измеримыми.",
+  "status": "active",
+  "cluster": "prompting",
+  "cluster_label": "Prompting and instruction following",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-06-25",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Надёжные промпты — это интерфейсы, а не проза. Если шаг агента важен, пишите промпт как контракт: определите роль шага, доступные входные данные, требуемую форму выхода, правила принятия решений и поведение при сбоях, которое вы будете тестировать.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Хороший промпт снижает неоднозначность продолжения, которое генерирует модель, и при этом сохраняет информацию, необходимую для решения задачи. Инструкции задают цель, примеры показывают локальный паттерн, схемы ограничивают канал вывода, а оценки (evals) показывают, выдерживает ли контракт смену модели, контекста и данных.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Относитесь к каждому важному промпту как к небольшому API. Вход — это контекст, который вы передаёте, реализация — выученное распределение модели, а контракт выхода — то, что потребляют нижестоящий код или люди. Надёжность растёт, когда промпт делает нужное продолжение более вероятным, чем близкие неверные, а затем это поведение проверяется на репрезентативных примерах.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>Авторегрессионная языковая модель предсказывает следующий токен с учётом предшествующих токенов. Поэтому промпт — это не просто инструкция, а среда, задающая условия для всех последующих токенов. Чёткая постановка задачи, примеры, разделители и схемы вывода меняют то, какие продолжения становятся вероятными.</p>\n<p>Четыре приёма работают по одной и той же причине — они сужают набор продолжений, которые модель считает вероятными:</p>\n<ul><li><strong>Few-shot примеры</strong> помещают паттерн прямо в контекст; результаты GPT-3 в режиме few-shot показали, что задачи можно задавать таким способом без градиентных обновлений.</li><li><strong>Примеры chain-of-thought</strong> демонстрируют промежуточное представление перед финальным ответом, что помогает в многошаговых задачах.</li><li><strong>Self-consistency</strong> помогает, когда модель может прийти к одному и тому же ответу несколькими сэмплированными путями.</li><li><strong>Длинный контекст не обязательно надёжен</strong> — работа «Lost in the Middle» показывает, что релевантную информацию сложнее использовать, когда она оказывается в середине контекста.</li></ul>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>Представьте, что модель распределяет вероятностную массу по возможным путям генерации следующих токенов. Расплывчатый промпт размазывает массу по множеству правдоподобных ответов: объяснение, отказ, частичный ответ, неверный формат, скрытое допущение. Надёжный промпт концентрирует массу вокруг допустимой области.</p>\n<p>Примеры работают как локальные координаты: они показывают модели, какое отображение вам нужно. Схема сужает подпространство выхода. Разделители уменьшают случайное смешение инструкций, извлечённого текста и пользовательских данных. Оценки (evals) показывают, остаётся ли вероятностная масса в нужной области на тех случаях, которые вам действительно важны.</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<p>Пропишите контракт промпта до того, как шлифовать формулировки:</p>\n<ul><li>Укажите задачу, входные поля, что модель должна игнорировать, схему выхода и что делать при нехватке данных.</li><li>Изменчивое или недоверенное содержимое заключайте за чёткие разделители.</li><li>Держите ключевые инструкции рядом с работой, которой они управляют, особенно при длинном контексте.</li></ul>\n<p>Для агентных систем дополняйте промпт небольшим набором оценок, включающим чистые успешные случаи, случаи с недостающей информацией, состязательный или нерелевантный контекст и проверки стабильности формата. Меняйте по одному измерению промпта за раз и сравнивайте выходы с контрактом. Если нижестоящий код разбирает ответ, соблюдение схемы — часть корректности, а не косметика форматирования.</p>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Копирование промпт-советов: заимствование удачной фразы без проверки, меняет ли она поведение на вашей задаче.</li><li>Набивка контекста: добавление всё большего объёма извлечённого текста, из-за чего решающие свидетельства найти труднее.</li><li>Скрытые контракты: ожидание JSON, цитат или аргументов инструментов без явного указания этих ограничений.</li><li>Отсутствие негативных случаев: тестирование только простых примеров, из-за чего промпт выглядит надёжным до первого неоднозначного входа в продакшене.</li><li>Путаница с безопасностью: расчёт на формулировки промпта для управления недоверенными инструкциями вместо песочниц, разрешений и валидации выхода.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>Используйте <a href=\"/topic/agent-evaluation\">оценку агентов</a>, чтобы проверять, помогли ли изменения промпта, <a href=\"/topic/context-compaction\">сжатие контекста</a>, чтобы рабочий набор данных оставался пригодным, и <a href=\"/topic/prompt-injection\">промпт-инъекцию</a> — когда промпт включает недоверенный текст или вывод инструментов.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "brown-2020-language-models",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Language Models are Few-Shot Learners",
+      "note": "Shows that task behavior can be specified through instructions and examples in context, without gradient updates.",
+      "added": "2026-06-25",
+      "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+      "id": "wei-2022-chain-of-thought",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "note": "Reports that exemplars with intermediate reasoning improve performance on arithmetic, commonsense, and symbolic reasoning tasks.",
+      "added": "2026-06-25",
+      "url": "https://arxiv.org/abs/2201.11903"
+    },
+    {
+      "id": "wang-2022-self-consistency",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "note": "Shows that sampling multiple reasoning paths and selecting a consistent answer can improve reasoning benchmark accuracy.",
+      "added": "2026-06-25",
+      "url": "https://arxiv.org/abs/2203.11171"
+    },
+    {
+      "id": "liu-2023-lost-in-the-middle",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "note": "Finds that long-context models can perform worse when relevant information appears in the middle of the context.",
+      "added": "2026-06-25",
+      "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+      "id": "prompt-reliability-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "For agent builders, prompt reliability should be treated as an interface and evaluation problem, not a copywriting problem.",
+      "added": "2026-06-25"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    },
+    {
+      "slug": "prompt-injection",
+      "title": "Untrusted input and tools can hijack an agent"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "fcb73738eef00bd0",
+      "summary": "1fb67fc15e90d254",
+      "sections[0].html": "1cd3b7a8cc566af6",
+      "sections[1].html": "f028d5006b61642b",
+      "sections[2].html": "7bd9756e02f4b2d6",
+      "sections[3].html": "6b90eaa947c381f3",
+      "sections[4].html": "dba1799ee8f15cfd",
+      "sections[5].html": "89bef25d27285e74",
+      "sections[6].html": "e79897c651ce1a9e",
+      "sections[7].html": "5dbc9ef150e23d15"
+    }
+  }
+}

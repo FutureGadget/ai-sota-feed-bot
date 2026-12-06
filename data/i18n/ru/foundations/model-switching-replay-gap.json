@@ -1,0 +1,109 @@
+{
+  "locale": "ru",
+  "source_path": "/foundations/model-switching-replay-gap",
+  "source_hash": "dd03fdcddca417d89c40073089da062be81920f9e6f569f918e1de9064fc4121",
+  "translated_at": "2026-12-06T08:30:05.926503+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "model-switching-replay-gap",
+  "title": "Можно ли оценить роутер моделей агента, воспроизводя залогированные траектории?",
+  "question": "Can you evaluate an agent's model router by replaying logged trajectories?",
+  "summary": "Нет. Если ответвлять живые запуски агента на SWE-bench в момент замены модели, то 61–94% последующих действий расходятся с логом, и допустимыми остаются лишь 3% залогированных состояний. Поэтому оценка через воспроизведение неверно предсказала каждый исход, зависевший от замены.",
+  "status": "active",
+  "cluster": "evaluation",
+  "cluster_label": "Evals and reliability",
+  "updated": "2026-10-16",
+  "latest_evidence_added": "2026-10-16",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>Если оценивать пошаговый роутер моделей так: подставить более дешёвую модель в один шаг залогированной траектории и проверить остаток лога, — вы оцениваете запуск, который перестаёт существовать в момент замены. Исследование Replay Gap показало, что после живой замены <strong>меняется 61–94% последующих действий</strong>, а оценка по воспроизведению неверно предсказала каждый исход, зависящий от замены. Роутер, выпущенный на основании цифр воспроизведения, по сути не протестирован.</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>Нет. Подстановка при воспроизведении предполагает, что остаток траектории развернётся одинаково, какая бы модель ни выполнила заменённый шаг. Если ответвить живые запуски агента в точке замены и реально продолжить их, это допущение не подтверждается: агент идёт другим путём, достижимыми остаются только 3% залогированных состояний, а оценщики на основе воспроизведения ошибаются с исходом именно там, где это важно.</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>Замена модели — это ответвление, а не правка.</p>\n<ul><li><strong>Воспроизведение рассматривает замену как локальный патч.</strong> Подставить один шаг, сохранить все последующие залогированные шаги, сравнить итог. Это дёшево: не нужны ни исполнение, ни окружение.</li><li><strong>Реальность ветвится.</strong> Начиная с замены, новая модель читает выводы инструментов и ошибки, порождённые её собственными действиями, поэтому все последующие шаги отличаются. У двух запусков общий только префикс, а дальше ничего общего нет.</li></ul>\n<p>Решение — ветвящийся rollout: ответвить реальную траекторию в точке замены, пересобрать песочницу, дать новой модели отработать и сравнить с контрольной веткой на той же модели. Контроль позволяет отделить расхождение, вызванное заменой, от обычного шума сэмплирования.</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>Траектория агента — это цепочка из вывода модели, ответа окружения и следующего входа модели. Каждый вход зависит от того, что окружение вернуло на предыдущее действие. Если заменить модель на шаге N, вход шага N+1 строится из другого вызова инструмента, правки или команды. Следующий вывод расходится, это меняет следующий ответ окружения, и разница накапливается с каждым шагом. Оценщик на основе воспроизведения, продолжая читать исходный лог, оценивает заменённый шаг по продолжению, которое замена сделала недействительным.</p>\n<p>Для разработчиков важны три особенности измеренного расхождения:</p>\n<ul><li><strong>Оно начинается сразу.</strong> Большинство ранних замен расходятся уже на первом действии после ответвления, значительно выше показателя контрольной ветки на той же модели.</li><li><strong>Оно уменьшается к концу запуска только потому, что остаётся меньше шагов</strong>, а не потому, что поздние замены безопасно воспроизводить.</li><li><strong>Смена исхода случается редко, но случается.</strong> Все переходы из решённого в нерешённое и обратно происходили в ветках с заменой, ни разу — в контрольных, поэтому точность итогового состояния на воспроизведённых логах упускает именно те изменения, которые принесло бы развёртывание.</li></ul>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>Делайте скидку на точность роутера, измеренную через воспроизведение.</strong> Считайте её непроверенной, пока она не подтверждена живыми rollout.</li><li><strong>Оценивайте через ветвящиеся rollout.</strong> Ответвляйтесь в точке принятия решения, запускайте подставленную модель в реальном или достоверно воссозданном окружении и оценивайте исход, а не сравнение с логом.</li><li><strong>Добавьте контрольную ветку на той же модели.</strong> Без неё шум сэмплирования и эффекты замены неразличимы.</li><li><strong>Активно сэмплируйте ранние точки замены</strong>, если ваш роутер переключает модели рано: там расхождение первого действия максимально.</li><li><strong>Решите, какая история переходит через замену.</strong> Получатель перенимает привычки из сырой истории, которую наследует; сравните передачу в виде резюме с передачей сырой истории, особенно когда история более слабой модели уходит более сильной.</li><li><strong>Разделяйте стоимость и корректность как разные утверждения.</strong> Сокращение числа вызовов frontier-моделей корректно измеряется по логам, а неизменную долю успехов нужно подтверждать живыми данными. Сторона стоимости разобрана в материале про <a href=\"/foundations/agent-model-routing\">маршрутизацию моделей</a>.</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>Выдача точности подстановки при воспроизведении за измерение на живом продакшене.</li><li>Предположение, что замена влияет только на собственный шаг.</li><li>Предпочтение поздних точек замены в оценках из-за кажущегося меньшего расхождения.</li><li>Эксперименты с заменой без контроля на той же модели, из-за чего шум сэмплирования приписывают замене или наоборот.</li><li>Восприятие экономии на стоимости роутера как доказательства, что его безопасно выпускать.</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>Саму политику маршрутизации см. в материале про <a href=\"/foundations/agent-model-routing\">маршрутизацию моделей</a>, а проверку корректности оценки до того, как доверять её результату, — в материале про <a href=\"/foundations/agent-eval-design\">дизайн оценок агентов</a>.</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "new-model-old-habits-2026",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "New Model, Old Habits: Behavior Transfer under Model Swapping in Multi-Session LLM Agents",
+      "note": "Preprint. Studies multi-session agents that switch LLMs mid-history. The receiving model adopts reasoning and action patterns of the model that wrote the history; transfer is strongest with raw history and substantially reduced by summarization. Proposes DASH (direction- and authorship-aware summarization), which beats raw and naive-summary transfer in repeated swaps. The abstract gives no numbers.",
+      "added": "2026-10-16",
+      "url": "https://arxiv.org/abs/2610.19712",
+      "sid": "5ff62714bccfe1a7"
+    },
+    {
+      "id": "gonuguntla-2026-replay-gap",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "The Replay Gap: Static Evaluation of Model Switching in LLM Agents Scores the Wrong World",
+      "note": "COLM 2026. Forks live SWE-bench trajectories at a model swap, rebuilds the sandbox, and compares against same-model control forks (~900 rollouts). Swaps rewrite 61-94% of post-fork actions; 74-77% of early swaps diverge on the first action versus 6-35% of controls; 3% of logged states stay valid. All five outcome flips occur in swap arms, none in 359 controls. A log-stitching replay evaluator mispredicts every swap-dependent outcome (0.00-0.11 patch similarity).",
+      "added": "2026-09-05",
+      "url": "https://arxiv.org/abs/2608.08239",
+      "sid": "4e6b8920803e5949"
+    },
+    {
+      "id": "model-switching-replay-gap-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "A methodology result about evaluating model routers, not a routing-policy result. It says nothing about which routing policy to use, only that the common way teams check a policy before shipping measures something other than what production will do.",
+      "added": "2026-09-05"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "agent-benchmarks",
+      "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+    },
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "226147bc4bbb4e5b",
+      "summary": "93ecf23f752ef56d",
+      "sections[0].html": "7e44021bb0e71c43",
+      "sections[1].html": "ae75f4af6f640072",
+      "sections[2].html": "42d61d11e127a414",
+      "sections[3].html": "42e32e54091c82fc",
+      "sections[4].html": "885f11887e8c9cbe",
+      "sections[5].html": "1b7db0954717eb8f",
+      "sections[6].html": "5e3072c1c6990290"
+    }
+  }
+}

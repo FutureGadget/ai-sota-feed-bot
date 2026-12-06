@@ -1,0 +1,170 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/speculative-decoding",
+  "source_hash": "20608fd7ead3a444edc6ade8e271d56e20dfc2ad7a2f09dcde976b1565650b4c",
+  "translated_at": "2026-12-06T09:03:31.646641+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "speculative-decoding",
+  "title": "推測式解碼如何加速 LLM 推論？",
+  "question": "How does speculative decoding speed up LLM inference?",
+  "summary": "推測式解碼先以低成本草擬多個 token，再讓目標模型在一次平行前向傳遞中驗證這些 token。只要草稿的猜測夠準、足以抵銷額外成本，就能在不改變輸出分布的前提下降低解碼延遲。",
+  "status": "active",
+  "cluster": "operations",
+  "cluster_label": "Cost, latency, and operations",
+  "updated": "2026-12-04",
+  "latest_evidence_added": "2026-12-04",
+  "audience": "strong-software-engineer",
+  "math_depth": "intuition",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>解碼佔了代理實際耗時的大宗，而且預設是完全循序進行：輸入一個 token，執行一次完整前向傳遞，輸出一個 token，每一輪對話的每個 token 都重複這個流程。推測式解碼是少數能削減這種循序成本的延遲手段，不必更動模型權重、不必端到端重新訓練，也不必犧牲回答品質。因此它值得被當作一套可以推敲的機制來理解，而不只是一個開了就期待有效的服務參數。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>一個低成本的草稿流程會在目標模型實際解碼的位置之前，先提出數個 token。目標模型接著在單次前向傳遞中一次檢查所有猜測，而不是逐一檢查。目標模型本來就會產生的 token 可以直接採用；第一個它不同意的猜測會被丟棄，並從該處正確地重新取樣。接受與拒絕的數學機制保證最終輸出的分布與單獨執行目標模型完全相同。加速的來源是把循序相依改為平行檢查，而不是對模型做近似。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>在一般的部署批次大小下，解碼受限於記憶體頻寬而非運算：解碼一步的大部分時間都花在把模型權重串流through GPU，FLOPs 還有餘裕。推測式解碼正是運用這些閒置的運算能力。在一次前向傳遞中驗證多個草稿 token，其實際耗時與正常產生單一 token 差不多，因為瓶頸（記憶體流量）幾乎沒有增加，額外的平行運算則近乎免費，直到批次大到讓晶片滿載為止。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>一個解碼週期包含三個步驟：</p>\n<ul><li><strong>草擬。</strong>由低成本的流程（一個小得多的獨立模型，或與目標模型一同訓練的輕量 head）以自迴歸方式，在目前位置之後提出數個候選 token。</li><li><strong>驗證。</strong>目標模型對草擬的 token 一併執行單次前向傳遞，同時產生每個位置的下一個 token 機率。這就是平行化帶來的好處：transformer 的前向傳遞在各位置之間本來就是平行的，真正循序的只有逐 token 的 *sampling*。</li><li><strong>接受或拒絕。</strong>由左至右檢查候選 token。以 <code>min(1, p_target(x) / q_draft(x))</code> 的機率接受草稿 token。在第一個未通過檢查的 token 處，捨棄其後所有草稿 token，從修正後的殘差分布重新取樣該位置，然後從那裡開始下一個草擬週期。</li></ul>\n<p>讓推測式解碼成為服務預設做法的工程進展（EAGLE 及其後繼的 EAGLE-3，目前已在 AMD Instinct 上的 vLLM 中提供服務，吞吐量約為 2 倍）幾乎都集中在草擬步驟：它們不使用獨立訓練的小模型，而是訓練一個輕量 head，以自迴歸方式預測目標模型自身的下一個隱藏狀態特徵。由於草稿源自目標模型自己的內部狀態，而非另行訓練的近似模型，其猜測與目標模型實際會選擇的結果相關性高得多，接受率因此提高到足以抵銷額外驗證傳遞的成本。</p>\n<p><strong>草稿也有記憶體成本。</strong>含有注意力層的草稿會在目標模型旁維護自己的 KV cache。vLLM 現在將它規劃為獨立的 cache 群組，而使用 2,048 個 token 滑動視窗的草稿，可讓該 cache 不再隨上下文增長。</p>"
+    },
+    {
+      "heading": "Math intuition",
+      "html": "<p>其正確性論證是一種修改過的拒絕取樣機制。對於草稿分布 <code>q</code> 與目標分布 <code>p</code>，以 <code>min(1, p(x)/q(x))</code> 的機率接受草擬的 token <code>x</code>。若被拒絕，則從殘差分布 <code>max(0, p(x) - q(x))</code>（經重新正規化）中重新取樣。把接受分支與「拒絕後重新取樣」分支對所有可能的 token 加總，會精確還原 <code>p(x)</code>，與 <code>q</code> 為何無關。草稿即使猜得很差，數學結論依然成立，只是接受的頻率較低。草稿提供的是 *免費的資訊*，而不是 *不同的資訊*：草稿差只會損失速度，不會損失正確性。</p>\n<p>速度論證則來自上述記憶體受限的模型。若一個解碼步驟的耗時 <code>T</code> 大致不受少量運算增加影響，那麼在一步中驗證 <code>k</code> 個草稿 token，耗時仍約為 <code>T</code>，而非 <code>k · T</code>。每個驗證步驟平均接受 <code>α · k</code> 個 token（<code>α</code> 為接受率），等於把 <code>α · k</code> 個循序步驟壓縮為一步，因此可達成的加速約為 <code>1 + α · k</code>。這一關係會持續到批次大到讓 GPU 變成受限於運算，「不論 <code>k</code> 為何耗時皆為 <code>T</code>」的假設便不再成立。</p>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li>在相信任何廠商宣稱的吞吐量倍率之前，先用自己的流量量測接受率。結構化輸出（程式碼、JSON、工具呼叫參數）的接受頻率遠高於開放式文字。</li><li>對於受文法約束的輸出，可讓文法直接草擬被強制決定的 token。Grammar-as-a-Draft 在 JSON 上把平均接受長度從 2.06 提升到 5.43；由於它並非嚴格無損，應先執行輸出品質評估。</li><li>相較於現成的小模型，優先選擇與目標模型一同訓練的特徵層級草稿 head（EAGLE 做法）作為草稿；接受率就是這項技術的全部經濟效益所在。</li><li>以實際的並行量對端到端延遲與每 token 成本做基準測試，而不是只看單一批次大小下的 tokens/sec；隨著並行量上升，GPU 從受限於記憶體轉為受限於運算，效益會縮小。</li><li>為草稿的 KV cache 編列預算。優先採用滑動視窗草稿，並比較部署在有無該設計時能容納的上下文 token 數；有一個 vLLM 部署因此增加了 15-19%。</li><li>將廠商宣稱的倍率（2 倍、15 倍）視為特定工作負載與硬體下的上限，而不是能自動套用的數字；應以自己代理的解碼流量加以驗證。</li><li>以每個請求為單位認證上線，而非依整體準確率判斷。應在批次不變核心下比較（此時任何差異都是真實的），或對照由至少三個副本量測出的重新排序基準線。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li><strong>假設任何批次下加速都是免費的。</strong>在高並行量時，驗證運算會與批次爭奪資源；一旦解碼變成受限於運算，效益就會縮小甚至消失。</li><li><strong>草稿與目標不匹配。</strong>使用無關的小模型，或針對其他檢查點訓練的 head，會讓接受率大減，解碼甚至可能比不做推測還慢。</li><li><strong>把標題上的倍率當成保證。</strong>共同設計的基準測試只反映單一模型、批次大小與加速器；實際看到的效果通常小得多。</li><li><strong>把批次雜訊歸咎於推測。</strong>在一項 vLLM 研究中，推測式解碼使約 1.5-1.8% 的評分答案發生改變，不高於重新排序相同請求所造成的幅度。在批次不變核心下，它能精確重現參考文字。若在該情況下出現較大差異，就是接受/拒絕機制的 bug。</li><li><strong>把接受長度當成加速倍率。</strong>兩者之間還隔著草稿運算、排程與並行量。</li><li><strong>稱所有變體皆為無損。</strong>以機率 1 接受的文法草稿，可能改變輸出分布。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>目前的廠商與硬體動態，詳見<a href=\"/topic/speculative-decoding\">推測式解碼</a>；至於這項技術所針對的嚴格循序解碼迴圈，為何會成為代理實際耗時的主因，詳見<a href=\"/topic/agent-latency\">代理延遲</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "vllm-dspark-dflash2-draft-kv-2026",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+      "note": "Draft models for Kimi K3.1 Pro (DSpark) and Muse Spark Open (DFlash2), each proposing seven tokens. Kimi acceptance length: 5.566 on GSM8K, 4.16 on SPEED-Bench coding. Muse's largest single-trial throughput gain was 3.53x. The draft's KV cache is a serving cost: a 2,048-token sliding-window draft in its own vLLM cache group let the deployment hold 15% more KV tokens on prefill and 19% on decode than a draft sharing the target's attention design. Vendor-reported.",
+      "added": "2026-12-04",
+      "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+      "sid": "7614136c26e5a116"
+    },
+    {
+      "id": "grammar-as-a-draft-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Grammar-as-a-Draft: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs",
+      "note": "Merges grammar-forced tokens (the only legal next token) into the draft row and accepts them without computing logits. On a JSON benchmark on TPU v7x, mean acceptance length rises from 2.06 to 5.43 with an MTP drafter, decoding 2.66-2.81x faster at batch 1 and 1.14-1.70x at batch 64. Caveat from the authors: accepting grammar drafts with probability 1 can shift the output distribution relative to grammar-masked decoding.",
+      "added": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.28349",
+      "sid": "b6559df505fa2a9e"
+    },
+    {
+      "id": "exact-on-paper-serving-flips-2026",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests",
+      "note": "Serves one 4B model in vLLM and grades 3,380 requests per configuration. With default kernels, exact features including speculative decoding flip 1.47-1.78% of graded outcomes, none above the 1.72% floor from merely reordering requests. With batch-invariant kernels, speculative decoding reproduces the reference text on every request. A gate comparing a single replica pair rejected an unchanged configuration.",
+      "added": "2026-11-25",
+      "url": "http://arxiv.org/abs/2611.29663",
+      "sid": "3515c9dc9a088b85"
+    },
+    {
+      "id": "leviathan-2023-speculative-decoding",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "note": "Introduces speculative decoding and proves the accept/reject scheme reproduces the target model's output distribution exactly, so the speedup carries no quality trade-off.",
+      "added": "2026-07-15",
+      "url": "https://arxiv.org/abs/2211.17192"
+    },
+    {
+      "id": "chen-2023-speculative-sampling",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+      "note": "Independently formalizes speculative sampling with the same modified-rejection-sampling correctness argument as Leviathan et al.",
+      "added": "2026-07-15",
+      "url": "https://arxiv.org/abs/2302.01318"
+    },
+    {
+      "id": "li-2024-eagle",
+      "kind": "theory-paper",
+      "tier": "theory/paper-backed",
+      "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+      "note": "Drafts from the target model's own hidden-state features with a lightweight head instead of an independent small model. Higher acceptance rates made speculation a practical serving default.",
+      "added": "2026-07-15",
+      "url": "https://arxiv.org/abs/2401.15077"
+    },
+    {
+      "id": "vllm-eagle3-amd-instinct-2026",
+      "kind": "story",
+      "tier": "source story",
+      "title": "EAGLE-3 Speculative Decoding on AMD Instinct GPUs: Training and Serving with vLLM and AMD Quark",
+      "note": "EAGLE-3 in a real vLLM serving stack on AMD Instinct GPUs: 2.00x throughput on Kimi-K2.5 and 1.79x on MiniMax-M2.5. Shows the pattern ships across accelerator vendors. Vendor-reported.",
+      "added": "2026-07-15",
+      "sid": "f0c08e4beff850db"
+    },
+    {
+      "id": "modal-decagon-specdec-2026",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Achieve state-of-the-art inference latencies with speculative decoding",
+      "note": "Modal and Decagon production write-up treating speculative decoding as workload-specific draft/target tuning, not a flip-a-switch default.",
+      "added": "2026-07-15",
+      "sid": "62173e9d865bdec2"
+    },
+    {
+      "id": "nvidia-dflash-blackwell-2026",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer",
+      "note": "DFlash on NVIDIA Blackwell reports up to 15x when the draft/verify pair is co-designed with the accelerator. A vendor ceiling number, not a typical one; compare roughly 1.8-2x in less specialized stacks.",
+      "added": "2026-07-15",
+      "sid": "99bd515fd5fd8083"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "speculative-decoding",
+      "title": "Speculative decoding: draft cheaply, verify in parallel"
+    },
+    {
+      "slug": "agent-latency",
+      "title": "Agent loops multiply per-call latency into slow, expensive runs"
+    },
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "f5c896f0f1e259aa",
+      "summary": "31cac09a7cce45bd",
+      "sections[0].html": "d0d4d86ee9bcc397",
+      "sections[1].html": "0dfb1910e878ced2",
+      "sections[2].html": "2845345705bd88c5",
+      "sections[3].html": "c728eae26ffcebca",
+      "sections[4].html": "babc5f37a441c39b",
+      "sections[5].html": "e8ba97d70f8e1eb6",
+      "sections[6].html": "1cc5356cb8a7381c",
+      "sections[7].html": "26ea3b9eb3a05743"
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "locale": "ru",
+  "source_path": "/storyline/routing-inference",
+  "source_hash": "d10f7cd536ea6ac00aa8aebb36a514ad7be446be3271583ab5c68cc85feb5331",
+  "translated_at": "2026-12-06T08:20:41.620359+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "routing-inference",
+  "label": "Cache Serving",
+  "item_count": 13,
+  "day_count": 9,
+  "source_count": 6,
+  "first_seen": "2026-11-06T15:21:03+00:00",
+  "last_updated": "2026-11-24T16:54:37+00:00",
+  "generated_at": "2026-11-26T00:12:44.970528+00:00",
+  "sources": [
+    "arxiv_agent_systems_research",
+    "arxiv_cs_ai",
+    "arxiv_cs_cl",
+    "arxiv_cs_lg",
+    "aws_ml_blog",
+    "hackernews_ai"
+  ],
+  "days": [
+    {
+      "date": "2026-11-06",
+      "items": [
+        {
+          "title": "Supercharging XLA-Based Inference: Announcing the Launch of XLA Serving Engine",
+          "url": "https://opensource.googleblog.com/2026/11/supercharging-xla-inference-xla-serving-engine.html",
+          "source": "hackernews_ai",
+          "type": "news",
+          "summary_1line": "Supercharging XLA-Based Inference: Announcing the Launch of XLA Serving Engine",
+          "sid": "9b6ce22e2f29b264",
+          "published": "2026-11-06T15:21:03+00:00",
+          "editor_note": "Google открыла исходный код движка сервинга на базе XLA — единственного нового сервингового продукта в подборке."
+        },
+        {
+          "title": "Intent-Aware Caching for Efficient LLM Serving",
+          "url": "http://arxiv.org/abs/2611.09715v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "Modern LLM serving systems use prefix caching to accelerate multi-turn conversational workloads. They cache the key-value states of previous conversation prefixes and reuse them when subsequent requests share the same...",
+          "why_it_matters": "Matches feed focus: evaluation.",
+          "sid": "e5680f897e15540f",
+          "published": "2026-11-06T16:56:48+00:00",
+          "editor_note": "Первая в подборке статья про KV-кэш: кэширует префиксы по намерению в диалоге, а не по точному совпадению префикса."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "items": [
+        {
+          "title": "Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference",
+          "url": "http://arxiv.org/abs/2611.11319v1",
+          "source": "arxiv_agent_systems_research",
+          "type": "paper",
+          "summary_1line": "Long-context applications, long-lived agents, and multi-agent systems require large language models (LLMs) to process and retain extensive information. In these settings, the KV cache can exceed GPU high-bandwidth mem...",
+          "why_it_matters": "Matches feed focus: agent, eval.",
+          "sid": "5bfc543d91bf8d2a",
+          "published": "2026-11-08T11:43:34+00:00",
+          "editor_note": "Работа направлена на KV-кэши, которые не помещаются в память GPU у долгоживущих агентов: перед загрузкой выгруженных записей их проверяют."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "items": [
+        {
+          "title": "BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation",
+          "url": "http://arxiv.org/abs/2611.11761v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "LLM inference has two phases with different bottlenecks: LLM prefill runs once per request and is compute-intensive. Decoding repeats for every output token and is limited by memory bandwidth. To address the challenge...",
+          "sid": "adc7ff27af4b9288",
+          "published": "2026-11-09T02:03:03+00:00",
+          "editor_note": "Разделяет фазы между моделями: большая модель выполняет префилл, малая — декодирование, а между ними работает трансляция KV."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "items": [
+        {
+          "title": "C$^2$-Routing: Complementary Cropping and Compression for Efficient Vision-Language Inference",
+          "url": "http://arxiv.org/abs/2611.14469v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "Visual Question Answering (VQA) imposes substantial computational overhead on vision-language models (VLMs), motivating model-agnostic input reduction methods that can be readily applied across diverse VLMs, including...",
+          "why_it_matters": "Matches feed focus: evaluation.",
+          "sid": "d7a4f91e59e352a3",
+          "published": "2026-11-10T18:32:28+00:00",
+          "editor_note": "Сокращение входных данных для VLM: комплементарная обрезка и сжатие изображений для визуальных вопросов и ответов."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "items": [
+        {
+          "title": "Communicate the Change: Efficient Expert Parallelism via Activation Compression",
+          "url": "http://arxiv.org/abs/2611.22215v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "Scaling has driven the success of large language models (LLM), with sparse mixture-of-experts (MoE) architectures enabling greater parameter capacity without a proportional increase in computation. At large scales, Mo...",
+          "sid": "dec4d075135f7b7e",
+          "published": "2026-11-17T04:52:41+00:00",
+          "editor_note": "Сокращает коммуникацию при экспертном параллелизме в MoE: вместо полных активаций передаются их изменения."
+        },
+        {
+          "title": "Storing the Gemma 4 K=V Cache Once: Exact Global-KV Memory Savings in a Paged Serving Engine with Unchanged Attention Kernels",
+          "url": "http://arxiv.org/abs/2611.23035v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "In the global attention layers of Gemma 4 31B, the value is the normalized key projection, and the key is the value scaled by a fixed weight, with rotary position encoding on one quarter of its dimensions. The Gemma 4 report states that this design reduces the global KV cache by",
+          "sid": "a2babe4c488b1701",
+          "published": "2026-11-17T16:36:28+00:00",
+          "editor_note": "Использует общую для ключей и значений конструкцию Gemma 4, чтобы хранить глобальный KV-кэш один раз, не меняя ядра внимания."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "items": [
+        {
+          "title": "LEDGE: An Efficient Simulator for Distributed LLM Serving on Heterogeneous Edge Devices",
+          "url": "http://arxiv.org/abs/2611.24085v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "Evaluating distributed large language model (LLM) serving on heterogeneous edge devices requires exploring diverse model partitions, device placements, and network conditions, making repeated physical experiments cost...",
+          "why_it_matters": "Matches feed focus: evaluation.",
+          "sid": "791a1b16a3fdcbe1",
+          "published": "2026-11-18T09:11:43+00:00",
+          "editor_note": "Симулятор для планирования распределённого сервинга LLM на разнородных периферийных устройствах без физических тестовых запусков."
+        },
+        {
+          "title": "How Salesforce is advancing global-scale model serving with cross-Region inference routing in Amazon SageMaker AI",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-salesforce-is-advancing-global-scale-model-serving-with-cross-region-inference-routing-in-amazon-sagemaker-ai",
+          "source": "aws_ml_blog",
+          "type": "news",
+          "summary_1line": "Learn how Salesforce uses the cross-Region inference router in Amazon SageMaker AI to turn fragmented Regional capacity into reliable model serving. Salesforce adds capacity securely across Regions and accounts while...",
+          "sid": "a272cda257e80f9a",
+          "published": "2026-11-18T20:13:18+00:00",
+          "editor_note": "Кейс AWS: Salesforce объединяет фрагментированные мощности в регионах с помощью межрегиональной маршрутизации SageMaker AI."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "items": [
+        {
+          "title": "RoCoKV: Accelerating LLM Inference Serving through Uncertainty and Redundancy Aware KV Cache Compression",
+          "url": "http://arxiv.org/abs/2611.25433v1",
+          "source": "arxiv_cs_cl",
+          "type": "paper",
+          "summary_1line": "KV cache compression is critical for large reasoning models, where most of the cost comes from long generated reasoning traces rather than the input prompt. These traces often contain redundant and low-utility tokens...",
+          "why_it_matters": "Matches feed focus: eval.",
+          "sid": "a20d3952433df237",
+          "published": "2026-11-19T03:16:18+00:00",
+          "editor_note": "Сжатие KV для длинных цепочек рассуждений: удаляет избыточные сгенерированные токены с низкой полезностью."
+        },
+        {
+          "title": "TideCache: Efficient Hybrid LLM Serving with Transparent Cache Management and Layer-Wise Streaming",
+          "url": "http://arxiv.org/abs/2611.26619v1",
+          "source": "arxiv_cs_lg",
+          "type": "paper",
+          "summary_1line": "TideCache is a serving system for hybrid LLMs on CPU-GPU superchips that reallocates GPU memory among cache types and streams KV prefixes layer by layer, implemented in SGLang and tested on GB300 and GH200.",
+          "why_it_matters": "Matches feed focus: agent, eval.",
+          "sid": "024d4dfaa92472bb",
+          "published": "2026-11-19T18:58:31+00:00",
+          "editor_note": "Управление кэшем гибридного внимания на суперчипах CPU-GPU: реализовано в SGLang и протестировано на GB300 и GH200."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "items": [
+        {
+          "title": "Abstract What Varies, Reuse Longer Patterns: Efficient Offline Chain-of-Thought Compression",
+          "url": "http://arxiv.org/abs/2611.27710v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "CRAFT is an offline method that abstracts problem-specific details into slots, compresses shared expression templates once, and applies the edits to build shorter chain-of-thought training targets, cutting compressor budget by a median 90.7%.",
+          "sid": "1e9cd14ce7d752e8",
+          "published": "2026-11-20T15:13:43+00:00",
+          "editor_note": "Сокращение на стороне вывода: строит более короткие целевые цепочки рассуждений для обучения и снижает бюджет компрессора в медиане на 90,7%."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "items": [
+        {
+          "title": "LoomKV: Lossless KV Cache Compression from GPU Memory to SSD for LLM Serving",
+          "url": "http://arxiv.org/abs/2611.32954v1",
+          "source": "arxiv_cs_ai",
+          "type": "paper",
+          "summary_1line": "LoomKV is a lossless KV cache compression system for LLM serving that works on an unmodified engine, storing BF16 KV at 0.71 of raw size and reporting 2.7-3.6x raw goodput on the AgentX trace across LMCache's LRU cliff.",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "f1cc2271c89a756c",
+          "published": "2026-11-24T16:54:37+00:00",
+          "editor_note": "Свежий материал: первое в подборке сжатие KV без потерь и без изменения движка, с результатами по goodput в сравнении с LMCache."
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "This is a theme thread, not one event: 13 items from Nov 6 to Nov 24 that each cut LLM serving cost at a different layer, mostly arXiv papers plus Google's XLA Serving Engine launch and an AWS case study. Through Nov 19 the KV cache was the most-attacked target, ending with RoCoKV and TideCache.",
+    "stale": false,
+    "whats_new": "LoomKV (Nov 24) compresses the KV cache losslessly from GPU memory down to SSD on an unmodified serving engine, storing BF16 KV at 0.71x raw size and reporting 2.7-3.6x raw goodput on the AgentX trace.",
+    "why_it_matters": "KV-cache memory is the dominant serving bottleneck in this thread (7 of 13 items), and LoomKV is the first entry that claims lossless savings without engine changes, so cache tiering may become a drop-in layer rather than a fork.",
+    "take_for_builders": "If you offload KV cache with LMCache or similar, measure goodput as the working set crosses your LRU capacity before adding GPUs; that cliff is where LoomKV claims its gains.",
+    "beats": [
+      {
+        "kicker": "SERVING",
+        "tone": "neutral",
+        "headline": "Serving stacks: XLA Serving Engine, edge simulation, cross-Region routing",
+        "summary": "Infrastructure that decides where and on what hardware requests run.",
+        "sids": [
+          "9b6ce22e2f29b264",
+          "791a1b16a3fdcbe1",
+          "a272cda257e80f9a"
+        ]
+      },
+      {
+        "kicker": "EFFICIENCY",
+        "tone": "neutral",
+        "headline": "Fewer tokens and less traffic: VLM cropping, MoE activation deltas, shorter chain-of-thought",
+        "summary": "Cost cuts outside the cache: smaller visual inputs, compressed expert-parallel communication, and shorter reasoning training targets.",
+        "sids": [
+          "d7a4f91e59e352a3",
+          "dec4d075135f7b7e",
+          "1e9cd14ce7d752e8"
+        ]
+      },
+      {
+        "kicker": "KV CACHE",
+        "tone": "rising",
+        "headline": "The KV cache becomes the main target",
+        "summary": "Six papers attack cache memory: intent-aware prefix reuse, verified compression, prefill/decode KV translation, Gemma 4 shared K=V storage, reasoning-trace compression, and hybrid-model cache streaming in SGLang.",
+        "sids": [
+          "e5680f897e15540f",
+          "5bfc543d91bf8d2a",
+          "adc7ff27af4b9288",
+          "a2babe4c488b1701",
+          "a20d3952433df237",
+          "024d4dfaa92472bb"
+        ]
+      },
+      {
+        "kicker": "NOW",
+        "tone": "now",
+        "headline": "LoomKV: lossless KV compression across GPU, CPU and SSD tiers",
+        "summary": "Stores BF16 KV at 0.71x raw size on an unmodified engine and reports 2.7-3.6x goodput past LMCache's LRU cliff.",
+        "sids": [
+          "f1cc2271c89a756c"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Do any of the KV-cache methods (RoCoKV, Verify Before You Fetch, BridgeKV, LoomKV) land in vLLM, SGLang or another mainstream serving engine?",
+      "Does LoomKV release code, and do its goodput gains hold on traces other than AgentX?",
+      "Does TideCache's SGLang implementation get merged upstream or released as code?",
+      "Does the Gemma 4 store-K=V-once trick ship in a paged serving engine release, and with what measured memory savings?",
+      "Does Google publish throughput or latency benchmarks for XLA Serving Engine against vLLM on the same hardware?"
+    ],
+    "generated_at": "2026-11-26T00:30:00Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "days[0].items[0].editor_note": "c0bd70bf5ac18a4b",
+      "days[0].items[1].editor_note": "7791b911669af955",
+      "days[1].items[0].editor_note": "bdc39957ce2547f4",
+      "days[2].items[0].editor_note": "7f274f26146c73a6",
+      "days[3].items[0].editor_note": "f8b15d43ba63fe31",
+      "days[4].items[0].editor_note": "7f8d138a6646ccaa",
+      "days[4].items[1].editor_note": "20951b6479171c78",
+      "days[5].items[0].editor_note": "687fdd377b95b1fc",
+      "days[5].items[1].editor_note": "7d55d9b6ff7ada56",
+      "days[6].items[0].editor_note": "6bedbead25006ce9",
+      "days[6].items[1].editor_note": "b887d6c64131283b",
+      "days[7].items[0].editor_note": "6798cd7e8e0351f3",
+      "days[8].items[0].editor_note": "5bad10ce06b521ff"
+    }
+  }
+}

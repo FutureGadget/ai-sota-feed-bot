@@ -1,0 +1,103 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/foundations/mcp-stateless-scaling",
+  "source_hash": "4177a1a5b3c97ecd36b24474ff9bde04841d7b4a1b6e2428586f0c6af9b704b1",
+  "translated_at": "2026-12-06T09:01:37.353398+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "mcp-stateless-scaling",
+  "title": "MCP 為何走向無狀態？這對擴展 AI 代理工具閘道有何影響？",
+  "question": "Why did MCP go stateless, and what does that change for scaling agent tool gateways?",
+  "summary": "MCP 2026-07-28 規格移除了將用戶端綁定到單一伺服器執行個體的工作階段握手標頭，因此任何閘道節點現在都能處理任何請求：這正是讓 HTTP 得以水平擴展的無狀態取捨，如今套用在 AI 代理的工具呼叫上。",
+  "status": "active",
+  "cluster": "tool-use",
+  "cluster_label": "Tool use and agents",
+  "updated": "2026-10-06",
+  "latest_evidence_added": "2026-08-19",
+  "audience": "strong-software-engineer",
+  "math_depth": "",
+  "sections": [
+    {
+      "heading": "Builder consequence",
+      "html": "<p>你所採用的 MCP 版本，決定了一般負載平衡器是否就能擔任 MCP 閘道叢集的前端，還是仍需要黏性路由與共用的工作階段儲存。<strong>2026-07-28 規格在協定層級移除了對親和性的需求</strong>。如果閘道或用戶端函式庫仍假設存在工作階段握手，就是在承擔規格已不再要求的擴展複雜度。</p>"
+    },
+    {
+      "heading": "Short answer",
+      "html": "<p>早期的 MCP 以握手開始：伺服器發出 <code>Mcp-Session-Id</code> 標頭，用戶端在每次呼叫時回傳，且每次呼叫都必須送達發出該標頭的執行個體。2026-07-28 規格移除了這項機制。協定版本與用戶端能力現在隨每個請求的 <code>_meta</code> 參數傳遞，因此任何節點都能處理任何呼叫。同一次修訂還新增了受治理的擴充機制（SEP-2133），並讓授權機制更趨向標準的 OAuth 2.0/OpenID Connect。</p>"
+    },
+    {
+      "heading": "Builder model",
+      "html": "<p>這是有狀態工作階段與無狀態 HTTP 之間的選擇。</p>\n<ul><li><strong>有狀態：</strong>後續呼叫必須送達持有工作階段狀態的執行個體。你需要固定用戶端（黏性工作階段），或將狀態複製到共用儲存，而且執行個體故障時，其工作階段會遺失。</li><li><strong>無狀態：</strong>每個請求都攜帶處理程式所需的資訊。負載平衡器依容量進行路由，任何健康的執行個體都能接手下一次呼叫。</li></ul>\n<p>MCP 已從前者轉向後者，因此閘道叢集可以像一般水平擴展的網路服務那樣運作。</p>"
+    },
+    {
+      "heading": "Mechanism",
+      "html": "<p>在這項變更之前，工作階段識別碼就是繫結的關鍵。協商後的能力與協定版本只存在於發出該 ID 的執行個體上，因此只有該執行個體能正確解讀後續呼叫。</p>\n<p>現在每個請求都會在 <code>_meta</code> 中重述其協定版本與能力。處理一次呼叫不再取決於上一次是由哪個執行個體處理。「無狀態」僅適用於協定本身：工具實作仍可保有狀態，例如資料庫連線或快取。協定只是不再要求請求之間必須有伺服器親和性。</p>\n<p>同一次修訂還包含另外兩項變更，與無狀態無關：</p>\n<ul><li><strong>受治理的擴充機制（SEP-2133）。</strong>每項能力都有反向 DNS 格式的 ID、專屬的儲存庫與維護者，以及獨立的發布週期。用戶端與伺服器透過 <code>extensions</code> 能力對照表協商支援情況，而不必提升核心版本。</li><li><strong>授權強化。</strong>六項 SEP 讓規格與 OAuth 2.0 和 OpenID Connect 的模式保持一致。這些變更不會改變特定閘道驗證傳入憑證的方式。</li></ul>"
+    },
+    {
+      "heading": "How to apply",
+      "html": "<ul><li><strong>一旦用戶端與伺服器都支援 2026-07-28 或更新版本，就移除工作階段親和性基礎設施。</strong>只有在 MCP 以外的需求仍要求時，才保留黏性規則。</li><li><strong>先確認函式庫版本。</strong>在停用親和性路由之前，先確認用戶端與伺服器函式庫是透過 <code>_meta</code> 協商，而不是仍沿用 <code>Mcp-Session-Id</code> 標頭。</li><li><strong>讀取協商後的 <code>extensions</code> 對照表。</strong>核心版本相符，並不代表對方支援特定擴充。</li><li><strong>另行稽核閘道的驗證機制。</strong>升級協定版本並不等於升級傳入驗證。</li></ul>"
+    },
+    {
+      "heading": "Failure modes",
+      "html": "<ul><li>函式庫仍使用舊握手時就移除黏性路由，導致多次呼叫的工作階段悄悄失效。</li><li>將無狀態協定與無狀態工具混為一談；工具層級的狀態仍屬於應用程式的決策。</li><li>把授權相關的 SEP 視為閘道的憑證升級。</li><li>僅憑核心版本相符就假設支援擴充。</li></ul>"
+    },
+    {
+      "heading": "Related",
+      "html": "<p>協定的採用歷程詳見 <a href=\"/topic/mcp\">MCP</a>，而此項擴展變更未涵蓋的工具呼叫失敗問題，請見<a href=\"/topic/tool-use\">工具使用</a>。</p>"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "story-4daf9a3fc6b23a4c-azure-api-management-ai-gateway",
+      "kind": "story",
+      "tier": "source story",
+      "title": "Azure API Management Adds Dedicated AI Gateway Tier, Governing Models and MCP Tools",
+      "note": "Within days of the spec change, Azure API Management shipped a dedicated AI Gateway tier fronting multiple model providers and MCP servers behind one MCP-aware control plane. Signals that vendors are building on stateless MCP routing; no performance data.",
+      "added": "2026-08-19",
+      "sid": "4daf9a3fc6b23a4c"
+    },
+    {
+      "id": "aws-agentcore-mcp-2026-07-28-spec",
+      "kind": "story",
+      "tier": "source story",
+      "title": "How AgentCore Gateway supports the MCP 2026-07-28 spec",
+      "note": "AWS describes the spec's three changes: the `Mcp-Session-Id` handshake removed, with protocol version and client capabilities carried in each request's `_meta` parameter; governed extensions (SEP-2133) with reverse-DNS ids and independent release cadence; six SEPs aligning authorization with OAuth 2.0/OIDC. Gateway credential mechanisms (IAM/SigV4, OAuth/JWT) are unaffected. AgentCore operators enable the new version with one `UpdateGateway` call, no redeploy. Vendor write-up.",
+      "added": "2026-08-08",
+      "sid": "b734d716b0d66f96"
+    },
+    {
+      "id": "mcp-statelessness-editorial-synthesis",
+      "kind": "editorial-inference",
+      "tier": "editorial inference",
+      "title": "LLM Digest synthesis",
+      "note": "The scaling implication mirrors HTTP: a stateful protocol needs sticky routing or a shared session store, both of which complicate load balancing and turn a lost instance into a dropped session. A stateless protocol lets any instance serve any request. That is plausibly why AWS could ship spec support as a configuration change rather than a re-architecture.",
+      "added": "2026-08-08"
+    }
+  ],
+  "related_topics": [
+    {
+      "slug": "mcp",
+      "title": "Model Context Protocol: a standard interface for agent tools"
+    },
+    {
+      "slug": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+    }
+  ],
+  "related_playbook_cards": [],
+  "related_storylines": [],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "32159656496893e7",
+      "summary": "be90630a96e8e915",
+      "sections[0].html": "06908672a5877bfd",
+      "sections[1].html": "a1a981c5061c05d0",
+      "sections[2].html": "3cc05109c43dd49a",
+      "sections[3].html": "a4d204017b73479b",
+      "sections[4].html": "90fce874c1df92dc",
+      "sections[5].html": "7773967fa1a0150d",
+      "sections[6].html": "04708d703b56fb66"
+    }
+  }
+}
