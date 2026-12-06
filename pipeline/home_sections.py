@@ -29,7 +29,7 @@ import html
 import json
 import re
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -327,8 +327,8 @@ def radar(ctx: Context, cfg: dict) -> Section | None:
     return Section(next(iter(parts.values()))["href"], newest([p["updated_at"] for p in parts.values()]) or "", [], parts)
 
 
-def _edition(ctx: Context, section: str, field: str, pattern: re.Pattern) -> tuple[str, dict, str] | None:
-    """The newest published weekly or Playbook edition: ``(key, source, updated)``."""
+def _editions(ctx: Context, section: str, field: str, pattern: re.Pattern) -> Iterator[tuple[str, dict, str]]:
+    """The published weekly or Playbook editions, newest first: ``(key, source, updated)``."""
     order = "end" if section == "weekly" else "date"
     entries = [e for e in rows(ctx.read(f"{section}/index.json")) if isinstance(e, dict)]
     for entry in sorted(entries, key=lambda e: str(e.get(order) or ""), reverse=True):
@@ -343,8 +343,11 @@ def _edition(ctx: Context, section: str, field: str, pattern: re.Pattern) -> tup
             continue
         updated = next((v for v in (source.get("updated_at"), source.get("generated_at"), entry.get("generated_at")) if v), None)
         if when(updated) and source.get("status") not in UNPUBLISHED:
-            return key, source, updated
-    return None
+            yield key, source, updated
+
+
+def _edition(ctx: Context, section: str, field: str, pattern: re.Pattern) -> tuple[str, dict, str] | None:
+    return next(_editions(ctx, section, field, pattern), None)
 
 
 def weekly(ctx: Context, cfg: dict) -> Section | None:
@@ -379,14 +382,25 @@ PLAYBOOK_TEXT = ("title", "problem", "apply", "result")
 PLAYBOOK_TAGS = ("area", "effort")
 
 
-def playbook(ctx: Context, cfg: dict) -> Section | None:
-    found = _edition(ctx, "playbook", "date", DAY)
-    if not found:
-        return None
-    day, source, updated = found
+@dataclass(frozen=True)
+class PlaybookEdition:
+    title: str
+    # (the source card, its text fields in the shown language) for each card shown.
+    cards: list[tuple[dict, dict]]
+    lang: dict
+
+
+def _playbook_edition(ctx: Context, day: str, source: dict, count: int | None) -> PlaybookEdition:
+    """An edition's title and first ``count`` cards (every card for None) in the page's language.
+
+    The translation is shown only when it is current and complete for the title and every card shown.
+    """
+
+    def cards(record: dict) -> list[dict]:
+        return [c for c in rows(record.get("cards"))[:count] if isinstance(c, dict)]
 
     def card_text(record: dict) -> list[dict]:
-        return [{f: text(c.get(f)) for f in PLAYBOOK_TEXT} for c in rows(record.get("cards"))[: cfg["cards"]] if isinstance(c, dict)]
+        return [{f: text(c.get(f)) for f in PLAYBOOK_TEXT} for c in cards(record)]
 
     english = {"title": text(source.get("title")), "cards": card_text(source)}
     artifact = ctx.translation("playbook", day, source)
@@ -394,15 +408,27 @@ def playbook(ctx: Context, cfg: dict) -> Section | None:
     if artifact and len(card_text(artifact)) == len(english["cards"]):
         translated = complete({"title": text(artifact.get("title")), "cards": card_text(artifact)})
     shown, lang = ctx.pick(english, translated)
-    tags = [{f: text(c.get(f)) for f in PLAYBOOK_TAGS} for c in rows(source.get("cards"))[: cfg["cards"]] if isinstance(c, dict)]
+    return PlaybookEdition(shown["title"], list(zip(cards(source), shown["cards"])), lang)
+
+
+def _playbook_links(ctx: Context, day: str) -> dict:
+    # The localized Playbook is one page that serves every edition.
+    return ctx.links(f"/playbook/{day}", localized="/playbook")
+
+
+def playbook(ctx: Context, cfg: dict) -> Section | None:
+    found = _edition(ctx, "playbook", "date", DAY)
+    if not found:
+        return None
+    day, source, updated = found
+    shown = _playbook_edition(ctx, day, source, cfg["cards"])
     cards = [
-        {"title": c["title"], "area": t["area"], "problem": c["problem"], "apply": c["apply"], "result": c["result"], "effort": t["effort"]}
-        for c, t in zip(shown["cards"], tags)
+        {"title": c["title"], "area": text(o.get("area")), "problem": c["problem"], "apply": c["apply"], "result": c["result"], "effort": text(o.get("effort"))}
+        for o, c in shown.cards
     ]
     edition = {
-        # The localized Playbook is one page that serves every edition.
-        "id": f"playbook:{day}", **ctx.links(f"/playbook/{day}", localized="/playbook"), "title": shown["title"],
-        "date": day, "card_count": len(rows(source.get("cards"))), "cards": cards, **lang,
+        "id": f"playbook:{day}", **_playbook_links(ctx, day), "title": shown.title,
+        "date": day, "card_count": len(rows(source.get("cards"))), "cards": cards, **shown.lang,
     }
     return Section("/playbook", updated, [edition["id"]], {"edition": edition})
 
@@ -439,23 +465,34 @@ def map_topics(ctx: Context, cfg: dict) -> Section | None:
     return Section("/map", max(i["date"] for i in items), [i["id"] for i in items], {"items": items})
 
 
-def foundations(ctx: Context, cfg: dict) -> Section | None:
+def _concepts(ctx: Context) -> list[tuple[str, dict]]:
+    """The published Foundations concepts with an ``updated`` day, most recently updated first."""
     found = [(slug, s) for slug, s in _catalog_records(ctx, "foundations/index.json", "concepts") if DAY.match(str(s.get("updated") or ""))]
+    return newest_first(found, lambda f: f[1]["updated"], lambda f: f[0])
+
+
+def _concept(ctx: Context, slug: str, source: dict) -> tuple[dict, dict]:
+    """A concept's id, links, question and summary in the page's language, and the ``lang`` mark."""
+    english = {"question": text(source.get("question") or source.get("title")), "summary": plain(source.get("summary"))}
+    artifact = ctx.translation("foundations", slug, source)
+    translated = None
+    if artifact:
+        # The translation contract holds `title`, not `question`. On nearly
+        # every concept the two are one sentence, and the translated title
+        # is the translated question.
+        field = "title" if english["question"] == text(source.get("title")) else "question"
+        translated = translation_of(
+            english, {"question": text(artifact.get(field)), "summary": plain(artifact.get("summary"))}, ("question", "summary")
+        )
+    shown, lang = ctx.pick(english, translated)
+    return {"id": f"foundations:{slug}", **ctx.links(f"/foundations/{slug}"), **shown}, lang
+
+
+def foundations(ctx: Context, cfg: dict) -> Section | None:
     items = []
-    for slug, source in newest_first(found, lambda f: f[1]["updated"], lambda f: f[0])[: cfg["items"]]:
-        english = {"question": text(source.get("question") or source.get("title")), "summary": plain(source.get("summary"))}
-        artifact = ctx.translation("foundations", slug, source)
-        translated = None
-        if artifact:
-            # The translation contract holds `title`, not `question`. On nearly
-            # every concept the two are one sentence, and the translated title
-            # is the translated question.
-            field = "title" if english["question"] == text(source.get("title")) else "question"
-            translated = translation_of(
-                english, {"question": text(artifact.get(field)), "summary": plain(artifact.get("summary"))}, ("question", "summary")
-            )
-        shown, lang = ctx.pick(english, translated)
-        items.append({"id": f"foundations:{slug}", **ctx.links(f"/foundations/{slug}"), **shown, "updated": source["updated"], **lang})
+    for slug, source in _concepts(ctx)[: cfg["items"]]:
+        concept, lang = _concept(ctx, slug, source)
+        items.append({**concept, "updated": source["updated"], **lang})
     if not items:
         return None
     return Section("/foundations", max(i["updated"] for i in items), [i["id"] for i in items], {"items": items})
@@ -503,18 +540,72 @@ BUILDERS: dict[str, Callable[[Context, dict], Section | None]] = {
 }
 
 
-def load_config(path: Path = CONFIG_PATH) -> list[dict]:
+# --- Today's lesson -------------------------------------------------------------
+# The pools the rail's "Today's lesson" picks from (web/home-sections.js
+# lessonOfTheDay): Playbook cards and Foundations concepts, newest day first,
+# each with the `day` it premieres from.
+
+
+def _techniques(ctx: Context, count: int) -> list[dict]:
+    out: list[dict] = []
+    for day, source, _ in _editions(ctx, "playbook", "date", DAY):
+        if len(out) >= count:
+            break
+        edition = _playbook_edition(ctx, day, source, None)
+        for original, shown in edition.cards:
+            ident = original.get("id")
+            if not isinstance(ident, str) or not ident or not all(shown.values()):
+                continue
+            out.append({
+                "id": ident, **_playbook_links(ctx, day), "day": day, "title": shown["title"],
+                **{f: text(original.get(f)) for f in PLAYBOOK_TAGS},
+                "problem": shown["problem"], "apply": shown["apply"], "result": shown["result"], **edition.lang,
+            })
+    return out[:count]
+
+
+def _lesson_concepts(ctx: Context, count: int) -> list[dict]:
+    out = []
+    for slug, source in _concepts(ctx)[:count]:
+        concept, lang = _concept(ctx, slug, source)
+        out.append({**concept, "day": source["updated"], **lang})
+    return out
+
+
+def lesson(ctx: Context, caps: dict) -> dict:
+    """The lesson pools; a pool with nothing in it is left out."""
+    pools = (("techniques", _techniques(ctx, caps["techniques"])), ("concepts", _lesson_concepts(ctx, caps["concepts"])))
+    return {name: items for name, items in pools if items}
+
+
+def _read_config(path: Path) -> dict:
     import yaml
 
-    sections = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("sections") or []
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def load_config(path: Path = CONFIG_PATH) -> list[dict]:
+    sections = _read_config(path).get("sections") or []
     unknown = [s.get("id") for s in sections if s.get("id") not in BUILDERS]
     if unknown:
         raise ValueError(f"config/home_sections.yaml: no builder for {unknown}")
     return sections
 
 
-def build(locale: str, data_dir: Path = DATA_DIR, web_dir: Path = render_home.WEB_DIR, config: list[dict] | None = None) -> dict:
-    """The home sections payload for one language. A section with no content is left out."""
+def load_lesson_config(path: Path = CONFIG_PATH) -> dict:
+    """How many techniques and concepts the lesson pools hold."""
+    caps = _read_config(path).get("lesson") or {}
+    return {pool: int(caps[pool]) for pool in ("techniques", "concepts")}
+
+
+def build(
+    locale: str,
+    data_dir: Path = DATA_DIR,
+    web_dir: Path = render_home.WEB_DIR,
+    config: list[dict] | None = None,
+    lesson_config: dict | None = None,
+) -> dict:
+    """The home sections payload for one language. A section with no content is left out, and so is an empty lesson."""
     ctx = Context(locale, Path(data_dir), Path(web_dir))
     sections = []
     for cfg in load_config() if config is None else config:
@@ -525,7 +616,8 @@ def build(locale: str, data_dir: Path = DATA_DIR, web_dir: Path = render_home.WE
                 "period_days": cfg["period_days"], "stale_collapses": bool(cfg["stale_collapses"]),
                 "tracked": section.tracked, **section.body,
             })
-    return {"version": VERSION, "locale": locale, "sections": sections}
+    pools = lesson(ctx, load_lesson_config() if lesson_config is None else lesson_config)
+    return {"version": VERSION, "locale": locale, "sections": sections, **({"lesson": pools} if pools else {})}
 
 
 def output_path(code: str, web_dir: Path = render_home.WEB_DIR) -> Path:
@@ -538,10 +630,10 @@ def dumps(payload: dict) -> str:
 
 def write(data_dir: Path = DATA_DIR, web_dir: Path = render_home.WEB_DIR) -> dict[str, dict]:
     """Write every language's file, each only when it changed; returns the payloads by language."""
-    config = load_config()
+    config, lesson_config = load_config(), load_lesson_config()
     payloads = {}
     for code in locales.LOCALES:
-        payloads[code] = build(code, data_dir, web_dir, config)
+        payloads[code] = build(code, data_dir, web_dir, config, lesson_config)
         path, body = output_path(code, web_dir), dumps(payloads[code])
         if not path.is_file() or path.read_text(encoding="utf-8") != body:
             path.write_text(body, encoding="utf-8")
@@ -589,9 +681,36 @@ def _heading(tag: str, code: str, key: str, href: str) -> str:
     return f'<{tag}><a href="{html.escape(render_home.localize(code, href))}">{label}</a></{tag}>'
 
 
+def _lesson_seed(lesson: dict, code: str) -> str:
+    """The newest technique and concept, whole, each under its lesson label."""
+    strings = locales.ui(code)
+
+    def esc(value: str) -> str:
+        return html.escape(value, quote=False)
+
+    def block(kind: str, label: str, record: dict, title: str, body: Callable[[str], str]) -> str:
+        href = html.escape(record.get("localized_href") or record["href"])
+        lang = ' lang="en"' if record.get("lang") == "en" else ""
+        return (
+            f'      <section class="home-lesson" data-lesson="{kind}"><h2>{esc(strings[label])}</h2>'
+            f'<h3><a href="{href}"{lang}>{esc(title)}</a></h3>{body(lang)}</section>\n'
+        )
+
+    out = ""
+    if lesson.get("techniques"):
+        card = lesson["techniques"][0]
+        parts = [(strings[f"sections.{f}"], card[f]) for f in ("problem", "apply", "result")]
+        out += block("technique", "lesson.try", card, card["title"],
+                     lambda lang: "<dl>" + "".join(f"<dt>{esc(k)}</dt><dd{lang}>{esc(v)}</dd>" for k, v in parts) + "</dl>")
+    if lesson.get("concepts"):
+        concept = lesson["concepts"][0]
+        out += block("concept", "lesson.concept", concept, concept["question"], lambda lang: f"<p{lang}>{esc(concept['summary'])}</p>")
+    return out
+
+
 def seed_block(payload: dict, code: str) -> str:
-    """The sections as plain links for crawlers and no-JS readers, markers included."""
-    blocks = []
+    """The lesson and the sections as plain text and links for crawlers and no-JS readers, markers included."""
+    blocks = [_lesson_seed(payload.get("lesson") or {}, code)]
     for section in payload["sections"]:
         body = _list(_entries(section))
         skills = section.get("skills")

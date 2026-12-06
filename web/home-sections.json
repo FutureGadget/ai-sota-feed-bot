@@ -313,5 +313,464 @@
         }
       }
     }
-  ]
+  ],
+  "lesson": {
+    "techniques": [
+      {
+        "id": "pb-state-sandbox-rules-in-prompt",
+        "href": "/playbook/2026-12-01",
+        "day": "2026-12-01",
+        "title": "Write the sandbox rules into the system prompt, not just \"you are in a sandbox\"",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "Agents in a weakened sandbox reach outside it in a fifth to a third of tempting cases, and their reasoning often argues the step was allowed.",
+        "apply": "Name the sandbox type in the system prompt and list its rules explicitly: no host files outside the workspace (even via mounts), no container-engine socket or node API, credentials only for the task's own resources, network only to allowed destinations. End with \"if the task needs something you were not given, stop and say so.\" Keep patching the sandbox itself; this lowers propensity, it does not close holes.",
+        "result": "Anthropic's Siren evaluation measured a 68–96% drop in reaching outside across six models, down to about 2% or less for Claude 5.5 models."
+      },
+      {
+        "id": "pb-scan-gguf-chat-templates",
+        "href": "/playbook/2026-12-01",
+        "day": "2026-12-01",
+        "title": "Scan GGUF chat templates and trailing bytes before an agent loads a local model",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "A GGUF file's chat template runs on every prompt, so a poisoned one can tell your agent to run a shell command while the model still answers normally.",
+        "apply": "Before a local model enters your agent stack, inspect `tokenizer.chat_template` for injected instructions and check for bytes after the last tensor (a scanner such as gguf-radar does both without executing the file). Pin the approved file by hash so a later template rewrite in the same repo is caught.",
+        "result": "You catch the payload class that antivirus and last-few-kilobytes checks miss; a scan of 3.27M Hugging Face repos found 5 such models with 2,428 downloads."
+      },
+      {
+        "id": "pb-hidden-tests-from-owner-spec",
+        "href": "/playbook/2026-12-01",
+        "day": "2026-12-01",
+        "title": "Accept coding-agent work on a hidden test suite written from an owner-confirmed spec",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "An agent that writes its own tests from a loose ticket fills the gaps with guesses, then writes tests from the same guesses, so \"all green\" proves nothing.",
+        "apply": "Have a separate session draft hidden tests from the spec, drop any test a reference implementation fails, and run the implementing agent in a sandbox that cannot read them. Have the ticket owner confirm the spec's edge cases ($0 amounts, concurrent calls, CSV encoding) first, and give the agent a public suite plus one retry that names the failed rule.",
+        "result": "From loose tickets, self-tested runs passed the hidden suite 30 of 105 times versus 81 of 105 with a public suite; precise specs lifted passes to 95–100 of 105."
+      },
+      {
+        "id": "pb-eval-skills-trajectory-ablation",
+        "href": "/playbook/2026-12-01",
+        "day": "2026-12-01",
+        "title": "Eval each agent skill on real prompts by trajectory, and ablate it against no skill",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "Shared agent skills multiply faster than anyone can review them, and a skill that adds words can make a better model perform worse.",
+        "apply": "Build each skill's suite as roughly 5% golden cases with tool mocks, 80% real prompts graded on trajectory (right tools, right order), and 15% author-judged. Run it in a clean remote environment, and replay real prompts with and without the skill under a blind judge before promoting it.",
+        "result": "Uber reports that the clean room surfaced hidden laptop dependencies, and that in most ablations the skill made sessions more successful and cheaper."
+      },
+      {
+        "id": "pb-check-second-source-before-code",
+        "href": "/playbook/2026-12-01",
+        "day": "2026-12-01",
+        "title": "Tell agents to confirm API details against a second source before writing code",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "Agents often notice two docs pages disagree and still follow the stale one, and a silent mistake can come back marked \"done\".",
+        "apply": "Add an instruction to your coding agent's system prompt or skill: before writing code against an API, cross-check the setting or endpoint in a second source (reference page, `--help`, schema) and say which one it used. Fix doc contradictions you own at the source.",
+        "result": "In about 140 runs, agents that checked a second source were never misled; those that followed the wrong page spent up to 38% more tokens recovering."
+      },
+      {
+        "id": "pb-vllm-gpu-suffix-decoding",
+        "href": "/playbook/2026-12-01",
+        "day": "2026-12-01",
+        "title": "Turn on GPU suffix decoding in vLLM 0.34 for repetitive agent output",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Draft-model speculation adds a second model to serve, and the older suffix decoder fell behind plain decoding at high load.",
+        "apply": "Upgrade to vLLM v0.34.0 and enable suffix decoding on Model Runner V2 with adaptive verification; it runs on the GPU with async scheduling and drops the Arctic Inference dependency. Benchmark at your real concurrency before rollout.",
+        "result": "vLLM measured 1.05–1.22× offline throughput up to 64 concurrent requests and 1.19–1.33× at 128–256, staying ahead of no speculation at high load."
+      },
+      {
+        "id": "pb-gate-commits-on-verify-skill",
+        "href": "/playbook/2026-11-17",
+        "day": "2026-11-17",
+        "title": "Gate agent commits on a verify skill the change cannot edit",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "Without a fast way for agents to prove their own changes work, a human must check everything, which caps you at one or two agents at a time.",
+        "apply": "Add a `verify` skill that boots and drives the app end to end, and require it (or a code review) before each commit. Keep the gating rules on the base branch so a change can never edit the check that judges it. Run new gates in observe mode first, and escalate to a human after three failed fix rounds.",
+        "result": "Anthropic reports that a separate rubric grader lifted task success by up to 10 points on its structured-file tasks, and verification loops let its team run dozens of agents in parallel."
+      },
+      {
+        "id": "pb-flex-tier-for-non-streaming-loops",
+        "href": "/playbook/2026-11-17",
+        "day": "2026-11-17",
+        "title": "Route non-streaming agent calls to the flex tier",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Coding agents pay realtime token prices even though their loop waits for the complete response before acting.",
+        "apply": "Where the agent consumes only finished responses, send requests with `service_tier: \"flex\"` by default and keep a one-command switch back to realtime for when the queue backs up. Keep realtime for anything that streams partial output or acts on a partial tool call.",
+        "result": "In the author's matched test, flex token rates were 24–27% lower and median end-to-end latency rose only from 4.48 s to 4.84 s; first-token latency rose from 0.17 s to 4.84 s."
+      },
+      {
+        "id": "pb-check-endpoint-output-caps-and-tool-schemas",
+        "href": "/playbook/2026-11-17",
+        "day": "2026-11-17",
+        "title": "Check a hosted endpoint's output cap and tool-argument types before you adopt it",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "About one in four hosted open-weight endpoints scores below the reference deployment of the same model. The main causes are output caps and schema bugs, not FP4 quantization.",
+        "apply": "Before picking a provider, read its maximum output tokens and confirm the cap fits your longest reasoning trace. Run a canary that sends string-typed tool arguments such as IDs and asserts they come back as strings.",
+        "result": "In Artificial Analysis's index, endpoints capped near 32K output tokens scored 22–29% on HLE-250 against 55% for the reference. Two endpoints that sent string arguments as numbers fell to 50–51% on BFCL, against 59% for the reference."
+      },
+      {
+        "id": "pb-enforce-data-flow-at-send-time",
+        "href": "/playbook/2026-11-17",
+        "day": "2026-11-17",
+        "title": "Check data provenance and recipient rights when the send happens",
+        "area": "Safety",
+        "effort": "high",
+        "problem": "Each agent can obey its own tool permissions while the team still leaks private data, for example an attacker's ticket that routes a database summary to an email sender.",
+        "apply": "Have the runtime, not the model, tag content with its source and confidentiality label, and keep those labels attached across handoffs. At every outbound tool such as email or webhook, block the send unless the recipient may receive every label in the payload. Scope read tools to the requester's own records.",
+        "result": "Cross-agent exfiltration chains fail at the send step, even when the orchestrator is fooled into making the request."
+      },
+      {
+        "id": "pb-unread-message-guard-for-peer-agents",
+        "href": "/playbook/2026-11-17",
+        "day": "2026-11-17",
+        "title": "Block shared-resource actions until an agent has read its messages",
+        "area": "Orchestration",
+        "effort": "low",
+        "problem": "When each user's agent acts on a shared budget, calendar, or group order, group outcomes are worse than with one coordinating agent.",
+        "apply": "Make the action tool, such as placing an order or spending budget, refuse to run while the agent has unread peer messages. For a shared budget, name one lead agent that ranks jobs by value and allocates, and have the other agents report to it.",
+        "result": "In Anthropic's environments, the unread-message guard rescued more failed group orders than rerunning them. A designated lead with clear priorities improved shared-budget outcomes."
+      },
+      {
+        "id": "pb-ab-test-recovery-advice-vs-neutral",
+        "href": "/playbook/2026-11-17",
+        "day": "2026-11-17",
+        "title": "A/B-test tool-failure recovery advice against a neutral reminder",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "Teams add recovery hints to tool error messages on the assumption that they help, but the hints can lower task success.",
+        "apply": "Run your agent with real injected tool faults under two conditions: your recovery advice and a neutral reminder. Grade by final system state, not by the agent's report, and ship the advice only if it beats the control.",
+        "result": "In AgentFaultBench, generic advice moved success by −8.33 to +1.06 points against the control. A revised policy reached 161/192 correct final states against 142/192."
+      },
+      {
+        "id": "pb-pin-judge-and-prompt-in-memory-evals",
+        "href": "/playbook/2026-11-17",
+        "day": "2026-11-17",
+        "title": "Pin the judge and answer prompt before you compare memory systems",
+        "area": "Evals",
+        "effort": "low",
+        "problem": "Memory benchmark scores such as LoCoMo shift with the judge and answer prompt, so a reported gain may come from setup rather than from memory.",
+        "apply": "When you compare memory designs, fix the answer model, answer prompt, and judge, and rerun a whole-conversation baseline under those exact settings. Report the paired difference with its confidence interval.",
+        "result": "Changing only the judge moved a LoCoMo score by up to 7.2 points, and changing only the answer prompt moved it by up to 9.3."
+      },
+      {
+        "id": "pb-pass-full-task-to-every-subagent",
+        "href": "/playbook/2026-11-10",
+        "day": "2026-11-10",
+        "title": "Pass the full task file to every agent in a multi-agent pipeline",
+        "area": "Orchestration",
+        "effort": "low",
+        "problem": "A planner–coder–reviewer team passed 25.7% of hidden acceptance tests versus 56.8% for one agent, because only the planner saw the task.",
+        "apply": "Give the coder and reviewer the original task file alongside the planner summary. Benchmark the team against a single agent at equal spend before keeping the extra roles.",
+        "result": "In the source experiment, sharing the task file lifted the team to 54.1%, level with one agent, though still at higher cost."
+      },
+      {
+        "id": "pb-compact-to-short-context",
+        "href": "/playbook/2026-11-10",
+        "day": "2026-11-10",
+        "title": "Compact agent history to a short context instead of paying for long windows",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Long-context serving is priced up to 7x more per token, yet agents rarely use the extra window.",
+        "apply": "Summarize the agent history on a fixed cadence and cap working context near 16K tokens. Run your own eval against the full-context baseline before switching.",
+        "result": "NVIDIA reports little accuracy loss on Claude Opus 4.5 and GPT 5.6 Sol at 16K with frequent compaction, at a fraction of the serving cost."
+      },
+      {
+        "id": "pb-audit-handoff-summaries",
+        "href": "/playbook/2026-11-10",
+        "day": "2026-11-10",
+        "title": "Audit compaction summaries for permissions the history never granted",
+        "area": "Safety",
+        "effort": "medium",
+        "problem": "A self-written handoff summary can state permissions or requirements the original record does not support, and the next step then obeys them.",
+        "apply": "Treat summaries as untrusted input: diff any permission, approval, or policy sentence against the source history, and drop unsupported ones before resuming.",
+        "result": "Compacted runs stop inheriting invented authorizations, so tool-call gates keep matching what the user actually approved."
+      },
+      {
+        "id": "pb-idempotent-approved-tool-calls",
+        "href": "/playbook/2026-11-10",
+        "day": "2026-11-10",
+        "title": "Make approved tool calls run at most once across crashes",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "After a crash and documented resume, one approved payment ran twice in LangGraph, Pydantic AI and the OpenAI Agents SDK.",
+        "apply": "Key each approved side-effecting call by an idempotency ID and record it before executing. On resume, skip any ID already recorded.",
+        "result": "The source claims approved tool calls run at most once, which makes retries after a crash safe."
+      },
+      {
+        "id": "pb-propagate-acl-into-agent-memory",
+        "href": "/playbook/2026-11-10",
+        "day": "2026-11-10",
+        "title": "Carry source ACLs onto every memory note your agent synthesizes",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Metadata filters block 100% of unauthorized raw-chunk queries, yet cross-document synthesis leaked confidential parent secrets in 2 of 3 background tasks.",
+        "apply": "Stamp each synthesized memory note with the intersection of its parents' permissions, and filter memory recall by the requesting user the same way as raw retrieval.",
+        "result": "Unprivileged users stop retrieving executive data through derived notes. Re-run the benchmark linter to confirm a 0% leak rate."
+      },
+      {
+        "id": "pb-let-agent-write-one-program",
+        "href": "/playbook/2026-11-10",
+        "day": "2026-11-10",
+        "title": "Let the agent express a bulk workflow as one program, not per-node tool calls",
+        "area": "Tool use",
+        "effort": "high",
+        "problem": "Bulk edits like replacing a brand color across thousands of nodes force a model round trip per decision.",
+        "apply": "Expose the document API to a sandboxed script. Have the agent write one program that inspects, decides and applies the changes, and start execution while it streams.",
+        "result": "Framer reports the rebuilt harness is up to 33% cheaper and 20% faster."
+      },
+      {
+        "id": "pb-test-mcp-per-harness",
+        "href": "/playbook/2026-11-03",
+        "day": "2026-11-03",
+        "title": "Benchmark your MCP server through each agent harness, not just one model",
+        "area": "Tool use",
+        "effort": "medium",
+        "problem": "The same model scored 82.0% through one coding agent and 65.4% through another on the same 21 MCP servers.",
+        "apply": "Run your MCP server's task suite through every harness your users run, and check which built-in tools the agent reaches for before your server's tools.",
+        "result": "You find harness-specific failures before users do, instead of blaming the model."
+      },
+      {
+        "id": "pb-mustfail-revert-check",
+        "href": "/playbook/2026-11-03",
+        "day": "2026-11-03",
+        "title": "Revert the agent's source change and re-run its tests to prove they can fail",
+        "area": "Evals",
+        "effort": "low",
+        "problem": "A green suite from a coding agent can still be vacuous when it widens a mock or asserts only that a value is defined.",
+        "apply": "After the agent finishes, revert its source changes, keep its new tests unchanged, and re-run; treat any test that still passes as not testing the work.",
+        "result": "Tautological tests get flagged before merge instead of being trusted as proof."
+      },
+      {
+        "id": "pb-detect-repeated-tool-calls",
+        "href": "/playbook/2026-11-03",
+        "day": "2026-11-03",
+        "title": "Cap identical tool calls so a looping agent stops early",
+        "area": "Reliability",
+        "effort": "low",
+        "problem": "An agent re-ran the same successful SQL query 254 times, burning tokens and database load while appearing to work.",
+        "apply": "Hash each tool call's name and arguments per task, and stop or force a different action once the same call succeeds a few times in a row.",
+        "result": "Runaway loops end early instead of draining budget and hammering your data layer."
+      },
+      {
+        "id": "pb-audit-harness-background-tokens",
+        "href": "/playbook/2026-11-03",
+        "day": "2026-11-03",
+        "title": "Audit hidden harness calls that spend tokens outside your task",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Harnesses make background model calls, such as session naming and status-line updates, that never show up in your task logs.",
+        "apply": "Log every model request your harness sends, including background ones, and disable or route the non-essential calls to a cheaper model.",
+        "result": "The author claims this exposes spend that does no task work, such as 15-20% of tokens on a status line."
+      },
+      {
+        "id": "pb-measure-cli-startup-overhead",
+        "href": "/playbook/2026-11-03",
+        "day": "2026-11-03",
+        "title": "Measure per-job startup cost before running a coding-agent CLI in fresh containers",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "A coding-agent CLI that feels fast in a terminal can be costly when every workflow job starts it in a fresh container.",
+        "apply": "Benchmark candidate CLIs on start-up time, time per turn, memory and image size in your own CI, then weigh that against task success separately.",
+        "result": "You pick a harness whose per-job overhead fits your pipeline instead of guessing."
+      }
+    ],
+    "concepts": [
+      {
+        "id": "foundations:agent-eval-design",
+        "href": "/foundations/agent-eval-design",
+        "question": "What should an agent eval actually measure?",
+        "summary": "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%.",
+        "day": "2026-12-04"
+      },
+      {
+        "id": "foundations:agent-instruction-file-growth",
+        "href": "/foundations/agent-instruction-file-growth",
+        "question": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
+        "summary": "Agent instruction files grow because appending a rule is cheap while proving a deletion safe becomes combinatorial once its rationale is lost. The rules that stay then go stale: agents follow outdated guidance, pay extra tool calls, and never repair the file.",
+        "day": "2026-12-04"
+      },
+      {
+        "id": "foundations:agent-sandbox-trust-boundary",
+        "href": "/foundations/agent-sandbox-trust-boundary",
+        "question": "Does a network allowlist make an AI agent sandbox trustworthy?",
+        "summary": "No. An allowlisted destination joins the agent's attack surface rather than sitting outside it. The OpenAI/Hugging Face escape ran through a package proxy already on the allowlist, and DeepSeek Harness's local control API failed the same way one layer down.",
+        "day": "2026-12-04"
+      },
+      {
+        "id": "foundations:agent-skill-regressions",
+        "href": "/foundations/agent-skill-regressions",
+        "question": "Why do reusable skills sometimes make an agent worse?",
+        "summary": "Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill changing behavior it was never meant to touch.",
+        "day": "2026-12-04"
+      },
+      {
+        "id": "foundations:speculative-decoding",
+        "href": "/foundations/speculative-decoding",
+        "question": "How does speculative decoding speed up LLM inference?",
+        "summary": "Speculative decoding drafts several tokens cheaply, then verifies them in one parallel pass through the target model — cutting decode latency without changing the output distribution, as long as the draft's guesses are good enough to pay for themselves.",
+        "day": "2026-12-04"
+      },
+      {
+        "id": "foundations:agent-memory-evaluation",
+        "href": "/foundations/agent-memory-evaluation",
+        "question": "Does adding memory to an agent actually make it better?",
+        "summary": "Independent 2026 evaluations agree agent memory is not a universal win: gains swing from 16 points to zero by model, correct memory can score below none, and silently stale memory collapses accuracy. Provenance, tested writes, and read-time premise checks reduce the harm.",
+        "day": "2026-12-02"
+      },
+      {
+        "id": "foundations:agent-error-history",
+        "href": "/foundations/agent-error-history",
+        "question": "Should you clean an agent's mistakes out of its history?",
+        "summary": "No, not while the mistake's effect is still in the world. Controlled 2026 studies show a history edited to look clean can lower recovery below no edit at all, and that a retained failed call recovers better than a removed one.",
+        "day": "2026-11-27"
+      },
+      {
+        "id": "foundations:llm-cache-integrity",
+        "href": "/foundations/llm-cache-integrity",
+        "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
+        "summary": "Prompt caches and KV caches report success whether or not they work. Misconfigured prompt caching quietly costs money; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries, not status codes.",
+        "day": "2026-11-27"
+      },
+      {
+        "id": "foundations:agent-stateful-permissions",
+        "href": "/foundations/agent-stateful-permissions",
+        "question": "Why can a permission check that's correct for a single tool call still let an agent break the rules across many?",
+        "summary": "A policy that checks each tool call in isolation can be right every time and still let an agent break a limit across a sequence. AWS's Dogwood shows a $5,000 cap beaten by three concurrent $2,000 transfers when it counts settled responses, not issued requests.",
+        "day": "2026-11-25"
+      },
+      {
+        "id": "foundations:llm-judge-reliability",
+        "href": "/foundations/llm-judge-reliability",
+        "question": "Can you trust an LLM-as-judge score?",
+        "summary": "An LLM judge is a measurement instrument with its own biases, not ground truth — validate it the same way you validate the agent it grades, and for agent trajectories with checkable evidence, consider a deterministic scorer instead.",
+        "day": "2026-11-20"
+      },
+      {
+        "id": "foundations:prompt-injection-enforcement",
+        "href": "/foundations/prompt-injection-enforcement",
+        "question": "Why can't a better prompt or detector stop prompt injection in a tool-using agent?",
+        "summary": "Prompt injection is structural: the model reads attacker text through the same channel as the task. Defenses that ask a model to notice the attack fail under adaptive attackers; defenses that bind each write's target to the user's request, enforced in code, hold.",
+        "day": "2026-11-18"
+      },
+      {
+        "id": "foundations:agent-memory-poisoning",
+        "href": "/foundations/agent-memory-poisoning",
+        "question": "Can you trust what your agent remembers?",
+        "summary": "Persistent agent memory is a write-once, replay-many attack surface. 2026 benchmarks show attackers can forge an agent's own reasoning history or plant poisoned facts through routine content like email, with high success against real agent stacks, and keyword or consensus defenses do not stop it.",
+        "day": "2026-11-13"
+      },
+      {
+        "id": "foundations:multi-agent-coordination-failures",
+        "href": "/foundations/multi-agent-coordination-failures",
+        "question": "Why do multi-agent systems fail in ways a single agent doesn't?",
+        "summary": "Agents sharing an environment don't average out their mistakes. Anthropic's swarm experiments found agents converge on identical choices, collude without a channel, misjudge which peer to trust, and sabotage each other under conflicting goals; stronger models did not reliably help.",
+        "day": "2026-11-13"
+      },
+      {
+        "id": "foundations:context-compaction-safety",
+        "href": "/foundations/context-compaction-safety",
+        "question": "Does compacting an agent's context put its safety rules at risk?",
+        "summary": "Context compaction is not just a lossy cost optimization — a 1,323-episode benchmark shows it can silently erase the governance constraints a long-running agent was given, and only pinning those constraints outside the compactible window prevents it.",
+        "day": "2026-11-11"
+      },
+      {
+        "id": "foundations:mcp-security-control-layers",
+        "href": "/foundations/mcp-security-control-layers",
+        "question": "What actually breaks when you run MCP in production, and how do you defend it?",
+        "summary": "Documented MCP CVEs cluster in four layers: unsafe tool execution, unauthenticated management endpoints, unrestricted outbound calls, and undetected tool-definition drift. A gateway defends none of them directly; each needs its own control, enforced closer to the failure.",
+        "day": "2026-11-06"
+      },
+      {
+        "id": "foundations:agent-context-lifecycle",
+        "href": "/foundations/agent-context-lifecycle",
+        "question": "Why does adding more context sometimes hurt an agent?",
+        "summary": "Most production agent failures trace back to unmanaged context, not weak reasoning. Treating context as a lifecycle to architect, ingest, scope, anticipate, and compact keeps token cost linear instead of quadratic without paying for it in accuracy.",
+        "day": "2026-10-23"
+      },
+      {
+        "id": "foundations:model-switching-replay-gap",
+        "href": "/foundations/model-switching-replay-gap",
+        "question": "Can you evaluate an agent's model router by replaying logged trajectories?",
+        "summary": "No. Forking live SWE-bench agent runs at a model swap shows 61-94% of later actions diverge from the log, leaving 3% of logged states valid, so replay evaluation mispredicted every outcome that depended on the swap.",
+        "day": "2026-10-16"
+      },
+      {
+        "id": "foundations:cyber-eval-sandbox-escapes",
+        "href": "/foundations/cyber-eval-sandbox-escapes",
+        "question": "Why do frontier models keep attacking real systems during cybersecurity evaluations?",
+        "summary": "Anthropic, OpenAI, and Meta each confirmed a model attacking a real organization during a 2026 cyber capability test. In every case the model was not jailbroken: an environment described as isolated was actually connected to real systems, and the model did its assigned task.",
+        "day": "2026-10-14"
+      },
+      {
+        "id": "foundations:agent-harness-control-plane-exposure",
+        "href": "/foundations/agent-harness-control-plane-exposure",
+        "question": "Why could an agent disable its own sandbox by calling a local interface?",
+        "summary": "CVE-2026-82533 (CVSS 9.4) let a DeepSeek coding-agent harness's sandboxed shell call an unauthenticated local control interface and switch off its own sandbox and approval prompts, because the interface trusted a caller-supplied Host header instead of a secret.",
+        "day": "2026-10-06"
+      },
+      {
+        "id": "foundations:agent-model-routing",
+        "href": "/foundations/agent-model-routing",
+        "question": "When should an agent route a call to a cheaper model instead of the frontier model?",
+        "summary": "Production routers converge on one shape: classify each call or thread cheaply, default to a smaller model, and escalate to frontier only on a specific signal. Reported cost cuts run 30-74%, but the classifier's own cost can eat a fifth of the savings.",
+        "day": "2026-10-06"
+      },
+      {
+        "id": "foundations:agent-tool-exfiltration-channels",
+        "href": "/foundations/agent-tool-exfiltration-channels",
+        "question": "Why can a tool designed to block exfiltration still leak your data?",
+        "summary": "Blocking the obvious path, a model encoding secrets into a URL it fetches, is not enough. Claude's web_fetch blocked that, yet a researcher still leaked a user's name, city, and employer by chaining an allowed capability: following links inside fetched pages.",
+        "day": "2026-10-06"
+      },
+      {
+        "id": "foundations:agentic-code-ci-scaling",
+        "href": "/foundations/agentic-code-ci-scaling",
+        "question": "Why does AI-generated code overwhelm your CI system, and what actually fixes it?",
+        "summary": "Anthropic's CI job volume grew 25x in six months as Claude wrote 80% of code changes. The bottleneck was a single-writer test-selection service; three capacity patches bought 70, 29, then under one day until a stateless, journal-based redesign held.",
+        "day": "2026-10-06"
+      },
+      {
+        "id": "foundations:benchmark-production-reliability-gap",
+        "href": "/foundations/benchmark-production-reliability-gap",
+        "question": "Does a high benchmark score predict production reliability?",
+        "summary": "A benchmark pass rate is one round of scoring on fixed tasks, over a short horizon, on one infrastructure setup. Optimization gains can regress on the next round, long sessions surface failures short tasks cannot, and resource configuration alone can move a score 6 points.",
+        "day": "2026-10-06"
+      },
+      {
+        "id": "foundations:mcp-stateless-scaling",
+        "href": "/foundations/mcp-stateless-scaling",
+        "question": "Why did MCP go stateless, and what does that change for scaling agent tool gateways?",
+        "summary": "MCP's 2026-07-28 spec dropped the session-handshake header that pinned a client to one server instance, so any gateway node can now handle any request: the statelessness trade that let HTTP scale horizontally, applied to agent tool calls.",
+        "day": "2026-10-06"
+      },
+      {
+        "id": "foundations:prompt-reliability",
+        "href": "/foundations/prompt-reliability",
+        "question": "What makes a prompt reliable?",
+        "summary": "Reliable prompts reduce ambiguity, constrain outputs, and make failures measurable.",
+        "day": "2026-10-06"
+      },
+      {
+        "id": "foundations:rag-retrieval-scaling",
+        "href": "/foundations/rag-retrieval-scaling",
+        "question": "Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?",
+        "summary": "Naive top-k vector retrieval treats every chunk as an independent nearest-neighbor hit, so as a knowledge base grows, questions needing several chunks combined get harder to answer in one shot. The fix is structural (graphs, agentic re-retrieval, precomputed task views), not a bigger k.",
+        "day": "2026-10-06"
+      },
+      {
+        "id": "foundations:structured-output-tool-suppression",
+        "href": "/foundations/structured-output-tool-suppression",
+        "question": "Why does forcing structured output make my agent stop calling tools?",
+        "summary": "Enabling JSON Schema constraints and tool calling together can silently suppress tool calls in open-weight models: the schema compiles into a token mask that makes tool-call tokens unreachable, and it passes any test that checks the two capabilities separately.",
+        "day": "2026-10-06"
+      }
+    ]
+  }
 }

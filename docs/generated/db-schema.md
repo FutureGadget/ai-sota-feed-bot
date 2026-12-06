@@ -1056,6 +1056,22 @@ when any text field it shows has no current translation (the whole item is then
 English). Translations are the current `data/i18n/<code>/` artifacts; a
 community thread is the post's own `threads[<code>]`.
 
+`lesson` (left out when both pools are empty; an empty pool is left out) holds
+the pools the rail's "Today's lesson" picks from (`lessonOfTheDay` in
+`web/home-sections.js`), sizes from `lesson` in `config/home_sections.yaml`:
+
+- `techniques` - Playbook cards from the newest published editions (the same
+  publication rules as the `playbook` section), newest edition first, cards in
+  edition order, at most 24: `{id (the card's own id), href, localized_href?,
+  day (the edition date), title, area, effort, problem, apply, result, lang?}`.
+  A card without an id or with an empty text field is skipped. An edition's
+  cards are translated only when its translation is current and complete for
+  every card, else all of them are English with `"lang": "en"`.
+- `concepts` - every published Foundations concept, most recently updated
+  first (ties by slug), at most 30: `{id, href, localized_href?, question,
+  summary, day (the concept's updated day), lang?}`, the text as the
+  `foundations` section computes it.
+
 ## Web Push (`push/` in R2, never in git)
 
 Private objects in the `llm-digest-data` bucket, beside the `data/` keys the

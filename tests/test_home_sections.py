@@ -128,11 +128,22 @@ def make_tree(root: Path) -> tuple[Path, Path]:
     _write(data / "weekly/2026-W49.json", weekly)
     _write(data / "weekly/2026-W48.json", older_week)
 
-    cards = [{"title": f"Card {n}", "area": "Safety", "problem": "P.", "apply": "A.", "result": "R.", "effort": "low"} for n in range(5)]
+    cards = [{"id": f"card-{n}", "title": f"Card {n}", "area": "Safety", "problem": "P.", "apply": "A.", "result": "R.", "effort": "low"} for n in range(5)]
     playbook = {"date": "2026-12-01", "title": "Playbook Dec 1", "generated_at": "2026-12-01T10:04:02Z", "cards": cards}
-    _write(data / "playbook/index.json", [{"date": "2026-12-08"}, {"date": "2026-12-01"}])
+    older_cards = [
+        {"id": "old-0", "title": "Old `tool` card", "area": "Evals", "problem": "Old P.", "apply": "Old A.", "result": "Old R.", "effort": "medium"},
+        {"title": "No id", "area": "Evals", "problem": "P.", "apply": "A.", "result": "R.", "effort": "low"},
+        {"id": "old-blank", "title": "Blank apply", "area": "Evals", "problem": "P.", "apply": " ", "result": "R.", "effort": "low"},
+        {"id": "old-1", "title": "Old card 1", "area": "", "problem": "Old P1.", "apply": "Old A1.", "result": "Old R1.", "effort": ""},
+    ]
+    _write(data / "playbook/index.json", [
+        {"date": "2026-11-24"}, {"date": "2026-12-08"}, {"date": "2026-12-01"}, {"date": "2026-11-28"},
+    ])
     _write(data / "playbook/2026-12-08.json", {**playbook, "date": "2026-12-08", "cards": []})  # nothing to publish yet
     _write(data / "playbook/2026-12-01.json", playbook)
+    _write(data / "playbook/2026-11-28.json", {**playbook, "date": "2026-11-28", "status": "withdrawn",
+                                               "cards": [{**cards[0], "id": "withdrawn-0"}]})
+    _write(data / "playbook/2026-11-24.json", {**playbook, "date": "2026-11-24", "title": "Playbook Nov 24", "cards": older_cards})
 
     _write(data / "wiki/index.json", {"nodes": {
         "agent-cost": _topic("agent-cost", ["2026-11-01", "2026-12-04"]),
@@ -484,6 +495,92 @@ class SeedTest(FixtureTestCase):
         self.assertIn('<a href="/ko/storyline/beta" lang="en">Beta</a>', seed)
         self.assertIn('<a href="/models/qwen">Qwen</a>', seed)
         self.assertNotIn('lang="en"', home_sections.seed_block(self.build(), DEFAULT))
+
+
+class LessonTest(FixtureTestCase):
+    def build(self, locale: str = DEFAULT, **caps) -> dict:
+        return home_sections.build(locale, self.data, self.web, lesson_config={"techniques": 24, "concepts": 30, **caps})
+
+    def test_techniques_are_the_newest_editions_cards_in_edition_order(self) -> None:
+        techniques = self.build()["lesson"]["techniques"]
+        # The withdrawn Nov 28 edition and the empty Dec 8 one publish nothing; a card with no id or an empty field is skipped.
+        self.assertEqual([t["id"] for t in techniques], ["card-0", "card-1", "card-2", "card-3", "card-4", "old-0", "old-1"])
+        self.assertEqual([t["day"] for t in techniques], ["2026-12-01"] * 5 + ["2026-11-24"] * 2)
+        self.assertEqual(techniques[5], {
+            "id": "old-0", "href": "/playbook/2026-11-24", "day": "2026-11-24", "title": "Old `tool` card",
+            "area": "Evals", "effort": "medium", "problem": "Old P.", "apply": "Old A.", "result": "Old R.",
+        })
+        self.assertEqual((techniques[6]["area"], techniques[6]["effort"]), ("", ""), "a card without tags still teaches")
+        self.assertEqual([t["id"] for t in self.build(techniques=3)["lesson"]["techniques"]], ["card-0", "card-1", "card-2"])
+
+    def test_concepts_are_every_published_concept_most_recently_updated_first(self) -> None:
+        concepts = self.build()["lesson"]["concepts"]
+        self.assertEqual([c["id"] for c in concepts], ["foundations:context", "foundations:evals", "foundations:sandbox", "foundations:older"])
+        self.assertEqual(concepts[0], {
+            "id": "foundations:context", "href": "/foundations/context", "question": "Why context?",
+            "summary": "Context is a lifecycle, not a buffer: see the guide and web_fetch.", "day": "2026-12-04",
+        })
+        self.assertEqual(len(self.build(concepts=2)["lesson"]["concepts"]), 2)
+
+    def test_an_edition_is_translated_only_when_every_card_is(self) -> None:
+        techniques = {t["id"]: t for t in self.build(KO)["lesson"]["techniques"]}
+        self.assertEqual((techniques["card-1"]["title"], techniques["card-1"]["apply"]), ("카드 1", "적용."))
+        self.assertNotIn("lang", techniques["card-1"])
+        self.assertEqual(techniques["card-1"]["localized_href"], "/ko/playbook/2026-12-01")
+        old = techniques["old-0"]  # no Korean for Nov 24
+        self.assertEqual((old["title"], old["lang"], old["localized_href"]), ("Old `tool` card", "en", "/ko/playbook/2026-11-24"))
+
+        # One Dec 1 card missing its Korean apply puts the whole edition back in English.
+        path = self.data / f"i18n/{KO}/playbook/2026-12-01.json"
+        artifact = json.loads(path.read_text(encoding="utf-8"))
+        artifact["cards"][4]["apply"] = ""
+        _write(path, artifact)
+        dec1 = [t for t in self.build(KO)["lesson"]["techniques"] if t["day"] == "2026-12-01"]
+        self.assertEqual([(t["title"], t.get("lang")) for t in dec1], [(f"Card {n}", "en") for n in range(5)])
+
+    def test_concepts_follow_their_own_translation(self) -> None:
+        concepts = self.build(KO)["lesson"]["concepts"]
+        self.assertEqual((concepts[0]["question"], concepts[0]["summary"]), ("왜 컨텍스트?", "한 줄 답."))
+        self.assertNotIn("lang", concepts[0])
+        self.assertEqual(concepts[1]["lang"], "en")
+
+    def test_an_empty_pool_is_left_out_and_so_is_an_empty_lesson(self) -> None:
+        empty = self.root / "empty"
+        empty.mkdir()
+        self.assertNotIn("lesson", home_sections.build(DEFAULT, empty, self.web))
+        (self.data / "playbook/index.json").unlink()
+        self.assertEqual(list(self.build()["lesson"]), ["concepts"])
+
+    def test_the_sections_are_unchanged_by_the_lesson(self) -> None:
+        payload = self.build(KO)
+        self.assertEqual(list(payload), ["version", "locale", "sections", "lesson"])
+        self.assertEqual(self.section(payload, "playbook")["edition"], {
+            "id": "playbook:2026-12-01", "href": "/playbook/2026-12-01", "localized_href": "/ko/playbook/2026-12-01",
+            "title": "플레이북", "date": "2026-12-01", "card_count": 5,
+            "cards": [{"title": f"카드 {n}", "area": "Safety", "problem": "문제.", "apply": "적용.", "result": "결과.", "effort": "low"} for n in range(3)],
+        })
+        self.assertEqual(self.section(payload, "foundations")["items"][:2], [
+            {"id": "foundations:context", "href": "/foundations/context", "question": "왜 컨텍스트?", "summary": "한 줄 답.", "updated": "2026-12-04"},
+            {"id": "foundations:evals", "href": "/foundations/evals", "question": "Why evals?",
+             "summary": _concept("x", "2026-01-01")["summary"].strip(), "updated": "2026-12-02", "lang": "en"},
+        ])
+
+    def test_the_seed_carries_the_first_technique_and_concept_whole_before_the_sections(self) -> None:
+        payload = self.build(KO)
+        seed = home_sections.seed_block(payload, KO)
+        ui = locales.ui(KO)
+        self.assertLess(seed.index('data-lesson="technique"'), seed.index('data-lesson="concept"'))
+        self.assertLess(seed.index('data-lesson="concept"'), seed.index("data-section="))
+        self.assertIn(f'<h2>{ui["lesson.try"]}</h2><h3><a href="/ko/playbook/2026-12-01">카드 0</a></h3>', seed)
+        self.assertIn(f'<dt>{ui["sections.apply"]}</dt><dd>적용.</dd>', seed)
+        self.assertIn(f'<h2>{ui["lesson.concept"]}</h2><h3><a href="/foundations/context">왜 컨텍스트?</a></h3><p>한 줄 답.</p>', seed)
+
+        english = self.build("ru")
+        english["lesson"]["techniques"][0]["problem"] = "Use <b> & {braces}."
+        seed = home_sections.seed_block(english, "ru")
+        self.assertIn('<a href="/playbook/2026-12-01" lang="en">Card 0</a>', seed)
+        self.assertIn('<dd lang="en">Use &lt;b&gt; &amp; {braces}.</dd>', seed)
+        self.assertNotIn("home-lesson", home_sections.seed_block({**payload, "lesson": {}}, KO))
 
 
 class CommittedPagesTest(unittest.TestCase):
