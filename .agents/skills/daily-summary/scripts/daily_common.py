@@ -276,17 +276,11 @@ def norm_url(value: Any) -> str:
     return s[:-1] if s.endswith("/") and len(s) > 1 else s
 
 
-def recap_article_urls(exclude_date: str | None = None) -> set[str]:
-    """Collect every article URL from already-published daily recaps.
-
-    Scans ``data/daily/<date>.json`` recap files (skipping ``exclude_date``)
-    and returns the set of normalized article URLs they contain. Used to keep
-    an article that lingers in the feed across a day boundary from being
-    re-published in a later day's recap.
-    """
-    urls: set[str] = set()
+def recap_articles(exclude_date: str | None = None) -> list[dict[str, Any]]:
+    """Every article of the already-published daily recaps (``data/daily/<id>.json``), skipping ``exclude_date``."""
+    articles: list[dict[str, Any]] = []
     if not DAILY_DIR.is_dir():
-        return urls
+        return articles
     for path in DAILY_DIR.glob("*.json"):
         if not DATE_FILE_RE.match(path.name):
             continue
@@ -298,10 +292,24 @@ def recap_article_urls(exclude_date: str | None = None) -> set[str]:
         for cat in data.get("categories", []) or []:
             if not isinstance(cat, dict):
                 continue
-            for art in cat.get("articles", []) or []:
-                if isinstance(art, dict) and art.get("url"):
-                    urls.add(norm_url(art["url"]))
-    return urls
+            articles.extend(art for art in cat.get("articles", []) or [] if isinstance(art, dict))
+    return articles
+
+
+def recap_article_urls(recapped: list[dict[str, Any]]) -> set[str]:
+    """The normalized URLs of ``recapped`` articles. Keeps an article that
+    lingers in the feed across a day boundary out of a later recap."""
+    return {norm_url(art["url"]) for art in recapped if art.get("url")}
+
+
+def recap_article_marks(recapped: list[dict[str, Any]]) -> set:
+    """The title and publish time of each ``recapped`` article
+    (``deck_bundle.article_mark``): one article collected again under another
+    URL is still the article a recap carried."""
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_bundle
+
+    return {mark for mark in map(deck_bundle.article_mark, recapped) if mark}
 
 
 def collect_day_articles(
@@ -312,6 +320,7 @@ def collect_day_articles(
     exclude_urls: set[str] | None = None,
     include_dropped: bool = False,
     late_after: datetime | None = None,
+    exclude_marks: set | None = None,
 ) -> list[dict[str, Any]]:
     """Deduped list of unique articles that *happened* in [start, end].
 
@@ -352,6 +361,7 @@ def collect_day_articles(
         exclude_urls=exclude_urls,
         include_dropped=include_dropped,
         late_after=late_after,
+        exclude_marks=exclude_marks,
     )
 
 

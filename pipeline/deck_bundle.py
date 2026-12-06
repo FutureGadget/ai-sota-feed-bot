@@ -293,6 +293,13 @@ def runs_through(index: Any, end: datetime, parse_ts: Callable[[Any], datetime |
     return max(read, default=None)
 
 
+def article_mark(article: dict[str, Any]) -> tuple[str, datetime] | None:
+    """An article's title and publish time: what stays the same when one article is collected under two URLs."""
+    title = " ".join(str(article.get("title") or "").split()).casefold()
+    published = deck_candidates.parse_ts(article.get("published"))
+    return (title, published) if title and published else None
+
+
 def collect_window_articles(
     index: Any,
     runs_dir: Path,
@@ -308,6 +315,7 @@ def collect_window_articles(
     exclude_urls: set[str] | None,
     include_dropped: bool,
     late_after: datetime | None = None,
+    exclude_marks: set[tuple[str, datetime]] | None = None,
 ) -> list[dict[str, Any]]:
     """Unique articles from the run snapshots that belong to [start, end].
 
@@ -317,7 +325,9 @@ def collect_window_articles(
     belongs when no run saw it until after ``late_after`` and it was published
     at most ``LATE_LOOKBACK_DAYS`` before ``start``: the previous bundle read
     no run that carried it, and the window excludes it by date.
-    Those carry ``late_arrival: True``. Newest published first.
+    Those carry ``late_arrival: True``. An article is left out when a published
+    recap carried its URL (``exclude_urls``) or its ``article_mark``
+    (``exclude_marks``). Newest published first.
     """
     if not isinstance(index, list):
         return []
@@ -365,6 +375,8 @@ def collect_window_articles(
             if not include_dropped and quality.is_dropped(cleaned):
                 continue
             if exclude_urls and norm_url(cleaned["url"]) in exclude_urls:
+                continue
+            if exclude_marks and article_mark(cleaned) in exclude_marks:
                 continue
             if by_window:
                 in_window.add(key)
