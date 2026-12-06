@@ -187,6 +187,8 @@ class VenueTest(unittest.TestCase):
             "Published at the 43rd International Conference on Machine Learning",
             "7 pages, 3 figures. Accepted for publication at the 2026 China Automation Congress",
             "To appear in EMNLP 2026",
+            "Presented at IEEE ICE 2026",
+            "Will be published in Nature Machine Intelligence",
         ):
             with self.subTest(comment=comment):
                 self.assertEqual(traction.venue_accepted(comment, None), 1)
@@ -197,6 +199,12 @@ class VenueTest(unittest.TestCase):
             "Submitted to ICML 2027",
             "Under review",
             "15 pages, 11 figures, 7 tables. Project page: https://example.org",
+            # "published" about the paper's code or data, or with no venue.
+            "Code will be published at https://github.com/x/y",
+            "Code and data are published at our project page",
+            "Published as a preprint",
+            "Work in progress. To be published.",
+            "Under review at NeurIPS; the benchmark is published on HuggingFace",
             "",
             None,
         ):
@@ -281,6 +289,17 @@ class CardTractionTest(unittest.TestCase):
         card = {"url": REPO, "source": "skill_radar_launches"}
         self.assertEqual(traction.card_traction(card, store, hn), {"github_stars": 894, "hn_comments": 50, "hn_points": 152})
         self.assertEqual(traction.card_traction({"url": "https://example.com/unread"}, store, hn), {})
+
+    def test_a_url_submitted_more_than_once_takes_its_best_submission(self):
+        # A later submission that got no votes must not hide the one that did.
+        for order in (("4601", "4602", "4603"), ("4603", "4602", "4601")):
+            points = {"4601": 11, "4602": 130, "4603": 1}
+            hn = {"items": {key: {"url": "https://example.com/a", "points": points[key], "comments": points[key] // 10} for key in order}}
+            with self.subTest(order=order):
+                self.assertEqual(
+                    traction.card_traction({"url": "https://example.com/a"}, {"items": {}}, hn),
+                    {"hn_comments": 13, "hn_points": 130},
+                )
 
     def test_a_hacker_news_discussion_url_joins_by_its_id(self):
         hn = {"items": {"4601": {"url": "https://example.com/a", "points": 12, "comments": 1}}}
