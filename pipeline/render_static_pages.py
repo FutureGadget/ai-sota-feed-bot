@@ -412,7 +412,7 @@ PAGE_JS = """\
 
 # "New updates" nav indicators for generated pages — same shared script as the
 # hand-edited shells (see docs/product-specs/nav-update-indicators.md).
-NAV_UPDATES_TAG = '<script src="/nav-updates.js?v=20261205-glitch" defer></script>'
+NAV_UPDATES_TAG = '<script src="/nav-updates.js?v=20261206-community" defer></script>'
 POSTHOG_CLIENT_ASSET_VERSION = "20261203-display-mode"
 POSTHOG_CLIENT_TAG = f'<script defer src="/posthog-client.js?v={POSTHOG_CLIENT_ASSET_VERSION}"></script>'
 # Follow button for static storyline pages. Mirrors the localStorage contract
@@ -2090,8 +2090,10 @@ def render_community_pages(base_url: str) -> list[tuple[str, str | None]]:
 
     Returns ``(path, lastmod)`` pairs for the sitemap. Posts are validated
     against their recaps by ``community.iter_posts``; an invalid post is skipped.
+    Also writes ``data/community/index.json``, the posts these pages publish.
     """
     rows = community.iter_posts()
+    community.write_index(rows)
     written: list[tuple[str, str | None]] = []
     keep: dict[Path, set[str]] = {}
 
@@ -2162,6 +2164,10 @@ def render_community_pages(base_url: str) -> list[tuple[str, str | None]]:
                 alternate_links=alternates,
                 language_links=language_links,
             )
+            # A localized thread is written with the post, never translated
+            # after it, so it is always current for the English item.
+            if locale != locales.DEFAULT:
+                html = with_editorial_opened(html, community.post_path(kind, edition))
             out_dir = root_dir / kind
             out_dir.mkdir(parents=True, exist_ok=True)
             (out_dir / f"{edition}.html").write_text(clean_generated_i18n_html(html), encoding="utf-8")
@@ -6865,6 +6871,48 @@ def localize_static_html_page(base_url: str, page: dict, built: str | None = Non
     return clean_generated_i18n_html(html)
 
 
+# Sections of the editorial catalog (lib/editorial-catalog.js) whose items have a
+# translated static page. web/nav-updates.js marks the English item read from a
+# localized page only through this attribute.
+EDITORIAL_PAGE_SECTIONS = ("daily", "weekly", "storyline", "topic", "foundations", "community")
+EDITORIAL_OPENED_RE = re.compile(r'(<html lang="[^"]+")(?: data-editorial-opened="[^"]*")?>')
+
+
+def with_editorial_opened(html: str, href: str | None) -> str:
+    """Set (or, with no href, remove) the catalog href a page marks read when opened."""
+    attr = f' data-editorial-opened="{escape(href)}"' if href else ""
+    return EDITORIAL_OPENED_RE.sub(lambda m: f"{m.group(1)}{attr}>", html, count=1)
+
+
+def editorial_href(source_path: str) -> str | None:
+    """The catalog href of an English page path, None for a page the catalog does not list."""
+    section = source_path.strip("/").split("/", 1)[0]
+    return source_path if section in EDITORIAL_PAGE_SECTIONS and source_path.count("/") >= 2 else None
+
+
+def unmark_lagging_i18n_pages(written: set[Path]) -> int:
+    """Drop the opened mark from every localized page this run did not render.
+
+    A translation whose English source changed is not re-rendered, so its page
+    keeps the HTML of its last current render. Opening it must not acknowledge
+    the newer English version.
+    """
+    removed = 0
+    for code in locales.others(locales.DEFAULT):
+        for section in EDITORIAL_PAGE_SECTIONS:
+            if section == "community":
+                continue  # rendered and pruned in full by render_community_pages
+            for path in (WEB_DIR / code / section).rglob("*.html"):
+                if path in written:
+                    continue
+                html = path.read_text(encoding="utf-8")
+                unmarked = with_editorial_opened(html, None)
+                if unmarked != html:
+                    path.write_text(unmarked, encoding="utf-8")
+                    removed += 1
+    return removed
+
+
 def render_i18n_pages(
     base_url: str,
     i18n_pages: dict[str, list[dict]],
@@ -6872,9 +6920,14 @@ def render_i18n_pages(
     playbook_index: dict[str, dict] | None = None,
     wiki: dict | None = None,
 ) -> list[tuple[str, str | None]]:
-    """Render checked-in pre-translated pages under web/<locale>/."""
+    """Render checked-in pre-translated pages under web/<locale>/.
+
+    Only current artifacts reach this function (``collect_i18n_pages``), so each
+    page it writes carries ``data-editorial-opened``.
+    """
     rendered: list[tuple[str, str | None]] = []
     recap_pages: list[tuple[str, str, str]] = []
+    written: set[Path] = set()
     for source_path, pages in sorted(i18n_pages.items()):
         for page in pages:
             page["siblings"] = [
@@ -6895,14 +6948,17 @@ def render_i18n_pages(
                 html = localize_static_html_page(base_url, page, built)
             if html is None:
                 continue
+            html = with_editorial_opened(html, editorial_href(source_path))
             out_file = WEB_DIR / locale / source_path.strip("/").replace("/", os.sep)
             out_file = out_file.with_suffix(".html")
             out_file.parent.mkdir(parents=True, exist_ok=True)
             out_file.write_text(html, encoding="utf-8")
+            written.add(out_file)
             lastmod = str(artifact.get("translated_at") or "")[:10] or None
             rendered.append((canonical_path, lastmod))
             recap_pages.append((locale, source_path, html))
-    write_i18n_recap_hubs(pick_i18n_recap_hubs(recap_pages))
+    written |= write_i18n_recap_hubs(pick_i18n_recap_hubs(recap_pages))
+    unmark_lagging_i18n_pages(written)
     return rendered
 
 
@@ -6926,17 +6982,20 @@ def pick_i18n_recap_hubs(pages: list[tuple[str, str, str]]) -> dict[tuple[str, s
     return hubs
 
 
-def write_i18n_recap_hubs(hubs: dict[tuple[str, str], tuple[str, str]]) -> None:
+def write_i18n_recap_hubs(hubs: dict[tuple[str, str], tuple[str, str]]) -> set[Path]:
     """Write ``web/<locale>/<kind>/index.html`` for the bare ``/<locale>/daily``
     and ``/<locale>/weekly`` URLs (the welcome email's button, shared links).
 
     The copy keeps its dated canonical, so each edition stays one indexed URL;
     only the English ``/daily`` hub is canonical to itself.
     """
+    written = set()
     for (locale, kind), (_ident, html) in sorted(hubs.items()):
         out_file = WEB_DIR / locale / kind / "index.html"
         out_file.parent.mkdir(parents=True, exist_ok=True)
         out_file.write_text(html, encoding="utf-8")
+        written.add(out_file)
+    return written
 
 
 def write_sitemap(

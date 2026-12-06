@@ -49,6 +49,7 @@ window.UI = {
     "install.stepViewMoreAdd": "點選 {viewMore} 檢視更多，再點選 {add} 加入主畫面。保持「作為網頁 App 開啟」開啟，然後點選「加入」。",
     "install.title": "把 LLM Digest 加入主畫面",
     "language.keep": "繼續使用繁體中文",
+    "nav.community": "社群",
     "nav.daily": "每日回顧",
     "nav.desc.community": "由代理改寫成討論串的回顧",
     "nav.desc.daily": "今天改變了什麼",

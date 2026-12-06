@@ -15,16 +15,24 @@
     return vars ? text.replace(/\{(\w+)\}/g, function (match, name) { return name in vars ? vars[name] : match; }) : text;
   }
   var KEY = 'ai_feed_editorial_state_v2';
+  var LOCALE_PREFIX = /^\/[a-z]{2}(?:-[a-z]{2})?(?=\/)/;
   var ROUTE = { '/daily': 'daily', '/weekly': 'weekly', '/storylines': 'storylines',
-    '/playbook': 'playbook', '/map': 'map', '/foundations': 'foundations' };
+    '/playbook': 'playbook', '/map': 'map', '/foundations': 'foundations', '/community': 'community' };
   var LABELS = { daily: tr('nav.daily', 'Daily recap'), weekly: tr('nav.weekly', 'Weekly recap'), storylines: tr('nav.storylines', 'Storylines'),
-    playbook: tr('nav.playbook', 'Playbook'), map: tr('nav.map', 'Agent Know-How'), foundations: tr('nav.foundations', 'Foundations') };
+    playbook: tr('nav.playbook', 'Playbook'), map: tr('nav.map', 'Agent Know-How'), foundations: tr('nav.foundations', 'Foundations'),
+    community: tr('nav.community', 'Community') };
   // A localized page links its sections at localized paths (window.UI.links).
   var links = (window.UI && window.UI.links) || {};
   Object.keys(ROUTE).forEach(function (path) { if (links[path]) ROUTE[links[path]] = ROUTE[path]; });
   var state = { data: null, promise: null,
     unread: function (section) { return items().some(function (i) { return i.section === section && fresh(i) && status(i) !== 'seen'; }); },
-    fresh: function (section) { return items().some(function (i) { return i.section === section && fresh(i); }); } };
+    fresh: function (section) { return items().some(function (i) { return i.section === section && fresh(i); }); },
+    // 'seen' | 'new' | 'updated' | 'unread' for a catalog id; null until the
+    // catalog has loaded and for an id it does not hold.
+    status: function (id) {
+      var item = memory && items().find(function (i) { return i.id === id; });
+      return item ? status(item) : null;
+    } };
   window.llmDigestUpdates = state;
   var memory = null;
   var reader = null;
@@ -44,6 +52,10 @@
   }
   function status(item) { return reader.itemStatus(memory, item); }
   function fresh(item) { return reader.isFresh(item, state.data.now); }
+  // Tell readers of status() that it may answer differently now.
+  function announce() {
+    try { document.dispatchEvent(new CustomEvent('editorial:state')); } catch (e) {}
+  }
   function capture(event, props) {
     try { (window.aiFeedPostHog || window.posthog).capture(event, props); } catch (e) {}
   }
@@ -57,10 +69,11 @@
   // sets localized_href); item.href stays the identity for read state.
   function pageHref(item) {
     var h = item.localized_href;
-    return typeof h === 'string' && /^\/[a-z]{2}\//.test(h) && h.slice(3) === item.href ? h : item.href;
+    var prefix = typeof h === 'string' && LOCALE_PREFIX.exec(h);
+    return prefix && h.slice(prefix[0].length) === item.href ? h : item.href;
   }
   function validHref(href) {
-    return typeof href === 'string' && /^\/(daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}|playbook\/(?:\d{4}-\d{2}-\d{2}|lab\/[a-z0-9-]+)|storyline\/[a-z0-9-]+|topic\/[a-z0-9-]+|foundations\/[a-z0-9-]+)$/.test(href);
+    return typeof href === 'string' && /^\/(daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}|playbook\/(?:\d{4}-\d{2}-\d{2}|lab\/[a-z0-9-]+)|storyline\/[a-z0-9-]+|topic\/[a-z0-9-]+|foundations\/[a-z0-9-]+|community\/(?:daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}))$/.test(href);
   }
   function dateLabel(item) {
     var date = new Date(item.updated_at);
@@ -209,9 +222,10 @@
   }
   function currentPage() {
     var path = location.pathname.replace(/\/+$/, '') || '/';
-    // Localized content may lag its English source. Do not acknowledge an
-    // English version merely because a translated page was opened.
-    if (/^\/[a-z]{2}\//.test(path)) return;
+    // Localized content may lag its English source, so a translated page never
+    // marks by its path. The renderer writes data-editorial-opened only on a
+    // translation that is current for its English source (see run()).
+    if (LOCALE_PREFIX.test(path)) return;
     if (/^\/playbook(?:\/|$)/.test(path)) return; // dynamic shells report successful render
     if (path === '/daily' || path === '/weekly') {
       var type = path.slice(1);
@@ -223,10 +237,11 @@
     if (validHref(path)) markOpened(path);
   }
   document.addEventListener('editorial:opened', function (event) {
-    if (!validHref(event.detail && event.detail.href) || /^\/[a-z]{2}\//.test(location.pathname)) return;
+    if (!validHref(event.detail && event.detail.href) || LOCALE_PREFIX.test(location.pathname)) return;
     readyPaths.add(event.detail.href);
     if (memory) { markOpened(event.detail.href); renderDesk();
-      if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section'); }
+      if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section');
+      announce(); }
   });
   window.addEventListener('storage', function (event) {
     if (event.key !== KEY || !state.data) return;
@@ -234,6 +249,7 @@
     if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section');
     var archive = document.getElementById('editorialUpdates');
     if (archive) renderCollection(archive, '', Infinity, 'updates');
+    announce();
   });
   // "?locale=ko" on a localized home page (its dictionary names the language),
   // so the desk reads in the page's language; pages with no dictionary stay English.
@@ -249,7 +265,7 @@
       document.head.appendChild(style);
     }
     state.promise = Promise.all([
-      import('/editorial-state.js?v=20260910'),
+      import('/editorial-state.js?v=20261206-community'),
       fetch('/api/updates' + localeQuery(), { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; })
     ]).then(function (result) { reader = result[0]; return result[1]; }).catch(function () { return null; });
     state.promise.then(function (data) {
@@ -257,8 +273,8 @@
       data.items = data.items.filter(function (i) { return i && LABELS[i.section] && validHref(i.href) && typeof i.id === 'string' && /^[0-9a-f]{24}$/.test(i.version); });
       state.data = data;
       loadMemory(); currentPage(); readyPaths.forEach(markOpened);
-      if (!/^\/[a-z]{2}\//.test(location.pathname)) markOpened(document.documentElement.dataset.editorialOpened);
-      renderDesk(); renderSections();
+      markOpened(document.documentElement.dataset.editorialOpened);
+      renderDesk(); renderSections(); announce();
     }).catch(function () {
       var archive = document.getElementById('editorialUpdates');
       if (archive) archive.textContent = tr('updates.unavailable', 'Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.');
@@ -266,7 +282,7 @@
   }
 
   // Keep the knowledge-universe's independent topic visit log compatible.
-  var topic = location.pathname.match(/^(?:\/[a-z]{2})?\/topic\/([a-z0-9][a-z0-9-]{0,80})\/?$/);
+  var topic = location.pathname.match(/^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/topic\/([a-z0-9][a-z0-9-]{0,80})\/?$/);
   if (topic) {
     try {
       var reads = JSON.parse(get('localStorage', 'ai_feed_topic_reads_v1') || '{}') || {};

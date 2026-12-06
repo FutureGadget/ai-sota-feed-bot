@@ -20,6 +20,7 @@ function publishRecap(section, key, source) {
   write(`${section}/${key}.json`, source);
   write(file, [...existing.filter((row) => row[field] !== key), { [field]: key, generated_at: source.generated_at }]);
 }
+const pick = (object, keys) => Object.fromEntries(keys.map((key) => [key, object?.[key]]));
 function find(id) { return buildEditorialCatalog(root).find((i) => i.id === id); }
 try {
   assert.deepEqual(buildEditorialCatalog(root), []);
@@ -83,6 +84,44 @@ try {
   fs.writeFileSync(path.join(root, 'daily/index.json'), '{broken');
   assert.ok(find('map:agent-memory'), 'one failed producer does not hide the others');
 
+  // A community post is an item only through data/community/index.json, which
+  // pipeline/community.py writes from the posts that validate. A post file the
+  // index does not list renders no page, so it is no item either.
+  const post = (edition, kind = 'weekly') => ({ kind, edition, generated_at: `${day}T22:00:00Z`, threads: {
+    en: { style: 'reddit', board: 'r/llmdigest', title: 'The week in one thread', author: 'u/agent', refs: ['https://example.com/story'],
+      body: 'Opening paragraph of the [thread](https://example.com/story).\n\nSecond paragraph.', comments: [] },
+    ko: { style: 'dcinside', board: '갤', title: '이번 주 스레드', author: 'ㅇㅇ', refs: ['https://example.com/story'], body: ['본문'] } } });
+  write('community/weekly/2026-W37.json', post('2026-W37'));
+  write('community/daily/2026-09-09.json', post('2026-09-09', 'daily'));
+  assert.equal(find('community:weekly:2026-W37'), undefined, 'a post file with no index lists nothing');
+  write('community/daily/2026-09-08.json', post('2026-09-07', 'daily'));
+  write('community/index.json', [
+    { kind: 'weekly', edition: '2026-W37', period: day, generated_at: `${day}T22:00:00Z` },
+    { kind: 'daily', edition: '2026-09-11', period: '2026-09-11', generated_at: `${day}T22:00:00Z` },
+    { kind: 'daily', edition: '2026-09-08', period: '2026-09-08', generated_at: `${day}T22:00:00Z` },
+    { kind: 'daily', edition: '../daily/2026-09-09', period: '2026-09-09' },
+  ]);
+  const thread37 = find('community:weekly:2026-W37');
+  assert.deepEqual(
+    pick(thread37, ['section', 'href', 'title', 'summary', 'published_at', 'updated_at', 'kind', 'period']),
+    { section: 'community', href: '/community/weekly/2026-W37', title: 'The week in one thread', summary: 'Opening paragraph of the thread.',
+      published_at: `${day}T22:00:00Z`, updated_at: `${day}T22:00:00Z`, kind: 'article', period: day },
+    'a weekly thread reads its English thread and dates itself by the recap week',
+  );
+  assert.equal(find('community:daily:2026-09-09'), undefined, 'a post the index leaves out is not published');
+  assert.equal(find('community:daily:2026-09-11'), undefined, 'an index row without its post file is no item');
+  assert.equal(find('community:daily:2026-09-08'), undefined, 'an index row whose post names another edition is no item');
+  assert.deepEqual(buildEditorialCatalog(root).filter((i) => i.section === 'community').map((i) => i.id), ['community:weekly:2026-W37']);
+  const koOnly = post('2026-W37');
+  koOnly.threads.ko.body = ['한국어 본문 수정'];
+  write('community/weekly/2026-W37.json', koOnly);
+  assert.equal(find('community:weekly:2026-W37').version, thread37.version, 'another language never makes the English item updated');
+  assert.equal(isFresh(thread37, '2026-09-18T12:00:00Z'), true, 'a weekly thread stays fresh for 8 days');
+  assert.equal(isFresh(thread37, '2026-09-19T12:00:00Z'), false);
+  assert.equal(isFresh({ ...thread37, href: '/community/daily/2026-09-10' }, '2026-09-12T12:00:00Z'), true, 'a daily thread stays fresh for 2 days');
+  assert.equal(isFresh({ ...thread37, href: '/community/daily/2026-09-10' }, '2026-09-13T12:00:00Z'), false);
+  fs.rmSync(path.join(root, 'community'), { recursive: true });
+
   // Migration is quiet, and opening one item never acknowledges its siblings.
   const memory = initializeState(null, initial);
   assert.ok(initial.every((i) => itemStatus(memory, i) === 'unread'));
@@ -121,6 +160,14 @@ for (const [section, file, key] of [['map', 'wiki', 'nodes'], ['foundations', 'f
     if (['draft', 'withdrawn'].includes(row.status)) continue;
     assert.ok(actual.some((i) => i.id === `${section}:${row.slug}`));
   }
+}
+assert.deepEqual(
+  actual.filter((i) => i.section === 'community').map((i) => i.id).sort(),
+  json('data/community/index.json').map((row) => `community:${row.kind}:${row.edition}`).sort(),
+  'every published community post is discoverable, and nothing else',
+);
+for (const row of json('data/community/index.json')) {
+  assert.ok(fs.existsSync(`web/community/${row.kind}/${row.edition}.html`), `indexed community post ${row.kind}/${row.edition} has a page`);
 }
 for (const row of json('data/playbook/lab/index.json')) {
   if (['protocol', 'published'].includes(row.state)) assert.ok(actual.some((i) => i.id === `playbook:lab:${row.slug}`));

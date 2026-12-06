@@ -451,6 +451,14 @@ accumulated ranked pool (calendar ranges):
   `replies`). Validated and rendered by `pipeline/community.py`; read by
   `publish/publish_email.py`; not synced to R2. Spec:
   `docs/product-specs/community.md`
+- `data/community/index.json` - the published Community posts: those
+  `community.validate()` accepts that have an English thread, as a list of
+  `{kind, edition, period, generated_at}` (`period` is the daily `date` or the
+  weekly recap's `end`), newest `period` first, then `kind` and `edition`
+  descending. Written by `community.write_index` from
+  `render_static_pages.py::render_community_pages`; an unchanged tree rewrites
+  identical bytes. Read by `lib/editorial-catalog.js` and
+  `pipeline/home_sections.py`; not synced to R2.
 - `data/daily/state.json` — `build_daily_input.py`'s automatic-mode cursor:
   `last_checked_date` (latest UTC day published or confirmed empty) and
   `skipped_dates` (audit trail of confirmed-empty days). Only the script's

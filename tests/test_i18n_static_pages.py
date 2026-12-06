@@ -3,6 +3,7 @@ from __future__ import annotations
 import html as html_lib
 import json
 import io
+import re
 import tempfile
 import unittest
 from contextlib import redirect_stderr
@@ -115,7 +116,7 @@ class I18nStaticPagesTest(unittest.TestCase):
             ko_url = f'{BASE_URL}/ko{artifact["source_path"]}'
             en_url = f'{BASE_URL}{artifact["source_path"]}'
 
-            self.assertIn('<html lang="ko">', html)
+            self.assertRegex(html, r'<html lang="ko"[ >]')
             self.assertIn(f'<link rel="canonical" href="{ko_url}" />', html)
             self.assertIn(f'hreflang="ko" href="{ko_url}"', html)
             self.assertIn(f'hreflang="en" href="{en_url}"', html)
@@ -424,6 +425,80 @@ class I18nRecapHubTest(unittest.TestCase):
                 )
             finally:
                 render.WEB_DIR = previous
+
+
+class EditorialOpenedMarkTest(unittest.TestCase):
+    """A localized page marks its English catalog item read only while its
+    translation is current (web/nav-updates.js reads data-editorial-opened)."""
+
+    OPENED = re.compile(r'<html lang="[^"]+"(?: data-editorial-opened="([^"]*)")?>')
+
+    def opened(self, path: Path) -> str | None:
+        match = self.OPENED.search(path.read_text(encoding="utf-8"))
+        self.assertIsNotNone(match, path)
+        return match.group(1)
+
+    def test_committed_pages_carry_the_mark_exactly_when_current(self) -> None:
+        stories = render.load_store()
+        details = render.load_storyline_details()
+        pages = render.collect_i18n_pages(stories, details, render.load_wiki(), render.load_foundations())
+        current = {
+            (page["locale"], source_path)
+            for source_path, group in pages.items()
+            for page in group
+            if render.editorial_href(source_path)
+        }
+        self.assertTrue(current, "some localized catalog pages are current")
+        checked = {True: 0, False: 0}
+        for code in ("ko", "ru", "zh-tw"):
+            for section in ("daily", "weekly", "storyline", "topic", "foundations"):
+                for path in sorted((ROOT / "web" / code / section).glob("*.html")):
+                    if path.name == "index.html":
+                        continue
+                    source_path = f"/{section}/{path.stem}"
+                    is_current = (code, source_path) in current
+                    with self.subTest(page=f"{code}{source_path}"):
+                        self.assertEqual(self.opened(path), source_path if is_current else None)
+                    checked[is_current] += 1
+        self.assertTrue(checked[True] and checked[False], f"both kinds of page exist: {checked}")
+
+    def test_bare_recap_hubs_mark_the_edition_they_show(self) -> None:
+        for path in sorted((ROOT / "web").glob("*/daily/index.html")) + sorted((ROOT / "web").glob("*/weekly/index.html")):
+            if path.parts[-3] == "web":
+                continue
+            with self.subTest(hub=str(path.relative_to(ROOT))):
+                canonical = re.search(r'<link rel="canonical" href="[^"]+/[a-z-]+(/(?:daily|weekly)/[^"/]+)" />', path.read_text(encoding="utf-8"))
+                self.assertEqual(self.opened(path), canonical.group(1))
+
+    def test_localized_community_threads_mark_the_english_thread(self) -> None:
+        threads = sorted((ROOT / "web" / "ko" / "community").glob("*/*.html"))
+        self.assertTrue(threads)
+        for path in threads:
+            with self.subTest(page=str(path.relative_to(ROOT))):
+                self.assertEqual(self.opened(path), f"/community/{path.parent.name}/{path.stem}")
+        english = ROOT / "web" / "community" / threads[0].parent.name / threads[0].name
+        self.assertIsNone(self.opened(english), "an English page marks by its path, not by the attribute")
+
+    def test_a_translation_that_went_stale_loses_its_mark(self) -> None:
+        previous = render.WEB_DIR
+        with tempfile.TemporaryDirectory() as tmp:
+            render.WEB_DIR = Path(tmp)
+            try:
+                page = '<!doctype html>\n<html lang="ko" data-editorial-opened="/topic/a">\n<body>x</body>'
+                rendered, lagging = Path(tmp) / "ko" / "topic" / "b.html", Path(tmp) / "ko" / "topic" / "a.html"
+                rendered.parent.mkdir(parents=True)
+                rendered.write_text(page.replace("/topic/a", "/topic/b"), encoding="utf-8")
+                lagging.write_text(page, encoding="utf-8")
+                render.unmark_lagging_i18n_pages({rendered})
+                self.assertEqual(lagging.read_text(encoding="utf-8"), '<!doctype html>\n<html lang="ko">\n<body>x</body>')
+                self.assertIn('data-editorial-opened="/topic/b"', rendered.read_text(encoding="utf-8"))
+            finally:
+                render.WEB_DIR = previous
+
+    def test_only_catalog_pages_get_a_mark(self) -> None:
+        self.assertEqual(render.editorial_href("/weekly/2026-W49"), "/weekly/2026-W49")
+        self.assertIsNone(render.editorial_href("/story/ee2eab4f35a2124a"))
+        self.assertIsNone(render.editorial_href("/daily"))
 
 
 class SiblingLanguageLinksTest(unittest.TestCase):
