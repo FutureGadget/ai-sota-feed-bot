@@ -67,7 +67,7 @@ class RecapTranslationTest(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "scripts"))
         import translate
 
-        self.assertEqual(translate.AGENT_TRANSLATED_SURFACES, {"daily", "weekly"})
+        self.assertEqual(translate.i18n_fields.AGENT_TRANSLATED_SURFACES, {"daily", "weekly"})
 
 
 class KoreanEmailTest(unittest.TestCase):

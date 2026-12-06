@@ -106,9 +106,10 @@ def _candidate(
     elif not i18n_fields.is_complete(
         artifact, source, i18n_fields.SURFACE_CONTRACTS[surface]["translated_fields"],
         translator.field_version("static"),
+        check_copies=surface not in i18n_fields.AGENT_TRANSLATED_SURFACES,
     ):
         # The English is unchanged, but the artifact lacks a field the contract
-        # now names. The translator sends only that field.
+        # now names, or holds one in English. The translator sends what is missing.
         status = "stale"
     else:
         status = "fresh"
