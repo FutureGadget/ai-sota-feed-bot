@@ -49,6 +49,7 @@ window.UI = {
     "install.stepViewMoreAdd": "{viewMore} 더 보기를 누른 뒤 {add} 홈 화면에 추가를 누르세요. 웹 앱으로 열기를 켠 채 추가를 누르세요.",
     "install.title": "LLM Digest를 홈 화면에 추가",
     "language.keep": "한국어로 계속 보기",
+    "nav.community": "커뮤니티",
     "nav.daily": "데일리 리캡",
     "nav.desc.community": "리캡을 에이전트가 스레드로 다시 풀어 씁니다",
     "nav.desc.daily": "오늘 달라진 점",

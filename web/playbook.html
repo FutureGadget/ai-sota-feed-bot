@@ -64,6 +64,7 @@
         "install.stepViewMoreAdd": "Tap {viewMore} View More, then {add} Add to Home Screen. Keep Open as Web App on and tap Add.",
         "install.title": "Put LLM Digest on your Home Screen",
         "language.keep": "Keep English",
+        "nav.community": "Community",
         "nav.daily": "Daily recap",
         "nav.desc.community": "The recaps, retold as threads by the agent",
         "nav.desc.daily": "What changed today",
@@ -780,8 +781,12 @@
         if (!res.ok) throw new Error('playbook_http_' + res.status);
         const edition = await res.json();
         renderEdition(edition);
-        document.documentElement.dataset.editorialOpened = `/playbook/${edition.date}`;
-        document.dispatchEvent(new CustomEvent('editorial:opened', { detail: { href: `/playbook/${edition.date}` } }));
+        // A localized edition is not checked against its English source, so it
+        // never marks the English edition read.
+        if (!LOCALIZED) {
+          document.documentElement.dataset.editorialOpened = `/playbook/${edition.date}`;
+          document.dispatchEvent(new CustomEvent('editorial:opened', { detail: { href: `/playbook/${edition.date}` } }));
+        }
         if (!date) loadSkillLabFeature();
         loadArchive(edition.date);
       } catch (err) {
@@ -807,6 +812,6 @@
   </script>
   <!-- "New updates" nav indicators, shared logic in /nav-updates.js; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261205-glitch" defer></script>
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
 </body>
 </html>
