@@ -28,8 +28,10 @@ def page(code: str) -> str:
 
 
 def without_seed(html: str) -> str:
-    region = render_home.seed_region(html)
-    return html.replace(region, "") if region else html
+    for name in render_home.SEED_REGIONS:
+        region = render_home.seed_region(html, name)
+        html = html.replace(region, "") if region else html
+    return html
 
 
 def window_ui(html: str) -> dict:

@@ -12,7 +12,7 @@ function visibilityPredicate(filename) {
   return new Function('entries', 'threshold', `return ${match[1]};`);
 }
 
-for (const filename of ['web/playbook.html', 'web/playbook-lab.html', 'web/index.html']) {
+for (const filename of ['web/playbook.html', 'web/playbook-lab.html']) {
   test(`${filename} counts a Lab view only at the declared ratio`, () => {
     const visible = visibilityPredicate(filename);
     assert.equal(visible([{ isIntersecting: true, intersectionRatio: 0.066 }], 0.35), false);

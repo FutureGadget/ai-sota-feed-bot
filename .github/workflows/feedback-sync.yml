@@ -60,6 +60,19 @@ jobs:
       - name: Print weekly returning readers summary
         run: .venv/bin/python pipeline/north_star_metric.py summary --weeks 8
 
+      # A failed section query must not cost the day's north-star commit below.
+      - name: Sync home section reach
+        continue-on-error: true
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}
+          POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
+        run: .venv/bin/python pipeline/home_section_metrics.py sync
+
+      - name: Print home section reach summary
+        continue-on-error: true
+        run: .venv/bin/python pipeline/home_section_metrics.py summary --weeks 4
+
       - name: Commit synced feedback and tuning
         run: |
           bash scripts/git_commit_runtime.sh "chore(data): sync reader feedback + source tuning $(date -u +%F)"

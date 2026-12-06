@@ -49,6 +49,7 @@ export const TRANSFER_KEYS = {
   ai_feed_watch_email_v1: { kind: "json" }, // { slugs: [slug, ...], at }
   ai_feed_topic_reads_v1: { kind: "json" }, // { slug: ms }
   ai_feed_editorial_state_v2: { kind: "json", startup: true }, // { schema, baseline, seen }
+  ai_feed_home_sections_v1: { kind: "json" }, // { closed: { sectionId: true } }
   ai_feed_email_subscribed_v1: { kind: "flag" },
   ai_feed_subscribe_nudge_done_v1: { kind: "flag" },
   ai_feed_onboarding_done_v1: { kind: "flag" },
@@ -66,14 +67,13 @@ export const NOT_TRANSFERRED = {
   ai_feed_catchup_dismissed: "per-visit dismissal",
   ai_feed_pool_open: "UI open state",
   ai_feed_tuning_banner_dismissed: "per-browser banner",
-  ai_feed_editor_desk_dismissed_v1: "per-visit dismissal (sessionStorage, key prefix)",
-  ai_feed_skill_lab_promo_seen_v1: "per-item promo flag (key prefix)",
   ai_feed_transfer_card_dismissed_v1: "this feature's own Paste card, per Home Screen app",
   ai_feed_visit_days_v1: "per-browser visit record; the Home Screen app starts its own",
   ai_feed_install_card_dismissed_v1: "per-browser dismissal of the install card",
   ai_feed_install_launched_v1: "per-install first-launch marker",
   ai_feed_push_v1: "this device's own push subscription and its switches",
   ai_feed_push_card_dismissed_v1: "per-app dismissal of the notifications card",
+  ai_feed_home_section_views_v1: "per-browser once-a-day view log for analytics",
   bubbleBuddy: "per-session mascot dismissal (sessionStorage)",
 };
 

@@ -1,0 +1,258 @@
+/* Home sections: the "Beyond today" zone after the Brief, and the "Also new"
+   index in the rail beside the top five. Markup comes from
+   web/home-sections.js; colours and type tokens from site-chrome.css.
+   Each section is a band under a hairline: a narrow column that names it,
+   then its content. On a phone the name becomes a header row, and the
+   Playbook cards and the two radar tables scroll sideways.
+   Spec: docs/product-specs/home-sections.md. */
+
+/* The page head hides the crawler copy from scripted readers until the zone
+   is drawn; .hs-live is the drawn zone. */
+.home-sections[hidden] { display:none; }
+.home-sections.hs-live { display:block; margin:3.5rem 0 1rem;
+  --hs-body:color-mix(in srgb, var(--fg) 80%, var(--bg)); }
+.hs-live a { color:inherit; text-decoration:none; }
+.hs-live a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; }
+/* No line of running text ends on a lone word. */
+.hs-live :is(.hs-sl-new, .hs-wk-hl li, .hs-par dd, .hs-log-add, .hs-fd-a, .hs-quote p, .hs-head p) { text-wrap:pretty; }
+
+.hs-head { margin:0 0 1.6rem; padding-top:2.2rem; border-top:1px solid var(--fg); }
+.hs-head h2 { margin:0; font-family:var(--font-display); font-size:calc(2rem * var(--display-scale, 1));
+  font-weight:650; letter-spacing:calc(-.035em * var(--tight, 1)); line-height:max(1.1, var(--lead-floor, 0)); }
+.hs-head p { margin:.45rem 0 0; color:var(--muted); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+
+/* A section: the name column, then the content. */
+.hs-s { display:grid; grid-template-columns:15rem minmax(0,1fr); gap:0 3rem; padding:2rem 0;
+  border-top:1px solid var(--border); scroll-margin-top:4.5rem; }
+.hs-s:last-child { border-bottom:1px solid var(--border); }
+.hs-sh { display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; min-width:0; margin:0; }
+.hs-name { margin:0; font-family:var(--font-display); font-size:1.25rem; font-weight:650;
+  letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.25 + var(--lead, 0)); text-wrap:balance; }
+/* The rail index moves focus here. */
+.hs-name:focus { outline:none; }
+.hs-name:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.hs-meta { display:flex; flex-direction:column; gap:.1rem; margin:0; color:var(--muted);
+  font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.5 + var(--lead, 0)); }
+.hs-live .hs-more { color:var(--accent); font-size:.875rem; font-weight:500; }
+.hs-toggle { min-height:0; margin-top:.45rem; padding:.15rem .6rem; border:1px solid var(--border); border-radius:999px;
+  background:transparent; color:var(--muted); font-family:var(--font-sans); font-size:.8125rem; font-weight:400;
+  line-height:calc(1.5 + var(--lead, 0)); cursor:pointer; }
+.hs-toggle:hover { border-color:var(--line-strong); color:var(--fg); }
+
+/* A collapsed section is one line: its name, why it is closed, Open. */
+.hs-s.is-collapsed { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem .75rem; padding:.9rem 0; }
+.is-collapsed .hs-name { font-family:var(--font-sans); font-size:1rem; font-weight:600;
+  letter-spacing:calc(-.015em * var(--tight, 1)); line-height:calc(1.3 + var(--lead, 0)); }
+.hs-why { display:flex; align-items:baseline; gap:.6rem; margin:0 auto 0 0; color:var(--muted);
+  font-family:var(--font-mono); font-size:.8125rem; }
+.is-collapsed .hs-toggle { margin-top:0; border-color:color-mix(in srgb, var(--accent) 40%, var(--border));
+  color:var(--accent); font-size:.875rem; }
+.is-collapsed .hs-toggle:hover { background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); }
+
+/* Marks on an item: new for this reader, or still in English. */
+.hs-new, .hs-tag { display:inline-block; flex:none; padding:0 .4rem; border-radius:4px; font-family:var(--font-sans);
+  font-size:.75rem; font-weight:600; letter-spacing:0; line-height:calc(1.5 + var(--lead, 0)); white-space:nowrap; }
+.hs-new { background:color-mix(in srgb, var(--accent) 12%, var(--bg)); color:var(--accent); }
+.hs-tag { box-shadow:inset 0 0 0 1px var(--border); color:var(--muted); font-weight:400; }
+.hs-kick { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .6rem; margin:0; color:var(--muted);
+  font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.5 + var(--lead, 0)); }
+.hs-kick > * + *:not(.hs-new):not(.hs-tag)::before { content:"·"; margin-right:.6rem; color:var(--separator); }
+.hs-num { font-family:var(--font-mono); font-size:.8125rem; }
+.hs-kick .hs-num { font-size:inherit; }
+
+/* Storylines: three timelines, a dot per day, the newest in the accent. */
+.hs-sl { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 2rem; }
+.hs-sl-row { display:block; min-width:0; }
+.hs-live .hs-sl-row:hover { text-decoration:none; }
+.hs-sl-row:hover .hs-sl-label { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; }
+.hs-sl-top { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .5rem; }
+.hs-sl-label { color:var(--fg); font-size:1.0625rem; font-weight:600; letter-spacing:calc(-.012em * var(--tight, 1));
+  line-height:calc(1.35 + var(--lead, 0)); }
+.hs-sl-meta { display:block; margin-top:.1rem; color:var(--muted); font-family:var(--font-mono); font-size:.75rem;
+  line-height:calc(1.5 + var(--lead, 0)); }
+.hs-tl { position:relative; display:block; height:12px; margin:.55rem 0 .5rem; }
+.hs-tl::before { content:""; position:absolute; top:50%; right:0; left:0; border-top:1px dashed var(--line-strong); }
+.hs-dot { position:absolute; top:2px; left:calc(var(--x) * (100% - 8px)); box-sizing:border-box; width:8px; height:8px;
+  border:1.5px solid var(--fg); border-radius:50%; background:var(--bg); }
+.hs-dot.is-last { border-color:var(--accent); background:var(--accent); }
+.hs-sl-new { display:block; color:var(--hs-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+
+/* Radar: two compact tables, numbers in the mono face. */
+.hs-radar { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2.5rem; }
+.hs-tbl { min-width:0; }
+.hs-tbl-h { margin:0 0 .3rem; font-family:var(--font-sans); font-size:.875rem; font-weight:600; letter-spacing:0;
+  line-height:calc(1.5 + var(--lead, 0)); }
+.hs-tbl table { width:100%; margin:0; border:0; border-collapse:collapse; font-size:.875rem;
+  line-height:calc(1.45 + var(--lead, 0)); }
+.hs-tbl th { padding:.35rem .75rem .35rem 0; border:0; border-bottom:1px solid var(--line-strong); background:none;
+  color:var(--muted); font-size:.75rem; font-weight:400; text-align:left; white-space:nowrap; }
+.hs-tbl td { padding:.5rem .75rem .5rem 0; border:0; border-bottom:1px solid var(--border); vertical-align:top; }
+.hs-tbl :is(th, td):last-child { padding-right:0; }
+.hs-tbl :is(th, td).hs-right { text-align:right; white-space:nowrap; }
+.hs-tbl td:first-child a { margin-right:.4rem; font-weight:600; overflow-wrap:anywhere; }
+.hs-nowrap { white-space:nowrap; }
+.hs-sub { display:block; color:var(--muted); font-family:var(--font-mono); font-size:.75rem; }
+.hs-source { margin:.5rem 0 0; color:var(--muted); font-size:.75rem; line-height:calc(1.5 + var(--lead, 0)); }
+.hs-live .hs-source a { text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:.16em; }
+.hs-live .hs-source a:hover { text-decoration-color:currentColor; }
+
+/* This week: the video still or the share card, then the highlights. */
+.hs-wk.has-media { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:1.25rem 2rem; align-items:start; }
+.hs-wk-media { --play:3rem; position:relative; display:block; overflow:hidden; aspect-ratio:1200 / 630;
+  border-radius:10px; background:var(--feed-wash); }
+.hs-wk-media.is-video { aspect-ratio:16 / 9; }
+.hs-wk-media img { display:block; width:100%; height:100%; object-fit:cover; }
+/* A hairline inside the edge keeps a dark still from bleeding into a dark page. */
+.hs-wk-media::before { content:""; position:absolute; inset:0; z-index:1; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent); }
+.hs-wk-media.is-video::after { content:""; position:absolute; top:50%; left:50%; width:var(--play); height:var(--play);
+  transform:translate(-50%, -50%); border-radius:50%;
+  background:color-mix(in srgb, #000 62%, transparent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 62% no-repeat; }
+.hs-wk-media.is-video:hover::after { background-color:color-mix(in srgb, #000 80%, transparent); }
+.hs-duration { position:absolute; right:.5rem; bottom:.5rem; z-index:1; padding:.05rem .4rem; border-radius:6px;
+  background:color-mix(in srgb, #000 78%, transparent); color:#fff; font-family:var(--font-mono); font-size:.75rem;
+  line-height:calc(1.5 + var(--lead, 0)); }
+html[data-theme="dark"] .hs-wk-media img { filter:brightness(.86); }
+.hs-wk-t { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .6rem; margin:0; font-family:var(--font-display);
+  font-size:1.375rem; font-weight:650; letter-spacing:calc(-.025em * var(--tight, 1)); line-height:calc(1.2 + var(--lead, 0)); }
+.hs-wk-text > .hs-kick { margin-top:.25rem; }
+.hs-wk-hl { margin:.7rem 0 0; padding:0; list-style:none; counter-reset:hs-hl; }
+.hs-wk-hl li { position:relative; margin:0; padding:.55rem 0 .55rem 2rem; border-top:1px solid var(--border);
+  color:var(--hs-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); counter-increment:hs-hl; }
+.hs-wk-hl li:last-child { padding-bottom:0; }
+.hs-wk-hl li::before { content:counter(hs-hl, decimal-leading-zero); position:absolute; top:.7rem; left:0;
+  color:var(--accent); font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.5 + var(--lead, 0)); }
+
+/* Playbook: three cards, each part held to three lines. The cards share
+   their rows, so each part starts level with its neighbours. */
+.hs-pb-ed { margin-bottom:.8rem; }
+.hs-pb { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 1rem; }
+.hs-card { display:grid; grid-row:span 5; grid-template-rows:subgrid; gap:0; min-width:0; padding:1rem 1.1rem 1.1rem;
+  border:1px solid var(--border); border-radius:12px; background:var(--bg); }
+.hs-card-k { display:flex; justify-content:space-between; gap:.75rem; margin:0; color:var(--accent);
+  font-size:.75rem; font-weight:600; line-height:calc(1.5 + var(--lead, 0)); }
+.hs-effort { color:var(--muted); font-weight:400; white-space:nowrap; }
+.hs-card-t { margin:.45rem 0 .75rem; font-family:var(--font-sans); font-size:1rem; font-weight:600;
+  letter-spacing:calc(-.01em * var(--tight, 1)); line-height:calc(1.35 + var(--lead, 0)); text-wrap:balance; }
+.hs-par { display:grid; grid-row:span 3; grid-template-rows:subgrid; gap:.6rem; margin:0; }
+.hs-par > div { display:grid; grid-template-columns:3.9rem minmax(0,1fr); gap:.5rem; }
+.hs-par dt { padding-top:.1rem; color:var(--muted); font-size:.75rem; font-weight:400; line-height:calc(1.5 + var(--lead, 0)); }
+.hs-par dd { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; margin:0;
+  color:var(--hs-body); font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); }
+.hs-live :is(.hs-par, .hs-card-t) code { padding:0 .2em; border:0; border-radius:3px; background:var(--feed-wash);
+  font-size:.875em; overflow-wrap:anywhere; }
+
+/* Agent Know-How: a change log. */
+.hs-log { margin:0; padding:0; list-style:none; }
+.hs-log li { margin:0; }
+.hs-log-row { display:grid; grid-template-columns:4rem minmax(0,1fr) auto; gap:.2rem 1rem; padding:.8rem 0;
+  border-top:1px solid var(--border); }
+.hs-live .hs-log-row:hover { text-decoration:none; }
+.hs-log-row:hover .hs-log-topic { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; }
+.hs-log li:first-child .hs-log-row { padding-top:0; border-top:0; }
+.hs-log li:last-child .hs-log-row { padding-bottom:0; }
+.hs-log-date, .hs-log-n { padding-top:.15rem; color:var(--muted); font-size:.75rem; white-space:nowrap; }
+/* The marks follow the topic's last word, not a line of their own. */
+.hs-log-top { display:block; }
+.hs-log-top > :is(.hs-new, .hs-tag) { margin-left:.45rem; vertical-align:.1em; }
+.hs-log-topic { font-weight:600; line-height:calc(1.35 + var(--lead, 0)); }
+.hs-log-main { max-width:46rem; }
+.hs-log-add { display:block; margin-top:.2rem; color:var(--hs-body); font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); }
+.hs-added { margin-right:.15rem; color:var(--signal); font-size:.75rem; font-weight:600; }
+
+/* Foundations: the question in large type, the answer held to three lines. */
+/* The concepts share their rows, so the answers start level. */
+.hs-fd { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 2rem; }
+.hs-fd-row { display:grid; grid-row:span 3; grid-template-rows:subgrid; gap:0; min-width:0; }
+.hs-live .hs-fd-row:hover { text-decoration:none; }
+.hs-fd-row:hover .hs-fd-q { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; }
+.hs-fd-marks { display:flex; gap:.5rem; }
+.hs-fd-marks:not(:empty) { margin-bottom:.35rem; }
+.hs-fd-q { display:block; font-family:var(--font-display); font-size:1.375rem; font-weight:600;
+  letter-spacing:calc(-.025em * var(--tight, 1)); line-height:calc(1.2 + var(--lead, 0)); text-wrap:balance; }
+.hs-fd-a { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; margin-top:.45rem;
+  color:var(--hs-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+
+/* Community: the newest thread and its top comment. */
+.hs-cm { max-width:46rem; }
+.hs-cm-t { margin:.3rem 0 .35rem; font-family:var(--font-display); font-size:1.1875rem; font-weight:650;
+  letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.3 + var(--lead, 0)); text-wrap:balance; }
+.hs-quote { margin:.8rem 0 0; padding:.85rem 1rem .9rem; border:1px solid var(--border); border-radius:12px;
+  background:var(--card); color:inherit; }
+.hs-quote p { margin:0; color:var(--hs-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+.hs-quote footer { display:flex; flex-wrap:wrap; gap:.2rem .6rem; margin-top:.45rem; color:var(--muted);
+  font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.5 + var(--lead, 0)); }
+.hs-quote footer > * + *::before { content:"·"; margin-right:.6rem; color:var(--separator); }
+.hs-quote footer .hs-num { font-size:inherit; }
+
+/* The rail's "Also new" index: one line per section with something new. */
+.fp-index { padding:.2rem 0 0; }
+.fp-index[hidden] { display:none; }
+.fp-index-h { margin:0 0 .35rem; font-family:var(--font-sans); font-size:.8125rem; font-weight:700; letter-spacing:0;
+  line-height:calc(1.5 + var(--lead, 0)); color:var(--accent); }
+.fp-index-sub { margin:0 0 .6rem; color:var(--muted); font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); }
+.fp-index-list { margin:0; padding:0; list-style:none; }
+.fp-index-list li { margin:0; }
+.fp-index-row { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding:.7rem 0;
+  border-top:1px solid var(--border); color:var(--fg); font-size:1rem; font-weight:600;
+  line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+.fp-index-row:hover .fp-index-name { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; }
+.fp-index-count { color:var(--muted); font-family:var(--font-mono); font-size:.75rem; font-weight:400; white-space:nowrap; }
+.fp-index-count::before { content:""; display:inline-block; width:6px; height:6px; margin-right:.5rem; border-radius:50%;
+  background:var(--accent); vertical-align:.08em; }
+
+@media (max-width:760px) {
+  .home-sections.hs-live { margin-top:2.5rem; }
+  .hs-head { margin-bottom:1.1rem; padding-top:1.8rem; }
+  .hs-head h2 { font-size:calc(1.75rem * var(--display-scale, 1)); }
+
+  /* The name column becomes a header: the name with the link to its page,
+     then the rhythm line with Collapse. */
+  .hs-s { display:block; padding:1.4rem 0; }
+  .hs-sh { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:.3rem .75rem; margin-bottom:.95rem; }
+  .hs-name { grid-area:1 / 1; }
+  .hs-more { grid-area:1 / 2; white-space:nowrap; }
+  .hs-meta { grid-area:2 / 1; flex-direction:row; flex-wrap:wrap; gap:0 .6rem; }
+  .hs-meta > * + *::before { content:"·"; margin-right:.6rem; color:var(--separator); }
+  .hs-toggle { grid-area:2 / 2; justify-self:end; margin-top:0; }
+  .hs-s.is-collapsed { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.1rem .75rem; padding:.8rem 0; }
+  .is-collapsed .hs-name { grid-area:1 / 1; }
+  .hs-why { grid-area:2 / 1; flex-wrap:wrap; gap:.2rem .6rem; margin:0; }
+  .is-collapsed .hs-toggle { grid-area:1 / 2 / 3 / 3; }
+
+  /* A row the reader swipes sideways, bleeding to the screen edges. */
+  .hs-swipe { display:grid; grid-auto-flow:column; grid-auto-columns:86%; grid-template-columns:none; gap:.75rem;
+    margin-inline:-1rem; padding:0 1rem .2rem; overflow-x:auto; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory; scroll-padding-inline:1rem; scrollbar-width:none; }
+  .hs-swipe::-webkit-scrollbar { display:none; }
+  .hs-swipe > * { scroll-snap-align:start; }
+  .hs-radar .hs-tbl { padding:.9rem 1rem; border:1px solid var(--border); border-radius:12px; }
+  .hs-tbl table { font-size:.8125rem; }
+
+  .hs-sl, .hs-fd { display:block; }
+  .hs-sl-row, .hs-fd-row { display:block; padding:.85rem 0; border-top:1px solid var(--border); }
+  .hs-sl-row:first-child, .hs-fd-row:first-child { padding-top:0; border-top:0; }
+  .hs-sl-row:last-child, .hs-fd-row:last-child { padding-bottom:0; }
+  .hs-sl-top { justify-content:flex-start; }
+  .hs-sl-new { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
+  .hs-fd-q { font-size:1.125rem; }
+
+  .hs-wk.has-media { grid-template-columns:minmax(0,1fr); }
+  .hs-card-t { font-size:.9375rem; }
+
+  /* The date and the entry count share one line above the topic. */
+  .hs-log-row { grid-template-columns:auto minmax(0,1fr); gap:.15rem .6rem; }
+  .hs-log-date { grid-area:1 / 1; padding-top:0; }
+  .hs-log-n { grid-area:1 / 2; padding-top:0; }
+  .hs-log-n::before { content:"·"; margin-right:.6rem; color:var(--separator); }
+  .hs-log-main { grid-area:2 / 1 / 3 / 3; }
+
+  .fp-index { padding:1rem 0 0; }
+}
+
+/* A touch needs a taller target than the pill draws. */
+@media (pointer:coarse) {
+  .hs-toggle { position:relative; }
+  .hs-toggle::after { content:""; position:absolute; inset:-9px -6px; }
+}

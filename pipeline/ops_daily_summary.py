@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+
+import home_section_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -98,6 +100,41 @@ def brief_ledger_summary(brief_dir: Path) -> dict[str, Any] | None:
     }
 
 
+def home_sections_summary(
+    history_path: Path,
+    config_path: Path,
+    today: date,
+) -> dict[str, Any] | None:
+    """Latest completed week of home section reach, plus the review once due."""
+    weeks = sorted(
+        home_section_metrics.load_history(history_path).values(),
+        key=lambda r: str(r["week_start"]),
+    )
+    if not weeks:
+        return None
+    latest = weeks[-1]
+    release, review_after = home_section_metrics.load_config(config_path)
+    review = home_section_metrics.review_sections(weeks, release, today)
+    due = review is not None and review["full_weeks"] >= review_after
+    return {
+        "week_start": latest["week_start"],
+        "sections": {
+            section: {
+                field: (latest["sections"].get(section) or {}).get(field, 0)
+                for field in ("view_readers", "click_readers", "collapses")
+            }
+            for section in home_section_metrics.SECTIONS
+        },
+        "release_date": release.isoformat() if release else None,
+        "full_weeks": review["full_weeks"] if review else None,
+        "review_after_weeks": review_after,
+        "seen_never_clicked": [
+            s for s, status in review["sections"].items()
+            if status == home_section_metrics.SEEN_NEVER_CLICKED
+        ] if due else None,
+    }
+
+
 def ingest_statuses_last_24h(rows: list[dict[str, Any]]) -> dict[str, int]:
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=24)
@@ -109,6 +146,25 @@ def ingest_statuses_last_24h(rows: list[dict[str, Any]]) -> dict[str, int]:
         st = str(r.get("status") or "unknown")
         out[st] = out.get(st, 0) + 1
     return dict(sorted(out.items(), key=lambda kv: kv[0]))
+
+
+def home_sections_log_fields(block: dict[str, Any] | None) -> str:
+    if not block:
+        return ""
+    sections = block["sections"]
+
+    def per_section(field: str) -> str:
+        return ",".join(f"{s}:{counts[field]}" for s, counts in sections.items())
+
+    flagged = block["seen_never_clicked"]
+    return (
+        f" home_sections_week={block['week_start']}"
+        f" home_sections_views={per_section('view_readers')}"
+        f" home_sections_click_readers={per_section('click_readers')}"
+        f" home_sections_collapses={per_section('collapses')}"
+        f" home_sections_full_weeks={block['full_weeks']}"
+        f" home_sections_seen_never_clicked={(','.join(flagged) or 'none') if flagged is not None else None}"
+    )
 
 
 def main() -> None:
@@ -148,6 +204,12 @@ def main() -> None:
     else:
         summary["north_star_weekly_returning_readers"] = None
 
+    summary["home_sections"] = home_sections_summary(
+        home_section_metrics.HISTORY_PATH,
+        home_section_metrics.CONFIG_PATH,
+        datetime.now(timezone.utc).date(),
+    )
+
     tune = load_json(ROOT / "data" / "feedback" / "source_adjustments.json", None)
     if isinstance(tune, dict):
         adjustments = tune.get("adjustments") or {}
@@ -177,6 +239,7 @@ def main() -> None:
         f"weekly_returning_readers={ns['returning_readers'] if ns else None} "
         f"weekly_returning_rate={ns['returning_rate'] if ns else None} "
         f"weekly_single_page_readers={ns.get('single_page_readers') if ns else None}"
+        + home_sections_log_fields(summary["home_sections"])
     )
 
 

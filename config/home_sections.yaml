@@ -1,0 +1,52 @@
+# Home sections: the "Beyond today" modules after the Brief on every home page.
+#
+# pipeline/home_sections.py reads this and writes web/home-sections.json (the
+# default language) and web/home-sections-<code>.json (every other language in
+# config/locales.json). The order here is the order on the page. Every id must
+# have a builder in pipeline/home_sections.py; delete an entry to drop its
+# section.
+#
+# period_days      the section's rhythm, in days (0.25 = every six hours)
+# stale_collapses  true: the section collapses for every reader once its
+#                  updated_at is older than 2 * period_days
+# The other keys are the section's item counts and text caps (characters).
+
+sections:
+  - id: storylines
+    period_days: 1
+    stale_collapses: false
+    items: 3
+    days: 10
+
+  - id: radar
+    period_days: 0.25
+    stale_collapses: true
+    models: 3
+    skills: 3
+
+  - id: weekly
+    period_days: 7
+    stale_collapses: true
+    highlights: 3
+
+  - id: playbook
+    period_days: 7
+    stale_collapses: true
+    cards: 3
+
+  - id: map
+    period_days: 1
+    stale_collapses: false
+    items: 3
+
+  - id: foundations
+    period_days: 7
+    stale_collapses: false
+    items: 3
+
+  - id: community
+    period_days: 1
+    stale_collapses: true
+    # The top comment is cut at the last sentence that ends within this many
+    # characters (at a word, with an ellipsis, when none does).
+    comment_chars: 280

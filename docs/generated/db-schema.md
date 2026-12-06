@@ -934,6 +934,16 @@ published to R2. The build reads
   JS-rendering crawler produces one pageview per fresh `distinct_id`).
   `reader_definition` states the rule that produced the file. See
   `docs/status/north-star-metric.md`.
+- `data/metrics/home_sections.json` - `{generated_at, reader_definition,
+  sections, weeks: [...]}`, one row per completed ISO week that had a home
+  section event: `week_start`, `non_reader_events` (section events from ids
+  under the north-star pageview floor, left out of every count) and
+  `sections.<id>` with `view_readers`, `click_readers`, `clicks`, `collapses`
+  (`collapsed: true` only) and `index_clicks` for each of `storylines`,
+  `radar`, `weekly`, `playbook`, `map`, `foundations`, `community`. Written
+  by `pipeline/home_section_metrics.py sync`, which replaces the last 4
+  completed weeks and keeps older rows. See
+  `docs/status/home-section-metrics.md`.
 
 ## Ops
 - `data/health/source_health.json` — per-source reliability scores
@@ -988,6 +998,57 @@ Written by `pipeline/watch.py build` in the feed run, after
 
 Neither file carries a build timestamp; both change only when a matching story
 enters the store or `config/watch.yaml` changes.
+
+## Home sections (`web/home-sections*.json`)
+
+Written by `pipeline/home_sections.py` from `render_static_pages.py` (the feed
+run and the deploy build), after every other page is rendered.
+`web/home-sections.json` is the default language and
+`web/home-sections-<code>.json` each other language in `config/locales.json`.
+Static assets the home page reads after the Brief; not in R2, no API reads
+them. No build timestamp: an unchanged repository writes the same bytes.
+
+`{version: 1, locale, sections}`. `sections` follows `config/home_sections.yaml`
+(the order, `period_days`, `stale_collapses`, item counts and the comment cap); a
+section with nothing published is left out. Each section is `{id, href,
+updated_at, period_days, stale_collapses, tracked, ...}`, where `updated_at` is
+the newest content it shows (an instant or `YYYY-MM-DD`) and `tracked` lists
+the editorial catalog ids of what it shows (`lib/editorial-catalog.js`, plus
+`community:<kind>:<edition>`). The rest by `id`:
+
+- `storylines` - `items`: the 3 most recently updated storylines as `{id, href,
+  label, day_count, item_count, days (the last 10), whats_new, updated_at}`.
+- `radar` - `models: {href, updated_at, attribution: [{name, url}], rows}`:
+  one row per base model, newest release first, 3 rows `{name, organization,
+  release_date, price_blended_per_1m, score, score_label, open_weights, href}`;
+  `score` is the Artificial Analysis index (`score_label: "AA index"`), else
+  the LMArena overall Elo (`"LMArena Elo"`); the price is the OpenRouter offer
+  `/models` shows (`model_pricing.apply_pricing`). `attribution` lists only the
+  sources of the numbers in those rows, each with its name from the source's
+  `attribution` text and its site from `attribution_url` in
+  `config/models.yaml`. `skills: {href, updated_at, rows}`: the top 3 of the
+  Rising lane as `{id, lead, stars, capability_label, first_seen (YYYY-MM-DD),
+  href}`. Radar rows never carry `lang`: model and skill names and capability
+  labels are not translated anywhere. `tracked` is empty.
+- `weekly` - `edition: {id, href, title, week, start, end, article_count,
+  highlights (3), image?, video?: {youtube_id, duration_s}}`.
+- `playbook` - `edition: {id, href, title, date, card_count, cards}`, the first
+  3 cards as `{title, area, problem, apply, result, effort}`.
+- `map` - `items`: the 3 topics with the newest dated entry as `{id, href,
+  title, area, added (that entry's title), date, entry_count}`.
+- `foundations` - `items`: the 3 most recently updated concepts as `{id, href,
+  question, summary (the concept's whole summary as plain text), updated}`.
+- `community` - `thread: {id, href, title, board, score, comment_count,
+  top_comment?: {author, score, body}}`: `body` is whole within 280
+  characters, else cut after its last sentence that ends within them (at a
+  word, with an ellipsis, when no sentence does).
+
+A model or skill row links its detail page only when that page exists, else
+the section page. On a language other than the default, an item has
+`localized_href` when its page exists in that language, and `"lang": "en"`
+when any text field it shows has no current translation (the whole item is then
+English). Translations are the current `data/i18n/<code>/` artifacts; a
+community thread is the post's own `threads[<code>]`.
 
 ## Web Push (`push/` in R2, never in git)
 

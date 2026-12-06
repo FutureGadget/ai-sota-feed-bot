@@ -125,7 +125,7 @@ recommendation, result runs, or winner language. `state: "published"` is valid
 only for result editions 1 through 3 and requires the complete run contract,
 verdict, recommendation, representative artifacts, and limitations.
 
-`featured_until` controls temporary homepage and email promotion. It does not
+`featured_until` controls temporary email promotion. It does not
 delete the durable record or hide the latest Lab item from Playbook.
 
 The slugs `drafts`, `index`, `latest`, and `list` are reserved by the store and
@@ -171,20 +171,9 @@ end marker.
 
 ### Homepage promotion
 
-The feed may show one Skill Lab Editor's Desk insert after at least four ranked
-stories when all of the following are true:
-
-- the reader is in the default Brief view with no search;
-- onboarding and the existing subscription nudge are already complete;
-- the Lab record is inside its `featured_until` window;
-- this Lab ID has not been opened or dismissed on this browser.
-
-The insert consumes the existing maximum-two Editor's Desk budget. It never
-adds a third promotional block or appears above the first story. Opening or
-dismissing it retires that Lab ID's feed promotion. A successful detail render
-from Playbook, email, or a direct link writes the same browser-local retirement
-key. A restored feed page reconciles that key on `pageshow` so browser Back
-cannot revive a stale promotion.
+None. The feed's Skill Lab insert was removed on 2026-12-06 with the other
+promotional inserts (`docs/product-specs/home-sections.md`); the Playbook
+section of the home page links the Playbook, which carries the Lab teaser.
 
 ### Email promotion
 
@@ -203,7 +192,7 @@ uses these explicit events:
 - `skill_lab_feature_view`: teaser became visible, with Lab ID, edition, and
   placement;
 - `skill_lab_open`: a validated detail rendered, with `placement` set to
-  `feed_insert`, `playbook_home`, `playbook_header`, `weekly_email`, or
+  `playbook_home`, `playbook_header`, `weekly_email`, or
   `direct`;
 - `skill_lab_verdict_view`: result verdict became visible;
 - `skill_lab_artifact_open`: artifact kind and condition only;
@@ -252,6 +241,6 @@ SEO rendering, retest policy, and operating cadence as a separate decision.
 
 ## Rollback
 
-Remove the optional Playbook and feed renderers, the weekly email block, and the
+Remove the optional Playbook renderer, the weekly email block, and the
 Lab API selector. Existing Playbook editions and all other editorial surfaces
 continue to work because the Lab store and UI are additive.

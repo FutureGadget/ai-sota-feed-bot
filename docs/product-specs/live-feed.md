@@ -505,21 +505,17 @@ place as it ages.
 
 ## Editor's Desk inserts
 
-Editor's Desk notes may appear between ranked feed items when another site
-surface helps the reader understand the story they are already reading. These
-are editorial utility inserts, not generic cross-promotion.
+One Editor's Desk insert remains: the notice that a storyline the reader
+follows moved ("A storyline you follow moved", with a link to the thread and a
+"Mark as seen" control). It follows the last story of the brief, never inside
+it or inside the folded pool, and needs `/api/storylines`, which the page also
+loads for the storyline badges on cards.
 
-Rules:
-
-- No Editor's Desk insert appears before the early ranked stories.
-- At most two Editor's Desk inserts appear in one feed render.
-- Inserts are dismissible for the current browser session.
-- Storyline inserts explain a followed/developing thread.
-- Playbook inserts require a source-backed card for the surrounding story.
-- Daily recap inserts are allowed only when the latest recap is fresh and
-  unread.
-- Knowledge map and Foundations should appear only when a story maps to a
-  concrete topic/concept, not as generic destination ads.
+The Skill Lab promotion, the Playbook takeaway matched to a story, and the
+daily recap card were removed on 2026-12-06, with their `/api/playbook` fetches
+and dismissal keys. What else the site published now shows after the Brief, in
+the home sections ([home-sections.md](home-sections.md)); the rail links the
+daily recap.
 
 ## "New since your last visit"
 

@@ -42,11 +42,12 @@ an opinion.
 | Between the lens row and the front page | Nothing for a first-time reader. A reader who watches at least one entity sees the watchlist module ([watchlist](watchlist.md)); a returning reader with new stories sees Catch me up at the top of the list |
 | Section heading | "Today in 30 seconds" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
 | Ranks 1-5 | The left column, `minmax(0,1.6fr)` of the page, with a 1px rule between it and the rail. Each story: a mono rank (red for 01), the headline, the why line (16px, at most about 36rem wide, in `color-mix(in srgb, var(--fg) 80%, var(--bg))`), then a mono source line with ☆ save and "⋯". **Story 01** adds a red sentence-case kicker (the judge category) and a 2.375rem display headline, with a 17px why line. Stories 02-05 use 1.25rem headlines |
-| Rail | The right column, `minmax(0,1fr)`. "Still developing": the three storylines updated most recently (`/api/storylines`, the data the page already loads for its badges), each with its label, "day N · M stories", and the narrative's what's-new line (the latest title when there is no narrative), linking to the storyline page in the reader's language. Then "Read the latest daily recap →", then an email card ("Tomorrow's five, by email") whose button is the in-page signup CTA (`data-subscribe-inline`, placement `feed_rail`). Without storylines the rail has no storyline block and no empty heading. A reader this browser already subscribed sees no email card |
+| Rail | The right column, `minmax(0,1fr)`. The "Also new" index of the home sections ([home-sections.md](home-sections.md)): one line per section with something new for this reader, each a jump to that section; a reader with nothing new sees no index and no empty heading. Then "Read the latest daily recap →" (with a rule above it only under the index), then an email card ("Tomorrow's five, by email") whose button is the in-page signup CTA (`data-subscribe-inline`, placement `feed_rail`). A reader this browser already subscribed sees no email card. On desktop the rail runs as tall as the five (`fitFrontPageRail()` sets its height; the five float, so CSS alone cannot) and its content sticks below the site bar, so it stays in view beside whichever of the five is on screen and ends level with story 05 |
 | Ranks 6 to the end of the brief | "The rest of the brief" (with its count), as rows: rank, headline (1.125rem) and why line in the text column; on desktop the source name, then age and badges, in the right column aligned with the rail. No brief control |
 | After the brief | Under the collapsed "More from the past 24 hours" fold, as plain rows (no why line) |
 | Pool fold | After the brief's last story: "More from the past 24 hours" and the count beside a Show/Hide control. The 24-hour Brief folds at its first `ranked` card, a labelled story that holds no seat. On a calendar date range the Brief lens still arrives capped, and the fold starts at the first over-cap (`beyond_cap`) card. Either way it starts after story 12 at the latest |
 | Finish line | "You're caught up on the brief", "{n} stories, read top to bottom. The next brief arrives by email each morning." and the email CTA. `{n}` is the brief's length |
+| After the finish line | On the 24-hour Brief with no search or range, the "Beyond today" zone of the home sections ([home-sections.md](home-sections.md)), a sibling of `#list` that a feed re-render never rebuilds |
 | Reader-tuning note | A footnote under the finish line, not a banner above the list |
 
 Below 761px everything is one column: the five, then the rail, then the rest
@@ -219,10 +220,11 @@ the seat floor filled the twelve. With the vouch factor and the 0.25 seat
 floor, replayed days held 4 to 12 seated stories (`reader-order.md`).
 
 Saved, Platform/Research/Releases/News/Opinions/All, and search views never use
-the front page; they use the same rows. Feed companions that would land inside
-the brief (first-visit prompt, subscribe nudge, Editor's Desk notes) move to
-after its last story, so nothing interrupts the brief. The finish line closes the
-Brief.
+the front page; they use the same rows. Feed companions (the first-visit
+prompt, the subscribe nudge, the followed-storyline notice) follow the brief's
+last story, so nothing interrupts the brief. The page then runs: the last
+Brief story, those companions, the collapsed "More from the past 24 hours"
+row, the pool when open, the finish line, then the home sections.
 
 ## Interaction contract
 

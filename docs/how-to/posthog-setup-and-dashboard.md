@@ -151,6 +151,10 @@ Create a dashboard with these insights:
   `docs/status/north-star-metric.md`. Cross-check it in PostHog itself with a
   built-in **Retention** insight (event: `$pageview`, weekly granularity) if
   you want a visual sanity check against the rollup's numbers.
+- Home section reach (views, clicks and collapses of the home page section
+  modules, and the seen-never-clicked review) is computed by
+  `pipeline/home_section_metrics.py` with the same reader definition; see
+  `docs/status/home-section-metrics.md`.
 - For acquisition and channel numbers (Direct sessions, landing pages), count
   sessions that contain an `engaged_visit`, or exclude `profile_state = 'fresh'`
   sessions without one. Raw Web Analytics session totals include the crawler.

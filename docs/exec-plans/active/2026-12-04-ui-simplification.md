@@ -8,9 +8,9 @@
 
 | Phase | What | Status |
 |---|---|---|
-| 1a | Remove four modules from the home page | in review |
-| 1b | Collapse the feed tabs to Brief and All | in review |
-| 2 | Simplify navigation, add the Library page | not started |
+| 1a | Remove four modules from the home page | shipped |
+| 1b | Collapse the feed tabs to Brief and All | shipped |
+| 2 | Simplify navigation | not started |
 | 3 | Rebuild the daily and weekly email to match the web | not started |
 | 4 | Trim the recap page headers | not started |
 | 5 | Measure, then decide what to delete | not started |
@@ -88,10 +88,16 @@ daily email.
 |---|---|---|
 | The Brief | Home feed, daily email | Home page, header "Today" |
 | Memory | Weekly recap, Storylines, story permalinks | Header, and in context inside the Brief |
-| Library | Playbook, Agent Know-How, Foundations, Model Radar, Skill Radar, Voices, Community | One Library page. Not on the home page, not in the header |
+| Library | Playbook, Agent Know-How, Foundations, Model Radar, Skill Radar, Voices, Community | Section modules on the home page after the Brief (amended 2026-12-06). Not above the Brief, not in the header |
 
 Library surfaces keep their URLs, their data and their routines. This plan
 demotes them. It deletes nothing a reader can link to.
+
+**Amended 2026-12-06** (decision log, "Section modules return to the home page,
+after the Brief"). The home page shows a module per section after the Brief's
+"You're caught up" line, and Storylines moves there from the rail. Those modules
+replace the Library page this plan had in phase 2. Nothing is added above the
+first story. Spec: `docs/product-specs/home-sections.md`.
 
 ## Phases
 
@@ -126,10 +132,12 @@ sits under the headline because it no longer fits beside it.
 
 - The header becomes Today, Weekly, Storylines, Library and Subscribe on every
   page, through `web/site-chrome.js` and the static page template.
-- Retire the "Editor's Desk" name and dialog. `/updates` remains reachable
-  from the Library page.
-- Add one Library page that lists the seven Library surfaces with one line
-  each. Add its route to `STATIC_REWRITES` in `worker/src/index.js`.
+- Retire the "Editor's Desk" name and dialog. Its install, notification and
+  reading-data controls need a new place first.
+- No Library page: the home sections list those surfaces, and each section
+  header links to its full page. Whether the header keeps a "Library" link
+  that jumps to those sections is decided when this phase starts. `/voices`
+  and `/updates` keep a footer link.
 - Update the footer, `llms.txt` and the sitemap to match.
 
 ### Phase 3. Rebuild the email to match the web
@@ -164,11 +172,15 @@ Two to three weeks after phase 4 ships, read:
 - the share of feed visits that reach the caught-up end (`catchup_view` over
   `feed_view`),
 - subscribe conversions (`subscribe_success` over `subscribe_form_view`),
-- pageviews per Library surface.
+- pageviews per Library surface,
+- views and clicks per home section (`home_section_view`,
+  `home_section_click`, printed by the daily ops summary).
 
 Then decide two open questions:
 
-1. Which Library surfaces and their agent routines to retire.
+1. Which Library surfaces and their agent routines to retire. A home section
+   that readers saw for three weeks and never clicked loses its slot and goes
+   on this list.
 2. Whether the home page should lead with the curated daily edition (19 picks)
    instead of the live feed (about 50 ranked stories). Until then the live feed
    stays the home page, because that is where the reading habit is.
