@@ -47,6 +47,7 @@ from pipeline.build_skill_lab import (  # noqa: E402
     build_store as validate_skill_lab_store,
     validate_record as validate_skill_lab_record,
 )
+from pipeline import story_store  # noqa: E402
 from pipeline.story_store import story_sid  # noqa: E402
 sys.path.insert(0, str(ROOT / "pipeline"))
 import brief_archive  # noqa: E402

@@ -108,6 +108,43 @@ class DailyEmailRenderingTest(unittest.TestCase):
         _, body = email.render_daily(self.cfg, self.recap, [])
         self.assertNotIn("Agent Skill Lab", body)
 
+    def test_a_card_without_a_story_page_links_to_its_source(self) -> None:
+        stored = email.story_sid("https://example.com/agent-identity")
+        with mock.patch.object(email.story_store, "load_index", return_value={stored: {}}):
+            _, body = email.render_daily(self.cfg, self.recap, [])
+
+        self.assertIn(f'href="https://www.llm-digest.com/story/{stored}?utm_source=email&amp;utm_content=story&amp;', body)
+        self.assertIn('href="https://example.com/harness"', body)
+        self.assertNotIn(f'/story/{email.story_sid("https://example.com/harness")}', body)
+
+
+class WeeklyEmailStoryLinkTest(unittest.TestCase):
+    def test_a_card_without_a_story_page_links_to_its_source(self) -> None:
+        cfg = {
+            "provider": "resend",
+            "site_base": "https://www.llm-digest.com",
+            "utm_source": "email",
+            "weekly": {"articles_per_category": 3, "max_favorites": 0},
+        }
+        week = {
+            "week": "2026-W36",
+            "start": "2026-09-05",
+            "end": "2026-09-11",
+            "title": "What happened in AI this week",
+            "highlights": ["One useful thing happened."],
+            "categories": [{"name": "Agents", "articles": [
+                {"title": "Stored", "source": "claude_blog", "url": "https://example.com/stored"},
+                {"title": "From the pool", "source": "claude_blog", "url": "https://example.com/pool-only"},
+            ]}],
+        }
+        stored = email.story_sid("https://example.com/stored")
+        with mock.patch.object(email.story_store, "load_index", return_value={stored: {}}):
+            _, body = email.render_weekly(cfg, week, [], [])
+
+        self.assertIn(f'href="https://www.llm-digest.com/story/{stored}?utm_source=email&amp;utm_content=story&amp;', body)
+        self.assertIn('href="https://example.com/pool-only"', body)
+        self.assertNotIn(f'/story/{email.story_sid("https://example.com/pool-only")}', body)
+
 
 class WeeklySkillLabEmailTest(unittest.TestCase):
     def setUp(self) -> None:
