@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (Every Skill Radar row that links a family page gets one)
+
+- **Decision:** A practitioner row on the board is the family's whole record, like a rising or shelf row, and the renderer writes a page for it. The board links a row to `/skills/<id>` only when the row has an `id`, which is exactly when a page is rendered.
+- **Context / Problem:** `collect_skills.py` wrote a practitioner row as six fields with `family` in place of `id`. The renderer linked that row to `/skills/<family>` but rendered pages only for rising, shelf and capability entries, then deleted every other page. Measured on 2026-12-06: 6 of the 12 rows under "Practitioners ranked by ports" on `/skills` returned 404 on the live site, and 7 of 12 had no page in the committed board.
+- **Options considered:** Only drop the link from a row without a page (rejected as the whole fix: a reader loses the detail page for half the lane). Render a page from the six fields (rejected: the page lists repositories and capabilities the short row does not hold).
+- **Impact:** `pipeline/collect_skills.py` (practitioner rows are `lane_entry` records), `pipeline/render_static_pages.py` (`_skills_referenced` covers the practitioner lane, `_skills_entry_link`, the client payload drops `members` from practitioner rows). Until the next 6-hour census run rewrites `data/skills/latest.json`, the rows without a page show the setup name with no link.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.
