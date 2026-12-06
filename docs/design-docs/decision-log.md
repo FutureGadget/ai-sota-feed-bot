@@ -15,6 +15,14 @@
 - **Options considered:** Add every recap card to the story store, so each has a permalink (not done here: a story record needs the fields a feed run supplies, and it changes what the store means; it is a separate decision). Link the card to its recap page anchor (rejected: the reader is one more click from the article, and the page itself links to the source).
 - **Impact:** `publish/publish_email.py` (`story_url` takes the story index and returns the source URL for a story it does not hold). A source link carries no tracking parameters and no reader id.
 - **Rollback:** Revert the commit; every card links to `/story/<sid>` again.
+## 2026-12-07 (A recap bundle leaves out an article a recap already carried under another URL)
+
+- **Decision:** The daily and weekly bundle builders leave an article out when a published recap carried its URL, or its title and publish time (`deck_bundle.article_mark`).
+- **Context / Problem:** The exclusion was by URL only. "More agents, fewer blind spots: Inside GitHub Copilot code review" was a card in the 2026-11-30 daily under `github.blog` and again in the 2026-12-02 daily under `blog.github.com`, with the same title and the same publish time. The second copy came in as a late arrival.
+- **Options considered:** Exclude by the feed's story key (rejected: a story key also groups other outlets' articles about the same event, and a follow-up article is a new card; recap cards do not store the key either). Rewrite known alias hostnames in the collector (rejected: it fixes one site).
+- **Impact:** `pipeline/deck_bundle.py` (`article_mark`, `collect_window_articles(exclude_marks=...)`), both recap bundle builders (`recap_articles`, `recap_article_marks`). An article that reuses a title with a different publish time is still a new article.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-07 (A recap bundle counts a story as late by the runs the previous bundle read, not by when it was built)
 
 - **Decision:** Each daily and weekly input bundle records `runs_through`, the `run_at` of the newest feed run it read. The next bundle takes a story as a late arrival when no run up to that time carried it. A bundle written before the field existed is still cut at its `generated_at`.

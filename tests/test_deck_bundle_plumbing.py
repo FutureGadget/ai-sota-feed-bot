@@ -125,12 +125,12 @@ class BundleCase:
             bundle["runs_through"] = runs_through
         (self.recaps / "input" / f"{self.s['prev_id']}.json").write_text(json.dumps(bundle))
 
-    def write_prior_recap(self, urls):
+    def write_prior_recap(self, urls, cards=()):
         if self.kind == "daily":
             name, ident = f"{self.s['prev_id']}.json", {"date": self.s["prev_id"]}
         else:
             name, ident = f"{self.s['prev_id']}.json", {"week": self.s["prev_id"]}
-        recap = {**ident, "categories": [{"articles": [{"url": u} for u in urls]}]}
+        recap = {**ident, "categories": [{"articles": [{"url": u} for u in urls] + list(cards)}]}
         (self.recaps / name).write_text(json.dumps(recap))
 
     def run_builder(self, *extra_argv, pool=False):
@@ -288,6 +288,25 @@ class LateArrivalMixin:
         self.add_run(self.s["run_late_in_window"], [])
         bundle = self.run_builder()
         self.assertEqual(bundle["runs_through"], self.s["run_late_in_window"])
+
+    def test_an_article_a_recap_carried_under_another_url_stays_out(self):
+        # One post, collected again under a second hostname after the recap
+        # that carried it: same title, same publish time, new URL.
+        s = self.s
+        self.write_previous_bundle()
+        again = item("github_blog", "moved-host", s["pub_late"], role="first_party", title="More agents, fewer blind spots")
+        other = item("github_blog", "same-title-later", s["pub_in_window"], role="first_party", title="More agents, fewer blind spots")
+        self.add_run(s["run_after_prev"], [again])
+        self.add_run(s["run_in_window"], [other])
+        self.write_prior_recap([], cards=[{
+            "url": "https://old-host.example.com/moved-host", "title": "More agents,  fewer blind spots",
+            "published": datetime.fromisoformat(s["pub_late"].replace("Z", "+00:00")).strftime("%a, %d %b %Y %H:%M:%S +0000"),
+        }])
+
+        urls = self.urls(self.run_builder())
+
+        self.assertNotIn("https://example.com/moved-host", urls)
+        self.assertIn("https://example.com/same-title-later", urls, "a later article that reuses a title is a new article")
 
     def test_without_a_previous_bundle_the_window_is_unchanged(self):
         self.scenario()
