@@ -474,8 +474,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   shows fewer than twelve; every list row puts the source in a right
   column aligned with the rail. `reader-order.html` is the unlinked
   `/reader-order` page that explains the Brief's order. `nav-updates.js` (shared,
-  deferred) renders published-item discovery in the Desk and section roots;
-  `editorial-state.js` tracks opened versions.
+  deferred) renders published-item discovery in the Desk and section roots,
+  and exposes `window.llmDigestUpdates.status(id)` plus an `editorial:state`
+  event for other scripts; `editorial-state.js` tracks opened versions. A
+  localized page marks its English item opened only through the
+  `data-editorial-opened` attribute the i18n renderer writes while the
+  translation is current.
   `updates.html` is the complete Latest/Unread collection.
   **UI framework:** Tailwind CSS v4 + Basecoat, built from `ui/site.css` into
   the committed `web/ui.css` by `npm run build:css`
@@ -497,7 +501,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   fails otherwise.
   (`docs/product-specs/email-digest.md`). The API derives this
   catalog through `lib/editorial-catalog.js` from every producer's existing
-  published outputs; no extra skill step or staging path is required.
+  published outputs (daily, weekly, Playbook and Skill Lab, storylines, Agent
+  Know-How, Foundations, Community); no extra skill step or staging path is
+  required.
   Contract: `docs/product-specs/nav-update-indicators.md`.
   **Generated, do not hand-edit:** `web/daily/`, `web/weekly/`, `web/story/`,
   `web/storyline/`, `web/topic/`, `web/foundations/`, `web/skills/`,
@@ -791,7 +797,8 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `config/wiki_schema.md`
 - `data/daily/`, `data/weekly/` — recap JSONs + `input/` bundles + indices
 - `data/community/{daily,weekly}/<id>.json` — agent-written Community posts
-  (one per recap, `en` + `ko` threads with comments); static pages only, not
+  (one per recap, `en` + `ko` threads with comments); static pages and the
+  editorial catalog (precomputed into `served/updates.json` at deploy), not
   in R2. Spec: `docs/product-specs/community.md`
 - `data/foundations/` — Agent Builder Foundations: `concepts/*.md` source pages
   (agent-curated source of truth: word-capped explanation sections plus up to

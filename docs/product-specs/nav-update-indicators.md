@@ -15,8 +15,8 @@ reader what changed. This catalog covers future publications automatically.
 - `/updates` lists the complete published catalog with Latest / Unread and
   section filters. There is no arbitrary API result cap that could silently
   omit an unread item. An empty Unread list says the reader is caught up.
-- Daily, Weekly, Storylines, Playbook, Agent Know-How and Foundations section
-  roots have a collapsed Latest area with Latest / Unread controls and a
+- Daily, Weekly, Storylines, Playbook, Agent Know-How, Foundations and
+  Community section roots have a collapsed Latest area with Latest / Unread controls and a
   section-filtered link to `/updates`. Detail pages retain their reading layout.
 - Navigation badges count fresh new/updated **items**, including published
   Skill Lab records under Playbook. The Desk count sums these item counts.
@@ -32,7 +32,7 @@ Editorial recommendation/relevance remains a separate signal from recency.
 `lib/editorial-catalog.js::buildEditorialCatalog(dataDir)` builds the catalog
 at read time from the same deployment's published content. `/api/updates`
 returns it alongside the existing six section signals, preserving compatibility
-with older clients. No additional function, background job, generated manifest,
+with older clients. Community has no such legacy signal: no client reads one. No additional function, background job, generated manifest,
 agent-authored promo copy, or shared mutable publication ledger is introduced.
 
 | Surface | Publisher / canonical output | Catalog unit and identity | Update evidence |
@@ -44,6 +44,7 @@ agent-authored promo copy, or shared mutable publication ledger is introduced.
 | Storylines | External scout/editor routine → `data/storylines/index.json` + served thread JSON | `storylines:<slug>`; `/storyline/<slug>` | Timeline and **overlaid** editorial narrative, including narrative-only edits |
 | Agent Know-How | `wiki-curator` + `build_wiki.py` → `data/wiki/index.json` | `map:<slug>`; `/topic/<slug>` | Compiled page prose, evidence and relationships |
 | Foundations | `foundations-curator` + `build_foundations.py` → `data/foundations/index.json` | `foundations:<slug>`; `/foundations/<slug>` | Compiled concept prose, evidence and relationships |
+| Community | `community-thread` → `data/community/{daily,weekly}/<edition>.json` | `community:<kind>:<edition>`; `/community/<kind>/<edition>` | The English thread (title, body, comments). Listed only when `pipeline/community.py` publishes the post: it validates and its recap exists. `lib/editorial-catalog.js` repeats that rule and `tests/test_community_catalog_parity.py` pins the two. Another language's thread never changes the version |
 | Model Radar | `models-refresh.yml` → model snapshots | Retains existing Radar discovery; no editorial unread badge | Mechanical price/score refreshes are not editorial publications |
 | Voices | Existing practitioner directory | Retains existing Desk destination; no editorial unread badge | No versioned editorial publication contract today |
 | Live feed / email | Existing ranked feed and recap-based delivery | Retain their own arrival and send cursors | Neither advances editorial opened state |
@@ -91,7 +92,8 @@ Historical items are not stamped with deployment time during rollout.
 
 Fresh feed promotion and navigation badges preserve cadence gates: Daily today
 or yesterday, Weekly within eight UTC days of period end, Playbook within ten
-UTC days, and Lab within fourteen UTC days. Future-dated periods are excluded.
+UTC days, Lab within fourteen UTC days, and a Community thread within two UTC
+days of its recap date (eight of its recap week's end for a weekly thread). Future-dated periods are excluded.
 Evergreen pages and storylines use content/read history without a fixed expiry.
 The full catalog and Unread filter retain older items even after promotion ages
 out. Ties sort by stable ID.
@@ -113,10 +115,39 @@ failures never acknowledge an entire section. Storage events synchronize tabs;
 blocked/corrupt storage still allows content discovery. Existing knowledge
 universe `ai_feed_topic_reads_v1` logging remains compatible.
 
-Localized pages do not acknowledge an English content version, because their
-translation can lag the source. The catalog's direct links point to canonical
-English content; translation generation and the localized feed's own update
-signals remain unchanged.
+A localized page never acknowledges an item by its path, because its
+translation can lag the English source. It acknowledges exactly one item: the
+href in `data-editorial-opened` on its `<html>` element. The static i18n
+renderer (`pipeline/render_static_pages.py`) writes that attribute only on a page
+it renders from a current artifact (`collect_i18n_pages` keeps an artifact only
+while `i18n_hash_matches` its English source), including the bare
+`/<locale>/daily` and `/<locale>/weekly` copies of the newest one. On every run it
+removes the attribute from each localized catalog page it did not render, so a
+translation that went stale stops marking. A localized Community thread is
+written with its post, never translated after it, so it always carries the
+attribute. The localized Playbook shell does not check its edition against
+English and never marks anything. English pages mark by their path, as before.
+
+The Desk shows an item's title and summary in the page's language from
+`data/i18n/<locale>/updates/titles.json` (`pipeline/build_localized_updates.py`).
+A Community item takes that text from its own thread in the language
+(`threads[locale]`) and never goes to the paid translator; without that thread
+it stays English.
+
+### Read API
+
+`web/nav-updates.js` exposes `window.llmDigestUpdates` to other scripts on the
+page:
+
+- `status(id)` returns `'seen'`, `'new'`, `'updated'` or `'unread'` for a catalog
+  id, or `null` while the catalog has not loaded and for an id it does not hold.
+- `unread(section)` and `fresh(section)` answer for a whole section, with the
+  freshness gates above.
+- `promise` resolves with the catalog response (or null on failure).
+
+An `editorial:state` event on `document` fires whenever an answer may have
+changed: the catalog loaded, the page marked an item opened, or another tab
+wrote the reader state.
 
 ## Accessibility, failure and analytics
 
