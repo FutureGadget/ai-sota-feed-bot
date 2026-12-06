@@ -436,7 +436,7 @@ def translate_candidates(
     """Translate one language's candidates and write artifact files.
 
     With ``checkpoint_run`` (a run ``persist_static_i18n.py prepare`` started),
-    the run's checkpoint is pushed after every page that reached the API.
+    the run's checkpoint is pushed after every page, written or failed.
     """
     report = RunReport()
     if surfaces is None:

@@ -562,11 +562,14 @@ accumulated ranked pool (calendar ranges):
   `docs/how-to/translation-budget-and-quota.md`.
 - `data/i18n/static_runs.json` — pipeline-only receipts for paid static
   translation runs (`scripts/persist_static_i18n.py`). Shape: `{static_runs:
-  {"actions-<run-id>-<attempt>": {sha256, locales, at, usage, lost_outputs,
-  lost_payloads}}}` (receipts before 2026-12-05 hold one `locale` instead of the
-  `locales` list). A receipt makes replaying a checkpoint a no-op, and
-  `lost_outputs`/`lost_payloads` stop `scripts/translate.py` from buying a
-  lost output again. `usage` is `{spend: {period, usd}}` for new receipts;
+  {"actions-<run-id>-<attempt>": {sha256, locales, at, usage}}}` (receipts
+  before 2026-12-05 hold one `locale` instead of the `locales` list; receipts
+  before 2026-12-06 also hold `lost_outputs` and `lost_payloads`). A receipt
+  makes publishing a checkpoint again a no-op. A run that saved nothing has no
+  receipt. `lost_outputs`/`lost_payloads`, added by hand in a reconciliation,
+  stop `scripts/translate.py` from buying a lost output again. An unpublished
+  run is not in `data/`: it is a commit on the branch
+  `i18n-checkpoint/<run-id>` of origin, deleted once published. `usage` is `{spend: {period, usd}}` for new receipts;
   receipts from the Google era carry character counts. Not served or bundled.
 
 ## Agent-engineering wiki (`data/wiki/`)
