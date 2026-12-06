@@ -53,7 +53,8 @@ links.
 ### Chrome text in every language
 
 - The shared scripts (`site-chrome.js`, `nav-updates.js`,
-  `subscribe-inline.js`, `watchlist.js` and their lazy imports) read text
+  `subscribe-inline.js`, `watchlist.js` and their lazy imports) and the home
+  pages' `home-sections.js` read text
   through `tr()`, which uses the page's `window.UI` and global `t()`.
 - Template pages (home, subscribe, offline, Playbook) embed both.
 - Pages from `pipeline/render_static_pages.py` in a language other than
@@ -246,6 +247,21 @@ home page links it after its inline `<style>` so it wins ties with the ledger
 rules. It reflows ordinary cards via `#list:has(> article.fp-lead)` without
 wrapping them; keep `#list > article` as the card contract. Contract:
 `docs/product-specs/feed-front-page.md`.
+
+## Home sections
+
+`web/home-sections.js` (an ES module the home pages load) and
+`web/home-sections.css` draw the "Beyond today" zone after the Brief and the
+rail's "Also new" index. The page fetches `/home-sections.json` (or
+`/home-sections-<code>.json`) beside the feed and hands it over in
+`window.homeSectionsHost`, with its last visit, relative-time, link and
+analytics helpers and the default-view predicate (`onHomeDefaultView()`). The
+module keeps its rules pure (`sectionState`, `sectionNews`, one renderer per
+section id in `SECTIONS`) for `tests/test_home_sections_ui.mjs`, and touches
+the DOM and storage only in `mount()`. It replaces the crawler copy in
+`#homeSections` and adds `hs-live`; until then the head rule
+`html[data-scripted] .home-sections:not(.hs-live)` hides the copy. Contract:
+`docs/product-specs/home-sections.md`.
 
 ## Editorial discovery
 

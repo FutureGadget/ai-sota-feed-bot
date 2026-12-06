@@ -6,10 +6,13 @@ reader what changed. This catalog covers future publications automatically.
 
 ## Reader surfaces
 
-- The home page draws no editorial updates of its own between the tab bar and
-  the stories. The Desk dialog is where a feed reader finds them. In-feed
-  Editor's Desk inserts are a separate feature (live-feed spec, "Editor's Desk
-  inserts").
+- The home page draws nothing between the tab bar and the stories. After the
+  Brief, the home sections ([home-sections.md](home-sections.md)) show what
+  each section published and read this state through
+  `window.llmDigestUpdates.status(id)` and the `editorial:state` event: an item
+  is marked "New" or "Updated", a section whose items the reader opened all
+  shrinks to one line, and the rail's "Also new" index lists the sections with
+  news. The Desk dialog is where a reader on another page finds them.
 - The Desk has three latest items above its existing navigation and a
   **View all updates** link. Its canonical section order is unchanged.
 - `/updates` lists the complete published catalog with Latest / Unread and

@@ -32,10 +32,10 @@ The order is fixed. It does not change between visits or between readers.
 |---|---|---|---|---|
 | 1 | `storylines` | Storylines | the 3 most recently updated storylines | timeline rows: a dot per day, day and story counts, the newest development |
 | 2 | `radar` | Model Radar and Skill Radar | the 3 newest model releases, one row per base model; the top 3 of the Skills Rising lane | two compact tables with their source attribution |
-| 3 | `weekly` | This week | the newest weekly recap | one wide card: title, 3 highlights, the share image or the video still |
+| 3 | `weekly` | This week | the newest weekly recap | one wide band: the video still (else the share image, else none), the week's date range, its story count and 3 numbered highlights |
 | 4 | `playbook` | Playbook | the newest edition | its first 3 cards: problem, apply, result, effort |
 | 5 | `map` | Agent Know-How | the 3 most recently updated topics | a change log: topic, what was added, date |
-| 6 | `foundations` | Foundations | the 3 most recently updated concepts | the question in large type and a one-line answer |
+| 6 | `foundations` | Foundations | the 3 most recently updated concepts | the question in large type and its summary, held to three lines |
 | 7 | `community` | Community | the newest thread | title, score, the top comment, the comment count |
 
 The daily recap has no section: it retells the stories the reader just read,
@@ -46,8 +46,14 @@ come from. Their data terms require it.
 
 ## Section header
 
-Each header names the section, states its rhythm and its last change
-("Fridays · updated 2 days ago"), and links to the section's full page.
+Each header names the section, states its rhythm (from `period_days`:
+"Every 6 hours", "Daily", "Weekly") and its last change ("updated 2d ago"),
+links to the section's full page and has a Collapse button. On a desktop the
+header is a narrow column beside the content; on a phone it is a row above it.
+A collapsed section is one line: its name, why it is collapsed ("you're up to
+date", "no update since Dec 4", "closed"), the "New" mark when something in it
+is new, and an Open button. Opening a read or stale section shows it for this
+page view only; opening a closed one clears the reader's choice.
 
 ## Open, read, stale and closed
 
@@ -79,16 +85,34 @@ Periods and the stale switch per section are in `config/home_sections.yaml`.
 ## The "Also new" index in the rail
 
 One line per section that has something new for this reader, each a link that
-jumps to that section. A section counts as new when it is open and shows at
-least one item with status `new` or `updated`, or, for the radar band, at
-least one new row. A reader with nothing new sees no index. The index carries
-no content of its own.
+jumps to that section and moves focus to its heading. A section counts as new
+when it is open and shows at least one item with status `new` or `updated`, or,
+for the radar band, at least one new row: a model released, or a skill first
+seen, on a day after the reader's last visit (the home page's own last-visit
+time). A reader with nothing new sees no index. The index carries no content of
+its own; each line names the section and a count ("2 moved", "3 new models",
+"new recap", "new edition", "2 updated", "new thread").
+
+On a desktop the rail runs as tall as the top five and keeps the index, the
+recap link and the email card in view while the reader reads down them
+(`feed-front-page.md`).
 
 ## Length
 
 Every open section fits within one phone screen (390 x 844). On a phone the
 Playbook cards and the two radar tables become a row the reader swipes
-sideways.
+sideways. Measured on 2026-12-06 with the committed data, the tallest open
+section at 390px is 707px (This week in Russian).
+
+## In the browser
+
+`web/home-sections.js` draws the zone; `docs/FRONTEND.md`, "Home sections",
+describes its parts. A by-hand collapse is kept in `localStorage` under
+`ai_feed_home_sections_v1` (`{ closed: { <id>: true } }`) and moves with the
+reader's data between browsers; the once-a-day view log
+(`ai_feed_home_section_views_v1`) stays in its browser. A payload that fails to
+load leaves the page as it was, and the crawler copy stays hidden from a
+scripted reader.
 
 ## Languages
 
@@ -117,8 +141,8 @@ and readers without JavaScript. The browser replaces it.
 
 | Event | Fired when | Properties |
 |---|---|---|
-| `home_section_view` | an open section is at least half on screen for one second; once per reader per UTC day | `section` |
-| `home_section_click` | a link inside a section is followed | `section`, `id`, `position` |
+| `home_section_view` | an open section is at least half on screen (or covers half the screen, when it is taller than the screen) for one unbroken second; once per section per UTC day in a browser | `section` |
+| `home_section_click` | a link inside a section is followed | `section`, `id` (the item's catalog id, `header` for the section's page link, the row's name for a radar row), `position` (1-based, 0 for a header link) |
 | `home_section_collapse` | the reader collapses or opens a section by hand | `section`, `collapsed` |
 | `home_index_click` | a line of the "Also new" index is followed | `section` |
 

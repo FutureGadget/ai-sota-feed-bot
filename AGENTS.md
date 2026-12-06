@@ -488,9 +488,14 @@ See `docs/status/home-section-metrics.md`.
   More select), then the list, with only the watchlist module (readers who
   watch something) between them. On the default Brief the list opens with
   "Today in 30 seconds" (the first five stories, each with its why line,
-  beside a rail of developing storylines, the daily recap link and the email
-  signup), then "The rest of the brief" to its last story, then the rest of
-  the window under a collapsed fold. The 24-hour Brief ends at its first
+  beside a rail that holds the home sections' "Also new" index, the daily
+  recap link and the email signup), then "The rest of the brief" to its last
+  story, then the rest of the window under a collapsed fold. After the finish
+  line, `home-sections.js` + `home-sections.css` (ES module, loaded by the home
+  pages only) draw the "Beyond today" zone from `web/home-sections[-<code>].json`
+  (`pipeline/home_sections.py`) and the reader state: one band per editorial
+  section, collapsed to a line once read, stale or closed by hand
+  (`docs/product-specs/home-sections.md`). The 24-hour Brief ends at its first
   `ranked` card (a labelled story with no seat), twelve at most, so a thin day
   shows fewer than twelve; every list row puts the source in a right
   column aligned with the rail. `reader-order.html` is the unlinked
