@@ -69,7 +69,7 @@ A ranked card that outscored the last seated card carries `reader_held`, which s
 - `account`: an earlier post from the same X account took the seat.
 - `changed_limit`: a `changed` story past the three changed seats. That limit is hard.
 - `new_limit`: a core `new` story past the four new seats, not clearly better than the last story in. That limit is soft.
-- `paper_limit`: a paper past the three seats papers can hold (`paper_seats`). The owner set this limit for the top of the Brief on 2026-11-10 after papers crowded it, and it carries over: on the evening of 2026-12-05 the twelve would otherwise have held six arXiv papers. A held paper follows the seated cards by score, so when nothing else is eligible it still shows.
+- `paper_limit`: a paper labelled `new` past the three seats such papers can hold (`paper_seats`). The owner set a limit on papers at the top of the Brief on 2026-11-10 after new-method papers crowded it, and it carries over for that case: on the evening of 2026-12-05 the twelve would otherwise have held six arXiv papers. A paper labelled `proven` or `changed` is not counted and competes on score: with every paper counted, a measurement study scoring 0.41 was held on 2026-12-06 while launch posts at 0.23 to 0.27 took seats, and the owner chose to count only new papers. A held paper follows the seated cards by score, so when nothing else is eligible it still shows.
 - `judge`: its judge score is under the floor.
 
 With all twelve seats full, any of the four can apply.
