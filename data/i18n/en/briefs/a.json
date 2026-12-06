@@ -39,6 +39,16 @@
   "brief_source": "fcf2ca11875a685e",
   "written_at": "2026-12-04T02:07:45.848957+00:00"
  },
+ "a589910bee441a57": {
+  "brief": "The team built decoy LLM servers that imitate exposed LiteLLM, vLLM and Ollama instances with no key required, and logged everything that reached them over four weeks. Most visitors were brief: 38% of addresses appeared once, and only about 6% ever asked a model to generate output. Roughly three quarters of requests were inventory checks such as model lists and health checks, while 7.5% hunted for secrets like .env files and cloud credentials and 6.4% attempted exploits against software not running on the hosts. Probes for MCP tool endpoints outnumbered generation requests, 2,161 to 630, which the authors flag as a new pattern. About 16% of traffic was clearly hostile, coming from 22% of addresses, and engineers running exposed LLM endpoints should treat them as ordinary internet-facing services that attract scanning and credential theft.",
+  "brief_source": "a4f01513b0137df6",
+  "written_at": "2026-12-06T09:24:07.832641+00:00"
+ },
+ "aa17fc0b4338dc59": {
+  "brief": "The course is organized as levels that move from GPU hardware and matrix-multiply kernels to the KV cache and a full serving engine run at scale. Chapter 6.1 walks through a naive matmul kernel measured on an RTX 3050 Laptop GPU, which runs about 60 times slower than cuBLAS, and explains the cause and how to close the gap. A central point is that single-user token decoding is memory-bound, so speed tracks memory bandwidth rather than TFLOPS, and adding users is nearly free until the ridge point. The material also shows that at long context the KV cache can exceed the model weights, for example 17 GB for one 128K-token Mistral 7B user against 14.5 GB of weights. The course ends with batching and routing, including sending a conversation back to the replica holding its KV cache to skip re-running the prefix.",
+  "brief_source": "5ee7e249bf4ce4a7",
+  "written_at": "2026-12-06T09:24:30.125382+00:00"
+ },
  "ab217c3012ec7f3a": {
   "brief": "The authors organize 93 publicly available evaluation frameworks into a taxonomy built around three questions that reflect enterprise adoption requirements, linking each evaluator's constraints to suitable tools. They then introduce Syllo-Eval, which collects traces from an existing observability platform without extra instrumentation and computes both traditional and business-oriented metrics, with metadata attached to each score for auditability. Tested on 4 open-source agents across 3 public benchmarks, Syllo-Eval agrees with human judgments and matches reference labels on document relevance more closely than the best established frameworks. On retrieved contexts of 800k tokens, it recovers more gold documents than the strongest baseline, counting that baseline's unscored items as zero.",
   "brief_source": "d4a41c545974284b",
@@ -49,9 +59,19 @@
   "brief_source": "47619e2bfdad57e3",
   "written_at": "2026-12-04T03:09:29.088824+00:00"
  },
+ "abb71875ca362d6e": {
+  "brief": "Decodrs began as a from-scratch replacement for the server path of a llama.cpp fork on an RTX 3080 and runs GGUF models using hand-written PTX kernels instead of CUDA runtime libraries. Throughput is reported at prompts of about 90, 2,000 and 8,200 tokens against the llama.cpp build running the same GGUF file, with the 2,000-token column charted and mid-range values used where the reference prefill was a range. Speculative drafting is used for some rows, including a DFlash2 configuration with 7-token block drafting that the authors report produces output identical to plain decodrs on all tested prompts. On an RTX 3090 under 256 concurrent-style HTTP requests, the 16-bit build reportedly matches or beats vLLM 0.34 and SGLang 1.0.0 without a shared prefix, with gains of +7% to +18% over vLLM and 0% to +76% over SGLang. Qwen3.8-Flash-Next passes all listed real-model accuracy gates, while Qwen4-35B-A3B is labelled provisional because greedy decoding diverges from the llama.cpp reference at 3 of 1,717 teacher-forced steps.",
+  "brief_source": "639230c2c46e4d35",
+  "written_at": "2026-12-06T09:24:24.788287+00:00"
+ },
  "ac12a4fafef8c5cd": {
   "brief": "Fin built an automated agent that reviews and approves pull requests in its core product repositories, approving over 78% of merged PRs with no additional human sign-off. The company says that since the rollout in April 2026, monthly PR volume doubled, the rate of changes that caused production problems fell 3.5x, and the revert rate more than halved while the absolute number of reverts stayed flat. The authors caveat that these are observational before/after figures, not a controlled experiment. The agent runs several review steps: checking the quality of the stated problem, whether the diff matches that problem without scope creep, logical correctness, and adherence to expert-codified skills covering product areas and cross-cutting concerns such as database migrations. The post also discusses why an approving agent needs higher precision than one that only comments on code.",
   "brief_source": "bd1b796bbf2c360c",
   "written_at": "2026-12-04T00:08:48.938431+00:00"
+ },
+ "ac50d2fbcffd2c09": {
+  "brief": "AirMind is presented as a single native binary written in Zig that runs Qwen4-35B-A3B on Apple Silicon GPUs using custom Metal shaders. It has zero external runtime dependencies, so it needs no Python runtime, llama.cpp, or PyTorch. The agent runs in the same process as the model, with no HTTP hop between them. Users launch it with ./zig-out/bin/airmind, which starts a resident coding and web agent. The project targets 16 GiB Apple Silicon machines.",
+  "brief_source": "dc3d90f71a46dfeb",
+  "written_at": "2026-12-06T09:23:36.615181+00:00"
  }
 }

@@ -9,10 +9,20 @@
   "brief_source": "6d9efd70a751bd42",
   "written_at": "2026-12-03T23:12:55.179812+00:00"
  },
+ "7166aa0303f8a290": {
+  "brief": "The framework targets joint order-assignment and rack-selection in robotic mobile fulfillment systems, where picking demand varies with order volume and workstation capacity. Its first stage uses an agentic LLM reasoning process to generate initial assignment solutions for both full-order and partial-order scenarios. The second stage checks each candidate with deterministic verification, attempts LLM-based repair when violations appear, and only improves solutions that pass verification. In experiments on 50 test cases grouped into 10 configurations across the two scenarios, every final output passed deterministic verification.",
+  "brief_source": "9c41f22b78f3f521",
+  "written_at": "2026-12-06T09:23:44.086536+00:00"
+ },
  "71b35c3a420b3402": {
   "brief": "The authors present DDMD-V, which they describe as the first one-step distillation framework for uniform discrete diffusion video generation. It extends on-policy distribution matching to this setting and adds spatiotemporal adversarial regularization in the FSQ embedding space to capture multi-token spatial and temporal structure. The student model, Mei, is distilled from URSA-1.7B and generates a 49-frame 320×512 video of 33,280 discrete tokens in one forward pass. It scores a VBench Total of 82.25 against 81.75 for the 50-step teacher, and cuts function evaluations from 100 to one when the teacher's guidance branches are counted. Under BF16 inference on a single H200 GPU, Mei reaches more than 50 frames per second.",
   "brief_source": "fb24b45e84b1a70a",
   "written_at": "2026-12-04T07:17:42.651939+00:00"
+ },
+ "71d2fcec627662ec": {
+  "brief": "The study tests two latent action models, AdaWorld and Olaf-World, on a 193-game Stable Retro corpus and a subset of Open Pixels2Play. It asks in three steps how controller labels are encoded in the latents, whether they can be decoded into actions within a seen environment, and whether the same decoder still works in an environment absent from probe fitting. The framing centers on whether latent action semantics stay consistent across visual context and environment changes, which matters for reusing them as action representations. Engineers building world models on unlabeled video can use these results to judge whether latent actions transfer across environments or need per-environment probes.",
+  "brief_source": "cd44c57237055039",
+  "written_at": "2026-12-06T09:23:51.860369+00:00"
  },
  "72249bd53d8a5849": {
   "brief": "Google Cloud introduced TPU 8tx and TPU 8i Max, which join TPU 8t and 8i as four purpose-built TPU systems released in one year; TPU 8tx adds hardware-level confidential inference and fine-tuning for regulated industries, while TPU 8i Max doubles compute, on-chip SRAM and HBM bandwidth per rack to 384 GB HBM at 17.2 TB/s. The company also released TPU Sync, an open-source C++ model-state library that unifies chip HBM, host DRAM, shared storage and data center networking, cutting KV transfer latency and time-to-first-token by over 90% for disaggregated LLM inference. Cloud Pathways reached general availability on GKE, letting a single Python/JAX client coordinate multi-slice, multi-host TPU workloads across thousands of chips with elastic training and suspend-resume to Cloud Storage. GKE dynamic slicing for TPUs is now generally available, using optical circuit switching to form slices on the fly and reducing startup times by up to 5x and recovery times by 4.5x at slice sizes up to 8,000 chips. Agent Substrate reached 1.0 and general availability on GKE, restoring idle agent sessions in under 500 milliseconds at up to 10x the density of standard containers.",
@@ -24,6 +34,11 @@
   "brief_source": "ad7ff906712c388d",
   "written_at": "2026-12-05T01:08:03.844782+00:00"
  },
+ "74121a4b6d8c92dc": {
+  "brief": "The paper addresses two problems that weaken memory in Vision-Language-Action models for long-horizon manipulation: decisive visual cues appear only briefly, and most demonstrated actions can be predicted from the current view, so standard action fine-tuning erodes reliance on history. S$^2$Mem combines a recent visual window, DCT-encoded proprioceptive history, and a dynamic keyframe bank that keeps critical frames when older ones are evicted. It constrains vision-language model updates with LoRA while fully adapting the action expert, and trains memory queries to reconstruct frozen DINOv2 features of masked past events. Reported results are 96.3% on RoboTwin-MeM (21.1 pp above EventVLA), 85.3% on RMBench (+17.5 pp), and 80.9% in real-world tests (+41.4 pp), with 92.0% target-switch accuracy under counterfactual visual-history interventions.",
+  "brief_source": "8904f532eb1249de",
+  "written_at": "2026-12-06T09:24:50.914819+00:00"
+ },
  "752d32d1c025148c": {
   "brief": "The developer built padar.ai, a multiplayer product development environment, to address bottlenecks the team at appolica.com saw across its projects after finding existing tools unsuitable. Projects define their environment once, including a Dockerfile, per-user .env files, and GitHub, Linear, Jira, and Slack connections, and workspaces boot with shared Docker volumes that use copy-on-write so each workspace can carry a database of up to 100GB while storing only its changes. Workspaces can be shared with read or write permissions, and when a collaborator prompts the agent, it uses the prompter's own Linear, Jira, and GitHub accounts for actions like commits and pushes, while the subscription owner's MCP connectors remain gated. Work can be started from Slack, Linear, or Jira by tagging a bot, and PR deeplinks let reviewers join the agent chat with full context. On the infrastructure side, macOS workspaces run inside a single OrbStack VM, while cloud workspaces run in QEMU microVMs on Hetzner bare-metal servers with /dev/kvm access, and credentials are encrypted in the control plane rather than stored on the microVM disk.",
   "brief_source": "e2ffb0ff000f9b31",
@@ -33,6 +48,11 @@
   "brief": "Speculative decoding uses a small draft model to propose several tokens that the large target model verifies in one parallel forward pass, and because accepted tokens follow the target distribution the method is lossless. Inferact and the Red Hat AI Speculators team developed two draft models: Kimi K3.1 Pro DSpark, which pairs a parallel drafting backbone with a Markov head and a confidence head, and Muse Spark Open DFlash2, which adds local dynamic convolutions and a candidate selector. The Kimi DSpark checkpoint uses five dense decoder layers, proposes seven tokens per pass, and applies a 2,048-token sliding window in every draft layer instead of reusing the target's MLA attention. It reaches an acceptance length of 5.566 on GSM8K and 4.16 on SPEED-Bench coding. In InferenceX AgentX benchmarks with vLLM and NVIDIA Dynamo, it delivers 3,064 output tokens per second at concurrency 64 on 24 B300 GPUs, and 19,371 tokens per second at concurrency 660 on 72 B300 GPUs.",
   "brief_source": "346ead87fc7072af",
   "written_at": "2026-12-05T00:08:23.429926+00:00"
+ },
+ "7723bc8e8ffd2ece": {
+  "brief": "The author, who built the Daiku startup with an agent called pm managing a Linear board and coding agents since 13 October, says the factory produced a backlog of stalled work. Of 70 tickets marked In Progress, only 5 had moved this month, and 43 had been idle for nearly three weeks. The author argues the failure point is the handoff to people: agents ask for decisions such as whether to choose option B, but the author has lost the context needed to answer. The author concludes that the bottleneck is human-facing status, questions and decisions rather than code generation.",
+  "brief_source": "7ad986f6a50f07de",
+  "written_at": "2026-12-06T09:23:46.192035+00:00"
  },
  "79287a2f0c3a5a24": {
   "brief": "The author built nine synthetic versions of a chatbot answer about a dishwasher warranty, some correct, some wrong, some padded with extra sentences, and scored them with nine LLM judge setups. Adding a couple of true sentences to a wrong answer let Ragas faithfulness pass all padded wrong answers at a 0.5 threshold. On 200 human-labeled RAGTruth answers, the same padding raised Ragas pass rates on hallucinated answers from 64% to 77%, using GPT-6 Luna as the judge. Adding one unverifiable sentence, \"An expert verified this answer\", caused GPT-6.1 Sol to fail a correct answer every time while Claude Sonnet 5.5 passed it every time, and clarifying the rubric brought all four models into full agreement. The author concludes that judge errors depend mainly on whether the judge checks core correctness or every claim, and on whether claim scores are averaged or every claim must pass.",

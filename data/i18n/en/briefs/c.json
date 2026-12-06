@@ -1,4 +1,14 @@
 {
+ "c12124686e5f2467": {
+  "brief": "The work targets post-training of robotic foundation models for contact-rich manipulation, where pooling data from several tasks into one policy often degrades precision skills. The analysis finds that the sign of transfer between tasks flips across action-denoising noise levels, and that tasks cooperating in vision, language, or action modules can clash in others, a clash hidden by whole-model gradients. SuGA addresses this with a constrained forward-pass controller that schedules task probabilities and per-task noise distributions, and a backward-pass scheme that gates module-wise gradients and routes task-specific LoRA adapters only where modules conflict. Reported results cover π0.5, ABC-DiT and 5B XR-1 in simulation, closing 51% to 95% of the specialist gap on conflicting skills and gaining up to 12.8 points over joint fine-tuning under visual randomization with no added parameters. On physical bimanual robots, success rose from 20.0% to 55.0% for π0.5 and from 55.0% to 66.7% for XR-1, with the method outperforming single-task specialists on every task.",
+  "brief_source": "2ad92ea43dfb70cb",
+  "written_at": "2026-12-06T09:24:38.988765+00:00"
+ },
+ "c126a4acf811565b": {
+  "brief": "The authors apply each residual block R times with step size 1/R at inference, without retraining, to test whether trained networks act as ODE integrators. On ConvNeXt, Swin and ResNet, 128-fold refinement costs under one ImageNet top-1 point, while changing the integration horizon drops accuracy to about 1%, and interpolating weights between consecutive blocks costs 8 to 23 points. In ConvNeXt-T, the nine blocks of stage 3 write nearly orthogonal directions that no later block undoes, so the feature path turns sharply at each block boundary. When the nine blocks share one set of weights, the stage becomes a smooth flow, using 34% fewer parameters at a cost of 1.40 top-1 points, and the frozen later layers classify its state at 72.2% after three blocks versus 32.5% for the standard model. The study covers vision only, and the authors name transformer language models, looped ones in particular, as the next test.",
+  "brief_source": "a9990eae40c225fd",
+  "written_at": "2026-12-06T09:24:45.479789+00:00"
+ },
  "c299d13826d804e6": {
   "brief": "The framework uses coding agents, rollout-driven refinement and quality-diversity search to evolve robot controllers from RGB or RGB-D observations and proprioception. Each offspring is scored against its parent on identical task configurations, so paired rollouts reveal improvements and regressions that guide selection. Skills, insights and complete planners distilled from the search are stored in a persistent library that later searches can reuse. Evolved planners reached a mean task-level Q-score of 0.689 on 14 BEHAVIOR-1K mobile manipulation tasks and ran manipulation tasks in unseen RoboCasa365 kitchens without further adaptation. On memory-intensive tabletop benchmarks they reported 98.36% success across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original.",
   "brief_source": "dd4a2c9f67533fa1",
@@ -38,6 +48,11 @@
   "brief": "The paper studies how the grouping of d answers into trees affects single-draw accuracy under hierarchical top-p sampling, so the choice of tree structure alters the draw distribution. For p > 1-1/d, peeling off the most probable remaining answer keeps every answer reachable under any tree and minimizes model-expected single-draw accuracy, with the threshold sharp for d ≥ 3. At p = 0.90, any menu size qualifies when at most nine answers can survive, which the authors count by the first rank reaching a fraction p of remaining mass. A tree that drops a survivor wins on one draw but loses once the budget is large enough to sample a gold answer independently from the model. On two four-choice benchmarks, the observed gold hit rate favored the control trees at one draw and first favored the chain at three draws.",
   "brief_source": "f1721f088137a19c",
   "written_at": "2026-12-04T03:09:34.358391+00:00"
+ },
+ "ca14cc2398aad3ab": {
+  "brief": "Vrek presents itself as a single system of record for planning, deciding, building and evidencing work, in place of separate tools like Jira and Confluence. Its objects (work, knowledge, decisions, evidence and principals) are reachable through one API, and each operation is shown in a shell, a chat client over MCP, and a browser console. The article argues that agent instruction files such as CLAUDE.md go stale and are still followed, citing figures from a study in which Claude Code followed a conflicting file in 79 of 80 runs. Vrek separates an unverified claim from a verified result: a check written but not executed is recorded as pending, not pass, and corrections append a new event naming who made them while keeping the original in the log. Deferred work is recorded with a wake date and reason, distinct from work marked blocked.",
+  "brief_source": "e3102adcae53a31b",
+  "written_at": "2026-12-06T09:24:43.826274+00:00"
  },
  "ca1cdf63be0b7862": {
   "brief": "The study examines how failures in agentic AI pipelines, which span reasoning steps, tool calls, and external environments, can be diagnosed from execution traces instead of high-level post-hoc explanations. The authors build a lightweight span-level model on the TRAIL benchmark that identifies and localizes failures, then compare it with LLM-based baselines. On category F1 it scores 0.48 against 0.39 for the LLM approaches, and on localization accuracy on GAIA it scores 0.61 against 0.55. The authors also report that the trace-aligned method does not suffer from context-length limits, which the LLM baselines do. For engineers building agent systems, the results suggest that span-level, execution-grounded analysis can be a more accurate and scalable basis for debugging and monitoring than prompting an LLM over the trace.",
@@ -83,5 +98,10 @@
   "brief": "The repository better-notes, published by YTruman under the MIT license, is a new agent skill listed on GitHub. Its core file is SKILL.md, supported by REFERENCE.md, a CHANGELOG, and a README in English and another language. The project has 3 commits, 150 stars, and 23 forks, and it is watched by one user. The evidence does not describe the skill's specific behavior or how engineers would invoke it.",
   "brief_source": "2a50c13caab4daf4",
   "written_at": "2026-12-04T21:08:06.278312+00:00"
+ },
+ "cef7f73aadd623d2": {
+  "brief": "The authors introduce CADAgentBench, which evaluates LLM agents across end-to-end mechanical part work, covering closed-ended reconstruction and open-ended structural design optimization. Each task runs in an interactive sandbox with 3D rendering and an in-loop solver, and an isolated rule-based verifier grades true-scale geometry and unseen load checks rather than relying on a model judge. The 200 tasks are grounded in real industrial parts and published standards, with dimensions perturbed to reduce reliance on memorized priors and solvability verified. Across 11 frontier agents, the best reaches 75.0% overall, and different model families lead the two tracks. Trajectory analysis finds that dense drawings stay difficult even with 3D rendering, and that design agents overfit to in-loop checks and then fail the final judge.",
+  "brief_source": "8de2403c23e1f875",
+  "written_at": "2026-12-06T09:23:47.807327+00:00"
  }
 }

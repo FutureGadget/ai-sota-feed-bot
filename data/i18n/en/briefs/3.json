@@ -9,6 +9,11 @@
   "brief_source": "0730258aaf0f8ad9",
   "written_at": "2026-12-04T11:08:57.131549+00:00"
  },
+ "31293bce27c60f2f": {
+  "brief": "The study examines whether monitoring an agent during execution, by giving it a diagnostic sentinel task that requires recomputing the sum of register values each turn, can catch state drift before failure. Across Evolving-Intent GSM8K and BFCL Multi-Turn with DeepSeek V4 Flash, GPT-OSS-120B, GPT-5.6 Luna, and GPT-5.6 Terra, the probe produced a negative observer effect in six of seven settings, with three decreases statistically significant. The largest drop, 25 percentage points, occurred with DeepSeek V4 Flash on Evolving Intent. The authors also find that carrying monitoring state under context compaction cut the benefit of an oracle-timed intervention from 5.9 to 2.8 percentage points, while deterministic external reconstruction left the benefit nearly unchanged. For engineers, this suggests monitoring, intervention, and recovery should be designed together rather than added independently.",
+  "brief_source": "0c56a4f1fe91b447",
+  "written_at": "2026-12-06T09:23:59.026110+00:00"
+ },
  "320af2b6c54498fa": {
   "brief": "Airlock sits between an AI agent and the network, checking every outbound API call against a threat rules engine before the call is allowed to fire. Blocked and quarantined actions are written to ledger.jsonl, an append-only log in which each entry is chained to the previous one by SHA-256 hash, so tampering is detectable. The project ships with 13 tests that cover safe actions, blocked methods, sensitive payloads, internal endpoints, rollback, and ledger integrity, all of which the source reports as passing. Engineers building agents that call external APIs can use it as a guardrail against misconfigured or runaway behavior, and the source states it has no third-party dependencies.",
   "brief_source": "edbc48685d652f6e",
@@ -18,6 +23,11 @@
   "brief": "The study finds that uncertainty quantification methods for detecting LLM hallucinations lose accuracy when applied to watermarked text. Under SynthID and GumbelSoft, the mean AUROC falls by 0.05 to 0.09 for token-probability scorers and by 0.10 to 0.15 for self-consistency scorers. The authors propose echoed-salt generation, which has the model begin each sampled response with a distinct random string that is discarded before scoring. Across four watermarking schemes, five open-weight LLMs and four short-form datasets, this restores self-consistency AUROC to within 0.01 of unwatermarked standard sampling. It also recovers most of the lost AUROC on two commercial LLMs, which matters for engineers relying on API-based confidence scoring.",
   "brief_source": "75630803c74b8ab1",
   "written_at": "2026-12-04T09:08:47.406357+00:00"
+ },
+ "33abbdfde42a28e1": {
+  "brief": "The authors probe a frozen video diffusion model and find it already transfers content from a reference view to a target view, but lacks precise camera control. They analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that routes conditioning signals to their target frames. A single model can then handle both sparse-view and continuous-trajectory novel view synthesis. The resulting model, ViewNeXt, is reported to achieve the best perceptual quality across a range of benchmarks and more accurate camera control than geometry-conditioned methods. The full training curriculum takes 650 GPU hours.",
+  "brief_source": "928597bf15936f3f",
+  "written_at": "2026-12-06T09:24:26.263264+00:00"
  },
  "34db84aa2f72e719": {
   "brief": "Agni is a coding agent for the terminal and macOS, built to show how a harness assembles model requests, provides tools, and handles tool calls. Its desktop app places the conversation beside a file tree and Git diff, and the desktop and CLI run the same harness code. Setup requires Node 22.15.0 or later, npm 11, ripgrep on the PATH, and an OpenAI-compatible Chat Completions URL and API key in .env.local, with billing handled by the provider. The maintainer reported that an early harness using GLM-5.2 resolved 351 of 500 SWE-bench Verified tasks (70.2%) in Harbor 0.24.0 at about $165 in API spend, roughly $0.33 per task. A mock-model integration test lets engineers trace a single turn without a provider account.",
@@ -34,6 +44,11 @@
   "brief_source": "eb7eebc4d584e2cb",
   "written_at": "2026-12-04T03:09:36.266265+00:00"
  },
+ "37d28d8639858077": {
+  "brief": "The post walks through regression testing an LLM classifier with Promptfoo, using fixed inputs and a local JavaScript provider that returns known responses. It separates two failure types: a schema failure, where a numeric priority broke the response contract while routing still passed, and a configuration failure, where a rejected derived metric formula stopped the eval entirely. The author tested on Ubuntu 22.04.5 LTS, Promptfoo 0.127.0, Node.js v22.23.5, and npm 10.9.9. Promptfoo 0.126.0 restricted function calls in derived metric strings while still allowing arithmetic and ternaries, so engineers with older formulas may see the eval halt before the first test. The post recommends asserting the response contract separately from the business rule and using exit codes to tell the two failure types apart.",
+  "brief_source": "88f37d5be09afba1",
+  "written_at": "2026-12-06T09:23:57.375243+00:00"
+ },
  "38a1e074a92d1d0e": {
   "brief": "The study tests how LLM agents should choose between acting immediately, verifying first, seeking clarification, or abstaining, including whether previously verified evidence is still valid. Five approaches were compared on Qwen2.5 (3B, 7B, 14B, 32B-AWQ) and Mistral-Nemo 12B. A checklist-and-rule method increased unsafe actions for the 3B and 7B models compared with direct prompting, but reduced them for Nemo, and results for 14B and 32B were statistically inconclusive on the compound benchmark. The 32B model reached 95.1% paired accuracy with about 1.22 invocations per episode and no unsafe actions in 144 non-ACT episodes, and removing the evidence-freshness component cut its paired accuracy by 18.1 points. Its accuracy on single-factor stale-evidence scenarios was only 58.3%, and the gold labels were set by the author without independent validation.",
   "brief_source": "6100972231c951e3",
@@ -43,6 +58,11 @@
   "brief": "CircleCI is extending Smarter Testing to address testing, which can account for up to half of a CI/CD pipeline's execution time, becoming a bottleneck as AI coding agents speed up code generation. Its Intelligent Test Selection uses test impact analysis to run only the tests likely affected by a given change instead of the full suite on every commit. Developers and AI agents can also run those affected tests locally before pushing, catching problems earlier without extra CI execution costs. Dynamic Parallelism automatically adjusts the number of machines allocated to each test run, replacing predefined machine counts that can leave resources idle or lack capacity. Together with Dynamic Test Splitting and Auto Rerun Failed Tests, the features aim to reduce infrastructure consumption and wasted effort while keeping execution times efficient.",
   "brief_source": "4616cab742626152",
   "written_at": "2026-12-04T12:17:22.199204+00:00"
+ },
+ "39b28d2e81792952": {
+  "brief": "The ibelick/skills repository on GitHub bundles a set of skills for agents and is described as making things with agents. Users can install all of them with the command npx skills add ibelick/skills, or run npx skills add . from a local checkout in the repository root. The listed skills include extract-taste, which turns a site, image or video into a canvas of its palette, fonts, type and key elements rebuilt in real code, and session-reels, whose description is cut off in the evidence. The repository has 460 stars, 11 forks, 16 commits and is licensed under MIT.",
+  "brief_source": "b7321cf87071b8a2",
+  "written_at": "2026-12-06T09:24:04.326923+00:00"
  },
  "3ab41854096440bb": {
   "brief": "The authors argue that the fixed presets in mainstream agent harnesses, including prompts, tool suites, timeouts and threshold-based compaction, are set before the model sees a task and hold back frontier models. Their harness, Freehand, supplies only a shell, a memory and a meter, and lets the model decide the rest. Across five domains and three frontier model families, they report it beats the first-party harnesses of Codex, Claude Code and Gemini CLI in all 11 settings, by 5.1 points on average at 49% lower cost. Freehand also ran fastest on average, with each other harness taking 17 to 62% longer in a controlled rerun. With lower-tier models, the first-party harnesses still lead Freehand by 5.1 to 6.7 points, and the authors note that the advantage reverses for frontier models.",
@@ -54,10 +74,20 @@
   "brief_source": "67305befb2ffc12a",
   "written_at": "2026-12-04T02:07:16.941493+00:00"
  },
+ "3d9a3f844fd2d128": {
+  "brief": "The release introduces Manta 1.1, which takes an image and reports a likely region, or a specific street or building when references are present. Each result is accompanied by the evidence it rests on, so users can inspect the reasoning. The text states that development took longer than usual and that the team relied on Manta 1.0 during that process. The evidence does not give benchmark accuracy figures, model size, or availability details, so those remain unstated.",
+  "brief_source": "e43454a9bfee7e4a",
+  "written_at": "2026-12-06T09:24:28.259078+00:00"
+ },
  "3da62b8db2a867af": {
   "brief": "The paper introduces ESTA-Mem, an event-sourced, typed and auditable memory that folds multi-agent interaction history into an evolving task state. Linked structures tie each candidate answer to its supporting observations and verification records, and a memory agent proposes the updates. Each agent receives a view tailored to its role, so it does not have to rebuild its context from a mixed shared history. Tested on five high-resolution benchmarks, the method improves the baseline by 2.6 percentage points on V* and 4.2 on TreeBench, and outperforms the compared memory methods. For engineers, the result indicates that memory organization alone can improve visual reasoning without a stronger model or longer reasoning chains.",
   "brief_source": "7c9d64f8e3f68206",
   "written_at": "2026-12-04T05:08:52.899416+00:00"
+ },
+ "3edc1ccb62551020": {
+  "brief": "DeepMind released the Formal Papers collection on December 5 without an accompanying blog post or paper. It contains roughly 27,940 works, each formalized as a self-contained Lean project that compiles without sorry, with a README mapping every numbered result to its Lean declarations. The shared PaperLib library holds more than 85,000 Lean files built on Mathlib and other open libraries, and DeepMind plans to retire its material as those upstream libraries catch up. Over 90% of the papers date from 2021 onwards, the earliest from 2004, and only permissively licensed works are included, so arXiv preprints dominate. Each project includes a Formalization Notes section listing where the AI hit problems translating the paper, which in the 2023 repository appears in more than 3,800 of 4,127 works.",
+  "brief_source": "f5bf00fe1f610aca",
+  "written_at": "2026-12-06T09:24:11.033440+00:00"
  },
  "3edf413330547ae4": {
   "brief": "Standard unlearning benchmarks only test whether a model stops producing target facts, which cannot distinguish removed knowledge from hidden knowledge. The authors propose the Erasure Index, which divides the steps needed to relearn forgotten facts by the steps the model needed before unlearning to learn invented facts. They audit three model families of 4B to 8B parameters, six unlearning methods and three factual question-answering benchmarks. On TOFU, checkpoints that forget cleanly relearn facts in 16-31% of the steps a model trained without them needs, and training on half the forgotten facts restores some of the rest, with repeated questioning raising one checkpoint's forget recall from 0.08 to 0.78. Of 24 clean-forgetting configurations, 15 relearn faster than the invented-fact baseline at all seeds, and the remainder show no removal, with their cost tied to factors such as instability or a diverging optimizer. On RWKU, all four single-seed results that appeared to show erasure came with broken generation, so high relearning cost alone does not establish erasure.",

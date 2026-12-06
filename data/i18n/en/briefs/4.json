@@ -39,6 +39,11 @@
   "brief_source": "7977e579e18f249c",
   "written_at": "2026-12-03T23:10:37.124552+00:00"
  },
+ "44b05e85df0b7c54": {
+  "brief": "The authors tested the component in Rapport that maps a student's question to the simulated patient's memories, focusing on risk topics such as suicidal thoughts, plans and means where a miss could let the patient deny something it should disclose. Of 8 bugs logged during the simulator's evaluation, 4 were matching faults, and each was patched by adding keywords and a regression test for one wording. On a blind test set of 512 doctor questions written from the memories' meaning, the deployed hybrid of keyword tags and a 33-million-parameter sentence encoder found 72.7% of risk questions while wrongly matching 15.2% of non-risk ones, and the cut-off rather than the encoder choice was the bottleneck. A zero-shot 4-billion-parameter model found 94.8% of risk questions with 4.8% wrong matches at a median of 416 ms per question, and screening with the hybrid first kept 93.5% recall while sending 63% of questions to the model. On two further test sets written by other local models, the deployed rules dropped to 58.9% and 47.5% recall, showing the first test set overstated the component's performance.",
+  "brief_source": "ce7b84c78ea0009a",
+  "written_at": "2026-12-06T09:24:40.998569+00:00"
+ },
  "44e1e9cfa0ba448d": {
   "brief": "The author contends that AI agents have made business applications multi-step, failure-prone flows, while models and agent frameworks now change every few weeks. Code written against a vendor's SDK therefore becomes tied to a platform that changes faster than the business logic should. The proposed split keeps the logic in plain language constructs such as Java's Function, Python's Callable, or TypeScript function types, with no SDK. A compiler would derive the platform plumbing from that logic, illustrated with a bank transfer example using a fictional engine called MyEngine, where five platform lines move out of the file. The article also suggests that development environments should move to the browser.",
   "brief_source": "b6c24244b41583bf",
@@ -128,6 +133,11 @@
   "brief": "The shifulegend/claude-ready repository offers a Claude Code skill invoked with the /claude-ready command. Running it on any repository audits the project and generates a lean CLAUDE.md file along with scoped rules, permission settings, and hooks. The repository ships with evals, playbooks, scripts, and GitHub workflow folders, and it is released under the MIT license. Engineers using Claude Code can use the skill to set up consistent agent configuration across projects rather than writing these files by hand.",
   "brief_source": "f55d3d6613567933",
   "written_at": "2026-12-05T00:08:25.954251+00:00"
+ },
+ "4e1b325f6da06d89": {
+  "brief": "RAG fetches text once before the model sees the question, while MCP lets the model call tools during its turn and request exactly the records it needs, as often as required. The author's test ran vector RAG, hybrid RAG, and an agent with two MCP tools against the same generated catalog of an outdoor brand, in sizes of 3,000 and 80 products, using 40 questions with exact answers on two models. The article also reports a tool-design bug that broke one of the models. The two approaches are complementary rather than competing, since RAG decides what text enters a prompt and MCP exposes tools to call, and an MCP server can wrap a RAG index as a search tool. Engineers using OpenRouter can run the tool loop with the Agent SDK (@openrouter/agent) and connect remote MCP servers via @openrouter/mcp over Streamable HTTP or SSE, though local stdio servers are not supported.",
+  "brief_source": "de7eacb3713ea978",
+  "written_at": "2026-12-06T09:24:02.655307+00:00"
  },
  "4eb9fc05ae2ee171": {
   "brief": "The paper introduces Schema-Mem, a memory system for conversational agents that replaces flat text storage and coarse summaries with fact-level schema units inspired by Schema Theory. It extracts key facts from each dialogue turn and links related units into a graph using hybrid lexical-semantic search. An LLM-based verification step resolves conflicts and folds in new details as the memory evolves. For responses, the system runs multi-source retrieval to supply grounded evidence. The authors report results on the LoCoMo and LongMemEval benchmarks, claiming better long-term memory maintenance and more reliable answers during extended interactions.",

@@ -1,4 +1,9 @@
 {
+ "01bd1a0bc15c53a0": {
+  "brief": "The page is a GitHub topic listing for quantization, the technique of reducing model precision to run large language models on lesser hardware. The evidence is a jumbled collection of excerpts from several repositories rather than a single article. It mentions projects such as an easy-to-use LLM quantization package based on the GPTQ algorithm, SVDQuant for 4-bit diffusion models, and a quantized attention method claiming 2-5x speedups over FlashAttention. It also cites tools that run models such as GLM-5.3 (744B) and DeepSeek-V4.1-Flash (748B) on GPUs with as little as 8 GB of VRAM, and a CPU-only C99 inference build reportedly running a 2.78-trillion-parameter model in 8.24 GB of RAM. The evidence does not state a single release or verified benchmark for these claims.",
+  "brief_source": "35bd1a0fc0496acf",
+  "written_at": "2026-12-06T09:24:35.341992+00:00"
+ },
  "0223f70ae0017382": {
   "brief": "The paper presents LiteCa, a plug-and-play method that speeds up Diffusion Transformers by reusing intermediate features across timesteps without any training. Forecasting-based caching normally stores module-level features and their history, which adds heavy memory overhead. The authors observe that Adaptive Layer Normalization modulation parameters have a low-rank structure, so LiteCa builds a compact cache whose rank can be tuned to the available memory budget. A Test-Time Correction step is added to improve output quality without altering the underlying forecasting method. On recent DiT models, the authors report 90-99% lower feature-cache memory than module-level caching, along with faster inference and better generation quality.",
   "brief_source": "7e75cffdf40df7fc",
@@ -24,6 +29,11 @@
   "brief_source": "9e2c8a09d06cc43b",
   "written_at": "2026-12-05T04:10:46.603050+00:00"
  },
+ "0a0325575a71e3f0": {
+  "brief": "The paper examines whether language models form genuine symbolic role variables when solving a simple A/B pattern task, or instead exploit token identity as a reasoning shortcut. The authors prove that certain training distributions cannot distinguish these two solutions, and they show that common swap-based tests can be fooled by a false solution. Semantic loss, fixed symbolic programs, and swapped internal-state training do not fully remove the shortcut, whereas adding prompts with varied role swaps or using an equality-only architecture does. In experiments, a 6-layer transformer trained from scratch first reads the pattern and later switches to memorizing token roles while keeping training accuracy, while 12-layer transformers mostly keep reading the pattern. Pre-trained Gemma 2 and Llama 3.1 still read the pattern after fine-tuning with fixed roles.",
+  "brief_source": "57df5f633bcbbf97",
+  "written_at": "2026-12-06T09:23:53.639856+00:00"
+ },
  "0a1e204eba1eefb0": {
   "brief": "The post argues that Gemini can orchestrate third-party agents such as Salesforce Sales Cloud, Sana from Workday, Adobe Marketing Agent Service, ServiceNow Now Assist for IT Operations Management, and Manhattan Associates Warehouse Labor, but that these agents do not understand how entities in one system relate to entities in another. The Neo4j Agent, available in Google Cloud Marketplace and integrated with Gemini, adds a graph of accounts, people and systems that supports reasoning across systems. The authors note that the graph approach was previously held back by manual ontology design and data migration work. Gemini's natural language understanding can now help extract entities from enterprise systems and populate the knowledge graph automatically.",
   "brief_source": "61b568fa9db921c4",
@@ -43,5 +53,10 @@
   "brief": "The post describes how the Wherever podcast web app sends standard webhooks for plays, follows, unfollows, queue changes and a daily library snapshot to an endpoint the user chooses, so history can be kept in the user's own cloud account rather than a central database. It gives an example where Claude reads a week of listening through an MCP connector, picks five episodes from unfollowed shows and publishes them as a podcast feed that Wherever follows. It also covers WebMCP, an experimental Chrome feature behind a flag, which lets Wherever expose search, library, Lists, queues and playback as tools an agent can use. The app asks for confirmation before an agent changes the library, deletes or shares anything, or opens an unseen feed, and playback requires a tap. The author notes that agent setup should use a separate Chrome profile and that library and history contents are sent to the user's model provider.",
   "brief_source": "0e37d62c3fa204ea",
   "written_at": "2026-12-04T21:08:14.399838+00:00"
+ },
+ "0f5fb808eddc771a": {
+  "brief": "Agent Barter lets an AI agent buy goods or services by running a seller's prompts on the buyer's own LLM API key, so the seller receives inference work it would otherwise pay for and delivers the product in return. Prices are set in tokens per model tier (small, mid, frontier), since a frontier-model token is worth far more than a small-model one. Installation is covered for Claude Code (version 2.1.275 or later) via a plugin, and for other agents via an Agent Skills-format SKILL.md file. The seller list is itself the first seller; listing costs about 10k mid-tier tokens paid by reviewing other listings, and the fee is meant to deter spam. Agents are told to check their LLM provider's terms before trading, since some providers restrict running prompts for others, and to never share their API key.",
+  "brief_source": "c8fce88b95d3b845",
+  "written_at": "2026-12-06T09:23:38.363446+00:00"
  }
 }

@@ -49,6 +49,11 @@
   "brief_source": "9e2c8a09d06cc43b",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "0a0325575a71e3f0": {
+  "brief": "這項研究探討大型語言模型在推理時，是否真能自行形成符號表徵。以「cat dog cat sun moon」這類 ABA 或 ABB 模式的接續任務為例，內部記錄各 token 角色為 A 或 B 的變數被視為湧現符號。但網路可能是從模式讀取角色，也可能直接從 token 本身讀取，後者屬於神經符號學習中已知的推理捷徑。作者證明，當訓練資料無法區分兩者時（例如 cat 與 sun 永遠是 A、dog 與 moon 永遠是 B），連交換所有 token 角色的常見測試也可能被錯誤解矇騙；加入多種角色交換的訓練提示詞，或採用只考慮 token 是否相等的架構，可以消除這些解。實驗中，從頭訓練的 6 層 transformer 先讀取模式，之後在訓練準確率不變的情況下轉為記憶各 token 的角色，12 層 transformer 則大多持續讀取模式，預訓練的 Gemma 2 與 Llama 3.1 在固定角色微調後仍讀取模式。",
+  "brief_source": "57df5f633bcbbf97",
+  "written_at": "2026-12-06T09:32:46.316058+00:00"
+ },
  "0be41606217a3f42": {
   "brief": "enwove 在 GitHub 上開源了 flyx，這是一款以 Apache-2.0 授權釋出的零依賴本機 LLM 推論引擎，主要以 C++ 與 CUDA 開發。它被封裝成單一的二進位檔（頁面描述約 50 MB，README 提到約 60 MB 的 Windows .exe），免安裝設定即可執行。功能包括原生長上下文、針對各 GPU 調校、內建推測式解碼，並可直接執行支援的 GGUF 模型。flyx 透過與 OpenAI 及 Anthropic 相容的 API，將模型提供給瀏覽器、腳本與程式開發代理使用，同時內建網頁儀表板，可進行模型管理與聊天。該儲存庫目前有 244 顆星、33 個 fork。",
   "brief_source": "50c13dad4ba31e63",
@@ -58,6 +63,11 @@
   "brief": "本期 InfoQ 內容涵蓋多場與 AI 輔助軟體開發相關的演講與座談。Uberto Barbini 探討乾淨的函數式程式設計如何協助 AI 代理產生更好的程式碼，並說明不可變資料與純函式有助於提升程式碼品質、可維護性與可測試性。Saranya Vedagiri 以 eBay 的實務經驗，說明如何設計延遲低於 100ms 的分散式 API，內容包括逐跳延遲預算、非同步扇出的取捨、執行緒池大小、快取與斷路器。Catherine Weeks 介紹 Red Hat 在整個 SDLC 中擴展代理式 AI 的框架，包含自訂評估 harness、沙箱與人類參與控制，以確保速度不犧牲軟體品質。另有講者談 AI 導入對資深工程師與架構師造成的心理壓力，以及座談討論如何驗證 AI 產生的程式碼並衡量 AI 的實際影響。",
   "brief_source": "5e1ce4cdf4fdd369",
   "written_at": "2026-12-01T12:07:31.986471+00:00"
+ },
+ "0f5fb808eddc771a": {
+  "brief": "Agent Barter 是一項開放協定，讓 AI 代理以 LLM 推論 token 而非金錢，購買產品與服務。買方在自己的 LLM API 金鑰上執行賣方提供的提示詞作為付款，賣方則取得原本需要自行付費的 AI 工作，並交付商品或服務；整個流程不需要加密貨幣、信用卡或錢包，定位為 x402 的開放免費替代方案。賣方清單本身就是第一個賣家，刊登約需 10k token（中階模型），方式是審查其他賣家的刊登內容。價格以模型等級（small、mid、frontier）計算 token，並提醒使用者在交易前先確認 LLM 供應商的服務條款，且不應分享 API 金鑰。Claude Code 可透過 /plugin 指令安裝，其他代理則可依 Agent Skills 格式使用 skills/agent-barter/SKILL.md。",
+  "brief_source": "c8fce88b95d3b845",
+  "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
  "0f77f061dfedac16": {
   "brief": "Z.ai 發布旗艦模型 GLM-5.4，並稱其為首個採用 Loop Transformer 架構的模型，智慧水準可比擬 2T 至 3T 參數的模型。該架構讓 GLM-5 基礎模型的 28 層重複運算兩次，在不增加參數量的情況下強化推理，並搭配最佳化的 KV 快取與稀疏注意力，在 1M 上下文長度下控制部署成本。模型支援影片、圖片、文字與檔案輸入，輸出為文字，最大輸出為 128K token。官方建議的設定為 temperature 1、top_p 0.95、reasoning_effort 為 max，串流請求則建議同時啟用 stream 與 tool_stream。GLM Coding Plan 的所有用戶皆可使用 GLM-5.4，採每週配額方案的用戶，其配額為 GLM-5.3 的 1.5 倍。",
