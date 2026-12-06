@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import i18n_fields  # noqa: E402
 import render_static_pages as render  # noqa: E402
 
 
@@ -30,86 +31,6 @@ SURFACE_ORDER = {
 }
 
 DURABLE_SURFACES = frozenset({"storyline", "foundations", "topic"})
-
-SURFACE_CONTRACTS = {
-    "daily": {
-        "artifact_path": "data/i18n/<locale>/daily/<YYYY-MM-DD>.json",
-        "translated_fields": [
-            "title",
-            "description",
-            "intro",
-            "highlights",
-            "categories[].name",
-            "categories[].summary",
-            "categories[].articles[].title",
-            "categories[].articles[].summary",
-        ],
-        "preserve_fields": ["url", "source", "published", "slug", "story links"],
-    },
-    "weekly": {
-        "artifact_path": "data/i18n/<locale>/weekly/<YYYY-Www>.json",
-        "translated_fields": [
-            "title",
-            "description",
-            "intro",
-            "highlights",
-            "categories[].name",
-            "categories[].summary",
-            "categories[].articles[].title",
-            "categories[].articles[].summary",
-        ],
-        "preserve_fields": ["url", "source", "published", "slug", "story links"],
-    },
-    "playbook": {
-        "artifact_path": "data/i18n/<locale>/playbook/<YYYY-MM-DD>.json",
-        "translated_fields": [
-            "title",
-            "intro[]",
-            "cards[].title",
-            "cards[].problem",
-            "cards[].apply",
-            "cards[].result",
-            "cards[].evidence.note",
-        ],
-        "preserve_fields": [
-            "date",
-            "generated_at",
-            "card_count",
-            "cards[].id",
-            "cards[].kind",
-            "cards[].area",
-            "cards[].effort",
-            "cards[].source",
-            "cards[].source_url",
-            "cards[].source_sid",
-            "cards[].published",
-            "cards[].evidence.kind",
-        ],
-    },
-    "story": {
-        "artifact_path": "data/i18n/<locale>/story/<sid>.json",
-        "translated_fields": ["title", "description", "summary", "why_it_matters"],
-        "preserve_fields": ["url", "source", "published", "sid"],
-    },
-    "storyline": {
-        "artifact_path": "data/i18n/<locale>/storyline/<slug>.json",
-        "translated_fields": ["title", "description", "editorial", "days[].items[].editor_note"],
-        "preserve_fields": ["slug", "member sids", "source urls", "published dates"],
-    },
-    "topic": {
-        "artifact_path": "data/i18n/<locale>/topic/<slug>.json",
-        "translated_fields": [
-            "title", "description", "summary", "sections[].html",
-            "themes[].title", "themes[].summary", "entries[].title", "entries[].html",
-        ],
-        "preserve_fields": ["slug", "evidence", "related_storylines", "graph links"],
-    },
-    "foundations": {
-        "artifact_path": "data/i18n/<locale>/foundations/<slug>.json",
-        "translated_fields": ["title", "description", "summary", "sections[].html"],
-        "preserve_fields": ["slug", "evidence", "links", "updated"],
-    },
-}
 
 EXCLUDED_SURFACES = [
     {
@@ -196,7 +117,7 @@ def _candidate(
         "existing_source_hash": existing_hash or None,
         "title": _source_title(surface, source),
         "description": _source_description(surface, source),
-        "contract": SURFACE_CONTRACTS[surface],
+        "contract": i18n_fields.SURFACE_CONTRACTS[surface],
     }
     if include_source:
         item["source"] = source

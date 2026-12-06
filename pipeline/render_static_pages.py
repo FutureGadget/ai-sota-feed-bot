@@ -83,6 +83,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import og_cards  # noqa: E402
 import brief_archive  # noqa: E402
 import community  # noqa: E402
+import i18n_fields  # noqa: E402
 import locales  # noqa: E402
 import mechanical_why  # noqa: E402
 import render_home  # noqa: E402
@@ -3735,6 +3736,77 @@ def render_redirect_page(base_url: str, slug: str, target_slug: str) -> str:
     )
 
 
+def storyline_page_html(
+    base_url: str,
+    sl: dict,
+    story_sids: set[str],
+    i18n_pages: dict[str, list[dict]] | None = None,
+    card: dict | None = None,
+) -> str:
+    """One storyline page. ``card`` is the storyline the share card is drawn
+    from: the English one when ``sl`` carries translated text."""
+    slug = str(sl.get("slug") or "")
+    label = squeeze(sl.get("label")) or slug
+    title = f"{label} — AI storyline"
+    ed = sl.get("editorial") or {}
+    description = clip(
+        squeeze(ed.get("tldr")) or squeeze(sl.get("latest_title")) or label, 250
+    )
+    canonical = f"{base_url}/storyline/{slug}"
+    source_path = f"/storyline/{slug}"
+    first_seen = iso_or_none(sl.get("first_seen"))
+    meta_bits = [
+        f"{sl.get('item_count', 0)} items",
+        f"{sl.get('source_count', 0)} sources",
+        f"{sl.get('day_count', 0)} days",
+    ]
+    card = card or sl
+    card_ed = card.get("editorial") or {}
+    og_rel = og_cards.ensure(
+        "storyline",
+        slug,
+        kicker="AI storyline · what happened next",
+        title=squeeze(card.get("label")) or slug,
+        stats=" · ".join(meta_bits),
+        dateline=og_storyline_dateline(card),
+        dek=clip(squeeze(card_ed.get("whats_new")) or squeeze(card.get("latest_title")), 200),
+    )
+    return render_page(
+        title=title,
+        description=description,
+        canonical=canonical,
+        published=first_seen,
+        h1="AI Storyline",
+        meta_line=" · ".join(meta_bits),
+        json_href=f"/api/storylines?slug={slug}",
+        archive="",
+        recap_title=label,
+        recap_range="",
+        title_html=storyline_hero(sl),
+        intro_html="",
+        body_html=render_storyline_body(sl, story_sids),
+        image=f"{base_url}{og_rel}" if og_rel else "",
+        json_ld=[
+            article_node(
+                type_="NewsArticle",
+                title=title,
+                description=description,
+                canonical=canonical,
+                published=first_seen,
+                base_url=base_url,
+            ),
+            breadcrumb_node(
+                base_url,
+                [("Home", "/"), ("Storylines", "/storylines"), (label, f"/storyline/{slug}")],
+            ),
+        ],
+        extra_js=STORYLINE_FOLLOW_JS + STORYLINE_ARC_JS,
+        extra_css=STORYLINE_ARC_CSS,
+        alternate_links=alternate_links_for_path(base_url, source_path, i18n_pages),
+        language_links=language_links_for_path(source_path, i18n_pages),
+    )
+
+
 def render_storyline_pages(
     base_url: str,
     details: list[dict],
@@ -3770,64 +3842,9 @@ def render_storyline_pages(
                     localized.write_text(stub, encoding="utf-8")
                 written.add(f"{slug}.html")
                 continue
-        label = squeeze(sl.get("label")) or slug
-        title = f"{label} — AI storyline"
-        ed = sl.get("editorial") or {}
-        description = clip(
-            squeeze(ed.get("tldr")) or squeeze(sl.get("latest_title")) or label, 250
-        )
-        canonical = f"{base_url}/storyline/{slug}"
-        source_path = f"/storyline/{slug}"
         first_seen = iso_or_none(sl.get("first_seen"))
         last_updated = iso_or_none(sl.get("last_updated"))
-        meta_bits = [
-            f"{sl.get('item_count', 0)} items",
-            f"{sl.get('source_count', 0)} sources",
-            f"{sl.get('day_count', 0)} days",
-        ]
-        og_rel = og_cards.ensure(
-            "storyline",
-            slug,
-            kicker="AI storyline · what happened next",
-            title=label,
-            stats=" · ".join(meta_bits),
-            dateline=og_storyline_dateline(sl),
-            dek=clip(squeeze(ed.get("whats_new")) or squeeze(sl.get("latest_title")), 200),
-        )
-        html = render_page(
-            title=title,
-            description=description,
-            canonical=canonical,
-            published=first_seen,
-            h1="AI Storyline",
-            meta_line=" · ".join(meta_bits),
-            json_href=f"/api/storylines?slug={slug}",
-            archive="",
-            recap_title=label,
-            recap_range="",
-            title_html=storyline_hero(sl),
-            intro_html="",
-            body_html=render_storyline_body(sl, story_sids),
-            image=f"{base_url}{og_rel}" if og_rel else "",
-            json_ld=[
-                article_node(
-                    type_="NewsArticle",
-                    title=title,
-                    description=description,
-                    canonical=canonical,
-                    published=first_seen,
-                    base_url=base_url,
-                ),
-                breadcrumb_node(
-                    base_url,
-                    [("Home", "/"), ("Storylines", "/storylines"), (label, f"/storyline/{slug}")],
-                ),
-            ],
-            extra_js=STORYLINE_FOLLOW_JS + STORYLINE_ARC_JS,
-            extra_css=STORYLINE_ARC_CSS,
-            alternate_links=alternate_links_for_path(base_url, source_path, i18n_pages),
-            language_links=language_links_for_path(source_path, i18n_pages),
-        )
+        html = storyline_page_html(base_url, sl, story_sids, i18n_pages)
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / f"{slug}.html").write_text(html, encoding="utf-8")
         written.add(f"{slug}.html")
@@ -4399,6 +4416,51 @@ def render_topic_body(node: dict, nodes: dict) -> str:
     return f'<div class="topic">{chr(10).join(parts)}</div>'
 
 
+def topic_page_html(
+    base_url: str,
+    slug: str,
+    node: dict,
+    nodes: dict,
+    i18n_pages: dict[str, list[dict]] | None = None,
+) -> str:
+    title = squeeze(node.get("title")) or slug
+    description = clip(squeeze(node.get("summary")) or title, 250)
+    canonical = f"{base_url}/topic/{slug}"
+    source_path = f"/topic/{slug}"
+    return render_page(
+        title=f"{title} — agent engineering",
+        description=description,
+        canonical=canonical,
+        published=None,
+        h1="Agent Know-How",
+        meta_line="",
+        json_href="",
+        archive="",
+        recap_title=title,
+        recap_range="",
+        title_html=wiki_topic_hero(node),
+        intro_html="",
+        body_html=render_topic_body(node, nodes),
+        extra_css=WIKI_PAGE_CSS,
+        json_ld=[
+            article_node(
+                type_="Article",
+                title=title,
+                description=description,
+                canonical=canonical,
+                published=None,
+                base_url=base_url,
+            ),
+            breadcrumb_node(
+                base_url,
+                [("Home", "/"), ("Agent Know-How", "/map"), (title, f"/topic/{slug}")],
+            ),
+        ],
+        alternate_links=alternate_links_for_path(base_url, source_path, i18n_pages),
+        language_links=language_links_for_path(source_path, i18n_pages),
+    )
+
+
 def render_topic_pages(
     base_url: str,
     wiki: dict,
@@ -4412,43 +4474,8 @@ def render_topic_pages(
     for slug, node in nodes.items():
         if not SLUG_RE.match(slug):
             continue
-        title = squeeze(node.get("title")) or slug
-        description = clip(squeeze(node.get("summary")) or title, 250)
-        canonical = f"{base_url}/topic/{slug}"
-        source_path = f"/topic/{slug}"
         updated = iso_or_none(node.get("updated")) or node.get("updated") or None
-        html = render_page(
-            title=f"{title} — agent engineering",
-            description=description,
-            canonical=canonical,
-            published=None,
-            h1="Agent Know-How",
-            meta_line="",
-            json_href="",
-            archive="",
-            recap_title=title,
-            recap_range="",
-            title_html=wiki_topic_hero(node),
-            intro_html="",
-            body_html=render_topic_body(node, nodes),
-            extra_css=WIKI_PAGE_CSS,
-            json_ld=[
-                article_node(
-                    type_="Article",
-                    title=title,
-                    description=description,
-                    canonical=canonical,
-                    published=None,
-                    base_url=base_url,
-                ),
-                breadcrumb_node(
-                    base_url,
-                    [("Home", "/"), ("Agent Know-How", "/map"), (title, f"/topic/{slug}")],
-                ),
-            ],
-            alternate_links=alternate_links_for_path(base_url, source_path, i18n_pages),
-            language_links=language_links_for_path(source_path, i18n_pages),
-        )
+        html = topic_page_html(base_url, slug, node, nodes, i18n_pages)
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / f"{slug}.html").write_text(html, encoding="utf-8")
         written.add(f"{slug}.html")
@@ -5017,6 +5044,50 @@ def render_foundation_body(concept: dict) -> str:
     return f'<div class="foundation-concept">{chr(10).join(parts)}</div>'
 
 
+def foundation_page_html(
+    base_url: str,
+    slug: str,
+    concept: dict,
+    i18n_pages: dict[str, list[dict]] | None = None,
+) -> str:
+    title = squeeze(concept.get("title")) or slug
+    description = clip(squeeze(concept.get("summary")) or title, 250)
+    canonical = f"{base_url}/foundations/{slug}"
+    source_path = f"/foundations/{slug}"
+    return render_page(
+        title=f"{title} — Agent Builder Foundations",
+        description=description,
+        canonical=canonical,
+        published=None,
+        h1="Agent Builder Foundations",
+        meta_line="Evidence-tiered mechanisms for agent builders",
+        json_href=f"/api/foundations?slug={quote(slug)}",
+        archive="",
+        recap_title=title,
+        recap_range="",
+        title_html=foundation_concept_hero(concept),
+        intro_html="<!-- intro is inside the foundation concept hero -->",
+        body_html=render_foundation_body(concept),
+        extra_css=FOUNDATIONS_PAGE_CSS,
+        json_ld=[
+            article_node(
+                type_="Article",
+                title=title,
+                description=description,
+                canonical=canonical,
+                published=None,
+                base_url=base_url,
+            ),
+            breadcrumb_node(
+                base_url,
+                [("Home", "/"), ("Foundations", "/foundations"), (title, f"/foundations/{slug}")],
+            ),
+        ],
+        alternate_links=alternate_links_for_path(base_url, source_path, i18n_pages),
+        language_links=language_links_for_path(source_path, i18n_pages),
+    )
+
+
 def render_foundation_pages(
     base_url: str,
     foundations: dict,
@@ -5029,43 +5100,8 @@ def render_foundation_pages(
     for slug, concept in concepts.items():
         if not SLUG_RE.match(slug):
             continue
-        title = squeeze(concept.get("title")) or slug
-        description = clip(squeeze(concept.get("summary")) or title, 250)
-        canonical = f"{base_url}/foundations/{slug}"
-        source_path = f"/foundations/{slug}"
         updated = iso_or_none(concept.get("updated")) or concept.get("updated") or None
-        html = render_page(
-            title=f"{title} — Agent Builder Foundations",
-            description=description,
-            canonical=canonical,
-            published=None,
-            h1="Agent Builder Foundations",
-            meta_line="Evidence-tiered mechanisms for agent builders",
-            json_href=f"/api/foundations?slug={quote(slug)}",
-            archive="",
-            recap_title=title,
-            recap_range="",
-            title_html=foundation_concept_hero(concept),
-            intro_html="<!-- intro is inside the foundation concept hero -->",
-            body_html=render_foundation_body(concept),
-            extra_css=FOUNDATIONS_PAGE_CSS,
-            json_ld=[
-                article_node(
-                    type_="Article",
-                    title=title,
-                    description=description,
-                    canonical=canonical,
-                    published=None,
-                    base_url=base_url,
-                ),
-                breadcrumb_node(
-                    base_url,
-                    [("Home", "/"), ("Foundations", "/foundations"), (title, f"/foundations/{slug}")],
-                ),
-            ],
-            alternate_links=alternate_links_for_path(base_url, source_path, i18n_pages),
-            language_links=language_links_for_path(source_path, i18n_pages),
-        )
+        html = foundation_page_html(base_url, slug, concept, i18n_pages)
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / f"{slug}.html").write_text(html, encoding="utf-8")
         written.add(f"{slug}.html")
@@ -6392,6 +6428,7 @@ def collect_i18n_pages(
                 "canonical_path": f"/{locale}{source_path}",
                 "translated_at": str(artifact.get("translated_at") or ""),
                 "artifact": artifact,
+                "source": source,
             }
             grouped.setdefault(source_path, []).append(page)
     return grouped
@@ -6712,24 +6749,48 @@ def localize_chrome(html: str, locale: str, section: str) -> str:
     return html.replace('href="/subscribe"', f'href="{render_home.localize(locale, "/subscribe")}"')
 
 
-def localize_static_html_page(base_url: str, page: dict) -> str | None:
-    """Turn a complete English static page into its locale-prefixed counterpart.
+def localized_page_html(
+    base_url: str,
+    page: dict,
+    story_sids: set[str],
+    wiki: dict,
+    i18n_pages: dict[str, list[dict]],
+) -> str | None:
+    """A storyline, topic or foundations page rendered from its translated
+    fields, in the English page's layout. None for any other page kind."""
+    surface, _, ident = str(page["source_path"]).strip("/").partition("/")
+    if surface not in ("storyline", "topic", "foundations"):
+        return None
+    fields = i18n_fields.SURFACE_CONTRACTS[surface]["translated_fields"]
+    data = i18n_fields.overlay(page["source"], page["artifact"], fields)
+    if surface == "storyline":
+        return storyline_page_html(base_url, data, story_sids, i18n_pages, card=page["source"])
+    if surface == "topic":
+        return topic_page_html(base_url, ident, data, wiki.get("nodes") or {}, i18n_pages)
+    return foundation_page_html(base_url, ident, data, i18n_pages)
 
-    Translation artifacts are currently summary-level. Reusing the English
-    rendered page keeps every page-type-specific section present until richer
-    field-level translations are available.
+
+def localize_static_html_page(base_url: str, page: dict, built: str | None = None) -> str | None:
+    """Turn an English-layout page into its locale-prefixed counterpart.
+
+    ``built`` is the page already rendered from translated fields
+    (``localized_page_html``). Without it the English page on disk is reused
+    and only its title and description are translated; story pages still take
+    this path.
     """
     source_path = str(page["source_path"])
     canonical_path = str(page["canonical_path"])
     locale = str(page["locale"])
     artifact = page["artifact"]
-    source_file = WEB_DIR / source_path.strip("/").replace("/", os.sep)
-    source_file = source_file.with_suffix(".html")
-    if not source_file.is_file():
-        print(f"warning: i18n source html missing path={source_path}", file=sys.stderr)
-        return None
-
-    html = source_file.read_text(encoding="utf-8")
+    if built is None:
+        source_file = WEB_DIR / source_path.strip("/").replace("/", os.sep)
+        source_file = source_file.with_suffix(".html")
+        if not source_file.is_file():
+            print(f"warning: i18n source html missing path={source_path}", file=sys.stderr)
+            return None
+        html = source_file.read_text(encoding="utf-8")
+    else:
+        html = built
     title = squeeze(artifact.get("title") or artifact.get("label") or artifact.get("name"))
     description = clip(squeeze(artifact.get("description")) or title, 250)
     canonical = f"{base_url}{canonical_path}"
@@ -6743,7 +6804,7 @@ def localize_static_html_page(base_url: str, page: dict) -> str | None:
         html,
         count=1,
     )
-    if title:
+    if title and built is None:
         old_title = re.search(r"<title>(.*?) \| LLM Digest</title>", html)
         if old_title:
             old_title_text = old_title.group(1)
@@ -6759,7 +6820,7 @@ def localize_static_html_page(base_url: str, page: dict) -> str | None:
                     html = html.replace(unescaped_old_text, title)
         else:
             html = re.sub(r"<title>.*?</title>", f"<title>{escape(title)} | LLM Digest</title>", html, count=1)
-    if description:
+    if description and built is None:
         html = html_attr_replace(html, r'(<meta name="description" content=")[^"]*(" />)', description)
         html = html_attr_replace(html, r'(<meta property="og:description" content=")[^"]*(" />)', description)
         html = html_attr_replace(html, r'(<meta name="twitter:description" content=")[^"]*(" />)', description)
@@ -6809,6 +6870,7 @@ def render_i18n_pages(
     i18n_pages: dict[str, list[dict]],
     story_sids: set[str] | None = None,
     playbook_index: dict[str, dict] | None = None,
+    wiki: dict | None = None,
 ) -> list[tuple[str, str | None]]:
     """Render checked-in pre-translated pages under web/<locale>/."""
     rendered: list[tuple[str, str | None]] = []
@@ -6829,7 +6891,8 @@ def render_i18n_pages(
             elif source_path.startswith("/weekly/") and isinstance(artifact.get("categories"), list):
                 html = render_i18n_weekly_page(base_url, page, story_sids, playbook_index)
             else:
-                html = localize_static_html_page(base_url, page)
+                built = localized_page_html(base_url, page, story_sids or set(), wiki or {}, i18n_pages)
+                html = localize_static_html_page(base_url, page, built)
             if html is None:
                 continue
             out_file = WEB_DIR / locale / source_path.strip("/").replace("/", os.sep)
@@ -7808,7 +7871,7 @@ def main() -> None:
     skill_pages = render_skill_pages(base_url, skills_artifact) if has_skills else []
     if has_skills:
         write_skills_static_json(skills_artifact)
-    i18n_pages = render_i18n_pages(base_url, i18n_page_map, story_sids, playbook_index)
+    i18n_pages = render_i18n_pages(base_url, i18n_page_map, story_sids, playbook_index, wiki)
     write_sitemap(
         base_url,
         days,

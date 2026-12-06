@@ -153,11 +153,13 @@ If a translation is missing or stale, do not serve a half-translated page. Link
 to the English page and let normal browser translation remain a reader-owned
 fallback outside the site UI.
 
-If a translation artifact is fresh but only summary-level, the localized page
-must still preserve the full source page structure. Render it from the complete
-English static page and localize the metadata, title, description, and language
-actions. Do not use a generic reduced translated-summary template that drops
-page-specific sections.
+A localized page keeps the full structure of its English page. A storyline,
+topic or foundations page is rendered by the English page's own renderer from
+the English source with the translated fields in place, so a field without a
+translation stays in English and no section is dropped. A story page is still
+the English page with its title, description and language actions localized. Do
+not use a generic reduced translated-summary template that drops page-specific
+sections.
 
 APIs remain English in v1. Localized static pages are the first product surface
 because they give crawlers, shares, and readers stable translated content.
@@ -187,10 +189,10 @@ path, and compute `source_hash` from the English source object the renderer
 uses. `pipeline/render_static_pages.py` omits stale artifacts whose hash no
 longer matches, then writes localized HTML under `web/<locale>/...`. Daily and
 weekly pages render from localized recap objects so nested recap content is
-translated. Other page types adapt the complete English static page for that
-URL until their artifacts become field-complete. This keeps daily, weekly,
-story, storyline, topic, and foundation layouts identical while partial
-artifacts evolve. Fresh localized URLs are added to `web/sitemap.xml`.
+translated. Storyline, topic and foundations pages render from the English
+source with the artifact's translated fields in place (see "Translated page
+bodies" below). Story pages adapt the complete English static page for that
+URL. Fresh localized URLs are added to `web/sitemap.xml`.
 
 Recap Playbook overlays are locale-specific content. Today
 `data/playbook/source-index.json` is English-only and there is no
@@ -248,6 +250,45 @@ can add one line directly under the site bar, above the page heading:
 - Analytics: `language_suggestion_shown`, `language_suggestion_accepted` and
   `language_suggestion_kept`, each with `suggested` and `page_locale`.
 - Tests: `tests/test_site_chrome_language.mjs`.
+
+## Translated page bodies (2026-12-06)
+
+`pipeline/i18n_fields.py` holds the one table of translated fields per page
+kind (`SURFACE_CONTRACTS`) and the walk over them. The exporter lists a page's
+fields from it, `scripts/translate.py` sends them, and the renderer puts the
+translations back.
+
+For a fresh storyline, topic or foundations artifact the renderer:
+
+1. Copies the English source object and replaces each string the contract names
+   with the artifact's string at the same address (`i18n_fields.overlay`).
+   Nothing else is read from the artifact, so slugs, dates, links and evidence
+   always come from the English source.
+2. Renders that object with the English page's renderer
+   (`storyline_page_html`, `topic_page_html`, `foundation_page_html`).
+3. Localizes the result as before: language attribute, header and footer,
+   canonical URL, alternates, share card and language links.
+
+An `html` field is written into the page as it is, and a translation is model
+output over text from untrusted articles. The overlay takes a translated `html`
+field only when it holds exactly the tags of the English field, attributes
+included (`i18n_fields.same_markup`). Inline tags may change order with the
+word order. A field with a new, changed, missing or unclosed tag stays in
+English. On the Korean artifacts fresh on 2026-12-06, 255 of 255 `html` fields
+passed.
+
+Not translated yet:
+
+- Labels the page renderers write themselves, such as "Latest change",
+  "Builder action", "Evidence trace" and "+ Follow this story". They are not in
+  `config/ui/`.
+- A storyline's narrative. The contract names `editorial`, which is an object,
+  so the translator sends none of its strings (`tldr`, `whats_new`,
+  `why_it_matters`, `take_for_builders`, beats, open questions). Only
+  `days[].items[].editor_note` is translated.
+- Evidence notes on foundations pages, and entries a topic page shows from
+  other topics.
+- Story page bodies (`summary`, `why_it_matters`).
 
 ## Acceptance Criteria
 

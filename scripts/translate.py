@@ -54,6 +54,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 import export_i18n_candidates as exporter  # noqa: E402
+import i18n_fields  # noqa: E402
 import locales  # noqa: E402
 import translator  # noqa: E402
 import persist_static_i18n as persistence  # noqa: E402
@@ -192,17 +193,6 @@ def parse_address(path: str) -> Address:
     return [int(index) if index else key for index, key in _PATH_SEGMENT.findall(path)]
 
 
-def _value_at(root: Any, address: Address) -> Any:
-    for key in address:
-        if isinstance(key, int) and isinstance(root, list) and key < len(root):
-            root = root[key]
-        elif isinstance(key, str) and isinstance(root, dict) and key in root:
-            root = root[key]
-        else:
-            return None
-    return root
-
-
 def field_record(entries: list[Entry], version: int) -> dict[str, Any]:
     return {"version": version, "fields": {address_path(a): field_hash(text) for a, text in entries}}
 
@@ -218,7 +208,7 @@ def plan_page(old_artifact: dict[str, Any] | None, entries: list[Entry], version
     stored: dict[str, str] = {}
     if isinstance(record, dict) and record.get("version") == version and isinstance(record.get("fields"), dict):
         for path, digest in record["fields"].items():
-            value = _value_at(old_artifact, parse_address(path))
+            value = i18n_fields.value_at(old_artifact, parse_address(path))
             if isinstance(value, str):
                 stored.setdefault(digest, value)
     reused: dict[int, str] = {}
@@ -291,73 +281,9 @@ def _rebuild_playbook_i18n_index(locale: str) -> None:
 # Main translation loop
 # ---------------------------------------------------------------------------
 
-def _parse_path(path: str) -> list[str]:
-    """Parse 'categories[].articles[].title' into ['categories', '[]', 'articles', '[]', 'title']."""
-    segments: list[str] = []
-    for part in path.split("."):
-        if part.endswith("[]"):
-            segments.append(part[:-2])
-            segments.append("[]")
-        else:
-            segments.append(part)
-    return segments
-
-
-def _collect_strings(
-    obj: Any,
-    path_segments: list[str],
-    address: list[Any],
-    out: list[tuple[list[Any], str]],
-) -> None:
-    """Recursively collect string values at the given path."""
-    if not path_segments:
-        if isinstance(obj, str) and obj.strip():
-            out.append((list(address), obj))
-        return
-
-    seg = path_segments[0]
-    rest = path_segments[1:]
-
-    if seg == "[]":
-        if not isinstance(obj, list):
-            return
-        for i, item in enumerate(obj):
-            _collect_strings(item, rest, address + [i], out)
-    else:
-        if not isinstance(obj, dict) or seg not in obj:
-            return
-        _collect_strings(obj[seg], rest, address + [seg], out)
-
-
-def _set_at_address(root: dict[str, Any], address: list[Any], value: Any) -> None:
-    """Set a value in a nested dict/list structure, creating containers as needed."""
-    current: Any = root
-    for i, key in enumerate(address[:-1]):
-        next_key = address[i + 1]
-        if isinstance(key, int):
-            while len(current) <= key:
-                current.append({} if isinstance(next_key, str) else [])
-            current = current[key]
-        else:
-            if key not in current:
-                current[key] = [] if isinstance(next_key, int) else {}
-            current = current[key]
-
-    last_key = address[-1]
-    if isinstance(last_key, int):
-        while len(current) <= last_key:
-            current.append(None)
-        current[last_key] = value
-    else:
-        current[last_key] = value
-
-
 def _candidate_entries(candidate: dict[str, Any]) -> list[tuple[list[Any], str]]:
     """The exact translated strings and addresses, excluding source metadata."""
-    entries: list[tuple[list[Any], str]] = []
-    for path in candidate["contract"]["translated_fields"]:
-        _collect_strings(candidate.get("source", {}), _parse_path(path), [], entries)
-    return entries
+    return i18n_fields.entries(candidate.get("source", {}), candidate["contract"]["translated_fields"])
 
 
 def _candidate_payload_hash(candidate: dict[str, Any]) -> str:
@@ -381,7 +307,7 @@ def _translated_fields(entries: list[Entry], values: dict[int, str]) -> dict[str
     """The translated strings placed at their source addresses."""
     translated: dict[str, Any] = {}
     for i, (address, _) in enumerate(entries):
-        _set_at_address(translated, address, values[i])
+        i18n_fields.set_at(translated, address, values[i])
     return translated
 
 

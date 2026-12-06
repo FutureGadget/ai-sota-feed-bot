@@ -139,9 +139,9 @@ class ReuseRunTests(unittest.TestCase):
         self.assertEqual(record["version"], 1)
         for path, digest in record["fields"].items():
             address = static_translate.parse_address(path)
-            source_text = static_translate._value_at(page["source"], address)
+            source_text = static_translate.i18n_fields.value_at(page["source"], address)
             self.assertEqual(digest, static_translate.field_hash(source_text))
-            self.assertEqual(static_translate._value_at(artifact, address), PREFIX + source_text)
+            self.assertEqual(static_translate.i18n_fields.value_at(artifact, address), PREFIX + source_text)
         self.assertEqual(len(record["fields"]), 6)
 
     def test_an_appended_entry_sends_only_its_strings(self):
