@@ -61,8 +61,34 @@ def text(value: Any) -> str:
     return " ".join(value.split()) if isinstance(value, str) else ""
 
 
-def clip(value: Any, limit: int) -> str:
-    return _render().clip(text(value), limit)
+MARKDOWN = (
+    (re.compile(r"\[([^\]]+)\]\([^)]*\)"), r"\1"),
+    (re.compile(r"\*\*(.+?)\*\*"), r"\1"),
+    (re.compile(r"\*(\S(?:.*?\S)?)\*"), r"\1"),
+    (re.compile(r"`([^`]+)`"), r"\1"),
+)
+# A sentence ends at . ! ? (and any closing quote or bracket) before a space, or at CJK end punctuation.
+SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]*(?=\s)|[。！？]")
+
+
+def plain(value: Any) -> str:
+    """``value`` as plain text: links, bold, emphasis and code marks removed."""
+    out = text(value)
+    for pattern, repl in MARKDOWN:
+        out = pattern.sub(repl, out)
+    return out
+
+
+def sentences(value: Any, limit: int) -> str:
+    """``value`` whole when it fits ``limit``, else up to its last sentence end within it.
+
+    With no sentence end inside the limit, it is cut at a word and ends with an ellipsis.
+    """
+    body = text(value)
+    if len(body) <= limit:
+        return body
+    ends = [m.end() for m in SENTENCE_END.finditer(body) if m.end() <= limit]
+    return body[: ends[-1]] if ends else _render().clip(body, limit)
 
 
 def rows(value: Any) -> list:
@@ -188,10 +214,38 @@ def storylines(ctx: Context, cfg: dict) -> Section | None:
     return Section("/storylines", newest([i["updated_at"] for i in items]), [i["id"] for i in items], {"items": items})
 
 
+# The scores a model row can show, preferred first: (field, score_label, source key).
+SCORES = (
+    ("aa_intelligence_index", "AA index", "artificial_analysis"),
+    ("arena_elo_overall", "LMArena Elo", "lmarena"),
+)
+# Every price /models shows is an OpenRouter provider offer (pipeline/model_pricing.py).
+PRICE_SOURCE = "openrouter"
+
+
+def _attribution(sources: dict, used: set[str], config: dict) -> list[dict]:
+    """The sources of the shown numbers, named as /models names them, linked to the sites in ``config``."""
+    out = []
+    for key in [s for _, _, s in SCORES] + [PRICE_SOURCE]:
+        source = sources.get(key) if isinstance(sources.get(key), dict) else {}
+        # "Artificial Analysis (https://artificialanalysis.ai/) - independent benchmarking" -> "Artificial Analysis"
+        name = re.sub(r"\s*\(https?://[^)]*\)", "", text(source.get("attribution")).split(" - ", 1)[0])
+        url = str((config.get(key) or {}).get("attribution_url") or "")
+        if key in used and name and url.startswith("https://"):
+            out.append({"name": name, "url": url})
+    return out
+
+
 def _models(ctx: Context, count: int) -> dict | None:
-    data = ctx.read("models/latest.json")
-    if not isinstance(data, dict):
+    from model_pricing import apply_pricing, read_prices
+    import collect_models
+
+    latest = ctx.read("models/latest.json")
+    if not isinstance(latest, dict):
         return None
+    config = collect_models.load_config()
+    # The prices /models shows, joined the way render_static_pages.load_models_artifact joins them.
+    data = apply_pricing({"sources": {}, "models": [], **latest}, read_prices(ctx.data_dir / "models" / "pricing.json"), config)
     variants: dict[str, list[dict]] = {}
     for row in rows(data.get("models")):
         if isinstance(row, dict) and DAY.match(str(row.get("release_date") or "")):
@@ -203,15 +257,17 @@ def _models(ctx: Context, count: int) -> dict | None:
 
     # One row per base model: its newest release date, shown with its strongest variant.
     bases = [(max(v["release_date"] for v in group), base, max(group, key=strength)) for base, group in variants.items()]
-    out = []
+    out, used = [], set()
     for released, _, row in newest_first(bases, lambda b: b[0], lambda b: b[1])[:count]:
-        aa, elo = row.get("aa_intelligence_index"), row.get("arena_elo_overall")
-        score, label = (aa, "AA index") if isinstance(aa, (int, float)) else (elo, "LMArena Elo") if isinstance(elo, (int, float)) else (None, "")
+        field, label, source = next(((f, l, s) for f, l, s in SCORES if isinstance(row.get(f), (int, float))), (None, "", None))
+        score = row.get(field) if field else None
+        price = row.get("price_blended_per_1m")
+        used.update(s for s in (source, PRICE_SOURCE if isinstance(price, (int, float)) else None) if s)
         slug = str(row.get("url_slug") or "")
         detail = SLUG.match(slug) and (ctx.web_dir / "models" / f"{slug}.html").is_file()
         out.append({
             "name": text(row.get("display_name") or row.get("name")), "organization": text(row.get("organization")),
-            "release_date": released, "price_blended_per_1m": row.get("price_blended_per_1m"),
+            "release_date": released, "price_blended_per_1m": price,
             "score": score, "score_label": label,
             "open_weights": row["open_weights"] if isinstance(row.get("open_weights"), bool) else None,
             "href": f"/models/{slug}" if detail else "/models",
@@ -219,13 +275,7 @@ def _models(ctx: Context, count: int) -> dict | None:
     if not out:
         return None
     sources = data.get("sources") if isinstance(data.get("sources"), dict) else {}
-    # Shown wherever the scores are (a licence term of the sources), as /models words it.
-    attribution = [
-        {"name": text(source.get("attribution")) or key, "url": source["url"]}
-        for key, source in sources.items()
-        if isinstance(source, dict) and source.get("available") and str(source.get("url") or "").startswith("https://")
-    ]
-    return {"href": "/models", "updated_at": data.get("generated_at"), "attribution": attribution, "rows": out}
+    return {"href": "/models", "updated_at": data.get("generated_at"), "attribution": _attribution(sources, used, config.get("sources") or {}), "rows": out}
 
 
 def _skills(ctx: Context, count: int) -> dict | None:
@@ -239,12 +289,13 @@ def _skills(ctx: Context, count: int) -> dict | None:
         if not isinstance(row, dict) or not SLUG.match(str(row.get("id") or "")):
             continue
         family = (ctx.web_dir / "skills" / f"{row['id']}.html").is_file()
+        first_seen = row.get("first_seen")
+        # No language has a translated /skills page, so the capability label is English everywhere and carries no `lang`.
         out.append({
             "id": row["id"], "lead": text(row.get("lead")), "stars": int(row.get("stars") or 0),
             "capability_label": _render()._skill_capability_label(str(row.get("dominant_capability") or "")),
-            "reason": text(row.get("reason")), "href": f"/skills/{row['id']}" if family else "/skills",
-            # `reason` and the capability label are English text the census writes.
-            **({"lang": "en"} if ctx.localized else {}),
+            "first_seen": first_seen if DAY.match(str(first_seen or "")) else None,
+            "href": f"/skills/{row['id']}" if family else "/skills",
         })
     if not out:
         return None
@@ -292,7 +343,10 @@ def weekly(ctx: Context, cfg: dict) -> Section | None:
     shown, lang = ctx.pick(english, translated)
     edition = {
         "id": f"weekly:{week}", **ctx.links(f"/weekly/{week}"), "title": shown["title"], "week": week,
-        "start": source.get("start"), "end": source.get("end"), "highlights": shown["highlights"],
+        "start": source.get("start"), "end": source.get("end"),
+        # The count the /weekly page states.
+        "article_count": source.get("article_count") or sum(len(rows(c.get("articles"))) for c in rows(source.get("categories")) if isinstance(c, dict)),
+        "highlights": shown["highlights"],
     }
     if (ctx.web_dir / "og" / f"weekly-{week}.png").is_file():
         edition["image"] = f"/og/weekly-{week}.png"
@@ -359,7 +413,8 @@ def map_topics(ctx: Context, cfg: dict) -> Section | None:
         shown, lang = ctx.pick({"title": text(source.get("title")), "added": text(latest.get("title"))}, None)
         items.append({
             "id": f"map:{slug}", **ctx.links(f"/topic/{slug}"), "title": shown["title"], "area": text(source.get("area")),
-            "added": shown["added"], "date": latest["date"], **lang,
+            "added": shown["added"], "date": latest["date"],
+            "entry_count": int(source.get("entry_count") or len(rows(source.get("entries")))), **lang,
         })
     if not items:
         return None
@@ -370,10 +425,9 @@ def foundations(ctx: Context, cfg: dict) -> Section | None:
     found = [(slug, s) for slug, s in _catalog_records(ctx, "foundations/index.json", "concepts") if DAY.match(str(s.get("updated") or ""))]
     items = []
     for slug, source in newest_first(found, lambda f: f[1]["updated"], lambda f: f[0])[: cfg["items"]]:
-        limit = cfg["answer_chars"]
-        english = {"question": text(source.get("question") or source.get("title")), "answer": clip(source.get("summary"), limit)}
+        english = {"question": text(source.get("question") or source.get("title")), "summary": plain(source.get("summary"))}
         artifact = ctx.translation("foundations", slug, source)
-        translated = complete({"question": text(artifact.get("question")), "answer": clip(artifact.get("summary"), limit)}) if artifact else None
+        translated = complete({"question": text(artifact.get("question")), "summary": plain(artifact.get("summary"))}) if artifact else None
         shown, lang = ctx.pick(english, translated)
         items.append({"id": f"foundations:{slug}", **ctx.links(f"/foundations/{slug}"), **shown, "updated": source["updated"], **lang})
     if not items:
@@ -404,7 +458,7 @@ def community_thread(ctx: Context, cfg: dict) -> Section | None:
         return {
             "title": text(thread.get("title")), "board": text(thread.get("board")), "score": thread.get("score"),
             "comment_count": community.comment_count(thread.get("comments")),
-            **({"top_comment": {"author": text(top.get("author")), "score": top.get("score"), "body": clip(top.get("body"), cfg["comment_chars"])}} if top else {}),
+            **({"top_comment": {"author": text(top.get("author")), "score": top.get("score"), "body": sentences(top.get("body"), cfg["comment_chars"])}} if top else {}),
         }
 
     # A post carries each language's thread itself; no translation artifact is involved.

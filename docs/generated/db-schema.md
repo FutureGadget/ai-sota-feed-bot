@@ -1009,7 +1009,7 @@ Static assets the home page reads after the Brief; not in R2, no API reads
 them. No build timestamp: an unchanged repository writes the same bytes.
 
 `{version: 1, locale, sections}`. `sections` follows `config/home_sections.yaml`
-(the order, `period_days`, `stale_collapses`, item counts and text caps); a
+(the order, `period_days`, `stale_collapses`, item counts and the comment cap); a
 section with nothing published is left out. Each section is `{id, href,
 updated_at, period_days, stale_collapses, tracked, ...}`, where `updated_at` is
 the newest content it shows (an instant or `YYYY-MM-DD`) and `tracked` lists
@@ -1022,20 +1022,26 @@ the editorial catalog ids of what it shows (`lib/editorial-catalog.js`, plus
   one row per base model, newest release first, 3 rows `{name, organization,
   release_date, price_blended_per_1m, score, score_label, open_weights, href}`;
   `score` is the Artificial Analysis index (`score_label: "AA index"`), else
-  the LMArena overall Elo (`"LMArena Elo"`); `attribution` names every source
-  `data/models/latest.json` marks available. `skills: {href, updated_at,
-  rows}`: the top 3 of the Rising lane as `{id, lead, stars, capability_label,
-  reason, href}`. `tracked` is empty.
-- `weekly` - `edition: {id, href, title, week, start, end, highlights (3),
-  image?, video?: {youtube_id, duration_s}}`.
+  the LMArena overall Elo (`"LMArena Elo"`); the price is the OpenRouter offer
+  `/models` shows (`model_pricing.apply_pricing`). `attribution` lists only the
+  sources of the numbers in those rows, each with its name from the source's
+  `attribution` text and its site from `attribution_url` in
+  `config/models.yaml`. `skills: {href, updated_at, rows}`: the top 3 of the
+  Rising lane as `{id, lead, stars, capability_label, first_seen (YYYY-MM-DD),
+  href}`. Radar rows never carry `lang`: model and skill names and capability
+  labels are not translated anywhere. `tracked` is empty.
+- `weekly` - `edition: {id, href, title, week, start, end, article_count,
+  highlights (3), image?, video?: {youtube_id, duration_s}}`.
 - `playbook` - `edition: {id, href, title, date, card_count, cards}`, the first
   3 cards as `{title, area, problem, apply, result, effort}`.
 - `map` - `items`: the 3 topics with the newest dated entry as `{id, href,
-  title, area, added (that entry's title), date}`.
+  title, area, added (that entry's title), date, entry_count}`.
 - `foundations` - `items`: the 3 most recently updated concepts as `{id, href,
-  question, answer (one line, at most 160 characters), updated}`.
+  question, summary (the concept's whole summary as plain text), updated}`.
 - `community` - `thread: {id, href, title, board, score, comment_count,
-  top_comment?: {author, score, body (at most 240 characters)}}`.
+  top_comment?: {author, score, body}}`: `body` is whole within 280
+  characters, else cut after its last sentence that ends within them (at a
+  word, with an ellipsis, when no sentence does).
 
 A model or skill row links its detail page only when that page exists, else
 the section page. On a language other than the default, an item has

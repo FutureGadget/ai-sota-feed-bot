@@ -66,6 +66,8 @@
   <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
   <script>
     (function () {
+      // Set before the body is parsed, so CSS can keep crawler-only copy out of a scripted page from the first paint.
+      document.documentElement.setAttribute('data-scripted', '');
       var stored = null;
       // Storage access can throw (blocked cookies/private mode); the OS
       // preference alone still yields a valid theme attribute.
@@ -1101,8 +1103,10 @@
        an empty feed column. */
     .feed-seed { display: grid; gap: 0.75rem; }
     .feed-seed h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-    /* Crawler/no-JS copy of the home sections (pipeline/home_sections.py). */
+    /* Crawler/no-JS copy of the home sections (pipeline/home_sections.py).
+       Scripted readers never see it (data-scripted is set in <head>). */
     .home-sections { display: grid; gap: 1.25rem; margin-top: 2rem; }
+    html[data-scripted] .home-sections { display: none; }
     .home-sections > h2 { margin: 0; font-size: 1.05rem; }
     .home-section h2, .home-section h3 { margin: 0 0 0.35rem; font-size: 1rem; }
     .home-section ul { margin: 0; }
@@ -1516,7 +1520,7 @@
       </noscript>
     </section>
 
-    <!-- Not hidden: like the feed seed in #list, crawlers and no-JS readers read this copy. -->
+    <!-- Not hidden: crawlers and no-JS readers read this copy; the html[data-scripted] rule hides it from scripted readers. -->
     <section id="homeSections" class="home-sections" aria-labelledby="homeSectionsHead">
       <h2 id="homeSectionsHead">{{t:sections.title}}</h2>
       <!-- sections-seed:start -->

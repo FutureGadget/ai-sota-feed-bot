@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -88,7 +89,7 @@ def make_tree(root: Path) -> tuple[Path, Path]:
         "sources": {
             "lmarena": {"available": True, "attribution": "LMArena (arena.ai)", "url": "https://lmarena.example/"},
             "artificial_analysis": {"available": True, "attribution": "Artificial Analysis", "url": "https://artificialanalysis.ai/"},
-            "deepswe": {"available": False, "attribution": "DeepSWE", "url": "https://deepswe.example/"},
+            "deepswe": {"available": True, "attribution": "DeepSWE / Datacurve (https://deepswe.datacurve.ai/) - cost", "url": "https://deepswe.example/"},
         },
         "models": [
             {"slug": "qwenhigh", "base_slug": "qwen", "name": "Qwen (High)", "display_name": "Qwen", "url_slug": "qwen",
@@ -103,16 +104,23 @@ def make_tree(root: Path) -> tuple[Path, Path]:
             {"slug": "undated", "base_slug": "undated", "name": "Undated", "release_date": None},
         ],
     })
+    now = datetime.now(timezone.utc).isoformat()
+    offer = {"provider": "Alibaba", "tag": "alibaba", "rates": {"input": 0.2, "output": 1.0}, "checked_at": now}
+    _write(data / "models/pricing.json", {"version": 1, "catalog_checked_at": now, "models": {"alibaba/qwen": {
+        "id": "alibaba/qwen", "name": "Qwen", "created": None, "offers": [offer], "checked_at": now,
+        "source_url": "https://openrouter.ai/api/v1/models/alibaba/qwen/endpoints", "fingerprint": "f", "catalog_fingerprint": "f",
+    }}})
     _write(data / "skills/latest.json", {
         "generated_at": "2026-12-06T02:12:26+00:00",
         "lanes": {"rising": [
-            {"id": "acme-tools", "lead": "acme/tools", "stars": 4810, "dominant_capability": "orchestration", "reason": "first seen 2026-12-05"},
+            {"id": "acme-tools", "lead": "acme/tools", "stars": 4810, "dominant_capability": "orchestration",
+             "reason": "first seen 2026-12-05", "first_seen": "2026-12-05"},
             {"id": "beta-skill", "lead": "beta/skill", "stars": 10, "dominant_capability": "docs-files", "reason": "fast"},
         ]},
     })
 
     weekly = {"week": "2026-W49", "start": "2026-11-28", "end": "2026-12-04", "title": "Week 49",
-              "generated_at": "2026-12-04T21:10:47+00:00", "highlights": ["One.", "Two.", "Three.", "Four."],
+              "generated_at": "2026-12-04T21:10:47+00:00", "highlights": ["One.", "Two.", "Three.", "Four."], "article_count": 32,
               "categories": [{"name": "C", "articles": [{"url": "https://a.example/1", "title": "A1"}]}],
               "video": {"youtube_id": "abc123", "duration_s": 167.5, "title": "Video"}}
     older_week = {**weekly, "week": "2026-W48", "start": "2026-11-21", "end": "2026-11-27", "title": "Week 48", "video": None}
@@ -133,13 +141,14 @@ def make_tree(root: Path) -> tuple[Path, Path]:
         "agent-old": _topic("agent-old", ["2026-10-01"]),
         "agent-draft": _topic("agent-draft", ["2026-12-05"], status="draft"),
     }})
-    _write(data / "foundations/index.json", {"concepts": {
-        "context": _concept("context", "2026-12-04"),
+    concepts = {
+        "context": _concept("context", "2026-12-04", summary="Context is a **lifecycle**, not a *buffer*: see [the guide](https://x.example/) and `web_fetch`."),
         "evals": _concept("evals", "2026-12-02"),
         "sandbox": _concept("sandbox", "2026-11-20"),
         "older": _concept("older", "2026-10-01"),
         "unsectioned": _concept("unsectioned", "2026-12-06", sections=[]),
-    }})
+    }
+    _write(data / "foundations/index.json", {"concepts": concepts})
 
     daily = {"date": "2026-12-05", "title": "Daily", "categories": [{"name": "C", "articles": [{"url": "https://a.example/1", "title": "A1"}]}]}
     _write(data / "daily/2026-12-05.json", daily)
@@ -162,7 +171,7 @@ def make_tree(root: Path) -> tuple[Path, Path]:
              cards=[{**c, "title": f"카드 {n}", "problem": "문제.", "apply": "적용.", "result": "결과."} for n, c in enumerate(cards)])
     artifact("storyline", "beta", {**storylines["beta"], "label": "changed since"}, label="베타", editorial={"whats_new": "베타 소식"})
     artifact("storyline", "alpha", storylines["alpha"], label="알파", editorial={})
-    artifact("foundations", "context", _concept("context", "2026-12-04"), question="왜 컨텍스트?", summary="한 줄 답.")
+    artifact("foundations", "context", concepts["context"], question="왜 컨텍스트?", summary="**한** 줄 답.")
     artifact("topic", "agent-cost", _topic("agent-cost", ["2026-11-01", "2026-12-04"]), title="에이전트 비용")
 
     for page in ("weekly/2026-W49", "storyline/beta", "topic/agent-cost", "community/daily/2026-12-05", "playbook"):
@@ -218,6 +227,7 @@ class ShapeTest(FixtureTestCase):
         self.assertEqual((edition["id"], edition["highlights"]), ("weekly:2026-W49", ["One.", "Two.", "Three."]))
         self.assertEqual(edition["image"], "/og/weekly-2026-W49.png")
         self.assertEqual(edition["video"], {"youtube_id": "abc123", "duration_s": 167.5})
+        self.assertEqual((edition["title"], edition["article_count"]), ("Week 49", 32))
 
         playbook = self.section(payload, "playbook")["edition"]
         self.assertEqual((playbook["id"], playbook["card_count"], len(playbook["cards"])), ("playbook:2026-12-01", 5, 3))
@@ -227,16 +237,22 @@ class ShapeTest(FixtureTestCase):
         self.assertEqual([i["id"] for i in topics["items"]], ["map:agent-cost", "map:agent-latency", "map:agent-memory"])
         self.assertEqual((topics["items"][0]["added"], topics["items"][0]["date"]), ("agent-cost entry 2026-12-04", "2026-12-04"))
         self.assertEqual(topics["updated_at"], "2026-12-04")
+        self.assertEqual([i["entry_count"] for i in topics["items"]], [2, 1, 1])
 
         concepts = self.section(payload, "foundations")
         self.assertEqual([i["id"] for i in concepts["items"]], ["foundations:context", "foundations:evals", "foundations:sandbox"])
-        self.assertTrue(all(len(i["answer"]) <= 160 and "\n" not in i["answer"] for i in concepts["items"]))
+        self.assertEqual(
+            concepts["items"][0]["summary"],
+            "Context is a lifecycle, not a buffer: see the guide and web_fetch.",
+        )
+        self.assertNotIn("answer", concepts["items"][0])
+        long_summary = _concept("x", "2026-01-01")["summary"].strip()
+        self.assertEqual(concepts["items"][1]["summary"], long_summary)
 
         thread = self.section(payload, "community")["thread"]
         self.assertEqual(thread["href"], "/community/daily/2026-12-05")
         self.assertEqual((thread["score"], thread["comment_count"]), (742, 2))
         self.assertEqual(thread["top_comment"]["author"], "u/top")
-        self.assertLessEqual(len(thread["top_comment"]["body"]), 240)
 
     def test_a_section_with_nothing_published_is_left_out(self) -> None:
         empty = Path(self._tmp.name) / "empty"
@@ -319,7 +335,7 @@ class LanguageTest(FixtureTestCase):
         self.assertNotIn("lang", playbook)
 
         concept = self.section(payload, "foundations")["items"][0]
-        self.assertEqual((concept["question"], concept["answer"]), ("왜 컨텍스트?", "한 줄 답."))
+        self.assertEqual((concept["question"], concept["summary"]), ("왜 컨텍스트?", "한 줄 답."))
         self.assertNotIn("lang", concept)
 
         thread = self.section(payload, "community")["thread"]
@@ -341,7 +357,14 @@ class LanguageTest(FixtureTestCase):
         topic = self.section(payload, "map")["items"][0]
         self.assertEqual((topic["title"], topic["lang"], topic["localized_href"]), ("Topic agent-cost", "en", "/ko/topic/agent-cost"))
         self.assertEqual(self.section(payload, "foundations")["items"][1]["lang"], "en")
-        self.assertTrue(all(row["lang"] == "en" for row in self.section(payload, "radar")["skills"]["rows"]))
+
+    def test_radar_rows_never_carry_a_language(self) -> None:
+        # Model and skill names are not translated anywhere, so they are not English text on a localized page.
+        for code in locales.LOCALES:
+            radar = self.section(self.build(code), "radar")
+            for row in radar["models"]["rows"] + radar["skills"]["rows"]:
+                with self.subTest(code=code, row=row.get("name") or row.get("id")):
+                    self.assertNotIn("lang", row)
 
     def test_a_language_without_a_thread_shows_the_english_one(self) -> None:
         thread = self.section(self.build("ru"), "community")["thread"]
@@ -360,17 +383,71 @@ class RadarTest(FixtureTestCase):
         self.assertEqual((arena["score"], arena["score_label"], arena["href"]), (1400.5, "LMArena Elo", "/models"))
         self.assertEqual((models["rows"][2]["score"], models["rows"][2]["open_weights"]), (None, None))
 
-    def test_models_carry_the_attribution_of_every_available_source(self) -> None:
-        models = self.section(self.build(), "radar")["models"]
-        self.assertEqual(models["attribution"], [
-            {"name": "LMArena (arena.ai)", "url": "https://lmarena.example/"},
+    def models(self, count: int) -> dict:
+        config = [{**c, "models": count} if c["id"] == "radar" else c for c in home_sections.load_config()]
+        payload = home_sections.build(DEFAULT, self.data, self.web, config)
+        return self.section(payload, "radar")["models"]
+
+    def test_the_price_is_the_one_models_shows(self) -> None:
+        rows = self.section(self.build(), "radar")["models"]["rows"]
+        # 3 input to 1 output, from the OpenRouter offer; never a benchmark source's price.
+        self.assertEqual([r["price_blended_per_1m"] for r in rows], [0.4, None, None])
+
+    def test_attribution_names_the_sources_of_the_shown_numbers_with_their_sites(self) -> None:
+        self.assertEqual(self.models(3)["attribution"], [
             {"name": "Artificial Analysis", "url": "https://artificialanalysis.ai/"},
+            {"name": "LMArena (arena.ai)", "url": "https://arena.ai/"},
+            {"name": "OpenRouter", "url": "https://openrouter.ai/models"},
         ])
+
+    def test_a_source_whose_numbers_are_not_shown_is_not_listed(self) -> None:
+        names = [a["name"] for a in self.models(1)["attribution"]]
+        self.assertEqual(names, ["Artificial Analysis", "OpenRouter"])  # LMArena is available, its Elo row is not shown
+        (self.data / "models/pricing.json").unlink()
+        self.assertEqual([a["name"] for a in self.models(3)["attribution"]], ["Artificial Analysis", "LMArena (arena.ai)"])
+        self.assertNotIn("DeepSWE", json.dumps(self.models(3)))
+
+    def test_a_shown_score_always_lists_its_source(self) -> None:
+        source = {"AA index": "Artificial Analysis", "LMArena Elo": "LMArena (arena.ai)"}
+        for count in (1, 2, 3):
+            models = self.models(count)
+            names = {a["name"] for a in models["attribution"]}
+            for row in models["rows"]:
+                if row["score"] is not None:
+                    with self.subTest(count=count, row=row["name"]):
+                        self.assertIn(source[row["score_label"]], names)
+            if any(r["price_blended_per_1m"] is not None for r in models["rows"]):
+                self.assertIn("OpenRouter", names)
 
     def test_skills_link_a_family_page_only_when_it_exists(self) -> None:
         skills = self.section(self.build(), "radar")["skills"]
         self.assertEqual([(r["id"], r["href"]) for r in skills["rows"]], [("acme-tools", "/skills/acme-tools"), ("beta-skill", "/skills")])
         self.assertEqual(skills["rows"][0]["capability_label"], "Orchestration")
+        self.assertEqual([r["first_seen"] for r in skills["rows"]], ["2026-12-05", None])
+        self.assertNotIn("reason", skills["rows"][0])
+
+
+class TopCommentTest(FixtureTestCase):
+    def body_of(self, body: str) -> str:
+        path = self.data / "community/daily/2026-12-05.json"
+        post = json.loads(path.read_text(encoding="utf-8"))
+        post["threads"]["en"]["comments"][0]["body"] = body
+        _write(path, post)
+        return self.section(self.build(), "community")["thread"]["top_comment"]["body"]
+
+    def test_a_comment_within_the_limit_comes_through_whole(self) -> None:
+        body = "Saving you a click: the check is boring. " + "x" * 230 + " done."
+        self.assertLessEqual(len(body), 280)
+        self.assertEqual(self.body_of(body), body)
+
+    def test_a_long_comment_ends_at_its_last_sentence_within_the_limit(self) -> None:
+        first, second = "First sentence here. " + "a" * 150 + " ends.", "Second one is long " + "b" * 200 + "."
+        self.assertEqual(self.body_of(f"{first} {second}"), first)
+
+    def test_a_long_comment_with_no_sentence_end_is_cut_at_a_word(self) -> None:
+        body = self.body_of("Top comment " + "words " * 60)
+        self.assertLessEqual(len(body), 280)
+        self.assertTrue(body.endswith("words…"), body[-20:])
 
 
 class SeedTest(FixtureTestCase):
@@ -396,7 +473,7 @@ class CommittedPagesTest(unittest.TestCase):
                 html = render_home.output_path(code).read_text(encoding="utf-8")
                 self.assertEqual(render_home.seed_region(html, "sections"), home_sections.seed_block(payload, code))
 
-    def test_the_sections_follow_the_list_and_stay_visible(self) -> None:
+    def test_the_sections_follow_the_list_without_a_hidden_attribute(self) -> None:
         for code in locales.LOCALES:
             with self.subTest(code=code):
                 html = render_home.output_path(code).read_text(encoding="utf-8")
@@ -404,6 +481,18 @@ class CommittedPagesTest(unittest.TestCase):
                 self.assertLess(after_list.index('<section id="homeSections"'), after_list.index('id="readerTuningBanner"'))
                 self.assertRegex(after_list, r'<section id="homeSections" class="home-sections" aria-labelledby="homeSectionsHead">')
                 self.assertIn('id="homeSectionsHead"', after_list)
+
+    def test_scripted_readers_never_see_the_crawler_copy(self) -> None:
+        # The head marks a scripted document before the body is parsed and one rule hides the copy there,
+        # so it never paints and never shifts layout for them; crawlers and no-JS readers keep it.
+        for code in locales.LOCALES:
+            with self.subTest(code=code):
+                html = render_home.output_path(code).read_text(encoding="utf-8")
+                head = html.split("</head>", 1)[0]
+                inline = [body for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", head, re.S) if "src=" not in attrs]
+                self.assertTrue(any("document.documentElement.setAttribute('data-scripted', '')" in body for body in inline))
+                styles = "".join(re.findall(r"<style>(.*?)</style>", head, re.S))
+                self.assertIn("html[data-scripted] .home-sections { display: none; }", styles)
 
     def test_every_tracked_id_in_the_committed_files_names_a_record_on_disk(self) -> None:
         records = {

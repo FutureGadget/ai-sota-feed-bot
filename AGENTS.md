@@ -542,7 +542,8 @@ See `docs/status/home-section-metrics.md`.
   top ranked items) that `render_static_pages.py` owns, and a
   `<!-- sections-seed:start/end -->` region (the home sections as plain links)
   that `pipeline/home_sections.py` writes from the same payload as
-  `web/home-sections*.json`.
+  `web/home-sections*.json`. The head's inline script sets `data-scripted` on
+  `<html>` and one rule hides that region from scripted readers.
   `web/og/` holds per-edition Open Graph share cards from `pipeline/og_cards.py`
   (Pillow-optional; degrades to the committed/default card where absent).
   `web/lab-artifacts/` holds reviewed public evidence referenced by Agent Skill
@@ -628,7 +629,7 @@ See `docs/status/home-section-metrics.md`.
     modules (null until they ship) and `review_after_weeks`, read by
     `pipeline/home_section_metrics.py` and `ops_daily_summary.py`
   - `home_sections.yaml` - the home sections: their order, each one's rhythm
-    (`period_days`), whether it collapses once stale, item counts and text caps
+    (`period_days`), whether it collapses once stale, item counts and the comment cap
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
