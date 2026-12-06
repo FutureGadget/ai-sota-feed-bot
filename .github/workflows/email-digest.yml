@@ -148,7 +148,9 @@ jobs:
       - name: Send storyline follow alerts
         # Follow alerts are English and ride the 23:00 UTC daily run, never a
         # localized-only or US-morning run, so they go out once a day as before.
-        if: ${{ github.event.inputs.kind != 'weekly' && github.event.inputs.test_send != 'true' && github.event.inputs.locale != 'ko' && github.event.inputs.locale != 'ru' && github.event.inputs.locale != 'zh-tw' && github.event.inputs.slot != 'us' }}
+        # !cancelled(): the digest step exits 1 when one edition is held, and a
+        # step without a status check would then be skipped.
+        if: ${{ !cancelled() && github.event.inputs.kind != 'weekly' && github.event.inputs.test_send != 'true' && github.event.inputs.locale != 'ko' && github.event.inputs.locale != 'ru' && github.event.inputs.locale != 'zh-tw' && github.event.inputs.slot != 'us' }}
         continue-on-error: true
         env:
           EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
