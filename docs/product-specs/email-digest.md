@@ -160,8 +160,8 @@ previous day's recap a second time. Two rules now hold:
 
 - **The send waits for its recap.** `publish/recap_guard.py` runs before the
   send. It asks the recap routine's own rule which recap is due, and when that
-  recap is missing it merges the routine's recap pull request, or starts the
-  routine again. After 75 minutes it emails the owner and the run ends failed;
+  recap is missing it merges the routine's recap pull request, or waits for
+  the routine to publish. After 75 minutes it emails the owner and the run ends failed;
   the sender still runs and mails the newest recap only if that recap was
   never sent. With the recap on `main`, the send waits up to 20 minutes for a
   deploy that holds it. Runbook: `docs/how-to/email-digest-operations.md`, "Recap publish
