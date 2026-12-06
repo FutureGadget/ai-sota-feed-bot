@@ -3450,9 +3450,13 @@
       // today's brief, and the window never resets to empty at midnight.
       const rolling24h = !customRangeState.from && !customRangeState.to && presetDaysState === '1';
       if (rolling24h) {
-        const now = new Date();
-        from = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
-        to = now.toISOString();
+        // The window ends at the next five-minute mark, so every reader in
+        // those five minutes asks for one URL and the edge, which keeps a
+        // reply for five minutes, answers all but the first from its cache.
+        const step = 5 * 60 * 1000;
+        const end = Math.ceil(Date.now() / step) * step;
+        from = new Date(end - 24 * 60 * 60 * 1000).toISOString();
+        to = new Date(end).toISOString();
       } else if (!from && !to && presetDaysState !== 'all') {
         const n = Math.max(1, Number(presetDaysState || 1));
         const now = new Date();
