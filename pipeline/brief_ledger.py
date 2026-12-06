@@ -655,25 +655,36 @@ def _update_item(item: dict[str, Any], row: dict[str, Any], display: dict[str, A
         item["type"] = OPINION_TYPE
         changed = True
 
-    # A story admitted while unjudged can gain a real judgment later; the
-    # admission decision and seat do not change.
-    if item.get("judge_score") is None and merged.get("judge_score") is not None:
-        for field in (
-            "judge_score",
-            "judge_verdict",
-            "judge_category",
-            "judge_category_confidence",
-            "judge_signals",
-            "judge_evidence_chars",
-            "judge_model",
-            "judge_rubric_version",
-            "judge_judged_at",
-        ):
-            if merged.get(field) not in EMPTY:
-                item[field] = merged[field]
-        item.pop("judge_error", None)
-        changed = True
-    return changed
+    return _take_late_judgment(item, merged) or changed
+
+
+JUDGMENT_FIELDS = (
+    "judge_score",
+    "judge_verdict",
+    "judge_category",
+    "judge_category_confidence",
+    "judge_signals",
+    "judge_evidence_chars",
+    "judge_model",
+    "judge_rubric_version",
+    "judge_judged_at",
+)
+
+
+def _take_late_judgment(item: dict[str, Any], row: dict[str, Any]) -> bool:
+    """Give a card admitted while unjudged the judgment its story has since gained. True when it did.
+
+    The admission decision does not change. The judge score feeds the reader
+    score and the Brief's judge floor, so a card must have it before it is
+    stamped (``stamp_reader_fields``).
+    """
+    if item.get("judge_score") is not None or row.get("judge_score") is None:
+        return False
+    for field in JUDGMENT_FIELDS:
+        if row.get(field) not in EMPTY:
+            item[field] = row[field]
+    item.pop("judge_error", None)
+    return True
 
 
 def _within_six_hours(items: Iterable[dict[str, Any]], source: str, ts: datetime, *, bound_only: bool) -> int:
@@ -985,20 +996,22 @@ def stamp_previous_day(
     *,
     brief_dir: Path | None = None,
 ) -> int:
-    """Give yesterday's unlabelled cards the labels that reached the pool after midnight.
+    """Give yesterday's cards the judgment and the labels that reached the pool after midnight.
 
     A card admitted late in the day is served for 24 hours from yesterday's
-    file, which the day's own run no longer touches. Returns cards stamped.
+    file, which the day's own run no longer touches. The judgment comes first,
+    as in a same-day run, so the card is scored with its judge score. Returns
+    cards stamped, or cards that only took a judgment when none was stamped.
     """
     reader_cfg = load_reader_config()
     previous = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
-    return edit_items(
-        previous,
-        lambda cards: stamp_reader_fields(
-            {story_id(card): card for card in cards}, pool_rows, sightings, reader_cfg
-        ),
-        brief_dir=brief_dir,
-    )
+
+    def stamp(cards: list[dict[str, Any]]) -> int:
+        judged = sum(_take_late_judgment(card, pool_rows.get(normalize_url(card.get("url"))) or {}) for card in cards)
+        stamped = stamp_reader_fields({story_id(card): card for card in cards}, pool_rows, sightings, reader_cfg)
+        return stamped or judged
+
+    return edit_items(previous, stamp, brief_dir=brief_dir)
 
 
 def edit_items(
