@@ -137,6 +137,7 @@ one language with `locale`; blank means all.
 |---|---|---|
 | `--limit` | 400 pages per language | High enough that the time budget, not the count, bounds a catch-up run. |
 | `--max-minutes` | 30 per language | Starts no new page after 30 minutes, so the run holds the shared `feed-pipeline` group for at most about 1 hour 45 minutes (3 languages, plus the page in progress) on a catch-up day. |
+| `--workers` | `surfaces.static.workers` in `config/translation.json`: 4 | Pages translated at once. One request at a time made the 2026-12-06 run wait 73 of its 94 minutes on the API. Lower it if a run stops with `stopped=api_limit` on a rate limit. |
 | `--days` | 2 | Applies to the dated playbook, and to stories when a run names them. Storylines, foundations and topics are durable pages and ignore it. |
 | surfaces | `surfaces.static.default_surfaces` in `config/translation.json`: playbook, storyline, foundations, topic | Story pages are left out: about 140 new ones a day would be about 85% of the spend. Add `story` to the list, or dispatch with `surface: story`, to translate them. |
 
@@ -248,9 +249,10 @@ the start time as JSON.
    paid call. One branch covers every language of the run, so a language that
    fails is still checkpointed and published with the others.
 3. Translate: `scripts/translate.py --checkpoint <run-id>` pushes the branch
-   again after every page, translated or failed. Each push sends only the page
-   just written and the ledger. A checkpoint that cannot be pushed stops the
-   run.
+   again when a page finishes and 20 seconds have passed since the last push
+   (`CHECKPOINT_SECONDS`), and once more when each language ends. Each push
+   sends only the pages written since the last one and the ledger. A checkpoint
+   that cannot be pushed stops the run.
 4. Checkpoint: push the branch one last time after the paid step. This also runs
    after a partial failure or a cancellation, and it fails on a change outside
    the run's translation files.
@@ -265,8 +267,9 @@ the start time as JSON.
    dollars. Publishing the same checkpoint again is a no-op. Reusing an identity
    for different content fails. A run that saved nothing leaves no receipt.
 
-A runner that dies during the paid step loses the page in progress: its calls
-are not in the ledger and its text is not saved. Every finished page is on the
+A runner that dies during the paid step loses the pages in progress and the
+pages finished since the last push, 20 seconds of work at most: their calls are
+not in the ledger and their text is not saved. Everything earlier is on the
 checkpoint branch, and the next run of either paid workflow publishes it. A run
 that dies before its first page leaves a branch with no changes, which recovery
 deletes. Neither case blocks the next run.

@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -226,12 +227,20 @@ class CheckpointedRunTests(unittest.TestCase):
         self.git(root, "config", "user.email", "test@example.invalid")
         return root
 
-    def translate(self, pages, client):
+    def translate(self, pages, client, *, checkpoint_seconds=0, workers=1):
         with patch.object(static_translate.exporter, "build_export", return_value={"items": pages}):
             return static_translate.translate_candidates(
                 locale="ko", surfaces=None, target_id=None, limit=10, dry_run=False,
-                include_fresh=False, checkpoint_run=self.RUN, client=client,
+                include_fresh=False, checkpoint_run=self.RUN, checkpoint_seconds=checkpoint_seconds,
+                workers=workers, client=client,
             )
+
+    def checkpointed(self) -> list[str]:
+        """The pages on the run's checkpoint branch of the remote."""
+        saved = persistence.read_checkpoint(
+            self.runner, self.git(self.remote, "rev-parse", persistence.CHECKPOINT_BRANCHES + self.RUN).strip()
+        )
+        return sorted(path for path in saved["files"] if "/daily/" in path)
 
     def on_main(self, path):
         return json.loads(self.git(self.remote, "show", f"main:{path}"))
@@ -262,6 +271,43 @@ class CheckpointedRunTests(unittest.TestCase):
         )
         spent = json.loads(saved["files"]["data/i18n/translation_spend.json"]["after"])
         self.assertEqual(len(spent["history"]), 2)  # the request and its one retry
+
+    def test_pages_wait_for_the_checkpoint_interval_and_the_language_end_pushes_the_rest(self):
+        pages = [_candidate(name, f"Text {name}") for name in "abc"]
+        pushes = []
+        push = persistence.checkpoint
+        with patch.object(persistence, "checkpoint", side_effect=lambda *a: pushes.append(1) or push(*a)):
+            self.translate(pages, EchoClient(), checkpoint_seconds=3600)
+        self.assertEqual(len(pushes), 1)
+        self.assertEqual(self.checkpointed(), [page["artifact_path"] for page in pages])
+
+    def test_workers_translate_pages_at_once_and_every_call_is_metered(self):
+        workers = 4
+        together = threading.Barrier(workers, timeout=10)
+
+        class Meeting(EchoClient):
+            """Each request waits until ``workers`` requests are in flight; alone, it times out."""
+
+            def create(self, **kwargs):
+                together.wait()
+                return super().create(**kwargs)
+
+        pages = [_candidate(f"p{n}", f"Text {n}") for n in range(workers * 3)]
+        report = self.translate(pages, Meeting(), workers=workers)
+
+        self.assertEqual((report.translated, report.failed), (len(pages), 0))
+        self.assertEqual(self.checkpointed(), sorted(page["artifact_path"] for page in pages))
+        spend = json.loads((self.runner / "data/i18n/translation_spend.json").read_text())
+        self.assertEqual(len(spend["history"]), len(pages))
+        self.assertAlmostEqual(spend["usd"], sum(entry["usd"] for entry in spend["history"]), places=6)
+
+    def test_the_api_limit_stops_new_pages_with_several_workers(self):
+        pages = [_candidate(f"p{n}", f"Text {n}") for n in range(12)]
+        client = LimitedClient(allowed=2, output_tokens=50_000)
+        report = self.translate(pages, client, workers=3)
+        self.assertEqual((report.stopped, report.exit_code), ("api_limit", 0))
+        self.assertLess(len(client.calls), len(pages))
+        self.assertEqual(report.failed, 0)
 
     def test_a_checkpoint_that_cannot_be_saved_stops_the_run(self):
         pages = [_candidate(name, f"Text {name}") for name in "abc"]

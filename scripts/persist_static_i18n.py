@@ -4,8 +4,8 @@
 A run's checkpoint is one commit on the branch ``i18n-checkpoint/<run id>`` of
 origin: its parent is the main commit the run started from, and its tree adds
 the run's changes under data/i18n. ``prepare`` pushes it before any spending and
-the translator pushes it again after every page, so a runner that dies loses at
-most the page in progress. ``recover`` publishes every checkpoint branch it
+the translator pushes it again every few seconds as pages finish, so a runner
+that dies loses at most that much work and the pages in progress. ``recover`` publishes every checkpoint branch it
 finds, then deletes it.
 
 Publication uses a disposable worktree on fresh main. The spend ledger

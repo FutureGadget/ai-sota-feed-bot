@@ -4128,3 +4128,33 @@ content artifacts stay valid either way.
   their English changes.
 - **Rollback:** Revert the commit. Translated narrative stays in the artifacts,
   and the pages show the English narrative again.
+
+## 2026-12-06 - Translate several static pages at once, and checkpoint on a timer
+
+- **Decision:** `scripts/translate.py` translates `surfaces.static.workers`
+  pages at once (4) on a thread pool, one language after another. The
+  checkpoint branch is pushed when a page finishes and 20 seconds have passed
+  since the last push, and when a language ends, instead of after every page.
+- **Context:** The first run after the checkpoint branch (run 47623004358)
+  took 94 minutes for 745 pages. It sent one request at a time: 73 minutes
+  were the sum of the API's reply times (641 storylines at about 3 seconds, 59
+  foundations pages at about 17, 6 topics at about 4 minutes). Most of the
+  other 21 minutes was the push after each page, at about 1.7 seconds a page.
+  The run holds the queue the hourly feed shares, so the feed missed two runs.
+- **Rationale:** Pages are independent and the time is spent waiting, so
+  requests in parallel divide it without changing any request or reply. Four
+  is a first value chosen without knowing the key's rate limits: a rate limit
+  the SDK's retries cannot absorb stops the run as `api_limit`, which keeps
+  finished pages and is not a failure. A push per page bought a loss bound of
+  one page for a fifth of the run; 20 seconds of storylines is a few cents.
+  Lowering the model's effort would also shorten each reply, but it changes
+  the translations and needs a quality check first, so it is not part of this.
+- **Impact:** `scripts/translate.py` (`_translate_page`, `--workers`,
+  `CHECKPOINT_SECONDS`), `pipeline/translator.py` (`workers_for`, a lock around
+  `Ledger.record`), `config/translation.json`. Page logs are printed when a
+  page finishes, so they are no longer in candidate order. The 30 minutes per
+  language is unchanged and now covers about four times the pages (an
+  estimate, not yet measured on a paid run).
+- **Rollback:** Set `surfaces.static.workers` to 1 for one request at a time.
+  Revert the commit to return to a push per page.
+

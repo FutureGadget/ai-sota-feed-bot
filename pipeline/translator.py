@@ -20,6 +20,7 @@ import os
 import re
 import sys
 import tempfile
+import threading
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -141,6 +142,11 @@ def field_version(surface: str) -> int:
     return int(_read_policy()["surfaces"][surface].get("field_version", 1))
 
 
+def workers_for(surface: str) -> int:
+    """How many of the surface's jobs wait on the API at once (1 when the policy names none)."""
+    return max(1, int(_read_policy()["surfaces"][surface].get("workers", 1)))
+
+
 def thinking_for(surface: str) -> dict | None:
     """The surface's ``thinking`` request parameter, None to leave the model's default.
 
@@ -236,6 +242,8 @@ class Ledger:
     re-read on every operation, so a stale in-memory view never undercounts.
     """
 
+    _recording = threading.Lock()  # one lock for every Ledger: they may share a file
+
     def __init__(
         self,
         path: Path | str = DEFAULT_LEDGER_PATH,
@@ -260,14 +268,16 @@ class Ledger:
         return self._load()["usd"]
 
     def record(self, usd: float, *, key: str = "", surface: str = "") -> None:
-        state = self._load()
-        state["usd"] += usd
-        state["history"].append(
-            {"at": self._now().isoformat(), "key": key, "surface": surface, "usd": round(usd, 6)}
-        )
-        del state["history"][:-LEDGER_HISTORY_CAP]
-        state["usd"] = round(state["usd"], 6)
-        self._write(state)
+        # Read, add and write as one step: worker threads record at the same time.
+        with self._recording:
+            state = self._load()
+            state["usd"] += usd
+            state["history"].append(
+                {"at": self._now().isoformat(), "key": key, "surface": surface, "usd": round(usd, 6)}
+            )
+            del state["history"][:-LEDGER_HISTORY_CAP]
+            state["usd"] = round(state["usd"], 6)
+            self._write(state)
 
     def _write(self, state: dict) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)

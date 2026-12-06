@@ -18,7 +18,7 @@ Usage:
     # Every non-English language in config/locales.json, one after another:
     python scripts/translate.py --limit 400 --days 2 --max-minutes 30
 
-    # In CI, push the run's checkpoint after every page (the run id comes from
+    # In CI, push the run's checkpoint as pages finish (the run id comes from
     # `persist_static_i18n.py prepare`):
     python scripts/translate.py --limit 400 --checkpoint actions-123-1
 
@@ -30,8 +30,8 @@ fields whose English changed; the rest are reused (see "Field reuse" below).
 Spend is metered in USD by the ledger shared with the live feed
 (data/i18n/translation_spend.json). Each page is saved as soon as it is
 translated, so a stop at the API limit keeps everything done so far. With
---checkpoint it is also pushed to the run's checkpoint branch, so a runner that
-dies keeps every finished page.
+--checkpoint finished pages are also pushed to the run's checkpoint branch
+every 20 seconds, so a runner that dies loses at most that much work.
 """
 
 from __future__ import annotations
@@ -40,7 +40,9 @@ import argparse
 import hashlib
 import json
 import sys
+import threading
 import time
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -65,6 +67,9 @@ import persist_static_i18n as persistence  # noqa: E402
 # Surfaces whose Korean version the agent routine writes in the same run as
 # the English one (.agents/skills/daily-summary, weekly-summary).
 AGENT_TRANSLATED_SURFACES = {"daily", "weekly"}
+# Longest stretch of finished pages a dead runner can lose. A push to GitHub
+# takes over a second, so one per page cost a fifth of the 2026-12-06 run.
+CHECKPOINT_SECONDS = 20
 
 
 # ---------------------------------------------------------------------------
@@ -319,12 +324,16 @@ def translate_candidates(
     days: int | None = None,
     max_minutes: float | None = None,
     checkpoint_run: str | None = None,
+    checkpoint_seconds: float = CHECKPOINT_SECONDS,
+    workers: int = 1,
     client=None,
 ) -> RunReport:
     """Translate one language's candidates and write artifact files.
 
-    With ``checkpoint_run`` (a run ``persist_static_i18n.py prepare`` started),
-    the run's checkpoint is pushed after every page, written or failed.
+    ``workers`` pages are translated at once. With ``checkpoint_run`` (a run
+    ``persist_static_i18n.py prepare`` started), the run's checkpoint is pushed
+    whenever a page finishes and ``checkpoint_seconds`` have passed since the
+    last push, and once more when the language ends.
     """
     report = RunReport()
     if surfaces is None:
@@ -383,10 +392,13 @@ def translate_candidates(
     print(f"translate_static_spend locale={locale} usd_spent={ledger.spent:.4f}")
     model = translator.model_for("static")
     deadline = None if max_minutes is None else time.monotonic() + max_minutes * 60
+    clients = _Clients(client)
+    last_saved = time.monotonic()
 
-    def saved() -> bool:
+    def saved(*, due_only: bool) -> bool:
         """Push the checkpoint. False stops the run: nothing more is paid for that could be lost."""
-        if checkpoint_run is None:
+        nonlocal last_saved
+        if checkpoint_run is None or (due_only and time.monotonic() - last_saved < checkpoint_seconds):
             return True
         try:
             persistence.checkpoint(ROOT, checkpoint_run)
@@ -395,101 +407,156 @@ def translate_candidates(
             report.failed += 1
             report.stopped = "checkpoint"
             return False
+        last_saved = time.monotonic()
         return True
 
-    for i, candidate in enumerate(items, 1):
-        surface = candidate["surface"]
-        ident = candidate["id"]
-        status = candidate["status"]
-
-        if deadline is not None and time.monotonic() > deadline:
-            print(f"  STOP: the {max_minutes:g}-minute budget for {locale} is used; the rest wait for the next run")
-            report.stopped = "time_budget"
-            break
-
-        print(f"\n[{i}/{len(items)}] {surface}/{ident} ({status})")
-        print(f"  Title: {candidate.get('title', '')[:60]}")
-
-        # An acknowledged lost output was already paid for. A later scheduled run
-        # must not silently buy the identical text after metadata-only rebuilds.
-        try:
-            lost_run = persistence.lost_output_run(
-                ROOT, candidate["artifact_path"], candidate["source_hash"],
-                _candidate_payload_hash(candidate),
-            )
-        except persistence.PersistenceError as exc:
-            print(f"  STOP: unreadable persistence receipt: {exc}", file=sys.stderr)
-            report.failed += 1
-            report.stopped = "receipts"
-            break
-        if lost_run:
-            print(f"  SKIP: paid output unavailable run={lost_run} source_hash={candidate['source_hash']}")
-            report.skipped += 1
-            continue
-
-        if not candidate.get("source"):
-            print("  SKIP: No source data available")
-            report.failed += 1
-            continue
-
-        artifact_path = ROOT / candidate["artifact_path"]
-        entries = _candidate_entries(candidate)
-        plan = plan_page(stored(artifact_path), entries, version)
-        page_log = (
-            f"translate_static_page locale={locale} surface={surface} id={ident} status={status} "
-            f"fields={len(entries)} reused={len(plan.reused)} sent={len(plan.queued)}"
-        )
-        values = dict(plan.reused)
-        cost = 0.0
-        if plan.queued:
-            print(f"  Translating {len(plan.queued)} of {len(entries)} fields via {model}...", end="", flush=True)
-            start = time.monotonic()
-            try:
-                # Built on first use: a run that reuses every field needs no credentials.
-                client = client or translator.make_client()
-                [result] = translator.translate(
-                    [page_job(candidate, entries, plan.queued)], locale, "static", client=client, ledger=ledger
-                )
-            except Exception as exc:
-                if translator.is_api_limit(exc):
-                    print(" STOPPED")
-                    print(f"  STOP: the API key reached its limit ({exc}); not trying remaining candidates", file=sys.stderr)
+    # Pages are independent, so ``workers`` of them wait on the API at once.
+    # This thread alone starts pages, counts results and pushes checkpoints.
+    queue = iter(enumerate(items, 1))
+    running: set[Future[PageResult]] = set()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while True:
+            while not report.stopped and len(running) < workers:
+                if deadline is not None and time.monotonic() > deadline:
+                    print(f"  STOP: the {max_minutes:g}-minute budget for {locale} is used; the rest wait for the next run")
+                    report.stopped = "time_budget"
+                    break
+                following = next(queue, None)
+                if following is None:
+                    break
+                number, candidate = following
+                running.add(pool.submit(
+                    _translate_page, candidate, f"[{number}/{len(items)}]",
+                    locale=locale, version=version, model=model, old_artifact=stored(ROOT / candidate["artifact_path"]),
+                    clients=clients, ledger=ledger,
+                ))
+            if not running:
+                break
+            finished, running = wait(running, return_when=FIRST_COMPLETED)
+            for future in finished:
+                result = future.result()
+                for line, is_error in result.lines:
+                    print(line, file=sys.stderr if is_error else sys.stdout)
+                if result.outcome == "written":
+                    report.translated += 1
+                    report.fields_reused += result.reused
+                    report.fields_sent += result.sent
+                elif result.outcome == "skipped":
+                    report.skipped += 1
+                elif result.outcome == "failed":
+                    report.failed += 1
+                elif result.outcome == "receipts":
+                    report.failed += 1
+                    report.stopped = report.stopped or "receipts"
+                else:  # "api_limit": the page was not translated and is not a failure
                     report.stopped = "api_limit"
-                    break
-                print(f" FAILED ({time.monotonic() - start:.1f}s)")
-                print(f"  Error: {exc}", file=sys.stderr)
-                print(f"{page_log} result=failed")
-                report.failed += 1
-                # The failed page's calls are in the ledger.
-                if not saved():
-                    break
-                continue
-            print(f" done ({time.monotonic() - start:.1f}s)")
-            values |= {j: result.fields[str(j)] for j in plan.queued}
-            cost = result.cost_usd
-
-        translated = _translated_fields(entries, values)
-        for w in _validate_translation(translated, candidate["contract"], surface):
-            print(f"  WARNING: {w}")
-
-        artifact = _assemble_artifact(candidate, translated, model, i18n_fields.field_record(entries, version))
-        artifact_path.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps(artifact, ensure_ascii=False, indent=2) + "\n"
-        temporary_path = artifact_path.with_name(artifact_path.name + ".tmp")
-        temporary_path.write_text(text, encoding="utf-8")
-        temporary_path.replace(artifact_path)
-        print(f"  Written: {artifact_path.relative_to(ROOT)}")
-        print(f"{page_log} result=written usd={cost:.4f}")
-        report.translated += 1
-        report.fields_reused += len(plan.reused)
-        report.fields_sent += len(plan.queued)
-        if not saved():
-            break
+            if not saved(due_only=True):
+                break
+    if report.stopped != "checkpoint":
+        saved(due_only=False)
 
     print(f"translate_static_locale_done locale={locale} {report.log_fields()} usd_spent={ledger.spent:.4f}")
     if report.translated > 0:
         _rebuild_playbook_i18n_index(locale)
     return report
+
+
+class _Clients:
+    """One Anthropic client for the run, built on first use: a run that reuses every field needs no credentials."""
+
+    def __init__(self, client=None):
+        self._client = client
+        self._lock = threading.Lock()
+
+    def get(self):
+        with self._lock:
+            if self._client is None:
+                self._client = translator.make_client()
+            return self._client
+
+
+@dataclass
+class PageResult:
+    outcome: str  # "written", "failed", "skipped", "api_limit" or "receipts"
+    lines: list[tuple[str, bool]]  # the page's log, in order: (text, goes to stderr)
+    reused: int = 0
+    sent: int = 0
+
+
+def _translate_page(
+    candidate: dict[str, Any], label: str, *, locale: str, version: int, model: str,
+    old_artifact: dict[str, Any] | None, clients: _Clients, ledger: translator.Ledger,
+) -> PageResult:
+    """Translate one page and write its artifact. Runs on a worker thread and prints nothing."""
+    surface, ident, status = candidate["surface"], candidate["id"], candidate["status"]
+    lines: list[tuple[str, bool]] = [
+        (f"\n{label} {surface}/{ident} ({status})", False),
+        (f"  Title: {candidate.get('title', '')[:60]}", False),
+    ]
+
+    def done(outcome: str, **counts: int) -> PageResult:
+        return PageResult(outcome, lines, **counts)
+
+    # An acknowledged lost output was already paid for. A later scheduled run
+    # must not silently buy the identical text after metadata-only rebuilds.
+    try:
+        lost_run = persistence.lost_output_run(
+            ROOT, candidate["artifact_path"], candidate["source_hash"],
+            _candidate_payload_hash(candidate),
+        )
+    except persistence.PersistenceError as exc:
+        lines.append((f"  STOP: unreadable persistence receipt: {exc}", True))
+        return done("receipts")
+    if lost_run:
+        lines.append((f"  SKIP: paid output unavailable run={lost_run} source_hash={candidate['source_hash']}", False))
+        return done("skipped")
+
+    if not candidate.get("source"):
+        lines.append(("  SKIP: No source data available", False))
+        return done("failed")
+
+    artifact_path = ROOT / candidate["artifact_path"]
+    entries = _candidate_entries(candidate)
+    plan = plan_page(old_artifact, entries, version)
+    page_log = (
+        f"translate_static_page locale={locale} surface={surface} id={ident} status={status} "
+        f"fields={len(entries)} reused={len(plan.reused)} sent={len(plan.queued)}"
+    )
+    values = dict(plan.reused)
+    cost = 0.0
+    if plan.queued:
+        asked = f"  Translating {len(plan.queued)} of {len(entries)} fields via {model}..."
+        start = time.monotonic()
+        try:
+            [result] = translator.translate(
+                [page_job(candidate, entries, plan.queued)], locale, "static", client=clients.get(), ledger=ledger
+            )
+        except Exception as exc:
+            if translator.is_api_limit(exc):
+                lines.append((f"{asked} STOPPED", False))
+                lines.append((f"  STOP: the API key reached its limit ({exc}); not trying remaining candidates", True))
+                return done("api_limit")
+            lines.append((f"{asked} FAILED ({time.monotonic() - start:.1f}s)", False))
+            lines.append((f"  Error: {exc}", True))
+            lines.append((f"{page_log} result=failed", False))
+            return done("failed")
+        lines.append((f"{asked} done ({time.monotonic() - start:.1f}s)", False))
+        values |= {j: result.fields[str(j)] for j in plan.queued}
+        cost = result.cost_usd
+
+    translated = _translated_fields(entries, values)
+    for w in _validate_translation(translated, candidate["contract"], surface):
+        lines.append((f"  WARNING: {w}", False))
+
+    artifact = _assemble_artifact(candidate, translated, model, i18n_fields.field_record(entries, version))
+    artifact_path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(artifact, ensure_ascii=False, indent=2) + "\n"
+    temporary_path = artifact_path.with_name(artifact_path.name + ".tmp")
+    temporary_path.write_text(text, encoding="utf-8")
+    temporary_path.replace(artifact_path)
+    lines.append((f"  Written: {artifact_path.relative_to(ROOT)}", False))
+    lines.append((f"{page_log} result=written usd={cost:.4f}", False))
+    return done("written", reused=len(plan.reused), sent=len(plan.queued))
 
 
 def translate_locales(locales_to_run: Sequence[str], **options: Any) -> int:
@@ -554,7 +621,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--checkpoint", dest="checkpoint_run", metavar="RUN_ID",
-        help="Push this run's checkpoint branch after every page (see scripts/persist_static_i18n.py prepare)",
+        help="Push this run's checkpoint branch as pages finish (see scripts/persist_static_i18n.py prepare)",
+    )
+    parser.add_argument(
+        "--workers", type=int,
+        help="Pages translated at once (default: surfaces.static.workers in config/translation.json)",
     )
     parser.add_argument(
         "--include-fresh", action="store_true",
@@ -579,6 +650,7 @@ def main() -> int:
         days=args.days,
         max_minutes=args.max_minutes,
         checkpoint_run=args.checkpoint_run,
+        workers=args.workers or translator.workers_for("static"),
     )
 
 
