@@ -120,13 +120,40 @@ test('honeypot gets a neutral success without touching the provider', async () =
   assert.equal(calls.length, 0);
 });
 
+// The page an unfollow link opens has one button, which posts to the same link.
+function pressed(url) {
+  return new Request(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: '' });
+}
+
+test('opening an unfollow link changes nothing: it asks, and its button posts to the same link', async () => {
+  // A mail scanner fetches every link in a message.
+  const stopAll = `https://example.com/api/subscribe?c=c-123&s=*&t=${unfollowToken('test-key', 'c-123', '*')}`;
+  for (const url of [
+    `https://example.com/api/subscribe?c=c-123&s=gemini-3-8&t=${TOKEN_VECTOR}`,
+    `https://example.com/api/subscribe?c=c-123&s=claude-code&k=w&t=${WATCH_TOKEN_VECTOR}`,
+    stopAll,
+  ]) {
+    for (const method of ['GET', 'HEAD']) {
+      const { calls, fetchImpl } = mockProvider({});
+      const res = await withEnv(fetchImpl, () => GET(new Request(url, { method })));
+      assert.equal(res.status, 200);
+      assert.equal(calls.length, 0, `${method} must not reach the provider`);
+      assert.match(res.headers.get('Cache-Control'), /no-store/);
+      const page = await res.text();
+      const action = page.match(/<form method="post" action="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
+      assert.equal(new URL(action, url).href, new URL(url).href);
+      assert.match(page, /<button type="submit">/);
+    }
+  }
+});
+
 test('signed unfollow removes one story and keeps the rest', async () => {
   const { calls, fetchImpl } = mockProvider({
     ...baseRoutes,
     'GET /contacts/c-123': () => [200, { id: 'c-123', properties: { followed_storylines: 'gemini-3-8,gpt-6-astra' } }],
   });
   const url = `https://example.com/api/subscribe?c=c-123&s=gemini-3-8&t=${TOKEN_VECTOR}`;
-  const res = await withEnv(fetchImpl, () => GET(new Request(url)));
+  const res = await withEnv(fetchImpl, () => POST(pressed(url)));
   assert.equal(res.status, 200);
   const patch = calls.find((c) => c.method === 'PATCH');
   assert.deepEqual(patch.body, { properties: { followed_storylines: 'gpt-6-astra' } });
@@ -224,26 +251,26 @@ test('signed unwatch removes one topic and leaves story follows alone', async ()
     }],
   });
   const url = `https://example.com/api/subscribe?c=c-123&s=claude-code&k=w&t=${WATCH_TOKEN_VECTOR}`;
-  const res = await withEnv(fetchImpl, () => GET(new Request(url)));
+  const res = await withEnv(fetchImpl, () => POST(pressed(url)));
   assert.equal(res.status, 200);
   assert.deepEqual(calls.find((c) => c.method === 'PATCH').body, { properties: { watched_topics: 'mcp' } });
   assert.ok(!calls.some((c) => c.method === 'DELETE'));
   // The same token without k=w is a story link for a different subject.
-  const forged = await withEnv(fetchImpl, () => GET(new Request(url.replace('&k=w', ''))));
+  const forged = await withEnv(fetchImpl, () => POST(pressed(url.replace('&k=w', ''))));
   assert.equal(forged.status, 400);
 });
 
 test('unfollowing the last story keeps a watcher in the segment; stop-all clears both', async () => {
   const contact = () => [200, { id: 'c-123', properties: { followed_storylines: 'gemini-3-8', watched_topics: 'mcp' } }];
   let mock = mockProvider({ ...baseRoutes, 'GET /contacts/c-123': contact });
-  let res = await withEnv(mock.fetchImpl, () => GET(new Request(
+  let res = await withEnv(mock.fetchImpl, () => POST(pressed(
     `https://example.com/api/subscribe?c=c-123&s=gemini-3-8&t=${TOKEN_VECTOR}`)));
   assert.equal(res.status, 200);
   assert.deepEqual(mock.calls.find((c) => c.method === 'PATCH').body, { properties: { followed_storylines: '' } });
   assert.ok(!mock.calls.some((c) => c.method === 'DELETE'));
 
   mock = mockProvider({ ...baseRoutes, 'GET /contacts/c-123': contact });
-  res = await withEnv(mock.fetchImpl, () => GET(new Request(
+  res = await withEnv(mock.fetchImpl, () => POST(pressed(
     `https://example.com/api/subscribe?c=c-123&s=*&t=${unfollowToken('test-key', 'c-123', '*')}`)));
   assert.equal(res.status, 200);
   assert.deepEqual(mock.calls.find((c) => c.method === 'PATCH').body,
