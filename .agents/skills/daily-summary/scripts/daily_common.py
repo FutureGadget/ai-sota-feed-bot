@@ -331,7 +331,7 @@ def collect_day_articles(
     Known judge drops are removed unless ``include_dropped`` is set. Release
     items and release notes are exempt, and unjudged items pass through.
 
-    ``late_after`` is the previous bundle's build time. An article published
+    ``late_after`` is the newest run the previous bundle read. An article published
     up to three days before ``start`` that no run carried until after it is
     also kept, flagged ``late_arrival`` (``deck_bundle.collect_window_articles``).
     """
@@ -482,12 +482,20 @@ def rank_by_reader(articles, start, end):
     return deck_reader.rank_bundle("daily", articles, start, end, pool_dir=ROOT / "data" / "quality" / "pool")
 
 
-def previous_bundle_generated_at(bundle_id: str):
-    """Build time of this desk's previous input bundle, or None."""
+def previous_bundle_cutoff(bundle_id: str):
+    """The newest run this desk's previous input bundle read, or None."""
     _deck_quality()  # puts pipeline/ on sys.path
     import deck_bundle
 
-    return deck_bundle.previous_bundle_generated_at(DAILY_INPUT_DIR, bundle_id)
+    return deck_bundle.previous_bundle_cutoff(DAILY_INPUT_DIR, bundle_id)
+
+
+def runs_through(end: datetime):
+    """``run_at`` of the newest run snapshot a bundle ending at ``end`` reads, or None."""
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_bundle
+
+    return deck_bundle.runs_through(load_json(PROCESSED_RUNS_INDEX, []), end, parse_ts)
 
 
 def add_pool_articles(articles, start, end, include_types, exclude_urls, enabled=None):
