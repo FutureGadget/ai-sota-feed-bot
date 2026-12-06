@@ -586,8 +586,12 @@
         if (!res.ok) throw new Error('playbook_http_' + res.status);
         const edition = await res.json();
         renderEdition(edition);
-        document.documentElement.dataset.editorialOpened = `/playbook/${edition.date}`;
-        document.dispatchEvent(new CustomEvent('editorial:opened', { detail: { href: `/playbook/${edition.date}` } }));
+        // A localized edition is not checked against its English source, so it
+        // never marks the English edition read.
+        if (!LOCALIZED) {
+          document.documentElement.dataset.editorialOpened = `/playbook/${edition.date}`;
+          document.dispatchEvent(new CustomEvent('editorial:opened', { detail: { href: `/playbook/${edition.date}` } }));
+        }
         if (!date) loadSkillLabFeature();
         loadArchive(edition.date);
       } catch (err) {

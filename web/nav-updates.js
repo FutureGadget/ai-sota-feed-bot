@@ -15,6 +15,7 @@
     return vars ? text.replace(/\{(\w+)\}/g, function (match, name) { return name in vars ? vars[name] : match; }) : text;
   }
   var KEY = 'ai_feed_editorial_state_v2';
+  var LOCALE_PREFIX = /^\/[a-z]{2}(?:-[a-z]{2})?(?=\/)/;
   var ROUTE = { '/daily': 'daily', '/weekly': 'weekly', '/storylines': 'storylines',
     '/playbook': 'playbook', '/map': 'map', '/foundations': 'foundations', '/community': 'community' };
   var LABELS = { daily: tr('nav.daily', 'Daily recap'), weekly: tr('nav.weekly', 'Weekly recap'), storylines: tr('nav.storylines', 'Storylines'),
@@ -58,7 +59,8 @@
   // sets localized_href); item.href stays the identity for read state.
   function pageHref(item) {
     var h = item.localized_href;
-    return typeof h === 'string' && /^\/[a-z]{2}\//.test(h) && h.slice(3) === item.href ? h : item.href;
+    var prefix = typeof h === 'string' && LOCALE_PREFIX.exec(h);
+    return prefix && h.slice(prefix[0].length) === item.href ? h : item.href;
   }
   function validHref(href) {
     return typeof href === 'string' && /^\/(daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}|playbook\/(?:\d{4}-\d{2}-\d{2}|lab\/[a-z0-9-]+)|storyline\/[a-z0-9-]+|topic\/[a-z0-9-]+|foundations\/[a-z0-9-]+|community\/(?:daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}))$/.test(href);
@@ -210,9 +212,10 @@
   }
   function currentPage() {
     var path = location.pathname.replace(/\/+$/, '') || '/';
-    // Localized content may lag its English source. Do not acknowledge an
-    // English version merely because a translated page was opened.
-    if (/^\/[a-z]{2}\//.test(path)) return;
+    // Localized content may lag its English source, so a translated page never
+    // marks by its path. The renderer writes data-editorial-opened only on a
+    // translation that is current for its English source (see run()).
+    if (LOCALE_PREFIX.test(path)) return;
     if (/^\/playbook(?:\/|$)/.test(path)) return; // dynamic shells report successful render
     if (path === '/daily' || path === '/weekly') {
       var type = path.slice(1);
@@ -224,7 +227,7 @@
     if (validHref(path)) markOpened(path);
   }
   document.addEventListener('editorial:opened', function (event) {
-    if (!validHref(event.detail && event.detail.href) || /^\/[a-z]{2}\//.test(location.pathname)) return;
+    if (!validHref(event.detail && event.detail.href) || LOCALE_PREFIX.test(location.pathname)) return;
     readyPaths.add(event.detail.href);
     if (memory) { markOpened(event.detail.href); renderDesk();
       if (sectionPanel) renderCollection(sectionPanel, ROUTE[location.pathname], 3, 'section'); }
@@ -258,7 +261,7 @@
       data.items = data.items.filter(function (i) { return i && LABELS[i.section] && validHref(i.href) && typeof i.id === 'string' && /^[0-9a-f]{24}$/.test(i.version); });
       state.data = data;
       loadMemory(); currentPage(); readyPaths.forEach(markOpened);
-      if (!/^\/[a-z]{2}\//.test(location.pathname)) markOpened(document.documentElement.dataset.editorialOpened);
+      markOpened(document.documentElement.dataset.editorialOpened);
       renderDesk(); renderSections();
     }).catch(function () {
       var archive = document.getElementById('editorialUpdates');
@@ -267,7 +270,7 @@
   }
 
   // Keep the knowledge-universe's independent topic visit log compatible.
-  var topic = location.pathname.match(/^(?:\/[a-z]{2})?\/topic\/([a-z0-9][a-z0-9-]{0,80})\/?$/);
+  var topic = location.pathname.match(/^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/topic\/([a-z0-9][a-z0-9-]{0,80})\/?$/);
   if (topic) {
     try {
       var reads = JSON.parse(get('localStorage', 'ai_feed_topic_reads_v1') || '{}') || {};

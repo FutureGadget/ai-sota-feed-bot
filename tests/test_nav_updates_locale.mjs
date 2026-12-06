@@ -43,33 +43,45 @@ const item = (slug, extra = {}) => ({
 // Run the script as one page would: `dictionary` is that page's runtime source
 // (or none), `catalog` what /api/updates returns. Resolves with the URLs the
 // script fetched and the rows it drew into the desk's Latest updates panel.
-async function runPage({ dictionary = '', catalog }) {
+// `pathname` is the page's path, `opened` the data-editorial-opened attribute its
+// HTML carries, `storage` the browser's localStorage (shared across runs to model
+// another tab or a later visit).
+async function runPage({ dictionary = '', catalog, pathname = '/', opened, storage = new Map() }) {
   const fetched = [];
   const nav = new Element('nav');
+  const listeners = { document: {}, window: {} };
+  const on = (target) => (type, fn) => { (listeners[target][type] ||= []).push(fn); };
   const context = vm.createContext({
     URL, URLSearchParams, setTimeout, __reader: reader,
+    CustomEvent: class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } },
     fetch: (url) => { fetched.push(url); return Promise.resolve({ ok: true, json: async () => catalog }); },
-    location: { pathname: '/', search: '' },
+    location: { pathname, search: '' },
     matchMedia: () => ({ matches: false }),
     sessionStorage: { getItem: () => null, setItem() {} },
-    localStorage: { getItem: () => null, setItem() {} },
-    addEventListener() {},
+    localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, String(value)) },
+    addEventListener: on('window'),
     document: {
-      readyState: 'complete', head: new Element('head'), documentElement: { dataset: {} },
+      readyState: 'complete', head: new Element('head'), documentElement: { dataset: opened ? { editorialOpened: opened } : {} },
       createElement: (tag) => new Element(tag),
       querySelector: (selector) => (selector.startsWith('link[') ? new Element('link') : selector === '.site-nav-fallback' ? nav : null),
       querySelectorAll: () => [],
       getElementById: () => null,
-      addEventListener() {},
+      addEventListener: on('document'),
+      dispatchEvent: (event) => { (listeners.document[event.type] || []).forEach((fn) => fn(event)); return true; },
     },
   });
   vm.runInContext(dictionary || 'globalThis.window = globalThis;', context);
   vm.runInContext(SCRIPT, context);
-  await context.llmDigestUpdates.promise;
+  const loaded = context.llmDigestUpdates.promise;
+  await loaded;
   await new Promise((resolve) => setTimeout(resolve, 0));
   const rows = nav.inserted ? nav.inserted.find((el) => el.tag === 'li') : [];
-  return { fetched, rows };
+  const fire = (target, type, event = {}) => (listeners[target][type] || []).forEach((fn) => fn({ type, ...event }));
+  return { fetched, rows, storage, api: context.llmDigestUpdates, fire };
 }
+
+const STATE_KEY = 'ai_feed_editorial_state_v2';
+const seen = (storage, entry) => JSON.parse(storage.get(STATE_KEY) || '{"seen":{}}').seen[entry.id] === entry.version;
 
 const catalog = (...items) => ({ catalog_version: 1, now: '2026-11-23T00:00:00Z', items });
 const korean = uiRuntime(read('../web/ko/index.html'));
@@ -130,4 +142,32 @@ test('on the Korean page a desk link opens the Korean page when the item has one
     'Title en': '/storyline/en',
     'Title bad': '/storyline/bad',
   });
+});
+
+const thread = (edition) => item('x', { id: `community:daily:${edition}`, section: 'community', section_label: 'Community', href: `/community/daily/${edition}` });
+
+test('opening a community thread marks it read', async () => {
+  const entry = thread('2026-12-05');
+  const { storage } = await runPage({ catalog: catalog(entry, thread('2026-12-04')), pathname: '/community/daily/2026-12-05' });
+  assert.equal(seen(storage, entry), true);
+  assert.equal(seen(storage, thread('2026-12-04')), false, 'its sibling stays unread');
+});
+
+test('a translated page marks its English item read only when the renderer marked it current', async () => {
+  const entry = item('kimi');
+  const current = await runPage({ dictionary: korean, catalog: catalog(entry), pathname: '/ko/storyline/kimi', opened: '/storyline/kimi' });
+  assert.equal(seen(current.storage, entry), true, 'a current translation acknowledges the English version');
+  const lagging = await runPage({ dictionary: korean, catalog: catalog(entry), pathname: '/ko/storyline/kimi' });
+  assert.equal(seen(lagging.storage, entry), false, 'a lagging translation carries no mark and acknowledges nothing');
+  const zh = await runPage({ catalog: catalog(entry), pathname: '/zh-tw/storyline/kimi' });
+  assert.equal(seen(zh.storage, entry), false, 'a zh-tw path is a localized path too');
+});
+
+test('a localized playbook shell event never marks the English edition', async () => {
+  const entry = item('pb', { id: 'playbook:2026-12-01', section: 'playbook', href: '/playbook/2026-12-01' });
+  for (const pathname of ['/ko/playbook', '/zh-tw/playbook']) {
+    const page = await runPage({ catalog: catalog(entry), pathname });
+    page.fire('document', 'editorial:opened', { detail: { href: '/playbook/2026-12-01' } });
+    assert.equal(seen(page.storage, entry), false, pathname);
+  }
 });
