@@ -1,15 +1,16 @@
 {
  "slug": "gpu-inference",
  "label": "GPU Inference",
- "item_count": 3,
- "day_count": 3,
- "source_count": 2,
+ "item_count": 4,
+ "day_count": 4,
+ "source_count": 3,
  "first_seen": "2026-11-22T06:27:00+00:00",
- "last_updated": "2026-12-01T03:17:52+00:00",
- "generated_at": "2026-12-03T00:11:57.799863+00:00",
+ "last_updated": "2026-12-04T14:36:10.952408+00:00",
+ "generated_at": "2026-12-06T00:11:41.530299+00:00",
  "sources": [
   "hackernews_ai",
-  "infoq_ai_ml"
+  "infoq_ai_ml",
+  "skill_radar_launches"
  ],
  "days": [
   {
@@ -22,8 +23,7 @@
      "type": "news",
      "summary_1line": "The captured page is an InfoQ listing of architecture podcasts and online practitioner events, with no details on AWS Lambda GPU inference.",
      "sid": "9e6bd2a43844cbfa",
-     "published": "2026-11-22T06:27:00+00:00",
-     "editor_note": "Serverless entry point: shared-model GPU inference inside Lambda, per the headline."
+     "published": "2026-11-22T06:27:00+00:00"
     }
    ]
   },
@@ -37,8 +37,7 @@
      "type": "news",
      "summary_1line": "Explains network design for inference on a few GPU nodes, using a 4-server, 8-GPU example running Llama 3.3 70B with vLLM, and argues that request handling and session count matter more than GPU-to-GPU bandwidth.",
      "sid": "2714f44b3c3e9482",
-     "published": "2026-11-25T15:08:38+00:00",
-     "editor_note": "Worked sizing example arguing the network bottleneck is sessions, not GPU bandwidth."
+     "published": "2026-11-25T15:08:38+00:00"
     }
    ]
   },
@@ -52,51 +51,24 @@
      "type": "news",
      "summary_1line": "ModelOS is a Rust operating system with no processes, user space or file system that boots directly into LLM inference and training on a GPU machine, managing models rather than general-purpose OS abstractions.",
      "sid": "ed846439828328b8",
-     "published": "2026-12-01T03:17:52+00:00",
-     "editor_note": "Removes the general-purpose OS layer entirely for a model-only runtime."
+     "published": "2026-12-01T03:17:52+00:00"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "items": [
+    {
+     "title": "flyx: FLYX is a Zero-dependency local LLM inference engine in a ~50 MB binary — native long context, tuned per GPU, built-in speculative decoding...",
+     "url": "https://github.com/enwove/flyx",
+     "source": "skill_radar_launches",
+     "type": "news",
+     "summary_1line": "FLYX is a zero-dependency local LLM inference engine packaged as a binary of about 50 MB, with native long-context support, per-GPU tuning, built-in speculative decoding and a web dashboard.",
+     "why_it_matters": "Matches feed focus: agent.",
+     "sid": "0be41606217a3f42",
+     "published": "2026-12-04T14:36:10.952408+00:00"
     }
    ]
   }
- ],
- "editorial": {
-  "tldr": "This is a loose thread, not one developing event: three separate pieces on where GPU inference runs. It began with AWS Lambda running GPU inference with 48 concurrent invocations sharing one model per GPU, then an APNIC post on network design for inference across a few GPU nodes.",
-  "stale": false,
-  "whats_new": "ModelOS, a Rust OS with no processes, user space or file system, boots a GPU machine straight into LLM inference and training and manages models instead of general-purpose OS abstractions.",
-  "why_it_matters": "Each item moves a different layer of the inference stack (serverless runtime, cluster network, operating system), so where the GPU-serving bottleneck sits depends on which layer you own.",
-  "take_for_builders": "Before buying faster interconnect for a few-node vLLM deployment, measure request handling and concurrent session counts first; wait for Lambda's GPU limits before planning a serverless move.",
-  "beats": [
-   {
-    "kicker": "SERVERLESS",
-    "tone": "launch",
-    "headline": "AWS Lambda runs GPU inference, 48 concurrent invocations sharing one model per GPU",
-    "summary": "Known from the headline only; the captured page held no details.",
-    "sids": [
-     "9e6bd2a43844cbfa"
-    ]
-   },
-   {
-    "kicker": "CLUSTER",
-    "tone": "rising",
-    "headline": "Small-cluster network design: request handling beats GPU-to-GPU bandwidth",
-    "summary": "A 4-server, 8-GPU Llama 3.3 70B on vLLM example.",
-    "sids": [
-     "2714f44b3c3e9482"
-    ]
-   },
-   {
-    "kicker": "NOW",
-    "tone": "now",
-    "headline": "ModelOS strips the OS down to a model runtime on bare metal",
-    "sids": [
-     "ed846439828328b8"
-    ]
-   }
-  ],
-  "open_questions": [
-   "What GPU types, memory limits and pricing does Lambda's GPU inference support?",
-   "Does ModelOS publish throughput or latency numbers against a Linux plus vLLM baseline?",
-   "Do the APNIC sizing conclusions hold for models larger than 70B or for multi-node tensor parallelism?"
-  ],
-  "generated_at": "2026-12-02T00:13:38Z"
- }
+ ]
 }
