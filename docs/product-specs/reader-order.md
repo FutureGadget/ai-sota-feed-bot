@@ -65,7 +65,7 @@ Known limit: a first-party launch that the research lane carries counts as a pap
 
 Every other labelled card follows by score (`reader_seat: ranked`). Cards without labels come last, newest first (`reader_seat: unlabelled`). One exception keeps the Brief readable while labels are thin: while fewer than twelve cards hold a seat, the newest unlabelled cards take the free places, ahead of the ranked cards. With a seat free, a ranked card is one the seat floor, the judge floor or a noise label kept out, and a story nobody has labelled yet is the better guess.
 
-A ranked card that outscored the last seated card carries `reader_held`, which says what rule kept it out. With a seat still free, only `judge` and `account` can apply:
+A ranked card that outscored the last seated card, and scores at or above the seat floor, carries `reader_held`, which says what rule kept it out. A card under the seat floor carries none: no rule kept it out, its score did. With a seat still free, only `judge` and `account` can apply:
 
 - `account`: an earlier post from the same X account took the seat.
 - `changed_limit`: a `changed` story past the three changed seats. That limit is hard.
