@@ -20,6 +20,9 @@ const ids = (rows) => rows.map((r) => r.card.id);
 const served = (rows) => rows.map((r) => r.card.served);
 
 test('the owner-approved trial day composes the approved top 12', () => {
+  // Unchanged by the 0.25 seat floor and the end of the paper limit: the twelfth scores 0.347, and the
+  // twelve hold three new papers, which the limit allowed. The fixture's scores predate the vouch factor,
+  // which changes a card's score; this order only reads it.
   const order = readerOrder(trial);
   const top = served(order.slice(0, 12));
   assert.deepEqual(top, [8, 11, 19, 15, 1, 36, 29, 42, 47, 12, 14, 44]);
@@ -54,7 +57,7 @@ test('with no labelled card the Brief is every card, newest first', () => {
 test('seated cards lead by score, unlabelled ones take the free places, newest first', () => {
   const cards = [
     card('u-old', null, { first_seen: '2026-12-05T01:00:00Z' }),
-    card('low', ['proven', 'core', 0.2]),
+    card('low', ['proven', 'core', 0.3]),
     card('u-new', null, { first_seen: '2026-12-05T09:00:00Z' }),
     card('high', ['changed', 'core', 0.9]),
     card('noise', ['noise', 'core', 0.95]),
@@ -216,6 +219,12 @@ test('a labelled card under the seat floor takes no seat, and unlabelled stories
   assert.deepEqual(order.map((r) => r.seat), ['proven', 'unlabelled', 'ranked']);
   const allLabelled = readerOrder([weak, strong], { size: 2 });
   assert.deepEqual(allLabelled.map((r) => r.card.id), ['strong', 'weak'], 'with nothing else to show, the weak card still follows');
+});
+
+test('the seat floor is 0.25: a card at the floor takes a seat and one just under it does not', () => {
+  assert.equal(READER_ORDER_DEFAULTS.seatFloor, 0.25);
+  const order = readerOrder([card('at', ['proven', 'core', 0.25]), card('under', ['new', 'core', 0.2499]), card('launch', ['new', 'core', 0.21])]);
+  assert.deepEqual(order.map((r) => [r.card.id, r.seat]), [['at', 'proven'], ['under', 'ranked'], ['launch', 'ranked']]);
 });
 
 test('papers have no seat limit of their own: four strong new papers take four seats', () => {

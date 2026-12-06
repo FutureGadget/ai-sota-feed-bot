@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -262,9 +263,21 @@ class SharedConfigTest(unittest.TestCase):
                 "extra_new_decay": 0.7,
                 "extra_new_floor": 0.3,
                 "judge_floor": 0.6,
-                "seat_floor": 0.2,
+                "seat_floor": 0.25,
             },
         })
+
+    def test_the_feed_apis_fallback_numbers_equal_the_config(self):
+        source = (ROOT / "lib" / "reader-order.js").read_text(encoding="utf-8")
+
+        def block(name: str) -> dict[str, str]:
+            body = re.search(name + r"[^{]*\{(.*?)\}", source, re.S).group(1)
+            return dict(re.findall(r"(\w+): '?([\w.]+)'?,", body))
+
+        names = block("const COMPOSITION_KEYS =")
+        defaults = block("READER_ORDER_DEFAULTS =")
+        self.assertEqual(set(names), set(reader_rank.COMPOSITION_KEYS))
+        self.assertEqual({key: float(defaults[names[key]]) for key in names}, {k: float(v) for k, v in CFG["composition"].items()})
 
     def test_a_config_missing_a_composition_number_does_not_load(self):
         broken = copy.deepcopy(CFG)
