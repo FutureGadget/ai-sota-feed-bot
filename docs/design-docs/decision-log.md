@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (A cached API reply is sent with the cache policy it was stored with)
+
+- **Decision:** The Worker stores each cacheable API reply with a second header that holds its `Cache-Control`. On a cache hit it sends the reply with that policy and without the extra header.
+- **Context / Problem:** The Worker returned the cached copy as the edge handed it back. That copy has the zone's browser lifetime added: measured on production on 2026-12-06, a first `/api/updates` reply carried `s-maxage=300, stale-while-revalidate=3600` and the next one `cf-cache-status: HIT` with `max-age=14400, s-maxage=300, stale-while-revalidate=3600`. The same happened on `/api/daily`, `/api/playbook`, `/api/storylines`, `/api/client-config` and `/rss.xml`. A browser that got the cached copy may reuse it for four hours, so Desk counts, "New" marks and the "Also new" rows stay as they were.
+- **Options considered:** Change the zone's Browser Cache TTL to "Respect Existing Headers" (not done: it is an account setting outside the repository, it applies to the whole zone, and the code would still depend on it). Strip `max-age` from a cached reply (rejected: it would also remove a `max-age` a handler sets on purpose). Stop caching API replies (rejected: the cache is what keeps bot traffic from running the handlers).
+- **Impact:** `worker/src/index.js` (`withStoredPolicy`, `STORED_POLICY_HEADER`). A reply cached before the deploy has no stored policy and is sent as before until it expires. That the edge leaves a reply the Worker builds unchanged is inferred from the first, uncached reply; it is confirmed only on production, by requesting one API path twice after the deploy.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.
