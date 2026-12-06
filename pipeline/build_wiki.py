@@ -162,6 +162,18 @@ def md_inline(text: str) -> str:
     return out
 
 
+def md_plain(text: str) -> str:
+    """The text ``md_inline`` would show: link text, and no emphasis or code marks.
+
+    Line breaks stay, so a text without marks compiles to the same string as
+    before and its translations stay current.
+    """
+    out = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", text)
+    out = re.sub(r"\*\*([^*]+)\*\*", r"\1", out)
+    out = re.sub(r"(?<![*\w])\*([^*\s][^*]*)\*(?![*\w])", r"\1", out)
+    return re.sub(r"`([^`]+)`", r"\1", out)
+
+
 def md_to_html(text: str) -> str:
     """Render a section body: blank-line paragraphs + ``- ``/``* `` bullet lists."""
     blocks: list[str] = []
@@ -492,7 +504,7 @@ def build_index(
                 evidence.append(ev)
 
         sections = [(h, b) for h, b in p.get("sections", []) if b]
-        summary = next((b for h, b in sections if h == "TL;DR"), "")
+        summary = md_plain(next((b for h, b in sections if h == "TL;DR"), ""))
         latest = own[0]["date"] if own else ""
         page_updated = as_date(p.get("updated"))
         themes = []
