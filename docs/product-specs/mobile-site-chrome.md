@@ -168,6 +168,9 @@ At widths up to and including `640px`:
   brand's name does not fit beside the actions (Russian at 390px, English at
   360px), the name is hidden whole and the brand mark remains as the home
   link, named by its `aria-label`. The name is never cut mid-word.
+- The Editor's Desk count sits on the corner of its button and takes no room
+  in the row, so whether the name shows depends only on the language and the
+  width, never on how much the reader has left unread.
 - `Editor's Desk` is visibly labeled; it is not an icon-only hamburger.
 - The page title and supporting status appear beneath the site bar.
 - A contextual picker, when present, appears immediately after the page title
