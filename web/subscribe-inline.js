@@ -7,7 +7,8 @@
 (() => {
   const SUBSCRIBED_KEY = "ai_feed_email_subscribed_v1";
   const NUDGE_DONE_KEY = "ai_feed_subscribe_nudge_done_v1";
-  // Korean pages sign readers up for the Korean edition.
+  // A page signs readers up for the edition in its own language. The API
+  // falls back to English for a language with no edition.
     // UI text comes from the page's dictionary (the global t(), written by
     // pipeline/render_home.py) where the page has one. The English fallback serves
     // pages without it; tests/test_ui_dictionary.py pins every fallback to
@@ -19,7 +20,7 @@
     const text = found === key ? fallback : found;
     return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
   };
-  const pageLocale = () => ((document.documentElement.lang || "").toLowerCase().startsWith("ko") ? "ko" : "en");
+  const pageLocale = () => (document.documentElement.lang || "en").toLowerCase();
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const CTA_SELECTOR = "a[data-subscribe-inline]:not([data-subscribe-inline-done])";
   const viewed = new Set();
