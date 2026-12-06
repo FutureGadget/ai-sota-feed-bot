@@ -3,8 +3,12 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 import {
+  LESSON_REPLAY_DAYS,
   SECTIONS,
   indexHtml,
+  lessonHtml,
+  lessonOfTheDay,
+  localDay,
   parsePayload,
   sectionHtml,
   sectionNews,
@@ -216,3 +220,107 @@ test('no rule draws the zone while the page has hidden it', () => {
     assert.match(selector, /:not\(\[hidden\]\)/, `${selector} also draws a hidden zone`);
   }
 });
+
+// Today's lesson: the pick rule and the rail markup.
+
+const pool = (...days) => days.map((day, i) => ({ id: `i${i}`, day }));
+const dayNumber = (day) => Date.parse(`${day}T00:00:00Z`) / DAY;
+const daysFrom = (start, count) => Array.from({ length: count }, (_, n) => new Date(Date.parse(`${start}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10));
+
+test('an item premieres on its day plus its place among the items of that day', () => {
+  const items = pool('2026-12-01', '2026-12-01', '2026-12-01', '2026-11-24');
+  assert.equal(lessonOfTheDay(items, '2026-12-01').id, 'i0');
+  assert.equal(lessonOfTheDay(items, '2026-12-03').id, 'i2', 'the third card of a Dec 1 edition premieres Dec 3');
+  assert.equal(lessonOfTheDay(items, '2026-11-24').id, 'i3');
+});
+
+test('when two items premiere the same day, the newer batch wins', () => {
+  // The eighth card of the Nov 24 edition would premiere Dec 1, the day the Dec 1 edition starts.
+  const items = pool('2026-12-01', ...Array(8).fill('2026-11-24'));
+  assert.equal(lessonOfTheDay(items, '2026-12-01').id, 'i0');
+  assert.equal(lessonOfTheDay(items, '2026-11-30').id, 'i7');
+});
+
+test(`a day with no premiere replays only items that premiered more than ${LESSON_REPLAY_DAYS} days before`, () => {
+  const items = pool('2026-12-01', '2026-11-20', '2026-11-10', '2026-11-01');
+  const archive = items.slice(1);
+  assert.equal(lessonOfTheDay(items, '2026-12-07'), archive[dayNumber('2026-12-07') % archive.length]);
+  const fortnight = daysFrom('2026-12-02', LESSON_REPLAY_DAYS);
+  assert.ok(fortnight.every((day) => lessonOfTheDay(items, day).id !== 'i0'), 'a card does not come back within two weeks of its premiere');
+  assert.equal(new Set(fortnight.map((day) => lessonOfTheDay(items, day).id)).size, 3, 'the rotation reaches every older card');
+  const later = daysFrom('2026-12-16', 4).map((day) => lessonOfTheDay(items, day).id);
+  assert.ok(later.includes('i0'), 'once its two weeks are over, the card joins the replay');
+});
+
+test('with nothing older than two weeks, the replay rotates over the whole pool; a future premiere waits for its day', () => {
+  const items = pool('2026-12-05', '2026-12-05', '2026-12-04');
+  assert.equal(lessonOfTheDay(items, '2026-12-10'), items[dayNumber('2026-12-10') % items.length]);
+  const withFuture = pool('2026-12-09', '2026-11-01');
+  for (const day of daysFrom('2026-12-01', 8)) assert.equal(lessonOfTheDay(withFuture, day).id, 'i1', day);
+  assert.equal(lessonOfTheDay(withFuture, '2026-12-09').id, 'i0');
+});
+
+test('the pick is the same for every reader on a day, and null with nothing to pick', () => {
+  const items = EN.lesson.techniques;
+  assert.equal(lessonOfTheDay(items, '2026-12-20'), lessonOfTheDay([...items], '2026-12-20'));
+  assert.equal(lessonOfTheDay([], '2026-12-20'), null);
+  assert.equal(lessonOfTheDay(undefined, '2026-12-20'), null);
+  assert.equal(lessonOfTheDay(items, 'not a day'), null);
+});
+
+test('the local day is the calendar day where the reader is, not the UTC one', () => {
+  assert.equal(localDay(new Date(2026, 11, 7, 0, 30)), '2026-12-07');
+  assert.equal(localDay(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
+});
+
+const technique = (extra = {}) => ({
+  id: 'pb-x', href: '/playbook/2026-12-01', day: '2026-12-01', title: 'Pin the `model` id', area: 'Safety', effort: 'low',
+  problem: 'Problem text.', apply: `Apply ${'every word '.repeat(80)}to the end.`, result: 'Result text.', ...extra,
+});
+const concept = (extra = {}) => ({
+  id: 'foundations:evals', href: '/foundations/evals', day: '2026-12-04', question: 'What should an eval measure?',
+  summary: `Summary ${'that keeps going '.repeat(40)}done.`, ...extra,
+});
+
+test('the lesson shows the technique and the concept in full, code spans rendered', () => {
+  const html = lessonHtml({ techniques: [technique()], concepts: [concept()] }, '2026-12-01', ctx());
+  assert.ok(html.includes(technique().apply), 'a long apply is never cut');
+  assert.ok(html.includes(concept().summary), 'a long summary is never cut');
+  assert.match(html, /Pin the <code>model<\/code> id/);
+  assert.match(html, /<h2 id="fpLessonTry">Try this today<\/h2><span class="fp-ls-src">Playbook · Safety · low effort<\/span>/);
+  assert.match(html, /<h2 id="fpLessonConcept">Concept of the day<\/h2>/);
+  assert.match(html, /<dt>Problem<\/dt><dd>Problem text\.<\/dd>/);
+  assert.match(html, /<a class="fp-ls-more" href="\/playbook" data-lesson-id="pb-x" data-lesson-target="more">More techniques →<\/a>/);
+  assert.match(html, /<a class="fp-ls-more" href="\/foundations\/evals" data-lesson-id="foundations:evals" data-lesson-target="more">Read the explanation →<\/a>/);
+  assert.doesNotMatch(html, /\bnull\b|\bundefined\b|NaN/);
+});
+
+test('lesson links use the localized page when there is one, and an English item is marked', () => {
+  const html = lessonHtml({
+    techniques: [technique({ localized_href: '/ko/playbook/2026-12-01', lang: 'en' })],
+    concepts: [concept({ localized_href: '/ko/foundations/evals' })],
+  }, '2026-12-01', ctx({ localHref: (path) => `/ko${path}` }));
+  const [tech, con] = html.split('data-lesson="concept"');
+  assert.match(tech, /<a href="\/ko\/playbook\/2026-12-01" data-lesson-id="pb-x" data-lesson-target="title" lang="en">/);
+  assert.match(tech, /<dd lang="en">Problem text\.<\/dd>/);
+  assert.match(tech, />English</);
+  assert.match(tech, /href="\/ko\/playbook"/);
+  assert.match(con, /href="\/ko\/foundations\/evals"/);
+  assert.doesNotMatch(con, /lang="en"|>English</);
+});
+
+test('one pool makes one block, and no pools make no lesson', () => {
+  const onlyConcepts = lessonHtml({ concepts: [concept()] }, '2026-12-01', ctx());
+  assert.deepEqual([...onlyConcepts.matchAll(/data-lesson="(\w+)"/g)].map((m) => m[1]), ['concept']);
+  assert.equal(lessonHtml({}, '2026-12-01', ctx()), '');
+  assert.equal(lessonHtml(undefined, '2026-12-01', ctx()), '');
+});
+
+for (const [name, payload] of Object.entries(PAYLOADS)) {
+  test(`${name}: the committed lesson renders for any day`, () => {
+    assert.ok(payload.lesson?.techniques?.length && payload.lesson?.concepts?.length);
+    const html = lessonHtml(payload.lesson, '2026-12-20', ctx());
+    assert.equal([...html.matchAll(/<section class="fp-ls"/g)].length, 2);
+    assert.doesNotMatch(html, /\bnull\b|\bundefined\b|NaN|\[object/);
+  });
+}

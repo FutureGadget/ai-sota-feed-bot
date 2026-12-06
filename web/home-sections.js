@@ -1,5 +1,6 @@
-// Home sections: the "Beyond today" zone after the Brief, and the "Also new"
-// index in the rail beside the top five.
+// Home sections: the "Beyond today" zone after the Brief, and in the rail
+// beside the top five "Today's lesson" (a technique and a concept) and the
+// "Also new" index.
 // Spec: docs/product-specs/home-sections.md.
 //
 // - /home-sections.json (pipeline/home_sections.py) holds what each section
@@ -9,7 +10,7 @@
 // - The home page hands over what only it knows through window.homeSectionsHost
 //   (ui/templates/index.html).
 //
-// The rules (sectionState, sectionNews) and the markup builders are pure and
+// The rules (sectionState, sectionNews, lessonOfTheDay) and the markup builders are pure and
 // exported for tests/test_home_sections_ui.mjs; mount() holds every DOM and
 // storage access. Any failure leaves the page as it was.
 
@@ -78,6 +79,41 @@ function newRowCounts(section, lastVisit) {
 export function sectionNews({ section, statuses, lastVisit }) {
   const items = (section.tracked || []).filter((id) => IS_NEWS.has(statuses[id])).length;
   return items + Object.values(newRowCounts(section, lastVisit)).reduce((sum, n) => sum + n, 0);
+}
+
+// A day with no premiere replays an item at least this many days past its own.
+export const LESSON_REPLAY_DAYS = 14;
+
+function dayNumber(day) {
+  return Math.floor(Date.parse(`${day}T00:00:00Z`) / DAY_MS);
+}
+
+// The reader's calendar day (YYYY-MM-DD) in their own time zone.
+export function localDay(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+// The item every reader sees on `today`. `pool` is newest day first; an item
+// premieres on its day plus its place among the items of that day, so a
+// six-card edition of Dec 1 runs Dec 1 to Dec 6. A day with no premiere
+// rotates through the items that premiered more than LESSON_REPLAY_DAYS ago,
+// or through the whole pool when none did.
+export function lessonOfTheDay(pool, today) {
+  const items = (Array.isArray(pool) ? pool : []).filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item?.day || ''));
+  const now = dayNumber(today);
+  if (!items.length || !Number.isFinite(now)) return null;
+  const places = new Map();
+  const premieres = items.map((item) => {
+    const place = places.get(item.day) || 0;
+    places.set(item.day, place + 1);
+    return dayNumber(item.day) + place;
+  });
+  const premiere = premieres.indexOf(now);
+  if (premiere >= 0) return items[premiere];
+  const archive = items.filter((_, i) => now - premieres[i] > LESSON_REPLAY_DAYS);
+  const rotation = archive.length ? archive : items;
+  return rotation[((now % rotation.length) + rotation.length) % rotation.length];
 }
 
 // ------------------------------------------------------------- formatting
@@ -519,6 +555,59 @@ export function indexHtml(model, lastVisit) {
     }).join('')}</ul>`;
 }
 
+// ----------------------------------------------------------------- lesson
+
+function lessonLink(href, item, target, cls, inner, attr = '') {
+  return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" data-lesson-id="${esc(item.id)}" data-lesson-target="${target}"${attr}>${inner}</a>`;
+}
+
+function lessonKicker(id, label, source) {
+  return `<div class="fp-ls-k"><h2 id="${id}">${esc(label)}</h2><span class="fp-ls-src">${esc(source)}</span></div>`;
+}
+
+function techniqueHtml(item, ctx) {
+  const { attr, tag } = languageMarks(item);
+  const area = String(item.area || '');
+  const effort = PLAYBOOK_EFFORTS[String(item.effort || '').toLowerCase()];
+  const source = [
+    tr('nav.playbook', 'Playbook'),
+    PLAYBOOK_AREAS[area.toLowerCase()]?.() || area,
+    effort ? tr('playbook.effortLevel', '{level} effort', { level: effort() }) : '',
+  ].filter(Boolean).join(' · ');
+  const part = (label, text, cls = '') => `<dt>${esc(label)}</dt><dd${cls}${attr}>${textHtml(text)}</dd>`;
+  return `
+    <section class="fp-ls" data-lesson="technique" aria-labelledby="fpLessonTry">
+      ${lessonKicker('fpLessonTry', tr('lesson.try', 'Try this today'), source)}
+      <h3 class="fp-ls-t">${lessonLink(itemHref(item), item, 'title', '', textHtml(item.title), attr)}${tag}</h3>
+      <dl class="fp-ls-par">
+        ${part(tr('sections.problem', 'Problem'), item.problem)}
+        ${part(tr('sections.apply', 'Apply'), item.apply, ' class="fp-ls-apply"')}
+        ${part(tr('sections.result', 'Result'), item.result)}
+      </dl>
+      ${lessonLink(ctx.localHref('/playbook'), item, 'more', 'fp-ls-more', esc(tr('lesson.tryMore', 'More techniques →')))}
+    </section>`;
+}
+
+function conceptHtml(item) {
+  const { attr, tag } = languageMarks(item);
+  const href = itemHref(item);
+  return `
+    <section class="fp-ls" data-lesson="concept" aria-labelledby="fpLessonConcept">
+      ${lessonKicker('fpLessonConcept', tr('lesson.concept', 'Concept of the day'), tr('nav.foundations', 'Foundations'))}
+      <h3 class="fp-ls-t">${lessonLink(href, item, 'title', '', esc(item.question), attr)}${tag}</h3>
+      ${item.summary ? `<p class="fp-ls-a"${attr}>${esc(item.summary)}</p>` : ''}
+      ${lessonLink(href, item, 'more', 'fp-ls-more', esc(tr('lesson.conceptMore', 'Read the explanation →')))}
+    </section>`;
+}
+
+// The rail's "Today's lesson": the technique and the concept of `today`, each
+// in full. Either pool may be missing; with neither, no lesson at all.
+export function lessonHtml(lesson, today, ctx) {
+  const technique = lessonOfTheDay(lesson?.techniques, today);
+  const concept = lessonOfTheDay(lesson?.concepts, today);
+  return `${technique ? techniqueHtml(technique, ctx) : ''}${concept ? conceptHtml(concept) : ''}`;
+}
+
 // What Collapse or Open does to the reader's state. Opening a line shows the
 // section for this page view; a section closed by hand also loses that flag.
 // Collapse first undoes a peek; an open section gets the by-hand flag.
@@ -565,46 +654,55 @@ function loadClosed() {
   return closed && typeof closed === 'object' && !Array.isArray(closed) ? closed : {};
 }
 
-// home_section_view: at most once per section per UTC day in this browser.
-function recordView(id, capture) {
+// A view event goes out at most once per key per UTC day in this browser.
+// The log keeps the key name `sections` it had before the lesson shared it.
+function recordView({ key, event, props }, capture) {
   const today = new Date().toISOString().slice(0, 10);
   const log = readJson(VIEWS_KEY);
   const seen = log.day === today && log.sections && typeof log.sections === 'object' ? log.sections : {};
-  if (seen[id]) return;
-  writeJson(VIEWS_KEY, { day: today, sections: { ...seen, [id]: true } });
-  capture('home_section_view', { section: id });
+  if (seen[key]) return;
+  writeJson(VIEWS_KEY, { day: today, sections: { ...seen, [key]: true } });
+  capture(event, props);
 }
 
-// An open section counts as seen after it holds half of itself, or half of
-// the screen when it is taller than the screen, in view for one unbroken second.
-function watchViews(capture) {
+// An element counts as seen after it holds half of itself, or half of the
+// screen when it is taller than the screen, in view for one unbroken second.
+// `describe(el)` names its view: { key, event, props }.
+function watchViews(capture, describe) {
   if (!('IntersectionObserver' in window)) return () => {};
   const timers = new Map();
-  const stop = (id) => {
-    clearTimeout(timers.get(id));
-    timers.delete(id);
+  const stop = (key) => {
+    clearTimeout(timers.get(key));
+    timers.delete(key);
   };
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      const id = entry.target.dataset.section;
+      const view = describe(entry.target);
       const screen = entry.rootBounds?.height || window.innerHeight;
       const inView = entry.isIntersecting && (entry.intersectionRatio >= 0.5 || entry.intersectionRect.height >= screen / 2);
-      if (!inView) stop(id);
-      else if (!timers.has(id)) {
-        timers.set(id, setTimeout(() => {
-          timers.delete(id);
-          recordView(id, capture);
+      if (!inView) stop(view.key);
+      else if (!timers.has(view.key)) {
+        timers.set(view.key, setTimeout(() => {
+          timers.delete(view.key);
+          recordView(view, capture);
         }, VIEW_DWELL_MS));
       }
     }
   }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
-  // Called after each render with the sections that are open now.
-  return (sections) => {
+  // Called after each render with the elements on the page now.
+  return (elements) => {
     observer.disconnect();
-    const open = new Set(sections.map((el) => el.dataset.section));
-    for (const id of [...timers.keys()]) if (!open.has(id)) stop(id);
-    for (const el of sections) observer.observe(el);
+    const shown = new Set(elements.map((el) => describe(el).key));
+    for (const key of [...timers.keys()]) if (!shown.has(key)) stop(key);
+    for (const el of elements) observer.observe(el);
   };
+}
+
+const sectionView = (el) => ({ key: el.dataset.section, event: 'home_section_view', props: { section: el.dataset.section } });
+
+function lessonView(el) {
+  const kind = el.dataset.lesson;
+  return { key: `lesson:${kind}`, event: 'home_lesson_view', props: { kind, id: el.querySelector('[data-lesson-id]')?.dataset.lessonId } };
 }
 
 // See weeklyMediaHtml(). Load and error do not bubble, hence the capture phase.
@@ -640,27 +738,38 @@ export function mount(host) {
   if (!zone) return;
   const ctx = { statuses: {}, lastVisit: host.lastVisit, relTime: host.relTime, localHref: host.localHref };
   const drawn = new Map();
-  let index = { slot: null, html: '' };
-  const observeViews = watchViews(host.capture);
+  // What each rail slot holds, so an unchanged slot is not rewritten.
+  const filled = { lesson: { slot: null, html: '' }, index: { slot: null, html: '' } };
+  const observeViews = watchViews(host.capture, sectionView);
+  const observeLesson = watchViews(host.capture, lessonView);
   let payload = null;
   let model = [];
   let closed = loadClosed();
   let peeked = new Set();
 
-  // The zone and the index show on the default view only. The rail is part of
-  // the feed list, which the page rebuilds, so the index is filled in again
-  // after each rebuild.
+  // Writes `html` into the rail slot `name`; true when it changed.
+  function fill(name, selector, html) {
+    const slot = document.querySelector(selector);
+    if (!slot) return false;
+    if (filled[name].slot === slot && filled[name].html === html) return false;
+    filled[name] = { slot, html };
+    slot.innerHTML = html;
+    slot.hidden = !html;
+    return true;
+  }
+
+  // The zone, the lesson and the index show on the default view only. The
+  // rail is part of the feed list, which the page rebuilds, so its slots are
+  // filled in again after each rebuild.
   function sync() {
     if (!payload) return;
     const visible = host.onDefaultView();
     zone.hidden = !visible;
-    const slot = document.querySelector('[data-home-index]');
-    if (!slot) return;
-    const html = visible ? indexHtml(model, host.lastVisit) : '';
-    if (index.slot === slot && index.html === html) return;
-    index = { slot, html };
-    slot.innerHTML = html;
-    slot.hidden = !html;
+    const lesson = visible ? lessonHtml(payload.lesson, localDay(new Date()), ctx) : '';
+    if (fill('lesson', '[data-home-lesson]', lesson)) {
+      observeLesson([...document.querySelectorAll('[data-home-lesson] [data-lesson]')]);
+    }
+    fill('index', '[data-home-index]', visible ? indexHtml(model, host.lastVisit) : '');
   }
 
   // Only a section whose markup changed is replaced, so a re-render keeps the
@@ -713,6 +822,12 @@ export function mount(host) {
   zone.addEventListener('error', settleStill, true);
 
   document.addEventListener('click', (event) => {
+    const lessonLink = event.target.closest?.('a[data-lesson-id]');
+    if (lessonLink) {
+      const kind = lessonLink.closest('[data-lesson]')?.dataset.lesson;
+      host.capture('home_lesson_click', { kind, id: lessonLink.dataset.lessonId, target: lessonLink.dataset.lessonTarget });
+      return;
+    }
     const link = event.target.closest?.('a[data-home-index-link]');
     if (!link) return;
     const id = link.dataset.homeIndexLink;

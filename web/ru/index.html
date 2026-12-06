@@ -199,6 +199,10 @@
         "install.stepViewMoreAdd": "Нажмите {viewMore} «Ещё», затем {add} «На экран «Домой»». Оставьте включённым «Открывать как веб-приложение» и нажмите «Добавить».",
         "install.title": "Добавьте LLM Digest на экран «Домой»",
         "language.keep": "Остаться на русском",
+        "lesson.concept": "Понятие дня",
+        "lesson.conceptMore": "Читать объяснение →",
+        "lesson.try": "Попробуйте сегодня",
+        "lesson.tryMore": "Ещё приёмы →",
         "live.checked": "проверяем каждый час",
         "live.newMany": "Новых материалов: {n} · Обновить",
         "live.newOne": "Новых материалов: {n} · Обновить",
@@ -2156,8 +2160,8 @@
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261206-sections" />
-  <link rel="stylesheet" href="/home-sections.css?v=20261207-hidden" />
+  <link rel="stylesheet" href="/front-page.css?v=20261207-lesson" />
+  <link rel="stylesheet" href="/home-sections.css?v=20261207-lesson" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -2198,6 +2202,7 @@
 
       <section class="feed-hero">
         <h2 class="feed-title">Что изменилось в вашем агентном стеке.</h2>
+        <p class="feed-deck">И что с этим делать: каждый день один приём, который стоит попробовать, и одно понятие, которое стоит понять.</p>
         <p id="meta">Ранжированная сводка · обновляется каждый час</p>
       </section>
 
@@ -5055,13 +5060,14 @@
       return { frontPage, overflowStart, overflowCount };
     }
 
-    // The rail beside the five: the "Also new" index of the home sections
-    // (filled by web/home-sections.js), the latest daily recap and the email
-    // signup.
+    // The rail beside the five: today's lesson and the "Also new" index of
+    // the home sections (both filled by web/home-sections.js), the latest
+    // daily recap and the email signup.
     function frontPageRailHtml() {
       return `
         <aside class="fp-rail" aria-label="${esc(t('rail.label'))}">
           <div class="fp-rail-in">
+            <div class="fp-lesson" data-home-lesson hidden></div>
             <nav class="fp-index" data-home-index aria-labelledby="fpIndexHead" hidden></nav>
             <a class="fp-recap" href="${esc(localHref('/daily'))}">${esc(t('rail.recap'))}</a>
             <div class="subscribe-cta fp-mail">
@@ -5071,26 +5077,6 @@
             </div>
           </div>
         </aside>`;
-    }
-
-    // Beside the five, the rail runs as tall as they do, so its content can
-    // stay in view while the reader reads down them (front-page.css). The
-    // five float, so CSS alone cannot size the rail to them.
-    const railFit = 'ResizeObserver' in window ? new ResizeObserver(() => fitFrontPageRail()) : null;
-
-    function fitFrontPageRail() {
-      const rail = document.querySelector('#list > .fp-rail');
-      if (!rail) return;
-      const five = rail.parentElement.querySelectorAll(':scope > article:is(.fp-lead, .fp-second)');
-      const beside = five.length && window.matchMedia('(min-width: 761px)').matches;
-      const height = beside ? five[five.length - 1].getBoundingClientRect().bottom - rail.getBoundingClientRect().top : 0;
-      rail.style.minHeight = height > 0 ? `${Math.round(height)}px` : '';
-    }
-
-    function watchFrontPageRail() {
-      if (!railFit) return;
-      railFit.disconnect();
-      for (const el of document.querySelectorAll('#list > article:is(.fp-lead, .fp-second)')) railFit.observe(el);
     }
 
     // The home sections and their rail index show on the default view only:
@@ -5306,7 +5292,6 @@
         restoreListFocus(list, focusSnapshot, activeViewControl());
         restoreCardSelection();
         observeImpressions(list);
-        watchFrontPageRail();
       } else {
         list.classList.remove('feed-updating');
         restoreCardSelection();
@@ -6048,7 +6033,7 @@
        docs/product-specs/nav-update-indicators.md. -->
   <script src="/nav-updates.js?v=20261206-community" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
-  <script type="module" src="/home-sections.js?v=20261206-sections"></script>
+  <script type="module" src="/home-sections.js?v=20261207-lesson"></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
     <div class="about-panel">

@@ -1,5 +1,5 @@
-/* Home sections: the "Beyond today" zone after the Brief, and the "Also new"
-   index in the rail beside the top five. Markup comes from
+/* Home sections: the "Beyond today" zone after the Brief, and in the rail
+   beside the top five today's lesson and the "Also new" index. Markup comes from
    web/home-sections.js; colours and type tokens from site-chrome.css.
    Each section is a band under a hairline: a narrow column that names it,
    then its content. On a phone the name becomes a header row, and the
@@ -203,6 +203,41 @@ html[data-theme="dark"] .hs-wk-media img { filter:brightness(.86); }
 .fp-index-count::before { content:""; display:inline-block; width:6px; height:6px; margin-right:.5rem; border-radius:50%;
   background:var(--accent); vertical-align:.08em; }
 
+/* Today's lesson, first in the rail: a technique and a concept, each in full.
+   The rail is a size container so the definition list can stack its labels
+   when the rail is narrow. */
+.fp-rail-in { container-type:inline-size; }
+.fp-lesson[hidden] { display:none; }
+.fp-ls + .fp-ls,
+.fp-lesson:not([hidden]) + .fp-index:not([hidden]),
+.fp-lesson:not([hidden]) + .fp-index[hidden] + .fp-recap { margin-top:1.3rem; padding-top:1.3rem; border-top:1px solid var(--border); }
+.fp-ls-k { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.2rem 1rem; }
+.fp-ls-k h2 { margin:0; font-family:var(--font-sans); font-size:.8125rem; font-weight:700; letter-spacing:0;
+  line-height:calc(1.5 + var(--lead, 0)); color:var(--accent); }
+.fp-ls-src { color:var(--muted); font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.5 + var(--lead, 0)); }
+.fp-ls-t { margin:.45rem 0 0; font-family:var(--font-display); font-size:1.25rem; font-weight:600;
+  letter-spacing:calc(-.018em * var(--tight, 1)); line-height:calc(1.28 + var(--lead, 0)); text-wrap:balance;
+  overflow-wrap:anywhere; }
+.fp-ls-t a { color:var(--fg); text-decoration:none; }
+.fp-ls-t a:hover { text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:.16em; }
+.fp-ls-t .hs-tag { margin-left:.45rem; vertical-align:.15em; }
+.fp-ls-par { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.6rem .9rem; margin:.8rem 0 0; }
+.fp-ls-par dt { padding-top:.2rem; color:var(--muted); font-family:var(--font-mono); font-size:.75rem; font-weight:400;
+  line-height:calc(1.5 + var(--lead, 0)); }
+.fp-ls-par dd { margin:0; color:var(--fp-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); text-wrap:pretty; }
+.fp-ls-par dd.fp-ls-apply { color:var(--fg); }
+.fp-ls :is(.fp-ls-t, .fp-ls-par) code { padding:0 .2em; border:0; border-radius:4px; background:var(--card);
+  font-family:var(--font-mono); font-size:.85em; overflow-wrap:anywhere; }
+.fp-ls-a { margin:.6rem 0 0; color:var(--fp-body); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); text-wrap:pretty; }
+.fp-ls-more { display:inline-block; margin-top:.7rem; color:var(--accent); font-size:.875rem; font-weight:600; text-decoration:none; }
+.fp-ls-more:hover { text-decoration:underline; text-underline-offset:3px; }
+@media (pointer:coarse) { .fp-ls-more { padding:.6rem 0; margin-block:calc(.7rem - .6rem) -.6rem; } }
+@container (max-width:22rem) {
+  .fp-ls-par { grid-template-columns:minmax(0,1fr); gap:.1rem 0; }
+  .fp-ls-par dt { padding-top:0; }
+  .fp-ls-par dd + dt { margin-top:.55rem; }
+}
+
 @media (max-width:760px) {
   .home-sections.hs-live { margin-top:2.5rem; }
   .hs-head { margin-bottom:1.1rem; padding-top:1.8rem; }
@@ -250,6 +285,8 @@ html[data-theme="dark"] .hs-wk-media img { filter:brightness(.86); }
   .hs-log-main { grid-area:2 / 1 / 3 / 3; }
 
   .fp-index { padding:1rem 0 0; }
+  /* One column: the lesson follows story 05, whose bottom rule it sits under. */
+  .fp-lesson { padding-top:1.4rem; }
 }
 
 /* A touch needs a taller target than the pill draws. */

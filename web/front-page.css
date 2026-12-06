@@ -1,9 +1,9 @@
 /* Feed front page and story list: a quiet, sectioned reading of the ranked
    Brief on a 1240px page. "Today in 30 seconds" sets the Brief's first five
    stories as numbered statements (a lead, then four), each with its one-line
-   why and a mono source line, beside a rail (the "Also new" index of the home
-   sections, the latest daily recap, the email signup) that stays in view while
-   the reader reads down the five. "The rest of the brief" runs as rows
+   why and a mono source line, beside a rail (today's technique and concept,
+   the "Also new" index of the home sections, the latest daily recap, the
+   email signup) that scrolls with them. "The rest of the brief" runs as rows
    to the twelfth story, with the source in a right column aligned with the
    rail; every other list uses the same row grid. Share, hide, feedback and
    the ranking reason sit behind each card's more panel.
@@ -11,14 +11,18 @@
    each links it after its inline <style> so these rules win ties with the
    older card styles. Spec: docs/product-specs/feed-front-page.md. */
 
-/* Masthead: the title and one line of status. The page's own "Live feed"
+/* Masthead: the title, the deck and one line of status. The page's own "Live feed"
    heading stays for screen readers; the masthead is its visual title. */
 .site-chrome .site-page-heading { position:absolute; width:1px; height:1px; margin:-1px;
   overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
-.feed-hero { display:block; margin:2.2rem 0 0; padding-bottom:1.4rem; text-align:left; }
+.feed-hero { display:block; margin:1.8rem 0 0; padding-bottom:1.4rem; text-align:left; }
 .feed-title { margin:0; font-family:var(--font-display);
   font-size:calc(clamp(2.2rem,4.6vw,3.3rem) * var(--display-scale, 1)); font-weight:650; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(1, var(--lead-floor, 0));
   text-wrap:balance; }
+/* The deck: what the page adds to the news, one line under the title. */
+.feed-deck { max-width:56rem; margin:.55rem 0 0; font-family:var(--font-display);
+  font-size:clamp(1.0625rem, 1.6vw, 1.3rem); font-weight:500; letter-spacing:calc(-.015em * var(--tight, 1));
+  line-height:calc(1.35 + var(--lead, 0)); color:color-mix(in srgb, var(--fg) 70%, var(--bg)); text-wrap:pretty; }
 #meta { margin:.6rem 0 0; color:var(--muted); font-family:var(--font-mono);
   font-size:.8125rem; line-height:1.7; text-align:left; }
 /* A " · " that the browser drops at a line break: a space whose dot is its
@@ -69,6 +73,8 @@
 .fp-head h2 { margin:0; font-family:var(--font-sans); font-size:1rem; font-weight:600;
   letter-spacing:calc(-.015em * var(--tight, 1)); line-height:calc(1.3 + var(--lead, 0)); }
 .fp-head-meta { font-family:var(--font-mono); font-style:normal; font-size:.8125rem; color:var(--muted); }
+/* The masthead deck took some of the first heading's room. */
+#list > .fp-head:first-child { margin-top:1.4rem; }
 .fp-head-more { clear:both; margin-top:2.2rem; margin-bottom:0; }
 /* The fold's count sits beside its Show button, at the right. */
 .pool-marker > h2 { margin-right:auto; }
@@ -184,7 +190,6 @@
 #list > article.fp-lead.has-thumb .card-text > :not(h3):not(.fp-kicker) { grid-column:1 / -1; }
 #list > article.fp-lead.has-thumb > .card-top { grid-area:auto / 1 / auto / -1; order:1; }
 @media (max-width:640px) { #list > article.fp-lead.has-thumb { --thumb-w:6rem; } }
-}
 /* The older dark-theme pills outrank the inline override; keep the storyline
    a red link and "New" plain text, as in the light theme. */
 html[data-theme="dark"] #list a.badge-storyline { border:0; background:transparent; color:var(--accent); }
@@ -283,9 +288,6 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   #list > article:is(.fp-lead,.fp-second).card-selected {
     box-shadow:-.6rem 0 0 var(--feed-wash), calc(-.6rem - 3px) 0 0 var(--accent); }
   #list > .fp-rail { margin-left:calc(var(--fp-main) - 1px); padding:0 0 0 2rem; border-left:1px solid var(--border); }
-  /* The page sizes the rail to the five (fitFrontPageRail), so this holds the
-     index, the recap and the signup beside whichever story is on screen. */
-  .fp-rail-in { position:sticky; top:calc(var(--site-bar-offset, 0px) + 1.5rem); }
   /* Rows: the headline and why in the text column, the source in the rail's
      column. Every list (the rest of the brief, the other views, search)
      uses this grid. */
@@ -328,6 +330,7 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
      replaced does not push the list down. */
   #meta { min-height:calc(2 * 1.7em); }
   .feed-title { font-size:calc(2.15rem * var(--display-scale, 1)); }
+  .feed-deck { font-size:.9375rem; }
   .fp-head h2 { font-size:1rem; }
   .fp-head-meta { font-size:.75rem; }
   /* The storyline badge does not fit beside source and time on a phone. Give
