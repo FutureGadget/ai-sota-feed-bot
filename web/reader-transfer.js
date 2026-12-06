@@ -66,7 +66,6 @@ export const NOT_TRANSFERRED = {
   ai_feed_catchup_dismissed: "per-visit dismissal",
   ai_feed_pool_open: "UI open state",
   ai_feed_tuning_banner_dismissed: "per-browser banner",
-  ai_feed_editor_desk_dismissed_v1: "per-visit dismissal (sessionStorage, key prefix)",
   ai_feed_skill_lab_promo_seen_v1: "per-item promo flag (key prefix)",
   ai_feed_transfer_card_dismissed_v1: "this feature's own Paste card, per Home Screen app",
   ai_feed_visit_days_v1: "per-browser visit record; the Home Screen app starts its own",

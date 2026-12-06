@@ -178,7 +178,7 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn("frontPage: frontPage && i < overflowStart ? frontPageRole(i) : ''", render)
         # Companions never split the brief.
         self.assertIn("const companionAfter = overflowStart;", render)
-        self.assertIn("insert.after = Math.max(Number(insert.after) || 0, companionAfter);", render)
+        self.assertIn("for (const insert of feedInserts) insert.after = companionAfter;", render)
         self.assertIn("html: frontPageRuleHtml(restOfBrief)", render)
         self.assertIn("html: frontPageRailHtml()", render)
 
@@ -247,69 +247,6 @@ class LiveFeedSurfaceTest(unittest.TestCase):
     def test_feed_has_responsive_and_reduced_motion_rules(self) -> None:
         self.assertIn("@media (max-width:640px)", self.html)
         self.assertIn("prefers-reduced-motion", self.html)
-
-    def test_editor_desk_playbook_inserts_match_source_urls(self) -> None:
-        self.assertIn("function playbookCardForItem(it)", self.html)
-        self.assertIn("normStorylineUrl(card?.source_url) === url", self.html)
-        self.assertNotIn("playbookSources[itemKey(it)]", self.html)
-
-    def test_skill_lab_editor_desk_load_is_fail_soft(self) -> None:
-        self.assertIn("/api/playbook?lab=latest", self.html)
-        self.assertIn("function ensureSkillLabData()", self.html)
-        core_loader = _extract_js_function(self.html, "ensureEditorDeskData")
-        self.assertNotIn("lab=latest", core_loader)
-        self.assertIn("editorDeskData.skillLab = response.ok && skillLab && typeof skillLab === 'object'", self.html)
-        self.assertIn(".catch(() => null)", self.html)
-        self.assertIn("editorDeskData?.skillLab", self.html)
-
-    def test_skill_lab_promotion_has_strict_reader_and_view_gates(self) -> None:
-        self.assertIn("function skillLabPromoEligible()", self.html)
-        eligibility = _extract_js_function(self.html, "skillLabPromoEligible")
-        self.assertIn("activeSection() !== 'brief'", eligibility)
-        self.assertIn("viewState !== 'feed'", eligibility)
-        self.assertIn("searchQueryState.trim()", eligibility)
-        self.assertIn("!isOnboardingDone()", eligibility)
-        self.assertIn("!isSubscribeNudgeDone()", eligibility)
-        self.assertIn("featured_until", eligibility)
-        self.assertIn("isSkillLabPromoSeen", eligibility)
-
-    def test_skill_lab_consumes_existing_editor_desk_budget(self) -> None:
-        inserts = _extract_js_function(self.html, "editorDeskInserts")
-        self.assertIn("skillLabPromoEligible()", inserts)
-        self.assertIn("visible.length >= 4", inserts)
-        self.assertIn("after: 5", inserts)
-        self.assertIn("genericInsertUsed = true", inserts)
-        self.assertIn("if (!genericInsertUsed && playbookMatch)", inserts)
-        self.assertIn("if (!genericInsertUsed && upd", inserts)
-        self.assertIn(".slice(0, 2)", inserts)
-
-    def test_skill_lab_promotion_dismissal_retires_and_open_is_attributed(self) -> None:
-        self.assertIn("SKILL_LAB_PROMO_SEEN_PREFIX", self.html)
-        self.assertIn("localStorage.setItem(SKILL_LAB_PROMO_SEEN_PREFIX + id, '1')", self.html)
-        self.assertIn("markSkillLabPromoSeen(editorDismiss.dataset.skillLabPromo)", self.html)
-        self.assertIn("?ref=feed_insert", self.html)
-        self.assertNotIn("posthogCapture('skill_lab_open'", self.html)
-        self.assertIn("window.addEventListener('pageshow'", self.html)
-        self.assertIn("event.persisted", self.html)
-        self.assertIn("isSkillLabPromoSeen(id)", self.html)
-
-    def test_skill_lab_feed_impression_is_visibility_based_and_once_per_id(self) -> None:
-        self.assertIn("function observeSkillLabFeedPromo()", self.html)
-        self.assertIn("IntersectionObserver", self.html)
-        self.assertIn("skillLabFeedViews.has(id)", self.html)
-        self.assertIn("skillLabMeetsVisibility(entries, SKILL_LAB_PROMO_VIEW_THRESHOLD)", self.html)
-        self.assertIn("skill_lab_feature_view", self.html)
-        self.assertIn("placement: 'feed_insert'", self.html)
-
-    def test_skill_lab_feed_actions_have_touch_size_floor(self) -> None:
-        self.assertIn(
-            ".editor-desk[data-skill-lab-promo] .editor-desk-actions a",
-            self.html,
-        )
-        self.assertIn(
-            ".editor-desk[data-skill-lab-promo] .catchup-dismiss",
-            self.html,
-        )
 
     def test_editorial_rows_clamp_to_their_container(self) -> None:
         css = (ROOT / "web" / "editorial-updates.css").read_text(encoding="utf-8")

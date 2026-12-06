@@ -28,15 +28,15 @@ function extractConst(source, name) {
   return source.slice(start, source.indexOf(';\n', start) + 1);
 }
 
-function page(file, storylines = []) {
+function page(file) {
   const source = fs.readFileSync(new URL(file, ROOT), 'utf8');
-  const context = vm.createContext({ storylineIndex: storylines });
+  const context = vm.createContext({});
   vm.runInContext(uiRuntime(source), context);
   vm.runInContext(`
-    ${['FRONT_PAGE_STORIES', 'FRONT_PAGE_MIN_STORIES', 'BRIEF_STORIES', 'RAIL_STORYLINES'].map((name) => extractConst(source, name)).join('\n')}
+    ${['FRONT_PAGE_STORIES', 'FRONT_PAGE_MIN_STORIES', 'BRIEF_STORIES'].map((name) => extractConst(source, name)).join('\n')}
     const customRangeState = { from: '', to: '' };
     const presetDaysState = '1';
-    ${['esc', 'cleanText', 'presetRangeLabel', 'briefPlaces', 'briefLayout', 'frontPageRole', 'frontPageRailHtml', 'endMarkerHtml'].map((name) => extractFunction(source, name)).join('\n')}
+    ${['esc', 'presetRangeLabel', 'briefPlaces', 'briefLayout', 'frontPageRole', 'frontPageRailHtml', 'endMarkerHtml'].map((name) => extractFunction(source, name)).join('\n')}
     globalThis.api = { briefLayout, frontPageRole, frontPageRailHtml, endMarkerHtml };
   `, context);
   const { api } = context;
@@ -59,10 +59,6 @@ const reader = (seated, fill = 0, ranked = 0) => [
   ...Array.from({ length: fill }, (_, i) => ({ id: `u${i}`, reader_seat: 'unlabelled' })),
   ...Array.from({ length: ranked }, (_, i) => ({ id: `r${i}`, reader_seat: 'ranked' })),
 ];
-
-const storyline = (slug, lastUpdated, extra = {}) => ({
-  slug, label: slug.toUpperCase(), day_count: 3, item_count: 4, last_updated: lastUpdated, latest_title: `${slug} latest`, ...extra,
-});
 
 test('a full day: five on the front page, twelve in the brief, the rest under the fold', () => {
   const home = page('web/index.html');
@@ -108,33 +104,13 @@ test('the finish line counts the stories in the brief', () => {
   assert.match(page('web/ko/index.html').end(44, 12), /기사 12건/);
 });
 
-test('the rail shows the three most recently updated storylines, newest first', () => {
-  const rail = page('web/index.html', [
-    storyline('old', '2026-12-01T00:00:00Z'),
-    storyline('newest', '2026-12-04T20:00:00Z', { editorial: { whats_new: 'What changed today.' } }),
-    storyline('middle', '2026-12-03T00:00:00Z'),
-    storyline('newer', '2026-12-04T04:00:00Z'),
-  ]).rail();
-  const slugs = [...rail.matchAll(/data-storyline-rail="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(slugs, ['newest', 'newer', 'middle']);
-  assert.match(rail, /Still developing/);
-  assert.match(rail, /day 3 · 4 stories/);
-  assert.match(rail, /What changed today\./, 'the narrative’s what’s-new line');
-  assert.match(rail, /newer latest/, 'the latest title when there is no narrative');
-  assert.match(rail, /href="\/storyline\/newest"/);
-});
-
-test('the rail links a storyline to its page in the reader’s language', () => {
-  const source = fs.readFileSync(new URL('web/ko/index.html', ROOT), 'utf8');
-  const slug = source.match(/"\/storyline\/([a-z0-9-]+)": "\/ko\/storyline\//)[1];
-  const rail = page('web/ko/index.html', [storyline(slug, '2026-12-04T00:00:00Z')]).rail();
-  assert.match(rail, new RegExp(`href="/ko/storyline/${slug}"`));
-  assert.match(rail, /계속 전개 중/);
-});
-
-test('without storylines the rail has no storyline heading, but keeps the recap and the signup', () => {
-  const rail = page('web/index.html', []).rail();
-  assert.doesNotMatch(rail, /Still developing/);
+test('the rail holds the recap link and the signup, and no storylines', () => {
+  const rail = page('web/index.html').rail();
+  assert.doesNotMatch(rail, /storyline/i, 'storylines live in the home sections, not the rail');
   assert.match(rail, /class="fp-recap" href="\/daily"/);
   assert.match(rail, /data-subscribe-placement="feed_rail" data-subscribe-inline/);
+});
+
+test('the rail links the recap in the reader’s language', () => {
+  assert.match(page('web/ko/index.html').rail(), /class="fp-recap" href="\/ko\/daily"/);
 });
