@@ -27,3 +27,4 @@
 - [Home Screen install](home-screen-install.md)
 - [Push notifications](push-notifications.md)
 - [Reader order](reader-order.md)
+- [Home sections](home-sections.md)
