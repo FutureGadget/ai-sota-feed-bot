@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (An unfollow link asks before it acts)
+
+- **Decision:** Opening a signed unfollow link (`GET /api/subscribe?c=&s=&t=`) shows a page with one button. The button posts to the same link, and only the POST changes the reader's follows. A mail client's one-click unsubscribe already posts, so it is unchanged.
+- **Context / Problem:** The link acted on any request that was not a POST. Mail security scanners and link previewers fetch every link in a message. Reproduced with a stubbed provider: a `HEAD` on the "stop all" link cleared `followed_storylines` and `watched_topics` and removed the contact from the followers segment. Every follow alert carries one such link per story, one per topic and one for all, so one scan could end a reader's alerts with nobody clicking.
+- **Options considered:** Refuse `HEAD` and known scanner user agents (rejected: scanners also send `GET` with browser user agents). Keep acting on `GET` and offer an undo (rejected: the reader never sees the page a scanner opened).
+- **Impact:** `lib/follow.js` (`confirmUnfollow`, `unfollowLink`, `page` takes a confirm button), `api/subscribe.js` (`GET` asks, `POST` acts). A reader now clicks twice to unfollow from the email body; the mail client's own unsubscribe control is still one click.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.
