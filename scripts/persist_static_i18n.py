@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Checkpoint and publish paid static translations without translating again.
 
+A run's checkpoint is one commit on the branch ``i18n-checkpoint/<run id>`` of
+origin: its parent is the main commit the run started from, and its tree adds
+the run's changes under data/i18n. ``prepare`` pushes it before any spending and
+the translator pushes it again after every page, so a runner that dies loses at
+most the page in progress. ``recover`` publishes every checkpoint branch it
+finds, then deletes it.
+
 Publication uses a disposable worktree on fresh main. The spend ledger
 (translation_spend.json) receives the checkpoint's delta, and a receipt in
 static_runs.json makes replay idempotent. Only the offline renderer runs here;
@@ -11,17 +18,13 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
-import urllib.error
-import urllib.parse
-import urllib.request
-import zipfile
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
@@ -36,19 +39,34 @@ import translator  # noqa: E402
 LEDGER = "data/i18n/translation_spend.json"
 RECEIPTS = "data/i18n/static_runs.json"
 SURFACES = {"daily", "weekly", "story", "storyline", "topic", "foundations", "playbook"}
-ARTIFACT_PREFIX = "static-i18n-"
-CHECKPOINT_STEP = "Checkpoint paid outputs"
+CHECKPOINT_VERSION = 3
+CHECKPOINT_BRANCHES = "refs/heads/i18n-checkpoint/"
+PUSH_ATTEMPTS = 3
 
 
 class PersistenceError(RuntimeError):
     pass
 
 
-def _git(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    result = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+def _git(
+    root: Path, *args: str, check: bool = True, index: Path | None = None,
+) -> subprocess.CompletedProcess[str]:
+    environment = None if index is None else {**os.environ, "GIT_INDEX_FILE": str(index)}
+    result = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, env=environment)
     if check and result.returncode:
         raise PersistenceError(result.stderr.strip())
     return result
+
+
+def _push(root: Path, *refspecs: str) -> None:
+    """Push to origin, trying again after a failure: a checkpoint is the only copy of paid work."""
+    for attempt in range(1, PUSH_ATTEMPTS + 1):
+        result = _git(root, "push", "--force", "origin", *refspecs, check=False)
+        if result.returncode == 0:
+            return
+        if attempt < PUSH_ATTEMPTS:
+            time.sleep(2 * attempt)
+    raise PersistenceError(f"checkpoint push failed: {result.stderr.strip()}")
 
 
 def _json(text: str | None) -> dict[str, Any]:
@@ -61,13 +79,6 @@ def _json(text: str | None) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise PersistenceError("checkpoint and ledger must be JSON objects")
     return value
-
-
-def _write(path: Path, value: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(path)
 
 
 def _at_commit(root: Path, commit: str, path: str) -> str | None:
@@ -90,24 +101,14 @@ def _allowed_path(path: str, bundle_locales: Collection[str]) -> bool:
     )
 
 
-def checkpoint_locales(bundle: dict[str, Any]) -> list[str]:
-    """The languages a checkpoint may write: version 1 names one, version 2 a list."""
-    if bundle.get("version") == 1:
-        return [str(bundle.get("locale", ""))]
-    value = bundle.get("locales")
-    return [str(code) for code in value] if isinstance(value, list) else []
-
-
-def validate_bundle(bundle: dict[str, Any], *, complete: bool = True) -> None:
-    if bundle.get("version") not in (1, 2):
+def validate_bundle(bundle: dict[str, Any]) -> None:
+    if bundle.get("version") != CHECKPOINT_VERSION:
         raise PersistenceError("unsupported static i18n checkpoint version")
-    if complete and bundle.get("checkpoint_complete") is not True:
-        raise PersistenceError("incomplete paid checkpoint; refusing new charges")
     if not re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", str(bundle.get("run_id", ""))):
         raise PersistenceError("invalid checkpoint run_id")
-    codes = checkpoint_locales(bundle)
-    if not codes or len(set(codes)) != len(codes) or not all(
-        re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", code) for code in codes
+    codes = bundle.get("locales")
+    if not isinstance(codes, list) or not codes or len(set(codes)) != len(codes) or not all(
+        isinstance(code, str) and re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", code) for code in codes
     ):
         raise PersistenceError("invalid checkpoint locale")
     if not re.fullmatch(r"[0-9a-f]{40}", str(bundle.get("base_commit", ""))):
@@ -127,56 +128,82 @@ def validate_bundle(bundle: dict[str, Any], *, complete: bool = True) -> None:
             json.loads(change["after"])
         except ValueError as exc:
             raise PersistenceError(f"invalid JSON output in checkpoint: {path}") from exc
-    for key in ("lost_outputs", "lost_payloads"):
-        losses = bundle.get(key, {})
-        if not isinstance(losses, dict):
-            raise PersistenceError(f"{key} must be an object")
-        for path, fingerprint in losses.items():
-            if not _allowed_path(path, codes) or path == LEDGER:
-                raise PersistenceError(f"unexpected lost output path: {path}")
-            if not re.fullmatch(r"[0-9a-f]{64}", str(fingerprint)):
-                raise PersistenceError(f"invalid lost output fingerprint: {path}")
 
 
-def prepare(root: Path, path: Path, run_id: str, run_locales: Sequence[str]) -> None:
+def _branch(run_id: str) -> str:
+    return CHECKPOINT_BRANCHES + run_id
+
+
+def _save(root: Path, details: dict[str, Any], base: str) -> str:
+    """Commit data/i18n as it is now on top of ``base`` and push it as the run's checkpoint."""
+    with tempfile.TemporaryDirectory(prefix="static-i18n-index-") as tmp:
+        # A private index: the checkout's own index and HEAD stay untouched.
+        index = Path(tmp) / "index"
+        _git(root, "read-tree", base, index=index)
+        if (root / "data/i18n").is_dir():
+            _git(root, "add", "--all", "--", "data/i18n", index=index)
+        tree = _git(root, "write-tree", index=index).stdout.strip()
+    message = f"i18n: checkpoint {details['run_id']}\n\n{json.dumps(details, sort_keys=True)}\n"
+    commit = _git(root, "commit-tree", tree, "-p", base, "-m", message).stdout.strip()
+    branch = _branch(details["run_id"])
+    _git(root, "update-ref", branch, commit)
+    _push(root, f"{branch}:{branch}")
+    return commit
+
+
+def read_checkpoint(root: Path, commit: str) -> dict[str, Any]:
+    """The run a checkpoint commit holds: its details, its base and each file before and after."""
+    details = _json(_git(root, "show", "--no-patch", "--format=%b", commit).stdout)
+    base = _git(root, "rev-parse", f"{commit}^").stdout.strip()
+    names = _git(root, "diff", "--name-only", "-z", base, commit).stdout
+    return {
+        **details, "base_commit": base,
+        "files": {
+            name: {"before": _at_commit(root, base, name), "after": _at_commit(root, commit, name)}
+            for name in sorted(set(names.split("\0")) - {""})
+        },
+    }
+
+
+def _local_checkpoint(root: Path, run_id: str) -> str:
+    found = _git(root, "rev-parse", "--verify", "--quiet", f"{_branch(run_id)}^{{commit}}", check=False)
+    if found.returncode:
+        raise PersistenceError(f"no checkpoint for run {run_id} in this checkout; run prepare first")
+    return found.stdout.strip()
+
+
+def prepare(root: Path, run_id: str, run_locales: Sequence[str]) -> None:
     if _git(root, "status", "--porcelain").stdout:
         raise PersistenceError("refusing to refresh a dirty checkout before translation")
     _git(root, "fetch", "origin", "main")
     # A workflow's triggering SHA can be stale even with a shared concurrency
     # group. This checkout is still clean and has no paid outputs to discard.
     _git(root, "checkout", "--detach", "origin/main")
-    bundle = {
-        "version": 2, "run_id": run_id, "locales": list(run_locales),
-        "base_commit": _git(root, "rev-parse", "HEAD").stdout.strip(),
-        "started_at": datetime.now(timezone.utc).isoformat(), "files": {},
-        "checkpoint_complete": False,
+    details = {
+        "version": CHECKPOINT_VERSION, "run_id": run_id, "locales": list(run_locales),
+        "started_at": datetime.now(timezone.utc).isoformat(),
     }
-    validate_bundle(bundle, complete=False)
-    _write(path, bundle)
+    base = _git(root, "rev-parse", "HEAD").stdout.strip()
+    validate_bundle({**details, "base_commit": base, "files": {}})
+    if _git(root, "ls-remote", "origin", _branch(run_id)).stdout.strip():
+        raise PersistenceError(f"run {run_id} already has a checkpoint; refusing to replace it")
+    # The branch exists before the first paid call, so no paid attempt is without one.
+    _save(root, details, base)
 
 
-def checkpoint(root: Path, path: Path) -> dict[str, Any]:
-    bundle = _json(path.read_text(encoding="utf-8"))
-    validate_bundle(bundle, complete=False)
-    codes = checkpoint_locales(bundle)
-    changed = _git(root, "diff", "--name-only", "-z", bundle["base_commit"], "--", "data/i18n").stdout
-    untracked = _git(root, "ls-files", "--others", "--exclude-standard", "-z", "--", "data/i18n").stdout
-    try:
-        for name in sorted(set((changed + untracked).split("\0")) - {""}):
-            if not _allowed_path(name, codes):
-                raise PersistenceError(f"unexpected static translation change: {name}")
-            output = root / name
-            bundle["files"][name] = {
-                "before": _at_commit(root, bundle["base_commit"], name),
-                "after": output.read_text(encoding="utf-8") if output.is_file() else None,
-            }
-        bundle["checkpoint_complete"] = True
-    finally:
-        # Save raw outputs even if validation fails, for human recovery.
-        # Publication never replaces a ledger with malformed/incomplete content.
-        _write(path, bundle)
-    print(f"i18n_checkpoint_saved=true files={len(bundle['files'])} run={bundle['run_id']}")
-    return bundle
+def checkpoint(root: Path, run_id: str) -> str:
+    """Push the run's translation outputs and ledger as they are now. Returns the commit."""
+    previous = _local_checkpoint(root, run_id)
+    details = _json(_git(root, "show", "--no-patch", "--format=%b", previous).stdout)
+    base = _git(root, "rev-parse", f"{previous}^").stdout.strip()
+    commit = _save(root, details, base)
+    names = sorted(set(_git(root, "diff", "--name-only", "-z", base, commit).stdout.split("\0")) - {""})
+    # Checked after the push: an unexpected file is saved for review, never published.
+    for name in names:
+        if not _allowed_path(name, details.get("locales", [])):
+            raise PersistenceError(f"unexpected static translation change: {name}")
+    print(f"i18n_checkpoint_saved=true files={len(names)} run={run_id}")
+    return commit
 
 
 def _usd(state: dict[str, Any], key: str = "usd") -> float:
@@ -285,10 +312,8 @@ def apply_bundle(root: Path, bundle: dict[str, Any]) -> bool:
             writes[path] = change["after"]
 
     receipts[bundle["run_id"]] = {
-        "sha256": digest, "locales": checkpoint_locales(bundle),
+        "sha256": digest, "locales": bundle["locales"],
         "at": bundle["started_at"], "usage": usage,
-        "lost_outputs": bundle.get("lost_outputs", {}),
-        "lost_payloads": bundle.get("lost_payloads", {}),
     }
     writes[RECEIPTS] = json.dumps(receipts_file, ensure_ascii=False, indent=2) + "\n"
     # Validate every change before writing any of them.
@@ -325,12 +350,23 @@ def _render(root: Path) -> None:
     subprocess.run([sys.executable, str(root / "pipeline/render_static_pages.py")], cwd=root, check=True)
 
 
+def _drop(root: Path, run_id: str) -> None:
+    """Delete a published checkpoint. One that survives is published again as a no-op, then deleted."""
+    branch = _branch(run_id)
+    _git(root, "push", "origin", "--delete", branch, check=False)
+    _git(root, "update-ref", "-d", branch, check=False)
+
+
 def publish(
     root: Path, bundle: dict[str, Any], *, render: Callable[[Path], None] = _render,
     attempts: int = 4,
 ) -> None:
     """Retry only offline materialization/push, using a fresh main each time."""
     validate_bundle(bundle)
+    if not bundle["files"]:
+        print(f"i18n_publish_skipped=true reason=nothing_saved run={bundle['run_id']}")
+        _drop(root, bundle["run_id"])
+        return
     for attempt in range(1, attempts + 1):
         _git(root, "fetch", "origin", "main")
         base = _git(root, "rev-parse", "origin/main").stdout.strip()
@@ -340,6 +376,7 @@ def publish(
             try:
                 if not apply_bundle(worktree, bundle):
                     print(f"i18n_publish_skipped=true reason=already_accounted run={bundle['run_id']}")
+                    _drop(root, bundle["run_id"])
                     return
                 render(worktree)
                 _git(worktree, "add", "data/i18n", "web")
@@ -348,6 +385,7 @@ def publish(
                 pushed = _git(worktree, "push", "origin", "HEAD:main", check=False)
                 if pushed.returncode == 0:
                     print(f"i18n_publish_done=true run={bundle['run_id']} attempt={attempt}")
+                    _drop(root, bundle["run_id"])
                     return
                 _git(root, "fetch", "origin", "main")
                 if _git(root, "rev-parse", "origin/main").stdout.strip() == base:
@@ -358,124 +396,49 @@ def publish(
     raise PersistenceError("main kept advancing; paid checkpoint preserved for recovery")
 
 
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
-        return None
+def recover_pending(root: Path) -> None:
+    """Publish every checkpoint left on origin, oldest first, before any new translation work.
 
-
-def _github(repository: str, suffix: str, *, binary: bool = False) -> Any:
-    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not token or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
-        raise PersistenceError("GitHub repository and read token are required for recovery")
-    request = urllib.request.Request(
-        f"https://api.github.com/repos/{repository}/{suffix}",
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-                 "X-GitHub-Api-Version": "2026-03-10"},
-    )
-    # Artifact archives redirect to signed storage URLs. Never forward the
-    # GitHub credential to the storage host.
-    try:
-        response = urllib.request.build_opener(_NoRedirect()).open(request, timeout=30)
-    except urllib.error.HTTPError as exc:
-        if not binary or exc.code != 302:
-            raise PersistenceError(f"GitHub recovery read failed: HTTP {exc.code}") from exc
-        location = exc.headers.get("Location", "")
-        exc.close()
-        if urllib.parse.urlsplit(location).scheme != "https":
-            raise PersistenceError("invalid artifact download redirect") from exc
-        response = urllib.request.urlopen(location, timeout=30)
-    with response:
-        data = response.read(20_000_001)
-    if len(data) > 20_000_000:
-        raise PersistenceError("recovery response exceeds the size limit")
-    return data if binary else json.loads(data)
-
-
-def recover_pending(root: Path, repository: str, current_run: str) -> None:
-    """Recover prior paid attempts before permitting any new translation work.
-
-    Walk backwards to the latest acknowledged run. A missing/expired checkpoint
-    after entering the paid step blocks the next run, rather than paying again.
+    A checkpoint is left when its run died or could not publish. Both paid
+    workflows share one concurrency group, so no run is translating while this
+    reads its checkpoint.
     """
-    _git(root, "fetch", "origin", "main")
-    receipts = _json(_at_commit(root, "origin/main", RECEIPTS)).get("static_runs", {})
+    listed = _git(root, "ls-remote", "origin", CHECKPOINT_BRANCHES + "*").stdout.splitlines()
     pending = []
-    page = 1
-    while True:
-        runs = _github(repository, f"actions/workflows/i18n-translate.yml/runs?branch=main&per_page=100&page={page}")["workflow_runs"]
-        if not runs:
-            for saved_bundle in reversed(pending):
-                publish(root, saved_bundle)
-            return
-        for run in runs:
-            if str(run["id"]) == current_run:
-                # A rerun must recover its earlier attempts as well.
-                latest_attempt = int(os.environ.get("GITHUB_RUN_ATTEMPT", "1")) - 1
-            else:
-                latest_attempt = int(run.get("run_attempt", 1))
-            artifacts = None
-            for attempt in range(latest_attempt, 0, -1):
-                run_id = f"actions-{run['id']}-{attempt}"
-                if run_id in receipts:
-                    for saved_bundle in reversed(pending):
-                        publish(root, saved_bundle)
-                    return
-                if artifacts is None:
-                    artifacts = _github(repository, f"actions/runs/{run['id']}/artifacts?per_page=100")["artifacts"]
-                name = f"{ARTIFACT_PREFIX}{run['id']}-{attempt}"
-                saved = next((artifact for artifact in artifacts if artifact["name"] == name), None)
-                if saved:
-                    if saved.get("expired"):
-                        raise PersistenceError(f"unpublished paid checkpoint expired: {name}")
-                    archive = _github(repository, f"actions/artifacts/{saved['id']}/zip", binary=True)
-                    with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
-                        entry = zipped.getinfo("checkpoint.json")
-                        if entry.file_size > 20_000_000:
-                            raise PersistenceError("recovery checkpoint exceeds the size limit")
-                        bundle = _json(zipped.read(entry).decode("utf-8"))
-                    if bundle.get("run_id") != run_id:
-                        raise PersistenceError(f"checkpoint identity mismatch: {name}")
-                    validate_bundle(bundle)
-                    pending.append(bundle)
-                    # Validate the backlog first and replay oldest first.
-                    continue
-                jobs = _github(repository, f"actions/runs/{run['id']}/attempts/{attempt}/jobs?per_page=100")["jobs"]
-                steps = [step for job in jobs for step in job.get("steps", [])]
-                paid = next((step for step in steps if step["name"] == "Translate static pages"), None)
-                if any(step["name"] == CHECKPOINT_STEP for step in steps) and paid and paid.get("conclusion") != "skipped":
-                    raise PersistenceError(f"paid attempt has no recovery checkpoint: {run_id}; refusing new charges")
-        page += 1
+    for line in listed:
+        commit, branch = line.split()
+        _git(root, "fetch", "origin", f"+{branch}:{branch}")
+        saved = read_checkpoint(root, commit)
+        if _branch(str(saved.get("run_id", ""))) != branch:
+            raise PersistenceError(f"checkpoint identity mismatch: {branch}")
+        # Validate the backlog first and replay oldest first.
+        validate_bundle(saved)
+        pending.append(saved)
+    for saved in sorted(pending, key=lambda saved: str(saved.get("started_at", ""))):
+        print(f"i18n_recover=true run={saved['run_id']} files={len(saved['files'])}")
+        publish(root, saved)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["prepare", "checkpoint", "publish", "apply", "recover"])
-    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("command", choices=["prepare", "checkpoint", "publish", "recover"])
     parser.add_argument("--run-id")
     parser.add_argument(
         "--locale", action="append", choices=locales.others(locales.DEFAULT),
         help="A language the run may write; repeat for several (default: every non-English language)",
     )
-    parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", ""))
     args = parser.parse_args()
     try:
         if args.command == "recover":
-            recover_pending(ROOT, args.repository, os.environ.get("GITHUB_RUN_ID", ""))
+            recover_pending(ROOT)
+        elif args.run_id is None:
+            parser.error("command needs --run-id")
         elif args.command == "prepare":
-            if args.checkpoint is None or args.run_id is None:
-                parser.error("prepare needs --checkpoint and --run-id")
-            prepare(ROOT, args.checkpoint, args.run_id, args.locale or locales.others(locales.DEFAULT))
-        elif args.checkpoint is None:
-            parser.error("command needs --checkpoint")
+            prepare(ROOT, args.run_id, args.locale or locales.others(locales.DEFAULT))
         elif args.command == "checkpoint":
-            checkpoint(ROOT, args.checkpoint)
+            checkpoint(ROOT, args.run_id)
         else:
-            bundle = _json(args.checkpoint.read_text(encoding="utf-8"))
-            if args.command == "publish":
-                publish(ROOT, bundle)
-            else:
-                applied = apply_bundle(ROOT, bundle)
-                print(f"i18n_checkpoint_applied={str(applied).lower()} run={bundle['run_id']}")
+            publish(ROOT, read_checkpoint(ROOT, _local_checkpoint(ROOT, args.run_id)))
     except (PersistenceError, OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"i18n_persistence_failed=true reason={exc}", file=sys.stderr)
         return 1

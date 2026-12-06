@@ -228,57 +228,79 @@ candidate, so its commit step never ran and every translation was discarded. The
 same pages were translated and paid for again each day. The rule since then is to
 never discard completed work on a partial failure.
 
-`scripts/persist_static_i18n.py` owns the static workflow's persistence path:
+`scripts/persist_static_i18n.py` owns the static workflow's persistence path.
+A run's checkpoint is one commit on the branch `i18n-checkpoint/<run-id>` of
+origin. Its parent is the main commit the run started from. Its tree adds the
+run's changes under `data/i18n`: the translated pages and
+`translation_spend.json`. Its message holds the run id, the run's languages and
+the start time as JSON.
 
-1. Recover unacknowledged attempts before allowing another translation call.
-2. Refresh main while the checkout is clean, then save the run identity, base
-   commit and the run's languages in `$RUNNER_TEMP/static-i18n/checkpoint.json`.
-   One checkpoint (version 2, `locales`) covers every language of the run, so a
-   language that fails is still checkpointed and published with the others.
-   Version 1 checkpoints (one `locale`) still recover.
-3. After translation, checkpoint the changed translation JSON and the before and
-   after versions of `translation_spend.json`. Save this as an Actions artifact
-   named `static-i18n-<run-id>-<attempt>`, retained for 90 days, before
-   rendering. These steps also run after a partial failure or cancellation.
-4. Materialize the checkpoint in a disposable worktree on current main. Add the
-   run's USD delta to the current ledger (so feed spend committed in the
+1. Recover: publish every checkpoint branch on origin, oldest first, before any
+   new translation call.
+2. Prepare: refresh main while the checkout is clean, then push the run's
+   checkpoint branch with no changes yet. The branch exists before the first
+   paid call. One branch covers every language of the run, so a language that
+   fails is still checkpointed and published with the others.
+3. Translate: `scripts/translate.py --checkpoint <run-id>` pushes the branch
+   again after every page, translated or failed. Each push sends only the page
+   just written and the ledger. A checkpoint that cannot be pushed stops the
+   run.
+4. Checkpoint: push the branch one last time after the paid step. This also runs
+   after a partial failure or a cancellation, and it fails on a change outside
+   the run's translation files.
+5. Publish: materialize the checkpoint in a disposable worktree on current main.
+   Add the run's USD delta to the current ledger (so feed spend committed in the
    meantime is kept) and rebuild the website with the offline renderer. Retry a
    rejected push only when main advanced. No retry calls the translator.
-5. Commit the outputs, the ledger, and a receipt together. The receipt is
+6. Commit the outputs, the ledger, and a receipt together, then delete the
+   checkpoint branch. The receipt is
    `static_runs["actions-<run-id>-<attempt>"]` in `data/i18n/static_runs.json`.
    It stores the checkpoint SHA-256, languages, timestamp, usage period and
-   dollars, and any acknowledged lost outputs (paths and source hashes, plus
-   fingerprints of the translated fields in `lost_payloads`). Replaying the same
-   checkpoint is a no-op. Reusing an identity for different content fails.
+   dollars. Publishing the same checkpoint again is a no-op. Reusing an identity
+   for different content fails. A run that saved nothing leaves no receipt.
 
-Both paid workflows recover saved attempts from oldest to newest before
-spending. If recovery fails in the feed workflow, `STATIC_I18N_RECOVERY_BLOCKED=1`
-skips the localized feed builder while English collection, rendering, and
-publishing continue. Feed workflow dry runs also skip that step because they
-cannot durably publish usage.
+A runner that dies during the paid step loses the page in progress: its calls
+are not in the ledger and its text is not saved. Every finished page is on the
+checkpoint branch, and the next run of either paid workflow publishes it. A run
+that dies before its first page leaves a branch with no changes, which recovery
+deletes. Neither case blocks the next run.
 
-A missing, incomplete, or expired checkpoint after the paid step blocks new
-calls. Concurrent changes to the same translation artifact also stop publication
-and preserve the checkpoint for review. A history entry already in the ledger
-without a matching receipt is an accounting uncertainty and is not charged again
-automatically.
+Both paid workflows recover before spending. If recovery fails in the feed
+workflow, `STATIC_I18N_RECOVERY_BLOCKED=1` skips the localized feed builder while
+English collection, rendering, and publishing continue. Feed workflow dry runs
+also skip that step because they cannot durably publish usage.
 
-For manual recovery, download the saved artifact and inspect its
-`checkpoint.json`. In a clean checkout with a configured Git identity:
+Recovery fails, and blocks new calls, when a checkpoint cannot be published:
+
+- It holds a change outside the run's translation files.
+- A translation artifact changed on main since the run started (`concurrent
+  source artifact change`).
+- A history entry is already in the ledger without a matching receipt. This is
+  an accounting uncertainty and is not charged again automatically.
+
+The branch stays for review in each case. To inspect one:
 
 ```bash
-# Apply locally for review. This does not push, render, or call any API.
-python3 scripts/persist_static_i18n.py apply --checkpoint /path/to/checkpoint.json
-
-# After publication authorization, publish the saved outputs against fresh main.
-# This renders offline and pushes; it does not call the translation API.
-python3 scripts/persist_static_i18n.py publish --checkpoint /path/to/checkpoint.json
+git fetch origin i18n-checkpoint/<run-id>
+git show --no-patch FETCH_HEAD          # run id, languages, start time
+git diff --stat FETCH_HEAD^ FETCH_HEAD  # what the run wrote
 ```
+
+After fixing the cause, publish every pending checkpoint from a clean checkout
+with a configured Git identity. This renders offline and pushes to main; it does
+not call the translation API:
+
+```bash
+python3 scripts/persist_static_i18n.py recover
+```
+
+To discard a checkpoint instead, delete its branch
+(`git push origin --delete i18n-checkpoint/<run-id>`). Its spend then stays out
+of the ledger, so note the loss in this document.
 
 Counter merging follows the UTC month. Recovering an old month does not add its
 usage to the current month's `usd`. The usage stays in the receipt and the
-history. A runner that is destroyed before uploading a checkpoint can lose its
-outputs. The following workflow then blocks instead of buying them again.
+history.
 
 ### October 9, 2026 reconciliation
 
@@ -295,6 +317,22 @@ explicit change to the loss acknowledgement that keeps the usage receipt. That
 receipt moved from the Google-era guard ledger to
 `data/i18n/static_runs.json` when Google was removed. Its character counts are from the Google era and are not
 dollars.
+
+### December 5, 2026 lost run
+
+[Run 47479739488](https://github.com/FutureGadget/ai-sota-feed-bot/actions/runs/47479739488)
+was the first scheduled run over every language. GitHub reported that the hosted
+runner lost communication with the server two hours into the paid step. The
+cause is unknown: the run left no log. At that time the only checkpoint was an
+Actions artifact uploaded after the paid step, so every page the run translated
+and all of its ledger entries were lost, and recovery then refused each later
+run with `paid attempt has no recovery checkpoint`.
+
+The spend is not in `translation_spend.json`. It was about 10 dollars, an
+estimate from two hours at the 2026-12-04 rate of 2.12 dollars in 25 minutes;
+the Anthropic console has the exact amount. No receipt was written, because the
+run's outputs are unknown and nothing should stop them from being translated
+again. The checkpoint branch replaced the artifact in response.
 
 ## Troubleshooting
 

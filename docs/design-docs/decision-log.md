@@ -4033,3 +4033,38 @@ content artifacts stay valid either way.
   changes on the next render.
 - **Rollback:** Revert the copy commit and re-run `pipeline/render_home.py`,
   `pipeline/render_static_pages.py` and `scripts/make_og_assets.py`.
+
+## 2026-12-06 - Checkpoint paid static translations to a branch, page by page
+
+- **Decision:** A static translation run's checkpoint is a commit on the branch
+  `i18n-checkpoint/<run id>` of origin, pushed before the first paid call and
+  again after every page. Recovery publishes every checkpoint branch it finds,
+  oldest first, and deletes it. The Actions artifact, the checkpoint JSON file,
+  the walk over workflow runs through the GitHub API and the rule that a paid
+  attempt without a checkpoint blocks all later runs are removed.
+- **Context:** The 2026-12-05 run was the first over every language, with a
+  paid step of about two hours. Its hosted runner lost communication with the
+  server during that step. The only checkpoint was an artifact uploaded after
+  the step, so the run's pages and ledger entries were lost. The next run
+  refused to start (`paid attempt has no recovery checkpoint`), and so would
+  every run after it until someone edited the receipts by hand.
+- **Rationale:** The 2026-10-09 design assumed a short paid step and treated a
+  lost runner as rare enough to stop for. With a step of hours the loss must be
+  bounded by design. A push after every page bounds it to the page in progress,
+  which the translator already buys again after any failed page. Once the loss
+  is bounded, blocking protects nothing: the October failure, the same pages
+  bought again every day, cannot happen when each run's finished pages reach
+  main. A commit on top of the run's base sends only the new page on each push
+  and can be inspected with `git diff`; a JSON bundle would be sent whole every
+  time.
+- **Impact:** `scripts/persist_static_i18n.py`, `scripts/translate.py`
+  (`--checkpoint`), `i18n-translate.yml`, `feed-full-publish.yml` (recovery
+  needs no API token), the persistence and translate tests, and
+  `docs/how-to/translation-budget-and-quota.md`. New receipts no longer hold
+  `lost_outputs` and `lost_payloads`; `lost_output_run` still honors the ones
+  on record. The spend of the lost run, about 10 dollars by estimate, is not in
+  the ledger. The shared `feed-pipeline` concurrency group is unchanged and is
+  what keeps recovery from reading a live run's checkpoint.
+- **Rollback:** Publish or delete every `i18n-checkpoint/*` branch first, then
+  revert the commit. The artifact design returns with its block on lost
+  runners.
