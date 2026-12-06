@@ -83,6 +83,8 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn("t('pool.moreFrom', { range: where })", self.html)
         self.assertIn("folded-card", self.html)
         self.assertIn("beyond_cap", self.html)
+        # The 24-hour Brief folds at its first story with no seat.
+        self.assertIn("it.beyond_cap || it.reader_seat === 'ranked'", self.html)
 
     def test_empty_window_widens_once(self) -> None:
         # A quiet 24-hour window can still be empty; the homepage must not
@@ -217,7 +219,7 @@ class LiveFeedSurfaceTest(unittest.TestCase):
 
     def test_story_cards_are_a_headline_and_one_source_line(self) -> None:
         card = self.html.split("function cardHtml(", 1)[1].split("function matchesQuery(", 1)[0]
-        # The brief's twelve stories carry their why line and opinions their
+        # The brief's stories carry their why line and opinions their
         # summary; thumbnails are gone.
         self.assertIn("const summaryClass = frontPage ? 'why' : isOpinion ? 'opinion-summary' : '';", card)
         self.assertIn("${summary && summaryClass ? `<p class=\"${summaryClass}\"${enAttr}>${summary}</p>` : ''}", card)

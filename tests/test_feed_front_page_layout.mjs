@@ -36,7 +36,7 @@ function page(file, storylines = []) {
     ${['FRONT_PAGE_STORIES', 'FRONT_PAGE_MIN_STORIES', 'BRIEF_STORIES', 'RAIL_STORYLINES'].map((name) => extractConst(source, name)).join('\n')}
     const customRangeState = { from: '', to: '' };
     const presetDaysState = '1';
-    ${['esc', 'cleanText', 'presetRangeLabel', 'briefLayout', 'frontPageRole', 'frontPageRailHtml', 'endMarkerHtml'].map((name) => extractFunction(source, name)).join('\n')}
+    ${['esc', 'cleanText', 'presetRangeLabel', 'briefPlaces', 'briefLayout', 'frontPageRole', 'frontPageRailHtml', 'endMarkerHtml'].map((name) => extractFunction(source, name)).join('\n')}
     globalThis.api = { briefLayout, frontPageRole, frontPageRailHtml, endMarkerHtml };
   `, context);
   const { api } = context;
@@ -51,6 +51,13 @@ function page(file, storylines = []) {
 const stories = (compliant, overCap = 0) => [
   ...Array.from({ length: compliant }, (_, i) => ({ id: `c${i}` })),
   ...Array.from({ length: overCap }, (_, i) => ({ id: `o${i}`, beyond_cap: true })),
+];
+
+// The 24-hour Brief as the API serves it: seated cards, the unlabelled ones on free places, then ranked.
+const reader = (seated, fill = 0, ranked = 0) => [
+  ...Array.from({ length: seated }, (_, i) => ({ id: `s${i}`, reader_seat: 'proven' })),
+  ...Array.from({ length: fill }, (_, i) => ({ id: `u${i}`, reader_seat: 'unlabelled' })),
+  ...Array.from({ length: ranked }, (_, i) => ({ id: `r${i}`, reader_seat: 'ranked' })),
 ];
 
 const storyline = (slug, lastUpdated, extra = {}) => ({
@@ -72,9 +79,28 @@ test('a thin day folds at the cap, and an over-cap card never fills a front-page
   assert.deepEqual(home.layout(stories(3, 9), true), { frontPage: false, overflowStart: 3, overflowCount: 9 });
 });
 
+test('the 24-hour Brief ends with its last seated story and folds the ranked ones', () => {
+  const home = page('web/index.html');
+  assert.deepEqual(home.layout(reader(7, 0, 30), true), { frontPage: true, overflowStart: 7, overflowCount: 30 });
+  assert.deepEqual(home.layout(reader(12, 0, 30), true), { frontPage: true, overflowStart: 12, overflowCount: 30 });
+  assert.deepEqual(home.layout([...reader(12), ...reader(3, 0, 20)], true), { frontPage: true, overflowStart: 12, overflowCount: 23 }, 'never more than twelve');
+});
+
+test('unlabelled stories on free places open with the seated ones', () => {
+  const home = page('web/index.html');
+  assert.deepEqual(home.layout(reader(5, 3, 10), true), { frontPage: true, overflowStart: 8, overflowCount: 10 });
+  assert.deepEqual(home.layout(reader(0, 30), true), { frontPage: true, overflowStart: 12, overflowCount: 18 }, 'with no labels the brief is the newest twelve');
+});
+
+test('fewer than four places fall back to rows, with the rest folded', () => {
+  const home = page('web/index.html');
+  assert.deepEqual(home.layout(reader(3, 0, 9), true), { frontPage: false, overflowStart: 3, overflowCount: 9 });
+});
+
 test('search and the other views keep the plain list, with no fold', () => {
   const home = page('web/index.html');
   assert.deepEqual(home.layout(stories(40, 16), false), { frontPage: false, overflowStart: 56, overflowCount: 0 });
+  assert.deepEqual(home.layout(reader(7, 0, 30), false), { frontPage: false, overflowStart: 37, overflowCount: 0 });
 });
 
 test('the finish line counts the stories in the brief', () => {

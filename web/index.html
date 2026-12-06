@@ -4179,7 +4179,7 @@
       // translated headline.
       if (!summaryRaw && frontPage === 'lead' && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
       const summary = esc(summaryRaw);
-      // The brief's twelve stories carry their one-line why; elsewhere only an
+      // The brief's stories carry their one-line why; elsewhere only an
       // opinion shows its summary, because its headline is the post's first words.
       const summaryClass = frontPage ? 'why' : isOpinion ? 'opinion-summary' : '';
       const published = fmtCardDate(it.published || it.first_seen || it.last_seen);
@@ -4939,7 +4939,7 @@
 
     // Front page: "Today in 30 seconds" sets the Brief's first five stories as
     // numbered statements with a rail beside them, then "The rest of the
-    // brief" runs as rows to the twelfth story. Cards stay direct children of
+    // brief" runs as rows to its last story, the twelfth at most. Cards stay direct children of
     // #list so selection, swipe, focus restore and feedback handlers are
     // untouched. Four stories is the quiet-day floor; below that the ledger
     // is clearer.
@@ -4956,18 +4956,25 @@
       return index < BRIEF_STORIES ? 'row' : '';
     }
 
+    // The stories before the first card that holds no place in the brief. On
+    // the 24-hour Brief that is the first `ranked` card (lib/reader-order.js:
+    // a labelled story with no seat), so on a thin day the brief ends with
+    // its last seated story instead of filling twelve with stories under the
+    // seat floor. A calendar date range arrives capped, and there it is the
+    // first `beyond_cap` card, so an over-cap card cannot fill a slot.
+    function briefPlaces(visible) {
+      const end = visible.findIndex((it) => it.beyond_cap || it.reader_seat === 'ranked');
+      return end >= 0 ? end : visible.length;
+    }
+
     // How the visible stories split on the Brief lens: whether they open as a
-    // front page, and where the fold starts. The brief ends at BRIEF_STORIES
-    // and the stories after it sit under the fold. The 24-hour Brief arrives
-    // in the reader order with no `beyond_cap` card, so it folds by position
-    // alone. A calendar date range still arrives capped: there the front page
-    // is composed of the cap-compliant cards only, so on a thin day an
-    // over-cap card cannot fill a slot. Search and the other views never fold.
+    // front page, and where the fold starts. The brief ends at BRIEF_STORIES,
+    // or sooner where its places end, and the stories after it sit under the
+    // fold. Search and the other views never fold.
     function briefLayout(visible, briefLens) {
-      const capStart = briefLens ? visible.findIndex((it) => it.beyond_cap) : -1;
-      const capCompliant = capStart >= 0 ? capStart : visible.length;
-      const frontPage = briefLens && capCompliant >= FRONT_PAGE_MIN_STORIES;
-      const overflowStart = frontPage ? Math.min(capCompliant, BRIEF_STORIES) : capCompliant;
+      const places = briefLens ? briefPlaces(visible) : visible.length;
+      const frontPage = briefLens && places >= FRONT_PAGE_MIN_STORIES;
+      const overflowStart = frontPage ? Math.min(places, BRIEF_STORIES) : places;
       const overflowCount = briefLens && overflowStart > 0 ? visible.length - overflowStart : 0;
       return { frontPage, overflowStart, overflowCount };
     }
@@ -5030,7 +5037,7 @@
         </div>`;
     }
 
-    // Every story after the brief's twelve is still admitted for the window,
+    // Every story after the brief is still admitted for the window,
     // so it continues below this fold instead of disappearing.
     function poolToggleLabel(open, remaining, where) {
       const one = remaining === 1;
@@ -5433,7 +5440,8 @@
       if (document.visibilityState !== 'visible' || viewState !== 'feed' || !feedFetchedAt) return;
       const reply = await fetchFeedQuietly();
       if (!reply || viewState !== 'feed' || reply.key !== feedRequestKey()) return;
-      const count = unseenStories(reply.items, BRIEF_STORIES);
+      const briefEnd = activeSection() === 'brief' ? Math.min(briefPlaces(reply.items), BRIEF_STORIES) : BRIEF_STORIES;
+      const count = unseenStories(reply.items, briefEnd);
       if (!count) return;
       const first = !pendingFeed;
       pendingFeed = { key: reply.key, data: reply.data, count };
