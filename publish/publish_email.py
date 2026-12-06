@@ -54,7 +54,7 @@ import brief_archive  # noqa: E402
 import community  # noqa: E402
 import locales  # noqa: E402
 import recap_i18n  # noqa: E402
-from source_labels import source_name  # noqa: E402
+from source_labels import item_source_name, source_name  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import email_editions  # noqa: E402
 from publish.email_copy import _t  # noqa: E402
@@ -603,13 +603,14 @@ def week_range(wk: dict, locale: str = "en") -> str:
     return locales.format_range(locale, "range", a, b)
 
 
-def share_html(cfg: dict, page_url: str, title: str, locale: str = "en") -> str:
+def share_html(cfg: dict, page_url: str, title: str, locale: str = "en", body_key: str = "share_body") -> str:
     """"Forward it" line: a mailto link that opens a new message with the web
-    version and the signup link already filled in."""
+    version and the signup link already filled in. ``body_key`` names the
+    message: the daily's says "today", the weekly's "this week"."""
     base = cfg["site_base"].rstrip("/")
     sub_url = f"{base}/subscribe{'' if locale == locales.DEFAULT else f'?lang={locale}'}"
     subject = _t(locale, "share_subject", title=title)
-    body = _t(locale, "share_body", url=page_url.split("?")[0], sub=sub_url)
+    body = _t(locale, body_key, url=page_url.split("?")[0], sub=sub_url)
     href = f"mailto:?subject={quote(subject)}&body={quote(body)}"
     st = styles(locale)
     return (
@@ -726,7 +727,7 @@ def render_daily(
             number += 1
             url = a.get("url", "")
             title = html.escape(clean(a.get("title", ""), 140))
-            src = html.escape(clean(source_name(a.get("source", "")), 40))
+            src = html.escape(clean(item_source_name(a), 40))
             full = pos < full_per_theme
             link = html.escape(story_url(cfg, url, stories, "story" if full else "headline"))
             if not full and pos == full_per_theme:
@@ -889,7 +890,7 @@ def render_weekly(
     title = wk.get("title") or f"What happened in AI — week {wk.get('week','')}"
     lead = next((h for h in (wk.get("highlights") or []) if isinstance(h, str) and h.strip()), "")
     subject = (
-        _t(locale, "weekly_subject", top=clean(lead.rstrip(". "), 70), range=week_range(wk, locale))
+        _t(locale, "weekly_subject", top=clean(lead.rstrip(". 。"), 70), range=week_range(wk, locale))
         if lead
         else title
     )
@@ -917,7 +918,7 @@ def render_weekly(
         for a in (c.get("articles") or [])[:per_cat]:
             url = a.get("url", "")
             t = html.escape(clean(a.get("title", ""), 130))
-            src = html.escape(clean(source_name(a.get("source", "")), 32))
+            src = html.escape(clean(item_source_name(a), 32))
             arts.append(
                 f'<tr><td style="padding:12px 0;{st["rule"]}">'
                 f'<div style="{st["headline"]}"><a href="{html.escape(story_url(cfg, url, stories, "story"))}" style="{st["headlink"]}">{t}</a></div>'
@@ -982,7 +983,7 @@ def render_weekly(
   {wiki_html}
   {skill_lab_html}
   {end_marker_html(locale, "caught_up_weekly")}
-  {share_html(cfg, weekly_page, title, locale)}
+  {share_html(cfg, weekly_page, title, locale, "share_body_weekly")}
   {footer}
 </div>"""
     edition = locale if slot == "kst" else f"{locale}-{slot}"

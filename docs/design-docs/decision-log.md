@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (An email card credits the publisher, as the recap page does)
+
+- **Decision:** The name under an email card comes from `source_labels.item_source_name`: the publisher a news search captured (`publisher_name`, then `publisher_domain`), else the source's display name. The recap pages use the same function.
+- **Context / Problem:** The email used the source's display name alone. For a story found by a search source that name is the search ("CN Open-Weight Lab coverage"), while the page showed the outlet ("BigGo Finance"). 3 of the 18 cards of the 2026-W49 weekly email named a search. The same change fixes four smaller defects found in the rendered emails: the weekly "Forward it" message said "Today's AI brief", the Chinese weekly subject kept "。" before the separator, and the text part printed the whole percent-encoded `mailto:` link (641 characters on one line in the Korean daily).
+- **Options considered:** Keep two rules and rename the search sources (rejected: the publisher is on the card's data, and a source name cannot name it).
+- **Impact:** `pipeline/source_labels.py`, `publish/publish_email.py`, `publish/email_design.py` (`html_to_text` prints a `mailto:` link as its text), a new `share_body_weekly` string in every `config/email/<code>.json`.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-07 (An email card links to its source when it has no story page)
 
 - **Decision:** The daily and weekly emails link a card to `/story/<sid>` only when the story store holds that story. Any other card links to its source URL. The localized daily footer links to the weekly page in its own language.

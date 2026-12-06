@@ -46,3 +46,16 @@ def source_name(slug: str) -> str:
         for w in re.split(r"[_\s]+", s)
         if w
     )
+
+
+def item_source_name(item: dict) -> str:
+    """The name a card credits: the outlet a news search captured, else the source's ``display_name``.
+
+    A search source (``display_name`` "CN Open-Weight Lab coverage") is how the
+    story was found, not who published it.
+    """
+    for field in ("publisher_name", "publisher_domain"):
+        publisher = " ".join(str(item.get(field) or "").split())
+        if publisher:
+            return publisher
+    return source_name(str(item.get("source") or ""))

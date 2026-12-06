@@ -189,11 +189,7 @@ def item_publisher_label(item: dict) -> str:
 def gnews_source_badge_label(item: dict) -> str:
     """Badge label for an aggregated item: prefer the captured outlet, then
     the friendly feed name; never expose news.google.com as a publisher."""
-    pub = item_publisher_label(item)
-    if pub:
-        return pub
-    slug = str(item.get("source") or "")
-    return source_labels.source_name(slug)
+    return source_labels.item_source_name(item)
 
 
 def seed_source_label(item: dict, url: str) -> str:

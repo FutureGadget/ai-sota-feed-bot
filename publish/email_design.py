@@ -250,7 +250,7 @@ def html_to_text(body: str) -> str:
     """Derive a plain-text alternative from the rendered HTML body (improves
     deliverability and serves text-only clients). Not a full HTML parser — a
     targeted converter for our own known markup: drops the hidden preheader,
-    renders links as ``text (url)``,
+    renders links as ``text (url)`` (a ``mailto:`` link as its text alone),
     and turns block elements into line breaks.
     """
     s = re.sub(r"<head>.*?</head>", "", body, count=1, flags=re.S | re.I)
@@ -258,7 +258,8 @@ def html_to_text(body: str) -> str:
     s = re.sub(r"</a>\s*<(a |div)", r"</a>\n<\1", s)
     s = re.sub(
         r'<a [^>]*href="([^"]*)"[^>]*>(.*?)</a>',
-        lambda m: f"{re.sub('<[^>]+>', '', m.group(2))} ({html.unescape(m.group(1))})",
+        lambda m: re.sub("<[^>]+>", "", m.group(2))
+        + ("" if m.group(1).startswith("mailto:") else f" ({html.unescape(m.group(1))})"),
         s,
         flags=re.S,
     )
