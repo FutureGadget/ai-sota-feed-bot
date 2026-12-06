@@ -4098,3 +4098,33 @@ content artifacts stay valid either way.
   `editorial` narrative and story page bodies stay English; the spec lists them.
 - **Rollback:** Revert the commit. Localized pages return to the English body
   with a translated title and description on the next render.
+
+## 2026-12-06 - Translate the storyline narrative, and re-list artifacts that lack a contract field
+
+- **Decision:** The storyline translation contract names each narrative string
+  (`editorial.tldr`, `whats_new`, `why_it_matters`, `take_for_builders`, the
+  status state and detail, each beat's kicker, headline and summary, the open
+  questions) in place of `editorial`. The exporter lists an artifact as `stale`
+  when its field record lacks a string the contract names, or is of another
+  `field_version`.
+- **Context:** A field path collects strings. `editorial` is an object, so
+  since the field-by-field translator (2026-12-05) no narrative was sent, and a
+  localized storyline page showed Korean item notes under an English "Latest
+  change", "Builder action" and "The story so far". Fixing the contract alone
+  would not reach the storylines already translated: their English is
+  unchanged, so they stayed `fresh`.
+- **Rationale:** The contract already meant to translate the narrative; listing
+  the strings makes it say so. Completeness against the field record is the
+  general rule behind that fix: any later contract change, and a
+  `field_version` bump, now reach every recorded artifact on the next run, and
+  field reuse keeps the cost to the new fields. Artifacts without a record
+  (recaps, hand-made pages) are left alone, because nothing says which of their
+  fields were translated.
+- **Impact:** `pipeline/i18n_fields.py` (contract, `is_complete`, and the field
+  record helpers moved from `scripts/translate.py`),
+  `pipeline/export_i18n_candidates.py`. About 420,000 more source characters
+  per language for the storyline catch-up, about 3 dollars each by estimate.
+  A `field_version` bump now re-lists recorded pages at once instead of as
+  their English changes.
+- **Rollback:** Revert the commit. Translated narrative stays in the artifacts,
+  and the pages show the English narrative again.

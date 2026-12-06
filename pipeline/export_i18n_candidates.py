@@ -18,6 +18,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n_fields  # noqa: E402
 import render_static_pages as render  # noqa: E402
+import translator  # noqa: E402
 
 
 SURFACE_ORDER = {
@@ -101,6 +102,13 @@ def _candidate(
     if not artifact:
         status = "missing"
     elif not render.i18n_hash_matches(existing_hash, source):
+        status = "stale"
+    elif not i18n_fields.is_complete(
+        artifact, source, i18n_fields.SURFACE_CONTRACTS[surface]["translated_fields"],
+        translator.field_version("static"),
+    ):
+        # The English is unchanged, but the artifact lacks a field the contract
+        # now names. The translator sends only that field.
         status = "stale"
     else:
         status = "fresh"

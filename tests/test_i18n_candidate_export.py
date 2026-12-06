@@ -18,6 +18,52 @@ class I18nCandidateExportTest(unittest.TestCase):
         self.assertEqual(payload["excluded_surfaces"][0]["surface"], "feed")
         self.assertIn("/api/feed", payload["excluded_surfaces"][0]["reason"])
 
+    def storyline_candidate(self, source: dict, artifact: dict | None) -> dict:
+        with patch.object(export, "_load_artifact", return_value=artifact):
+            return export._candidate(
+                locale="ko", surface="storyline", ident="a", source_path="/storyline/a",
+                source=source, include_source=False,
+            )
+
+    def test_a_storyline_narrative_is_translated_string_by_string(self) -> None:
+        source = {
+            "slug": "a", "label": "A",
+            "editorial": {
+                "tldr": "So far", "whats_new": "New", "why_it_matters": "Why", "take_for_builders": "Do",
+                "status": {"state": "Developing", "tone": "warn", "detail": "Detail", "changed": "2026-12-01"},
+                "beats": [{"kicker": "NOW", "tone": "launch", "headline": "Head", "summary": "Sum", "sids": ["s"]}],
+                "open_questions": ["One?", "Two?"], "generated_at": "2026-12-01T00:00:00Z",
+            },
+            "days": [{"date": "2026-12-01", "items": [{"sid": "s", "title": "T", "editor_note": "Note"}]}],
+        }
+        fields = export.i18n_fields.SURFACE_CONTRACTS["storyline"]["translated_fields"]
+        self.assertEqual(
+            sorted(text for _, text in export.i18n_fields.entries(source, fields)),
+            sorted(["So far", "New", "Why", "Do", "Developing", "Detail", "NOW", "Head", "Sum", "One?", "Two?", "Note"]),
+        )
+
+    def test_an_artifact_that_lacks_a_contract_field_is_a_candidate_again(self) -> None:
+        fields = export.i18n_fields
+        source = {
+            "slug": "a", "editorial": {"tldr": "So far"},
+            "days": [{"items": [{"editor_note": "Note"}]}],
+        }
+        fresh = {"source_hash": export.render.i18n_source_hash(source)}
+        notes_only = {
+            **fresh, "days": [{"items": [{"editor_note": "노트"}]}],
+            fields.FIELD_RECORD_KEY: fields.field_record([(["days", 0, "items", 0, "editor_note"], "Note")], 1),
+        }
+        whole = {
+            **notes_only, "editorial": {"tldr": "지금까지"},
+            fields.FIELD_RECORD_KEY: fields.field_record(
+                fields.entries(source, fields.SURFACE_CONTRACTS["storyline"]["translated_fields"]), 1
+            ),
+        }
+        self.assertEqual(self.storyline_candidate(source, notes_only)["status"], "stale")
+        self.assertEqual(self.storyline_candidate(source, whole)["status"], "fresh")
+        # No record: translated whole by hand or by an agent, judged by its hash.
+        self.assertEqual(self.storyline_candidate(source, fresh)["status"], "fresh")
+
     def test_candidate_status_tracks_artifact_source_hash(self) -> None:
         source = {"title": "Agent tracing", "summary": "Current source text"}
         source_hash = export.render.i18n_source_hash(source)
