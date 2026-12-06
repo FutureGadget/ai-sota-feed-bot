@@ -234,3 +234,21 @@ test('papers have no seat limit of their own: four strong new papers take four s
   assert.deepEqual(order.map((r) => r.seat), ['proven', 'new', 'new', 'new', 'new'], 'the lead goes to the proven story, the papers fill the rest');
   assert.ok(order.every((r) => r.held === undefined));
 });
+
+test('a card under the seat floor is not held by a rule: no judge score would seat it', () => {
+  // With seats free, the last seated score is unbounded below. A card under
+  // the seat floor (0.25) was still told "under the quality gate".
+  const order = readerOrder([
+    card('seated', ['proven', 'core', 0.5], { judge_score: 0.9 }),
+    card('low-score-low-judge', ['proven', 'core', 0.2], { judge_score: 0.1 }),
+    card('fair-score-low-judge', ['proven', 'core', 0.4], { judge_score: 0.1 }),
+  ]);
+  assert.deepEqual(
+    Object.fromEntries(order.map((r) => [r.card.id, [r.seat, r.held]])),
+    {
+      seated: ['proven', undefined],
+      'fair-score-low-judge': ['ranked', 'judge'],
+      'low-score-low-judge': ['ranked', undefined],
+    },
+  );
+});
