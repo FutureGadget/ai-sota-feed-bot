@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-07 (Outside pickup reads the best Hacker News submission and a venue's decision, not the word "published")
+
+- **Decision:** A card's Hacker News points are those of the URL's best submission. A paper counts as accepted on a journal reference, or when its arXiv comment says a venue accepted it, will publish it in or at a venue, or that it was presented at one.
+- **Context / Problem:** Both feed the vouch factor, which halves an open-route story's reader score until something outside picks it up. (1) A ledger card carries no Hacker News id, so its points join by URL, and the join kept whichever submission came last in the store. On the store of 2026-12-06, 29 of 1,250 URLs had a better submission than the one kept, and 4 of them cross the 10-point threshold only with the best one (nature.com 4 to 18, bbc.com 2 to 11). A new duplicate with no votes could also take a live card's points back. (2) The acceptance check matched "published" anywhere in the comment, so "Code will be published at https://github.com/..." and "Published as a preprint" counted as venue acceptance, and "Presented at IEEE ICE 2026" did not. No card on the 2026-12-05 and 2026-12-06 ledgers was wrongly marked accepted; one was missed.
+- **Options considered:** Sum the points of every submission (rejected: three weak submissions are not one strong one). Ask a model whether the comment reports an acceptance (rejected: a paid call per paper for a line of text a rule reads).
+- **Impact:** `pipeline/traction.py` (`_hn_reads`, `_ACCEPTED`, `_NOT_A_DECISION`). On the next hourly run a card whose URL has a better submission is rescored up; none is rescored down by this change.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-06 (On phones the Desk count sits on the button's corner, so it never takes the site name)
 
 - **Decision:** At 640px and below, the Editor's Desk unread count is positioned on the top right corner of its button instead of inline after the label. It takes no width in the site bar. Wider screens keep the inline count.
