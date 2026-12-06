@@ -873,6 +873,19 @@ class UiGlitchRegressionTest(unittest.TestCase):
         self.assertIn("margin-left: 0;", block)
         self.assertIn("border-radius: 4px;", block)
 
+    def test_phone_desk_count_takes_no_room_in_the_bar(self) -> None:
+        # The count arrives after load. Inline it widened the actions by 35px,
+        # and on a 375px phone the brand gave up its name to make the room.
+        phone = next(
+            block.split("\n}\n", 1)[0]
+            for block in self.chrome.split("@media (max-width: 640px) {")[1:]
+            if "  .site-brand {" in block.split("\n}\n", 1)[0]
+        )
+        button = phone.split("  .site-chrome-enhanced [data-site-browse-open] {", 1)[1].split("}", 1)[0]
+        self.assertIn("position: relative;", button)
+        count = phone.split("  .site-desk-count {", 1)[1].split("}", 1)[0]
+        self.assertIn("position: absolute;", count)
+
 
 class AssetVersionTest(unittest.TestCase):
     """A script edit needs its ?v= bumped, or browsers keep the old copy.
