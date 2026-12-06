@@ -27,6 +27,25 @@ LEDGER = persistence.LEDGER
 RECEIPTS = persistence.RECEIPTS
 # Dollar amounts are binary fractions so float sums compare exactly.
 BASE = {"month": "2026-10", "usd": 4.0, "history": [{"at": AT, "key": "feed/0", "surface": "feed", "usd": 4.0}]}
+# Git sets these for a hook or `git rebase --exec`. Inherited, they point every
+# git call below at the developer's repository instead of the temporary ones:
+# `git init --bare` then marked the shared repository bare and `git config`
+# wrote the test identity into it.
+GIT_LOCATION_VARIABLES = (
+    "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_PREFIX",
+)
+_ENVIRONMENT = patch.dict(os.environ)
+
+
+def setUpModule():
+    _ENVIRONMENT.start()
+    for name in GIT_LOCATION_VARIABLES:
+        os.environ.pop(name, None)
+
+
+def tearDownModule():
+    _ENVIRONMENT.stop()
 
 
 def encoded(value):
