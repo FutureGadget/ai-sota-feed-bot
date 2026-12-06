@@ -8,7 +8,16 @@ each judged story (``pipeline/reader_labels.py``) and ``reader_score``
   (``data/quality/pool/<date>.json``) by URL and sets ``reader`` and
   ``reader_score`` with ``reader_rank.card_fields``, the function the Brief
   ledger scores its cards with, from the same inputs: the labels, the judge
-  score and the hours from ``published`` to the pool's first sighting.
+  score, the hours from ``published`` to the pool's first sighting, and the
+  vouch factor from the article's ``source_role``, ``url`` and ``traction``. The
+  article takes its ``traction`` from the same stores as a Brief card
+  (``traction.card_traction``) and nothing here goes to the network: the
+  hourly feed run looks up GitHub stars, Hugging Face upvotes and venue
+  acceptance for every pool row a recap can take that needs a vouch
+  (``pipeline/traction.py``). It does so while the story is in today's or
+  yesterday's pool, so a weekly recap built at the end of the week scores
+  Monday's story with the numbers it had when the feed last saw it. The store
+  keeps an entry for 10 days after its last read, which covers the week.
 * ``order`` puts labelled articles first, by ``reader_score``, then the
   unlabelled ones, newest first.
 * ``must_consider`` is the top of that order: labelled, ``job`` not ``noise``,
@@ -31,12 +40,19 @@ try:
     import deck_candidates
     import deck_select
     import judged_pool
+    import hn_signal
     import reader_rank
     import sources_config
+    import traction
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"deck_bundle", "deck_candidates", "deck_select", "judged_pool", "reader_rank", "sources_config"}:
+    if exc.name not in {
+        "deck_bundle", "deck_candidates", "deck_select", "hn_signal", "judged_pool", "reader_rank", "sources_config",
+        "traction",
+    }:
         raise
-    from pipeline import deck_bundle, deck_candidates, deck_select, judged_pool, reader_rank, sources_config
+    from pipeline import (
+        deck_bundle, deck_candidates, deck_select, hn_signal, judged_pool, reader_rank, sources_config, traction,
+    )
 
 JOB_WORDS = {"changed": "changed", "proven": "proven", "new": "new, not yet proven"}
 DISTANCE_WORDS = {"core": "close to agent work", "adjacent": "adjacent to agent work", "far": "far from agent work"}
@@ -49,14 +65,24 @@ def _published(article: dict[str, Any]) -> float:
     return ts.timestamp() if ts else 0.0
 
 
-def stamp(articles: list[dict[str, Any]], pool_rows: dict[str, dict[str, Any]], reader_cfg: dict[str, Any]) -> int:
-    """Set ``reader`` and ``reader_score`` on each article whose pool row carries usable labels.
+def stamp(
+    articles: list[dict[str, Any]],
+    pool_rows: dict[str, dict[str, Any]],
+    reader_cfg: dict[str, Any],
+    traction_store: dict[str, Any],
+    hn_store: dict[str, Any],
+) -> int:
+    """Set ``traction`` on each article the stores know, then ``reader`` and ``reader_score`` on each
+    article whose pool row carries usable labels.
 
     A labelled article without a judge score or a ``story_key`` takes its pool
     row's. Returns the number of articles labelled.
     """
     count = 0
     for article in articles:
+        known = traction.card_traction(article, traction_store, hn_store)
+        if known:
+            article["traction"] = known
         row = pool_rows.get(judged_pool.normalize_url(article.get("url"))) or {}
         labels = reader_rank.clean_labels(row.get("reader"), reader_cfg)
         if labels is None:
@@ -68,7 +94,8 @@ def stamp(articles: list[dict[str, Any]], pool_rows: dict[str, dict[str, Any]], 
         seen = deck_candidates.parse_ts(row.get("first_seen_run"))
         published = deck_candidates.parse_ts(article.get("published") or row.get("published"))
         lag_hours = (seen - published).total_seconds() / 3600 if seen and published else None
-        article.update(reader_rank.card_fields(labels, article.get("judge_score"), reader_cfg, lag_hours))
+        vouch = reader_rank.vouch_factor(article, reader_cfg)
+        article.update(reader_rank.card_fields(labels, article.get("judge_score"), reader_cfg, lag_hours, vouch))
         count += 1
     return count
 
@@ -158,6 +185,8 @@ def rank_bundle(
     pool_dir: Any = None,
     cfg: dict[str, Any] | None = None,
     reader_cfg: dict[str, Any] | None = None,
+    traction_store: dict[str, Any] | None = None,
+    hn_store: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """Event groups, the reader join, the order and ``must_consider`` for a recap bundle.
 
@@ -173,7 +202,13 @@ def rank_bundle(
         reader_cfg = reader_cfg if reader_cfg is not None else reader_rank.load_config()
         diag["rubric"] = str(reader_cfg["version"])
         diag["event_groups"] = deck_bundle.annotate_event_groups(articles)
-        diag["labelled"] = stamp(articles, judged_pool.load_pool_days(days, pool_dir=pool_dir), reader_cfg)
+        diag["labelled"] = stamp(
+            articles,
+            judged_pool.load_pool_days(days, pool_dir=pool_dir),
+            reader_cfg,
+            traction_store if traction_store is not None else traction.load_store(),
+            hn_store if hn_store is not None else hn_signal.load_store(),
+        )
         diag["unlabelled"] = len(articles) - diag["labelled"]
         ranked = order(articles)
         picks = must_consider(ranked, deck, cfg, reader_cfg)
@@ -183,6 +218,7 @@ def rank_bundle(
         for article in articles:
             article.pop("reader", None)
             article.pop("reader_score", None)
+            article.pop("traction", None)
         diag.update(labelled=0, unlabelled=len(articles))
         diag["errors"].append(f"{type(exc).__name__}: {exc}")
         ranked, picks = sorted(articles, key=lambda a: -_published(a)), []

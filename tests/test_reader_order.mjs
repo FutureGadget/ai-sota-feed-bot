@@ -20,6 +20,9 @@ const ids = (rows) => rows.map((r) => r.card.id);
 const served = (rows) => rows.map((r) => r.card.served);
 
 test('the owner-approved trial day composes the approved top 12', () => {
+  // Unchanged by the 0.25 seat floor and the end of the paper limit: the twelfth scores 0.347, and the
+  // twelve hold three new papers, which the limit allowed. The fixture's scores predate the vouch factor,
+  // which changes a card's score; this order only reads it.
   const order = readerOrder(trial);
   const top = served(order.slice(0, 12));
   assert.deepEqual(top, [8, 11, 19, 15, 1, 36, 29, 42, 47, 12, 14, 44]);
@@ -54,7 +57,7 @@ test('with no labelled card the Brief is every card, newest first', () => {
 test('seated cards lead by score, unlabelled ones take the free places, newest first', () => {
   const cards = [
     card('u-old', null, { first_seen: '2026-12-05T01:00:00Z' }),
-    card('low', ['proven', 'core', 0.2]),
+    card('low', ['proven', 'core', 0.3]),
     card('u-new', null, { first_seen: '2026-12-05T09:00:00Z' }),
     card('high', ['changed', 'core', 0.9]),
     card('noise', ['noise', 'core', 0.95]),
@@ -218,33 +221,16 @@ test('a labelled card under the seat floor takes no seat, and unlabelled stories
   assert.deepEqual(allLabelled.map((r) => r.card.id), ['strong', 'weak'], 'with nothing else to show, the weak card still follows');
 });
 
-test('papers hold at most three seats, and a held paper follows the seated cards', () => {
-  const paper = (id, score) => card(id, ['new', 'core', score], { type: 'paper', source: 'arxiv_cs_ai' });
-  const launch = (id, score) => card(id, ['new', 'core', score], { source: 'hackernews_ai' });
-  const cards = [paper('a', 0.9), paper('b', 0.8), paper('c', 0.7), paper('d', 0.6), launch('x', 0.3), launch('y', 0.25)];
-  const order = readerOrder(cards, { size: 5 });
-  const top = order.slice(0, 5).map((r) => r.card.id);
-  assert.deepEqual(top.filter((id) => 'abcd'.includes(id)).sort(), ['a', 'b', 'c'], 'three papers are seated');
-  assert.ok(top.includes('x') && top.includes('y'), 'the launches take the seats the fourth paper would have had');
-  const fourth = order.find((r) => r.card.id === 'd');
-  assert.equal(fourth.seat, 'ranked');
-  assert.equal(fourth.held, 'paper_limit');
-  const onlyPapers = readerOrder([paper('a', 0.9), paper('b', 0.8), paper('c', 0.7), paper('d', 0.6)], { size: 4 });
-  assert.deepEqual(onlyPapers.map((r) => r.card.id).sort(), ['a', 'b', 'c', 'd'], 'with nothing else to show, the fourth paper still follows');
+test('the seat floor is 0.25: a card at the floor takes a seat and one just under it does not', () => {
+  assert.equal(READER_ORDER_DEFAULTS.seatFloor, 0.25);
+  const order = readerOrder([card('at', ['proven', 'core', 0.25]), card('under', ['new', 'core', 0.2499]), card('launch', ['new', 'core', 0.21])]);
+  assert.deepEqual(order.map((r) => [r.card.id, r.seat]), [['at', 'proven'], ['under', 'ranked'], ['launch', 'ranked']]);
 });
 
-test('only new papers count toward the paper limit; a proven paper competes on score', () => {
-  const paper = (id, job, score) => card(id, [job, 'core', score], { type: 'paper', source: 'arxiv_cs_ai' });
-  const launch = (id, score) => card(id, ['new', 'core', score], { source: 'hackernews_ai' });
-  const cards = [
-    paper('n1', 'new', 0.9), paper('n2', 'new', 0.8), paper('n3', 'new', 0.7), paper('n4', 'new', 0.6),
-    paper('study', 'proven', 0.41),
-    launch('x', 0.26), launch('y', 0.23),
-  ];
+test('papers have no seat limit of their own: four strong new papers take four seats', () => {
+  const paper = (id, score) => card(id, ['new', 'core', score], { type: 'paper', source: 'arxiv_cs_ai' });
+  const cards = [paper('a', 0.9), paper('b', 0.8), paper('c', 0.7), paper('d', 0.6), card('x', ['proven', 'core', 0.3])];
   const order = readerOrder(cards, { size: 5 });
-  const top = order.slice(0, 5).map((r) => r.card.id);
-  assert.ok(top.includes('study'), 'the measurement study is seated although three papers already are');
-  assert.deepEqual(top.filter((id) => /^n\d$/.test(id)).sort(), ['n1', 'n2', 'n3'], 'new papers still stop at three');
-  assert.equal(order.find((r) => r.card.id === 'n4').held, 'paper_limit');
-  assert.equal(order.find((r) => r.card.id === 'study').held, undefined);
+  assert.deepEqual(order.map((r) => r.seat), ['proven', 'new', 'new', 'new', 'new'], 'the lead goes to the proven story, the papers fill the rest');
+  assert.ok(order.every((r) => r.held === undefined));
 });

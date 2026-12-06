@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -87,6 +88,162 @@ class StaleTest(unittest.TestCase):
                 self.assertEqual(reader_rank.stale_factor(c["reader"]["job"], c["lag_hours"], CFG), 1.0)
 
 
+def vouch_cfg(**vouch) -> dict:
+    cfg = copy.deepcopy(CFG)
+    cfg["score"]["vouch"] = {
+        "roles": ["community", "research", "aggregator"],
+        "publishers": ["scale.com", "microsoft.github.io"],
+        "signals": {"hn_points": 10, "github_stars": 100, "hf_upvotes": 10, "arxiv_accepted": 1},
+        "unvouched": 0.5,
+        **vouch,
+    }
+    return cfg
+
+
+VOUCH = vouch_cfg()
+
+
+class VouchTest(unittest.TestCase):
+    def test_a_story_from_an_open_route_with_no_outside_pickup_counts_at_the_unvouched_factor(self):
+        for role in ("community", "research", "aggregator"):
+            with self.subTest(role=role):
+                self.assertEqual(reader_rank.vouch_factor({"source_role": role, "traction": None}, VOUCH), 0.5)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": role, "traction": {}}, VOUCH), 0.5)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": role, "traction": {"hn_comments": 400}}, VOUCH), 0.5)
+
+    def test_any_one_signal_at_its_threshold_vouches_and_one_under_does_not(self):
+        for signal, threshold in VOUCH["score"]["vouch"]["signals"].items():
+            with self.subTest(signal=signal):
+                self.assertEqual(reader_rank.vouch_factor({"source_role": "community", "traction": {signal: threshold}}, VOUCH), 1.0)
+                self.assertEqual(reader_rank.vouch_factor({"source_role": "community", "traction": {signal: threshold - 1}}, VOUCH), 0.5)
+        under_all = {"hn_points": 9, "github_stars": 99, "hf_upvotes": 9, "arxiv_accepted": 0}
+        self.assertEqual(reader_rank.vouch_factor({"source_role": "research", "traction": under_all}, VOUCH), 0.5)
+        self.assertEqual(reader_rank.vouch_factor({"source_role": "research", "traction": {**under_all, "github_stars": 894}}, VOUCH), 1.0)
+
+    def test_a_story_from_a_curated_route_needs_no_vouch(self):
+        for role in ("first_party", "practitioner", "launch", "release", "", None):
+            with self.subTest(role=role):
+                self.assertEqual(reader_rank.vouch_factor({"source_role": role, "traction": None}, VOUCH), 1.0)
+
+    def test_a_story_on_a_known_publishers_own_site_is_vouched_without_traction(self):
+        def factor(url: str, cfg: dict = VOUCH) -> float:
+            return reader_rank.vouch_factor({"source_role": "community", "url": url}, cfg)
+
+        self.assertEqual(factor("https://scale.com/research/agents"), 1.0, "the domain itself")
+        self.assertEqual(factor("https://www.scale.com/blog/x"), 1.0, "a www. prefix")
+        self.assertEqual(factor("https://labs.scale.com/x"), 1.0, "a subdomain")
+        self.assertEqual(factor("https://microsoft.github.io/project/"), 1.0, "a publisher's own subdomain of a shared host")
+        self.assertEqual(factor("https://notscale.com/x"), 0.5, "a label boundary, not a suffix")
+        self.assertEqual(factor("https://scale.com.evil.example/x"), 0.5)
+        self.assertEqual(factor("https://someone.github.io/x"), 0.5, "another subdomain of the shared host")
+        self.assertEqual(factor("https://scale.com/x", vouch_cfg(publishers=[])), 0.5, "an empty list vouches for nothing")
+        reader_rank.validate_config(vouch_cfg(publishers=[]))
+
+    def test_the_shipped_list_vouches_for_publishers_own_hosts_and_not_for_anyones_pages(self):
+        reader_rank.validate_config(CFG)
+
+        def factor(url: str) -> float:
+            return reader_rank.vouch_factor({"source_role": "community", "url": url}, CFG)
+
+        for url in ("https://labs.scale.com/x", "https://alignment.openai.com/post", "https://ideas.fin.ai/p/x", "https://www.uber.com/blog/x"):
+            with self.subTest(url=url):
+                self.assertEqual(factor(url), 1.0)
+        for url in ("https://docs.google.com/document/d/x", "https://buy.stripe.com/abc", "https://someone.github.io/post"):
+            with self.subTest(url=url):
+                self.assertLess(factor(url), 1.0)
+
+    def test_a_publisher_entry_that_is_not_a_publishers_own_bare_host_does_not_load(self):
+        for entry in (
+            "github.io", "google.com", "stripe.com", "substack.com", "news.ycombinator.com",
+            "https://scale.com", "scale.com/blog", "Scale.com", "www.scale.com", "localhost", "", 3,
+        ):
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                reader_rank.validate_config(vouch_cfg(publishers=[entry]))
+        with self.assertRaises(ValueError):
+            reader_rank.validate_config(vouch_cfg(publishers=["scale.com", "scale.com"]))
+        reader_rank.validate_config(vouch_cfg(publishers=["microsoft.github.io", "developer.apple.com", "stripe.dev"]))
+
+    def test_only_an_open_route_story_off_a_known_publishers_site_needs_a_vouch(self):
+        # Catches a lookup list that spends requests on stories whose score traction cannot change.
+        self.assertTrue(reader_rank.needs_vouch({"source_role": "community", "url": "https://github.com/me/tool"}, VOUCH))
+        self.assertFalse(reader_rank.needs_vouch({"source_role": "release", "url": "https://github.com/org/repo"}, VOUCH))
+        self.assertFalse(reader_rank.needs_vouch({"source_role": "community", "url": "https://labs.scale.com/x"}, VOUCH))
+        self.assertFalse(reader_rank.needs_vouch({"source_role": "community", "url": "https://github.com/me/tool"}, vouch_cfg(roles=[])))
+
+    def test_the_rule_is_off_with_no_roles_or_a_factor_of_one(self):
+        for cfg in (vouch_cfg(roles=[]), vouch_cfg(unvouched=1)):
+            reader_rank.validate_config(cfg)
+            self.assertEqual(reader_rank.vouch_factor({"source_role": "community", "traction": None}, cfg), 1.0)
+
+    def test_the_factor_multiplies_the_score_and_the_card_says_so_only_under_one(self):
+        whole = reader_rank.card_fields(LABELS, 0.9, VOUCH)
+        half = reader_rank.card_fields(LABELS, 0.9, VOUCH, vouch=0.5)
+        self.assertNotIn("vouch", whole["reader"])
+        self.assertEqual(half["reader"]["vouch"], 0.5)
+        self.assertEqual(half["reader_score"], round(reader_rank.reader_score(LABELS, 0.9, VOUCH) * 0.5, 4))
+        self.assertEqual({k: v for k, v in half["reader"].items() if k != "vouch"}, whole["reader"])
+
+    def test_a_config_with_a_malformed_vouch_block_does_not_load(self):
+        missing = copy.deepcopy(CFG)
+        del missing["score"]["vouch"]
+        for broken in (
+            missing,
+            vouch_cfg(roles="community"),
+            vouch_cfg(roles=["community", 3]),
+            vouch_cfg(signals={}),
+            vouch_cfg(signals={"hn_points": 0}),
+            vouch_cfg(signals={"hn_points": "10"}),
+            vouch_cfg(unvouched=0),
+            vouch_cfg(unvouched=1.5),
+            vouch_cfg(unvouched=None),
+            vouch_cfg(publishers="scale.com"),
+        ):
+            with self.subTest(vouch=broken["score"].get("vouch")), self.assertRaises(ValueError):
+                reader_rank.validate_config(broken)
+
+
+class RescoreTest(unittest.TestCase):
+    def card(self, role: str, traction: dict | None = None, *, vouch: float = 1.0, lag: float | None = None) -> dict:
+        card = {"source_role": role, "judge_score": 0.85, **reader_rank.card_fields(LABELS, 0.85, VOUCH, lag, vouch)}
+        if traction is not None:
+            card["traction"] = traction
+        return card
+
+    def test_a_card_whose_factor_moved_scores_as_if_scored_fresh(self):
+        lifted = self.card("community", {"hn_points": 152}, vouch=0.5)
+        self.assertEqual(reader_rank.rescore(lifted, VOUCH), reader_rank.card_fields(LABELS, 0.85, VOUCH))
+        dropped = self.card("research", {"hf_upvotes": 3})
+        self.assertEqual(reader_rank.rescore(dropped, VOUCH), reader_rank.card_fields(LABELS, 0.85, VOUCH, vouch=0.5))
+
+    def test_the_rescore_reads_the_cards_url_for_a_known_publisher(self):
+        card = {**self.card("community", {"hn_points": 2}, vouch=0.5), "url": "https://scale.com/blog/leaderboard"}
+        self.assertEqual(reader_rank.rescore(card, VOUCH), reader_rank.card_fields(LABELS, 0.85, VOUCH))
+
+    def test_a_stale_card_keeps_its_stale_factor_through_a_rescore(self):
+        stale = self.card("community", {"hn_points": 40}, vouch=0.5, lag=168 + 84.0)
+        fields = reader_rank.rescore(stale, VOUCH)
+        self.assertEqual(fields["reader"]["stale"], stale["reader"]["stale"])
+        self.assertNotIn("vouch", fields["reader"])
+        self.assertAlmostEqual(fields["reader_score"], stale["reader_score"] * 2, places=3)
+
+    def test_a_card_whose_factor_did_not_move_comes_back_byte_for_byte(self):
+        for card in (
+            self.card("community", {"hn_points": 2}, vouch=0.5),
+            self.card("community", {"hn_points": 200}),
+            self.card("practitioner"),
+            {**self.card("community", vouch=0.5, lag=300.0), "reader_score": 0.12345678},
+        ):
+            with self.subTest(card=card):
+                fields = reader_rank.rescore(card, VOUCH)
+                self.assertEqual(json.dumps(fields, sort_keys=True), json.dumps(
+                    {"reader": card["reader"], "reader_score": card["reader_score"]}, sort_keys=True,
+                ))
+
+    def test_a_card_without_clean_labels_is_not_rescored(self):
+        self.assertIsNone(reader_rank.rescore({"source_role": "community", "title": "x"}, VOUCH))
+        self.assertIsNone(reader_rank.rescore({"source_role": "community", "reader": {"job": "new"}, "reader_score": 0.3}, VOUCH))
+
+
 class LabelsTest(unittest.TestCase):
     def test_the_judge_is_asked_two_choice_and_two_yes_no_questions(self):
         questions = reader_rank.judge_questions(CFG)
@@ -157,10 +314,21 @@ class SharedConfigTest(unittest.TestCase):
                 "extra_new_decay": 0.7,
                 "extra_new_floor": 0.3,
                 "judge_floor": 0.6,
-                "seat_floor": 0.2,
-                "paper_seats": 3,
+                "seat_floor": 0.25,
             },
         })
+
+    def test_the_feed_apis_fallback_numbers_equal_the_config(self):
+        source = (ROOT / "lib" / "reader-order.js").read_text(encoding="utf-8")
+
+        def block(name: str) -> dict[str, str]:
+            body = re.search(name + r"[^{]*\{(.*?)\}", source, re.S).group(1)
+            return dict(re.findall(r"(\w+): '?([\w.]+)'?,", body))
+
+        names = block("const COMPOSITION_KEYS =")
+        defaults = block("READER_ORDER_DEFAULTS =")
+        self.assertEqual(set(names), set(reader_rank.COMPOSITION_KEYS))
+        self.assertEqual({key: float(defaults[names[key]]) for key in names}, {k: float(v) for k, v in CFG["composition"].items()})
 
     def test_a_config_missing_a_composition_number_does_not_load(self):
         broken = copy.deepcopy(CFG)

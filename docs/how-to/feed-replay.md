@@ -228,6 +228,19 @@ release by its tier, and the served order has no display caps. So:
 - The limits below were measured under the weighted utility and the capped
   order. Rerun them before reading a number from them as current.
 
+### What changed on 2026-12-06
+
+`reader_score` gained a vouch factor: a story from an open route (source role
+`community`, `research` or `aggregator`) counts at half until its `traction`
+reaches a threshold, and the hourly run stamps `traction` and rescores the
+card. The replay has no traction history. `brief_replay` admits from the pool
+files, which carry no `traction`, so every open-route card is scored as
+unvouched, and nothing lifts it later. A replay's open-route cards therefore
+sit lower than the served ones did. Compare variants with each other on the
+same replay, not a replay with the served Brief, and do not read an
+open-route story's absence from a replayed top 12 as a ranking result. The
+seat floor also rose to 0.25, and the paper limit is gone.
+
 ### Limits measured on 2026-12-05
 
 Read these before trusting a pass.

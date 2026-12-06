@@ -78,9 +78,30 @@ available to each function.
 - `data/processed/hn_signal.json` — Hacker News votes for recent HN stories
   (`pipeline/hn_signal.py`, run by `run_full.sh`): `{version, items}` keyed by HN
   item id, each `{url, posted_at, points, comments, checked_at}`. Re-read every
-  4h while a story is under 72h old; entries older than 10 days are dropped. The
-  daily and weekly bundle builders copy `points`/`comments` onto HN articles as
-  `hn_points`/`hn_comments`. Not served by any API.
+  hour while a story is under 24h old and every 4h until it is 72h old; entries
+  older than 10 days are dropped. The daily and weekly bundle builders copy
+  `points`/`comments` onto HN articles as `hn_points`/`hn_comments`, and
+  `pipeline/traction.py` copies them into the `traction` of any Brief card or
+  recap article whose URL or HN id matches. Not served by any API.
+- `data/processed/traction.json` - outside pickup for the Brief's cards and
+  the recap candidates (`pipeline/traction.py refresh`, run by `run_full.sh`
+  after the edition build; it also looks up the judged pool rows of today and
+  yesterday that a recap bundle can take and that need a vouch): `{version: 1,
+  items}` keyed by normalized card or pool URL
+  (`brief_ledger.normalize_url`), each `{github_stars?, hf_upvotes?,
+  arxiv_accepted?, checked_at: {<signal>: <iso>}}`. `github_stars` is read
+  for a `github.com/<owner>/<repo>` URL (not an issue, pull request or
+  discussion page, which anyone can write), `hf_upvotes` for an arXiv abstract
+  or PDF URL from the Hugging Face papers API, and `arxiv_accepted` (1 or 0)
+  for the same URL from the arXiv API's `journal_ref` and `comment`. A signal
+  with a `checked_at` and no value is a successful read of nothing known (a
+  404). A URL from today's or yesterday's ledger or pool is read again when its
+  signal's `checked_at` is 3 hours old (24 for `arxiv_accepted`), at most
+  120 HTTP requests a run; a failed read, or a paper the arXiv answer leaves
+  out, leaves the entry as it was. An entry whose newest read is more than 10
+  days old is dropped. Known publishers (`score.vouch.publishers`) are read
+  from the card's URL and never stored. Rewritten only when it changes. Not in the R2 allowlist and never
+  read by an API.
 - `data/processed/summaries.json` — durable cache of the Haiku card summaries
   (`pipeline/summaries.py`): `{version, updated_at, entries}` where `entries` is
   keyed by normalized item URL, each `{summary, brief, evidence_hash,
@@ -119,7 +140,7 @@ available to each function.
   `config/reader_rank.yaml`: `rubric`, the label rubric version, and
   `composition`, the numbers the feed API orders the Brief with: `size`,
   `changed_seats`, `new_seats`, `account_seats`, `extra_new_decay`,
-  `extra_new_floor`, `judge_floor`; `{}` when that config cannot be read, and
+  `extra_new_floor`, `judge_floor`, `seat_floor`; `{}` when that config cannot be read, and
   the API then uses `READER_ORDER_DEFAULTS` from `lib/reader-order.js`), and
   the pipeline's editorial diagnostics. Of `reader_rank` the API reads
   `composition` only.
@@ -224,9 +245,17 @@ available to each function.
   with `utility_basis: reader` on the first run of this code. A card whose pool row has reader labels also
   carries `reader` (`job`: changed, proven, new or noise; `distance`: core,
   adjacent or far; `measured` and `actionable`: probabilities from 0 to 1;
-  `rubric`; and `stale`, the stale-on-arrival factor, only when it is under 1)
-  and `reader_score` (0 to 1). Both are stamped once, at admission or on the
-  first later run that finds labels. Each run stamps the day's file before it
+  `rubric`; `stale`, the stale-on-arrival factor, and `vouch`, the vouch
+  factor, each only when it is under 1) and `reader_score` (0 to 1). Both are
+  stamped once, at admission or on the first later run that finds labels, and
+  rescored only when the vouch factor moves (below). A card can also carry
+  `traction`: `{hn_points?, hn_comments?, github_stars?, hf_upvotes?,
+  arxiv_accepted?}`,
+  non-negative integers, absent when nothing is known, set by
+  `pipeline/traction.py` on today's and yesterday's file every hourly run.
+  When a labelled non-release card's vouch factor changes with it,
+  `reader_score`, `utility` and `score_at_first_seen` take the new score
+  (`brief_ledger.set_traction`). Each run stamps the day's file before it
   admits, and also stamps yesterday's file, so a card admitted late in the UTC
   day takes labels that reach the pool after midnight. A non-release card stamped after
   admission takes `reader_score` as its `utility` and `score_at_first_seen`
@@ -276,9 +305,14 @@ accumulated ranked pool (calendar ranges):
   admission utility, and the page shows no ranked-because line.
 - `items[].reader` / `items[].reader_score` - the Brief ledger card's reader
   labels and score, passed through unchanged. Absent on a card that was not
-  labelled. `reader_score` orders the Brief.
+  labelled. `reader_score` orders the Brief. `reader.vouch` is present when
+  the vouch factor is under 1.
+- `items[].traction` - the ledger card's outside pickup, passed through
+  unchanged: `hn_points`, `hn_comments`, `github_stars`, `hf_upvotes`,
+  `arxiv_accepted`. Absent
+  when nothing is known.
 - `items[].reader_seat` - Brief only: `changed`, `new`, `proven` or `fill`
-  for the composed twelve, `ranked` for a labelled card after them,
+  for a seated card, `ranked` for a labelled card after them,
   `unlabelled` for a card without labels (`lib/reader-order.js`).
 - `items[].reader_held` - Brief only, on a `ranked` card that outscored the
   last of twelve full seats: `account`, `changed_limit`, `new_limit` or
@@ -352,9 +386,13 @@ accumulated ranked pool (calendar ranges):
   `release` are in. Both recap bundles follow the reader ranking
   (`pipeline/deck_reader.py`): an article whose judged pool row
   (`data/quality/pool/<date>.json`) carries reader labels gets `reader`
-  (`job`, `distance`, `measured`, `actionable`, `rubric`, and `stale` when
-  under 1) and `reader_score`, computed as on a Brief ledger card, plus the
-  row's `story_key` and, when it had none, the row's `judge_score`.
+  (`job`, `distance`, `measured`, `actionable`, `rubric`, and `stale` and
+  `vouch` when under 1) and `reader_score`, computed as on a Brief ledger
+  card with the vouch factor of the article's `source_role` and `traction`,
+  plus the row's `story_key` and, when it had none, the row's `judge_score`.
+  An article the stores know carries `traction` as a Brief card does: the
+  hourly traction run looks up every recap candidate that needs a vouch while
+  it is in today's or yesterday's pool, and the builders read only the store.
   `articles` are ordered by `reader_score`, then newest first, with unlabelled
   articles after the labelled ones, newest first. `must_consider` lists the
   top of that order (`{url, title, source, reader_score, reasons}`: labelled,

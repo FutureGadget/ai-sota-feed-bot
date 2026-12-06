@@ -104,7 +104,7 @@ labels:
       stop. Answer no for background, general interest, research with no
       usable artifact, and news about companies.
 
-# reader_score = job * distance * M * A * J * STALE
+# reader_score = job * distance * M * A * J * STALE * VOUCH
 #   job, distance  the chosen value's weight
 #   M  measured.base + measured.weight * measured, or 1 for a card that matches
 #      measured.skip_when (a change is judged by what changed, not by
@@ -117,6 +117,14 @@ labels:
 #      from `published` to the feed's first sighting of the story, so the
 #      factor is fixed when the card is scored and does not decay through the
 #      day. A card with no usable `published` time gets 1.
+#   VOUCH  1 for a story from a curated route. A story from a route in
+#      vouch.roles, where anyone can submit, gets 1 when its URL is on a
+#      publisher's own site in vouch.publishers or once one of its `traction`
+#      numbers reaches its threshold in vouch.signals, and vouch.unvouched
+#      until then. Every other term reads the story's own text, which its
+#      author writes; this one reads what readers outside it did. The hourly
+#      run stamps `traction` (pipeline/traction.py) and rescores a card whose
+#      factor moved.
 score:
   stale:
     floor: 0.25
@@ -133,6 +141,153 @@ score:
     base: 0.5
     weight: 0.5
     unjudged: 0.5
+  # Hacker News, arXiv and Papers with Code take any submission, so a
+  # one-star personal repository or an unread paper arrives with the same
+  # labels as a launch the field picked up. 10 Hacker News points is the
+  # recap bundles' vote floor (config/decks.yaml `hn_min_points`). On the
+  # ledgers of 2026-12-03 to 12-06, 49 of 52 Hacker News cards had 1 to 6
+  # points, the Show HN repositories that took seats had 0 to 8 stars, and 3
+  # of 31 core arXiv papers had a Hugging Face paper page, with 37 to 77
+  # upvotes; 100 stars and 10 upvotes sit well clear of both groups. In the
+  # replay of those days at 0.5, with the seat floor at 0.25, unvouched new
+  # papers fell to 0.16 to 0.19 and a Show HN repository with 3 points and 8
+  # stars to 0.22, under the floor, while the paper with 37 upvotes kept its
+  # 0.36 and its seat. `arxiv_accepted` is 1 when the paper's arXiv journal
+  # reference is set or its comment says a venue accepted or published it:
+  # 16 of the 98 papers in those ledgers, including both measurement papers
+  # the owner valued ("Cancellation Is Not Reclamation", "Are They Really
+  # Multi-Agent?"). `roles: []` or `unvouched: 1` turns the rule off.
+  #
+  # `publishers` is the owner's list of publishers whose own site vouches
+  # for an article that arrives through an open route. The owner keeps it.
+  # An entry matches its host and every subdomain of it, on a label boundary
+  # (notscale.com does not match scale.com), so list the narrowest host that
+  # is the publisher's own: blog.google, cloud.google.com and
+  # developers.googleblog.com, never google.com, because docs.google.com is
+  # anyone's document; stripe.dev, not stripe.com, because buy.stripe.com is
+  # anyone's payment link; developer.apple.com, not apple.com. A name on the
+  # list only lifts the discount: the labels still judge the article.
+  # reader_rank.py refuses a shared host (SHARED_HOSTS), a scheme, a path,
+  # uppercase, a leading www. and a duplicate. Drawn from the 2,218 stories
+  # from 1,031 hosts that reached the feed through Hacker News since
+  # 2026-04 (data/stories/); it covers 185 of them.
+  vouch:
+    roles: [community, research, aggregator]
+    publishers:
+      # Sites of sources the feed already follows: their article sometimes reaches
+      # us through Hacker News first.
+      - anthropic.com
+      - openai.com
+      - claude.com
+      - aws.amazon.com
+      - blog.cloudflare.com
+      - databricks.com
+      - github.blog
+      - blog.google
+      - cloud.google.com
+      - deepmind.google
+      - langchain.com
+      - modal.com
+      - blogs.nvidia.com
+      - vllm.ai
+      - infoq.com
+      - latent.space
+      - simonwillison.net
+      - hamel.dev
+      - eugeneyan.com
+      - interconnects.ai
+      - philschmid.de
+      - lilianweng.github.io
+      - sebastianraschka.com
+      - semianalysis.com
+      - addyosmani.com
+      - lucumr.pocoo.org
+      - archerhume.com
+      - kunchenguid.com
+      - felixrieseberg.com
+      # Engineering organizations and AI vendors seen in the feed.
+      - uber.com
+      - stripe.dev
+      - coinbase.com
+      - engineering.fb.com
+      - eng.snap.com
+      - airbnb.tech
+      - dropbox.tech
+      - wix.engineering
+      - notion.com
+      - blog.jetbrains.com
+      - vercel.com
+      - cursor.com
+      - cerebras.ai
+      - together.ai
+      - fireworks.ai
+      - mistral.ai
+      - openrouter.ai
+      - llamaindex.ai
+      - baseten.co
+      - modular.com
+      - wandb.ai
+      - langfuse.com
+      - sierra.ai
+      - harvey.ai
+      - thinkingmachines.ai
+      - artificialanalysis.ai
+      - scale.com
+      - fin.ai
+      - inngest.com
+      - temporal.io
+      - clickhouse.com
+      - supabase.com
+      - honeycomb.io
+      - elastic.co
+      - digitalocean.com
+      - posthog.com
+      - blog.n8n.io
+      - oxide.computer
+      - tenstorrent.com
+      - microsoft.com
+      - microsoft.ai
+      - microsoft.github.io
+      - risemsr.github.io
+      - developers.googleblog.com
+      - opensource.googleblog.com
+      - research.google
+      - projectzero.google
+      - aboutamazon.com
+      - developer.apple.com
+      - developer.chrome.com
+      - developer.nvidia.com
+      - research.nvidia.com
+      # Security research.
+      - research.checkpoint.com
+      - thezdi.com
+      - socket.dev
+      - endorlabs.com
+      - aikido.dev
+      # Research organizations and universities.
+      - epoch.ai
+      - metr.org
+      - redwoodresearch.org
+      - nist.gov
+      - stanford.edu
+      - washington.edu
+      - cam.ac.uk
+      # Press with an editorial desk: two or more recap picks, or five or more
+      # stories, through Hacker News.
+      - arstechnica.com
+      - bleepingcomputer.com
+      - wired.com
+      - techcrunch.com
+      - theregister.com
+      - bloomberg.com
+      - thenewstack.io
+      - technologyreview.com
+      - spectrum.ieee.org
+      - theverge.com
+      - venturebeat.com
+      - the-decoder.com
+    signals: {hn_points: 10, github_stars: 100, hf_upvotes: 10, arxiv_accepted: 1}
+    unvouched: 0.5
 
 # The composed reader order. lib/reader-order.js owns the rule and builds the
 # order at request time, like the display caps. These are its numbers. The
@@ -150,13 +305,13 @@ score:
 # account_seats    seats one X account can hold
 # judge_floor      a card with a judge score under this takes no seat (an
 #                  unjudged card can). A noise story never takes one
-# paper_seats      seats papers labelled new can hold. One past the limit
-#                  follows every other eligible story (the owner's earlier
-#                  top-band rule). A paper labelled proven or changed is
-#                  not counted and competes on score
 # seat_floor       a labelled card scoring under this takes no seat. The twelfth
 #                  seat of the approved day scored 0.35; a far-off paper
-#                  scores about 0.05
+#                  scores about 0.05. At 0.2, Skill Radar launches at 0.21
+#                  filled free seats on thin days, and an unvouched new paper
+#                  (0.16 to 0.19) sat just under the line. The home page ends
+#                  the Brief at the last seated card, so a thin day shows
+#                  fewer than twelve
 composition:
   size: 12
   changed_seats: 3
@@ -165,5 +320,4 @@ composition:
   extra_new_decay: 0.7
   extra_new_floor: 0.3
   judge_floor: 0.6
-  seat_floor: 0.2
-  paper_seats: 3
+  seat_floor: 0.25

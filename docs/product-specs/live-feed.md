@@ -11,7 +11,8 @@ ranked, finite brief for platform and agent engineers—not an infinite stream.
 3. **Ranked ledger** — each visible story has a rank, source/date evidence,
    headline, concise summary, optional genuine editorial context, and feedback
    controls.
-4. **Finish line** - the Brief's first twelve stories end with a caught-up
+4. **Finish line** - the Brief's stories (those that hold a place, twelve at
+   most) end with a caught-up
    marker; the rest of the window's stories remain available under the
    "More from ..." fold.
 
@@ -222,7 +223,8 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   "reader_score": 0.5512
   ```
 
-  A card that was not labelled has neither field.
+  A card that was not labelled has neither field. `reader.stale` and
+  `reader.vouch` record their factor when it is under 1.
 - **Labels.** `job` is `changed` (the item announces one specific change the
   reader can use now), `proven` (someone ran or measured something that exists
   and reports what happened), `new` (something not yet proven by use) or
@@ -248,7 +250,7 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   bucket. An item is asked once. It is asked again when its evidence moves to
   another bucket, when the wording changes, or after 14 days.
 - **Score.**
-  `reader_score = JOB * DISTANCE * M * A * J * STALE`.
+  `reader_score = JOB * DISTANCE * M * A * J * STALE * VOUCH`.
   `JOB` is 1.0 for changed, 0.9 for proven, 0.6 for new and 0.05 for noise.
   `DISTANCE` is 1.0 for core, 0.55 for adjacent and 0.2 for far.
   `M` is `0.5 + 0.5 * measured`, and 1.0 for a `changed` story, because a
@@ -273,6 +275,56 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   penalised the day's most useful stories for the feed's own ingestion delay.
   The grace period keeps a change from yesterday at the top and still demotes
   a weeks-old post that arrives as if it were news.
+- **Vouch.** Every other term reads the story's own text, which its author
+  writes. `VOUCH` reads what readers outside it did. It is 1.0 for a story
+  from a curated route. A story from a route anyone can submit to (source
+  role `community`, `research` or `aggregator`: Hacker News, arXiv, Papers
+  with Code) gets 1.0 once something outside it vouches for it, and 0.5
+  until then. There are five ways: 10 Hacker News points, 100 GitHub stars,
+  10 Hugging Face paper upvotes, acceptance at a venue (`arxiv_accepted` is
+  1), or a URL on a known publisher's own site. The first four are `traction`
+  numbers with a threshold each (`score.vouch.signals`). The fifth is
+  standing, not traction: `score.vouch.publishers` is the owner's list of
+  105 publishers' own hosts (drawn from the hosts that reached the feed
+  through Hacker News; the decision log has how), and a URL whose host is one of them or a subdomain of one (on a
+  label boundary: `notscale.com` does not match `scale.com`) is vouched for.
+  It is read from the card's URL, stored nowhere and adds no field. The list
+  names the narrowest host that is a publisher's own (`blog.google`, never
+  `google.com`), and `reader_rank.validate_config` refuses a shared host
+  anyone can publish on (`SHARED_HOSTS`), an entry with a scheme, a path,
+  uppercase or a leading `www.`, and a duplicate. A name on the list only
+  lifts the discount; the labels still judge the article. It applies to every job. When the factor is
+  under 1.0 the card records it as `reader.vouch`. The numbers are
+  `score.vouch` in `config/reader_rank.yaml`; `roles: []` or `unvouched: 1`
+  turns the rule off. The reasons and the replay are in `reader-order.md`
+  ("Why a vouch factor...").
+- **Traction.** A card's `traction` holds what is known from outside the
+  story, as non-negative integers: `hn_points` and `hn_comments` from
+  `data/processed/hn_signal.json` (any card whose URL or HN id matches a read
+  story, not only Hacker News cards), `github_stars` for a
+  `github.com/<owner>/<repo>` URL (not an issue, pull request or discussion
+  page, which anyone can write), `hf_upvotes` for an arXiv paper with a
+  Hugging Face page, and `arxiv_accepted` for an arXiv paper (1 when the
+  arXiv API gives it a journal reference or a comment saying a venue
+  accepted or published it, else 0), all from `data/processed/traction.json`.
+  A card with nothing known has no `traction`. `pipeline/traction.py refresh`
+  stamps it on the cards of today's and yesterday's ledgers in every hourly
+  run after the edition build. It reads stars and upvotes one key a request
+  when the last read is 3 hours old, and venue acceptance 50 papers a
+  request, 3 seconds apart, when the last read is 24 hours old. At most 120
+  HTTP requests a run, oldest read first. Hacker News re-reads a story hourly
+  on its first day (`pipeline/hn_signal.py`). Each
+  run logs `traction cards=.. recap=.. due=.. read=.. failed=.. requests=.. stored=.. stamped=.. rescored=..`.
+  The same run also looks up the rows of today's and yesterday's judged pool
+  that a daily or weekly recap bundle can take (a feed edition carried the
+  row, or the deck adds its verdict from the pool:
+  `deck_bundle.recap_can_take`) and whose score traction can change (an open
+  route, not a known publisher's site). `cards` counts the ledger URLs and
+  `recap` the extra pool URLs. Pool rows are not written back; the recap
+  bundle reads their numbers from `traction.json` when it is built
+  (`pipeline/deck_reader.py`) and never goes to the network. A story is
+  looked up only while it is in that two-day pool, so a weekly recap scores
+  an early-week story with the numbers it had when the feed last saw it.
 - **Stamped once.** The Brief ledger computes the two fields when it admits a
   card whose pool row has labels. A card admitted before its labels existed
   gets them on a later run, the way a late judgment arrives
@@ -282,7 +334,16 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   source and role in the same run. Each run also stamps yesterday's file
   (`stamp_previous_day`), because a card admitted late in the UTC day is
   served from it: a card admitted at 23:30 takes labels that reach the pool at
-  00:10. A stamped card is never rescored.
+  00:10. A new card from an open route is scored with the `traction` it
+  carries, usually none, so it is admitted at the unvouched score.
+- **Rescored when the vouch factor moves.** The traction step rescores a
+  labelled non-release card whose vouch factor changed, from the card's own
+  fields only: its labels, `judge_score`, the stored `reader.stale` and its
+  `source_role`, `url` and `traction` (`reader_rank.rescore`,
+  `brief_ledger.set_traction`). `reader_score`, `utility` and
+  `score_at_first_seen` take the new score. Nothing else moves a stamped
+  card's score, and a card whose factor did not change keeps its score byte
+  for byte.
 - **Cards that stay unlabelled.** Labels reach a card only through its pool
   row, and a row that has left the candidate pool is never judged again. A
   card admitted before labels began, or during a Jev outage, keeps no label
@@ -301,14 +362,14 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   cards in the top), `changed_seats` (3), `new_seats` (4, a soft limit for new
   stories whose distance is core), `account_seats` (1 seat per X account),
   `extra_new_decay` (0.7) and `extra_new_floor` (0.3) for a new story past its
-  seats, and `judge_floor` (0.6). A noise story takes no seat, and no card is
-  dropped.
+  seats, `judge_floor` (0.6) and `seat_floor` (0.25). A noise story takes no
+  seat, and no card is dropped.
 - **Failure.** The pass is fail-open. With `reader_labels.enabled: false` in
   `config/judge.yaml`, no key, a failed request, an answer outside the label
   words or an exhausted time budget, the item has no labels and the build
   goes on. An unlabelled card is admitted at utility 0 and served after the
-  labelled ones, newest first, except that it takes a place of the twelve
-  that no card holds (`reader-order.md`, "Three states"). Each build
+  labelled ones, newest first, except that it takes a free place in the
+  Brief (`reader-order.md`, "Three states"). Each build
   logs one line:
   `reader_labels labelled=3 cached=137 failed=0 skipped=0 judged=140 store_entries=4210 seconds=1.4 reason=ok`.
 - **Cost.** The 2026-12-05 trial asked Jev about 71 cards for $0.0041, as the
@@ -337,11 +398,12 @@ admitted story. A card's `reader_score` is fixed once it is stamped, so a
 labelled card moves only when a better story arrives or a card admitted
 unlabelled gets its labels.
 
-The Brief is served in the reader order (`reader-order.md`): the composed
-twelve by `reader_score`, then every other labelled card by score, then the
-cards without labels, newest first. The Brief has no per-source cap, no role
-cap and no `beyond_cap` card. The home page shows the first twelve and folds
-the rest under "More from the past 24 hours".
+The Brief is served in the reader order (`reader-order.md`): at most twelve
+composed seats by `reader_score`, then every other labelled card by score,
+then the cards without labels, newest first. The Brief has no per-source cap,
+no role cap and no `beyond_cap` card. The home page shows the cards that hold
+a place, twelve at most, and folds the rest, from the first `ranked` card,
+under "More from the past 24 hours".
 
 Editorial caps (`config/editorial.yaml` `caps` / `role_totals`) order the
 other views: All, News, Platform, Research, Releases and Opinions on the
@@ -400,7 +462,8 @@ Candidates are admitted in utility order, then first sighting. A card's
 `utility` and `utility_basis` are:
 
 - `reader`: a non-release story with clean reader labels. `utility` equals
-  `reader_score` and `score_at_first_seen`.
+  `reader_score` and `score_at_first_seen`, including after a rescore by the
+  traction step.
 - `unlabelled`: a non-release story without labels, at utility 0. It takes
   its `reader_score` as utility the first time labels reach it.
 - `release:<tier>`: a release, at its tier's value in `config/brief.yaml`

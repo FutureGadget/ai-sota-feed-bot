@@ -15,8 +15,10 @@ Rules:
    reader labels (``pipeline/reader_rank.py``) carries ``reader``,
    ``reader_score`` and ``utility == reader_score == score_at_first_seen``,
    computed once from the lag between publication and the pool's first
-   sighting. A card without labels has utility 0 (``utility_basis:
-   unlabelled``) and takes its reader score the first time labels reach it.
+   sighting, and again only when its vouch factor moves (``set_traction``,
+   called by ``pipeline/traction.py``). A card without labels has utility 0
+   (``utility_basis: unlabelled``) and takes its reader score the first time
+   labels reach it.
    A release card's utility comes from its tier (``release:<tier>``).
    Candidates are admitted in utility order, then first sighting.
 3. **Quotas are flood guards.** The global and opinion quotas count every
@@ -308,10 +310,11 @@ def _reader_fields(
     reader_cfg: dict[str, Any],
     seen: datetime | None,
     published: Any,
+    vouch: float,
 ) -> dict[str, Any]:
     pub = parse_ts(published)
     lag_hours = (seen - pub).total_seconds() / 3600 if seen and pub else None
-    return reader_rank.card_fields(labels, judge_score, reader_cfg, lag_hours)
+    return reader_rank.card_fields(labels, judge_score, reader_cfg, lag_hours, vouch)
 
 
 def admission_score(
@@ -319,8 +322,15 @@ def admission_score(
     config: dict[str, Any],
     reader_cfg: dict[str, Any] | None,
     seen: datetime | None,
+    role: str,
 ) -> tuple[float, str, dict[str, Any]]:
-    """(utility, utility_basis, reader fields) for a pool row. ``seen`` is its first sighting."""
+    """(utility, utility_basis, reader fields) for a pool row.
+
+    ``seen`` is its first sighting and ``role`` the source role its card is
+    stored with. A row from an open route is scored with whatever ``traction``
+    it carries, usually none: the run's traction step lifts it once something
+    outside picks it up.
+    """
     if deck_select.is_release(row):
         tiers = config.get("release") or {}
         tier = str(row.get("release_tier") or "unknown")
@@ -328,7 +338,8 @@ def admission_score(
     labels = reader_rank.clean_labels(row.get("reader"), reader_cfg) if reader_cfg else None
     if labels is None:
         return 0.0, UNLABELLED, {}
-    fields = _reader_fields(labels, row.get("judge_score"), reader_cfg, seen, row.get("published"))
+    vouch = reader_rank.vouch_factor({**row, "source_role": role}, reader_cfg)
+    fields = _reader_fields(labels, row.get("judge_score"), reader_cfg, seen, row.get("published"), vouch)
     return fields["reader_score"], READER_BASIS, fields
 
 
@@ -472,7 +483,8 @@ def stamp_reader_fields(
             if labels is None:
                 continue
             seen = _first_sighting(sightings, sid, item.get("url")) or parse_ts(item.get("admitted_at"))
-            item.update(_reader_fields(labels, item.get("judge_score"), reader_cfg, seen, item.get("published")))
+            vouch = reader_rank.vouch_factor(item, reader_cfg)
+            item.update(_reader_fields(labels, item.get("judge_score"), reader_cfg, seen, item.get("published"), vouch))
             changed += 1
         elif item.get("utility_basis") == READER_BASIS or not isinstance(item.get("reader_score"), (int, float)):
             continue
@@ -485,6 +497,34 @@ def stamp_reader_fields(
                 utility_basis=READER_BASIS,
             )
     return changed
+
+
+def set_traction(item: dict[str, Any], traction: dict[str, int], reader_cfg: dict[str, Any] | None) -> bool:
+    """Give a card its outside pickup and rescore it when its vouch factor moved. True when the card changed.
+
+    ``traction`` replaces the card's when it is not empty and differs. A
+    labelled non-release card is then rescored from its own fields
+    (``reader_rank.rescore``); when the score moves, ``utility`` and
+    ``score_at_first_seen`` follow it, as in ``stamp_reader_fields``. A release
+    keeps its tier utility, and an unlabelled card is scored when its labels
+    arrive.
+    """
+    changed = False
+    if traction and traction != item.get("traction"):
+        item["traction"] = traction
+        changed = True
+    if reader_cfg is None or deck_select.is_release(item) or not isinstance(item.get("reader"), dict):
+        return changed
+    fields = reader_rank.rescore(item, reader_cfg)
+    if fields is None or (fields["reader"] == item["reader"] and fields["reader_score"] == item["reader_score"]):
+        return changed
+    item.update(
+        fields,
+        utility=fields["reader_score"],
+        score_at_first_seen=fields["reader_score"],
+        utility_basis=READER_BASIS,
+    )
+    return True
 
 
 def _source_role(row: dict[str, Any], editorial_cfg: dict[str, Any]) -> str:
@@ -766,7 +806,7 @@ def _admit(
         if not sid:
             continue
         seen = _first_sighting(sightings, sid, row.get("url")) or first_seen
-        total, basis, reader = admission_score(row, config, reader_cfg, seen)
+        total, basis, reader = admission_score(row, config, reader_cfg, seen, _source_role(row, editorial_cfg))
         prev = best.get(sid)
         if prev is None or (-total, first_seen, key) < (-prev[0], prev[1], prev[2]):
             coverage = _merge_coverage(row.get("also_covered"), prev[3].get("also_covered") if prev else [])

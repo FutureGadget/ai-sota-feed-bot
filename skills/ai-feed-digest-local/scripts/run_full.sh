@@ -37,7 +37,8 @@ COLLECT_BYPASS_COOLDOWN=${FULL_RUN_BYPASS_COOLDOWN:-0} python collectors/collect
 python pipeline/source_health.py update
 python pipeline/source_alerts.py
 # Hacker News votes for the last three days of HN stories
-# (data/processed/hn_signal.json), read by the recap bundles. Never blocks the feed.
+# (data/processed/hn_signal.json), read by the recap bundles and the traction
+# step below. Never blocks the feed.
 python pipeline/hn_signal.py refresh || echo "hn_signal_step_failed=1"
 
 # One edition builder. The collector writes raw, the builder applies the
@@ -62,6 +63,14 @@ p = Path('data/processed/latest.json')
 json.loads(p.read_text(encoding='utf-8'))
 print('latest_json_valid=true')
 PY
+
+# Outside pickup for the Brief's cards (GitHub stars, Hugging Face paper
+# upvotes, and the HN points read above) into data/processed/traction.json and
+# each card's `traction`. A card from an open route whose pickup crossed a
+# threshold is rescored (config/reader_rank.yaml score.vouch). The recap
+# candidates in the judged pool are looked up too, so recap builds stay
+# offline. Never blocks the feed.
+python pipeline/traction.py refresh || echo "traction_step_failed=1"
 
 # build_digest.py above already wrote the Haiku card summaries (pipeline/summaries.py,
 # data/processed/summaries.json) into latest.json, the run snapshot and the Brief

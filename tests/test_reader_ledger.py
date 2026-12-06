@@ -215,6 +215,63 @@ class UtilityTest(LedgerCase):
         self.assertNotIn("reader", cards["1"])
 
 
+class VouchTest(LedgerCase):
+    """A story from an open route counts at the unvouched factor until something outside picks it up."""
+
+    def hn(self, n: int, **extra) -> dict:
+        return row(n, source="hackernews_ai", source_role="community", **extra)
+
+    def test_a_new_community_card_is_admitted_at_the_unvouched_score(self):
+        self.write_pool([self.hn(1, reader=READER), row(2, reader=READER)])
+        self.record()
+        cards = self.cards()
+        unvouched = reader_rank.vouch_factor({"source_role": "community"}, CFG)
+        self.assertLess(unvouched, 1.0)
+        self.assertEqual(cards["1"]["reader"]["vouch"], unvouched)
+        self.assertEqual(cards["1"]["reader_score"], reader_rank.card_fields(LABELS, 0.8, CFG, vouch=unvouched)["reader_score"])
+        self.assertEqual(cards["1"]["utility"], cards["1"]["reader_score"])
+        self.assertNotIn("vouch", cards["2"]["reader"])
+        self.assertEqual(cards["2"]["reader_score"], reader_rank.card_fields(LABELS, 0.8, CFG)["reader_score"])
+
+    def test_a_community_card_on_a_known_publishers_site_is_admitted_at_full_score(self):
+        publisher = CFG["score"]["vouch"]["publishers"][0]
+        self.write_pool([self.hn(1, reader=READER, url=f"https://www.{publisher}/news/report")])
+        self.record()
+        card = next(iter(self.cards().values()))
+        self.assertNotIn("vouch", card["reader"])
+        self.assertEqual(card["reader_score"], reader_rank.card_fields(LABELS, 0.8, CFG)["reader_score"])
+
+    def test_the_role_comes_from_the_source_when_the_row_has_none(self):
+        self.write_pool([{**self.hn(1, reader=READER), "source_role": ""}])
+        self.record()
+        card = self.cards()["1"]
+        self.assertEqual(card["source_role"], "community")
+        self.assertIn("vouch", card["reader"])
+
+    def test_a_card_whose_traction_reached_a_threshold_before_its_labels_is_not_discounted(self):
+        self.write_pool([self.hn(1), self.hn(2)])
+        self.record(hour=10)
+        payload = json.loads(self.ledger_path().read_text(encoding="utf-8"))
+        threshold = CFG["score"]["vouch"]["signals"]["hn_points"]
+        for card in payload["items"].values():
+            card["traction"] = {"hn_points": threshold if card["url"].endswith("/1") else threshold - 1}
+        self.ledger_path().write_text(json.dumps(payload), encoding="utf-8")
+        self.write_pool([self.hn(1, reader=READER), self.hn(2, reader=READER)])
+        self.record(hour=11)
+        cards = self.cards()
+        self.assertNotIn("vouch", cards["1"]["reader"])
+        self.assertEqual(cards["1"]["utility"], reader_rank.card_fields(LABELS, 0.8, CFG)["reader_score"])
+        self.assertIn("vouch", cards["2"]["reader"])
+        self.assertLess(cards["2"]["utility"], cards["1"]["utility"])
+
+    def test_a_release_from_an_open_route_keeps_its_tier_utility(self):
+        self.write_pool([row(1, type="release", source_role="research", release_tier="major", reader=READER)])
+        self.record()
+        card = self.cards()["1"]
+        self.assertEqual((card["utility"], card["utility_basis"]), (1.55, "release:major"))
+        self.assertNotIn("reader_score", card)
+
+
 class SourceQuotaTest(LedgerCase):
     """The six-hour source guard holds unproven stories only."""
 
