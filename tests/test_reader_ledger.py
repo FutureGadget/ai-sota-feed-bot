@@ -388,6 +388,23 @@ class LateLabelTest(LedgerCase):
         self.assertEqual(card["reader"]["job"], READER["job"])
         self.assertEqual((card["utility"], card["utility_basis"]), (card["reader_score"], "reader"))
 
+    def test_a_card_admitted_unjudged_before_midnight_takes_the_judgment_that_arrives_after_it(self):
+        # A judge outage that spans midnight: the same card judged the same day
+        # is scored with its judge score (test_a_card_judged_and_labelled_late...).
+        self.write_pool([row(1, score=None, judge_verdict="unjudged", edition_runs=1)])
+        self.record(hour=23)
+        self.assertIsNone(self.cards()["1"].get("judge_score"))
+        next_day = (date.fromisoformat(DAY) + timedelta(days=1)).isoformat()
+        late = {
+            **row(1, reader=READER, score=0.2), "judge_verdict": "drop",
+            "first_seen_run": f"{next_day}T00:10:00+00:00", "last_seen_run": f"{next_day}T00:10:00+00:00",
+        }
+        self.write_pool([late], day=next_day)
+        bl.record_run(None, None, run_at=f"{next_day}T00:20:00+00:00", brief_dir=self.root / "brief", pool_dir=self.root / "pool")
+        card = self.cards()["1"]
+        self.assertEqual((card["judge_score"], card["judge_verdict"]), (0.2, "drop"))
+        self.assertEqual(card["reader_score"], reader_rank.card_fields(LABELS, 0.2, CFG)["reader_score"])
+
 
 if __name__ == "__main__":
     unittest.main()
