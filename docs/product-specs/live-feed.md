@@ -302,7 +302,8 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   story, as non-negative integers: `hn_points` and `hn_comments` from
   `data/processed/hn_signal.json` (any card whose URL or HN id matches a read
   story, not only Hacker News cards), `github_stars` for a
-  `github.com/<owner>/<repo>` URL, `hf_upvotes` for an arXiv paper with a
+  `github.com/<owner>/<repo>` URL (not an issue, pull request or discussion
+  page, which anyone can write), `hf_upvotes` for an arXiv paper with a
   Hugging Face page, and `arxiv_accepted` for an arXiv paper (1 when the
   arXiv API gives it a journal reference or a comment saying a venue
   accepted or published it, else 0), all from `data/processed/traction.json`.

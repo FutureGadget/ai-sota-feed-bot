@@ -70,6 +70,9 @@ GITHUB_RESERVED = frozenset({
     "login", "marketplace", "new", "notifications", "orgs", "organizations", "pricing", "pulls", "issues",
     "search", "security", "settings", "site", "sponsors", "topics", "trending", "users",
 })
+# Pages of a repository that anyone can write, so the repository's stars do
+# not vouch for them: an issue or pull request opened in a popular project.
+GITHUB_OPEN_PAGES = frozenset({"issues", "pull", "pulls", "discussions"})
 _GITHUB_NAME = re.compile(r"^[A-Za-z0-9_.-]+$")
 _ARXIV_PATH = re.compile(r"^/(?:abs|pdf)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/?$")
 _ARXIV_ENTRY_ID = re.compile(r"/abs/(\d{4}\.\d{4,5})(?:v\d+)?$")
@@ -109,7 +112,7 @@ def one_per_request(read: Callable[[str], "int | None"]) -> Fetch:
 
 
 def github_repo(url: str) -> str | None:
-    """``owner/repo`` for a ``github.com/<owner>/<repo>[/...]`` URL, else None."""
+    """``owner/repo`` for a ``github.com/<owner>/<repo>[/...]`` URL that the repository's owners publish, else None."""
     parts = urlsplit(str(url or "").strip())
     if parts.hostname not in {"github.com", "www.github.com"}:
         return None
@@ -118,6 +121,8 @@ def github_repo(url: str) -> str | None:
         return None
     owner, repo = segments[0], segments[1].removesuffix(".git")
     if owner.lower() in GITHUB_RESERVED or not _GITHUB_NAME.match(owner) or not _GITHUB_NAME.match(repo):
+        return None
+    if len(segments) > 2 and segments[2].lower() in GITHUB_OPEN_PAGES:
         return None
     return f"{owner}/{repo}"
 

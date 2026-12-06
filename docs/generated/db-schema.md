@@ -88,7 +88,8 @@ available to each function.
   build): `{version: 1, items}` keyed by normalized card URL
   (`brief_ledger.normalize_url`), each `{github_stars?, hf_upvotes?,
   arxiv_accepted?, checked_at: {<signal>: <iso>}}`. `github_stars` is read
-  for a `github.com/<owner>/<repo>` URL, `hf_upvotes` for an arXiv abstract
+  for a `github.com/<owner>/<repo>` URL (not an issue, pull request or
+  discussion page, which anyone can write), `hf_upvotes` for an arXiv abstract
   or PDF URL from the Hugging Face papers API, and `arxiv_accepted` (1 or 0)
   for the same URL from the arXiv API's `journal_ref` and `comment`. A signal
   with a `checked_at` and no value is a successful read of nothing known (a

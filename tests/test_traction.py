@@ -76,6 +76,14 @@ class UrlTest(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertIsNone(traction.github_repo(url))
 
+    def test_a_page_anyone_can_write_in_a_repository_is_not_vouched_by_its_stars(self):
+        for page in ("issues/4821", "pull/12614", "pulls", "discussions/77", "Issues/1"):
+            with self.subTest(page=page):
+                self.assertIsNone(traction.github_repo(f"{REPO}/{page}"))
+        for page in ("releases/tag/v1.0.0", "blob/main/docs/findings.md", "wiki"):
+            with self.subTest(page=page):
+                self.assertEqual(traction.github_repo(f"{REPO}/{page}"), "someone/tool")
+
     def test_an_arxiv_abstract_or_pdf_url_names_the_paper_without_its_version(self):
         for url in (PAPER, "https://arxiv.org/abs/2612.05071", "https://arxiv.org/pdf/2612.05071v3", "https://arxiv.org/pdf/2612.05071v2.pdf", "https://arxiv.org/abs/2401.1234"):
             with self.subTest(url=url):
