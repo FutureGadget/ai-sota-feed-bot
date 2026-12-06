@@ -173,7 +173,8 @@ def make_tree(root: Path) -> tuple[Path, Path]:
              cards=[{**c, "title": f"카드 {n}", "problem": "문제.", "apply": "적용.", "result": "결과."} for n, c in enumerate(cards)])
     artifact("storyline", "beta", {**storylines["beta"], "label": "changed since"}, label="베타", editorial={"whats_new": "베타 소식"})
     artifact("storyline", "alpha", storylines["alpha"], label="알파", editorial={})
-    artifact("foundations", "context", concepts["context"], question="왜 컨텍스트?", summary="**한** 줄 답.")
+    artifact("foundations", "context", concepts["context"], title="왜 컨텍스트?", question=concepts["context"]["question"],
+             summary="**한** 줄 답.")
     artifact("topic", "agent-cost", _topic("agent-cost", ["2026-11-01", "2026-12-04"]), title="에이전트 비용")
 
     for page in ("weekly/2026-W49", "storyline/beta", "topic/agent-cost", "community/daily/2026-12-05", "playbook"):
@@ -362,6 +363,23 @@ class LanguageTest(FixtureTestCase):
         topic = self.section(payload, "map")["items"][0]
         self.assertEqual((topic["title"], topic["lang"], topic["localized_href"]), ("Topic agent-cost", "en", "/ko/topic/agent-cost"))
         self.assertEqual(self.section(payload, "foundations")["items"][1]["lang"], "en")
+
+    def test_an_english_copy_in_a_current_artifact_is_not_a_translation(self) -> None:
+        # The translator copies a field it was not asked to translate. Such an
+        # artifact is current by its source hash and holds English text.
+        def rewrite(kind: str, ident: str, **fields) -> None:
+            path = self.data / f"i18n/{KO}/{kind}/{ident}.json"
+            path.write_text(json.dumps({**json.loads(path.read_text(encoding="utf-8")), **fields}, ensure_ascii=False), encoding="utf-8")
+
+        rewrite("storyline", "alpha", editorial={"whats_new": "What is new in alpha.", "tldr": "Short."})
+        rewrite("foundations", "context", title="Why context?")
+        payload = self.build(KO)
+
+        alpha = next(i for i in self.section(payload, "storylines")["items"] if i["id"] == "storylines:alpha")
+        self.assertEqual((alpha["label"], alpha["whats_new"], alpha.get("lang")), ("Alpha", "What is new in alpha.", "en"))
+        concept = self.section(payload, "foundations")["items"][0]
+        self.assertEqual((concept["question"], concept.get("lang")), ("Why context?", "en"))
+        self.assertNotIn("줄 답", concept["summary"], "the whole item is English, not half of it")
 
     def test_radar_rows_never_carry_a_language(self) -> None:
         # Model and skill names are not translated anywhere, so they are not English text on a localized page.
