@@ -2170,6 +2170,22 @@
   "type": "news",
   "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models"
  },
+ "3ffb8a296428811c": {
+  "content_excerpt": "A fast, offline prompt-injection detector and sanitizer for untrusted text: web pages, e-mails, issues, files and tool output. Rust library + CLI + agent hook. AI agents read text they did not write, and any of it can carry orders for the model: injectguard scans that text before it reaches the model, flags what looks like an injection and escapes the characters attackers use to hide it. No model, no network, no API key: plain, deterministic Rust. Honest limits. Detection is heuristic. It misses cleverly paraphrased attacks and sometimes flags benign text. Use it as a tripwire, not as your only defense: treat untrusted text as data, give agents least privilege, and require human confirmation for risky actions. Exit status: 0 below --fail-on , 1 findings at or above it, 2 error. Reads stdin when no file is given. Runnable: cargo run --example quickstart . Every Finding has a stable rule id, a category , a severity ( low / medium / high ), 1-based line and column , a message and an escaped excerpt. ScanReport and UntrustedText implement serde::Serialize . Scan everything the agent fetches or reads, and warn the model when it looks like an injection. Add to .claude/settings.json (project) or ~/.claude/settings.json (all projects): In --hook mode injectguard reads the hook's JSON from stdin. On a high-severity finding it writes a warning and the report to stderr and exits 2 , which Claude Code passes back to the model; otherwise it exits 0 silently. Any agent framework that can r",
+  "first_seen": "2026-12-06T13:06:05.803723+00:00",
+  "id": "5b54ec266ed581a4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-06T12:30:09+00:00",
+  "sid": "3ffb8a296428811c",
+  "source": "hackernews_ai",
+  "summary_1line": "Injectguard is an offline Rust library, CLI and agent hook that scans untrusted text for prompt injections, flagging suspicious content and escaping hidden characters without any model or network call.",
+  "title": "Show HN: Injectguard – offline prompt-injection scanner for text AI agents read",
+  "type": "news",
+  "url": "https://github.com/engineer948/injectguard",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "4044c23321c899e4": {
   "first_seen": "2026-12-04T20:06:25.808424+00:00",
   "id": "bf0b1fe3370791de",
@@ -4832,6 +4848,18 @@
   "type": "news",
   "url": "https://aimodelcalendar.com"
  },
+ "80d8b941396df7ef": {
+  "content_excerpt": "Like many, I’ve been amazed at how AI can be used to improve speed to delivery. Core to success in delivery is ensuring that quality doesn’t slip. The last thing someone wants to hear at a product launch is “well, it worked on my computer!” There is a gap, somewhere between “it runs” and “other people can rely on it.” Certainly this gap isn’t new in software, but it has changed as agentic coding exposes it dramatically. AI tools have made “it runs” cheap in every sense. That makes crossing over to “other people can rely on it” both harder to see and all the more critical. In my earlier notes on vibe coding , I flagged operationalization, which for coding includes integration tests, load tests, security assessments, infrastructure building, and similar behind-the-stage needs, as the part that still needed work. I’ve really come to think that undersells the need. Operationalization is the thing! It shouldn’t be a cleanup step at the end. For most AI-built software, it’s where the work goes. The first point to consider is that “works for me” doesn’t generalize. In The Mythical Man-Month as far back as 1975, Fred Brooks drew a line between a program and a programming product . 1 A program works for the person who wrote it and on the inputs they tried. A programming product can be run, tested, repaired and extended by someone else. Getting from one to the other means generalizing the inputs, testing the edges and writing the documentation. Brooks estimated it cost at least three t",
+  "first_seen": "2026-11-29T13:09:12.071774+00:00",
+  "id": "bca1ddfd4c5d948c",
+  "published": "2026-12-06T12:55:28+00:00",
+  "sid": "80d8b941396df7ef",
+  "source": "hackernews_ai",
+  "summary_1line": "An essay argues that AI tools make producing software that runs cheap, while the operational work of making it reliable for others, including testing, security and infrastructure, remains costly and is where most effort now goes.",
+  "title": "Finish Engineering–The Half AI Doesn't Make Cheap",
+  "type": "news",
+  "url": "https://roderick.dev/writing/2026-11-28-finish-engineering"
+ },
  "80e65bc0b0b7d278": {
   "content_excerpt": "GitHub - Moh4696/inkworks-skill: Inkworks: an agent skill for interactive 3D how-it-works pages drawn like an engineering sheet. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub",
   "first_seen": "2026-12-05T04:08:17.991758+00:00",
@@ -6649,13 +6677,18 @@
  "aac1d836055fec2a": {
   "first_seen": "2026-12-06T10:08:03.177726+00:00",
   "id": "56d4466ca9e7b33e",
+  "matched_topics": [
+   "codex"
+  ],
   "published": "2026-12-06T05:59:43+00:00",
   "sid": "aac1d836055fec2a",
   "source": "x_dexhorthy",
+  "summary": "wow i was a pretty good sol-5.6 driver but i got spoiled by opus-5.5 doing a bunch of work with sol-6.2 today and man that model is back to the like, codex-5.4 level of taking everything way too literally and not reading between the lines on the high level goal is that right or did i just get spoiled by opus",
   "summary_1line": "Dex says he was a decent sol-5.6 user but got spoiled by opus-5.5, and finds sol-6.2 back to codex-5.4-level literalness, asking whether that's right or he's just biased.",
   "title": "wow i was a pretty good sol-5.6 driver but i got spoiled by opus-5.5",
   "type": "opinion",
-  "url": "https://x.com/dexhorthy/status/2129455725663629410"
+  "url": "https://x.com/dexhorthy/status/2129455725663629410",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "ab217c3012ec7f3a": {
   "content_excerpt": "The adoption of AI agents in enterprise environments is hindered by unreliability, motivating researchers to benchmark the behavior of agents and test their capabilities. Amid a fast-growing body of evaluation frameworks, enterprise practitioners face two gaps. On the one hand, they lack a structured view on the available evaluation frameworks that match their practical constraints; on the other, enterprise agents may be poorly served by general-purpose frameworks, which often rely on invasive instrumentation, may not extract business-focused metrics out of the box, and may not provide deep auditability. In this paper, we address both gaps. First, we organize 93 publicly available evaluation frameworks into a taxonomy around three levels of questions that directly reflect adoption requirements. The result is a map that connects the main constraints of the evaluators with the appropriate corresponding tools. Second, we introduce Syllo-Eval, a novel post hoc evaluation framework that collects agent traces from the existing observability platform without additional instrumentation; offers both traditional and business-oriented metrics; and provides fine-grained auditability via metadata associated to each computed score. We use Syllo-Eval on 4 open-source agents across 3 public benchmarks, finding that it agrees with human judgments; that it matches reference labels on document relevance more closely than the best established frameworks; and that, on retrieved contexts of 800k t",
