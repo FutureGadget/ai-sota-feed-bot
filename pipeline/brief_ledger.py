@@ -15,8 +15,10 @@ Rules:
    reader labels (``pipeline/reader_rank.py``) carries ``reader``,
    ``reader_score`` and ``utility == reader_score == score_at_first_seen``,
    computed once from the lag between publication and the pool's first
-   sighting. A card without labels has utility 0 (``utility_basis:
-   unlabelled``) and takes its reader score the first time labels reach it.
+   sighting, and again only when its vouch factor moves (``set_traction``,
+   called by ``pipeline/traction.py``). A card without labels has utility 0
+   (``utility_basis: unlabelled``) and takes its reader score the first time
+   labels reach it.
    A release card's utility comes from its tier (``release:<tier>``).
    Candidates are admitted in utility order, then first sighting.
 3. **Quotas are flood guards.** The global and opinion quotas count every

@@ -18,9 +18,17 @@ Sources (RSS/sitemap/arXiv/GitHub releases)
       the card's admission utility and orders the served Brief)
    -> pipeline/brief_ledger.py         (data/brief/<date>.json: the 24h Brief's
                                         admission ledger)
-   -> api/feed.js + lib/reader-order.js (the Brief at request time: a composed
-                                        top twelve by reader_score, then every
-                                        other card; docs/product-specs/reader-order.md)
+   -> pipeline/traction.py refresh     (after the edition build: GitHub stars and
+                                        Hugging Face upvotes into
+                                        data/processed/traction.json, joined with
+                                        the HN points of pipeline/hn_signal.py into
+                                        each card's `traction`; a card from an open
+                                        route counts at half until a number reaches
+                                        its threshold, and is rescored when it does)
+   -> api/feed.js + lib/reader-order.js (the Brief at request time: at most twelve
+                                        composed seats by reader_score, then every
+                                        other card; the home page ends the Brief at
+                                        the last seat; docs/product-specs/reader-order.md)
    -> data/processed/latest.json       (the feed)
    -> data/processed/classified.json   (judge verdicts/categories; joined into the editor-deck input bundles by pipeline/deck_quality.py)
    -> data/quality/pool/<date>.json    (whole post-judge Stage A pool per UTC day with edition membership;

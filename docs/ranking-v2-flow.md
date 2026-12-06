@@ -87,7 +87,9 @@ Jev gate + category (pipeline/editorial_judge.py, config/judge.yaml)
     (`data/processed/reader_labels.json`). The answers ride on the item as
     `reader`. Stage C, the merge and the top band do not read them. The Brief
     ledger turns them into `reader_score` on its cards, which is the card's
-    admission utility and orders the served Brief
+    admission utility and orders the served Brief. The score's vouch factor
+    counts a story from an open route (Hacker News, arXiv, Papers with Code)
+    at half until its `traction` reaches a threshold
     (`docs/product-specs/live-feed.md`, "Reader labels";
     `docs/product-specs/reader-order.md`)
   - `run_ranking(pool_sink=...)` hands the post-judge pool to the caller;
@@ -247,8 +249,11 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   `source_quota_exempted`, `role_quota_exempted` and `rejected_quota_jobs`.
 - **Append-only:** a later build adds stories and updates coverage, but never
   removes an admitted story. A card admitted unlabelled takes its
-  `reader_score` as utility the first time labels reach it; a labelled card is
-  never rescored. Each run stamps late labels before it admits, and stamps
+  `reader_score` as utility the first time labels reach it. A labelled card
+  is rescored only when its vouch factor moves: after the edition build,
+  `pipeline/traction.py` stamps `traction` (GitHub stars, Hugging Face
+  upvotes, HN points) on today's and yesterday's cards and rescores the ones
+  whose pickup crossed a threshold. Each run stamps late labels before it admits, and stamps
   yesterday's file too, so a card admitted before midnight takes labels that
   arrive after it.
 - **Once:** a story gets one card. A story or article URL already in a
@@ -259,10 +264,12 @@ for the rolling 24h Brief; the edition is now a view, not the serving pool.
   `first_seen_run` restarts every UTC day.
 - **Serving:** the default `window=arrival` `/api/feed` path reads the ledger
   in utility order, newest admission first on ties. The Brief lens is served
-  in the reader order (`lib/reader-order.js`): twelve composed seats by
-  `reader_score`, then every other labelled card by score, then the
-  unlabelled cards newest first. While fewer than twelve cards hold a seat,
-  the newest unlabelled cards take the free places of the twelve first. It
+  in the reader order (`lib/reader-order.js`): at most twelve composed seats
+  by `reader_score` (a card under the 0.25 seat floor takes none), then every
+  other labelled card by score, then the unlabelled cards newest first. While
+  fewer than twelve cards hold a seat, the newest unlabelled cards take the
+  free places first. The home page ends the Brief at the first card with no
+  place. It
   has no source or role cap, and its lead
   is never a paper or a video. The other lenses take the display caps. `Last 3d/7d/30d`,
   explicit dates, and the missing-ledger fallback read the accumulated run

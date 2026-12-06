@@ -25,6 +25,8 @@ pipeline/build_digest.py               -> data/processed/latest.json + data/dige
    then pipeline/summaries.py: Haiku summary_1line + brief per edition + ledger card
    (cache data/processed/summaries.json; shared USD ledger; fail-open)
 pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission ledger)
+pipeline/traction.py refresh           -> data/processed/traction.json + each Brief card's `traction`
+   (GitHub stars, Hugging Face upvotes, HN points; rescores a card whose vouch factor moved)
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
@@ -189,8 +191,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     gate's scores, cache keys and store are the same with it on or off
   - `reader_rank.py` - pure functions for the reader ranking that orders the
     Brief: label validation, the judge questions built from the config,
-    `reader_score` (label weights, judge term, stale-on-arrival factor) and
-    the card fields. It does not compose the order: the feed API does, from
+    `reader_score` (label weights, judge term, stale-on-arrival factor, and
+    the vouch factor: a story from an open route counts at half until its
+    `traction` reaches a threshold), the card fields and `rescore`, which
+    rescores a card from its own fields when its vouch factor moves. It does not compose the order: the feed API does, from
     the numbers `shared_config` publishes as `reader_rank` in
     `data/processed/editorial.json`. Spec:
     `docs/product-specs/live-feed.md`, "Reader labels"
@@ -220,9 +224,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     after the previous bundle was built) and the Hacker News vote floor
     (`floor_hn`, applied by all five desk builders)
   - `deck_reader.py` - the reader order of the daily and weekly recap
-    bundles: joins each article to its judged pool row, sets `reader` and
-    `reader_score` with `reader_rank.card_fields` (the Brief ledger's
-    function), orders by `reader_score` (unlabelled last, newest first) and
+    bundles: joins each article to its judged pool row and to the traction
+    stores (`traction`), sets `reader` and `reader_score` with
+    `reader_rank.card_fields` and the article's vouch factor (the Brief
+    ledger's function; an open-route article the Brief never held has only
+    HN points to vouch for it), orders by `reader_score` (unlabelled last, newest first) and
     lists `must_consider` from the top (no `noise`, the reader judge floor,
     one per `event_group`/`story_key` and per X account; sizes in
     `config/decks.yaml` `reader_order`). `rank_bundle` is the one call both
@@ -324,9 +330,18 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     `docs/how-to/translation-budget-and-quota.md`
   - `hn_signal.py` - re-reads points and comment counts for the last three days
     of HN stories from the HN API (the collector's `hnrss.org/newest` items all
-    arrive at "Points: 1") into `data/processed/hn_signal.json`; the recap bundle
-    builders add them to HN articles as `hn_points`/`hn_comments`. Fail-open step
-    in `run_full.sh`
+    arrive at "Points: 1") into `data/processed/hn_signal.json`, hourly on a
+    story's first day and every 4h after; the recap bundle builders add them to
+    HN articles as `hn_points`/`hn_comments`, and `traction.py` to any card's
+    `traction`. Fail-open step in `run_full.sh`
+  - `traction.py` - outside pickup for the Brief's cards: a registry
+    (`SIGNALS`) of fetched numbers, GitHub stars for a repository URL and
+    Hugging Face paper upvotes for an arXiv URL, read into
+    `data/processed/traction.json` at most every 3h per URL and 120 requests
+    a run; `card_traction` joins them with the HN points; `refresh` stamps
+    `traction` on today's and yesterday's ledger cards through
+    `brief_ledger.set_traction`, which rescores a card whose vouch factor
+    moved. Fail-open step in `run_full.sh`, uses `GITHUB_TOKEN` when set
   - `setwise.py` - setwise comparison scoring: deterministic groups, ranked
     groups to pairs, Bradley-Terry strengths, AUC. Offline only, used by
     `scripts/setwise_eval.py`
@@ -411,9 +426,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   `reader-order.js`), never under `api/`, so the Worker imports plain modules.
   `editorial.js` holds the display caps (`orderWithEditorialCaps`) for every
   view except the 24-hour Brief, and the title quarantine for all of them.
-  `reader-order.js` (`readerOrder`) orders the Brief: a composed top twelve
-  from the cards' reader labels, then every other card, no source or role
-  caps (`docs/product-specs/reader-order.md`).
+  `reader-order.js` (`readerOrder`) orders the Brief: at most twelve composed
+  seats from the cards' reader labels (a card under the 0.25 seat floor takes
+  none), then every other card, no source or role caps and no paper limit
+  (`docs/product-specs/reader-order.md`).
   Data reaches them through `lib/data-source.js`: disk in Node/tests, R2 in the
   Worker. The R2 key allowlist is `scripts/r2_sync.py`
   (`EXACT_FILES` + `TOP_LEVEL_DIRS`) and each route's preload list in
@@ -436,8 +452,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   watch something) between them. On the default Brief the list opens with
   "Today in 30 seconds" (the first five stories, each with its why line,
   beside a rail of developing storylines, the daily recap link and the email
-  signup), then "The rest of the brief" to story 12, then the rest of the
-  window under a collapsed fold; every list row puts the source in a right
+  signup), then "The rest of the brief" to its last story, then the rest of
+  the window under a collapsed fold. The 24-hour Brief ends at its first
+  `ranked` card (a labelled story with no seat), twelve at most, so a thin day
+  shows fewer than twelve; every list row puts the source in a right
   column aligned with the rail. `reader-order.html` is the unlinked
   `/reader-order` page that explains the Brief's order. `nav-updates.js` (shared,
   deferred) renders published-item discovery in the Desk and section roots;
@@ -570,9 +588,11 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     exempt), thresholds, cache, and context budget
   - `reader_rank.yaml` - the reader ranking that orders the Brief: the reader
     sentence, the four judge questions (`job`, `distance`, `measured`,
-    `actionable`) with label weights, the score terms and the stale-on-arrival
-    grace and half-life per job, and `composition`, the numbers
-    `lib/reader-order.js` composes the Brief with (size, seats, judge floor),
+    `actionable`) with label weights, the score terms, the stale-on-arrival
+    grace and half-life per job, `score.vouch` (the open-route roles, the
+    `traction` thresholds and the unvouched factor), and `composition`, the
+    numbers `lib/reader-order.js` composes the Brief with (size, seats, judge
+    floor, seat floor),
     published to the API as `reader_rank.composition` in
     `data/processed/editorial.json`.
     `config/judge.yaml` `reader_labels` holds the switch, the request budget
@@ -698,8 +718,10 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   day): `items` keyed by story id, with display/judge fields, `admitted_at`,
   `first_seen`, `last_seen`, `utility`, `utility_basis` (`reader`,
   `unlabelled` or `release:<tier>`) and `also_covered`, plus `reader` (four
-  labels and the rubric version) and `reader_score` on a card the judge
-  labelled; the score orders the Brief. `diagnostics` adds
+  labels and the rubric version, plus `stale` and `vouch` when under 1) and
+  `reader_score` on a card the judge labelled; the score orders the Brief.
+  `traction` (`hn_points`, `hn_comments`, `github_stars`, `hf_upvotes`) is
+  stamped by `pipeline/traction.py` on today's and yesterday's file. `diagnostics` adds
   `source_quota_exempted`, `role_quota_exempted` and `rejected_quota_jobs`. Append-only
   within the day; 3-day retention. The default 24h `/api/feed` window reads it; the
   editor-deck selector joins it as `in_brief`. Written by
@@ -710,6 +732,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   judge store keyed by identity + rubric + evidence bucket, pruned to 14 days /
   6000 entries), `reader_labels.json` (the judge's answers to the reader
   questions, keyed and pruned the same way; offline, not in R2),
+  `traction.json` (GitHub stars and Hugging Face upvotes by card URL with
+  `checked_at`, 10-day retention; offline, not in R2), `hn_signal.json` (HN
+  points by HN id),
   `editorial.json` (roles/caps, quarantine patterns and the `reader_rank`
   composition numbers shared with the APIs), `runs/`, `runs_index.json`.
   `pipeline/deck_quality.py` joins `classified.json` + `judgments.json` onto
@@ -846,8 +871,8 @@ Lab protocol and results, nested under Playbook) ·
 `/skills` / `/skills/<family>` (Skill Radar: agent skills ranked by momentum
 and adoption, static, no API) ·
 `/voices` · `/updates` · `/reader-order` (unlinked, noindex: explains the
-Brief's order, the twelve with their labels and the stories that just
-missed) · `/s?u=<url>` share redirect ·
+Brief's order, the Brief with its labels and outside pickup, and the stories
+that just missed) · `/s?u=<url>` share redirect ·
 `/rss.xml` · `/sitemap.xml` · `/llms.txt` ·
 APIs: `/api/feed` (the Brief lens of the 24-hour arrival window is served in
 the reader order, `lib/reader-order.js`; spec
@@ -896,9 +921,10 @@ the reader order, `lib/reader-order.js`; spec
   A card's utility is its `reader_score`; while labels are missing it is 0,
   and admission under the role caps is first come, first served. Quotas are
   flood guards. The Brief lens is ordered by `lib/reader-order.js`, from the
-  ledger or the run-pool fallback alike: twelve composed seats, then every
-  other card, nothing dropped, no source or role cap, no `beyond_cap`. While
-  a seat is free the newest unlabelled cards fill the twelve. With no
+  ledger or the run-pool fallback alike: at most twelve composed seats, then
+  every other card, nothing dropped, no source or role cap, no `beyond_cap`.
+  While a seat is free the newest unlabelled cards fill it, and the home page
+  ends the Brief at the first `ranked` card. With no
   labelled card it is every card, newest first, and no front-page push goes
   out. `caps`/`role_totals` still order every other view, calendar ranges and
   RSS (over-cap stories stay with `beyond_cap: true`). Calendar ranges read
@@ -910,6 +936,16 @@ the reader order, `lib/reader-order.js`; spec
   or a retained or already-built day has no file, the run pool is the
   fallback. Today's file before the day's first build is not missing: the
   ledger still serves across 00:00 UTC (`ledgerCoversWindow`).
+- **A story from an open route counts at half until something outside picks
+  it up.** A card whose `source_role` is `community`, `research` or
+  `aggregator` scores at `score.vouch.unvouched` (0.5) until a `traction`
+  number reaches its threshold (10 HN points, 100 GitHub stars, 10 Hugging
+  Face upvotes). The hourly run stamps `traction` (`pipeline/traction.py`,
+  after the edition build) and rescores the card, so a new open-route card is
+  admitted at the unvouched score and lifted later. An offline replay
+  (`pipeline/brief_replay.py`) has no traction history, so it scores every
+  open-route card as unvouched; compare replays with each other, not with the
+  served Brief.
 - **`data/served/` is deploy output and must never be committed.**
   `readBriefLedger`, `getRecentItems` and the updates handler return a
   `served/*.json` file when one exists, and `scripts/build_served_data.mjs`

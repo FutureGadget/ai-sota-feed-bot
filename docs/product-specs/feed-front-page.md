@@ -12,17 +12,20 @@ Site-wide palette and type: `docs/FRONTEND.md`, "Site theme".
 
 The default Brief opens as a front page: "Today in 30 seconds", five numbered
 stories a reader can take in at a glance, with a rail beside them, then "The
-rest of the brief" to story 12. The brief ends there; everything after it
-waits under the collapsed fold. The page does not choose or reorder stories:
-the order is the Brief order from `/api/feed`, the reader order
-([reader-order.md](reader-order.md)). The five and the twelve are its first
-five and first twelve stories. The page shows no reader tags or reasons on a
+rest of the brief" to its last story, story 12 at most. The brief ends there;
+everything after it waits under the collapsed fold. The page does not choose
+or reorder stories: the order is the Brief order from `/api/feed`, the reader
+order ([reader-order.md](reader-order.md)). The brief is the stories that hold
+a place in it: on the 24-hour Brief, the cards before the first one with
+`reader_seat: ranked` (the seated cards and the unlabelled ones on free
+places), twelve at most. On a thin day it is shorter than twelve. The five
+are its first five stories. The page shows no reader tags or reasons on a
 card. On a 3, 7 or 30-day range the Brief lens is the edition ranking's order
 under the editorial caps, with the top-band rules on its top (no paper or video
 lead, at most 3 research items in the top ten, at most 3 cards per source in
 the top five; [feed-date-ranges.md](feed-date-ranges.md)).
 
-Each of the twelve stories shows its headline (the card title, as everywhere
+Each story of the brief shows its headline (the card title, as everywhere
 else), its why line, and a source line. The why line is the card's
 `summary_1line`, cleaned like any card summary; a card without one shows no
 why line. The lead alone falls back to the first sentence of the Jev
@@ -40,10 +43,10 @@ an opinion.
 | Section heading | "Today in 30 seconds" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
 | Ranks 1-5 | The left column, `minmax(0,1.6fr)` of the page, with a 1px rule between it and the rail. Each story: a mono rank (red for 01), the headline, the why line (16px, at most about 36rem wide, in `color-mix(in srgb, var(--fg) 80%, var(--bg))`), then a mono source line with ☆ save and "⋯". **Story 01** adds a red sentence-case kicker (the judge category) and a 2.375rem display headline, with a 17px why line. Stories 02-05 use 1.25rem headlines |
 | Rail | The right column, `minmax(0,1fr)`. "Still developing": the three storylines updated most recently (`/api/storylines`, the data the page already loads for its badges), each with its label, "day N · M stories", and the narrative's what's-new line (the latest title when there is no narrative), linking to the storyline page in the reader's language. Then "Read the latest daily recap →", then an email card ("Tomorrow's five, by email") whose button is the in-page signup CTA (`data-subscribe-inline`, placement `feed_rail`). Without storylines the rail has no storyline block and no empty heading. A reader this browser already subscribed sees no email card |
-| Ranks 6-12 | "The rest of the brief" (with its count), as rows: rank, headline (1.125rem) and why line in the text column; on desktop the source name, then age and badges, in the right column aligned with the rail. No brief control |
-| Rank 13+ | Under the collapsed "More from the past 24 hours" fold, as plain rows (no why line) |
-| Pool fold | After story 12: "More from the past 24 hours" and the count beside a Show/Hide control. The 24-hour Brief folds by position alone. On a calendar date range the Brief lens still arrives capped, and the fold starts at the first over-cap (`beyond_cap`) card when that comes before story 12 |
-| Finish line | "You're caught up on the brief", "12 stories, read top to bottom. The next brief arrives by email each morning." and the email CTA |
+| Ranks 6 to the end of the brief | "The rest of the brief" (with its count), as rows: rank, headline (1.125rem) and why line in the text column; on desktop the source name, then age and badges, in the right column aligned with the rail. No brief control |
+| After the brief | Under the collapsed "More from the past 24 hours" fold, as plain rows (no why line) |
+| Pool fold | After the brief's last story: "More from the past 24 hours" and the count beside a Show/Hide control. The 24-hour Brief folds at its first `ranked` card, a labelled story that holds no seat. On a calendar date range the Brief lens still arrives capped, and the fold starts at the first over-cap (`beyond_cap`) card. Either way it starts after story 12 at the latest |
+| Finish line | "You're caught up on the brief", "{n} stories, read top to bottom. The next brief arrives by email each morning." and the email CTA. `{n}` is the brief's length |
 | Reader-tuning note | A footnote under the finish line, not a banner above the list |
 
 Below 761px everything is one column: the five, then the rail, then the rest
@@ -204,14 +207,21 @@ moves them only when a newly admitted or newly labelled story's
 Five stories is the full layout. With exactly four, the five become four, the
 rail sits beside them, and the "rest of the brief" heading is omitted. Fewer
 than four falls back to the ordinary rows, which are clearer than a front page
-with too little to fill it. `briefLayout()` in `ui/templates/index.html` owns
-the split (`FRONT_PAGE_STORIES = 5`, `FRONT_PAGE_MIN_STORIES = 4`,
-`BRIEF_STORIES = 12`); `tests/test_feed_front_page_layout.mjs` runs it.
+with too little to fill it. `briefPlaces()` and `briefLayout()` in
+`ui/templates/index.html` own the split (`FRONT_PAGE_STORIES = 5`,
+`FRONT_PAGE_MIN_STORIES = 4`, `BRIEF_STORIES = 12`);
+`tests/test_feed_front_page_layout.mjs` runs them. The new-stories chip counts
+unseen stories within the same brief.
+
+The fold at the first `ranked` card dates from 2026-12-06. Until then the
+24-hour Brief folded by position alone, so on a thin day ranked stories under
+the seat floor filled the twelve. With the vouch factor and the 0.25 seat
+floor, replayed days held 4 to 12 seated stories (`reader-order.md`).
 
 Saved, Platform/Research/Releases/News/Opinions/All, and search views never use
 the front page; they use the same rows. Feed companions that would land inside
 the brief (first-visit prompt, subscribe nudge, Editor's Desk notes) move to
-after its last story, so nothing interrupts the 12. The finish line closes the
+after its last story, so nothing interrupts the brief. The finish line closes the
 Brief.
 
 ## Interaction contract
