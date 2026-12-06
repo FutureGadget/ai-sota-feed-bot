@@ -45,6 +45,24 @@ The scheduler must:
 3. Start the agent with `prompt.md` as the routine prompt.
 4. Never inject `harness.yaml` into agent context.
 
+## The prompt a scheduler stores
+
+A scheduler that stores its own prompt text (a Claude Code scheduled task)
+stores only this pointer, never a copy of `prompt.md`:
+
+```text
+# <Routine name>
+
+In the FutureGadget/ai-sota-feed-bot repository on main, run
+.agents/routines/<routine>/prompt.md exactly as written. Read it fresh on
+every run.
+
+If that file is missing, stop and report it.
+```
+
+A stored copy does not change when `prompt.md` changes. When you add or edit
+a routine, open its scheduled task and check that it holds the pointer.
+
 Harness rules:
 
 - `cron` uses the standard five-field format: minute, hour, day of month,
