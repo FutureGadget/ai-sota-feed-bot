@@ -49,6 +49,7 @@ export const TRANSFER_KEYS = {
   ai_feed_watch_email_v1: { kind: "json" }, // { slugs: [slug, ...], at }
   ai_feed_topic_reads_v1: { kind: "json" }, // { slug: ms }
   ai_feed_editorial_state_v2: { kind: "json", startup: true }, // { schema, baseline, seen }
+  ai_feed_home_sections_v1: { kind: "json" }, // { closed: { sectionId: true } }
   ai_feed_email_subscribed_v1: { kind: "flag" },
   ai_feed_subscribe_nudge_done_v1: { kind: "flag" },
   ai_feed_onboarding_done_v1: { kind: "flag" },
@@ -72,6 +73,7 @@ export const NOT_TRANSFERRED = {
   ai_feed_install_launched_v1: "per-install first-launch marker",
   ai_feed_push_v1: "this device's own push subscription and its switches",
   ai_feed_push_card_dismissed_v1: "per-app dismissal of the notifications card",
+  ai_feed_home_section_views_v1: "per-browser once-a-day view log for analytics",
   bubbleBuddy: "per-session mascot dismissal (sessionStorage)",
 };
 

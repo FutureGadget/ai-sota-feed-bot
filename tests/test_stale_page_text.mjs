@@ -11,7 +11,7 @@ import { uiRuntime } from './ui_runtime.mjs';
 // tests run each external script's real tr() against the Korean home page's
 // real t() and dictionary, with one key removed the way an older page lacks it.
 
-const SCRIPTS = ['install', 'nav-updates', 'push', 'reader-transfer', 'site-chrome', 'subscribe-inline', 'watchlist'];
+const SCRIPTS = ['home-sections', 'install', 'nav-updates', 'push', 'reader-transfer', 'site-chrome', 'subscribe-inline', 'watchlist'];
 const KEY = 'install.hint';
 const ENGLISH = 'Open LLM Digest from your Home Screen like an app';
 const KOREAN_PAGE = fs.readFileSync(new URL('../web/ko/index.html', import.meta.url), 'utf8');
