@@ -117,6 +117,13 @@ class DailyEmailRenderingTest(unittest.TestCase):
         self.assertIn('href="https://example.com/harness"', body)
         self.assertNotIn(f'/story/{email.story_sid("https://example.com/harness")}', body)
 
+    def test_footer_links_stay_in_the_edition_language(self) -> None:
+        _, body = email.render_daily(self.cfg, self.recap, [], locale="ko")
+
+        footer = body[body.index("/ko/daily/2026-06-24?"):]
+        self.assertIn('href="https://www.llm-digest.com/ko/weekly?', footer)
+        self.assertNotIn('href="https://www.llm-digest.com/weekly?', footer)
+
 
 class WeeklyEmailStoryLinkTest(unittest.TestCase):
     def test_a_card_without_a_story_page_links_to_its_source(self) -> None:
