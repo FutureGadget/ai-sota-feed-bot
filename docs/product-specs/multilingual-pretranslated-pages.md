@@ -282,13 +282,26 @@ Not translated yet:
 - Labels the page renderers write themselves, such as "Latest change",
   "Builder action", "Evidence trace" and "+ Follow this story". They are not in
   `config/ui/`.
-- A storyline's narrative. The contract names `editorial`, which is an object,
-  so the translator sends none of its strings (`tldr`, `whats_new`,
-  `why_it_matters`, `take_for_builders`, beats, open questions). Only
-  `days[].items[].editor_note` is translated.
+- Section headings on topic and foundations pages (`sections[].heading`).
 - Evidence notes on foundations pages, and entries a topic page shows from
   other topics.
 - Story page bodies (`summary`, `why_it_matters`).
+
+### Storyline narrative
+
+Until 2026-12-06 the storyline contract named `editorial`, an object, and a
+field path collects strings only, so the translator sent none of the narrative:
+only `days[].items[].editor_note` was translated. The contract now names each
+string the page shows: `editorial.tldr`, `whats_new`, `why_it_matters`,
+`take_for_builders`, `status.state`, `status.detail`, `status.reenable`,
+`beats[].kicker`, `beats[].headline`, `beats[].summary` and `open_questions[]`.
+
+A contract that gains a field must reach pages already translated. The exporter
+therefore lists an artifact as `stale` when its English is unchanged but its
+field record (`translated_from`) lacks a string the contract names
+(`i18n_fields.is_complete`). The translator reuses every stored field and sends
+only the missing ones. An artifact without a record, written by hand or by a
+recap agent, is still judged by its source hash alone.
 
 ## Acceptance Criteria
 

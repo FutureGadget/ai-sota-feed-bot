@@ -59,7 +59,9 @@ python3 pipeline/export_i18n_candidates.py --locale ko --include-source --output
 Each item includes:
 
 - `surface`, `id`, `source_path`, and target `artifact_path`
-- `status`: `missing`, `stale`, or `fresh`
+- `status`: `missing`, `stale`, or `fresh`. `stale` means the English changed
+  since the translation, or the artifact's field record (`translated_from`)
+  lacks a field the contract now names
 - `source_hash` and any existing artifact hash
 - title/description hints
 - a surface contract listing translated fields and fields to preserve

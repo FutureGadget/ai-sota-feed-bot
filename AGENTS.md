@@ -280,7 +280,9 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
     `export_i18n_candidates.py`, `scripts/translate.py` and the renderer.
     `overlay` puts an artifact's translated fields on the English source for
     localized storyline, topic and foundations pages; `same_markup` refuses a
-    translated `html` field whose tags differ from the English ones
+    translated `html` field whose tags differ from the English ones;
+    `is_complete` makes the exporter list an artifact again when its field
+    record lacks a field the contract names
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
   - `community.py` — validates agent-written Community posts against their

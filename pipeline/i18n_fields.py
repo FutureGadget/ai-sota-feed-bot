@@ -12,6 +12,7 @@ every element of the list before it.
 from __future__ import annotations
 
 import copy
+import hashlib
 import re
 from collections import Counter
 from typing import Any
@@ -81,7 +82,16 @@ SURFACE_CONTRACTS = {
     },
     "storyline": {
         "artifact_path": "data/i18n/<locale>/storyline/<slug>.json",
-        "translated_fields": ["title", "description", "editorial", "days[].items[].editor_note"],
+        # Every string of the narrative the page shows. A path must end at
+        # strings: ``editorial`` alone names an object and collects nothing.
+        "translated_fields": [
+            "editorial.status.state", "editorial.status.detail", "editorial.status.reenable",
+            "editorial.whats_new", "editorial.take_for_builders", "editorial.why_it_matters",
+            "editorial.tldr",
+            "editorial.beats[].kicker", "editorial.beats[].headline", "editorial.beats[].summary",
+            "editorial.open_questions[]",
+            "days[].items[].editor_note",
+        ],
         "preserve_fields": ["slug", "member sids", "source urls", "published dates"],
     },
     "topic": {
@@ -197,3 +207,59 @@ def overlay(source: dict[str, Any], artifact: dict[str, Any], fields: list[str])
             continue
         set_at(localized, address, translated)
     return localized
+
+
+# An artifact records, under FIELD_RECORD_KEY, the English each translated field
+# came from: {"version": <field_version>, "fields": {"entries[3].html": <hash>}}.
+# The translation itself stays where the renderer reads it, at that address.
+FIELD_RECORD_KEY = "translated_from"
+# 64 bits: a collision inside one page (a few hundred strings) would reuse a
+# wrong translation, and has a probability near 1e-15.
+HASH_CHARS = 16
+
+_PATH_SEGMENT = re.compile(r"\[(\d+)\]|\.?([^.\[\]]+)")
+
+
+def field_hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:HASH_CHARS]
+
+
+def address_path(address: Address) -> str:
+    """``['entries', 3, 'html']`` as ``entries[3].html``."""
+    path = ""
+    for key in address:
+        path += f"[{key}]" if isinstance(key, int) else (f".{key}" if path else key)
+    return path
+
+
+def parse_address(path: str) -> Address:
+    return [int(index) if index else key for index, key in _PATH_SEGMENT.findall(path)]
+
+
+def field_record(page_entries: list[Entry], version: int) -> dict[str, Any]:
+    return {"version": version, "fields": {address_path(a): field_hash(text) for a, text in page_entries}}
+
+
+def stored_translations(artifact: dict[str, Any], version: int) -> dict[str, str]:
+    """English hash -> translation, for every field the artifact's record lists under ``version``."""
+    record = artifact.get(FIELD_RECORD_KEY)
+    stored: dict[str, str] = {}
+    if isinstance(record, dict) and record.get("version") == version and isinstance(record.get("fields"), dict):
+        for path, digest in record["fields"].items():
+            value = value_at(artifact, parse_address(path))
+            if isinstance(value, str):
+                stored.setdefault(digest, value)
+    return stored
+
+
+def is_complete(artifact: dict[str, Any], source: Any, fields: list[str], version: int) -> bool:
+    """False when the artifact's record misses a string ``fields`` names in ``source``.
+
+    That happens when the contract gains a field, or the record is of another
+    version. An artifact without a record was translated whole, by hand or by
+    an agent, and is judged by its source hash alone.
+    """
+    if not isinstance(artifact.get(FIELD_RECORD_KEY), dict):
+        return True
+    stored = stored_translations(artifact, version)
+    return all(field_hash(text) in stored for _, text in entries(source, fields))

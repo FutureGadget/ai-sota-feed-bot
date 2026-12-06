@@ -151,6 +151,12 @@ storyline):
   topics (910,000 characters, about 52 minutes). About 75 minutes in all.
 - At 30 minutes a run, that is 3 scheduled runs.
 
+Since 2026-12-06 a storyline's narrative is translated as well as its item
+notes. That raises the storylines of one language from 121,000 to about 543,000
+characters (243 storylines, dry run of 2026-12-06): about 30 minutes more and,
+at the rate below, about 3 dollars more per language. Storylines translated
+before that date are listed again as `stale`, and only their narrative is sent.
+
 Estimated cost (an estimate, not a measurement). The 2026-12-04 run spent
 $2.12 on 300,000 source characters, about $7 per million characters; a whole
 50,000-character topic is about $0.40.
