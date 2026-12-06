@@ -15,7 +15,8 @@ patterns, the same non-empty checks, no draft or withdrawn record).
 
 On a non-default language an item shows its translation only when a current
 translation exists for every text field the item shows; otherwise the whole
-item is English and carries ``"lang": "en"``.
+item is English and carries ``"lang": "en"``. A field a current artifact holds
+in English (``translation_of``) is not a translation.
 
 The output holds no build clock: an unchanged repository writes the same bytes.
 
@@ -129,6 +130,19 @@ def complete(fields: dict) -> dict | None:
     return fields if filled(fields) else None
 
 
+def translation_of(english: dict, translated: dict, prose: tuple[str, ...]) -> dict | None:
+    """``translated`` when every text in it is filled and no ``prose`` field is the English text.
+
+    The translator copies a field it was not asked to translate, so an
+    artifact that is current for its source can still hold English there.
+    A name (a storyline's label) may be the same in both languages; a
+    sentence is not.
+    """
+    if complete(translated) is None or any(translated[key] == english[key] for key in prose):
+        return None
+    return translated
+
+
 @dataclass(frozen=True)
 class Context:
     locale: str
@@ -201,7 +215,11 @@ def storylines(ctx: Context, cfg: dict) -> Section | None:
         artifact = ctx.translation("storyline", slug, source)
         translated = None
         if artifact and field:
-            translated = complete({"label": text(artifact.get("label")), "whats_new": text((artifact.get("editorial") or {}).get(field))})
+            translated = translation_of(
+                english,
+                {"label": text(artifact.get("label")), "whats_new": text((artifact.get("editorial") or {}).get(field))},
+                ("whats_new",),
+            )
         shown, lang = ctx.pick(english, translated)
         days = [d["date"] for d in rows(source.get("days")) if isinstance(d, dict) and DAY.match(str(d.get("date") or ""))]
         items.append({
@@ -427,7 +445,15 @@ def foundations(ctx: Context, cfg: dict) -> Section | None:
     for slug, source in newest_first(found, lambda f: f[1]["updated"], lambda f: f[0])[: cfg["items"]]:
         english = {"question": text(source.get("question") or source.get("title")), "summary": plain(source.get("summary"))}
         artifact = ctx.translation("foundations", slug, source)
-        translated = complete({"question": text(artifact.get("question")), "summary": plain(artifact.get("summary"))}) if artifact else None
+        translated = None
+        if artifact:
+            # The translation contract holds `title`, not `question`. On nearly
+            # every concept the two are one sentence, and the translated title
+            # is the translated question.
+            field = "title" if english["question"] == text(source.get("title")) else "question"
+            translated = translation_of(
+                english, {"question": text(artifact.get(field)), "summary": plain(artifact.get("summary"))}, ("question", "summary")
+            )
         shown, lang = ctx.pick(english, translated)
         items.append({"id": f"foundations:{slug}", **ctx.links(f"/foundations/{slug}"), **shown, "updated": source["updated"], **lang})
     if not items:
