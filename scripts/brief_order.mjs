@@ -7,7 +7,8 @@
 // Each job is the home page's default request at `at`: the 24 hours of
 // arrivals up to that time, Brief lens. The real handler runs over the given
 // ledgers, so the order is the served one (lib/reader-order.js). Each card
-// carries its `reader_seat` and `reader_score` (null when unlabelled).
+// carries its `reader_seat`, `reader_score` (null when unlabelled), `reader`,
+// `reader_held` and `traction`.
 // Reads only; the ledgers are reached through a temporary directory of
 // symlinks because the handler resolves data/ from the working directory.
 
@@ -38,6 +39,9 @@ const CARD_FIELDS = [
   'admitted_at',
   'reader_seat',
   'reader_score',
+  'reader',
+  'reader_held',
+  'traction',
 ];
 
 function stageRoot(briefDir) {
