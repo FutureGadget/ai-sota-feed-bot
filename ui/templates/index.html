@@ -1085,9 +1085,10 @@
     .feed-seed { display: grid; gap: 0.75rem; }
     .feed-seed h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
     /* Crawler/no-JS copy of the home sections (pipeline/home_sections.py).
-       Scripted readers never see it (data-scripted is set in <head>). */
+       Scripted readers never see it (data-scripted is set in <head>): only
+       the zone web/home-sections.js draws (.hs-live) shows for them. */
     .home-sections { display: grid; gap: 1.25rem; margin-top: 2rem; }
-    html[data-scripted] .home-sections { display: none; }
+    html[data-scripted] .home-sections:not(.hs-live) { display: none; }
     .home-sections > h2 { margin: 0; font-size: 1.05rem; }
     .home-section h2, .home-section h3 { margin: 0 0 0.35rem; font-size: 1rem; }
     .home-section ul { margin: 0; }
@@ -1418,7 +1419,8 @@
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261205-thirty" />
+  <link rel="stylesheet" href="/front-page.css?v=20261206-sections" />
+  <link rel="stylesheet" href="/home-sections.css?v=20261206-sections" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -3735,6 +3737,7 @@
       document.getElementById('meta').textContent = countText;
       setFeedStatus(countText);
       syncViewControls();
+      window.homeSections?.sync();
       if (!saved.length) {
         list.innerHTML = q
           ? `<div class="state">${esc(t('saved.noMatch', { q }))}</div>`
@@ -4186,17 +4189,53 @@
       return { frontPage, overflowStart, overflowCount };
     }
 
-    // The rail beside the five: the latest daily recap and the email signup.
+    // The rail beside the five: the "Also new" index of the home sections
+    // (filled by web/home-sections.js), the latest daily recap and the email
+    // signup.
     function frontPageRailHtml() {
       return `
         <aside class="fp-rail" aria-label="${esc(t('rail.label'))}">
-          <a class="fp-recap" href="${esc(localHref('/daily'))}">${esc(t('rail.recap'))}</a>
-          <div class="subscribe-cta fp-mail">
-            <p class="fp-mail-t">${esc(t('rail.mailTitle'))}</p>
-            <p class="fp-mail-s">${esc(t('rail.mailSub'))}</p>
-            <a class="fp-mail-btn" href="${esc(localHref('/subscribe'))}" data-subscribe-channel="email" data-subscribe-placement="feed_rail" data-subscribe-inline>${esc(t('rail.mailCta'))}</a>
+          <div class="fp-rail-in">
+            <nav class="fp-index" data-home-index aria-labelledby="fpIndexHead" hidden></nav>
+            <a class="fp-recap" href="${esc(localHref('/daily'))}">${esc(t('rail.recap'))}</a>
+            <div class="subscribe-cta fp-mail">
+              <p class="fp-mail-t">${esc(t('rail.mailTitle'))}</p>
+              <p class="fp-mail-s">${esc(t('rail.mailSub'))}</p>
+              <a class="fp-mail-btn" href="${esc(localHref('/subscribe'))}" data-subscribe-channel="email" data-subscribe-placement="feed_rail" data-subscribe-inline>${esc(t('rail.mailCta'))}</a>
+            </div>
           </div>
         </aside>`;
+    }
+
+    // Beside the five, the rail runs as tall as they do, so its content can
+    // stay in view while the reader reads down them (front-page.css). The
+    // five float, so CSS alone cannot size the rail to them.
+    const railFit = 'ResizeObserver' in window ? new ResizeObserver(() => fitFrontPageRail()) : null;
+
+    function fitFrontPageRail() {
+      const rail = document.querySelector('#list > .fp-rail');
+      if (!rail) return;
+      const five = rail.parentElement.querySelectorAll(':scope > article:is(.fp-lead, .fp-second)');
+      const beside = five.length && window.matchMedia('(min-width: 761px)').matches;
+      const height = beside ? five[five.length - 1].getBoundingClientRect().bottom - rail.getBoundingClientRect().top : 0;
+      rail.style.minHeight = height > 0 ? `${Math.round(height)}px` : '';
+    }
+
+    function watchFrontPageRail() {
+      if (!railFit) return;
+      railFit.disconnect();
+      for (const el of document.querySelectorAll('#list > article:is(.fp-lead, .fp-second)')) railFit.observe(el);
+    }
+
+    // The home sections and their rail index show on the default view only:
+    // the Brief over the past 24 hours, with no search and no date range.
+    function onHomeDefaultView() {
+      return viewState === 'feed'
+        && activeSection() === 'brief'
+        && presetDaysState === '1'
+        && !customRangeState.from
+        && !customRangeState.to
+        && !searchQueryState.trim();
     }
 
     function frontPageEditionName(date) {
@@ -4401,10 +4440,12 @@
         restoreListFocus(list, focusSnapshot, activeViewControl());
         restoreCardSelection();
         observeImpressions(list);
+        watchFrontPageRail();
       } else {
         list.classList.remove('feed-updating');
         restoreCardSelection();
       }
+      window.homeSections?.sync();
     }
 
     async function run() {
@@ -5113,6 +5154,18 @@
     lastGoodListHtml = document.getElementById('list').innerHTML;
     document.getElementById('meta').textContent = t('meta.updating');
     document.getElementById('list')?.classList.add('feed-updating');
+    // What web/home-sections.js needs from this page. Its payload is fetched
+    // here, alongside the feed; a failure leaves the crawler copy in place.
+    window.homeSectionsHost = {
+      payload: fetch(window.UI.locale === window.UI.defaultLocale ? '/home-sections.json' : `/home-sections-${encodeURIComponent(window.UI.locale)}.json`, { headers: { accept: 'application/json' } })
+        .then((response) => (response.ok ? response.json() : null))
+        .catch(() => null),
+      lastVisit: visitLastMs,
+      relTime: fmtRelTime,
+      localHref,
+      capture: posthogCapture,
+      onDefaultView: onHomeDefaultView,
+    };
     refreshFeed();
   </script>
 
@@ -5129,6 +5182,7 @@
        docs/product-specs/nav-update-indicators.md. -->
   <script src="/nav-updates.js?v=20261206-community" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
+  <script type="module" src="/home-sections.js?v=20261206-sections"></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
     <div class="about-panel">

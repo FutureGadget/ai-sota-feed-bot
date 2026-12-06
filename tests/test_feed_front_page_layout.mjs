@@ -114,3 +114,25 @@ test('the rail holds the recap link and the signup, and no storylines', () => {
 test('the rail links the recap in the reader’s language', () => {
   assert.match(page('web/ko/index.html').rail(), /class="fp-recap" href="\/ko\/daily"/);
 });
+
+test('the rail opens with an empty, hidden slot for the home sections index, above the recap', () => {
+  const rail = page('web/index.html').rail();
+  assert.match(rail, /<nav class="fp-index" data-home-index aria-labelledby="fpIndexHead" hidden><\/nav>\s*<a class="fp-recap"/);
+});
+
+test('the home sections show on the 24-hour Brief only', () => {
+  const source = fs.readFileSync(new URL('web/index.html', ROOT), 'utf8');
+  const shown = (state) => {
+    const context = vm.createContext({ ...state });
+    vm.runInContext(`${extractFunction(source, 'onHomeDefaultView')}\nglobalThis.result = onHomeDefaultView();`, context);
+    return context.result;
+  };
+  const brief = { viewState: 'feed', activeSection: () => 'brief', presetDaysState: '1', customRangeState: { from: '', to: '' }, searchQueryState: '' };
+  assert.equal(shown(brief), true);
+  assert.equal(shown({ ...brief, activeSection: () => '' }), false, 'All');
+  assert.equal(shown({ ...brief, activeSection: () => 'research' }), false, 'a view behind More');
+  assert.equal(shown({ ...brief, viewState: 'saved' }), false, 'Saved');
+  assert.equal(shown({ ...brief, presetDaysState: '7' }), false, 'a 7-day range');
+  assert.equal(shown({ ...brief, presetDaysState: 'all', customRangeState: { from: '2026-12-01', to: '' } }), false, 'a custom range');
+  assert.equal(shown({ ...brief, searchQueryState: 'agent ' }), false, 'a search');
+});

@@ -1,8 +1,9 @@
 /* Feed front page and story list: a quiet, sectioned reading of the ranked
    Brief on a 1240px page. "Today in 30 seconds" sets the Brief's first five
    stories as numbered statements (a lead, then four), each with its one-line
-   why and a mono source line, beside a rail (the latest daily recap and the
-   email signup). "The rest of the brief" runs as rows
+   why and a mono source line, beside a rail (the "Also new" index of the home
+   sections, the latest daily recap, the email signup) that stays in view while
+   the reader reads down the five. "The rest of the brief" runs as rows
    to the twelfth story, with the source in a right column aligned with the
    rail; every other list uses the same row grid. Share, hide, feedback and
    the ranking reason sit behind each card's more panel.
@@ -260,8 +261,8 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
 
 /* The rail beside the five. */
 .fp-rail { min-width:0; }
-.fp-recap { display:block; margin-top:.2rem; padding-top:.75rem; border-top:1px solid var(--border);
-  color:var(--accent); font-size:.9375rem; text-decoration:none; }
+.fp-recap { display:block; margin-top:.2rem; color:var(--accent); font-size:.9375rem; text-decoration:none; }
+.fp-index:not([hidden]) + .fp-recap { margin-top:0; padding-top:.9rem; border-top:1px solid var(--border); }
 .fp-recap:hover { text-decoration:underline; }
 .fp-mail { margin:1.2rem 0; padding:1rem 1.1rem 1.15rem; border:1px solid var(--border); border-radius:12px;
   background:var(--card); }
@@ -282,6 +283,9 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   #list > article:is(.fp-lead,.fp-second).card-selected {
     box-shadow:-.6rem 0 0 var(--feed-wash), calc(-.6rem - 3px) 0 0 var(--accent); }
   #list > .fp-rail { margin-left:calc(var(--fp-main) - 1px); padding:0 0 0 2rem; border-left:1px solid var(--border); }
+  /* The page sizes the rail to the five (fitFrontPageRail), so this holds the
+     index, the recap and the signup beside whichever story is on screen. */
+  .fp-rail-in { position:sticky; top:calc(var(--site-bar-offset, 0px) + 1.5rem); }
   /* Rows: the headline and why in the text column, the source in the rail's
      column. Every list (the rest of the brief, the other views, search)
      uses this grid. */

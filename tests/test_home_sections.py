@@ -497,7 +497,13 @@ class CommittedPagesTest(unittest.TestCase):
                 inline = [body for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", head, re.S) if "src=" not in attrs]
                 self.assertTrue(any("document.documentElement.setAttribute('data-scripted', '')" in body for body in inline))
                 styles = "".join(re.findall(r"<style>(.*?)</style>", head, re.S))
-                self.assertIn("html[data-scripted] .home-sections { display: none; }", styles)
+                self.assertIn("html[data-scripted] .home-sections:not(.hs-live) { display: none; }", styles)
+        # Only the drawn zone lifts the rule: web/home-sections.js sets hs-live in the step that replaces
+        # the copy, and nothing else sets it, so a payload that fails to load leaves the copy hidden.
+        module = (ROOT / "web" / "home-sections.js").read_text(encoding="utf-8")
+        self.assertIn("zone.innerHTML = headHtml();\n      zone.classList.add('hs-live');", module)
+        setters = sorted(p.name for p in (ROOT / "web").glob("*.js") if "hs-live" in p.read_text(encoding="utf-8"))
+        self.assertEqual(setters, ["home-sections.js"])
 
     def test_every_tracked_id_in_the_committed_files_names_a_record_on_disk(self) -> None:
         records = {
