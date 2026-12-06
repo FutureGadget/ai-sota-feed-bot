@@ -39,7 +39,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import sys
 import time
 from dataclasses import dataclass
@@ -57,6 +56,7 @@ import export_i18n_candidates as exporter  # noqa: E402
 import i18n_fields  # noqa: E402
 import locales  # noqa: E402
 import translator  # noqa: E402
+from i18n_fields import Entry  # noqa: E402
 import persist_static_i18n as persistence  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -145,7 +145,7 @@ def _assemble_artifact(
     # Merge translated fields recursively on top of the original source
     merged = _deep_merge(candidate.get("source", {}), translated)
     artifact.update(merged)
-    artifact[FIELD_RECORD_KEY] = record
+    artifact[i18n_fields.FIELD_RECORD_KEY] = record
     return artifact
 
 
@@ -153,48 +153,16 @@ def _assemble_artifact(
 # Field reuse
 # ---------------------------------------------------------------------------
 #
-# An artifact records, under FIELD_RECORD_KEY, the English each translated field
+# An artifact records, under i18n_fields.FIELD_RECORD_KEY, the English each translated field
 # came from: {"version": <field_version>, "fields": {"entries[3].html": <hash>}}.
 # The translation itself stays where the renderer reads it, at that address.
 # The next run looks each current English string up by hash, never by address,
-# because adding an entry shifts every later index.
-
-FIELD_RECORD_KEY = "translated_from"
-# 64 bits: a collision inside one page (a few hundred strings) would reuse a
-# wrong translation, and has a probability near 1e-15.
-HASH_CHARS = 16
-
-Address = list[Any]  # dict keys (str) and list indexes (int), from the page root
-Entry = tuple[Address, str]  # where an English string sits, and the string
-
+# because adding an entry shifts every later index (pipeline/i18n_fields.py).
 
 @dataclass(frozen=True)
 class PagePlan:
     reused: dict[int, str]  # entry index -> translation carried over from the old artifact
     queued: list[int]  # entry indexes whose English has no stored translation
-
-
-def field_hash(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:HASH_CHARS]
-
-
-def address_path(address: Address) -> str:
-    """``['entries', 3, 'html']`` as ``entries[3].html``."""
-    path = ""
-    for key in address:
-        path += f"[{key}]" if isinstance(key, int) else (f".{key}" if path else key)
-    return path
-
-
-_PATH_SEGMENT = re.compile(r"\[(\d+)\]|\.?([^.\[\]]+)")
-
-
-def parse_address(path: str) -> Address:
-    return [int(index) if index else key for index, key in _PATH_SEGMENT.findall(path)]
-
-
-def field_record(entries: list[Entry], version: int) -> dict[str, Any]:
-    return {"version": version, "fields": {address_path(a): field_hash(text) for a, text in entries}}
 
 
 def plan_page(old_artifact: dict[str, Any] | None, entries: list[Entry], version: int) -> PagePlan:
@@ -204,17 +172,11 @@ def plan_page(old_artifact: dict[str, Any] | None, entries: list[Entry], version
     ``version`` and lists a field with the same English hash. Without a record,
     or under another version, every field is queued.
     """
-    record = (old_artifact or {}).get(FIELD_RECORD_KEY)
-    stored: dict[str, str] = {}
-    if isinstance(record, dict) and record.get("version") == version and isinstance(record.get("fields"), dict):
-        for path, digest in record["fields"].items():
-            value = i18n_fields.value_at(old_artifact, parse_address(path))
-            if isinstance(value, str):
-                stored.setdefault(digest, value)
+    stored = i18n_fields.stored_translations(old_artifact or {}, version)
     reused: dict[int, str] = {}
     queued: list[int] = []
     for i, (_, text) in enumerate(entries):
-        value = stored.get(field_hash(text))
+        value = stored.get(i18n_fields.field_hash(text))
         if value is None:
             queued.append(i)
         else:
@@ -510,7 +472,7 @@ def translate_candidates(
         for w in _validate_translation(translated, candidate["contract"], surface):
             print(f"  WARNING: {w}")
 
-        artifact = _assemble_artifact(candidate, translated, model, field_record(entries, version))
+        artifact = _assemble_artifact(candidate, translated, model, i18n_fields.field_record(entries, version))
         artifact_path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(artifact, ensure_ascii=False, indent=2) + "\n"
         temporary_path = artifact_path.with_name(artifact_path.name + ".tmp")

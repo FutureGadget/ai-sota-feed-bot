@@ -57,7 +57,7 @@ class PlanPageTests(unittest.TestCase):
         self.old = {
             "title": "번역 제목", "summary": "번역 요약",
             "entries": [{"title": "번역 1", "html": "<p>번역 1</p>"}, {"title": "번역 2", "html": "<p>번역 2</p>"}],
-            static_translate.FIELD_RECORD_KEY: static_translate.field_record(self.entries, 1),
+            static_translate.i18n_fields.FIELD_RECORD_KEY: static_translate.i18n_fields.field_record(self.entries, 1),
         }
 
     def test_no_old_artifact_queues_every_field(self):
@@ -65,7 +65,7 @@ class PlanPageTests(unittest.TestCase):
         self.assertEqual((plan.reused, plan.queued), ({}, list(range(6))))
 
     def test_an_artifact_without_the_record_queues_every_field(self):
-        del self.old[static_translate.FIELD_RECORD_KEY]
+        del self.old[static_translate.i18n_fields.FIELD_RECORD_KEY]
         plan = static_translate.plan_page(self.old, self.entries, 1)
         self.assertEqual((plan.reused, plan.queued), ({}, list(range(6))))
 
@@ -83,15 +83,15 @@ class PlanPageTests(unittest.TestCase):
         )
 
     def test_the_record_holds_a_hash_per_address_and_no_text(self):
-        record = self.old[static_translate.FIELD_RECORD_KEY]
+        record = self.old[static_translate.i18n_fields.FIELD_RECORD_KEY]
         self.assertEqual(record["version"], 1)
         self.assertEqual(
             list(record["fields"]),
             ["title", "summary", "entries[0].title", "entries[1].title", "entries[0].html", "entries[1].html"],
         )
-        self.assertEqual(record["fields"]["title"], static_translate.field_hash("Agent memory"))
-        self.assertEqual(len(record["fields"]["title"]), static_translate.HASH_CHARS)
-        self.assertEqual(static_translate.parse_address("entries[1].html"), ["entries", 1, "html"])
+        self.assertEqual(record["fields"]["title"], static_translate.i18n_fields.field_hash("Agent memory"))
+        self.assertEqual(len(record["fields"]["title"]), static_translate.i18n_fields.HASH_CHARS)
+        self.assertEqual(static_translate.i18n_fields.parse_address("entries[1].html"), ["entries", 1, "html"])
 
 
 class ReuseRunTests(unittest.TestCase):
@@ -135,12 +135,12 @@ class ReuseRunTests(unittest.TestCase):
         self.first_translation(page)
 
         artifact = self.artifact(page)
-        record = artifact[static_translate.FIELD_RECORD_KEY]
+        record = artifact[static_translate.i18n_fields.FIELD_RECORD_KEY]
         self.assertEqual(record["version"], 1)
         for path, digest in record["fields"].items():
-            address = static_translate.parse_address(path)
+            address = static_translate.i18n_fields.parse_address(path)
             source_text = static_translate.i18n_fields.value_at(page["source"], address)
-            self.assertEqual(digest, static_translate.field_hash(source_text))
+            self.assertEqual(digest, static_translate.i18n_fields.field_hash(source_text))
             self.assertEqual(static_translate.i18n_fields.value_at(artifact, address), PREFIX + source_text)
         self.assertEqual(len(record["fields"]), 6)
 
@@ -203,7 +203,7 @@ class ReuseRunTests(unittest.TestCase):
             self.assertEqual(self.run_translate([topic([entry(1), entry(2)], source_hash="h2")], client), 0)
 
         self.assertEqual(self.sent(client), english(page))
-        self.assertEqual(self.artifact(page)[static_translate.FIELD_RECORD_KEY]["version"], 2)
+        self.assertEqual(self.artifact(page)[static_translate.i18n_fields.FIELD_RECORD_KEY]["version"], 2)
 
     def test_include_fresh_sends_every_field_again(self):
         page = topic([entry(1), entry(2)])
@@ -225,7 +225,7 @@ class ReuseRunTests(unittest.TestCase):
         self.assertEqual(self.run_translate([page], client), 0)
 
         self.assertEqual(self.sent(client), english(page))
-        self.assertIn(static_translate.FIELD_RECORD_KEY, self.artifact(page))
+        self.assertIn(static_translate.i18n_fields.FIELD_RECORD_KEY, self.artifact(page))
         again = EchoClient()
         self.assertEqual(self.run_translate([topic([entry(1), entry(2)], source_hash="h2")], again), 0)
         self.assertEqual(again.calls, [])

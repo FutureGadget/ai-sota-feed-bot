@@ -124,17 +124,18 @@ class LocalizedPageTests(unittest.TestCase):
         html = self.render("foundations", slug, concept, translated(concept, "foundations"))
         self.expect_every_translation(html, concept, "foundations")
 
-    def test_a_storyline_page_shows_its_translated_notes(self):
+    def test_a_storyline_page_shows_its_translated_narrative_and_notes(self):
         storyline = next(
             sl for sl in render.load_storyline_details()
-            if any(item.get("editor_note") for day in sl.get("days") or [] for item in day.get("items") or [])
+            if (sl.get("editorial") or {}).get("whats_new") and (sl.get("editorial") or {}).get("tldr")
+            and any(item.get("editor_note") for day in sl.get("days") or [] for item in day.get("items") or [])
         )
         html = self.render("storyline", storyline["slug"], storyline, translated(storyline, "storyline"))
-        notes = [
+        shown = [storyline["editorial"]["whats_new"], storyline["editorial"]["tldr"]] + [
             item["editor_note"] for day in storyline["days"] for item in day["items"] if item.get("editor_note")
         ]
-        for note in notes:
-            self.assertIn(render.escape(f"{MARK} {render.squeeze(note)}"), html)
+        for text in shown:
+            self.assertIn(render.escape(f"{MARK} {render.squeeze(text)}"), html)
 
     def test_a_translation_that_adds_a_script_leaves_that_field_in_english(self):
         slug, node = next(
