@@ -796,10 +796,12 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
   catalog), `log.md` (append-only activity), `input/` ingest bundles. Schema:
   `config/wiki_schema.md`
 - `data/daily/`, `data/weekly/` — recap JSONs + `input/` bundles + indices
-- `data/community/{daily,weekly}/<id>.json` — agent-written Community posts
-  (one per recap, `en` + `ko` threads with comments); static pages and the
-  editorial catalog (precomputed into `served/updates.json` at deploy), not
-  in R2. Spec: `docs/product-specs/community.md`
+- `data/community/{daily,weekly}/<id>.json` - agent-written Community posts
+  (one per recap, `en` + `ko` threads with comments), and `index.json`, the
+  posts that publish (written by `render_static_pages.py` through
+  `community.write_index`). Static pages read the posts; the home sections and
+  the editorial catalog (precomputed into `served/updates.json` at deploy)
+  read the index. Not in R2. Spec: `docs/product-specs/community.md`
 - `data/foundations/` — Agent Builder Foundations: `concepts/*.md` source pages
   (agent-curated source of truth: word-capped explanation sections plus up to
   12 dated, noted evidence entries), `index.json` compiled by

@@ -39,6 +39,10 @@ sign in.
   URL must be a recap article URL; length, nesting, and comment caps) and
   renders the page fragments; `render_static_pages.py` writes `web/community/`
   and `web/ko/community/` and adds the pages to the sitemap.
+- The same render writes `data/community/index.json`, the list of posts that
+  got an English page (`kind`, `edition`, `period`, `generated_at`). The
+  editorial catalog and the home sections read that list, never the post
+  folder, so `community.validate()` stays the only publish rule.
 - An invalid post is skipped with a warning; the recap page, the email, and the
   rest of the site still render.
 - The Korean thread is written as a native 갤 post, not translated from the
@@ -46,7 +50,8 @@ sign in.
   of the English thread's stock phrases (`KO_LITERAL_PHRASES`, e.g. "덜 불타는
   소식" for "Less on fire"), so the routine rewrites them before committing.
   This check runs only in `--check`; rendering never drops a post for it.
-- No API and no R2 data: the pages are static and the email reads the file.
+- No API and no R2 data: the pages are static, the email reads the file, and
+  the deploy build reads the index from disk.
 
 ## Open questions
 - Whether readers open the thread (`data-track="community-teaser"` and

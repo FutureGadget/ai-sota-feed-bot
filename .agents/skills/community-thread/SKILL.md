@@ -192,5 +192,6 @@ recap skill's index rebuild then renders `/community`, the post pages
 recap page. The email digest picks the post up from the same file.
 
 ## Commit
-Stage `data/community/`, `web/community/`, and `web/ko/community/` with the
-recap's own files, in the recap's commit.
+Stage `data/community/` (the post and the `index.json` the rebuild rewrites),
+`web/community/`, and `web/ko/community/` with the recap's own files, in the
+recap's commit.
