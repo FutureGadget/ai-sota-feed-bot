@@ -2,7 +2,7 @@
 """Translate the Editor's Desk items into the per-item store.
 
 The desk (the "Latest from the Editor's Desk" strip and the updates panels) lists
-the editorial catalog that ``/api/updates`` serves: recap, storyline, topic,
+the editorial catalog that ``/api/updates`` serves: recap, storyline, topic, community,
 foundation and playbook items, each with a title and a one-line summary. The
 store, ``data/i18n/<locale>/updates/titles.json``, holds one entry per catalog
 item with both fields in the reader's language. ``/api/updates?locale=<l>``
@@ -18,7 +18,9 @@ Each text comes from the first source that has it:
    foundation, playbook), found by its own ``source_hash``. Free.
 2. The entry the last run stored for the same English text. Free.
 3. One ``translator.translate`` call per item, for the newest items of each
-   section only, at most ``MAX_TRANSLATIONS`` per run. Spend is metered in USD by
+   section only, at most ``MAX_TRANSLATIONS`` per run. A community item never
+   goes to the translator: its post already holds a thread written in each
+   language (``threads[locale]``), which is its only source. Spend is metered in USD by
    the shared ``translator.Ledger``; at the monthly cap the run keeps what it has
    and ends normally.
 
@@ -61,6 +63,9 @@ SECTION_SURFACE = {
     "map": "topic",
     "foundations": "foundations",
 }
+# Sections whose items carry their own text in every language. Their items never
+# reach the translator; an item without that text stays English.
+OWN_TEXT_SECTIONS = {"community"}
 
 _CATALOG_JS = """
 import { buildEditorialCatalog } from './lib/editorial-catalog.js';
@@ -206,6 +211,22 @@ def _artifact_summary(surface: str, artifact: dict, source: dict) -> str:
     return ""
 
 
+def community_texts(key: str, locale: str, root: Path) -> Texts:
+    """A community post's own thread in ``locale``: its title and the excerpt of
+    its first paragraph, the catalog's choice for the English item."""
+    kind, _, edition = key.partition(":")
+    if kind not in ("daily", "weekly") or not re.fullmatch(r"\d{4}-(\d{2}-\d{2}|W\d{2})", edition):
+        return {}
+    post = _load_json(root / "data" / "community" / kind / f"{edition}.json")
+    thread = (post.get("threads") or {}).get(locale) if isinstance(post, dict) else None
+    if not isinstance(thread, dict):
+        return {}
+    body = thread.get("body")
+    paragraphs = re.split(r"\n\s*\n", body) if isinstance(body, str) else body if isinstance(body, list) else []
+    first = next((p.strip() for p in paragraphs if isinstance(p, str) and p.strip()), "")
+    return {"title": clean(thread.get("title")), "summary": _excerpt(first)}
+
+
 def artifact_texts(
     item: dict[str, Any], locale: str, root: Path, sources: EnglishSources
 ) -> Texts:
@@ -215,6 +236,9 @@ def artifact_texts(
     is no translation, so it does not count.
     """
     section, _, key = str(item["id"]).partition(":")
+    if section in OWN_TEXT_SECTIONS:
+        found = community_texts(key, locale, root)
+        return {f: text for f, text in found.items() if text and text != clean(item.get(f))}
     surface = SECTION_SURFACE.get(section)
     if not surface or key.startswith("lab:"):
         return {}
@@ -302,7 +326,7 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
                 reused["stored"] += 1
         resolved[item["id"]] = (texts, origin)
         missing = [f for f in wanted_fields(item) if f not in texts]
-        if missing and item["id"] in window:
+        if missing and item["id"] in window and item.get("section") not in OWN_TEXT_SECTIONS:
             queue.append((item, missing))
     to_translate = queue[:MAX_TRANSLATIONS]
 

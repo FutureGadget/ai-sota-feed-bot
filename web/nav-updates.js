@@ -16,9 +16,10 @@
   }
   var KEY = 'ai_feed_editorial_state_v2';
   var ROUTE = { '/daily': 'daily', '/weekly': 'weekly', '/storylines': 'storylines',
-    '/playbook': 'playbook', '/map': 'map', '/foundations': 'foundations' };
+    '/playbook': 'playbook', '/map': 'map', '/foundations': 'foundations', '/community': 'community' };
   var LABELS = { daily: tr('nav.daily', 'Daily recap'), weekly: tr('nav.weekly', 'Weekly recap'), storylines: tr('nav.storylines', 'Storylines'),
-    playbook: tr('nav.playbook', 'Playbook'), map: tr('nav.map', 'Agent Know-How'), foundations: tr('nav.foundations', 'Foundations') };
+    playbook: tr('nav.playbook', 'Playbook'), map: tr('nav.map', 'Agent Know-How'), foundations: tr('nav.foundations', 'Foundations'),
+    community: tr('nav.community', 'Community') };
   // A localized page links its sections at localized paths (window.UI.links).
   var links = (window.UI && window.UI.links) || {};
   Object.keys(ROUTE).forEach(function (path) { if (links[path]) ROUTE[links[path]] = ROUTE[path]; });
@@ -60,7 +61,7 @@
     return typeof h === 'string' && /^\/[a-z]{2}\//.test(h) && h.slice(3) === item.href ? h : item.href;
   }
   function validHref(href) {
-    return typeof href === 'string' && /^\/(daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}|playbook\/(?:\d{4}-\d{2}-\d{2}|lab\/[a-z0-9-]+)|storyline\/[a-z0-9-]+|topic\/[a-z0-9-]+|foundations\/[a-z0-9-]+)$/.test(href);
+    return typeof href === 'string' && /^\/(daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}|playbook\/(?:\d{4}-\d{2}-\d{2}|lab\/[a-z0-9-]+)|storyline\/[a-z0-9-]+|topic\/[a-z0-9-]+|foundations\/[a-z0-9-]+|community\/(?:daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}))$/.test(href);
   }
   function dateLabel(item) {
     var date = new Date(item.updated_at);

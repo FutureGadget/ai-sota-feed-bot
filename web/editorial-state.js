@@ -12,7 +12,8 @@ export function itemStatus(memory, item) {
 }
 
 export function isFresh(item, now) {
-  const limits = { daily: 1, weekly: 8, playbook: item.kind === 'lab' ? 14 : 10 };
+  const limits = { daily: 1, weekly: 8, playbook: item.kind === 'lab' ? 14 : 10,
+    community: String(item.href).startsWith('/community/weekly/') ? 8 : 2 };
   if (!Object.hasOwn(limits, item.section)) return true;
   const age = Math.floor(Date.parse(now) / 86400000) - Math.floor(Date.parse(item.period || item.updated_at) / 86400000);
   return Number.isFinite(age) && age >= 0 && age <= limits[item.section];

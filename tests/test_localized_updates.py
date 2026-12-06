@@ -150,6 +150,42 @@ class BuildLocalizedUpdatesTest(unittest.TestCase):
         self.assertEqual(entry["summary"], PREFIX + "The week is about checks.")
         self.assertEqual(entry["origin"], {"title": "artifact", "summary": translator.model_for("feed")})
 
+    # -- community: the post's own threads, never the translator --------------
+
+    def community_item(self, edition: str, title: str, summary: str) -> dict:
+        return {**_item("community", f"daily:{edition}", title, summary), "href": f"/community/daily/{edition}"}
+
+    def test_a_community_item_takes_its_korean_thread_without_a_call(self) -> None:
+        self.write("community/daily/2026-11-22.json", {"threads": {
+            "en": {"title": "I read the feed", "body": ["First line.", "Second."]},
+            "ko": {"title": "피드 다 읽음", "body": "첫 줄 [링크](https://x.example).\n\n둘째 줄"},
+        }})
+        item = self.community_item("2026-11-22", "I read the feed", "First line.")
+        self.catalog = [item]
+
+        self.run_main()
+
+        self.assertEqual(self.client.calls, [])
+        entry = self.stored()[item["id"]]
+        self.assertEqual((entry["title"], entry["summary"]), ("피드 다 읽음", "첫 줄 링크."))
+        self.assertEqual(entry["origin"], {"title": "artifact", "summary": "artifact"})
+
+    def test_a_community_item_never_reaches_the_translator(self) -> None:
+        """A post with no thread in the language, or one missing a field, stays English: no paid call."""
+        self.write("community/daily/2026-11-21.json", {"threads": {"en": {"title": "No Korean", "body": ["Only English."]}}})
+        self.write("community/daily/2026-11-20.json", {"threads": {"ko": {"title": "제목만", "body": []}}})
+        self.catalog = [
+            self.community_item("2026-11-21", "No Korean", "Only English."),
+            self.community_item("2026-11-20", "Title only", "English summary."),
+            self.community_item("2026-11-19", "No post file", "Gone."),
+        ]
+
+        self.run_main()
+
+        self.assertEqual(self.client.calls, [])
+        self.assertNotIn("community:daily:2026-11-21", self.stored() if self.store_path.exists() else {})
+        self.assertNotIn("community:daily:2026-11-20", self.stored() if self.store_path.exists() else {})
+
     # -- the store ------------------------------------------------------------
 
     def test_translated_items_land_in_the_documented_store_shape(self) -> None:

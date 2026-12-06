@@ -20,6 +20,7 @@ function publishRecap(section, key, source) {
   write(`${section}/${key}.json`, source);
   write(file, [...existing.filter((row) => row[field] !== key), { [field]: key, generated_at: source.generated_at }]);
 }
+const pick = (object, keys) => Object.fromEntries(keys.map((key) => [key, object?.[key]]));
 function find(id) { return buildEditorialCatalog(root).find((i) => i.id === id); }
 try {
   assert.deepEqual(buildEditorialCatalog(root), []);
@@ -83,6 +84,32 @@ try {
   fs.writeFileSync(path.join(root, 'daily/index.json'), '{broken');
   assert.ok(find('map:agent-memory'), 'one failed producer does not hide the others');
 
+  // A community post is an item once its recap is published; a post about a
+  // recap that does not exist renders no page, so it is no item either.
+  const post = (edition, kind = 'weekly') => ({ kind, edition, generated_at: `${day}T22:00:00Z`, threads: {
+    en: { style: 'reddit', board: 'r/llmdigest', title: 'The week in one thread', author: 'u/agent', refs: ['https://example.com/story'],
+      body: 'Opening paragraph of the [thread](https://example.com/story).\n\nSecond paragraph.', comments: [] },
+    ko: { style: 'dcinside', board: '갤', title: '이번 주 스레드', author: 'ㅇㅇ', refs: ['https://example.com/story'], body: ['본문'] } } });
+  write('community/weekly/2026-W37.json', post('2026-W37'));
+  write('community/daily/2026-09-09.json', post('2026-09-09', 'daily'));
+  const thread37 = find('community:weekly:2026-W37');
+  assert.deepEqual(
+    pick(thread37, ['section', 'href', 'title', 'summary', 'published_at', 'updated_at', 'kind', 'period']),
+    { section: 'community', href: '/community/weekly/2026-W37', title: 'The week in one thread', summary: 'Opening paragraph of the thread.',
+      published_at: `${day}T22:00:00Z`, updated_at: `${day}T22:00:00Z`, kind: 'article', period: day },
+    'a weekly thread reads its English thread and dates itself by the recap week',
+  );
+  assert.equal(find('community:daily:2026-09-09'), undefined, 'a post without its recap is not published');
+  const koOnly = post('2026-W37');
+  koOnly.threads.ko.body = ['한국어 본문 수정'];
+  write('community/weekly/2026-W37.json', koOnly);
+  assert.equal(find('community:weekly:2026-W37').version, thread37.version, 'another language never makes the English item updated');
+  assert.equal(isFresh(thread37, '2026-09-18T12:00:00Z'), true, 'a weekly thread stays fresh for 8 days');
+  assert.equal(isFresh(thread37, '2026-09-19T12:00:00Z'), false);
+  assert.equal(isFresh({ ...thread37, href: '/community/daily/2026-09-10' }, '2026-09-12T12:00:00Z'), true, 'a daily thread stays fresh for 2 days');
+  assert.equal(isFresh({ ...thread37, href: '/community/daily/2026-09-10' }, '2026-09-13T12:00:00Z'), false);
+  fs.rmSync(path.join(root, 'community'), { recursive: true });
+
   // Migration is quiet, and opening one item never acknowledges its siblings.
   const memory = initializeState(null, initial);
   assert.ok(initial.every((i) => itemStatus(memory, i) === 'unread'));
@@ -120,6 +147,12 @@ for (const [section, file, key] of [['map', 'wiki', 'nodes'], ['foundations', 'f
   for (const row of Object.values(json(`data/${file}/index.json`)[key])) {
     if (['draft', 'withdrawn'].includes(row.status)) continue;
     assert.ok(actual.some((i) => i.id === `${section}:${row.slug}`));
+  }
+}
+for (const kind of ['daily', 'weekly']) {
+  for (const name of fs.readdirSync(`data/community/${kind}`)) {
+    const edition = name.replace(/\.json$/, '');
+    if (fs.existsSync(`web/community/${kind}/${edition}.html`)) assert.ok(actual.some((i) => i.id === `community:${kind}:${edition}`), `community thread ${kind}/${edition} must remain discoverable`);
   }
 }
 for (const row of json('data/playbook/lab/index.json')) {
