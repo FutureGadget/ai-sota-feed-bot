@@ -25,44 +25,42 @@ This file helps LLM agents understand and navigate this site.
 ## Recommended access path for LLMs
 1) Fetch `/api/feed?limit=200` to get current merged feed items.
 2) Read `runs` metadata to understand recency and run history.
-3) Use item fields (`source`, `published`, `v2_slot`, `llm_category`, `v2_final_score`, `labels`) for filtering/summarization.
-4) If asking for older content, set explicit date range or use larger window:
+3) Use item fields (`source`, `source_role`, `published`, `type`, `slot`, `llm_category`, `final_score`, `judge_score`, `labels`) for filtering/summarization.
+4) If asking for older content, set an explicit date range:
    - `/api/feed?from=<ISO>&to=<ISO>&limit=500`
-5) If you need strict source/topic slices, use labels:
-   - `/api/feed?label=frontier_official`
-   - `/api/feed?label=platform&label=frontier_official`
+5) If you need a slice, filter by label (the reply's `available_labels` lists the labels in use):
+   - `/api/feed?label=platform`
+   - `/api/feed?label=release&label=research`
 
 ## Feed API quick reference
 Endpoint: `GET /api/feed`
 
 Query params:
-- `from` (ISO datetime, optional)
-- `to` (ISO datetime, optional)
+- `from`, `to` (ISO datetime ending in `Z` or a UTC offset, optional)
 - `limit` (1..500, default 200)
-- `label` (repeatable)
-- `labels` (CSV alternative)
-- `blend_tier1` (`1` default, `0` to disable)
-- Tier-1 blend knobs (optional):
-  - `tier1_fresh_cap`
-  - `tier1_insert_after`
-  - `tier1_min_quick_score`
-  - `tier1_max_per_source`
+- `label` (repeatable) or `labels` (CSV). Labels are: platform, research, news, paper, release, opinion, video, brief. `brief` is every story except release notes.
+- `window`: `published` (default; `from`/`to` bound the publish time) or `arrival` (they bound when the feed first carried the story)
+- `locale` (`ko`, `ru`, `zh-tw`): cards in that language where a translation exists
 
 Response highlights:
 - `mode`: `history` or `latest`
 - `runs[]`: run timestamps and item counts
 - `items[]`: feed entries with ranking and metadata
+- `total_items`, `has_more`: the size of the result before `limit`
 - `available_labels[]`: label counts
-- `tier1_blend`: blend diagnostics
+
+The home page's Brief is the last 24 hours by arrival:
+`/api/feed?window=arrival&label=brief&from=<24h-ago-ISO>&to=<now-ISO>`. Its items come in the site's reading order and carry `reader_seat` and `reader_score`.
 
 ## Common LLM tasks
-- "Top frontier lab updates today": `/api/feed?label=frontier_official&from=<today-start-ISO>&limit=100`
+- "What changed today": `/api/feed?window=arrival&label=brief&from=<24h-ago-ISO>&to=<now-ISO>`
 - "Only platform items": `/api/feed?label=platform&limit=200`
+- "Only releases": `/api/feed?label=release&limit=200`
 - "Recent OpenAI/Anthropic coverage": fetch `/api/feed`, then filter `source` in `{openai_blog, anthropic_newsroom, anthropic_engineering, claude_blog}`.
 
 ## Caveats
 - Homepage defaults to a recent time window preset. Older items may exist in API but not be visible until window is widened.
-- Ranking is slot-constrained for diversity; not every valid source item appears in final Tier-0 output.
+- A feed edition is slot-constrained for diversity; not every valid source item appears in it.
 
 ## For deeper instructions
 - See: `/llm-guide.txt`
