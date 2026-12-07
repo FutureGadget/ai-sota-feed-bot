@@ -82,6 +82,14 @@ syncs `data/stories/`; the external Claude Code routine owns
 It also renders and commits `web/storyline/`, so a new storyline never lands
 on `main` without its page.
 
+A routine that stages the English source of a rendered section (`data/daily/`,
+`data/weekly/`, `data/storylines/`, `data/wiki/`, `data/foundations/`) runs
+the renderer and stages that section's pages in every language
+(`web/<section>/` and each `web/<code>/<section>/`). The page tests compare
+committed pages with committed data, so a commit without them fails CI on
+`main` until the next feed run (`tests/test_routine_staging.py`). The
+scheduler must run the repository prompt, never a copy of it.
+
 Daily/weekly recaps are produced by **agent routines** (Claude Code), not
 workflows: `.agents/skills/daily-summary/` and `.agents/skills/weekly-summary/`
 build an input bundle, the agent writes `data/daily/<date>.json` /

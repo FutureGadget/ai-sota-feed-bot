@@ -9,36 +9,59 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTINES = ROOT / ".agents" / "routines"
 
 
-class RoutineStagingTest(unittest.TestCase):
-    def test_routines_that_stage_english_recap_pages_also_stage_every_localized_one(self) -> None:
-        # The recap index builder re-renders every localized recap page whenever
-        # it renders the English ones (attach_video.py runs it too). A routine
-        # that commits only web/daily/ leaves those pages behind on main until
-        # the next feed run, and test_korean_pages_preserve_source_page_structure
-        # fails.
-        locales = [loc["code"] for loc in json.loads((ROOT / "config" / "locales.json").read_text(encoding="utf-8"))["locales"][1:]]
-        checked = 0
-        for prompt in sorted(ROUTINES.glob("*/prompt.md")):
-            staged = {m.group(1) for m in re.finditer(r"^\s*(web/[\w/-]+/)\s*$", prompt.read_text(encoding="utf-8"), re.M)}
-            for kind in ("daily", "weekly"):
-                if f"web/{kind}/" not in staged:
-                    continue
-                for code in locales:
-                    if (ROOT / "web" / code / kind).is_dir():
-                        checked += 1
-                        self.assertIn(f"web/{code}/{kind}/", staged, f"{prompt.relative_to(ROOT)} stages web/{kind}/ without web/{code}/{kind}/")
-        self.assertGreaterEqual(checked, 4)
+# A section whose English source a routine edits, and the directory of its
+# rendered pages. The renderer writes the same directory under web/<code>/ for
+# every other language.
+PAGES_OF = {
+    "data/daily/": "web/daily/",
+    "data/weekly/": "web/weekly/",
+    "data/storylines/": "web/storyline/",
+    "data/wiki/": "web/topic/",
+    "data/foundations/": "web/foundations/",
+}
 
-    def test_the_storyline_routine_stages_the_pages_of_the_storylines_it_publishes(self) -> None:
+
+def staged_paths(prompt: Path) -> set[str]:
+    """The paths a routine prompt lists one per line: what it stages."""
+    return {m.group(1) for m in re.finditer(r"^\s*((?:data|web)/[\w./-]+)\s*$", prompt.read_text(encoding="utf-8"), re.M)}
+
+
+class RoutineStagingTest(unittest.TestCase):
+    def test_a_routine_that_stages_a_sections_source_stages_its_pages(self) -> None:
         # tests/test_editorial_catalog.mjs requires a rendered page for every
         # storyline in data/storylines/index.json. A routine that commits only
         # the data left main's CI red from each run that added a storyline
         # until the next feed run rendered it (2026-12-03, 12-04, 12-05).
-        staged = {m.group(1) for m in re.finditer(
-            r"^\s*((?:data|web)/[\w./-]+)\s*$",
-            (ROUTINES / "storyline-five-hourly" / "prompt.md").read_text(encoding="utf-8"), re.M)}
-        self.assertIn("data/storylines/", staged)
-        self.assertIn("web/storyline/", staged)
+        checked = 0
+        for prompt in sorted(ROUTINES.glob("*/prompt.md")):
+            staged = staged_paths(prompt)
+            for source, pages in PAGES_OF.items():
+                if source in staged:
+                    checked += 1
+                    self.assertIn(pages, staged, f"{prompt.relative_to(ROOT)} stages {source} without {pages}")
+        self.assertGreaterEqual(checked, len(PAGES_OF))
+
+    def test_a_routine_that_stages_english_pages_also_stages_every_localized_one(self) -> None:
+        # The renderer rewrites a section's localized pages whenever its
+        # English source changes: it re-renders a current translation and
+        # drops the read mark from a lagging one. A routine that commits only
+        # web/<section>/ leaves those pages behind on main until the next feed
+        # run, and test_korean_pages_preserve_source_page_structure or
+        # test_committed_pages_carry_the_mark_exactly_when_current fails
+        # (recap videos since 2026-11-23, storylines on 2026-12-07).
+        locales = [loc["code"] for loc in json.loads((ROOT / "config" / "locales.json").read_text(encoding="utf-8"))["locales"][1:]]
+        checked = 0
+        for prompt in sorted(ROUTINES.glob("*/prompt.md")):
+            staged = staged_paths(prompt)
+            for pages in PAGES_OF.values():
+                if pages not in staged:
+                    continue
+                section = pages.removeprefix("web/")
+                for code in locales:
+                    if (ROOT / "web" / code / section).is_dir():
+                        checked += 1
+                        self.assertIn(f"web/{code}/{section}", staged, f"{prompt.relative_to(ROOT)} stages {pages} without web/{code}/{section}")
+        self.assertGreaterEqual(checked, 3 * len(PAGES_OF))
 
     def test_skills_leave_staging_to_their_routine(self) -> None:
         # Commit policy lives in the routine prompt (AGENTS.md). A skill that

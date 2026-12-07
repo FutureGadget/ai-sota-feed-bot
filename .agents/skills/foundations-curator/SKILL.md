@@ -171,6 +171,9 @@ Stage only:
 data/foundations/
 web/foundations.html
 web/foundations/
+web/ko/foundations/
+web/ru/foundations/
+web/zh-tw/foundations/
 web/sitemap.xml
 ```
 

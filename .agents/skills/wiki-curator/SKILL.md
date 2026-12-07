@@ -112,10 +112,10 @@ python pipeline/build_wiki.py                    # writes data/wiki/index.json +
 Exits non-zero with `WIKI_BUILD_FAIL …` listing every problem. Fix them all and
 re-run until it prints `WIKI_BUILD_OK`.
 
-### 6. Render (optional local check) + publish
+### 6. Render + publish
 ```bash
-python pipeline/render_static_pages.py   # regenerates web/map.html + web/topic/*.html
-git add data/wiki/ web/map.html web/topic/ web/sitemap.xml
+python pipeline/render_static_pages.py   # regenerates web/map.html + the topic pages of every language
+git add data/wiki/ web/map.html web/topic/ web/ko/topic/ web/ru/topic/ web/zh-tw/topic/ web/sitemap.xml
 # Pin the agent identity so the commit signature can't inherit the machine's
 # ambient git config (sets both author and committer).
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" \
