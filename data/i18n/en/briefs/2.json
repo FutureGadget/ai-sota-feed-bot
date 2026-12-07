@@ -64,6 +64,11 @@
   "brief_source": "e05fe5e2eb88c37a",
   "written_at": "2026-12-04T13:08:15.215695+00:00"
  },
+ "2cc837ec3503334d": {
+  "brief": "Opami has released Protect, a gate that sits in front of an AI model and swaps private details such as names, phone numbers and tax numbers, in several languages, for labelled badges like Person 1 or Full name. The rest of each sentence passes through unchanged, so the downstream model still receives the context it needs. The stated goal is to let users get AI assistance without sending the underlying personal data to the model provider. The evidence describes the approach and its streaming behaviour but gives no benchmark accuracy, supported language list or latency figures.",
+  "brief_source": "0a617d25e4905db7",
+  "written_at": "2026-12-07T16:12:45.850248+00:00"
+ },
  "2cdbde5f3f6dec21": {
   "brief": "The repository, published by wzc520pyfm on GitHub, implements generative UI in which the model assembles pages directly on a UI SDK and a DESIGN.md file rather than selecting from a predefined component catalog. It is released under the MIT license and tagged with topics including ag-ui, genui, react, vue and ui-sdk. The project has 305 stars, no forks at the time of the page snapshot, and 110 commits on its main branch. A demo site is listed at open-intelligent-ui.pages.dev. The evidence does not specify the SDK's API or how DESIGN.md is parsed, so engineers should consult the repository's documentation for those details.",
   "brief_source": "74e85e19c382e2ff",
@@ -108,6 +113,11 @@
   "brief": "The authors present ReAgent, a loop that uses a rule-based classifier to locate failures, an open-weight teacher to produce corrections checked by the benchmark, QLoRA to retrain the student, and a pre-registered gate that decides whether the updated adapter is deployed. On held-out tasks, hallucinated conversations fell from 95% to 10% and task success rose to 51.5%, but the gate rejected an adapter that hallucinated less without solving more tasks. The remaining failures were decision errors that the detectors and reinforcement learning did not fix, and extending training on the same verified data raised task success to 60.0%, close to GPT-4.1 at 61.5% and under a third of its cost per conversation. Unconsented state changes dropped from 0.152 to 0.010 per conversation, and general capability was reported as preserved.",
   "brief_source": "ce218b5b894d04e1",
   "written_at": "2026-12-04T05:09:41.313774+00:00"
+ },
+ "2f96a8a95aa47f0c": {
+  "brief": "Code mode lets agents write and execute their own programs instead of choosing from a fixed tool list, often using untrusted inputs and with no human checkpoint, which changes the security model. Davis compares OS sandboxes paired with egress gateways against interpreter sandboxes such as Pydantic Monty, and presents governance sandboxes as the approach that keeps agent code within the harness's policies. A live demo shows a travel agent where a policy engine blocks a prompt injection and approvals gate actions. The talk's practices include keeping credentials out of agent code, denying by default and recording everything.",
+  "brief_source": "a8a6a2d4b14df9d0",
+  "written_at": "2026-12-07T16:12:35.155220+00:00"
  },
  "2fb1ea62e4cbb39e": {
   "brief": "The vLLM project announces same-day serving support for Amazon Ergo, a 64-layer sparse mixture-of-experts decoder with 1,105.6B total parameters, roughly 55B active per token, and a 262,144-token vocabulary. Layer 0 is a dense ReLU² MLP, while layers 1 to 63 use 256 routed experts with top-8 routing plus one shared expert. The architecture uses 512-token sliding-window attention in three of every four layers and full 1M-context NoPE attention in every fourth layer, so only 16 layers store long-range KV cache. The routed experts ship pre-quantized in MXFP4 (626 GB) and MXFP8 (1.17 TB), with a BF16 checkpoint (2.22 TB) that can be quantized to MXFP8 at load. A single 8× H200 node can serve the MXFP4 checkpoint using Marlin W4A16 with a fused Triton MXFP8 activation kernel, and the Rust frontend is enabled by default.",

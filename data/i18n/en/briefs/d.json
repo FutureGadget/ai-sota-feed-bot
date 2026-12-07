@@ -19,6 +19,11 @@
   "brief_source": "ec064dbad3de12bc",
   "written_at": "2026-12-07T05:12:10.513293+00:00"
  },
+ "d46886757902f8d6": {
+  "brief": "The post introduces harness adapters, which are small sets of LoRA weights added to a frozen base model so it handles a given harness's tools and prompts more efficiently. On Terminal-Bench 2.1, the Inkling 2 Mini Pi adapter solved 70.8% of 89 tasks in at least one of three attempts, versus 56.2% for the base model, with both using Pi at high reasoning effort and a one-hour limit per attempt. Training runs the harness in a sandbox, records generated tokens through a proxy, and checks results with a verifier, using TRL's asynchronous GRPO trainer. The reward favors successful attempts that use fewer tool calls, and the ablations replace a fixed 0.1 bonus with 0.1·clip(1 − n_calls/30, 0, 1) and cap the length penalty on correct rollouts at 65,536 tokens. Adapters can be loaded alongside the base model or merged into a single model for deployment, and roughly 200 community runs are tagged harness-adapter on the Hub.",
+  "brief_source": "e494449c486f8be1",
+  "written_at": "2026-12-07T16:12:40.706360+00:00"
+ },
  "d4c8715a3bfe6596": {
   "brief": "The project compiles behavioral rules for language models into low-rank PEFT weights using a constrained KKT quadratic program, with no optimizer steps, reporting a 73.33 s compile time for one rule. Each rule carries a before/after span and lifecycle, and the output is split into two files so a single rule can be removed without touching the others. The author reports a scale-invariant layer scan over all 28 layers taking 2,013 ms, identifying anchor layer L* = 20 and surrounding wave and cascade layers. A 1.301 ms cold CPU KKT solve is cited, along with 12 of 12 CleanBuild parity checks, where a LangGraph agent calling stock vLLM on an NVIDIA A40 behaved unchanged before and after loading a .safetensors adapter. So far the evaluation covers checkpoints from 1B to 14B parameters, and the author is asking for feedback from users running larger models.",
   "brief_source": "dca10a9243813d5d",

@@ -144,6 +144,11 @@
   "brief_source": "f100682c3fd3c56d",
   "written_at": "2026-12-04T03:09:17.390114+00:00"
  },
+ "8ed318671eb657f1": {
+  "brief": "The piece describes how serving systems distribute LLM inference across pooled GPUs, with focus shifting from individual kernels to the routing and scaling layers. It explains the two inference phases: prefill, which processes input in chunks of at least 8192 tokens and drives time to first token, and decode, which generates one token at a time and drives time per output token. Decode is described as elastic because continuous batching lets batch size adjust to traffic, while prefill is inelastic and its queues grow sharply under bursts. The article then introduces prefill-decode disaggregation as a way to run the two phases separately to address this mismatch.",
+  "brief_source": "05b4a677274b70b9",
+  "written_at": "2026-12-07T16:12:38.628051+00:00"
+ },
  "8f8e5493b6b64a5c": {
   "brief": "vLLM v0.34.0 introduces a new suffix decoding speculator that runs entirely on the GPU inside Model Runner V2 and works with async scheduling, removing the need for the Arctic Inference package. The earlier version queried a CPU suffix tree for every request at every step, which required the latest sampled tokens on the host and so only ran on the V1 model runner with async scheduling disabled. The new design requires no draft model: each decode step it proposes num_speculative_tokens draft tokens by matching the longest earlier occurrence of the recent text, both in the request's own prompt and output (up to 24 tokens deep) and in a corpus of finished responses, then keeps the better candidate. In offline throughput measurements with adaptive verification, it ran 1.05–1.22 times faster than the previous implementation at up to 64 concurrent requests and 1.19–1.33 times faster at 128–256 requests on the same attention backend. It also stays faster than running without speculation at high load, where the previous implementation fell behind.",
   "brief_source": "dd5d23061a144dac",
