@@ -114,6 +114,11 @@
   "brief_source": "9616a72692701e92",
   "written_at": "2026-12-04T15:11:25.051852+00:00"
  },
+ "df674beb83f8d961": {
+  "brief": "LLM 代理依賴外部記憶來跨互動延續任務，但修改來源記錄後，摘要、計畫或任務輸出中仍可能殘留相關資訊，使記憶控制與任務連續性之間出現矛盾。研究提出一套實驗框架與 600 個情境的基準測試，涵蓋三種歷史類型與刪除、失效、取代、隔離四種操作，並衡量行為違規、任務完成與聯合成功率。結果顯示，Letta 在兩個主要模型上的整體行為違規率最低；Record Control 在 Qwen 上的聯合成功率最高，比 Full History 高 10.5 個百分點，而 Full History 在 Gemma 上表現最佳。在 Gemma 上，同時維護衍生物件與來源記錄控制，以及維護摘要，都能提升聯合成功率。研究認為，記憶控制同時取決於來源記錄的變更，以及代理帶入後續任務的資訊。",
+  "brief_source": "12db48346dbea988",
+  "written_at": "2026-12-07T03:10:55.903663+00:00"
+ },
  "dfabd114bfcc79fa": {
   "brief": "Gojent 是一個以 Go 撰寫的小型強型別代理執行環境，核心為單一的串流優先執行迴圈，並提供帶有處理器前 JSON Schema 驗證的型別化工具、與供應商無關的訊息格式，以及預設拒絕的政策。根模組僅宣告 go 1.25.5，core/*、tools/* 與 providers/mockllm 下的套件只依賴 Go 標準函式庫；mockllm 讓開發者無需網路或憑證即可在本機測試執行迴圈。agent.Agent 是不可變的 Go 值，核心不含循序、平行或迴圈 DSL，子代理可透過 AsTool() 作為型別化工具公開，並以 goroutine、errgroup 等一般 Go 流程控制來協調。政策一旦掛載，DecisionUnknown 會視為 Deny，沒有 Approver 的 agent.Ask 也會在執行器內被拒絕；session.Store 僅有兩個操作，並以單次原子 Append 寫入工具呼叫訊息與其所有結果。供應商 SDK、資料庫驅動程式、MCP 用戶端與範例程式碼代理 codjent 則放在獨立的 Go 模組中。",
   "brief_source": "4579ea514b3f233f",

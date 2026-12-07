@@ -9,6 +9,11 @@
   "brief_source": "6d9efd70a751bd42",
   "written_at": "2026-12-03T23:12:55.179812+00:00"
  },
+ "70981b142849c3d9": {
+  "brief": "Datadog released PG Proxy, a PostgreSQL proxy and transaction-level connection pooler written in Go, to replace a stack of PgBouncer, HAProxy, and Envoy that it previously used separately. Clients keep one proxy endpoint and database name while the backend destination can change, and named prepared statements stay usable across connection reassignments because the pooler prepares each client's statements on the backend assigned for each transaction. Unlike PgBouncer's single-threaded model, each instance can use multiple CPU cores, and Datadog reports more than 1,000 messages per second per core. With dynamic routing enabled, read-only transactions can go to replicas while writes stay on the primary, with clients opting in per connection through a startup option. Datadog says its internal load-shedding and Database Monitoring hooks are not included in the open-source release.",
+  "brief_source": "c62243994b00a536",
+  "written_at": "2026-12-07T03:08:00.982467+00:00"
+ },
  "7166aa0303f8a290": {
   "brief": "The framework targets joint order-assignment and rack-selection in robotic mobile fulfillment systems, where picking demand varies with order volume and workstation capacity. Its first stage uses an agentic LLM reasoning process to generate initial assignment solutions for both full-order and partial-order scenarios. The second stage checks each candidate with deterministic verification, attempts LLM-based repair when violations appear, and only improves solutions that pass verification. In experiments on 50 test cases grouped into 10 configurations across the two scenarios, every final output passed deterministic verification.",
   "brief_source": "9c41f22b78f3f521",
@@ -48,6 +53,11 @@
   "brief": "Speculative decoding uses a small draft model to propose several tokens that the large target model verifies in one parallel forward pass, and because accepted tokens follow the target distribution the method is lossless. Inferact and the Red Hat AI Speculators team developed two draft models: Kimi K3.1 Pro DSpark, which pairs a parallel drafting backbone with a Markov head and a confidence head, and Muse Spark Open DFlash2, which adds local dynamic convolutions and a candidate selector. The Kimi DSpark checkpoint uses five dense decoder layers, proposes seven tokens per pass, and applies a 2,048-token sliding window in every draft layer instead of reusing the target's MLA attention. It reaches an acceptance length of 5.566 on GSM8K and 4.16 on SPEED-Bench coding. In InferenceX AgentX benchmarks with vLLM and NVIDIA Dynamo, it delivers 3,064 output tokens per second at concurrency 64 on 24 B300 GPUs, and 19,371 tokens per second at concurrency 660 on 72 B300 GPUs.",
   "brief_source": "346ead87fc7072af",
   "written_at": "2026-12-05T00:08:23.429926+00:00"
+ },
+ "769f7be99a97fd7f": {
+  "brief": "The study finds that completion-only scoring, which counts a task solved only if the agent submitted a passing answer within the step limit, puts GPT-5.4-mini ahead of MiniMax-M3 by 22 and 32 points on SWE-bench Verified at a 30-step limit. Grading the code left behind when runs stop reverses the order, with MiniMax-M3 ahead by 13 and 20 points across two agent harnesses. All four 95% intervals exclude zero, and the flip persists after dropping 93 tasks where MiniMax-M3 read outside copies of the code. The authors also report that completion-only scores understate every model in five-model long runs at a 10-step limit by 16 to 52 points on terminus-2. They introduce CURVE, which snapshots or replays runs to produce stopped-state scores at every smaller limit from one long run, matching real 30-step runs in three of four model-harness cells for about a third more container time. For engineers, the implication is that model rankings for a given step budget may change depending on the scoring method used.",
+  "brief_source": "0b1103d7e9560a4b",
+  "written_at": "2026-12-07T03:08:07.528199+00:00"
  },
  "7723bc8e8ffd2ece": {
   "brief": "The author, who built the Daiku startup with an agent called pm managing a Linear board and coding agents since 13 October, says the factory produced a backlog of stalled work. Of 70 tickets marked In Progress, only 5 had moved this month, and 43 had been idle for nearly three weeks. The author argues the failure point is the handoff to people: agents ask for decisions such as whether to choose option B, but the author has lost the context needed to answer. The author concludes that the bottleneck is human-facing status, questions and decisions rather than code generation.",
