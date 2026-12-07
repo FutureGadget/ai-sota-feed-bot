@@ -98,40 +98,47 @@ day in their own time zone. What each day showed is on record
 (`data/lesson/shown.json`), because it cannot be worked out again from the
 catalogue: a concept is updated, an edition lands at noon, and a pick
 recomputed afterwards is no longer the one readers met. The hourly feed run
-records today and tomorrow (`python pipeline/home_sections.py record`), the
-payload is that record plus the days planned after it, and the page looks its
-day up (`lessonOfTheDay` in `web/home-sections.js`). No reader state is
-stored.
+keeps the record (`python pipeline/home_sections.py record`) and is the only
+thing that changes the lesson. The payload is that record plus the days
+planned after it, and the page looks its day up (`lessonOfTheDay` in
+`web/home-sections.js`). No reader state is stored.
 
 - An open day shows the newest item that has never shown. A new edition's
-  cards therefore take the days after it lands, in their order, and a new
-  concept its first free day.
+  cards therefore take consecutive days, in their order.
 - With no such item, the day shows the one shown longest ago. An item comes
   back only after every other one has had its turn: 23 days for a technique
   and, with the 27 concepts of 2026-12-07, 26 days for a concept.
 - A day picks among the 24 newest cards (`lesson.techniques`), so a replay
   stays close to the current stack and within the editions the translated
   pages hold, and among the 60 most recently updated concepts
-  (`lesson.concepts`). An updated concept keeps its turn: only a new one
-  jumps the queue.
-- Tomorrow is recorded with today, because a reader east of UTC is already
-  there.
-- A new item takes today, then tomorrow, when that day's pick is a replay or
-  comes from an older edition. The pick it replaces stays on record: a reader
-  may have met it that morning, so it does not come round again as if unseen.
-  A day's record only grows.
+  (`lesson.concepts`). A concept that has shown keeps its turn when it is
+  updated. Among the concepts not yet shown, the most recently updated goes
+  first.
+- The run records tomorrow with today, because a reader east of UTC is
+  already there, and yesterday on its first run.
+- A day on record never changes. A run only takes note of a new item, and the
+  item shows from the first day that run leaves open: two days after it
+  lands, three when it lands after the day's last run.
+- Nothing moves between two runs. The record also holds the items the last
+  run knew, with their dates, and the planned days are picked from those. An
+  edition that lands or a concept that is updated in between changes no
+  planned day, so the days a payload plans are the days the next runs record,
+  even when runs are missed.
+- A pick whose edition or concept was withdrawn gets a stand-in. The page
+  shows it at once and the next run records it after the withdrawn pick, for
+  yesterday, today and tomorrow.
 - An item never shows before its own day.
 
 With fewer than 15 items to pick from, an item returns within two weeks; no
 rule can avoid that.
 
 The payload holds 28 days (`lesson.days`): the days on record from yesterday
-(a reader west of UTC is still there), then the days planned after them. The
-plan is what the record would hold if nothing new arrived, so a page whose
-payload has aged shows what the next runs will record. Past its last day the
-page carries the list on the same way: each entry in turn, the one shown
-longest ago first. A card tagged with more effort than `lesson.max_effort`
-(`medium`)
+(a reader west of UTC is still there), then the days planned after them. Past
+its last day the page carries the list on the same way: each entry in turn,
+the one shown longest ago first. A record file that cannot be read is never
+written over: the run fails that step and the page plans its days as if
+nothing were on record. A card tagged with more effort than
+`lesson.max_effort` (`medium`)
 never shows: the label says "today". It still shows in the Playbook section
 and on `/playbook`. The lesson shows on the default view only, like the zone
 and the index. On a translated home page a card is in that language when its
@@ -197,7 +204,7 @@ never older than the last commit that changed its content. Beside `sections`
 the payload carries `lesson`, the technique and the concept of each day. The payload holds no build timestamp: an unchanged build writes the same
 bytes. The shape is in `docs/generated/db-schema.md`.
 
-Each home page also carries a plain HTML copy of the newest technique and
+Each home page also carries a plain HTML copy of today's technique and
 concept, in full, and of the sections between
 `<!-- sections-seed:start -->` and `<!-- sections-seed:end -->`, for crawlers
 and readers without JavaScript. The browser replaces it.

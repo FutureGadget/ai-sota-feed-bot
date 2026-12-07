@@ -987,20 +987,27 @@ by `lib/editorial-catalog.js`; no agent-authored field is newly required.
 See `docs/product-specs/nav-update-indicators.md` for source mappings, cadence,
 migration, inclusion/exclusion rules and browser state.
 
+## Lesson record (`data/lesson/`)
+
+- `data/lesson/shown.json` - what the home page's lesson showed on each day:
+  `{techniques: {shown, known}, concepts: {shown, known}}`. `shown` maps a UTC
+  day (`YYYY-MM-DD`) to the list of its picks (a Playbook card id, or
+  `foundations:<slug>`). A day has one pick and never changes; it gains a
+  second only when the first can no longer be drawn (its edition or concept
+  was withdrawn), and the last one is the pick now. `known` is the pool the
+  last run saw, newest first, as `[id, own day]` pairs: days are picked from
+  it, so nothing that lands between two runs moves a planned day. Days older
+  than 180 days are dropped. Written only by the hourly feed run
+  (`python pipeline/home_sections.py record`), which records through
+  tomorrow; a file it cannot read is left alone and the step fails. Read by
+  `pipeline/home_sections.py` when it builds `web/home-sections*.json`. Not in
+  R2 and read by no API.
+
 ## Watchlist (`data/watch/`)
 
 Written by `pipeline/watch.py build` in the feed run, after
 `story_store.py sync`. Contract: `docs/product-specs/watchlist.md`.
 
-- `data/lesson/shown.json` - the record of the home page's lesson:
-  `{techniques: {<YYYY-MM-DD>: [<card id>, ...]}, concepts: {<YYYY-MM-DD>:
-  [<foundations:slug>, ...]}}`. A day's list holds every item that was the
-  pick of that UTC day, in the order they took it; the last one is the pick
-  now. A list only grows (a new edition can take today from a replay, and the
-  replay stays listed), and days older than 180 days are dropped. Written
-  only by the hourly feed run (`python pipeline/home_sections.py record`),
-  which records today and tomorrow; read by `pipeline/home_sections.py` when
-  it builds `web/home-sections*.json`. Not in R2 and read by no API.
 - `data/watch/index.json` - `{version, window_days, updated_at, entities}`.
   Each entity: `{slug, label, kind, terms, not, sources, count, last_updated,
   items}`; `items` holds the 12 newest matching stories as `{sid, title,

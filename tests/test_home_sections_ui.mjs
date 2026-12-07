@@ -244,6 +244,7 @@ test('the lesson is null with nothing to show or no day to look up', () => {
   assert.equal(lessonOfTheDay([], '2026-12-20'), null);
   assert.equal(lessonOfTheDay(undefined, '2026-12-20'), null);
   assert.equal(lessonOfTheDay(EN.lesson.techniques, 'not a day'), null);
+  assert.equal(lessonOfTheDay([null], '2026-12-20'), null);
 });
 
 for (const [name, payload] of Object.entries(PAYLOADS)) {

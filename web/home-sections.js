@@ -98,7 +98,7 @@ export function localDay(date) {
 // turn, the one shown longest ago first.
 export function lessonOfTheDay(days, today) {
   if (!Array.isArray(days) || !days.length) return null;
-  const offset = dayNumber(today) - dayNumber(days[0].day);
+  const offset = dayNumber(today) - dayNumber(days[0]?.day);
   if (!Number.isFinite(offset)) return null;
   if (offset < days.length) return days[Math.max(offset, 0)];
   const turns = new Map();

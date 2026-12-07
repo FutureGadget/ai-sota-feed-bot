@@ -546,10 +546,11 @@ BUILDERS: dict[str, Callable[[Context, dict], Section | None]] = {
 # What the rail's "Today's lesson" shows on each day: one Playbook card and one
 # Foundations concept. What a reader was shown cannot be worked out again from
 # the catalogue, which changes under it (a concept is updated, an edition lands
-# at noon), so it is recorded: data/lesson/shown.json holds every item that was
-# the pick of a day. The hourly run records today and tomorrow (`record`), the
-# payload is that record plus the days planned after it, and the page looks its
-# day up (web/home-sections.js lessonOfTheDay).
+# at noon), so it is recorded: data/lesson/shown.json holds the pick of every
+# day. The hourly run records today and tomorrow (`record`) and is the only
+# thing that changes the lesson: the payload is that record plus the days
+# planned after it, both built from what the last run knew, and the page looks
+# its day up (web/home-sections.js lessonOfTheDay).
 
 
 # The Playbook's effort tags, lightest first.
@@ -573,6 +574,25 @@ class LessonItem:
     entry: Callable[[], dict]
 
 
+@dataclass(frozen=True)
+class Ledger:
+    """One kind's record: the picks of each day, and the items the last run knew."""
+
+    # A day's list holds one pick. It gains another only when that pick can no
+    # longer be drawn (its edition was withdrawn); the last one is the pick now.
+    shown: dict[str, list[str]]
+    # The pool as the last run saw it: ``(ident, own day)``, newest first.
+    # Days are picked from this, so nothing that lands or is updated between
+    # two runs moves a day a payload has planned.
+    known: tuple[tuple[str, str], ...]
+
+    def eligible(self, pool: list[tuple[str, str]], drawable: set[str]) -> list[tuple[str, str]]:
+        """What the last run knew and can still be drawn; all of ``pool`` before the first run."""
+        if not self.shown and not self.known:
+            return pool
+        return [(ident, own) for ident, own in self.known if ident in drawable]
+
+
 def next_pick(pool: list[tuple[str, str]], last_shown: dict[str, Any], day: str) -> str | None:
     """The item an open ``day`` shows, None before every item's own day.
 
@@ -592,67 +612,67 @@ def last_shown(shown: dict[str, list[str]]) -> dict[str, tuple[str, int]]:
     return {ident: (day, place) for day in sorted(shown) for place, ident in enumerate(shown[day])}
 
 
-def record(shown: dict[str, list[str]], pool: list[tuple[str, str]], today: date) -> dict[str, list[str]]:
-    """``shown`` with every day through tomorrow on record.
+def _days(shown: dict[str, list[str]], pool: list[tuple[str, str]], drawable: set[str], first: date, count: int) -> list[tuple[str, str, bool]]:
+    """``(day, ident, on record)`` for ``count`` days from ``first``, a day with no pick left out.
+
+    A day on record shows its last pick. Where that pick can no longer be
+    drawn, and on every day after the record, the day is picked as an open
+    day, each such pick counting as shown for the days after it.
+    """
+    seen = last_shown(shown)
+    out = []
+    for offset in range(count):
+        iso = (first + timedelta(days=offset)).isoformat()
+        recorded = shown.get(iso) or []
+        if recorded and recorded[-1] in drawable:
+            out.append((iso, recorded[-1], True))
+            continue
+        pick = next_pick(pool, seen, iso)
+        if pick is not None:
+            seen[pick] = (iso, len(recorded))
+            out.append((iso, pick, False))
+    return out
+
+
+def record(ledger: Ledger, pool: list[tuple[str, str]], drawable: set[str], today: date) -> Ledger:
+    """``ledger`` with every day through tomorrow on record, and ``pool`` known.
 
     Tomorrow is recorded with today: a reader east of UTC is already there.
-    A day's list only grows. An item that has never shown takes today, then
-    tomorrow, where that day's pick is a replay or comes from an older day
-    than its own, and the pick it replaces stays on record: a reader may have
-    met it, so it must not come round again as if unseen.
+    A recorded pick stays. The days are picked from what the last run knew,
+    which is what the payload planned for them, so a new item shows from the
+    first day this run leaves open. A pick of yesterday, today or tomorrow
+    that can no longer be drawn gets a stand-in after it on its day's list.
     """
-    days = {day: list(idents) for day, idents in shown.items()}
-    own = dict(pool)
-    horizon = [today.isoformat(), (today + timedelta(days=1)).isoformat()]
-    opening = date.fromisoformat(max(days)) + timedelta(days=1) if days else today
-    while opening.isoformat() <= horizon[-1]:
-        pick = next_pick(pool, last_shown(days), opening.isoformat())
-        if pick is not None:
-            days[opening.isoformat()] = [pick]
-        opening += timedelta(days=1)
-    for day in horizon:
-        seen = last_shown(days)
-        newcomer = next((ident for ident, its in pool if its <= day and ident not in seen), None)
-        if newcomer is None or day not in days:
-            continue
-        current = days[day][-1]
-        replay = any(current in idents for other, idents in days.items() if other < day)
-        if replay or own.get(current, "") < own[newcomer]:
-            days[day].append(newcomer)
+    shown = {day: list(idents) for day, idents in ledger.shown.items()}
+    yesterday, tomorrow = today - timedelta(days=1), today + timedelta(days=1)
+    if shown:
+        recorded_from, recorded_to = (date.fromisoformat(day) for day in (min(shown), max(shown)))
+        first = max(recorded_from, min(yesterday, recorded_to + timedelta(days=1)))
+    else:
+        first = yesterday
+    for iso, pick, on_record in _days(shown, ledger.eligible(pool, drawable), drawable, first, (tomorrow - first).days + 1):
+        if not on_record:
+            shown.setdefault(iso, []).append(pick)
     oldest = (today - timedelta(days=LEDGER_KEEP_DAYS)).isoformat()
-    return {day: idents for day, idents in sorted(days.items()) if day >= oldest}
+    return Ledger({day: idents for day, idents in sorted(shown.items()) if day >= oldest}, tuple(pool))
 
 
-def lesson_days(shown: dict[str, list[str]], pool: list[tuple[str, str]], drawable: set[str], length: int) -> list[tuple[str, str]]:
+def lesson_days(ledger: Ledger, pool: list[tuple[str, str]], drawable: set[str], length: int) -> list[tuple[str, str]]:
     """``(day, ident)`` for ``length`` days in a row: the days on record, then the days planned after them.
 
-    A day on record shows its last pick that can still be drawn (``drawable``).
-    Every other day is planned as an open day would be picked, each plan
-    counting as shown for the next. Nothing here reads a clock: the same
-    record and catalogue give the same days.
+    The plan picks from what the last run knew, so it is what the next runs
+    will record, and nothing here reads a clock: the same record and the same
+    drawable items give the same days.
     """
-    if shown:
-        first = date.fromisoformat(max(shown)) - timedelta(days=LESSON_DAYS_BACK)
-    elif pool:
-        first = date.fromisoformat(max(own for _, own in pool)) - timedelta(days=LESSON_LEAD_DAYS)
+    eligible = ledger.eligible(pool, drawable)
+    if ledger.shown:
+        first = date.fromisoformat(max(ledger.shown)) - timedelta(days=LESSON_DAYS_BACK)
+    elif eligible:
+        first = date.fromisoformat(max(own for _, own in eligible)) - timedelta(days=LESSON_LEAD_DAYS)
     else:
         return []
-    seen = last_shown(shown)
-    out: list[tuple[str, str]] = []
-    day = first
-    while len(out) < length and (day - first).days < length + LESSON_LEAD_DAYS + LESSON_DAYS_BACK:
-        iso = day.isoformat()
-        pick = next((ident for ident in reversed(shown.get(iso, [])) if ident in drawable), None)
-        if pick is None:
-            pick = next_pick(pool, seen, iso)
-            if pick is not None:
-                seen[pick] = (iso, 0)
-        if pick is not None:
-            out.append((iso, pick))
-        elif out:
-            break
-        day += timedelta(days=1)
-    return out
+    days = _days(ledger.shown, eligible, drawable, first, length + LESSON_LEAD_DAYS)
+    return [(day, ident) for day, ident, _ in days][:length]
 
 
 def _technique_items(ctx: Context, cfg: dict) -> list[LessonItem]:
@@ -703,10 +723,35 @@ def _pool(items: list[LessonItem], size: int) -> list[tuple[str, str]]:
     return [(item.ident, item.day) for item in items[:size]]
 
 
-def _ledger(ctx: Context) -> dict[str, dict[str, list[str]]]:
-    stored = ctx.read(LESSON_LEDGER)
-    stored = stored if isinstance(stored, dict) else {}
-    return {kind: stored[kind] if isinstance(stored.get(kind), dict) else {} for kind in LESSON_KINDS}
+class LedgerError(ValueError):
+    """``data/lesson/shown.json`` is there and is not a lesson record."""
+
+
+def parse_ledger(stored: Any) -> dict[str, Ledger]:
+    """The record of each kind from the stored JSON; raises :class:`LedgerError` on any other shape."""
+    if not isinstance(stored, dict):
+        raise LedgerError("not an object")
+    out = {}
+    for kind in LESSON_KINDS:
+        part = stored.get(kind, {"shown": {}, "known": []})
+        shown, known = (part.get("shown"), part.get("known")) if isinstance(part, dict) else (None, None)
+        if not isinstance(shown, dict) or not isinstance(known, list):
+            raise LedgerError(f"{kind}: needs `shown` and `known`")
+        for day, idents in shown.items():
+            if not DAY.match(str(day)) or not isinstance(idents, list) or not idents or not all(isinstance(i, str) and i for i in idents):
+                raise LedgerError(f"{kind}: {day!r} is not a day with a list of picks")
+        if not all(isinstance(pair, list) and len(pair) == 2 and all(isinstance(v, str) for v in pair) for pair in known):
+            raise LedgerError(f"{kind}: `known` is not a list of [id, day] pairs")
+        out[kind] = Ledger(shown, tuple((ident, own) for ident, own in known))
+    return out
+
+
+def _ledger(ctx: Context) -> dict[str, Ledger]:
+    """The record the payload is built from: nothing on record when the file is missing or unreadable."""
+    try:
+        return parse_ledger(ctx.read(LESSON_LEDGER))
+    except LedgerError:
+        return {kind: Ledger({}, ()) for kind in LESSON_KINDS}
 
 
 def lesson(ctx: Context, cfg: dict) -> dict:
@@ -721,18 +766,29 @@ def lesson(ctx: Context, cfg: dict) -> dict:
     return out
 
 
-def record_lesson(data_dir: Path = DATA_DIR, today: date | None = None, lesson_config: dict | None = None) -> dict[str, dict[str, list[str]]]:
-    """Record today's and tomorrow's lesson in ``data/lesson/shown.json``; returns the ledger.
+def record_lesson(data_dir: Path = DATA_DIR, today: date | None = None, lesson_config: dict | None = None) -> dict[str, Ledger]:
+    """Record today's and tomorrow's lesson in ``data/lesson/shown.json``; returns the record.
 
     The hourly run is its only writer (skills/ai-feed-digest-local/scripts/run_full.sh).
+    A file that is there and cannot be read as a record is left alone and
+    raises :class:`LedgerError`: writing over it would forget what readers met.
     """
     cfg = load_lesson_config() if lesson_config is None else lesson_config
     ctx = Context(locales.DEFAULT, Path(data_dir), render_home.WEB_DIR)
     today = today or datetime.now(timezone.utc).date()
-    before = _ledger(ctx)
-    after = {kind: record(before[kind], _pool(items, cfg[kind]), today) for kind, items in lesson_items(ctx, cfg).items()}
     path = Path(data_dir) / LESSON_LEDGER
-    body = json.dumps(after, ensure_ascii=False, indent=1) + "\n"
+    if path.is_file():
+        try:
+            before = parse_ledger(json.loads(path.read_text(encoding="utf-8")))
+        except ValueError as error:
+            raise LedgerError(f"{path}: {error}") from error
+    else:
+        before = {kind: Ledger({}, ()) for kind in LESSON_KINDS}
+    after = {}
+    for kind, items in lesson_items(ctx, cfg).items():
+        after[kind] = record(before[kind], _pool(items, cfg[kind]), {item.ident for item in items}, today)
+    stored = {kind: {"shown": after[kind].shown, "known": [list(pair) for pair in after[kind].known]} for kind in LESSON_KINDS}
+    body = json.dumps(stored, ensure_ascii=False) + "\n"
     if not path.is_file() or path.read_text(encoding="utf-8") != body:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body, encoding="utf-8")
@@ -898,7 +954,7 @@ def main(argv: list[str] | None = None) -> int:
     if args == ["record"]:
         ledger = record_lesson()
         today = datetime.now(timezone.utc).date().isoformat()
-        picks = " ".join(f"{kind}={(ledger[kind].get(today) or ['none'])[-1]}" for kind in LESSON_KINDS)
+        picks = " ".join(f"{kind}={(ledger[kind].shown.get(today) or ['none'])[-1]}" for kind in LESSON_KINDS)
         print(f"lesson_record day={today} {picks}")
         return 0
     for code, payload in write().items():

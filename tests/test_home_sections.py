@@ -506,6 +506,20 @@ class LessonLedgerTest(unittest.TestCase):
 
     OLD = [("a", "2026-11-24"), ("b", "2026-11-24"), ("c", "2026-11-24")]
     NEW = [("n0", "2026-12-04"), ("n1", "2026-12-04")]
+    EMPTY = home_sections.Ledger({}, ())
+
+    @staticmethod
+    def record(ledger: home_sections.Ledger, pool: list[tuple[str, str]], today: date, gone: tuple[str, ...] = ()) -> home_sections.Ledger:
+        return home_sections.record(ledger, [item for item in pool if item[0] not in gone], {ident for ident, _ in pool} - set(gone), today)
+
+    @staticmethod
+    def days(ledger: home_sections.Ledger, pool: list[tuple[str, str]], length: int, gone: tuple[str, ...] = ()) -> list[tuple[str, str]]:
+        return home_sections.lesson_days(ledger, pool, {ident for ident, _ in pool} - set(gone), length)
+
+    def daily(self, pool: list[tuple[str, str]], *todays: date, ledger: home_sections.Ledger = EMPTY) -> home_sections.Ledger:
+        for today in todays:
+            ledger = self.record(ledger, pool, today)
+        return ledger
 
     def test_an_open_day_shows_the_newest_item_never_shown_then_the_one_shown_longest_ago(self) -> None:
         pool = self.NEW + self.OLD
@@ -516,103 +530,139 @@ class LessonLedgerTest(unittest.TestCase):
         shown = {"b": "2026-12-01", "c": "2026-12-02", "a": "2026-12-03", "n0": "2026-12-04", "n1": "2026-12-05"}
         self.assertEqual(home_sections.next_pick(pool, shown, "2026-12-06"), "b")
 
-    def test_the_record_runs_through_tomorrow_and_a_second_run_changes_nothing(self) -> None:
-        shown = home_sections.record({}, self.OLD, _day(12, 1))
-        self.assertEqual(shown, {"2026-12-01": ["a"], "2026-12-02": ["b"]})
-        self.assertEqual(home_sections.record(shown, self.OLD, _day(12, 1)), shown)
-        self.assertEqual(home_sections.record(shown, self.OLD, _day(12, 2))["2026-12-03"], ["c"])
+    def test_the_first_run_records_yesterday_today_and_tomorrow_and_a_second_run_changes_nothing(self) -> None:
+        ledger = self.record(self.EMPTY, self.OLD, _day(12, 1))
+        self.assertEqual(ledger.shown, {"2026-11-30": ["a"], "2026-12-01": ["b"], "2026-12-02": ["c"]})
+        self.assertEqual(ledger.known, tuple(self.OLD))
+        self.assertEqual(self.record(ledger, self.OLD, _day(12, 1)), ledger)
+        self.assertEqual(self.record(ledger, self.OLD, _day(12, 2)).shown["2026-12-03"], ["a"])
+        self.assertEqual(self.record(ledger, self.OLD, _day(11, 20)).shown, ledger.shown, "a clock that went back adds no day")
 
     def test_days_the_run_missed_are_filled_in_order(self) -> None:
-        shown = home_sections.record({"2026-12-01": ["a"]}, self.OLD, _day(12, 5))
-        self.assertEqual(shown, {"2026-12-01": ["a"], "2026-12-02": ["b"], "2026-12-03": ["c"],
-                                 "2026-12-04": ["a"], "2026-12-05": ["b"], "2026-12-06": ["c"]})
+        ledger = self.record(home_sections.Ledger({"2026-12-01": ["a"]}, tuple(self.OLD)), self.OLD, _day(12, 5))
+        self.assertEqual(ledger.shown, {"2026-12-01": ["a"], "2026-12-02": ["b"], "2026-12-03": ["c"],
+                                        "2026-12-04": ["a"], "2026-12-05": ["b"], "2026-12-06": ["c"]})
 
-    def test_a_new_item_takes_today_from_a_replay_and_the_replaced_pick_stays_shown(self) -> None:
-        shown: dict[str, list[str]] = {}
-        for today in (_day(12, 1), _day(12, 2), _day(12, 3), _day(12, 4)):
-            shown = home_sections.record(shown, self.OLD, today)
-        self.assertEqual((shown["2026-12-04"], shown["2026-12-05"]), (["a"], ["b"]), "replays, before the edition lands")
+    def test_a_day_on_record_never_changes_and_a_new_item_shows_from_the_first_open_day(self) -> None:
+        ledger = self.daily(self.OLD, _day(12, 1), _day(12, 2), _day(12, 3), _day(12, 4))
+        before = dict(ledger.shown)
+        self.assertEqual((before["2026-12-04"], before["2026-12-05"]), (["b"], ["c"]))
 
-        # The Dec 4 edition lands after that morning's run.
-        shown = home_sections.record(shown, self.NEW + self.OLD, _day(12, 4))
-        self.assertEqual((shown["2026-12-04"], shown["2026-12-05"]), (["a", "n0"], ["b", "n1"]))
-        shown = home_sections.record(shown, self.NEW + self.OLD, _day(12, 5))
-        self.assertEqual(shown["2026-12-06"], ["c"], "a and b were met on Dec 4 and 5, so c has waited longest")
+        # The Dec 4 edition lands after that morning's run. The next run only takes note of it.
+        landed = self.NEW + self.OLD
+        ledger = self.record(ledger, landed, _day(12, 4))
+        self.assertEqual(ledger.shown, before)
+        self.assertEqual(ledger.known, tuple(landed))
+        ledger = self.daily(landed, _day(12, 5), _day(12, 6), _day(12, 7), ledger=ledger)
+        self.assertEqual({day: ledger.shown[day] for day in ("2026-12-06", "2026-12-07", "2026-12-08")},
+                         {"2026-12-06": ["n0"], "2026-12-07": ["n1"], "2026-12-08": ["a"]})
+        self.assertEqual({day: picks for day, picks in ledger.shown.items() if day in before}, before)
 
-    def test_a_new_item_leaves_a_pick_of_its_own_edition_or_a_newer_one_alone(self) -> None:
-        pool = [("n0", "2026-12-04"), ("n1", "2026-12-04"), ("n2", "2026-12-04"), ("late", "2026-11-30")] + self.OLD
-        shown = {"2026-12-03": ["a"], "2026-12-04": ["n0"], "2026-12-05": ["n1"]}
-        self.assertEqual(home_sections.record(shown, pool, _day(12, 4)), shown)
+    def test_the_planned_days_are_the_days_the_next_runs_record_whatever_lands_or_moves_meanwhile(self) -> None:
+        ledger = self.daily(self.OLD, _day(12, 1), _day(12, 2), _day(12, 3))
+        planned = self.days(ledger, self.OLD, 9)
+        self.assertEqual(planned[:3], [("2026-12-02", "c"), ("2026-12-03", "a"), ("2026-12-04", "b")], "on record, from yesterday")
+        # An edition lands and a known item is re-dated before any run sees either.
+        moved = self.NEW + [("a", "2026-12-06"), ("c", "2026-11-24"), ("b", "2026-11-24")]
+        self.assertEqual(self.days(ledger, moved, 9), planned)
+        # No run for two days, then one: it records what the payload planned for the days it missed.
+        late = self.record(ledger, moved, _day(12, 6))
+        self.assertEqual([(day, late.shown[day][-1]) for day in sorted(late.shown) if day >= "2026-12-02"], planned[:6])
+
+    def test_a_pick_that_can_no_longer_be_drawn_gets_a_recorded_stand_in(self) -> None:
+        pool = self.OLD + [("d", "2026-11-17"), ("e", "2026-11-17")]
+        ledger = self.daily(pool, _day(12, 1), _day(12, 2))  # Nov 30 a, Dec 1 b, Dec 2 c, Dec 3 d
+        # b's edition is withdrawn on Dec 2: the payload shows the stand-in at once, and the next run records it.
+        self.assertEqual(self.days(ledger, pool, 4, gone=("b",))[:3], [("2026-12-01", "e"), ("2026-12-02", "c"), ("2026-12-03", "d")])
+        repaired = self.record(ledger, pool, _day(12, 2), gone=("b",))
+        self.assertEqual(repaired.shown["2026-12-01"], ["b", "e"])
+        self.assertEqual(self.days(repaired, pool, 5, gone=("b",))[3:], [("2026-12-04", "a"), ("2026-12-05", "e")], "the stand-in has had its turn")
 
     def test_the_record_keeps_half_a_year(self) -> None:
-        shown = home_sections.record({"2026-05-01": ["a"], "2026-11-30": ["b"]}, self.OLD, _day(12, 1))
-        self.assertEqual(list(shown), ["2026-11-30", "2026-12-01", "2026-12-02"])
-
-    def test_the_payload_days_are_the_record_from_yesterday_then_the_plan(self) -> None:
-        pool = self.NEW + self.OLD
-        shown = {"2026-12-02": ["b"], "2026-12-03": ["c"], "2026-12-04": ["a", "n0"], "2026-12-05": ["b", "n1"]}
-        days = home_sections.lesson_days(shown, pool, {ident for ident, _ in pool}, 6)
-        self.assertEqual(days, [
-            ("2026-12-03", "c"), ("2026-12-04", "n0"), ("2026-12-05", "n1"),  # on record: the last pick of each day
-            ("2026-12-06", "c"), ("2026-12-07", "a"), ("2026-12-08", "n0"),   # planned: shown longest ago first
-        ])
-        # A pick that can no longer be drawn gives the day back to the one it replaced.
-        self.assertEqual(home_sections.lesson_days(shown, pool, {"a", "b", "c", "n1"}, 2)[1], ("2026-12-04", "a"))
+        ledger = self.record(home_sections.Ledger({"2026-05-01": ["a"], "2026-11-30": ["b"]}, tuple(self.OLD)), self.OLD, _day(12, 1))
+        self.assertEqual(list(ledger.shown), ["2026-11-30", "2026-12-01", "2026-12-02"])
 
     def test_with_nothing_on_record_the_days_start_before_the_newest_item(self) -> None:
         pool = self.NEW + self.OLD
-        days = home_sections.lesson_days({}, pool, {ident for ident, _ in pool}, 4)
-        self.assertEqual(days, [("2026-12-03", "a"), ("2026-12-04", "n0"), ("2026-12-05", "n1"), ("2026-12-06", "b")])
-        self.assertEqual(home_sections.lesson_days({}, [], set(), 4), [])
+        self.assertEqual(self.days(self.EMPTY, pool, 4), [("2026-12-03", "a"), ("2026-12-04", "n0"), ("2026-12-05", "n1"), ("2026-12-06", "b")])
+        self.assertEqual(self.days(self.EMPTY, [], 4), [])
+
+    def test_a_stored_record_of_any_other_shape_is_refused(self) -> None:
+        good = {"techniques": {"shown": {"2026-12-01": ["a"]}, "known": [["a", "2026-11-24"]]}, "concepts": {"shown": {}, "known": []}}
+        self.assertEqual(home_sections.parse_ledger(good)["techniques"], home_sections.Ledger({"2026-12-01": ["a"]}, (("a", "2026-11-24"),)))
+        self.assertEqual(home_sections.parse_ledger({})["concepts"], self.EMPTY)
+        for bad in (None, [], {"techniques": []}, {"techniques": {"shown": {"2026-12-01": "abc"}, "known": []}},
+                    {"techniques": {"shown": {"Dec 1": ["a"]}, "known": []}}, {"techniques": {"shown": {"2026-12-01": []}, "known": []}},
+                    {"techniques": {"shown": {}, "known": ["a"]}}, {"techniques": {"shown": {}}}):
+            with self.subTest(bad=bad), self.assertRaises(home_sections.LedgerError):
+                home_sections.parse_ledger(bad)
 
     def test_no_reader_meets_an_item_twice_in_two_weeks_while_the_catalogue_moves_under_the_record(self) -> None:
         # Four months, hour by hour. Editions of six cards land on Tuesdays at 10:05 UTC
-        # (two weeks skipped, two weeks with a Friday edition too). On Thursdays at 18:15
-        # three concepts are updated and, every other week, a new one appears. The hourly
-        # run records at :26. Readers in Honolulu, UTC and Seoul look at 07:00, 13:00 and
-        # 22:00 local time, and right after each landing, before the run has recorded it.
+        # (two weeks skipped, two weeks with a Friday edition too, one edition withdrawn a
+        # day later). On Thursdays at 18:15 three concepts are updated and, every other
+        # week, a new one appears. The hourly run records at :26, but four hours in ten it
+        # does not run, and every ninth day it does not run at all. Readers from Honolulu
+        # to Kiritimati look at 07:00, 13:00 and 22:00 local time, and right after each
+        # landing, before any run has seen it.
         start = datetime(2026, 9, 1)
         cards = [(f"e{n}-{place}", (start.date() - timedelta(weeks=5 - n)).isoformat()) for n in range(5) for place in range(6)][::-1]
-        concepts = {f"k{n}": (start.date() - timedelta(days=3 * n + 1)).isoformat() for n in range(20)}
+        concepts = {f"k{n:02d}": (start.date() - timedelta(days=3 * n + 1)).isoformat() for n in range(20)}
         met: dict[tuple[int, str], dict[str, set[str]]] = {}
         updates = 0
 
         def pools() -> dict[str, list[tuple[str, str]]]:
             return {"techniques": cards[:24], "concepts": sorted(concepts.items(), key=lambda item: (item[1], item[0]), reverse=True)}
 
-        # The record exists before the first reader does: the change that ships the lesson ships its first days.
-        ledger = {kind: home_sections.record({}, pool, start.date() - timedelta(days=1)) for kind, pool in pools().items()}
+        def drawable() -> dict[str, set[str]]:
+            return {"techniques": {ident for ident, _ in cards}, "concepts": set(concepts)}
+
+        def run(ledger: dict[str, home_sections.Ledger], today: date) -> dict[str, home_sections.Ledger]:
+            return {kind: home_sections.record(ledger[kind], pool, drawable()[kind], today) for kind, pool in pools().items()}
 
         def look(now: datetime) -> None:
-            for offset in (-10, 0, 9):
+            for offset in (-10, -5, 0, 9, 14):
                 local = now + timedelta(hours=offset)
-                if (local.hour, local.minute) not in ((7, 0), (13, 0), (22, 0)) and now.minute == 0:
+                if now.minute == 0 and local.hour not in (7, 13, 22):
                     continue
                 for kind, pool in pools().items():
-                    days = dict(home_sections.lesson_days(ledger[kind], pool, {ident for ident, _ in pool} | {i for ids in ledger[kind].values() for i in ids}, 28))
+                    days = dict(home_sections.lesson_days(ledger[kind], pool, drawable()[kind], 28))
                     met.setdefault((offset, kind), {}).setdefault(local.date().isoformat(), set()).add(days[local.date().isoformat()])
 
+        # The record exists before the first reader does: the change that ships the lesson ships its first days.
+        ledger = run({kind: home_sections.Ledger({}, ()) for kind in pools()}, start.date() - timedelta(days=1))
+        withdrawn: set[str] = set()
         for hour in range(24 * 120):
             now = start + timedelta(hours=hour)
-            week = (now.date() - start.date()).days // 7
+            day_number = (now.date() - start.date()).days
+            week = day_number // 7
             look(now)
             if now.hour == 10 and week not in (5, 9) and (now.weekday() == 1 or (now.weekday() == 4 and week in (12, 13))):
                 cards[:0] = [(f"t{now:%m%d}-{place}", now.date().isoformat()) for place in range(6)]
+                look(now + timedelta(minutes=10))
+            if now.hour == 9 and now.weekday() == 2 and week == 7:
+                gone = {ident for ident, own in cards if own == (now.date() - timedelta(days=1)).isoformat()}
+                withdrawn |= gone
+                cards[:] = [card for card in cards if card[0] not in gone]
                 look(now + timedelta(minutes=10))
             if now.hour == 18 and now.weekday() == 3:
                 for slug in sorted(concepts)[updates % 17: updates % 17 + 3]:
                     concepts[slug] = now.date().isoformat()
                 if week % 2:
-                    concepts[f"new{week}"] = now.date().isoformat()
+                    concepts[f"new{week:02d}"] = now.date().isoformat()
                 updates += 3
                 look(now + timedelta(minutes=20))
-            ledger = {kind: home_sections.record(ledger[kind], pool, now.date()) for kind, pool in pools().items()}
+            if day_number % 9 != 8 and (hour * 7) % 10 >= 4:
+                ledger = run(ledger, now.date())
 
-        self.assertEqual(len(met), 6)
+        self.assertEqual(len(met), 10)
+        self.assertTrue(withdrawn)
         for (offset, kind), by_day in met.items():
             last: dict[str, str] = {}
             for day in sorted(by_day):
-                for ident in sorted(by_day[day]):
+                picks = by_day[day] - withdrawn
+                self.assertLessEqual(len(picks), 1, f"UTC{offset:+d} {kind}: {day} showed {sorted(by_day[day])}")
+                for ident in picks:
                     if ident in last:
                         gap = (date.fromisoformat(day) - date.fromisoformat(last[ident])).days
                         self.assertGreater(gap, 14, f"UTC{offset:+d} {kind}: {ident} on {last[ident]} and again on {day}")
@@ -718,10 +768,14 @@ class LessonTest(FixtureTestCase):
              "summary": _concept("x", "2026-01-01")["summary"].strip(), "updated": "2026-12-02", "lang": "en"},
         ])
 
+    CFG = {"days": 28, "max_effort": "medium", "techniques": 24, "concepts": 60}
+
     def test_the_recorded_days_are_what_the_payload_shows(self) -> None:
+        known = [[f"card-{n}", "2026-12-01"] for n in range(5)] + [["old-0", "2026-11-24"], ["old-1", "2026-11-24"]]
         _write(self.data / "lesson/shown.json", {
-            "techniques": {"2026-12-06": ["card-3"], "2026-12-07": ["old-0", "card-4"], "2026-12-08": ["gone", "old-1"]},
-            "concepts": {"2026-12-07": ["foundations:older"], "2026-12-08": ["foundations:sandbox"]},
+            "techniques": {"shown": {"2026-12-06": ["card-3"], "2026-12-07": ["card-4"], "2026-12-08": ["gone", "old-1"]}, "known": known},
+            "concepts": {"shown": {"2026-12-07": ["foundations:older"], "2026-12-08": ["foundations:sandbox"]},
+                         "known": [["foundations:context", "2026-12-04"], ["foundations:evals", "2026-12-02"]]},
         })
         lesson = self.build()["lesson"]
         self.assertEqual([(t["day"], t["id"]) for t in lesson["techniques"][:5]], [
@@ -733,17 +787,28 @@ class LessonTest(FixtureTestCase):
         ])
         self.assertEqual(len(lesson["techniques"]), 28)
 
-    def test_the_hourly_record_writes_today_and_tomorrow_once(self) -> None:
-        cfg = {"days": 28, "max_effort": "medium", "techniques": 24, "concepts": 60}
-        ledger = home_sections.record_lesson(self.data, _day(12, 7), cfg)
-        self.assertEqual(ledger["techniques"], {"2026-12-07": ["card-0"], "2026-12-08": ["card-1"]})
-        self.assertEqual(ledger["concepts"], {"2026-12-07": ["foundations:context"], "2026-12-08": ["foundations:evals"]})
+    def test_the_hourly_record_writes_yesterday_today_and_tomorrow_once(self) -> None:
+        ledger = home_sections.record_lesson(self.data, _day(12, 7), self.CFG)
+        self.assertEqual(ledger["techniques"].shown, {"2026-12-06": ["card-0"], "2026-12-07": ["card-1"], "2026-12-08": ["card-2"]})
+        self.assertEqual(ledger["concepts"].shown, {"2026-12-06": ["foundations:context"], "2026-12-07": ["foundations:evals"], "2026-12-08": ["foundations:sandbox"]})
         path = self.data / "lesson/shown.json"
         written = path.read_text(encoding="utf-8")
-        self.assertEqual(json.loads(written), ledger)
-        home_sections.record_lesson(self.data, _day(12, 7), cfg)
+        self.assertEqual(home_sections.parse_ledger(json.loads(written)), ledger)
+        home_sections.record_lesson(self.data, _day(12, 7), self.CFG)
         self.assertEqual(path.read_text(encoding="utf-8"), written)
-        self.assertEqual(self.build()["lesson"]["techniques"][1]["id"], "card-0", "the payload's second day is the record's today")
+        self.assertEqual([t["id"] for t in self.build()["lesson"]["techniques"][:4]], ["card-0", "card-1", "card-2", "card-3"])
+
+    def test_a_record_that_cannot_be_read_is_left_alone(self) -> None:
+        path = self.data / "lesson/shown.json"
+        for damaged in ('{"techniques": {"shown": {"2026-12-0', '{"techniques": {"2026-12-06": ["card-0"]}}'):
+            with self.subTest(damaged=damaged):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(damaged, encoding="utf-8")
+                with self.assertRaises(home_sections.LedgerError):
+                    home_sections.record_lesson(self.data, _day(12, 7), self.CFG)
+                self.assertEqual(path.read_text(encoding="utf-8"), damaged)
+                # The page still gets a lesson: the days are planned as with nothing on record.
+                self.assertEqual(self.build()["lesson"]["techniques"][1]["id"], "card-0")
 
     def test_the_seed_carries_todays_technique_and_concept_whole_before_the_sections(self) -> None:
         payload = self.build(KO)

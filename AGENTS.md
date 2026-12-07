@@ -312,7 +312,8 @@ See `docs/status/home-section-metrics.md`.
     the Playbook technique and the Foundations concept the rail's "Today's
     lesson" shows on each day: the days on record in `data/lesson/shown.json`,
     then the days planned after them. `record` (the hourly run, its only
-    writer) puts today and tomorrow on that record. Called by
+    writer) puts today and tomorrow on that record; a new item shows from the
+    first day a run leaves open, never by changing a recorded day. Called by
     `render_static_pages.py`
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
@@ -914,12 +915,13 @@ See `docs/status/home-section-metrics.md`.
   `pipeline/collect_skills.py run` via
   `skills-refresh.yml` (6h). Phase 1: no page or API reads `latest.json` yet.
   Schema: `docs/generated/db-schema.md`
-- `data/lesson/shown.json` - the record of the home page's lesson: every
-  Playbook card and Foundations concept that was the pick of a UTC day
-  (append-only per day, 180-day retention). `pipeline/home_sections.py record`
-  writes today and tomorrow in the hourly feed run and nothing else writes it;
-  the payload builder reads it. Offline, not in R2. Spec:
-  `docs/product-specs/home-sections.md`, "Today's lesson in the rail"
+- `data/lesson/shown.json` - the record of the home page's lesson: the
+  Playbook card and the Foundations concept of each UTC day, and the items the
+  last run knew (a recorded day never changes, 180-day retention).
+  `pipeline/home_sections.py record` writes through tomorrow in the hourly
+  feed run and nothing else writes it; the payload builder reads it. Offline,
+  not in R2. Spec: `docs/product-specs/home-sections.md`, "Today's lesson in
+  the rail"
 - `data/watch/index.json` + `web/watch-data.json` - watchlist entities
   (`config/watch.yaml`) with their recent matching stories; written by
   `pipeline/watch.py build` in the feed run. The first feeds watchlist email
