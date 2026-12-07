@@ -49,6 +49,11 @@
   "brief_source": "dbfc68d903cee839",
   "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
+ "9549cdcf2202c719": {
+  "brief": "Databricks 宣布推出 Vector Optimization 測試版，利用向量索引加速近似最近鄰（ANN）搜尋，適用於以 NEAREST BY SQL join 在 lakehouse 資料上執行向量搜尋的客戶。傳統向量資料庫與服務架構主要針對即時應用設計，用於批次分析與機器學習時，需要協調大量請求並管理服務容量，導致成本高、效能低。為此，Databricks 推出 NEAREST BY，讓企業直接在 Databricks Runtime 上對開放資料表格式的 lakehouse 資料執行向量搜尋。在候選資料表的 embedding 欄位啟用向量最佳化後，APPROX NEAREST BY 查詢會自動利用索引縮小搜尋範圍；對於十億筆向量規模的大型批次搜尋，效能可提升逾 20 倍。啟用方式只需一條 SQL 陳述式並指定評分函式，索引由 Databricks 以非同步方式建立，並透過 Predictive Optimization 隨資料表變動自動維護。",
+  "brief_source": "bd819e5dde1df163",
+  "written_at": "2026-12-07T19:16:56.944185+00:00"
+ },
  "97276f5c115fb4da": {
   "brief": "Claude Code v2.1.335 新增 `claude mcp add --web`，讓付費方案使用者能從終端機將遠端 MCP 伺服器加入為 claude.ai connector。更新也為 /model、/effort、/mcp 等指令的參數加入 Tab 補全，並支援在全螢幕模式下點擊檔案路徑，於對話旁檢視檔案。此外，新增 Linux 桌面版的 /desktop 與 claude --desktop、用於稽核舊模型 agent harness 程式碼的 /claude-api harness-audit，以及 Interrupt hook 事件、/access 等功能。修正項目包含行動版 App 的模型按鈕、自架 runner 的工作階段狀態回報、/schedule 未列出自架環境，以及圖表誤讀部分儲存格等問題。",
   "brief_source": "ad6bab5d4acf020f",
@@ -93,6 +98,11 @@
   "brief": "Jared Kaplan 公布了 Anthropic 從 Claude 1 到三款未發布內部模型的預訓練損失曲線。MAI 先前經許可使用了 OpenAI 的測試集，而 Anthropic 採用自家程式碼庫，因此兩條曲線無法放在同一尺度上，但文中認為兩者「足夠接近」。Anthropic 同時對過度著重預訓練損失持保留態度：Sonnet 3.5、3.6 與 3.7 的預訓練損失幾乎相同，但在 Anthropic 版本的 Epoch Capabilities Index 上分數從 130 升至 133 再到 140，原因是基礎模型不變而後訓練持續改進。Anthropic 也指出，以 FLOP 計算量來規範模型訓練並不有效，2026 年的多數 Claude 模型都低於先前提議的 SB 53 門檻。內文另整理了 Alibaba 以 Apache 2.0 釋出 Qwen4-35B-A3B 的消息，這是一款原生多模態 MoE 模型，總參數 35B、啟用參數 3B，原生支援 1M token 上下文。",
   "brief_source": "2c33cf23886bedc2",
   "written_at": "2026-12-05T03:06:36.881505+00:00"
+ },
+ "9ad8698a7b8bed8b": {
+  "brief": "作者以兩張 Radeon AI PRO R9700 搭配 radiance 2.5.0 與 IQ8R 檔案，執行 12 月 4 日發表的 Qwen4-35B-A3B，並餵入 950K token 的提示詞。模型約兩分鐘讀完，預填速度約 7,900 tok/s；在 233K token 以內約為 11K 至 13K tok/s。該模型為 MoE 架構，共 350 億參數、每個 token 約使用 30 億，並以線性注意力與稀疏注意力搭配，讓 1M 上下文能放進兩張 32 GB 顯示卡。在 40 組存取碼的召回測試中，24K 至 900K token 共 120 題答對 118 題，作者認為樣本太小，無法斷言召回率會隨長度下降。關閉草稿模型時，950K 提示詞的輸出速度約為 50 tok/s，開啟時約為 150 tok/s；作者也提到 radiance 2.5.0 預設的草稿設定有改變貪婪輸出的已知問題。",
+  "brief_source": "fe801e4ebe7588b6",
+  "written_at": "2026-12-07T19:16:56.944185+00:00"
  },
  "9b5894541745de66": {
   "brief": "文章指出，AI 已成為企業必須管理的資源，coding agent 在數月內擴散至各工程團隊，使許多企業的 AI 成本曲線陡然上升。CFO、工程主管與 CISO 分別關心支出成效、開發者生產力與資安風險。Databricks 擁有逾 12,000 名員工，發現部分用量最高的使用者同時也是最具生產力的工程師，因此單純限制用量並不可行，而是採取以資料為本的 AI 治理方式，依據使用量、成本、效能與代理行為資料來決定預算、模型選擇、代理設定與安全政策。這些經驗促成 Databricks Unity Gateway，它是集中管理存取、成本、可觀測性、智慧路由與政策執行的企業 AI 閘道與控制平面，涵蓋模型、代理、MCP 伺服器與技能，包含託管於 Databricks 以外的服務。該產品提供現成儀表板，並將請求、回應與工具呼叫記錄於統一的追蹤資料表，可搭配 ABAC 政策保護敏感資訊，並用 Genie 找出未快取的上下文、失敗的工具呼叫等低效問題。",
