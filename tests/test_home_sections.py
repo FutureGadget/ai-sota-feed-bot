@@ -186,7 +186,11 @@ def make_tree(root: Path) -> tuple[Path, Path]:
     artifact("storyline", "alpha", storylines["alpha"], label="알파", editorial={})
     artifact("foundations", "context", concepts["context"], title="왜 컨텍스트?", question=concepts["context"]["question"],
              summary="**한** 줄 답.")
-    artifact("topic", "agent-cost", _topic("agent-cost", ["2026-11-01", "2026-12-04"]), title="에이전트 비용")
+    # Korean for the two newest topics: one whose newest entry is translated, one whose entry is still English.
+    artifact("topic", "agent-cost", _topic("agent-cost", ["2026-11-01", "2026-12-04"]), title="에이전트 비용",
+             entries=[{"title": "이전 항목"}, {"title": "비용 새 항목"}])
+    latency = _topic("agent-latency", ["2026-12-03"])
+    artifact("topic", "agent-latency", latency, title="에이전트 지연", entries=latency["entries"])
 
     for page in ("weekly/2026-W49", "storyline/beta", "topic/agent-cost", "community/daily/2026-12-05", "playbook"):
         (web / KO / f"{page}.html").parent.mkdir(parents=True, exist_ok=True)
@@ -370,9 +374,22 @@ class LanguageTest(FixtureTestCase):
         self.assertEqual((partial["label"], partial["lang"]), ("Alpha", "en"))
         self.assertNotIn("localized_href", partial)
 
-        # A topic translation has no entries, so its "added" line cannot be shown in Korean.
-        topic = self.section(payload, "map")["items"][0]
-        self.assertEqual((topic["title"], topic["lang"], topic["localized_href"]), ("Topic agent-cost", "en", "/ko/topic/agent-cost"))
+        # A topic follows the translation of its title and of its newest entry, found at the entry's place.
+        cost, latency, memory = self.section(payload, "map")["items"]
+        self.assertEqual((cost["title"], cost["added"], cost["localized_href"]), ("에이전트 비용", "비용 새 항목", "/ko/topic/agent-cost"))
+        self.assertNotIn("lang", cost)
+        # Its newest entry is still the English sentence, so the whole item is English.
+        self.assertEqual((latency["title"], latency["added"], latency["lang"]), ("Topic agent-latency", "agent-latency entry 2026-12-03", "en"))
+        self.assertEqual((memory["title"], memory["lang"]), ("Topic agent-memory", "en"))  # no Korean at all
+
+        # A translated entry under a title still in English is not a translated item either.
+        source = _topic("agent-cost", ["2026-11-01", "2026-12-04"])
+        _write(self.data / f"i18n/{KO}/topic/agent-cost.json", {
+            "locale": KO, "source_hash": render.i18n_source_hash(source), "title": source["title"],
+            "entries": [{"title": "이전 항목"}, {"title": "비용 새 항목"}],
+        })
+        cost = self.section(self.build(KO), "map")["items"][0]
+        self.assertEqual((cost["title"], cost["added"], cost["lang"]), ("Topic agent-cost", "agent-cost entry 2026-12-04", "en"))
         self.assertEqual(self.section(payload, "foundations")["items"][1]["lang"], "en")
 
     def test_an_english_copy_in_a_current_artifact_is_not_a_translation(self) -> None:
@@ -733,8 +750,8 @@ class LessonTest(FixtureTestCase):
         self.assertNotIn("lang", context)
         self.assertEqual(concepts["foundations:evals"]["lang"], "en")
 
-    def test_a_question_that_is_not_the_title_has_no_translation(self) -> None:
-        # A translation carries the title; a question worded differently was never translated.
+    def test_a_question_that_is_not_the_title_follows_its_own_translation(self) -> None:
+        # An artifact from before `question` was translated holds it in English.
         path = self.data / "foundations/index.json"
         index = json.loads(path.read_text(encoding="utf-8"))
         index["concepts"]["context"]["question"] = "Why does context need a lifecycle?"
@@ -746,6 +763,14 @@ class LessonTest(FixtureTestCase):
         concept = next(c for c in self.build(KO)["lesson"]["concepts"] if c["id"] == "foundations:context")
         self.assertEqual((concept["question"], concept["lang"]), ("Why does context need a lifecycle?", "en"))
         self.assertEqual(self.section(self.build(KO), "foundations")["items"][0]["lang"], "en")
+
+        _write(self.data / f"i18n/{KO}/foundations/context.json", {
+            "locale": KO, "source_hash": render.i18n_source_hash(index["concepts"]["context"]),
+            "title": "왜 컨텍스트?", "question": "컨텍스트에 왜 수명 주기가 필요한가?", "summary": "한 줄 답.",
+        })
+        concept = next(c for c in self.build(KO)["lesson"]["concepts"] if c["id"] == "foundations:context")
+        self.assertEqual(concept["question"], "컨텍스트에 왜 수명 주기가 필요한가?")
+        self.assertNotIn("lang", concept)
 
     def test_an_empty_list_is_left_out_and_so_is_an_empty_lesson(self) -> None:
         empty = self.root / "empty"

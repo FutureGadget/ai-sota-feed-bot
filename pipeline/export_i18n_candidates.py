@@ -9,6 +9,7 @@ stale for a locale.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 from datetime import datetime, timezone
@@ -16,7 +17,10 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import home_sections  # noqa: E402
 import i18n_fields  # noqa: E402
+import locales  # noqa: E402
+import render_home  # noqa: E402
 import render_static_pages as render  # noqa: E402
 import translator  # noqa: E402
 
@@ -103,6 +107,10 @@ def _candidate(
         status = "missing"
     elif not render.i18n_hash_matches(existing_hash, source):
         status = "stale"
+    elif str(artifact.get("model") or "") in translator.retired_translators():
+        # Current for its English, but written by a translator whose work is
+        # redone: `scripts/translate.py` reuses none of it.
+        status = "stale"
     elif not i18n_fields.is_complete(
         artifact, source, i18n_fields.SURFACE_CONTRACTS[surface]["translated_fields"],
         translator.field_version("static"),
@@ -172,11 +180,22 @@ def iter_sources() -> list[tuple[str, str, str, dict[str, Any]]]:
     return rows
 
 
+@functools.lru_cache(maxsize=1)
+def home_playbook_editions() -> frozenset[str]:
+    """The Playbook editions the home page's lesson picks from (``pipeline/home_sections.py``)."""
+    cfg = home_sections.load_lesson_config()
+    ctx = home_sections.Context(locales.DEFAULT, render.ROOT / "data", render_home.WEB_DIR)
+    return frozenset(item.day for item in home_sections.lesson_items(ctx, cfg)["techniques"][: cfg["techniques"]])
+
+
 def _is_within_days(surface: str, ident: str, source: dict[str, Any], days: int) -> bool:
     import re
     # Wiki topics, foundations concepts and storylines are durable, low-volume
     # pages: a new language catches up on all of them, whatever their age.
     if surface in DURABLE_SURFACES:
+        return True
+    # The home page shows cards of these editions for weeks, whatever their age.
+    if surface == "playbook" and ident in home_playbook_editions():
         return True
 
     date_str = None

@@ -469,7 +469,8 @@ accumulated ranked pool (calendar ranges):
   batch of actionable cards for agent builders. Every card has
   `{id, kind, title, problem, apply, result}`. `source-backed` cards additionally
   require `{source_url, source_sid, evidence}` and may be embedded in recaps;
-  `evergreen` cards require `topic_url` and remain Playbook-only. `index.json` +
+  `evergreen` cards require `topic_url` and remain Playbook-only. A `topic_url`
+  must name a topic in `data/wiki/index.json`. `index.json` +
   `latest.json` rebuilt by `.agents/skills/playbook/scripts/build_playbook_index.py`;
   `input/` holds the article bundles the agent reads (excluded from deploys;
   they carry `must_consider`, `importance` and `deck_filters` as the recap

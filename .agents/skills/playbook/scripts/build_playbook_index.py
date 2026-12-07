@@ -26,6 +26,7 @@ from playbook_common import (
     build_source_index,
     load_json,
     validate_edition,
+    wiki_topics,
     write_json,
 )
 
@@ -42,9 +43,10 @@ def main() -> None:
     entries = []
     editions = []
     errors_total = 0
+    topics = wiki_topics()
     for path in edition_files:
         data = load_json(path, None)
-        errs = validate_edition(data)
+        errs = validate_edition(data, topics)
         if errs:
             errors_total += len(errs)
             print(f"[invalid] {path.name}:", file=sys.stderr)
@@ -70,10 +72,11 @@ def main() -> None:
         for error in source_errors:
             print(f"[invalid] source-index: {error}", file=sys.stderr)
 
+    # An index without the invalid editions would unpublish them, so nothing is written.
+    if errors_total:
+        print(f"validation failed: {errors_total} error(s)", file=sys.stderr)
+        sys.exit(1)
     if args.check:
-        if errors_total:
-            print(f"validation failed: {errors_total} error(s)", file=sys.stderr)
-            sys.exit(1)
         print(f"ok: {len(entries)} edition(s) valid")
         return
 
@@ -84,14 +87,7 @@ def main() -> None:
         if latest is not None:
             write_json(PLAYBOOK_DIR / "latest.json", latest)
 
-    print(
-        f"index rebuilt: {len(entries)} edition(s), "
-        f"playbook_indexed={len(source_index)}"
-        + (f", {errors_total} skipped (invalid)" if errors_total else "")
-    )
-
-    if errors_total:
-        sys.exit(1)
+    print(f"index rebuilt: {len(entries)} edition(s), playbook_indexed={len(source_index)}")
 
 
 if __name__ == "__main__":

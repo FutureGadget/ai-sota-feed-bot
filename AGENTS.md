@@ -354,7 +354,8 @@ See `docs/status/home-section-metrics.md`.
     carries at most `MAX_PART_CHARS` (8,000) source characters, so its output
     limit is twice its expected reply at one token per character, and a single
     longer field fails its job before any call (a reply cut off at `max_tokens`
-    is never retried), cached system prompt (`config/translation/<locale>.md`
+    is never retried; a reply with a raw line break in a string or a bare
+    double quote in a value is still read), cached system prompt (`config/translation/<locale>.md`
     style guide plus the `config/glossary.yaml` do-not-translate list), policy in
     `config/translation.json`, USD `Ledger` in `data/i18n/translation_spend.json`
     (a spend record; no cap, the Anthropic API key's limits bound spend). `build_localized_feed.py`
@@ -367,7 +368,9 @@ See `docs/status/home-section-metrics.md`.
     each artifact's `translated_from` records a hash of the English behind each
     translated field, matching hashes are reused, and a page with no new English
     is refreshed with no call; `surfaces.static.field_version` in
-    `config/translation.json` forces whole re-translation) share it; see
+    `config/translation.json` forces whole re-translation, and
+    `retired_translators` there redoes every artifact a named translator
+    wrote) share it; see
     `docs/how-to/translation-budget-and-quota.md`
   - `hn_signal.py` - re-reads points and comment counts for the last three days
     of HN stories from the HN API (the collector's `hnrss.org/newest` items all
@@ -719,7 +722,8 @@ See `docs/status/home-section-metrics.md`.
   + validates them — serves
   `/map` and `/topic/<slug>`), `playbook/` (writes dated **Playbook editions** —
   actionable problem→apply→result cards for agent builders — to
-  `data/playbook/<date>.json`, validated by `build_playbook_index.py`; serves
+  `data/playbook/<date>.json`, validated by `build_playbook_index.py`, which
+  also requires every `topic_url` to name an existing wiki topic; serves
   `/playbook`), `foundations-curator/` (writes durable evidence-tiered concept
   explanations to `data/foundations/concepts/*.md`, validated by
   `build_foundations.py`; serves `/foundations`), `add-source/` (add a feed source
@@ -888,7 +892,8 @@ See `docs/status/home-section-metrics.md`.
   `LOCALIZED_FEED_ENABLED=0` turns both overlays off. The static-page i18n
   renderer intentionally ignores `feed/**` and `updates/**`.
   `pipeline/export_i18n_candidates.py --locale ko --include-source` emits the
-  missing/stale worklist for external translation systems. Add or refresh
+  missing/stale worklist for external translation systems. A Playbook edition
+  the home page's lesson picks from is a candidate at any age. Add or refresh
   translations only when the user explicitly asks for translated pages; do not
   create or refresh localized pages opportunistically during unrelated work.
   Exception: the daily and weekly recap routines write their own Korean recap

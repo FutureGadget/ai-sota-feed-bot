@@ -66,6 +66,9 @@ def source_card(
     }
 
 
+TOPICS = frozenset({"agent-memory", "context-compaction"})
+
+
 def edition(cards: list[dict]) -> dict:
     return {
         "date": "2026-06-22",
@@ -81,12 +84,12 @@ class PlaybookContractTest(unittest.TestCase):
         self.assertEqual(article["source_sid"], pb.source_sid(url))
 
     def test_source_backed_card_validates_with_matching_sid(self) -> None:
-        self.assertEqual(pb.validate_edition(edition([source_card()])), [])
+        self.assertEqual(pb.validate_edition(edition([source_card()]), TOPICS), [])
 
     def test_source_backed_card_rejects_mismatched_sid(self) -> None:
         card = source_card()
         card["source_sid"] = "0" * 16
-        errors = pb.validate_edition(edition([card]))
+        errors = pb.validate_edition(edition([card]), TOPICS)
         self.assertTrue(any("source_sid" in error for error in errors))
 
     def test_evergreen_card_needs_topic_url_but_not_source_provenance(self) -> None:
@@ -99,11 +102,33 @@ class PlaybookContractTest(unittest.TestCase):
             "result": "Context stays bounded across long tasks.",
             "topic_url": "/topic/context-compaction",
         }
-        self.assertEqual(pb.validate_edition(edition([card])), [])
+        self.assertEqual(pb.validate_edition(edition([card]), TOPICS), [])
+
+    def test_topic_url_must_name_an_existing_wiki_topic(self) -> None:
+        source = source_card()
+        source["topic_url"] = "/topic/memory"
+        evergreen = {
+            "id": "pb-evergreen",
+            "kind": "evergreen",
+            "title": "Compact long-running agent context",
+            "problem": "Unbounded history degrades reasoning.",
+            "apply": "Compact the working set on a token budget.",
+            "result": "Context stays bounded across long tasks.",
+            "topic_url": "/topic/compaction",
+        }
+        errors = pb.validate_edition(edition([source, evergreen]), TOPICS)
+        self.assertEqual(len([error for error in errors if "wiki topic" in error]), 2, errors)
+
+    def test_every_published_card_links_to_a_topic_that_has_a_page(self) -> None:
+        topics = pb.wiki_topics()
+        self.assertTrue(topics)
+        for path in sorted(pb.PLAYBOOK_DIR.glob("2*.json")):
+            with self.subTest(edition=path.name):
+                self.assertEqual(pb.validate_edition(pb.load_json(path, None), topics), [])
 
     def test_numeric_inference_is_rejected(self) -> None:
         card = source_card(evidence_kind="editorial-inference")
-        errors = pb.validate_edition(edition([card]))
+        errors = pb.validate_edition(edition([card]), TOPICS)
         self.assertTrue(any("numeric" in error for error in errors))
 
     def test_qualitative_inference_is_allowed(self) -> None:
@@ -111,14 +136,14 @@ class PlaybookContractTest(unittest.TestCase):
             result="Restore latency should fall when less state is eagerly loaded.",
             evidence_kind="editorial-inference",
         )
-        self.assertEqual(pb.validate_edition(edition([card])), [])
+        self.assertEqual(pb.validate_edition(edition([card]), TOPICS), [])
 
     def test_source_claim_must_be_worded_as_a_claim(self) -> None:
         card = source_card(
             result="Restore latency fell by 70%.",
             evidence_kind="source-claimed",
         )
-        errors = pb.validate_edition(edition([card]))
+        errors = pb.validate_edition(edition([card]), TOPICS)
         self.assertTrue(any("worded as a claim" in error for error in errors))
 
     def test_explicit_source_claim_is_allowed(self) -> None:
@@ -126,7 +151,7 @@ class PlaybookContractTest(unittest.TestCase):
             result="The source reports a 70% latency reduction in its benchmark.",
             evidence_kind="source-claimed",
         )
-        self.assertEqual(pb.validate_edition(edition([card])), [])
+        self.assertEqual(pb.validate_edition(edition([card]), TOPICS), [])
 
     def test_source_index_excludes_evergreen_cards(self) -> None:
         evergreen = {

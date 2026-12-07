@@ -149,11 +149,11 @@ and the index. On a translated home page a card is in that language when its
 edition's translation is current for every card, a concept when its own
 translation is current; otherwise it is English and marked as English.
 
-A concept's translation carries its `title`, not its `question`
-(`pipeline/i18n_fields.py`). The translated question is therefore the
-translated title, and only for a concept whose question is its title. A
-concept that words the two differently stays English on a translated page,
-here and in the Foundations section.
+A concept's translation carries its `question` (`pipeline/i18n_fields.py`,
+since 2026-12-08). On nearly every concept the question is the title, and a
+translation written before that date holds the question in English, so there
+the translated title is shown. A concept that words the two differently
+follows its translated question, here and in the Foundations section.
 
 Screenshots: `docs/assets/home-lesson-2026-12-07/` (`en-desktop-light.jpg`,
 `ko-desktop-dark.jpg`, `en-phone-dark.jpg`, `ko-phone-light.jpg`;
@@ -194,9 +194,16 @@ scripted reader.
 An item shows in the page's language when a current translation exists for
 every text field it shows. Otherwise the whole item is English and is marked
 as English, as feed cards are. Headers, labels and rhythm lines are always
-translated. Model and skill names are never translated. No translation is
-created or refreshed for this feature: the modules read the artifacts under
-`data/i18n/<locale>/` that the existing translation runs produce.
+translated. Model and skill names are never translated. The modules read the
+artifacts under `data/i18n/<locale>/` that the daily translation run produces.
+
+An Agent Know-How item shows its topic's translated title and the translated
+title of its newest entry, which a topic translation holds at the same place in
+`entries` as the English topic. A Playbook edition that the rail lesson picks
+from (the `lesson.techniques` newest cards) is a translation candidate at any
+age, in every language (`export_i18n_candidates.home_playbook_editions`):
+the `/playbook` window of nine days would otherwise leave most of a month of
+lesson days in English.
 
 ## Data
 

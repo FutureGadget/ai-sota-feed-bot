@@ -172,9 +172,12 @@ def plan_page(old_artifact: dict[str, Any] | None, entries: list[Entry], version
 
     A stored translation is reused when the old artifact's record has the same
     ``version`` and lists a field with the same English hash, and the page
-    would show it (``i18n_fields.reusable``). Without a record, or under
-    another version, every field is queued.
+    would show it (``i18n_fields.reusable``). Without a record, under another
+    version, or when a retired translator wrote the artifact
+    (``translator.retired_translators``), every field is queued.
     """
+    if str((old_artifact or {}).get("model") or "") in translator.retired_translators():
+        old_artifact = None
     stored = i18n_fields.stored_translations(old_artifact or {}, version)
     reused: dict[int, str] = {}
     queued: list[int] = []

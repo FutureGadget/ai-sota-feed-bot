@@ -60,6 +60,11 @@ class PlanPageTests(unittest.TestCase):
             static_translate.i18n_fields.FIELD_RECORD_KEY: static_translate.i18n_fields.field_record(self.entries, 1),
         }
 
+    def test_a_retired_translators_artifact_queues_every_field(self):
+        retired = {**self.old, "model": "google-translate-v2"}
+        plan = static_translate.plan_page(retired, self.entries, 1)
+        self.assertEqual((plan.reused, plan.queued), ({}, list(range(len(self.entries)))))
+
     def test_no_old_artifact_queues_every_field(self):
         plan = static_translate.plan_page(None, self.entries, 1)
         self.assertEqual((plan.reused, plan.queued), ({}, list(range(6))))

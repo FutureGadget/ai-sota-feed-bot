@@ -313,6 +313,67 @@ class LedgerTest(unittest.TestCase):
 
 
 
+class ParseTest(unittest.TestCase):
+    """A reply with one of two slips in its JSON is read; anything less certain is refused."""
+
+    def test_a_line_break_written_inside_a_string_is_read(self):
+        text = '{"107": "<p>첫 문단.</p>\n<p>둘째 문단.</p>"}'
+        self.assertEqual(tr._parse(text, {"107"}), {"107": "<p>첫 문단.</p>\n<p>둘째 문단.</p>"})
+
+    def test_bare_double_quotes_inside_values_are_read(self):
+        text = '{"0": "<a href="/topic/mcp">MCP</a>는 "도구"를 잇는다.", "1": "이미 \\"이스케이프\\"된 값",\n "2": "끝"}'
+        self.assertEqual(tr._parse(text, {"0", "1", "2"}), {
+            "0": '<a href="/topic/mcp">MCP</a>는 "도구"를 잇는다.', "1": '이미 "이스케이프"된 값', "2": "끝",
+        })
+        fenced = '```json\n{"title": "그는 "아니"라고 했다"}\n```'
+        self.assertEqual(tr._parse(fenced, {"title"}), {"title": '그는 "아니"라고 했다'})
+
+    def test_a_reply_whose_values_cannot_be_told_apart_is_refused(self):
+        for text in (
+            '{"0": "값 "하나"", "1": "둘", "0": "셋"}',  # a key twice
+            '{"0": "값 "하나""}',  # a key missing
+            '{"0": "값 "하나"", "1": "잘린',  # cut off
+            '설명: {"0": "값 "하나"", "1": "둘"}',  # not an object alone
+            '{"0": "값 "하나"", "1": 2}',  # a value that is no string
+            '{"0": "값 "하나"", "1": "둘" "2": "셋"}',  # a key nobody asked for
+            '{"note": "1은 영어로 둠", "0": "값 "하나"", "1": "둘"}',  # one before the first key
+            '{ 번역할 수 없음. "0": "값 "하나"", "1": "둘"}',  # prose before the first key
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(tr._parse(text, {"0", "1"}))
+
+    def test_a_refused_reply_is_reported_with_the_text_around_the_place_it_broke(self):
+        client = FakeClient(reply('{"0": "하나", "1": "둘" "2": "셋"}'), reply('{"0": "하나"}'))
+        self.assertIsNone(tr._parse('{"0": "하나", "1": "둘" "2": "셋"}', {"0", "1"}))
+        with self.assertRaises(tr.TranslationError) as raised:
+            tr.request_json(model="claude-haiku-5-5", system_text="s", user="u", keys={"0", "1"}, field_chars=10,
+                            key="topic/x", surface="static", client=client)
+        self.assertIn("topic/x: reply was not a JSON object with keys ['0', '1']: its keys were ['0']", str(raised.exception))
+        self.assertIn("near", tr._unparsed('{"0": "하나", "1": "둘" "2": "셋"}', {"0", "1"}))
+        self.assertIn('"둘" "2"', tr._unparsed('{"0": "하나", "1": "둘" "2": "셋"}', {"0", "1"}))
+
+
+    def test_a_reply_cut_off_at_the_output_limit_is_not_repaired(self):
+        # Cut right after `"}`, so the repair would take the half value as whole.
+        text = '{"0": "<a href="/topic/mcp">MCP</a>", "1": "<p>Pass <code>{"strict"}'
+        self.assertEqual(tr._parse(text, {"0", "1"})["1"], '<p>Pass <code>{"strict')
+        cut = reply(text)
+        cut.stop_reason = "max_tokens"
+        client = FakeClient(cut)
+        with self.assertRaisesRegex(tr.TranslationError, "output limit"):
+            tr.request_json(model="claude-haiku-5-5", system_text="s", user="u", keys={"0", "1"}, field_chars=10,
+                            key="topic/x", surface="static", client=client)
+        self.assertEqual(len(client.calls), 1)
+
+
+class RetiredTranslatorsTest(unittest.TestCase):
+    def test_the_policy_names_translators_and_none_of_them_is_in_use(self):
+        retired = tr.retired_translators()
+        self.assertIn("google-translate-v2", retired)
+        for surface in ("static", "feed", "summary"):
+            self.assertNotIn(tr.model_for(surface), retired)
+
+
 class RequestJsonTest(unittest.TestCase):
     def _call(self, client, **extra):
         return tr.request_json(

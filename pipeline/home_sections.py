@@ -455,8 +455,16 @@ def map_topics(ctx: Context, cfg: dict) -> Section | None:
             found.append((slug, source, max(entries, key=lambda e: e["date"])))
     items = []
     for slug, source, latest in newest_first(found, lambda f: f[2]["date"], lambda f: f[0])[: cfg["items"]]:
-        # A topic translation carries no entries, so the "added" line has none and the item stays English.
-        shown, lang = ctx.pick({"title": text(source.get("title")), "added": text(latest.get("title"))}, None)
+        english = {"title": text(source.get("title")), "added": text(latest.get("title"))}
+        artifact = ctx.translation("topic", slug, source)
+        translated = None
+        if artifact:
+            # A translation holds each entry at the place the English topic holds it.
+            place = rows(source.get("entries")).index(latest)
+            entry = (rows(artifact.get("entries")) + [None] * (place + 1))[place]
+            added = text(entry.get("title")) if isinstance(entry, dict) else ""
+            translated = translation_of(english, {"title": text(artifact.get("title")), "added": added}, ("title", "added"))
+        shown, lang = ctx.pick(english, translated)
         items.append({
             "id": f"map:{slug}", **ctx.links(f"/topic/{slug}"), "title": shown["title"], "area": text(source.get("area")),
             "added": shown["added"], "date": latest["date"],
@@ -479,9 +487,9 @@ def _concept(ctx: Context, slug: str, source: dict) -> tuple[dict, dict]:
     artifact = ctx.translation("foundations", slug, source)
     translated = None
     if artifact:
-        # The translation contract holds `title`, not `question`. On nearly
-        # every concept the two are one sentence, and the translated title
-        # is the translated question.
+        # On nearly every concept the question is the title, and an artifact
+        # from before `question` was translated holds the question in English.
+        # There the translated title is the translated question.
         field = "title" if english["question"] == text(source.get("title")) else "question"
         translated = translation_of(
             english, {"question": text(artifact.get(field)), "summary": plain(artifact.get("summary"))}, ("question", "summary")
