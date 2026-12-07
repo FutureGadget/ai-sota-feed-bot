@@ -56,6 +56,11 @@ class MarkupGuardTests(unittest.TestCase):
         ):
             self.assertFalse(i18n_fields.same_markup(self.ENGLISH, bad), bad)
 
+    def test_the_log_names_the_tags_a_refused_translation_lost_and_added(self):
+        split = self.ENGLISH.replace("<code>cache</code>", "<strong>cache</strong> <strong>x</strong>")
+        self.assertEqual(i18n_fields.markup_change(self.ENGLISH, split), "lost </code> <code>; added </strong> </strong> <strong> <strong>")
+        self.assertEqual(i18n_fields.markup_change(self.ENGLISH, self.ENGLISH + " a < b"), "a < outside a tag")
+
 
 class OverlayTests(unittest.TestCase):
     SOURCE = {
