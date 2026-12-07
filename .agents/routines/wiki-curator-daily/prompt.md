@@ -22,8 +22,8 @@ the synthesis changed, then lint the full existing graph. One override: skip
 the skill's own commit/push step — this routine's own commit and publish steps
 below replace it.
 
-You may edit `data/wiki/`. Read `data/raw/`, `data/stories/`, and
-`data/storylines/` only as evidence.
+Edit only `data/wiki/`; the renderer rewrites the pages. Read `data/raw/`,
+`data/stories/`, and `data/storylines/` only as evidence.
 
 ## Final verification
 
@@ -33,13 +33,13 @@ python pipeline/build_wiki.py
 ```
 
 Fix all schema or reference errors and repeat until the command reports
-`WIKI_BUILD_OK`. Then run `python pipeline/render_static_pages.py`
-successfully.
+`WIKI_BUILD_OK`.
 
 If there is nothing genuinely new and no lint issue, exit successfully
 without changing files or creating an empty commit.
 
-Otherwise, stage only:
+Otherwise, run `python pipeline/render_static_pages.py` successfully, then
+stage only:
 
 ```text
 data/wiki/

@@ -32,14 +32,14 @@ class RoutineStagingTest(unittest.TestCase):
         # storyline in data/storylines/index.json. A routine that commits only
         # the data left main's CI red from each run that added a storyline
         # until the next feed run rendered it (2026-12-03, 12-04, 12-05).
-        checked = 0
+        owners = dict.fromkeys(PAGES_OF, 0)
         for prompt in sorted(ROUTINES.glob("*/prompt.md")):
             staged = staged_paths(prompt)
             for source, pages in PAGES_OF.items():
                 if source in staged:
-                    checked += 1
+                    owners[source] += 1
                     self.assertIn(pages, staged, f"{prompt.relative_to(ROOT)} stages {source} without {pages}")
-        self.assertGreaterEqual(checked, len(PAGES_OF))
+        self.assertEqual([source for source, count in owners.items() if not count], [], "every section has a routine that stages its source")
 
     def test_a_routine_that_stages_english_pages_also_stages_every_localized_one(self) -> None:
         # The renderer rewrites a section's localized pages whenever its
@@ -50,7 +50,7 @@ class RoutineStagingTest(unittest.TestCase):
         # test_committed_pages_carry_the_mark_exactly_when_current fails
         # (recap videos since 2026-11-23, storylines on 2026-12-07).
         locales = [loc["code"] for loc in json.loads((ROOT / "config" / "locales.json").read_text(encoding="utf-8"))["locales"][1:]]
-        checked = 0
+        localized = {pages: 0 for pages in PAGES_OF.values()}
         for prompt in sorted(ROUTINES.glob("*/prompt.md")):
             staged = staged_paths(prompt)
             for pages in PAGES_OF.values():
@@ -59,9 +59,9 @@ class RoutineStagingTest(unittest.TestCase):
                 section = pages.removeprefix("web/")
                 for code in locales:
                     if (ROOT / "web" / code / section).is_dir():
-                        checked += 1
+                        localized[pages] += 1
                         self.assertIn(f"web/{code}/{section}", staged, f"{prompt.relative_to(ROOT)} stages {pages} without web/{code}/{section}")
-        self.assertGreaterEqual(checked, 3 * len(PAGES_OF))
+        self.assertEqual([pages for pages, count in localized.items() if not count], [], "every section has localized pages a routine stages")
 
     def test_skills_leave_staging_to_their_routine(self) -> None:
         # Commit policy lives in the routine prompt (AGENTS.md). A skill that
