@@ -9,6 +9,11 @@
   "brief_source": "3042aab39ece5b29",
   "written_at": "2026-12-02T15:14:00.029640+00:00"
  },
+ "61c15cebbd7f630f": {
+  "brief": "作者延續前一篇文章，用開源 AI 代理團隊 mergecrew 處理由 Claude 完整撰寫的露營車規劃網站 claudedvan.com，這次將另外 200 美元的到期 API 額度分成四輪、每輪 50 美元，且只在輪次之間調整設定。第一輪 50 美元中，整批作業的輸入 token 有 86% 來自快取，讀取約 7,200 萬個 token，未快取的只有約 13,000 個；每個 pull request 的產出量與第一輪相近，約 15,000 個輸出 token。以規模比較，同等工作的成本約為第一輪的三分之一，節省全來自快取。作者也提到，實際工作負載先暴露了 mergecrew 代理迴圈的錯誤，修正後整條流程可自動從執行、審查、合併、CI 一路跑到部署至開發站。過程中 7 個 pull request 有 5 個未通過 CI，原因是 Coder 從未執行測試，而這次專案已有約 900 個測試與大小預算限制。",
+  "brief_source": "491771cf0577347b",
+  "written_at": "2026-12-07T01:10:38.508211+00:00"
+ },
  "6221cddb7ba90a7f": {
   "brief": "RESOLVE 是一種驗證方法，借用並行測試的技術，把目前無法直接證明的複雜 GPU 程式縮減成可證明正確的簡單程式。這篇文章將它應用於 mega-kernel，也就是在單次 GPU 啟動中執行整個模型或大部分模型的 kernel。在 Mirage、LUCE 與 FlashMoE router 三個案例中，團隊證明各 mega-kernel 在所檢查的工作負載上與參考實作等價，找出新的錯誤，重現發布後才被發現的錯誤，並發現各推論實作之間的細微差異。團隊已向這些 mega-kernel 提交 6 個錯誤修正 pull request，其中 4 個已被合併，縮減後的 kernel 與證明也已公開。RESOLVE 結合了驗證、語意與測試三方面的既有研究，並依 Microsoft 內部團隊的需求，設計成能處理 CUDA、CUTLASS、Triton、Gluon 等實際部署的 kernel。",
   "brief_source": "2568916b9543bf59",
