@@ -167,6 +167,19 @@ def read_checkpoint(root: Path, commit: str) -> dict[str, Any]:
     }
 
 
+def _fetch_checkpoint(root: Path, branch: str, *, check: bool = True) -> None:
+    """Fetch a checkpoint branch: its commit and the main commit it was saved on.
+
+    A checkpoint is one commit on that base. The workflow's jobs check out one
+    commit (a full history took 6 of every job's 7 minutes), and in such a
+    shallow checkout a plain fetch brings the branch's whole history. A depth
+    of 2 brings the two commits. In a full checkout it would cut the history,
+    so there the fetch stays plain.
+    """
+    shallow = _git(root, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
+    _git(root, "fetch", *(["--depth=2"] if shallow else []), "origin", f"+{branch}:{branch}", check=check)
+
+
 def _local_checkpoint(root: Path, run_id: str) -> str:
     found = _git(root, "rev-parse", "--verify", "--quiet", f"{_branch(run_id)}^{{commit}}", check=False)
     if found.returncode:
@@ -437,7 +450,7 @@ def recover_pending(root: Path, *, in_progress: Callable[[str], bool] = lambda r
         if in_progress(run_id):
             print(f"i18n_recover_skipped=true reason=run_in_progress run={run_id}")
             continue
-        _git(root, "fetch", "origin", f"+{branch}:{branch}")
+        _fetch_checkpoint(root, branch)
         saved = read_checkpoint(root, commit)
         if _branch(str(saved.get("run_id", ""))) != branch:
             raise PersistenceError(f"checkpoint identity mismatch: {branch}")
@@ -470,7 +483,7 @@ def main() -> int:
         else:
             # The publish job is a new checkout: its checkpoint is on origin only.
             branch = _branch(args.run_id)
-            _git(ROOT, "fetch", "origin", f"+{branch}:{branch}", check=False)
+            _fetch_checkpoint(ROOT, branch, check=False)
             publish(ROOT, read_checkpoint(ROOT, _local_checkpoint(ROOT, args.run_id)))
     except (PersistenceError, OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"i18n_persistence_failed=true reason={exc}", file=sys.stderr)

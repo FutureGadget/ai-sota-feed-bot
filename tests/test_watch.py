@@ -122,7 +122,7 @@ class WatchSurfaceTest(unittest.TestCase):
 
         rec = {"sid": "a" * 16, "title": "Claude Code 2.2", "url": "https://example.com/a",
                "published": "2026-11-09T00:00:00+00:00"}
-        body = render.render_story_body(rec, {rec["sid"]: rec})
+        body = render.render_story_body(rec, render.StoryIndex.build({rec["sid"]: rec}))
         # After the source exit, before the email CTA.
         self.assertLess(body.index("story-source-gate"), body.index("watch-box"))
         self.assertLess(body.index("watch-box"), body.index("subscribe-cta"))

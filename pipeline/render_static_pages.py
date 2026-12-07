@@ -74,9 +74,11 @@ import os
 import re
 import sys
 from collections import Counter
+from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from html import escape, unescape
 from pathlib import Path
+from typing import Any
 from urllib.parse import quote, urlparse, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -2730,9 +2732,68 @@ def is_on_topic(rec: dict, storyline_sids) -> bool:
     return any(term in haystack for term in AI_TERMS)
 
 
-def related_stories(
-    rec: dict, stories: dict[str, dict], storyline_of: dict[str, tuple] | None = None
-) -> list[dict]:
+@dataclass(frozen=True)
+class StoryIndex:
+    """What a story page reads about the other stories, computed once per render.
+
+    ``related_stories`` compares a story with the stories sharing a rare title
+    word, a release feed or a storyline, found through the lookups here. It
+    used to tokenize every title in the store for every page, 106 million
+    calls for 10,300 stories, which was most of a full render.
+    """
+
+    stories: tuple[dict, ...]  # store order: it breaks ties between equal scores
+    dates: tuple[datetime, ...]
+    topics: tuple[frozenset[str], ...]
+    rare_tokens: dict[str, frozenset[str]]  # by sid
+    by_token: dict[str, tuple[int, ...]]
+    releases_by_source: dict[Any, tuple[int, ...]]
+    by_slug: dict[str, tuple[int, ...]]
+    storyline_of: dict[str, tuple]
+
+    @classmethod
+    def build(cls, stories: dict[str, dict], storyline_of: dict[str, tuple] | None = None) -> "StoryIndex":
+        storyline_of = storyline_of or {}
+        ordered = tuple(stories.values())
+        token_map = {str(item.get("sid") or ""): title_tokens(item.get("title")) for item in ordered}
+        token_df = Counter(tok for tokens in token_map.values() for tok in tokens)
+        # Related cards are a precision surface, so use a stricter rarity cap than
+        # storyline discovery (1.5% vs 2% of the store). This keeps generic terms
+        # such as "learning" from linking otherwise-unrelated papers.
+        rare_cap = max(5, round(len(stories) * 0.015))
+        rare_tokens = {
+            sid: frozenset(tok for tok in tokens if tok not in STORYLINE_WEAK and token_df[tok] <= rare_cap)
+            for sid, tokens in token_map.items()
+        }
+        by_token: dict[str, list[int]] = {}
+        releases_by_source: dict[Any, list[int]] = {}
+        by_slug: dict[str, list[int]] = {}
+        for i, item in enumerate(ordered):
+            sid = str(item.get("sid") or "")
+            for tok in rare_tokens[sid]:
+                by_token.setdefault(tok, []).append(i)
+            if str(item.get("type") or "").lower() == "release":
+                releases_by_source.setdefault(item.get("source"), []).append(i)
+            slug = (storyline_of.get(sid) or (None,))[0]
+            if slug:
+                by_slug.setdefault(slug, []).append(i)
+        return cls(
+            stories=ordered,
+            dates=tuple(story_dt(item) for item in ordered),
+            topics=tuple(_story_topics(item) for item in ordered),
+            rare_tokens=rare_tokens,
+            by_token={tok: tuple(found) for tok, found in by_token.items()},
+            releases_by_source={source: tuple(found) for source, found in releases_by_source.items()},
+            by_slug={slug: tuple(found) for slug, found in by_slug.items()},
+            storyline_of=storyline_of,
+        )
+
+
+def _story_topics(item: dict) -> frozenset[str]:
+    return frozenset(squeeze(t).casefold() for t in item.get("matched_topics") or [] if squeeze(t))
+
+
+def related_stories(rec: dict, index: StoryIndex) -> list[dict]:
     """Strongly related stories published at/before this story.
 
     Storyline members show only their own thread history. Other pages require a
@@ -2741,44 +2802,31 @@ def related_stories(
     unrelated arXiv papers and generic "agent" recommendations. Looking
     backward keeps rendered pages stable as new stories arrive.
     """
-    storyline_of = storyline_of or {}
-    my_slug = (storyline_of.get(str(rec.get("sid") or "")) or (None,))[0]
-    topics = {squeeze(t).casefold() for t in rec.get("matched_topics") or [] if squeeze(t)}
-    token_map = {
-        str(item.get("sid") or ""): title_tokens(item.get("title"))
-        for item in stories.values()
-    }
-    token_df = Counter(tok for tokens in token_map.values() for tok in tokens)
-    # Related cards are a precision surface, so use a stricter rarity cap than
-    # storyline discovery (1.5% vs 2% of the store). This keeps generic terms
-    # such as "learning" from linking otherwise-unrelated papers.
-    rare_cap = max(5, round(len(stories) * 0.015))
-
-    def rare_title_tokens(item: dict) -> set[str]:
-        return {
-            tok
-            for tok in token_map.get(str(item.get("sid") or ""), set())
-            if tok not in STORYLINE_WEAK and token_df[tok] <= rare_cap
-        }
-
-    strong_title = rare_title_tokens(rec)
+    sid = str(rec.get("sid") or "")
+    my_slug = (index.storyline_of.get(sid) or (None,))[0]
+    topics = _story_topics(rec)
+    strong_title = index.rare_tokens.get(sid, frozenset())
+    is_release = str(rec.get("type") or "").lower() == "release"
+    if my_slug:
+        candidates = set(index.by_slug.get(my_slug, ()))
+    else:
+        candidates = {i for tok in strong_title for i in index.by_token.get(tok, ())}
+        if is_release:
+            candidates.update(index.releases_by_source.get(rec.get("source"), ()))
     cutoff = story_dt(rec)
     scored = []
-    for other in stories.values():
-        if other.get("sid") == rec.get("sid") or story_dt(other) > cutoff:
+    for i in sorted(candidates):
+        other = index.stories[i]
+        if other.get("sid") == rec.get("sid") or index.dates[i] > cutoff:
             continue
-        other_topics = {
-            squeeze(t).casefold() for t in other.get("matched_topics") or [] if squeeze(t)
-        }
-        shared_topics = topics & other_topics
-        shared_title = strong_title & rare_title_tokens(other)
-        same_source = other.get("source") == rec.get("source")
+        shared_topics = topics & index.topics[i]
+        shared_title = strong_title & index.rare_tokens.get(str(other.get("sid") or ""), frozenset())
         release_series = (
-            same_source
-            and str(rec.get("type") or "").lower() == "release"
+            other.get("source") == rec.get("source")
+            and is_release
             and str(other.get("type") or "").lower() == "release"
         )
-        other_slug = (storyline_of.get(str(other.get("sid") or "")) or (None,))[0]
+        other_slug = (index.storyline_of.get(str(other.get("sid") or "")) or (None,))[0]
         co_thread = bool(my_slug and other_slug == my_slug)
         qualifies = co_thread if my_slug else bool(shared_title or release_series)
         if qualifies:
@@ -2788,7 +2836,7 @@ def related_stories(
                 + 2 * len(shared_topics)
                 + 3 * int(release_series)
             )
-            scored.append((score, story_dt(other), other))
+            scored.append((score, index.dates[i], other))
     scored.sort(key=lambda t: (t[0], t[1]), reverse=True)
     return [other for _, _, other in scored[:RELATED_STORIES_MAX]]
 
@@ -2822,12 +2870,10 @@ def story_watch_html(rec: dict) -> str:
     )
 
 
-def render_story_body(
-    rec: dict, stories: dict[str, dict], storyline_of: dict[str, tuple] | None = None
-) -> str:
+def render_story_body(rec: dict, index: StoryIndex) -> str:
     parts = []
     context_parts = []
-    storyline_of = storyline_of or {}
+    storyline_of = index.storyline_of
     url = str(rec.get("url") or "")
     why = story_why(rec)
     if why:
@@ -2937,7 +2983,7 @@ def render_story_body(
             f'<ul>{"".join(rows)}</ul></div>'
         )
 
-    related = related_stories(rec, stories, storyline_of)
+    related = related_stories(rec, index)
     if related:
         cards = []
         for other in related:
@@ -3081,6 +3127,7 @@ def render_story_pages(
     written: set[str] = set()
     noindexed = 0
     ordered = sorted(stories.values(), key=story_dt, reverse=True)
+    index = StoryIndex.build(stories, storyline_of)
     for rec in ordered:
         sid = str(rec.get("sid") or "")
         url = str(rec.get("url") or "")
@@ -3147,7 +3194,7 @@ def render_story_pages(
             recap_title="",  # replaced by linked title below
             recap_range="",
             intro_html="",
-            body_html=render_story_body(rec, stories, storyline_of),
+            body_html=render_story_body(rec, index),
             image=image,
             robots="" if indexable else "noindex,follow",
             json_ld=[

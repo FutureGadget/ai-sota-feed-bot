@@ -19,7 +19,7 @@ class StoryPageRenderingTest(unittest.TestCase):
             "published": "2026-06-11T23:35:17+00:00",
         }
 
-        body = render.render_story_body(rec, {rec["sid"]: rec})
+        body = render.render_story_body(rec, render.StoryIndex.build({rec["sid"]: rec}))
 
         self.assertIn("In brief", body)
         self.assertIn("A concise account of an agent", body)
@@ -63,8 +63,7 @@ class StoryPageRenderingTest(unittest.TestCase):
 
         body = render.render_story_body(
             rec,
-            {rec["sid"]: rec},
-            {rec["sid"]: ("claude-fable", "Claude Fable")},
+            render.StoryIndex.build({rec["sid"]: rec}, {rec["sid"]: ("claude-fable", "Claude Fable")}),
         )
 
         self.assertLess(body.index("In brief"), body.index("Why it matters"))
@@ -91,7 +90,7 @@ class StoryPageRenderingTest(unittest.TestCase):
             "published": "2026-06-20T10:00:00+00:00",
         }
 
-        body = render.render_story_body(rec, {rec["sid"]: rec})
+        body = render.render_story_body(rec, render.StoryIndex.build({rec["sid"]: rec}))
 
         self.assertNotIn('class="story-img"', body)
 
@@ -127,7 +126,7 @@ class StoryPageRenderingTest(unittest.TestCase):
 
         related = render.related_stories(
             current,
-            {current["sid"]: current, unrelated["sid"]: unrelated},
+            render.StoryIndex.build({current["sid"]: current, unrelated["sid"]: unrelated}),
         )
 
         self.assertEqual(related, [])
@@ -161,12 +160,14 @@ class StoryPageRenderingTest(unittest.TestCase):
 
         related = render.related_stories(
             current,
-            {
-                current["sid"]: current,
-                anchor_match["sid"]: anchor_match,
-                thread_match["sid"]: thread_match,
-            },
-            storyline_of,
+            render.StoryIndex.build(
+                {
+                    current["sid"]: current,
+                    anchor_match["sid"]: anchor_match,
+                    thread_match["sid"]: thread_match,
+                },
+                storyline_of,
+            ),
         )
 
         self.assertEqual([item["sid"] for item in related], [thread_match["sid"]])
@@ -189,7 +190,7 @@ class StoryPageRenderingTest(unittest.TestCase):
 
         related = render.related_stories(
             current,
-            {current["sid"]: current, anchor_match["sid"]: anchor_match},
+            render.StoryIndex.build({current["sid"]: current, anchor_match["sid"]: anchor_match}),
         )
 
         self.assertEqual([item["sid"] for item in related], [anchor_match["sid"]])

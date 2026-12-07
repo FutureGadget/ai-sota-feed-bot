@@ -60,7 +60,7 @@ class SubscriptionSurfaceTest(unittest.TestCase):
             "published": "2026-06-25T00:00:00Z",
             "summary_1line": "A short summary.",
         }
-        story_html = render.render_story_body(story, {"abc123": story})
+        story_html = render.render_story_body(story, render.StoryIndex.build({"abc123": story}))
         self.assertIn('data-subscribe-placement="story_end"', story_html)
 
         storyline_html = render.render_storyline_body(
