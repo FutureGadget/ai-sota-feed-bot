@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/speculative-decoding">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>推測式解碼：以低成本起草，平行驗證 — agent engineering | LLM Digest</title>
-  <meta name="description" content="先用小型*草稿*模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。" />
+  <meta name="description" content="先用小型草稿模型（或輕量 head）低成本產生數個候選 token，再由完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此能降低延遲，且不會改變輸出分布。它針對的是嚴格依序、一次只產生一個 token 的解碼過程，而這正是代理端到端耗時的主要來源。" />
   <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/speculative-decoding" />
   <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/speculative-decoding" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/speculative-decoding" />
@@ -19,14 +19,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="推測式解碼：以低成本起草，平行驗證" />
-  <meta property="og:description" content="先用小型*草稿*模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。" />
+  <meta property="og:description" content="先用小型草稿模型（或輕量 head）低成本產生數個候選 token，再由完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此能降低延遲，且不會改變輸出分布。它針對的是嚴格依序、一次只產生一個 token 的解碼過程，而這正是代理端到端耗時的主要來源。" />
   <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/speculative-decoding" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-speculative-decoding-zh-tw.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-speculative-decoding-zh-tw.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="推測式解碼：以低成本起草，平行驗證" />
-  <meta name="twitter:description" content="先用小型*草稿*模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "推測式解碼：以低成本起草，平行驗證", "description": "先用小型*草稿*模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/speculative-decoding", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "推測式解碼：以低成本起草，平行驗證", "item": "https://www.llm-digest.com/topic/speculative-decoding"}]}]}</script>
+  <meta name="twitter:description" content="先用小型草稿模型（或輕量 head）低成本產生數個候選 token，再由完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此能降低延遲，且不會改變輸出分布。它針對的是嚴格依序、一次只產生一個 token 的解碼過程，而這正是代理端到端耗時的主要來源。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "推測式解碼：以低成本起草，平行驗證", "description": "先用小型草稿模型（或輕量 head）低成本產生數個候選 token，再由完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此能降低延遲，且不會改變輸出分布。它針對的是嚴格依序、一次只產生一個 token 的解碼過程，而這正是代理端到端耗時的主要來源。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/speculative-decoding", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "推測式解碼：以低成本起草，平行驗證", "item": "https://www.llm-digest.com/topic/speculative-decoding"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />

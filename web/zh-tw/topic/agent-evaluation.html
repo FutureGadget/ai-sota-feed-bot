@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/agent-evaluation">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>衡量 AI 代理是否真的有效並不容易 — agent engineering | LLM Digest</title>
-  <meta name="description" content="聊天機器人是依最終答案評分；代理則必須依它*實際做了什麼*來評分，也就是通往結果的多步驟軌跡，包括工具呼叫、重試與決策。輸出具非確定性，「看似正確」的答案可能來自錯誤的路徑，而代理實際上已經記住的基準測試，對新環境完全沒有參考價值。要知道代理在正式環境中是否有效，本身就是一個尚未解決的工程問題。" />
+  <meta name="description" content="聊天機器人只需評估最終答案，但代理必須評估its實際做了什麼，也就是一連串工具呼叫、重試與決策所構成的多步驟軌跡。代理的輸出具有非確定性，看似正確的答案可能來自有問題的執行路徑，而代理若已實質上記住某個基準測試，該測試也無法說明它在新環境中的表現。要判斷代理能否在正式環境中運作，本身就是一個尚未解決的工程問題。" />
   <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/agent-evaluation" />
   <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-evaluation" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-evaluation" />
@@ -19,14 +19,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="衡量 AI 代理是否真的有效並不容易" />
-  <meta property="og:description" content="聊天機器人是依最終答案評分；代理則必須依它*實際做了什麼*來評分，也就是通往結果的多步驟軌跡，包括工具呼叫、重試與決策。輸出具非確定性，「看似正確」的答案可能來自錯誤的路徑，而代理實際上已經記住的基準測試，對新環境完全沒有參考價值。要知道代理在正式環境中是否有效，本身就是一個尚未解決的工程問題。" />
+  <meta property="og:description" content="聊天機器人只需評估最終答案，但代理必須評估its實際做了什麼，也就是一連串工具呼叫、重試與決策所構成的多步驟軌跡。代理的輸出具有非確定性，看似正確的答案可能來自有問題的執行路徑，而代理若已實質上記住某個基準測試，該測試也無法說明它在新環境中的表現。要判斷代理能否在正式環境中運作，本身就是一個尚未解決的工程問題。" />
   <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/agent-evaluation" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-agent-evaluation-zh-tw.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-agent-evaluation-zh-tw.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="衡量 AI 代理是否真的有效並不容易" />
-  <meta name="twitter:description" content="聊天機器人是依最終答案評分；代理則必須依它*實際做了什麼*來評分，也就是通往結果的多步驟軌跡，包括工具呼叫、重試與決策。輸出具非確定性，「看似正確」的答案可能來自錯誤的路徑，而代理實際上已經記住的基準測試，對新環境完全沒有參考價值。要知道代理在正式環境中是否有效，本身就是一個尚未解決的工程問題。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "衡量 AI 代理是否真的有效並不容易", "description": "聊天機器人是依最終答案評分；代理則必須依它*實際做了什麼*來評分，也就是通往結果的多步驟軌跡，包括工具呼叫、重試與決策。輸出具非確定性，「看似正確」的答案可能來自錯誤的路徑，而代理實際上已經記住的基準測試，對新環境完全沒有參考價值。要知道代理在正式環境中是否有效，本身就是一個尚未解決的工程問題。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-evaluation", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "衡量 AI 代理是否真的有效並不容易", "item": "https://www.llm-digest.com/topic/agent-evaluation"}]}]}</script>
+  <meta name="twitter:description" content="聊天機器人只需評估最終答案，但代理必須評估its實際做了什麼，也就是一連串工具呼叫、重試與決策所構成的多步驟軌跡。代理的輸出具有非確定性，看似正確的答案可能來自有問題的執行路徑，而代理若已實質上記住某個基準測試，該測試也無法說明它在新環境中的表現。要判斷代理能否在正式環境中運作，本身就是一個尚未解決的工程問題。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "衡量 AI 代理是否真的有效並不容易", "description": "聊天機器人只需評估最終答案，但代理必須評估its實際做了什麼，也就是一連串工具呼叫、重試與決策所構成的多步驟軌跡。代理的輸出具有非確定性，看似正確的答案可能來自有問題的執行路徑，而代理若已實質上記住某個基準測試，該測試也無法說明它在新環境中的表現。要判斷代理能否在正式環境中運作，本身就是一個尚未解決的工程問題。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-evaluation", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "衡量 AI 代理是否真的有效並不容易", "item": "https://www.llm-digest.com/topic/agent-evaluation"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />

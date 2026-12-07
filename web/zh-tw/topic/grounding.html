@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/grounding">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>代理的答案品質，取決於它檢索到什麼，以及能否證明這一點 — agent engineering | LLM Digest</title>
-  <meta name="description" content="流暢的代理回答不等於有依據的回答：除非檢索內容夠新、取對範圍、取得成本夠低，而且有機制檢查答案確實由檢索結果支撐，否則模型會超出實際檢索到的內容作答。依據（grounding）是 [代理記憶](/topic/agent-memory) 底層的檢索與歸因問題。" />
+  <meta name="description" content="代理回答得流暢，不代表有所依據：除非檢索的內容夠新、範圍正確、取得成本夠低，而且有機制檢查答案確實受到檢索結果支持，否則模型會超出實際檢索到的內容作答。有所依據（grounding）正是代理記憶底層的檢索與歸因問題。" />
   <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/grounding" />
   <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/grounding" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/grounding" />
@@ -19,14 +19,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="代理的答案品質，取決於它檢索到什麼，以及能否證明這一點" />
-  <meta property="og:description" content="流暢的代理回答不等於有依據的回答：除非檢索內容夠新、取對範圍、取得成本夠低，而且有機制檢查答案確實由檢索結果支撐，否則模型會超出實際檢索到的內容作答。依據（grounding）是 [代理記憶](/topic/agent-memory) 底層的檢索與歸因問題。" />
+  <meta property="og:description" content="代理回答得流暢，不代表有所依據：除非檢索的內容夠新、範圍正確、取得成本夠低，而且有機制檢查答案確實受到檢索結果支持，否則模型會超出實際檢索到的內容作答。有所依據（grounding）正是代理記憶底層的檢索與歸因問題。" />
   <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/grounding" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-grounding-zh-tw.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-grounding-zh-tw.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="代理的答案品質，取決於它檢索到什麼，以及能否證明這一點" />
-  <meta name="twitter:description" content="流暢的代理回答不等於有依據的回答：除非檢索內容夠新、取對範圍、取得成本夠低，而且有機制檢查答案確實由檢索結果支撐，否則模型會超出實際檢索到的內容作答。依據（grounding）是 [代理記憶](/topic/agent-memory) 底層的檢索與歸因問題。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "代理的答案品質，取決於它檢索到什麼，以及能否證明這一點", "description": "流暢的代理回答不等於有依據的回答：除非檢索內容夠新、取對範圍、取得成本夠低，而且有機制檢查答案確實由檢索結果支撐，否則模型會超出實際檢索到的內容作答。依據（grounding）是 [代理記憶](/topic/agent-memory) 底層的檢索與歸因問題。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/grounding", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "代理的答案品質，取決於它檢索到什麼，以及能否證明這一點", "item": "https://www.llm-digest.com/topic/grounding"}]}]}</script>
+  <meta name="twitter:description" content="代理回答得流暢，不代表有所依據：除非檢索的內容夠新、範圍正確、取得成本夠低，而且有機制檢查答案確實受到檢索結果支持，否則模型會超出實際檢索到的內容作答。有所依據（grounding）正是代理記憶底層的檢索與歸因問題。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "代理的答案品質，取決於它檢索到什麼，以及能否證明這一點", "description": "代理回答得流暢，不代表有所依據：除非檢索的內容夠新、範圍正確、取得成本夠低，而且有機制檢查答案確實受到檢索結果支持，否則模型會超出實際檢索到的內容作答。有所依據（grounding）正是代理記憶底層的檢索與歸因問題。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/grounding", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "代理的答案品質，取決於它檢索到什麼，以及能否證明這一點", "item": "https://www.llm-digest.com/topic/grounding"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />

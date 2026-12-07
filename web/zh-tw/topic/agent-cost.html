@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/agent-cost">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 代理的 token 成本難以預測，且容易失控 — agent engineering | LLM Digest</title>
-  <meta name="description" content="聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。" />
+  <meta name="description" content="聊天機器人每一輪對話消耗的 token 數量是可預期的；但 AI 代理可能陷入迴圈，每一步都重新讀取完整上下文，還會衍生子代理，甚至呼叫模型為自己的工作評分。費用取決於代理的行為，而非請求次數，因此一次失控的執行，或一個拓撲架構的選擇，都可能在帳單送到之前就讓支出成倍增加。" />
   <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/agent-cost" />
   <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-cost" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-cost" />
@@ -19,14 +19,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="AI 代理的 token 成本難以預測，且容易失控" />
-  <meta property="og:description" content="聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。" />
+  <meta property="og:description" content="聊天機器人每一輪對話消耗的 token 數量是可預期的；但 AI 代理可能陷入迴圈，每一步都重新讀取完整上下文，還會衍生子代理，甚至呼叫模型為自己的工作評分。費用取決於代理的行為，而非請求次數，因此一次失控的執行，或一個拓撲架構的選擇，都可能在帳單送到之前就讓支出成倍增加。" />
   <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/agent-cost" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-agent-cost-zh-tw.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-agent-cost-zh-tw.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI 代理的 token 成本難以預測，且容易失控" />
-  <meta name="twitter:description" content="聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AI 代理的 token 成本難以預測，且容易失控", "description": "聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-cost", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "AI 代理的 token 成本難以預測，且容易失控", "item": "https://www.llm-digest.com/topic/agent-cost"}]}]}</script>
+  <meta name="twitter:description" content="聊天機器人每一輪對話消耗的 token 數量是可預期的；但 AI 代理可能陷入迴圈，每一步都重新讀取完整上下文，還會衍生子代理，甚至呼叫模型為自己的工作評分。費用取決於代理的行為，而非請求次數，因此一次失控的執行，或一個拓撲架構的選擇，都可能在帳單送到之前就讓支出成倍增加。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AI 代理的 token 成本難以預測，且容易失控", "description": "聊天機器人每一輪對話消耗的 token 數量是可預期的；但 AI 代理可能陷入迴圈，每一步都重新讀取完整上下文，還會衍生子代理，甚至呼叫模型為自己的工作評分。費用取決於代理的行為，而非請求次數，因此一次失控的執行，或一個拓撲架構的選擇，都可能在帳單送到之前就讓支出成倍增加。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-cost", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "AI 代理的 token 成本難以預測，且容易失控", "item": "https://www.llm-digest.com/topic/agent-cost"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />

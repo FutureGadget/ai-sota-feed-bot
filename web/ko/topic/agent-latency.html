@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-editorial-opened="/topic/agent-latency">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다 — agent engineering | LLM Digest</title>
-  <meta name="description" content="챗봇은 모델 호출 한 번을 기다리지만, 에이전트는 계획, 도구 호출, 결과 읽기, 재판단을 순서대로 *여러 번* 기다린다. 사용자가 체감하는 실제 경과 시간은 단계별 레이턴시에 루프 길이를 곱한 값이라, 단발 처리량에 맞춰 튜닝한 서빙 스택으로도 에이전트는 여전히 느릴 수 있다. 레이턴시는 [비용](/topic/agent-cost)의 실행 시간 쪽 짝이다. 비용을 불리는 루프가 시간도 갉아먹는다." />
+  <meta name="description" content="챗봇은 모델 호출 한 번을 기다리지만, 에이전트는 계획하고, 도구를 호출하고, 결과를 읽고, 다시 판단하는 여러 번의 호출을 순차적으로 기다린다. 사용자가 체감하는 실제 소요 시간은 단계별 레이턴시에 루프 길이를 곱한 값이다. 그래서 단발성 요청의 처리량에 맞춰 튜닝한 서빙 스택으로도 에이전트는 여전히 느릴 수 있다. 레이턴시는 비용의 실행 시간 쌍둥이와 같다. 비용을 불리는 루프가 시간도 함께 소모한다." />
   <link rel="canonical" href="https://www.llm-digest.com/ko/topic/agent-latency" />
   <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/agent-latency" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-latency" />
@@ -19,14 +19,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다" />
-  <meta property="og:description" content="챗봇은 모델 호출 한 번을 기다리지만, 에이전트는 계획, 도구 호출, 결과 읽기, 재판단을 순서대로 *여러 번* 기다린다. 사용자가 체감하는 실제 경과 시간은 단계별 레이턴시에 루프 길이를 곱한 값이라, 단발 처리량에 맞춰 튜닝한 서빙 스택으로도 에이전트는 여전히 느릴 수 있다. 레이턴시는 [비용](/topic/agent-cost)의 실행 시간 쪽 짝이다. 비용을 불리는 루프가 시간도 갉아먹는다." />
+  <meta property="og:description" content="챗봇은 모델 호출 한 번을 기다리지만, 에이전트는 계획하고, 도구를 호출하고, 결과를 읽고, 다시 판단하는 여러 번의 호출을 순차적으로 기다린다. 사용자가 체감하는 실제 소요 시간은 단계별 레이턴시에 루프 길이를 곱한 값이다. 그래서 단발성 요청의 처리량에 맞춰 튜닝한 서빙 스택으로도 에이전트는 여전히 느릴 수 있다. 레이턴시는 비용의 실행 시간 쌍둥이와 같다. 비용을 불리는 루프가 시간도 함께 소모한다." />
   <meta property="og:url" content="https://www.llm-digest.com/ko/topic/agent-latency" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-agent-latency-ko.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-agent-latency-ko.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다" />
-  <meta name="twitter:description" content="챗봇은 모델 호출 한 번을 기다리지만, 에이전트는 계획, 도구 호출, 결과 읽기, 재판단을 순서대로 *여러 번* 기다린다. 사용자가 체감하는 실제 경과 시간은 단계별 레이턴시에 루프 길이를 곱한 값이라, 단발 처리량에 맞춰 튜닝한 서빙 스택으로도 에이전트는 여전히 느릴 수 있다. 레이턴시는 [비용](/topic/agent-cost)의 실행 시간 쪽 짝이다. 비용을 불리는 루프가 시간도 갉아먹는다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다", "description": "챗봇은 모델 호출 한 번을 기다리지만, 에이전트는 계획, 도구 호출, 결과 읽기, 재판단을 순서대로 *여러 번* 기다린다. 사용자가 체감하는 실제 경과 시간은 단계별 레이턴시에 루프 길이를 곱한 값이라, 단발 처리량에 맞춰 튜닝한 서빙 스택으로도 에이전트는 여전히 느릴 수 있다. 레이턴시는 [비용](/topic/agent-cost)의 실행 시간 쪽 짝이다. 비용을 불리는 루프가 시간도 갉아먹는다.", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-latency", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다", "item": "https://www.llm-digest.com/topic/agent-latency"}]}]}</script>
+  <meta name="twitter:description" content="챗봇은 모델 호출 한 번을 기다리지만, 에이전트는 계획하고, 도구를 호출하고, 결과를 읽고, 다시 판단하는 여러 번의 호출을 순차적으로 기다린다. 사용자가 체감하는 실제 소요 시간은 단계별 레이턴시에 루프 길이를 곱한 값이다. 그래서 단발성 요청의 처리량에 맞춰 튜닝한 서빙 스택으로도 에이전트는 여전히 느릴 수 있다. 레이턴시는 비용의 실행 시간 쌍둥이와 같다. 비용을 불리는 루프가 시간도 함께 소모한다." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다", "description": "챗봇은 모델 호출 한 번을 기다리지만, 에이전트는 계획하고, 도구를 호출하고, 결과를 읽고, 다시 판단하는 여러 번의 호출을 순차적으로 기다린다. 사용자가 체감하는 실제 소요 시간은 단계별 레이턴시에 루프 길이를 곱한 값이다. 그래서 단발성 요청의 처리량에 맞춰 튜닝한 서빙 스택으로도 에이전트는 여전히 느릴 수 있다. 레이턴시는 비용의 실행 시간 쌍둥이와 같다. 비용을 불리는 루프가 시간도 함께 소모한다.", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-latency", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다", "item": "https://www.llm-digest.com/topic/agent-latency"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />

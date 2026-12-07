@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-editorial-opened="/topic/context-compaction">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Сжатие контекста: суммаризация, компрессия и отбор рабочего набора — agent engineering | LLM Digest</title>
-  <meta name="description" content="Память хранится *внутри* контекстного окна, но остаётся небольшой: агент суммаризирует старые реплики, сжимает историю и намеренно отбирает, что остаётся в контексте на каждом шаге («контекстная инженерия»). Агент забывает меньше, потому что…" />
+  <meta name="description" content="Память остаётся внутри контекстного окна, но занимает в нём немного места: старые реплики суммаризуются, история сжимается, а то, что остаётся в контексте на каждом шаге, отбирается намеренно («context engineering»). Агент забывает меньше, потому…" />
   <link rel="canonical" href="https://www.llm-digest.com/ru/topic/context-compaction" />
   <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/context-compaction" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/context-compaction" />
@@ -19,14 +19,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="Сжатие контекста: суммаризация, компрессия и отбор рабочего набора" />
-  <meta property="og:description" content="Память хранится *внутри* контекстного окна, но остаётся небольшой: агент суммаризирует старые реплики, сжимает историю и намеренно отбирает, что остаётся в контексте на каждом шаге («контекстная инженерия»). Агент забывает меньше, потому что…" />
+  <meta property="og:description" content="Память остаётся внутри контекстного окна, но занимает в нём немного места: старые реплики суммаризуются, история сжимается, а то, что остаётся в контексте на каждом шаге, отбирается намеренно («context engineering»). Агент забывает меньше, потому…" />
   <meta property="og:url" content="https://www.llm-digest.com/ru/topic/context-compaction" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-context-compaction-ru.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-context-compaction-ru.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Сжатие контекста: суммаризация, компрессия и отбор рабочего набора" />
-  <meta name="twitter:description" content="Память хранится *внутри* контекстного окна, но остаётся небольшой: агент суммаризирует старые реплики, сжимает историю и намеренно отбирает, что остаётся в контексте на каждом шаге («контекстная инженерия»). Агент забывает меньше, потому что…" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Сжатие контекста: суммаризация, компрессия и отбор рабочего набора", "description": "Память хранится *внутри* контекстного окна, но остаётся небольшой: агент суммаризирует старые реплики, сжимает историю и намеренно отбирает, что остаётся в контексте на каждом шаге («контекстная инженерия»). Агент забывает меньше, потому что…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/context-compaction", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "Сжатие контекста: суммаризация, компрессия и отбор рабочего набора", "item": "https://www.llm-digest.com/topic/context-compaction"}]}]}</script>
+  <meta name="twitter:description" content="Память остаётся внутри контекстного окна, но занимает в нём немного места: старые реплики суммаризуются, история сжимается, а то, что остаётся в контексте на каждом шаге, отбирается намеренно («context engineering»). Агент забывает меньше, потому…" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Сжатие контекста: суммаризация, компрессия и отбор рабочего набора", "description": "Память остаётся внутри контекстного окна, но занимает в нём немного места: старые реплики суммаризуются, история сжимается, а то, что остаётся в контексте на каждом шаге, отбирается намеренно («context engineering»). Агент забывает меньше, потому…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/context-compaction", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "Сжатие контекста: суммаризация, компрессия и отбор рабочего набора", "item": "https://www.llm-digest.com/topic/context-compaction"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />

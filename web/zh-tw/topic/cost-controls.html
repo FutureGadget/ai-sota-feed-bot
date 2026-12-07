@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/cost-controls">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>成本控制：預算、計量與依任務歸因 — agent engineering | LLM Digest</title>
-  <meta name="description" content="讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸因到工作單位（一個請求、一個 PR）；設定預算與硬性上限，讓失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些護欄設置於代理*外圍*，與降低 token 總量的架構手段互補。" />
+  <meta name="description" content="讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸屬到工作單位（一個請求、一個 PR）；設定預算與硬性上限，使失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些防護機制設置於代理外圍，與從架構層面降低 token 總量的做法相輔相成。" />
   <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/cost-controls" />
   <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/cost-controls" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/cost-controls" />
@@ -19,14 +19,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="成本控制：預算、計量與依任務歸因" />
-  <meta property="og:description" content="讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸因到工作單位（一個請求、一個 PR）；設定預算與硬性上限，讓失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些護欄設置於代理*外圍*，與降低 token 總量的架構手段互補。" />
+  <meta property="og:description" content="讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸屬到工作單位（一個請求、一個 PR）；設定預算與硬性上限，使失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些防護機制設置於代理外圍，與從架構層面降低 token 總量的做法相輔相成。" />
   <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/cost-controls" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-cost-controls-zh-tw.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-cost-controls-zh-tw.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="成本控制：預算、計量與依任務歸因" />
-  <meta name="twitter:description" content="讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸因到工作單位（一個請求、一個 PR）；設定預算與硬性上限，讓失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些護欄設置於代理*外圍*，與降低 token 總量的架構手段互補。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "成本控制：預算、計量與依任務歸因", "description": "讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸因到工作單位（一個請求、一個 PR）；設定預算與硬性上限，讓失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些護欄設置於代理*外圍*，與降低 token 總量的架構手段互補。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/cost-controls", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "成本控制：預算、計量與依任務歸因", "item": "https://www.llm-digest.com/topic/cost-controls"}]}]}</script>
+  <meta name="twitter:description" content="讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸屬到工作單位（一個請求、一個 PR）；設定預算與硬性上限，使失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些防護機制設置於代理外圍，與從架構層面降低 token 總量的做法相輔相成。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "成本控制：預算、計量與依任務歸因", "description": "讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸屬到工作單位（一個請求、一個 PR）；設定預算與硬性上限，使失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些防護機制設置於代理外圍，與從架構層面降低 token 總量的做法相輔相成。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/cost-controls", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "成本控制：預算、計量與依任務歸因", "item": "https://www.llm-digest.com/topic/cost-controls"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />

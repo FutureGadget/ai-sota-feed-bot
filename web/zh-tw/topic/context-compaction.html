@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/context-compaction">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>上下文壓縮：摘要、壓縮並策劃工作集 — agent engineering | LLM Digest</title>
-  <meta name="description" content="將記憶保留在上下文視窗*之內*，但維持精簡：摘要舊的對話輪次、壓縮歷史紀錄，並在每個步驟刻意策劃哪些內容留在上下文中（「上下文工程」）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容較少。" />
+  <meta name="description" content="讓記憶保留在上下文視窗內，同時維持精簡：摘要較早的對話輪次、壓縮歷史紀錄，並在每個步驟刻意挑選哪些內容留在上下文中（「context engineering」）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容會更少。" />
   <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/context-compaction" />
   <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/context-compaction" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/context-compaction" />
@@ -19,14 +19,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
   <meta property="og:title" content="上下文壓縮：摘要、壓縮並策劃工作集" />
-  <meta property="og:description" content="將記憶保留在上下文視窗*之內*，但維持精簡：摘要舊的對話輪次、壓縮歷史紀錄，並在每個步驟刻意策劃哪些內容留在上下文中（「上下文工程」）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容較少。" />
+  <meta property="og:description" content="讓記憶保留在上下文視窗內，同時維持精簡：摘要較早的對話輪次、壓縮歷史紀錄，並在每個步驟刻意挑選哪些內容留在上下文中（「context engineering」）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容會更少。" />
   <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/context-compaction" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-context-compaction-zh-tw.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-context-compaction-zh-tw.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="上下文壓縮：摘要、壓縮並策劃工作集" />
-  <meta name="twitter:description" content="將記憶保留在上下文視窗*之內*，但維持精簡：摘要舊的對話輪次、壓縮歷史紀錄，並在每個步驟刻意策劃哪些內容留在上下文中（「上下文工程」）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容較少。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "上下文壓縮：摘要、壓縮並策劃工作集", "description": "將記憶保留在上下文視窗*之內*，但維持精簡：摘要舊的對話輪次、壓縮歷史紀錄，並在每個步驟刻意策劃哪些內容留在上下文中（「上下文工程」）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容較少。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/context-compaction", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "上下文壓縮：摘要、壓縮並策劃工作集", "item": "https://www.llm-digest.com/topic/context-compaction"}]}]}</script>
+  <meta name="twitter:description" content="讓記憶保留在上下文視窗內，同時維持精簡：摘要較早的對話輪次、壓縮歷史紀錄，並在每個步驟刻意挑選哪些內容留在上下文中（「context engineering」）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容會更少。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "上下文壓縮：摘要、壓縮並策劃工作集", "description": "讓記憶保留在上下文視窗內，同時維持精簡：摘要較早的對話輪次、壓縮歷史紀錄，並在每個步驟刻意挑選哪些內容留在上下文中（「context engineering」）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容會更少。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/context-compaction", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "上下文壓縮：摘要、壓縮並策劃工作集", "item": "https://www.llm-digest.com/topic/context-compaction"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
