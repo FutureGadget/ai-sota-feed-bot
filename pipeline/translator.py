@@ -428,14 +428,15 @@ def _before_prose(body: str) -> Any:
     """The JSON value ``body`` opens with, when only prose follows it.
 
     The model sometimes adds a remark after the object ("Wait, I must output
-    only JSON; the above is the JSON object."). A second object after the first
-    is two answers, and is refused.
+    only JSON; the above is the JSON object."). Text that holds a brace or a
+    double quote is not such a remark: it is a second answer, a correction, or
+    the rest of a value whose bare quote ended the object early.
     """
     try:
         value, end = json.JSONDecoder(strict=False).raw_decode(body)
     except json.JSONDecodeError:
         return None
-    return None if "{" in body[end:] else value
+    return None if re.search(r'[{}"]', body[end:]) else value
 
 
 def _parse(text: str, keys: set[str], *, cut_off: bool = False) -> dict[str, str] | None:
@@ -451,7 +452,8 @@ def _parse(text: str, keys: set[str], *, cut_off: bool = False) -> dict[str, str
     try:
         parsed = json.loads(body, strict=False)
     except json.JSONDecodeError:
-        parsed = _before_prose(body)
+        # A reply cut off at the limit is read only as it stands.
+        parsed = None if cut_off else _before_prose(body)
         if parsed is None and not cut_off:
             parsed = _parse_unescaped(body, keys)
     if not isinstance(parsed, dict) or set(parsed) != keys:

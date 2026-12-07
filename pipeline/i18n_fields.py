@@ -186,6 +186,9 @@ def markup_change(english: str, translated: str) -> str:
     def other(html: str) -> Counter:
         return Counter(tag for tag in _TAG.findall(html) if not _EMPHASIS.fullmatch(tag))
 
+    stray = "a < outside a tag" if "<" in _TAG.sub("", translated) else ""
+    if Counter(_TAG.findall(english)) == Counter(_TAG.findall(translated)):
+        return stray
     wanted, got = other(english), other(translated)
     if wanted != got:
         return "; ".join(
@@ -202,7 +205,7 @@ def markup_change(english: str, translated: str) -> str:
             return f"</{name}> closes nothing"
     if open_tags:
         return f"<{open_tags[-1]}> left open"
-    return "a < outside a tag" if "<" in _TAG.sub("", translated) else ""
+    return stray
 
 
 def same_markup(english: str, translated: str) -> bool:
@@ -212,8 +215,8 @@ def same_markup(english: str, translated: str) -> bool:
     comes from a model that read untrusted articles. It must hold exactly the
     tags of ``english``, attributes included, in any order: word order differs
     between languages, so inline tags may move. One thing may differ: how many
-    times it uses ``<strong>`` and ``<em>``, bare and closed in order, where the
-    English uses that tag too. A bold phrase often becomes two in another
+    times it uses ``<strong>`` and ``<em>``, bare and then closed in order,
+    where the English uses that tag too. A bold phrase often becomes two in another
     word order, and a translation refused for that was refused every night.
     """
     return not markup_change(english, translated)

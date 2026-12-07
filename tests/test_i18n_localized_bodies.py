@@ -77,12 +77,14 @@ class MarkupGuardTests(unittest.TestCase):
         for bad, why in (
             ("<p><strong>열림</p>", "<strong> left open"),
             ("<p>닫힘</strong></p>", "</strong> closes nothing"),
-            ("<p><strong><em>엇갈림</strong></em></p>", "</strong> closes nothing"),
+            ("<p><strong>가</strong><em>나<strong>다</em></strong></p>", "</em> closes nothing"),
             ('<p><strong onclick="x()">속성</strong></p>', 'added <strong onclick="x()">'),
             ("<p><strong>굵게</strong></p><script>x</script>", "added </script> <script>"),
         ):
             self.assertEqual(i18n_fields.markup_change(self.BOLD, bad), why, bad)
         self.assertEqual(i18n_fields.markup_change(plain, "<p><em>강조 없음.</em></p>"), "added <em>, which the English does not use")
+        # The English tags in another order were shown before this rule and still are.
+        self.assertTrue(i18n_fields.same_markup("<p><strong>open</p>", "<p><strong>열림</p>"))
 
 
 class OverlayTests(unittest.TestCase):

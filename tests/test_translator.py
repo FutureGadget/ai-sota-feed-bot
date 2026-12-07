@@ -333,6 +333,11 @@ class ParseTest(unittest.TestCase):
         text = '{"1": "요약", "107": "<p>직접 테스트하는 것이 좋다.</p>"}\n\nWait — I must output only JSON; the above is the JSON object.'
         self.assertEqual(tr._parse(text, {"1", "107"}), {"1": "요약", "107": "<p>직접 테스트하는 것이 좋다.</p>"})
         self.assertIsNone(tr._parse('{"1": "하나"}\n{"1": "둘"}', {"1"}), "two answers")
+        self.assertIsNone(tr._parse('{"1": "초안"}\n\nCorrection: field 1 should read "최종".', {"1"}), "a correction")
+        self.assertIsNone(tr._parse('{"1": "초안"}\n\nActually, the corrected version is:', {"1"}, cut_off=True))
+        # A bare quote before a brace ends the object early: the rest is the value, not a remark.
+        self.assertEqual(tr._parse('{"1": "하나", "2": "템플릿은 "}"로 닫는다"}', {"1", "2"}), {"1": "하나", "2": '템플릿은 "}"로 닫는다'})
+        self.assertIsNone(tr._parse('{"1": "템플릿은 "}"로 닫는다. 그리고 이어서 길게', {"1"}, cut_off=True))
         self.assertIsNone(tr._parse(text, {"1", "107", "108"}), "the object still needs every key")
         self.assertEqual(tr._unparsed(text, {"1", "107", "108"}), "its keys were ['1', '107']")
 
