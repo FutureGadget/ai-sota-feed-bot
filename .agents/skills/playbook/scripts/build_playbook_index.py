@@ -26,6 +26,7 @@ from playbook_common import (
     build_source_index,
     load_json,
     validate_edition,
+    wiki_topics,
     write_json,
 )
 
@@ -42,9 +43,10 @@ def main() -> None:
     entries = []
     editions = []
     errors_total = 0
+    topics = wiki_topics()
     for path in edition_files:
         data = load_json(path, None)
-        errs = validate_edition(data)
+        errs = validate_edition(data, topics)
         if errs:
             errors_total += len(errs)
             print(f"[invalid] {path.name}:", file=sys.stderr)

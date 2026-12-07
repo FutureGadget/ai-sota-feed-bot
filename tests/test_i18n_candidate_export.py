@@ -88,6 +88,37 @@ class I18nCandidateExportTest(unittest.TestCase):
             self.assertEqual(candidate["status"], expected)
             self.assertEqual(candidate["source_hash"], source_hash)
 
+    def test_a_retired_translators_artifact_is_translated_again(self) -> None:
+        source = {"title": "Agent tracing", "summary": "Current source text"}
+        current = {"source_hash": export.render.i18n_source_hash(source)}
+        for model, expected in [
+            ("google-translate-v2", "stale"),
+            ("google/gemma-4-e4b", "stale"),
+            ("claude-sonnet-5-5", "fresh"),
+            # Redone since: the model field says what the text replaced, and the text is current.
+            ("claude-opus-5-5 (refresh of google/gemma-4-e4b)", "fresh"),
+        ]:
+            with self.subTest(model=model), patch.object(export, "_load_artifact", return_value={**current, "model": model}):
+                candidate = export._candidate(
+                    locale="ko", surface="story", ident="0123456789abcdef", source_path="/story/0123456789abcdef",
+                    source=source, include_source=False,
+                )
+            self.assertEqual(candidate["status"], expected)
+
+    def test_a_playbook_edition_the_home_page_picks_from_is_in_every_window(self) -> None:
+        with patch.object(export, "home_playbook_editions", return_value=frozenset({"2026-01-06"})):
+            self.assertTrue(export._is_within_days("playbook", "2026-01-06", {"date": "2026-01-06"}, 2))
+            self.assertFalse(export._is_within_days("playbook", "2026-01-13", {"date": "2026-01-13"}, 2))
+            self.assertFalse(export._is_within_days("daily", "2026-01-06", {"date": "2026-01-06"}, 2))
+
+    def test_the_home_page_editions_are_the_ones_the_lesson_picks_from(self) -> None:
+        export.home_playbook_editions.cache_clear()
+        cfg = export.home_sections.load_lesson_config()
+        ctx = export.home_sections.Context(export.locales.DEFAULT, export.render.ROOT / "data", export.render_home.WEB_DIR)
+        pool = export.home_sections.lesson_items(ctx, cfg)["techniques"][: cfg["techniques"]]
+        self.assertTrue(pool)
+        self.assertEqual(export.home_playbook_editions(), frozenset(item.day for item in pool))
+
     def test_default_export_omits_fresh_artifacts(self) -> None:
         payload = export.build_export(locale="ko", surfaces={"daily"}, limit=None)
         paths = {item["source_path"] for item in payload["items"]}

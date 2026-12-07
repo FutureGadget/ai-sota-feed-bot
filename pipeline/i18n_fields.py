@@ -104,7 +104,7 @@ SURFACE_CONTRACTS = {
     },
     "foundations": {
         "artifact_path": "data/i18n/<locale>/foundations/<slug>.json",
-        "translated_fields": ["title", "description", "summary", "sections[].html"],
+        "translated_fields": ["title", "question", "description", "summary", "sections[].html"],
         "preserve_fields": ["slug", "evidence", "links", "updated"],
     },
 }

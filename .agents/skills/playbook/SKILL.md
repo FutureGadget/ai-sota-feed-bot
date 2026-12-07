@@ -125,6 +125,7 @@ Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
 - Use `kind: "evergreen"` only for durable wiki guidance that cannot honestly
   be attributed to one input article. It requires `topic_url` and appears on
   `/playbook`, but is deliberately ineligible for recap embedding.
+- Set `topic_url` only to `/topic/<slug>` of a topic in `data/wiki/index.json`.
 - Every card needs a stable `id` beginning with `pb-`. When correcting an
   existing edition, preserve a card's `id` if it still represents the same
   takeaway.

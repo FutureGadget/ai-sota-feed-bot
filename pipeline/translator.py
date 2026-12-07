@@ -150,6 +150,11 @@ def default_surfaces(surface: str) -> list[str] | None:
     return [str(v) for v in value] if isinstance(value, list) else None
 
 
+def retired_translators() -> frozenset[str]:
+    """The ``model`` names whose artifacts are translated again, whole (``retired_translators`` in the policy)."""
+    return frozenset(str(name) for name in _read_policy().get("retired_translators") or [])
+
+
 def field_version(surface: str) -> int:
     """The surface's reuse version: a stored translation is reused only under the same value.
 
@@ -383,21 +388,69 @@ def _user_message(context: str, fields: dict[str, str], max_context_chars: int) 
     return "\n\n".join(parts)
 
 
-def _parse(text: str, keys: set[str]) -> dict[str, str] | None:
-    """The reply as a field dict, or None when it is not the JSON object asked for."""
+def _unfenced(text: str) -> str:
     body = text.strip()
     fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", body, re.DOTALL)
-    if fenced:
-        body = fenced.group(1)
-    try:
-        parsed = json.loads(body)
-    except json.JSONDecodeError:
+    return fenced.group(1) if fenced else body
+
+
+def _parse_unescaped(body: str, keys: set[str]) -> dict[str, str] | None:
+    """A reply that is the JSON object asked for except for bare double quotes inside its values.
+
+    A translated ``html`` field carries quoted attributes and quoted titles,
+    and the model sometimes writes those quotes unescaped. The keys are known,
+    so each value is the text between its key and the next one.
+    """
+    marks = sorted((m.start(), m.end(), m.group(1)) for m in re.finditer(r'"([^"\n]+)"\s*:\s*"', body) if m.group(1) in keys)
+    # A key that shows up twice, or not at all, leaves no way to tell the values apart.
+    if sorted(key for _, _, key in marks) != sorted(keys) or not body.startswith("{") or not body.endswith("}"):
         return None
+    out = {}
+    for i, (_, begin, key) in enumerate(marks):
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(body) - 1
+        raw = body[begin:end].rstrip().removesuffix(",").rstrip()
+        # Text that reads as one more key is a reply with other keys, not a value.
+        if not raw.endswith('"') or re.search(r'"[^"\n]*"\s*:\s*"', raw[:-1]):
+            return None
+        # An escape pair stays as written; every other double quote is a bare one.
+        escaped = re.sub(r'\\.|"', lambda m: '\\"' if m.group() == '"' else m.group(), raw[:-1], flags=re.DOTALL)
+        try:
+            out[key] = json.loads(f'"{escaped}"', strict=False)
+        except json.JSONDecodeError:
+            return None
+    return out
+
+
+def _parse(text: str, keys: set[str]) -> dict[str, str] | None:
+    """The reply as a field dict, or None when it is not the JSON object asked for.
+
+    Two slips in an otherwise right reply are read through: a line break
+    written inside a string as it is, and a bare double quote inside a value.
+    """
+    body = _unfenced(text)
+    try:
+        parsed = json.loads(body, strict=False)
+    except json.JSONDecodeError:
+        parsed = _parse_unescaped(body, keys)
     if not isinstance(parsed, dict) or set(parsed) != keys:
         return None
     if not all(isinstance(v, str) for v in parsed.values()):
         return None
     return parsed
+
+
+def _unparsed(text: str, keys: set[str]) -> str:
+    """Why ``_parse`` refused the reply, with the text around the place it stopped reading."""
+    body = _unfenced(text)
+    try:
+        parsed = json.loads(body, strict=False)
+    except json.JSONDecodeError as exc:
+        return f"{exc.msg} at character {exc.pos} of {len(body)}, near {body[max(0, exc.pos - 80):exc.pos + 80]!r}"
+    if not isinstance(parsed, dict):
+        return f"it was a JSON {type(parsed).__name__}"
+    if set(parsed) != keys:
+        return f"its keys were {sorted(parsed)}"
+    return "a value was not a string"
 
 
 def request_json(
@@ -444,8 +497,8 @@ def request_json(
             error = TranslationError(f"{key}: reply hit the {limit}-token output limit")
             break
     else:
-        # The reply is public page text; its start is the only clue to why it did not parse.
-        error = TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}; it began {text[:200]!r}")
+        # The reply is public page text, so the log can hold the part that did not parse.
+        error = TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}: {_unparsed(text, keys)}")
     error.cost_usd = cost
     raise error
 

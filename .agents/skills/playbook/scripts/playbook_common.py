@@ -31,6 +31,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Collection
 from datetime import date, datetime, time, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -356,8 +357,15 @@ CLAIM_WORDING_RE = re.compile(
 )
 
 
-def _valid_topic_url(value: Any) -> bool:
-    return bool(re.match(r"^/topic/[a-z0-9][a-z0-9-]*$", str(value or "").strip()))
+def wiki_topics() -> frozenset[str]:
+    """The slugs of the wiki topics that have a page at ``/topic/<slug>``."""
+    index = load_json(ROOT / "data" / "wiki" / "index.json", {})
+    return frozenset((index.get("nodes") or {}) if isinstance(index, dict) else ())
+
+
+def _valid_topic_url(value: Any, topics: Collection[str]) -> bool:
+    url = str(value or "").strip()
+    return url.startswith("/topic/") and url.removeprefix("/topic/") in topics
 
 
 def _source_index_row(card: dict[str, Any], edition: dict[str, Any]) -> dict[str, Any]:
@@ -402,8 +410,11 @@ def build_source_index(
     return dict(sorted(index.items())), []
 
 
-def validate_edition(data: Any) -> list[str]:
-    """Return a list of human-readable validation errors (empty == valid)."""
+def validate_edition(data: Any, topics: Collection[str]) -> list[str]:
+    """Return a list of human-readable validation errors (empty == valid).
+
+    ``topics`` holds the wiki topic slugs a card's ``topic_url`` may name.
+    """
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["edition must be a JSON object"]
@@ -437,8 +448,8 @@ def validate_edition(data: Any) -> list[str]:
         if eff is not None and str(eff).lower() not in VALID_EFFORT:
             errors.append(f"cards[{i}] 'effort' must be one of {sorted(VALID_EFFORT)}")
         if kind == "evergreen":
-            if not _valid_topic_url(card.get("topic_url")):
-                errors.append(f"cards[{i}] evergreen card needs a valid 'topic_url'")
+            if not _valid_topic_url(card.get("topic_url"), topics):
+                errors.append(f"cards[{i}] evergreen card needs a 'topic_url' of an existing wiki topic")
             continue
         if kind != "source-backed":
             continue
@@ -449,8 +460,8 @@ def validate_edition(data: Any) -> list[str]:
         if str(card.get("source_sid") or "") != expected_sid:
             errors.append(f"cards[{i}] 'source_sid' does not match 'source_url'")
         topic_url = card.get("topic_url")
-        if topic_url and not _valid_topic_url(topic_url):
-            errors.append(f"cards[{i}] has invalid 'topic_url'")
+        if topic_url and not _valid_topic_url(topic_url, topics):
+            errors.append(f"cards[{i}] 'topic_url' names no existing wiki topic: {topic_url}")
         evidence = card.get("evidence")
         if not isinstance(evidence, dict):
             errors.append(f"cards[{i}] source-backed card needs an 'evidence' object")
