@@ -1057,6 +1057,12 @@ the reader order, `lib/reader-order.js`; spec
   (`pipeline/brief_replay.py`) has no traction history, so it scores every
   open-route card as unvouched; compare replays with each other, not with the
   served Brief.
+- **The deploy compiles `data/wiki/index.json` and the Foundations index
+  again** (`scripts/build_site.py`). A builder change that is not committed
+  with its rebuilt index gives production another source hash than the one the
+  translations were written for, so they read as stale there and nowhere else.
+  `tests/test_wiki_build.py` compares the committed wiki index with the
+  builder's.
 - **`data/served/` is deploy output and must never be committed.**
   `readBriefLedger`, `getRecentItems` and the updates handler return a
   `served/*.json` file when one exists, and `scripts/build_served_data.mjs`

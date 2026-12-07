@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-08 (The committed wiki index is the one the builder compiles)
+
+- **Decision:** `data/wiki/index.json` is committed as `pipeline/build_wiki.py` compiles it, and `tests/test_wiki_build.py` fails when the two differ. A change to the builder commits the rebuilt index in the same pull request.
+- **Context / Problem:** #727 (2026-12-07) made the builder compile a topic's `summary` as plain text and left the committed index to the next wiki routine run, which had not come by the evening. The deploy compiles the index again (`scripts/build_site.py`), so production held the new summary for 10 of 25 topics while the repository, and the translation run that reads it, held the old one. Those topics had another source hash in production than the one their translations were written for: after the translation run of 16:07 UTC every home payload on `main` was translated, and the deployed ones still showed the three Agent Know-How lines in English in all three languages, with the 30 translated topic pages out of the sitemap.
+- **Impact:** `data/wiki/index.json` rebuilt (10 summaries lose their emphasis marks), the pages of those topics and `web/map.html` rendered again. The 30 translations are stale on `main` too until the next translation run, which sends one field a page.
+- **Rollback:** Revert the commit; production goes back to differing from the repository.
+
 ## 2026-12-08 (The translation log says what a refused translation changed and what the run cost)
 
 - **Decision:** The warning for an `html` translation that changed the markup names the tags it lost and added (`i18n_fields.markup_change`). `translate_static_locale_done` prints `usd`, the language's part of this run, beside `usd_month`, the ledger's total for the month (was `usd_spent`).

@@ -221,5 +221,18 @@ class WikiBuildTest(unittest.TestCase):
         self.assertEqual(html, "<ul><li>first line continues here</li><li>second <em>point</em></li></ul>")
 
 
+class CommittedIndexTest(unittest.TestCase):
+    def test_the_committed_index_is_what_the_builder_compiles(self) -> None:
+        # The deploy compiles the index again. A committed copy that differs
+        # gives a topic another source hash in production than the one its
+        # translations were written for, and they read as stale there only.
+        compiled, errors = build_wiki.compile_wiki()
+        self.assertEqual(errors.items, [])
+        committed = json.loads((build_wiki.WIKI_DIR / "index.json").read_text(encoding="utf-8"))
+        compiled.pop("generated_at")
+        committed.pop("generated_at")
+        self.assertEqual(json.loads(json.dumps(compiled)), committed, "run `python pipeline/build_wiki.py` and commit data/wiki/index.json")
+
+
 if __name__ == "__main__":
     unittest.main()
