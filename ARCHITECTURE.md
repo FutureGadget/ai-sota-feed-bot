@@ -51,6 +51,7 @@ Editor-deck selection (offline / behind --selector, docs/how-to/deck-selector-be
 Reader-facing derivatives (built from the durable story store):
    pipeline/story_store.py sync      -> data/stories/   (/story/<sid> permalinks)
    pipeline/watch.py build           -> data/watch/, web/watch-data.json (watchlist entities)
+   pipeline/home_sections.py record  -> data/lesson/shown.json (the home page's lesson of today and tomorrow)
    pipeline/build_storylines.py      -> data/storylines/ (/storylines cross-day threads)
    pipeline/render_static_pages.py   -> web/ static pages + sitemap
    pipeline/render_home.py           -> web/index.html + web/<locale>/index.html

@@ -30,6 +30,7 @@ pipeline/traction.py refresh           -> data/processed/traction.json + each Br
    also looks up the judged pool rows a recap can take that need a vouch, so recap builds stay offline)
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
+pipeline/home_sections.py record       -> data/lesson/shown.json (the home page's technique and concept of today and tomorrow)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
                                           + web/home-sections[-<code>].json (pipeline/home_sections.py)
 pipeline/render_home.py                -> web/{index,subscribe,offline,playbook}.html + web/<locale>/{index,subscribe,offline}.html (every language, from ui/templates/; web/<locale>/playbook.html only where data/i18n/<locale>/playbook/ exists) + web/site[-<code>].webmanifest (one web app manifest per language) + web/source-names.json (source display names for the recap shells) + web/ui-text-<code>.js (window.UI and t() for the shared scripts on generated static pages in that language)
@@ -307,7 +308,13 @@ See `docs/status/home-section-metrics.md`.
     editorial catalog's publication checks and writes
     `web/home-sections[-<code>].json`, plus the crawler copy in each home page
     (`<!-- sections-seed:start/end -->`). A registry of one builder per section
-    id, in `config/home_sections.yaml` order. Called by `render_static_pages.py`
+    id, in `config/home_sections.yaml` order. The same payload carries `lesson`,
+    the Playbook technique and the Foundations concept the rail's "Today's
+    lesson" shows on each day: the days on record in `data/lesson/shown.json`,
+    then the days planned after them. `record` (the hourly run, its only
+    writer) puts today and tomorrow on that record; a new item shows from the
+    first day a run leaves open, never by changing a recorded day. Called by
+    `render_static_pages.py`
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
   - `community.py` — validates agent-written Community posts against their
@@ -496,8 +503,9 @@ See `docs/status/home-section-metrics.md`.
   More select), then the list, with only the watchlist module (readers who
   watch something) between them. On the default Brief the list opens with
   "Today in 30 seconds" (the first five stories, each with its why line,
-  beside a rail that holds the home sections' "Also new" index, the daily
-  recap link and the email signup), then "The rest of the brief" to its last
+  beside a rail that scrolls with them and holds today's lesson (one Playbook
+  technique and one Foundations concept, in full), the home sections' "Also
+  new" index, the daily recap link and the email signup), then "The rest of the brief" to its last
   story, then the rest of the window under a collapsed fold. After the finish
   line, `home-sections.js` + `home-sections.css` (ES module, loaded by the home
   pages only) draw the "Beyond today" zone from `web/home-sections[-<code>].json`
@@ -554,7 +562,8 @@ See `docs/status/home-section-metrics.md`.
   output (`tests/test_home_template.py` fails on a stale page). Each carries a
   generated `<!-- feed-seed:start/end -->` region (crawler/no-JS snapshot of the
   top ranked items) that `render_static_pages.py` owns, and a
-  `<!-- sections-seed:start/end -->` region (the home sections as plain links)
+  `<!-- sections-seed:start/end -->` region (the newest technique and concept,
+  then the home sections as plain links)
   that `pipeline/home_sections.py` writes from the same payload as
   `web/home-sections*.json`. The head's inline script sets `data-scripted` on
   `<html>` and one rule hides that region from scripted readers.
@@ -643,7 +652,10 @@ See `docs/status/home-section-metrics.md`.
     modules (null until they ship) and `review_after_weeks`, read by
     `pipeline/home_section_metrics.py` and `ops_daily_summary.py`
   - `home_sections.yaml` - the home sections: their order, each one's rhythm
-    (`period_days`), whether it collapses once stale, item counts and the comment cap
+    (`period_days`), whether it collapses once stale, item counts and the comment
+    cap, and `lesson`: how many days of the rail lesson the payload holds, the
+    heaviest effort a technique may carry (`max_effort`) and how many of the
+    newest cards and concepts a day picks from
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -903,6 +915,13 @@ See `docs/status/home-section-metrics.md`.
   `pipeline/collect_skills.py run` via
   `skills-refresh.yml` (6h). Phase 1: no page or API reads `latest.json` yet.
   Schema: `docs/generated/db-schema.md`
+- `data/lesson/shown.json` - the record of the home page's lesson: the
+  Playbook card and the Foundations concept of each UTC day, and the items the
+  last run knew (a recorded day never changes, 180-day retention).
+  `pipeline/home_sections.py record` writes through tomorrow in the hourly
+  feed run and nothing else writes it; the payload builder reads it. Offline,
+  not in R2. Spec: `docs/product-specs/home-sections.md`, "Today's lesson in
+  the rail"
 - `data/watch/index.json` + `web/watch-data.json` - watchlist entities
   (`config/watch.yaml`) with their recent matching stories; written by
   `pipeline/watch.py build` in the feed run. The first feeds watchlist email
@@ -910,7 +929,7 @@ See `docs/status/home-section-metrics.md`.
   reader sees only once they watch something (`web/watchlist.js`).
   Spec: `docs/product-specs/watchlist.md`
 - `web/home-sections.json` + `web/home-sections-<code>.json` - the home
-  sections per language (`pipeline/home_sections.py`, config
+  sections and the rail lesson's days per language (`pipeline/home_sections.py`, config
   `config/home_sections.yaml`), written with the static pages; no build
   timestamp. Schema: `docs/generated/db-schema.md`
 - `data/feedback/` — `events.jsonl`, `ctr_clicks.json`, `source_adjustments.json`

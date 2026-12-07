@@ -10,6 +10,23 @@
 # stale_collapses  true: the section collapses for every reader once its
 #                  updated_at is older than 2 * period_days
 # The other keys are the section's item counts and text caps (characters).
+#
+# lesson           "Today's lesson" in the rail beside the top five: one Playbook
+#                  card (a technique) and one Foundations concept a day. The
+#                  hourly run records each day's pick in data/lesson/shown.json
+#                  (pipeline/home_sections.py record).
+#   days           how many days the payload holds: the days on record from
+#                  yesterday, then the days planned after them
+#   max_effort     the rail says "Try this today", so a card tagged with a
+#                  heavier effort (low < medium < high) never shows
+#   techniques     an open day picks among this many of the newest cards
+#   concepts       and among this many of the most recently updated concepts
+
+lesson:
+  days: 28
+  max_effort: medium
+  techniques: 24
+  concepts: 60
 
 sections:
   - id: storylines

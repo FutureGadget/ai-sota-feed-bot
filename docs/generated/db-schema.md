@@ -987,6 +987,22 @@ by `lib/editorial-catalog.js`; no agent-authored field is newly required.
 See `docs/product-specs/nav-update-indicators.md` for source mappings, cadence,
 migration, inclusion/exclusion rules and browser state.
 
+## Lesson record (`data/lesson/`)
+
+- `data/lesson/shown.json` - what the home page's lesson showed on each day:
+  `{techniques: {shown, known}, concepts: {shown, known}}`. `shown` maps a UTC
+  day (`YYYY-MM-DD`) to the list of its picks (a Playbook card id, or
+  `foundations:<slug>`). A day has one pick and never changes; it gains a
+  second only when the first can no longer be drawn (its edition or concept
+  was withdrawn), and the last one is the pick now. `known` is the pool the
+  last run saw, newest first, as `[id, own day]` pairs: days are picked from
+  it, so nothing that lands between two runs moves a planned day. Days older
+  than 180 days are dropped. Written only by the hourly feed run
+  (`python pipeline/home_sections.py record`), which records through
+  tomorrow; a file it cannot read is left alone and the step fails. Read by
+  `pipeline/home_sections.py` when it builds `web/home-sections*.json`. Not in
+  R2 and read by no API.
+
 ## Watchlist (`data/watch/`)
 
 Written by `pipeline/watch.py build` in the feed run, after
@@ -1055,6 +1071,29 @@ the section page. On a language other than the default, an item has
 when any text field it shows has no current translation (the whole item is then
 English). Translations are the current `data/i18n/<code>/` artifacts; a
 community thread is the post's own `threads[<code>]`.
+
+`lesson` (left out when both lists are empty; an empty list is left out) holds
+what the rail's "Today's lesson" shows on each day. Each list has one entry
+per day, the days in a row, `lesson.days` (28) of them
+(`config/home_sections.yaml`): the days on record in `data/lesson/shown.json`
+from the day before its last but one (yesterday), each with the last pick on
+its list, then the days planned after the record (`lesson_days` in
+`pipeline/home_sections.py`; the rule is in
+`docs/product-specs/home-sections.md`). The page looks its day up
+(`lessonOfTheDay` in `web/home-sections.js`). `day` is the day the entry
+shows, not the day it was published; one item can hold several days.
+
+- `techniques` - one Playbook card per day, from the published editions (the
+  publication rules of the `playbook` section): `{id (the card's own id),
+  href (its edition), localized_href?, day, title, area, effort, problem,
+  apply, result, lang?}`. A card without an id or with an empty text field
+  never shows, nor one whose `effort` is above `lesson.max_effort` (`medium`:
+  no `high` card). An edition's cards are translated only when its translation
+  is current and complete for every card, else all of them are English with
+  `"lang": "en"`.
+- `concepts` - one published Foundations concept per day: `{id, href,
+  localized_href?, question, summary, day, lang?}`, the text as the
+  `foundations` section computes it.
 
 ## Web Push (`push/` in R2, never in git)
 

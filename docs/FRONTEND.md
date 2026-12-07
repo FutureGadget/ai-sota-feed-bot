@@ -236,9 +236,10 @@ Examples: `docs/assets/share-images-2026-11-07/` (current) and
 
 ## Feed front page
 
-`web/front-page.css` sets the Brief's first five stories as "Today in 30
-seconds" (a lead and four more, each with its why line, floated down the text
-column beside the `.fp-rail` aside), stories 6 to 12 as rows, and styles every
+`web/front-page.css` sets the masthead (the title, its one-line deck and the
+status line), the Brief's first five stories as "Today in 30 seconds" (a lead
+and four more, each with its why line, floated down the text column beside the
+`.fp-rail` aside, which scrolls with them), stories 6 to 12 as rows, and styles every
 story card as a headline plus one source line, with share, hide, feedback and
 the ranking reason in a `details.card-more` panel behind an ellipsis icon. On
 desktop every row is a two-column grid whose source column lines up with the
@@ -251,14 +252,20 @@ wrapping them; keep `#list > article` as the card contract. Contract:
 ## Home sections
 
 `web/home-sections.js` (an ES module the home pages load) and
-`web/home-sections.css` draw the "Beyond today" zone after the Brief and the
-rail's "Also new" index. The page fetches `/home-sections.json` (or
+`web/home-sections.css` draw the "Beyond today" zone after the Brief and, in
+the rail, today's lesson (`[data-home-lesson]`) and the "Also new" index
+(`[data-home-index]`). The rail is a size container (`.fp-rail-in`), so the
+lesson's Problem, Apply and Result labels stack above their text when it is
+narrower than 22rem. The page fetches `/home-sections.json` (or
 `/home-sections-<code>.json`) beside the feed and hands it over in
 `window.homeSectionsHost`, with its last visit, relative-time, link and
 analytics helpers and the default-view predicate (`onHomeDefaultView()`). The
-module keeps its rules pure (`sectionState`, `sectionNews`, one renderer per
-section id in `SECTIONS`) for `tests/test_home_sections_ui.mjs`, and touches
-the DOM and storage only in `mount()`. It replaces the crawler copy in
+module keeps its rules pure (`sectionState`, `sectionNews`, `lessonOfTheDay`,
+which looks today up in the days the build laid out, one renderer per section
+id in `SECTIONS`, `lessonHtml`) for
+`tests/test_home_sections_ui.mjs`, and touches the DOM and storage only in
+`mount()`. The page rebuilds the rail on each feed render, so `sync()` fills
+both rail slots again after each rebuild. It replaces the crawler copy in
 `#homeSections` and adds `hs-live`; until then the head rule
 `html[data-scripted] .home-sections:not(.hs-live)` hides the copy. Contract:
 `docs/product-specs/home-sections.md`.
