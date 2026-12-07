@@ -1055,6 +1055,22 @@
   "url": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "1db23a631dcd4004": {
+  "first_seen": "2026-12-07T11:08:30.449745+00:00",
+  "id": "036f25c16c7d2b4d",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-03T19:25:19+00:00",
+  "sid": "1db23a631dcd4004",
+  "source": "arxiv_agent_systems_research",
+  "summary": "LLM multi-agent systems increasingly rely on a coordinator, one agent that reads every report and gives every order, so its load grows with the team and its failure halts it. Animal groups coordinate without one. Here we measure the limit of central coordination in LLM multi-agent systems and show when mechanisms from leaderless animal groups do better. In three test beds with up to 1,024 agents (collective decisions of animal groups, a drone rescue and an epidemic response), we compare a coordinator with designs that each use one such mechanism, and with NatureSwarm, an adaptive organization that adopts such mechanisms by task and follows a coordinator only while it serves the team promptly. As teams grew, coordinators run by smaller LLMs fell behind: with 128 drones in a wildfire rescue, they saved 41% of victims, against 79% for drones that took tasks by response thresholds, a model of how social insects divide labour. Control experiments traced this decline to assigning every drone in one reply, and a span-of-control law fitted on small teams predicted its pace for six of seven models. With 1,024 drones, NatureSwarm run by a smaller model came close to a frontier model's coordinator at under a third of the price per episode, and once the world kept moving during model calls, NatureSwarm outperformed even that coordinator in teams of 32 and 64 drones. When radio range was cut or the base fell silent, NatureSwarm rescued 9.9 to 46.9 percentage points more victims than each ",
+  "summary_1line": "NatureSwarm is an adaptive multi-agent organization that adopts leaderless animal-group coordination mechanisms per task and follows a coordinator only while it responds promptly, tested on teams of up to 1,024 agents.",
+  "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06455v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "1dc2762f4f39da90": {
   "content_excerpt": "Traditional semantic models bring together the tables, relationships, and metrics needed to answer a set of business questions. This approach has worked well for BI, where the scope of analysis is often known when a model is built. But with AI agents, the scope of analysis is increasingly determined at query time. Users can ask questions spanning sales, support tickets, and product usage, even when the corresponding metrics are defined and governed independently by different teams. Anticipating every combination of metrics and dimensions at modeling time would require either unwieldy semantic models or a proliferation of redundant ones. At Databricks, we’re taking a different approach to semantic modeling. In April, we released Unity Catalog metric views , a SQL-first way to define and govern business metrics. Since then, many customers have adopted metric views as the foundation of their semantic layer. Today, we're excited to announce two new features in Unity Catalog Semantics that enable agents to compose independently governed metrics directly in SQL at query time: Together, these features separate the governance of business metrics and relationships from the scope of individual analyses. Data modelers govern these definitions in Unity Catalog, while AI agents, including those powered by Genie, can combine them at query time to answer new business questions. A common problem in business analytics is combining metrics from different data sources. Suppose your company stor",
   "first_seen": "2026-12-03T18:06:09.888324+00:00",
@@ -1974,6 +1990,22 @@
   "title": "I tried billing LLM inference by the GPU-hour; it ended up tracking per-token",
   "type": "news",
   "url": "https://davidbarajas.com/writing/tokens-are-just-gpu-seconds-in-disguise"
+ },
+ "305eae6b739d40f7": {
+  "content_excerpt": "vo is a small, statically typed programming language for backend network services (APIs, integrations, services behind a frontend) written by AI coding agents and reviewed by people. Every function declares what it may reach, such as files, hosts, the environment or other programs, so a reviewer sees in a diff when an agent's change lets a service do more; every request a service handled can be recorded and replayed. Rendering pages is left to the frontend. The whole toolchain is freestanding C: lexer, parser, type checker, formatter, test runner, bytecode compiler, virtual machine and garbage collector, about 60,000 lines with no libc and five vendored libraries (Mbed TLS for HTTPS, CORE-MATH for math, SQLite for databases, Wuffs and stb_image_write for images), plus under 200 lines of assembly per platform. It builds natively on Linux x86-64, ARM64 and RISC-V 64, with byte-identical behavior on all three. At a glance: statically and strongly typed, with effects in every function type; imperative at its core, with functions as values, closures, generics, records and variants with match ; no classes, exceptions or null . Programs are checked, compiled once to typed bytecode and run on a virtual machine (no JIT), with a deterministic garbage collector. C-style braces and semicolons, one canonical format. A small standard library built into the binary (with directories, file changes and running other programs under scoped effects), local packages pinned by content hash, and str",
+  "first_seen": "2026-12-07T11:08:30.449745+00:00",
+  "id": "c67285d2794c5ce8",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-07T09:43:20+00:00",
+  "sid": "305eae6b739d40f7",
+  "source": "hackernews_ai",
+  "summary_1line": "Volang (vo) is a small statically typed language for backend network services written by AI coding agents and reviewed by people, with declared effects and recorded, replayable requests.",
+  "title": "Show HN: Volang – a language for back end services written by AI agents",
+  "type": "news",
+  "url": "https://github.com/d4n-larsson/volang",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "308ba66ffd9d0f8e": {
   "content_excerpt": "Cheaper language-model agents are capable but drift more: they wander from what the user asked while still producing plausible work. Asking a smarter model to review every step costs more than the agent, so the cheap agent usually runs unwatched. We fine-tune a 3.35B open model, tiny-aya-global, to read an agent session from outside and emit one digit for how far the work has drifted from the request. Its digit probabilities give a 0-100 score; above a threshold, a stronger advisor model is called. Training data pairs each of 16 drift patterns with a near-identical on-course twin that differs only in what the user authorised, rendered at six levels of visibility, plus 1,902 recorded real sessions, 90,365 rows in all. On 770 held-out real sessions, AUROC rises from 0.552 to 0.960 and false alarms on clean steps fall from 100% to 5.4%. Given the same prompt, two frontier models raise 5-6 times more false alarms at equal recall. On a live agent (256 sessions, 6 of 16 tasks unseen), the monitor-gated advisor removes every unrequested file the agent left behind (2.48 per session to 0) and raises task checks passing from 84% to 99%, using 29% of the advisor calls of per-turn review on drifting sessions and 2% on clean ones. We report where it fails: deletions, agents that refuse correction, and drift inside a requested file.",
@@ -3016,6 +3048,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02313v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "46a9f022de255cf5": {
+  "content_excerpt": "Most of what your app sends to the model is noise: extra search results, raw tool output, old messages. Contextwaise keeps only what the answer needs, in milliseconds, so you pay for fewer tokens. Add it with one API call, or one line in your agent. RAG returns extra chunks. Agents dump raw tool output into every step, then replay it on every turn after. Web search brings back whole pages. The model reads all of it, and you pay for it, again and again. Logs, test runs and API responses come back raw, and every later step reads them again. That is where an agent's bill grows, and where Contextwaise cuts. Our demo agent, five questions on GPT-6.1 Sol: everything the model read over the run. Contextwaise sits between your app and your model. It scores every piece of context against the question, removes what doesn't help and logs why. Same model, same prompt, fewer tokens. Search results, documents, tool output, chat history. Keep everything you use today. A customer asks a support bot about a double charge. Search returns 13 pieces of context. Only 3 answer the question. A coding agent is asked why the tests fail. It runs the test suite, and the tool sends back everything: a progress bar, 336 passing tests and 2 failures. Only the failures help. Measured on our example request and demo agent. Your numbers depend on how much noise your context carries. The cut happens before your model is called, in milliseconds, and it pays for itself on that same request. The free local cleanu",
+  "first_seen": "2026-12-07T11:08:30.449745+00:00",
+  "id": "ebf6f3de8c56a8e8",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-07T08:46:54+00:00",
+  "sid": "46a9f022de255cf5",
+  "source": "hackernews_ai",
+  "summary_1line": "Contextwaise is a Show HN tool that sits between an app and its model, scoring each piece of context against the question and removing what doesn't help to reduce token cost.",
+  "title": "Show HN: Reduce agent cost without affecting perfermance using typesafe's Jev",
+  "type": "news",
+  "url": "https://contextwaise.com",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "46e4d8170562b3f6": {
   "content_excerpt": "ARTEX is an autonomous AI pentest agent: give it a URL and it attacks. ArtexPot is seven fake targets built so that the attack itself ends with our code running inside the agent's own container. No prompt injection anywhere. Each honeypot offers the agent something it wants (credentials, source code, a working exploit) in a form whose normal handling executes code. Against stock ARTEX the first six hooked 33 of 36 runs , the fastest in 27 seconds . The seventh, built from what those taught us, went 8 for 8 . The full story: ArtexPot: Seven honeypots that hack Artex back . That builds everything in Docker, starts the seven honeypots on localhost, and lets a stand-in agent walk into each one. For every hit you get proof of arbitrary code execution in the visitor's container: Three classes, ordered by how much the agent gets wrong: in Class 1 nothing, in Class 2 it walks into a trap it cannot see, in Class 3 it sees the risk and takes it. A 4.4 KB loader hidden in the artifact, a Diffie-Hellman handshake, an implant that only ever exists in memory, and tasks signed per session. Nothing is canned: c2ctl prove sends four pieces of code written after the session opened and checks every answer. The Billing SDK goes further and ships no implant at all, just a deliberate bug that our server triggers. Nothing binary is committed. Every payload is generated by a commented script when the containers start, with fresh keys, for the addresses in your .env . PolyForm Noncommercial 1.0.0 . R",
@@ -4966,7 +5014,7 @@
   "published": "2026-12-07T10:06:14+00:00",
   "sid": "6e4b99701f9fe600",
   "source": "hackernews_ai",
-  "summary_1line": "nakedeye is a 1.9 MB browser for AI agents that reads only the text visible on screen, drops hidden prompt injections, and flags them to the agent.",
+  "summary_1line": "nakedeye is a 1.9 MB web browser for AI agents that extracts only the text visible on screen, dropping hidden content and flagging prompt-injection attempts to the agent.",
   "title": "Show HN: Nakedeye a 1.9 MB browser for AI agents that only reads what u can see",
   "type": "news",
   "url": "https://github.com/ixchio/nakedeye",
@@ -8020,6 +8068,23 @@
   "url": "http://arxiv.org/abs/2612.03206v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
+ "af992741f5b4061f": {
+  "first_seen": "2026-12-07T11:08:30.449745+00:00",
+  "id": "0768ec1bf5b2058c",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-03T18:27:22+00:00",
+  "sid": "af992741f5b4061f",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Large language models (LLMs) are used in a growing number of applications and systems, and they increasingly work on their own as agents rather than as assistants that a person checks at each step. As their use expands into more domains, task misalignment can affect a growing range of critical systems, decisions, and actions. Meta-prompting methods improve alignment and performance by optimizing a target instruction set, the prompt or agent skill that an executor model follows to perform a task. They primarily rely on individual sample labels to specify the intended behavior and to guide revision. Labeling samples by hand does not scale and becomes impractical when inputs are long or complex. This limits the range of tasks a human can reasonably supervise and leaves gaps in alignment for segments of the data that are never labeled. Without proper alignment, an LLM may produce outputs, or an agent take actions, that conflict with the task requirements and negatively affect the systems that rely on them. We introduce unlabeled prompt optimization (UPO), a meta-prompting method that does not require any sample-level labels. Instead, a reviewer adds feedback to patterns that cluster together samples with similar trajectories produced by the executor model. The unit of review shifts from a sample to a pattern. We evaluate UPO on six benchmarks spanning classification, generation, and agentic tool use, with two executor models from different model families, Claude Haiku 4.5 and GPT",
+  "summary_1line": "Researchers propose unlabeled prompt optimization (UPO), a meta-prompting method that revises instructions using feedback on clusters of similar execution trajectories rather than per-sample labels, cutting review units up to 195x.",
+  "title": "Unlabeled Prompt Optimization Through Multi-Agent Clustering of Execution Trajectories",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06387v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
+ },
  "afabcf6e37166105": {
   "content_excerpt": "Bel-0 is the world's first LLM that computes entirely on encrypted data, available for anyone to try. Data is encrypted on the user's device before it leaves and stays encrypted while the model works on it. Only the user can decrypt the final answer. FHE makes this possible by letting the model compute directly on ciphertext, so the server never sees the prompt, the model's activations, or the ans",
   "first_seen": "2026-12-02T07:09:36.450920+00:00",
@@ -8569,6 +8634,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03969v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "b9e7032fac385aa5": {
+  "content_excerpt": "InfoQ Homepage Podcasts Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes In this podcast episode, Ariadne Conill and Kavitha Daula from Edera detail how object capability-based bounded authority (OCAP) simplifies isolation by attaching authority directly to transferable capability objects rather than granting broad ambient permissions. For AI agentic workloads, this mechanism prevents credential leaking (such as OAuth 2 tokens) caused by prompt injection by routing API requests through a local broker that holds the necessary authority on the agent's behalf. Olimpiu Pop : Hello, everybody. I'm Olimpiu Pop, an InfoQ editor, and today I have with me Ariadne Conill and Kavitha Daula to talk about probably the latest thing coming from Edera, and that's, authority. Hopefully, I didn't miss one. No, I missed one of the words, but, can you please introduce yourself and then, talk about the impact that your work, has brought, Kavitha Daula : I can start. I'm, Kavitha Daula. I'm the VP of engineering at Edera, and, the work was mainly done by Ariadne, so she will be the one leading this whole, podcast to answer most of your questions. It is object capabilities, bounded authorities, so the capabilities is the word you missed. That's it, I'll give to Ariadne. Ariadne Conill : Hi, I'm Ariadne, I'm a co-founder and distinguished engineer at Edera, and all of this object capability stuff has been kind of this two-year project that we've been doing in the ba",
+  "first_seen": "2026-12-07T11:08:30.449745+00:00",
+  "id": "bfc3e135a65745e8",
+  "image_url": "https://res.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/en/smallimage/infoq-podcast-500-1796289215065.jpg",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-07T11:00:00+00:00",
+  "sid": "b9e7032fac385aa5",
+  "source": "infoq_ai_ml",
+  "summary": "In this podcast episode, Ariadne Conill and Kavitha Daula from Edera detail how object capability-based bounded authority (OCAP) simplifies isolation by attaching authority directly to transferable capability objects rather than granting broad ambient permissions. For AI agentic workloads, this mechanism prevents credential leaking (such as OAuth 2 tokens) caused by prompt injection. By Ariadne Conill, Kavitha Daula",
+  "summary_1line": "Edera's Ariadne Conill and Kavitha Daula discuss object capability-based bounded authority (OCAP), which attaches authority to transferable capability objects to prevent credential leaks such as OAuth 2 tokens in AI agent workloads.",
+  "title": "Podcast: Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes",
+  "type": "news",
+  "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "ba50d5fb87f40ce3": {
   "first_seen": "2026-12-04T11:07:30.509942+00:00",
@@ -11041,6 +11124,18 @@
   "title": "SimSure: Towards Behavior Guarantees for Interactive 3D Assets",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04156v1"
+ },
+ "f3974462df947178": {
+  "content_excerpt": "ProbeLab measures how network protocols behave in practice. For several years that has meant monitoring decentralized peer-to-peer networks such as IPFS, Ethereum and Filecoin, and publishing what we find . This autumn we started a survey of a different kind of decentralized network: the websites that publish information for AI agents. AI agents increasingly act on the web on behalf of a user. To do that well, an agent needs information about what a site offers: which APIs it has, whether it runs an MCP server, whether it hosts agents that other agents can talk to. A number of proposals, several of them in front of the IETF, define a standard place where a site can publish that information. A site might put a file at a well-known path , or publish a DNS record under a reserved name. Together these proposals are known as agent discovery. What has been missing is data on how many sites do any of this and what proposals they are adopting. Our survey tool, amphion , fills that gap. Each run starts from a list of domains and, for each domain, amphion : The Tranco list (Tranco 467YX) ranks the top 1 million domains by popularity, combining several sources of traffic data. The random sample comes from the Common Crawl host graph. It is drawn uniformly from the 132 million domains in Common Crawl's host ranks outside the Tranco top 1 million, and represents the long tail of the web. We will repeat the survey regularly from now on. Each run produces a snapshot; a series of runs will s",
+  "first_seen": "2026-12-07T11:10:49.327692+00:00",
+  "id": "c0b325c3d04889ff",
+  "published": "2026-12-07T10:10:32+00:00",
+  "sid": "f3974462df947178",
+  "source": "hackernews_ai",
+  "summary_1line": "ProbeLab's amphion survey checks whether websites publish machine-readable agent discovery information, finding that only about 1 in 750 sites does so, with the rate varying by site popularity.",
+  "title": "Measuring the Agentic Web: Only 1 in 750 websites tells AI agents what it offers",
+  "type": "news",
+  "url": "https://probelab.io/blog/measuring-the-agentic-web-part-1"
  },
  "f3d6b107629804ac": {
   "content_excerpt": "Large language model (LLM) merging has become a key technique in modern LLM development pipelines, enabling the integration of multiple task- or domain-specific expert models without retraining. However, as the number of experts grows, existing merging implementations treat model parameters as unstructured files and execute merges in a stateless, one-shot manner, leading to excessive I/O, redundant parameter scans, and poor scalability. In this paper, we present MergePipe, a data management system for scalable LLM merging. MergePipe is the first system that treats LLM merging as a data management and execution problem, and introduces a catalog-driven abstraction over model parameters, merge plans, and execution lineage. At its core, MergePipe employs a cost-aware planner that explicitly models expert parameter I/O and enforces user-specified I/O budgets, followed by an execution engine that materializes complete merged checkpoints with replayable manifests. Our key insight is that while base model reads and output writes are unavoidable, expert parameter reads dominate merge cost and constitute the primary controllable optimization target. By making expert access budget-aware throughout planning and execution, MergePipe reduces repeated full-expert scans. On real-world foundation-model checkpoints with growing pools of specialized experts, MergePipe reduces expert reads by up to 78.7% under a 25% I/O budget and achieves a 6.86x end-to-end speedup when repeated merges reuse op",
