@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/topic/speculative-decoding",
   "source_hash": "797653bb5f44fcc5cd1573daa37e67915cff569fa4c2fa0e7383dca808b911b9",
-  "translated_at": "2026-12-07T04:53:32.499395+00:00",
+  "translated_at": "2026-12-07T15:48:29.827004+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding",
@@ -22,7 +22,7 @@
     },
     {
       "heading": "Trade-offs",
-      "html": "<p>Lossless by construction: the full model still verifies every token, so quality is unchanged. The win depends entirely on <strong>acceptance rate</strong>. If draft and target disagree often (out-of-distribution inputs, a poorly matched draft model), you pay for the draft <em>and</em> the verify and can come out slower.</p>\n<p>It costs extra memory and serving complexity: a second model or draft head to host and keep in sync with the target. The speedup is real on decode-bound, long-output work but marginal on short replies or prefill-bound prompts.</p>\n<p>Treat it as a serving-layer knob tuned to the actual workload. Workload characterization (<a href=\"/topic/agent-latency\">agent latency</a>) and speculation are complementary, not alternatives.</p>"
+      "html": "<p>구조상 무손실이다. 전체 모델이 모든 토큰을 여전히 검증하므로 품질은 달라지지 않는다. 이득은 전적으로 <strong>수락률(acceptance rate)</strong>에 달려 있다. 드래프트와 타깃이 자주 어긋나면(분포 밖 입력, 잘 맞지 않는 드래프트 모델) 드래프트 비용과 검증 비용을 <em>모두</em> 치르게 되어 오히려 느려질 수 있다.</p>\n<p>추가 메모리와 서빙 복잡도도 감수해야 한다. 타깃과 동기화를 유지하며 호스팅해야 하는 두 번째 모델 또는 드래프트 헤드가 필요하기 때문이다. 디코드 병목이 있는 긴 출력 작업에서는 속도 향상이 확실하지만, 짧은 응답이나 프리필 병목 프롬프트에서는 효과가 미미하다.</p>\n<p>실제 워크로드에 맞춰 조정하는 서빙 계층의 설정값으로 다루는 것이 좋다. 워크로드 특성 분석(<a href=\"/topic/agent-latency\">에이전트 레이턴시</a>)과 추측 디코딩은 대안이 아니라 상호 보완 관계다.</p>"
     },
     {
       "heading": "Why it matters for platform engineers",
@@ -429,6 +429,7 @@
       "summary": "0e83f0ababbcfb40",
       "sections[0].html": "50c0397351c2044c",
       "sections[1].html": "6031a5fd26cb2c68",
+      "sections[2].html": "e7916faf190394d2",
       "sections[3].html": "2ee39352e8551e67",
       "themes[0].title": "0a74b2e7613367d8",
       "themes[1].title": "42624e775e982c79",

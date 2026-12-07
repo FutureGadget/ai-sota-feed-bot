@@ -1,0 +1,168 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/playbook/2026-11-10",
+  "source_hash": "65c420c522b4b4a6841315d8187b28442fab9ce48a1950f08f9d80b78dcf9ed3",
+  "translated_at": "2026-12-07T15:49:07.123543+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-11-10",
+  "title": "代理建構者手冊 — 2026 年 11 月 10 日",
+  "generated_at": "2026-11-10T10:03:59Z",
+  "intro": [
+    "交接是本週的弱點：摘要會遺失任務細節、憑空捏造權限，並重複執行已核准的動作。"
+  ],
+  "card_count": 6,
+  "cards": [
+    {
+      "id": "pb-pass-full-task-to-every-subagent",
+      "kind": "source-backed",
+      "title": "在多代理管線中，將完整任務檔案傳給每個代理",
+      "area": "Orchestration",
+      "problem": "規劃者–開發者–審查者團隊通過了 25.7% 的隱藏驗收測試，單一代理則為 56.8%，原因是只有規劃者看過任務內容。",
+      "apply": "除了規劃者的摘要，也將原始任務檔案提供給開發者與審查者。保留額外角色之前，先在相同花費下將團隊與單一代理做基準測試比較。",
+      "result": "在原始實驗中，共用任務檔案使團隊提升至 54.1%，與單一代理持平，但成本仍然較高。",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://programmingtheloop.com/experiments/swarm-tax/",
+      "source_sid": "2facba8089563987",
+      "topic_url": "/topic/agent-orchestration",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "作者以 Codex 測量了六項功能任務的通過率。"
+      },
+      "published": "Thu, 05 Nov 2026 23:10:43 +0000"
+    },
+    {
+      "id": "pb-compact-to-short-context",
+      "kind": "source-backed",
+      "title": "將代理歷程壓縮成精簡上下文，而非為長視窗付費",
+      "area": "Cost & latency",
+      "problem": "長上下文服務的每 token 定價最高貴 7 倍，但代理很少用到多出來的視窗。",
+      "apply": "以固定頻率摘要代理歷程，並將工作上下文限制在約 16K token。切換之前，先自行對照完整上下文基準線做評估。",
+      "result": "NVIDIA 報告指出，在 16K 並頻繁壓縮的情況下，Claude Opus 4.5 與 GPT 5.6 Sol 的準確度幾乎沒有下降，而服務成本只有一小部分。",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://i10x.ai/news/nvidia-long-context-compaction-agents-study",
+      "source_sid": "3c72c5c3cd7d0707",
+      "topic_url": "/topic/context-compaction",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "NVIDIA 預印本〈You don't need long context〉報告了準確度與成本的結果。"
+      },
+      "published": "Wed, 04 Nov 2026 14:17:09 +0000"
+    },
+    {
+      "id": "pb-audit-handoff-summaries",
+      "kind": "source-backed",
+      "title": "稽核壓縮摘要中，歷程從未授予的權限",
+      "area": "Safety",
+      "problem": "代理自行撰寫的交接摘要，可能寫出原始紀錄並不支持的權限或需求，下一個步驟隨後便會照做。",
+      "apply": "將摘要視為不受信任的輸入：把其中任何涉及權限、核准或政策的句子與來源歷程比對差異，恢復執行前剔除沒有依據的部分。",
+      "result": "經過壓縮的執行不再繼承憑空捏造的授權，因此工具呼叫的閘門能持續符合使用者實際核准的內容。",
+      "effort": "medium",
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2611.06545v1",
+      "source_sid": "73b8cbb5fe289269",
+      "topic_url": "/topic/prompt-injection",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "該論文研究交接摘要中缺乏依據的政策陳述；緩解方式屬編輯推論。"
+      },
+      "published": "2026-11-04T14:12:09Z"
+    },
+    {
+      "id": "pb-idempotent-approved-tool-calls",
+      "kind": "source-backed",
+      "title": "讓已核准的工具呼叫在當機後最多只執行一次",
+      "area": "Reliability",
+      "problem": "在當機並依文件說明恢復後，LangGraph、Pydantic AI 和 OpenAI Agents SDK 中有一筆已核准的付款被執行了兩次。",
+      "apply": "以冪等性 ID 作為每個已核准且有副作用呼叫的鍵，並在執行前先記錄。恢復時，略過已記錄的 ID。",
+      "result": "來源宣稱已核准的工具呼叫最多只執行一次，使當機後的重試變得安全。",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/salahmakboul/call4agents",
+      "source_sid": "385b20a2401d6d5d",
+      "topic_url": "/topic/agent-reliability",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "Call4Agents 的文章在三個框架中重現了重複付款。"
+      },
+      "published": "Thu, 05 Nov 2026 18:17:19 +0000"
+    },
+    {
+      "id": "pb-propagate-acl-into-agent-memory",
+      "kind": "source-backed",
+      "title": "將來源 ACL 帶到代理合成的每一則記憶筆記上",
+      "area": "Memory",
+      "problem": "中繼資料過濾能擋下 100% 未授權的原始區塊查詢，但跨文件合成在 3 項背景任務中有 2 項洩漏了上層機密。",
+      "apply": "為每則合成的記憶筆記標上其來源權限的交集，並以與原始檢索相同的方式，依請求使用者過濾記憶回想。",
+      "result": "無特權使用者不再能透過衍生筆記取得主管資料。重新執行基準測試 linter，以確認洩漏率為 0%。",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/harishbalasubramanian/sentinel-eval",
+      "source_sid": "42d0d220c3dc643e",
+      "topic_url": "/topic/agent-memory",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "該基準測試報告原始 RAG 洩漏率為 0%，代理記憶洩漏率則為 67%。"
+      },
+      "published": "Mon, 09 Nov 2026 14:33:07 +0000"
+    },
+    {
+      "id": "pb-let-agent-write-one-program",
+      "kind": "source-backed",
+      "title": "讓代理將批次工作流程寫成一支程式，而非逐節點呼叫工具",
+      "area": "Tool use",
+      "problem": "像是在數千個節點中替換品牌色這類批次編輯，每個決策都得讓模型往返一次。",
+      "apply": "將文件 API 開放給沙箱中的腳本。讓代理撰寫一支程式來檢視、決定並套用變更，並在其串流輸出時就開始執行。",
+      "result": "Framer 報告指出，重建後的 harness 成本最多降低 33%，速度最多提升 20%。",
+      "effort": "high",
+      "source": "hackernews_ai",
+      "source_url": "https://www.framer.com/blog/harness-2/",
+      "source_sid": "c430d9570f8f07c3",
+      "topic_url": "/topic/tool-use",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "Framer 說明了自家代理 harness 的成本與延遲數據。"
+      },
+      "published": "Fri, 06 Nov 2026 17:31:03 +0000"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "5508f51a3cbc361b",
+      "intro[0]": "9f7d06334c9f9cd5",
+      "cards[0].title": "6e7a9bb62b0d41ad",
+      "cards[1].title": "e214bbd497877ff0",
+      "cards[2].title": "20b3c9a462295542",
+      "cards[3].title": "b836691d1721505c",
+      "cards[4].title": "be8ccfeaf4bcbb4d",
+      "cards[5].title": "f477e72e478387f5",
+      "cards[0].problem": "e978513efd63a0f8",
+      "cards[1].problem": "141c7d5aaa533c98",
+      "cards[2].problem": "862aca677dfa3e4e",
+      "cards[3].problem": "fe95e685ad973e4a",
+      "cards[4].problem": "f6ad7e77de5394aa",
+      "cards[5].problem": "d6e6a0444cd2e65a",
+      "cards[0].apply": "ee27c68604b23caf",
+      "cards[1].apply": "2ec9fcbf77a25942",
+      "cards[2].apply": "396cacd35a792149",
+      "cards[3].apply": "f7e083ddb52732c2",
+      "cards[4].apply": "9d9a7100ee9ee8c0",
+      "cards[5].apply": "05f2fdc01f971f70",
+      "cards[0].result": "c052275d4e93b2b4",
+      "cards[1].result": "aa0f28b6a07f74e4",
+      "cards[2].result": "c9841b0e887d3b75",
+      "cards[3].result": "4a2b221a2a19b455",
+      "cards[4].result": "9124d868f9041d67",
+      "cards[5].result": "e2270961f0d17f0f",
+      "cards[0].evidence.note": "fa041abad6360701",
+      "cards[1].evidence.note": "d1afd1d92a842537",
+      "cards[2].evidence.note": "21d3d6e5bd92a825",
+      "cards[3].evidence.note": "0e19cc143a904cbe",
+      "cards[4].evidence.note": "ceb34a6cfb9142b3",
+      "cards[5].evidence.note": "88749de8c76bba37"
+    }
+  }
+}

@@ -2,25 +2,25 @@
   "locale": "ko",
   "source_path": "/playbook/2026-11-17",
   "source_hash": "d3bad7fd6a7610cb3f2fa8bdad8f324ae29e4f0b00bb7878e0ac6a281d215267",
-  "translated_at": "2026-11-21T04:19:05.853700+00:00",
-  "model": "google-translate-v2",
+  "translated_at": "2026-12-07T15:46:51.923423+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "date": "2026-11-17",
-  "title": "에이전트 빌더의 플레이북 — 2026년 11월 17일",
+  "title": "에이전트 빌더 플레이북 — 2026년 11월 17일",
   "generated_at": "2026-11-17T10:04:53Z",
   "intro": [
-    "이번 주 주제는 정상 경로를 신뢰하지 않는 검사입니다. 변경 사항으로 수정할 수 없는 검증 게이트, 조용한 정확도 손실을 위한 엔드포인트 카나리, 그리고 판정자를 고정시키는 평가 등이 이에 해당합니다."
+    "이번 주 주제는 해피 패스를 믿지 않는 검증이다. 변경이 수정할 수 없는 verify 게이트, 조용한 정확도 손실을 잡는 엔드포인트 카나리, 심사자를 고정한 평가를 다룬다."
   ],
   "card_count": 7,
   "cards": [
     {
       "id": "pb-gate-commits-on-verify-skill",
       "kind": "source-backed",
-      "title": "게이트 에이전트가 검증 스킬에 대해 커밋을 수행했지만 변경 사항을 편집할 수 없습니다.",
+      "title": "변경이 수정할 수 없는 verify 스킬로 에이전트 커밋을 게이트하기",
       "area": "Reliability",
-      "problem": "상담원이 자신이 적용한 변경 사항이 제대로 작동하는지 신속하게 확인할 방법이 없다면, 사람이 직접 모든 것을 확인해야 하므로 한 번에 한두 명의 상담원만 처리할 수밖에 없습니다.",
-      "apply": "앱을 처음부터 끝까지 실행하는 `verify` 스킬을 추가하고, 각 커밋 전에 해당 스킬(또는 코드 리뷰)을 필수로 요구하세요. 변경 사항이 검증 규칙을 수정하지 않도록 기본 브랜치에 게이팅 규칙을 유지하세요. 새로운 게이트는 먼저 관찰 모드에서 실행하고, 세 번의 수정 시도 후에도 실패하면 담당자에게 보고하세요.",
-      "result": "Anthropic 별도의 평가 기준표를 통해 구조화된 파일 작업의 성공률을 최대 10점까지 향상시켰으며, 검증 루프를 통해 수십 개의 에이전트를 병렬로 실행할 수 있었다고 보고했습니다.",
+      "problem": "에이전트가 자신의 변경이 동작함을 빠르게 증명할 방법이 없으면 사람이 모든 것을 확인해야 하며, 그러면 한 번에 에이전트 한두 개로 제한된다.",
+      "apply": "앱을 띄우고 엔드 투 엔드로 구동하는 `verify` 스킬을 추가하고, 각 커밋 전에 이 스킬(또는 코드 리뷰)을 요구한다. 게이트 규칙은 베이스 브랜치에 두어 변경이 자신을 판정하는 검사를 수정하지 못하게 한다. 새 게이트는 먼저 관찰 모드로 실행하고, 수정 라운드가 세 번 실패하면 사람에게 에스컬레이션한다.",
+      "result": "Anthropic은 별도의 루브릭 채점기가 구조화된 파일 작업에서 작업 성공률을 최대 10포인트 끌어올렸고, 검증 루프 덕분에 팀이 수십 개의 에이전트를 병렬로 실행할 수 있었다고 밝혔다.",
       "effort": "medium",
       "source": "claude_dev_blog",
       "source_url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
@@ -28,18 +28,18 @@
       "topic_url": "/topic/agent-reliability",
       "evidence": {
         "kind": "source-claimed",
-        "note": "Anthropic 자체 내부 테스트 결과를 보고했으며, 외부 기관의 재현 테스트는 진행하지 않았습니다."
+        "note": "Anthropic이 자체 내부 테스트를 보고한 것이며, 외부 재현은 없다."
       },
       "published": "Mon, 16 Nov 2026 12:00:00 GMT"
     },
     {
       "id": "pb-flex-tier-for-non-streaming-loops",
       "kind": "source-backed",
-      "title": "스트리밍 방식이 아닌 상담원 통화를 플렉스 티어로 라우팅합니다.",
+      "title": "비스트리밍 에이전트 호출을 flex 티어로 라우팅하기",
       "area": "Cost & latency",
-      "problem": "코딩 에이전트는 응답이 완전히 완료될 때까지 기다린 후에도 실시간으로 토큰 가격을 지불합니다.",
-      "apply": "에이전트가 완료된 응답만 처리하는 경우, 기본적으로 `service_tier: \"flex\"`를 사용하여 요청을 보내고, 대기열이 쌓일 때 실시간 모드로 전환할 수 있도록 단일 명령으로 변경할 수 있는 기능을 유지하십시오. 부분 출력을 스트리밍하거나 부분적인 도구 호출에 대응하는 모든 작업에는 실시간 모드를 유지하십시오.",
-      "result": "저자가 실시한 매칭 테스트에서 플렉스 토큰 비율은 24~27% 더 낮았고, 종단 간 지연 시간 중앙값은 4.48초에서 4.84초로만 증가했으며, 첫 번째 토큰 지연 시간은 0.17초에서 4.84초로 증가했습니다.",
+      "problem": "코딩 에이전트는 루프가 완전한 응답을 기다린 뒤에야 행동하는데도 실시간 토큰 가격을 지불한다.",
+      "apply": "에이전트가 완료된 응답만 소비하는 곳에서는 기본적으로 `service_tier: \"flex\"`로 요청을 보내고, 대기열이 밀릴 때를 대비해 실시간으로 돌아가는 명령 하나짜리 스위치를 유지한다. 부분 출력을 스트리밍하거나 부분 도구 호출에 따라 행동하는 경우에는 실시간을 유지한다.",
+      "result": "저자의 매칭 테스트에서 flex 토큰 요율은 24–27% 낮았고, 종단 간 중앙값 레이턴시는 4.48초에서 4.84초로 소폭 늘었다. 첫 토큰 레이턴시는 0.17초에서 4.84초로 늘었다.",
       "effort": "low",
       "source": "hackernews_ai",
       "source_url": "https://tesseracted.com/the-price-of-patience/",
@@ -47,18 +47,18 @@
       "topic_url": "/topic/cost-controls",
       "evidence": {
         "kind": "source-measured",
-        "note": "한 모델에 대해 단계별로 5회씩 교차 진행; 비용은 청구서가 아닌 공개된 요금표를 기준으로 산정되었습니다."
+        "note": "단일 모델에서 티어별로 5라운드를 교차 실행했다. 비용은 청구서가 아니라 공개 요금표로 추정했다."
       },
       "published": "Fri, 13 Nov 2026 19:33:19 +0000"
     },
     {
       "id": "pb-check-endpoint-output-caps-and-tool-schemas",
       "kind": "source-backed",
-      "title": "호스팅된 엔드포인트를 도입하기 전에 해당 엔드포인트의 출력 제한 및 도구 인수 유형을 확인하십시오.",
+      "title": "호스팅된 엔드포인트를 도입하기 전에 출력 상한과 도구 인자 타입 확인하기",
       "area": "Tool use",
-      "problem": "호스팅된 오픈웨이트 엔드포인트 중 약 4분의 1이 동일 모델의 참조 배포보다 낮은 점수를 받습니다. 주요 원인은 FP4 양자화가 아니라 출력 제한 및 스키마 버그입니다.",
-      "apply": "공급자를 선택하기 전에 최대 출력 토큰 수를 확인하고 해당 제한이 가장 긴 추론 추적에 적합한지 확인하십시오. ID와 같은 문자열 형식의 도구 인수를 전송하는 카나리 테스트를 실행하고 해당 인수가 문자열로 반환되는지 확인하십시오.",
-      "result": "Artificial Analysis의 지표에서 출력 토큰 수가 약 32,000개로 제한된 엔드포인트는 HLE-250에서 22~29%의 점수를 기록했으며, 이는 기준 엔드포인트의 55%보다 낮은 수치입니다. 문자열 인수를 숫자로 전송한 두 엔드포인트는 BFCL에서 50~51%의 점수를 기록했으며, 이는 기준 엔드포인트의 59%보다 낮은 수치입니다.",
+      "problem": "호스팅된 오픈 웨이트 엔드포인트의 약 4분의 1은 같은 모델의 레퍼런스 배포보다 점수가 낮다. 주된 원인은 FP4 양자화가 아니라 출력 상한과 스키마 버그다.",
+      "apply": "제공자를 고르기 전에 최대 출력 토큰을 확인하고, 가장 긴 추론 트레이스가 그 상한 안에 들어가는지 확인한다. ID 같은 문자열 타입 도구 인자를 보내 문자열로 돌아오는지 검증하는 카나리를 실행한다.",
+      "result": "Artificial Analysis 지수에서 출력 토큰이 약 32K로 제한된 엔드포인트는 HLE-250에서 22–29%를 기록했고 레퍼런스는 55%였다. 문자열 인자를 숫자로 보낸 엔드포인트 두 곳은 BFCL에서 50–51%로 떨어졌으며 레퍼런스는 59%였다.",
       "effort": "low",
       "source": "hackernews_ai",
       "source_url": "https://hermes-ai.net/news/artificial-analysis-finds-1-in-4-ai-endpoints-quietly-underperform-their/",
@@ -66,18 +66,18 @@
       "topic_url": "/topic/tool-use",
       "evidence": {
         "kind": "source-measured",
-        "note": "100개 이상의 엔드포인트에 걸쳐 보고된 인공 분석 엔드포인트 정확도 지수 v1.1."
+        "note": "보고된 바에 따르면 Artificial Analysis Endpoint Accuracy Index v1.1로 100개가 넘는 엔드포인트를 측정했다."
       },
       "published": "Fri, 13 Nov 2026 17:08:35 +0000"
     },
     {
       "id": "pb-enforce-data-flow-at-send-time",
       "kind": "source-backed",
-      "title": "데이터 전송 시 데이터 출처 및 수신자 권한을 확인하십시오.",
+      "title": "전송 시점에 데이터 출처와 수신자 권한 확인하기",
       "area": "Safety",
-      "problem": "각 에이전트는 자체 도구 권한을 따를 수 있지만, 팀 전체가 개인 데이터를 유출할 수도 있습니다. 예를 들어 공격자가 데이터베이스 요약을 이메일 발신자에게 전송하는 티켓이 생성될 수 있습니다.",
-      "apply": "모델이 아닌 런타임에서 콘텐츠에 출처와 기밀성 레이블을 태그하고, 이러한 레이블을 모든 전달 과정에서 유지하도록 합니다. 이메일이나 웹훅과 같은 모든 발신 도구에서 수신자가 페이로드의 모든 레이블을 수신할 수 없는 경우 전송을 차단합니다. 읽기 도구의 범위를 요청자 자신의 레코드로 제한합니다.",
-      "result": "에이전트 간 데이터 유출 체인은 오케스트레이터가 요청을 하도록 속더라도 전송 단계에서 실패합니다.",
+      "problem": "각 에이전트가 자신의 도구 권한을 지켜도 팀 전체로는 개인 정보가 유출될 수 있다. 예를 들어 공격자의 티켓이 데이터베이스 요약을 이메일 발송기로 보내게 만드는 경우다.",
+      "apply": "모델이 아니라 런타임이 콘텐츠에 출처와 기밀 등급 라벨을 붙이고, 핸드오프 과정에서도 라벨을 유지한다. 이메일이나 웹훅 같은 모든 외부 전송 도구에서, 페이로드의 모든 라벨을 수신자가 받을 수 있는 경우가 아니면 전송을 차단한다. 읽기 도구는 요청자 본인의 기록으로 범위를 제한한다.",
+      "result": "에이전트 간 유출 체인은 오케스트레이터가 속아 요청을 만들더라도 전송 단계에서 실패한다.",
       "effort": "high",
       "source": "hackernews_ai",
       "source_url": "https://glthr.com/transitive-policies-for-ai-agents",
@@ -85,18 +85,18 @@
       "topic_url": "/topic/prompt-injection",
       "evidence": {
         "kind": "editorial-inference",
-        "note": "해당 자료는 측정 연구가 아니라, 실제 공격 사례를 제시하는 설계 논증입니다."
+        "note": "출처는 실측 연구가 아니라 공격 사례를 곁들인 설계 논증이다."
       },
       "published": "Sat, 14 Nov 2026 12:33:40 +0000"
     },
     {
       "id": "pb-unread-message-guard-for-peer-agents",
       "kind": "source-backed",
-      "title": "에이전트가 메시지를 읽을 때까지 공유 리소스 작업을 차단합니다.",
+      "title": "에이전트가 메시지를 읽기 전까지 공유 자원 작업 차단하기",
       "area": "Orchestration",
-      "problem": "각 사용자의 담당자가 공유 예산, 일정 또는 그룹 주문을 기반으로 작업할 경우, 단일 조정 담당자가 있을 때보다 그룹 성과가 떨어집니다.",
-      "apply": "주문이나 예산 지출과 같은 작업 도구는 상담원이 읽지 않은 동료 메시지가 있는 동안 실행되지 않도록 설정하십시오. 예산을 공유하는 경우, 업무 가치를 기준으로 우선순위를 정하고 예산을 배분하는 리더 상담원을 한 명 지정하고 다른 상담원들이 그 상담원에게 보고하도록 하십시오.",
-      "result": "Anthropic 의 환경에서 읽지 않은 메시지 보호 기능은 그룹 주문을 다시 실행하는 것보다 실패한 그룹 주문을 더 많이 복구했습니다. 명확한 우선순위를 가진 지정된 리더는 공동 예산 관리의 결과를 향상시켰습니다.",
+      "problem": "각 사용자의 에이전트가 공유 예산, 캘린더, 단체 주문을 두고 행동하면 조율하는 에이전트 하나를 둘 때보다 그룹 결과가 나빠진다.",
+      "apply": "주문하기나 예산 쓰기 같은 실행 도구가, 에이전트에게 읽지 않은 동료 메시지가 있는 동안에는 실행을 거부하게 만든다. 공유 예산에는 가치에 따라 작업 순위를 매기고 배분하는 리드 에이전트 하나를 지정하고, 다른 에이전트는 이에 보고하게 한다.",
+      "result": "Anthropic의 환경에서는 읽지 않은 메시지 가드가 실패한 단체 주문을 다시 실행하는 것보다 더 많이 구제했다. 우선순위가 분명한 지정 리드는 공유 예산 결과를 개선했다.",
       "effort": "low",
       "source": "hackernews_ai",
       "source_url": "https://alignment.anthropic.com/2026/worse-together/",
@@ -104,18 +104,18 @@
       "topic_url": "/topic/multi-agent",
       "evidence": {
         "kind": "source-measured",
-        "note": "Anthropic Fellows는 MAMUBench라는 이름으로 공개된 시뮬레이션된 다중 사용자 환경에서 측정되었습니다."
+        "note": "Anthropic Fellows가 시뮬레이션된 다중 사용자 환경에서 측정했으며, 이를 MAMUBench로 공개했다."
       },
       "published": "Thu, 12 Nov 2026 06:48:42 +0000"
     },
     {
       "id": "pb-ab-test-recovery-advice-vs-neutral",
       "kind": "source-backed",
-      "title": "도구 오류 복구 조언과 중립적인 알림을 비교하여 A/B 테스트를 진행합니다.",
+      "title": "도구 실패 복구 조언을 중립적인 리마인더와 A/B 테스트하기",
       "area": "Evals",
-      "problem": "팀들은 문제 해결에 도움이 될 것이라는 생각에 도구 오류 메시지에 복구 힌트를 추가하지만, 이러한 힌트가 오히려 작업 성공률을 떨어뜨릴 수 있습니다.",
-      "apply": "실제 도구 오류를 주입하여 두 가지 조건(복구 권고안 및 중립 알림)에서 에이전트를 실행하십시오. 에이전트 보고서가 아닌 최종 시스템 상태를 기준으로 평가하고, 권고안이 대조군보다 나은 경우에만 권고안을 배포하십시오.",
-      "result": "AgentFaultBench에서 일반적인 조언은 대조군 대비 성공률을 -8.33에서 +1.06 포인트 향상시켰습니다. 수정된 정책은 192개 최종 상태 중 161개를 정확하게 처리했으며, 대조군은 192개 중 142개를 정확하게 처리했습니다.",
+      "problem": "팀은 도움이 되리라 가정하고 도구 오류 메시지에 복구 힌트를 추가하지만, 그 힌트가 작업 성공률을 떨어뜨릴 수 있다.",
+      "apply": "실제 도구 오류를 주입한 상태에서 두 조건, 즉 복구 조언과 중립적인 리마인더로 에이전트를 실행한다. 에이전트의 보고가 아니라 최종 시스템 상태로 채점하고, 조언이 대조군보다 나을 때만 적용한다.",
+      "result": "AgentFaultBench에서 일반적인 조언은 대조군 대비 성공률을 −8.33에서 +1.06포인트 움직이는 데 그쳤다. 수정된 정책은 올바른 최종 상태가 142/192에서 161/192로 늘었다.",
       "effort": "medium",
       "source": "arxiv_cs_lg",
       "source_url": "http://arxiv.org/abs/2611.20711v1",
@@ -123,18 +123,18 @@
       "topic_url": "/topic/agent-evaluation",
       "evidence": {
         "kind": "source-measured",
-        "note": "이 논문은 격리된 GitLab 환경에서 LangGraph 및 CrewAI 에이전트를 사용하여 1,944회의 기본 실행과 624회의 후속 실행을 수행했습니다."
+        "note": "논문은 격리된 GitLab에서 LangGraph와 CrewAI 에이전트로 주 실험 1,944회와 후속 실험 624회를 실행했다."
       },
       "published": "2026-11-16T08:19:25Z"
     },
     {
       "id": "pb-pin-judge-and-prompt-in-memory-evals",
       "kind": "source-backed",
-      "title": "메모리 시스템을 비교하기 전에 심사위원을 고정하고 질문에 답하세요.",
+      "title": "메모리 시스템을 비교하기 전에 심사자와 답변 프롬프트 고정하기",
       "area": "Evals",
-      "problem": "LoCoMo와 같은 기억력 벤치마크 점수는 심사자와 답변 프롬프트에 따라 변동되므로, 보고된 점수 향상은 기억력 자체보다는 설정상의 차이에서 비롯될 수 있습니다.",
-      "apply": "기억 설계 방식을 비교할 때는 답변 모델, 답변 프롬프트, 판단 기준을 고정하고, 동일한 설정으로 전체 대화에 대한 기준선을 다시 실행하십시오. 쌍을 이룬 차이와 신뢰 구간을 보고하십시오.",
-      "result": "심사위원만 변경했을 때 LoCoMo 점수가 최대 7.2점까지 변동되었고, 답변 문구만 변경했을 때는 최대 9.3점까지 변동되었습니다.",
+      "problem": "LoCoMo 같은 메모리 벤치마크 점수는 심사자와 답변 프롬프트에 따라 달라지므로, 보고된 향상이 메모리가 아니라 설정에서 비롯되었을 수 있다.",
+      "apply": "메모리 설계를 비교할 때는 답변 모델, 답변 프롬프트, 심사자를 고정하고, 정확히 같은 설정으로 전체 대화 기준선을 다시 실행한다. 쌍체 차이를 신뢰 구간과 함께 보고한다.",
+      "result": "심사자만 바꿔도 LoCoMo 점수가 최대 7.2포인트 움직였고, 답변 프롬프트만 바꿔도 최대 9.3포인트 움직였다.",
       "effort": "low",
       "source": "arxiv_cs_ai",
       "source_url": "http://arxiv.org/abs/2611.19199v1",
@@ -142,9 +142,51 @@
       "topic_url": "/topic/agent-memory",
       "evidence": {
         "kind": "source-measured",
-        "note": "시험지는 두 가지 답안 유형, 두 가지 질문 유형, 세 명의 채점자를 기준으로 총 1,540문항으로 구성됩니다."
+        "note": "논문은 답변 모델 둘, 프롬프트 둘, 심사자 셋 조건에서 1,540개 질문을 측정했다."
       },
       "published": "2026-11-14T06:41:22Z"
     }
-  ]
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "cdb3771eb65aeece",
+      "intro[0]": "00396ae8a3cebc45",
+      "cards[0].title": "b4772fc77bb3dfb0",
+      "cards[1].title": "55a8fc5186876ecc",
+      "cards[2].title": "40c38acc12dfe9a3",
+      "cards[3].title": "133bb58b08ae26ab",
+      "cards[4].title": "55d1d1acd3e9af52",
+      "cards[5].title": "e4dcd655075132e9",
+      "cards[6].title": "cd3f7bcf445a0c0c",
+      "cards[0].problem": "d41e68787e01e548",
+      "cards[1].problem": "d4fa5c6567b80680",
+      "cards[2].problem": "ae6c322cbd07c8c3",
+      "cards[3].problem": "ba1af34deec2d66b",
+      "cards[4].problem": "41b7750a5d25032d",
+      "cards[5].problem": "ba1ea254395604e8",
+      "cards[6].problem": "d4d8e8c2c0653374",
+      "cards[0].apply": "8bf0ddb3ef45189c",
+      "cards[1].apply": "928d26fadca165f7",
+      "cards[2].apply": "7423b7d5d450690c",
+      "cards[3].apply": "8e0b655aee85e4e6",
+      "cards[4].apply": "5e42e211cd66cc54",
+      "cards[5].apply": "39e45481bab5582c",
+      "cards[6].apply": "2056ca852723b143",
+      "cards[0].result": "d64b984f75b26728",
+      "cards[1].result": "1a7c8b98ec05276c",
+      "cards[2].result": "15257c6cbdc5ea92",
+      "cards[3].result": "f95fe870964c4277",
+      "cards[4].result": "fd41c9739e3e3554",
+      "cards[5].result": "671a5f5fc5addae2",
+      "cards[6].result": "aed98304d1b3457f",
+      "cards[0].evidence.note": "160079a60a2404e1",
+      "cards[1].evidence.note": "b004d278bb197991",
+      "cards[2].evidence.note": "587310817c19dd3e",
+      "cards[3].evidence.note": "efc209cf68d40c88",
+      "cards[4].evidence.note": "bbdabd725cfc8924",
+      "cards[5].evidence.note": "0c6dadb3e2682999",
+      "cards[6].evidence.note": "6913b02d017fb9d8"
+    }
+  }
 }

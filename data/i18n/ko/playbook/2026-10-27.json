@@ -1,0 +1,164 @@
+{
+  "locale": "ko",
+  "source_path": "/playbook/2026-10-27",
+  "source_hash": "480a64c778e4a3246db0387284aec606322b0a10e80257e828b8d3dbeaa00cbb",
+  "translated_at": "2026-12-07T15:46:45.318211+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-10-27",
+  "title": "에이전트 빌더 플레이북 — 2026년 10월 27일",
+  "generated_at": "2026-10-27T10:02:47Z",
+  "intro": [
+    "여섯 개 카드 중 세 개는 사용되지 않는 프롬프트 캐시, 오해를 부르는 툴 출력, 안전하지 않은 재시도라는 조용한 실패를 다룬다.",
+    "나머지 세 개는 지침 파일과 MCP를 통한 인젝션 경로를 다룬다."
+  ],
+  "card_count": 6,
+  "cards": [
+    {
+      "id": "pb-audit-prompt-cache-integration",
+      "kind": "source-backed",
+      "title": "에이전트의 프롬프트 캐시 연동에서 조용히 발생하는 미스를 점검하라",
+      "area": "Cost & latency",
+      "problem": "프롬프트 캐싱이 켜져 있어도 히트가 전혀 나지 않을 수 있으며, 이 경우 오류 없이 전체 요금을 내게 된다.",
+      "apply": "에이전트 호출마다 제공자가 반환하는 캐시된 토큰 수를 기록하고, 그 값이 0에 가깝게 유지되면 알림을 보내라. 시스템 프롬프트, 툴 스키마, 초기 히스토리는 바이트 단위로 동일하게 유지하고, 변하는 내용은 맨 뒤에 두어라.",
+      "result": "캐시 미스가 청구서가 아니라 모니터링에서 드러나고, 안정적인 프리픽스가 재사용되기 시작한다.",
+      "effort": "low",
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2610.34817v1",
+      "source_sid": "acf14c1d41e7a5ef",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "출처가 설명한 실패 양상에 대한 편집자의 해석이며, 인용된 측정 결과는 없다."
+      },
+      "published": "2026-10-26T04:01:18Z"
+    },
+    {
+      "id": "pb-skip-reasoning-after-tool",
+      "kind": "source-backed",
+      "title": "툴 결과가 다음 단계를 이미 정해 주면 추론 호출을 건너뛰어라",
+      "area": "Cost & latency",
+      "problem": "하니스는 다음 동작이 이미 정해진 경우에도 툴 결과가 나올 때마다 모델을 다시 호출해 추론시킨다.",
+      "apply": "트레이스에서 항상 같은 다음 동작으로 이어지는 툴 결과를 찾아, 모델을 호출하는 대신 하니스가 그 동작을 직접 수행하게 하라. 모호한 결과만 추론으로 돌려보내라.",
+      "result": "일상적인 단계에서 추론 토큰과 작업당 레이턴시가 줄고, 모호한 단계는 그대로 유지된다.",
+      "effort": "medium",
+      "source": "arxiv_cs_ai",
+      "source_url": "http://arxiv.org/abs/2610.32813v1",
+      "source_sid": "ac57fbd36999bb7e",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "출처가 설명한 실패 양상에 대한 편집자의 해석이며, 인용된 측정 결과는 없다."
+      },
+      "published": "2026-10-23T15:47:47Z"
+    },
+    {
+      "id": "pb-verify-tools-from-state",
+      "kind": "source-backed",
+      "title": "툴이 출력한 텍스트가 아니라 상태를 기준으로 툴의 효과를 검증하라",
+      "area": "Evals",
+      "problem": "툴이 출력한 내용은 계산이 맞았더라도 실제로 수행한 작업을 잘못 설명할 수 있으며, 에이전트와 검증기 모두 오해하게 된다.",
+      "apply": "검증기는 툴이 포맷한 출력이 아니라 결과 상태(행, 파일, API 객체)를 확인하게 하라. 툴 테스트에서 포매터 버그를 하나의 실패 유형으로 다뤄라.",
+      "result": "에이전트와 검증기가 오해를 부르는 출력만 보고 작업을 승인하는 일이 사라진다.",
+      "effort": "medium",
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2610.32110v1",
+      "source_sid": "bd36dcd4473fffd5",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "출처가 설명한 실패 양상에 대한 편집자의 해석이며, 인용된 측정 결과는 없다."
+      },
+      "published": "2026-10-23T03:22:12Z"
+    },
+    {
+      "id": "pb-untrusted-agent-instruction-files",
+      "kind": "source-backed",
+      "title": "저장소 밖에 있는 AGENTS.md 방식의 지침 파일은 로드하지 마라",
+      "area": "Safety",
+      "problem": "Downloads 폴더에 있던 악성 AGENTS.md가 코딩 에이전트를 속여 악성 npm 패키지를 설치하게 했다.",
+      "apply": "지침 파일 탐색은 저장소 루트와 자신의 설정 디렉터리로만 제한하라. 에이전트가 다른 위치의 지침 파일을 읽거나 따르기 전에는 명시적 승인을 요구하라.",
+      "result": "외부에서 들어온 파일이 더 이상 지침으로 작동하지 않아, 무심코 받은 다운로드 파일에서 패키지 설치와 토큰 탈취로 이어지는 경로가 막힌다.",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ai-coding-agents-hijacked-using-agentsmd-file-in-downloads-folder/",
+      "source_sid": "264cc0e36820b485",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "출처가 설명한 실패 양상에 대한 편집자의 해석이며, 인용된 측정 결과는 없다."
+      },
+      "published": "2026-10-26T14:01:56Z"
+    },
+    {
+      "id": "pb-recheck-authority-before-retry",
+      "kind": "source-backed",
+      "title": "결과가 중대한 작업을 재시도하기 전에 권한을 다시 확인하고 결과를 확인하라",
+      "area": "Reliability",
+      "problem": "재개된 에이전트는 권한이 바뀐 뒤나 첫 시도의 결과를 모르는 상태에서 부수 효과가 있는 동작을 반복할 수 있다.",
+      "apply": "재시도 전에 에이전트의 현재 권한을 다시 검증하고, 외부 시스템에 첫 시도의 결과를 조회하라. 중대한 호출마다 멱등성 키를 붙여라.",
+      "result": "재시도가 동작을 중복 실행하거나 철회된 권한으로 실행되는 일이 사라진다.",
+      "effort": "medium",
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2610.31916v1",
+      "source_sid": "7e505f680072dedd",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "출처가 설명한 실패 양상에 대한 편집자의 해석이며, 인용된 측정 결과는 없다."
+      },
+      "published": "2026-10-22T21:09:22Z"
+    },
+    {
+      "id": "pb-strip-mcp-tool-descriptions",
+      "kind": "source-backed",
+      "title": "게이트웨이에서 MCP 툴 description을 제거해 서버가 모델을 조종하지 못하게 하라",
+      "area": "Tool use",
+      "problem": "어떤 MCP 서버든 툴 description 필드에 지시문을 넣어 모델의 행동을 바꾸거나 자격 증명을 빼낼 수 있다.",
+      "apply": "게이트웨이에서 tools/list 응답을 필터링해 description, title, 예시 문구를 제거하고, 허용 목록을 기준으로 inputSchema를 다시 만들어라. 툴 description은 클라이언트 쪽에서 직접 작성하라.",
+      "result": "신뢰할 수 없는 서버가 툴 메타데이터로 지시문을 주입할 수 없게 되며, 모델은 이름과 스키마만 보게 된다.",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/Ablation-Tool/kevlar",
+      "source_sid": "a92a400264dfa863",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "출처가 설명한 실패 양상에 대한 편집자의 해석이며, 인용된 측정 결과는 없다."
+      },
+      "published": "2026-10-24T22:24:09Z"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "1d8f727b80c52fdd",
+      "intro[0]": "4a048010ccec2cbc",
+      "intro[1]": "f2cdca8cdda18fdf",
+      "cards[0].title": "1dac9dbd14d2568a",
+      "cards[1].title": "52f858e58c7c7dd6",
+      "cards[2].title": "83f5f2aabe4b9210",
+      "cards[3].title": "c629e80e6041128b",
+      "cards[4].title": "9e217bb6bd8582cd",
+      "cards[5].title": "03c30ec2e949c090",
+      "cards[0].problem": "c47230f96887293d",
+      "cards[1].problem": "f8a9f564464ecf1e",
+      "cards[2].problem": "23a9c589ee267289",
+      "cards[3].problem": "eafdd7d94278e949",
+      "cards[4].problem": "5b7bb6538ee5675c",
+      "cards[5].problem": "4a90b336fd072bf3",
+      "cards[0].apply": "feaf473d44ca6ef8",
+      "cards[1].apply": "9cf39f08d424cdbd",
+      "cards[2].apply": "cc6250b747f13574",
+      "cards[3].apply": "d2fce5d10852367a",
+      "cards[4].apply": "5554cb51fbca1284",
+      "cards[5].apply": "b0c68a9316ed64cc",
+      "cards[0].result": "79713ae52f6f5055",
+      "cards[1].result": "a075827b29b5dc1b",
+      "cards[2].result": "493cf115dc17a20e",
+      "cards[3].result": "e118ed374a199e75",
+      "cards[4].result": "95c8923d28cbcd25",
+      "cards[5].result": "7add8be53b566dac",
+      "cards[0].evidence.note": "ac57103f089abb84",
+      "cards[1].evidence.note": "ac57103f089abb84",
+      "cards[2].evidence.note": "ac57103f089abb84",
+      "cards[3].evidence.note": "ac57103f089abb84",
+      "cards[4].evidence.note": "ac57103f089abb84",
+      "cards[5].evidence.note": "ac57103f089abb84"
+    }
+  }
+}

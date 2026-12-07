@@ -1,0 +1,192 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/playbook/2026-11-17",
+  "source_hash": "d3bad7fd6a7610cb3f2fa8bdad8f324ae29e4f0b00bb7878e0ac6a281d215267",
+  "translated_at": "2026-12-07T15:49:28.092437+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-11-17",
+  "title": "代理建構者手冊 — 2026 年 11 月 17 日",
+  "generated_at": "2026-11-17T10:04:53Z",
+  "intro": [
+    "本週主題是不信任順利路徑的檢查機制：變更無法編輯的驗證關卡、針對無聲準確度下滑的端點金絲雀測試，以及固定評審的評估。"
+  ],
+  "card_count": 7,
+  "cards": [
+    {
+      "id": "pb-gate-commits-on-verify-skill",
+      "kind": "source-backed",
+      "title": "以變更本身無法編輯的 verify 技能，把關 AI 代理的 commit",
+      "area": "Reliability",
+      "problem": "若缺乏讓代理快速證明自身變更可行的方法，就必須由人工檢查所有內容，使同時運作的代理數量受限於一、兩個。",
+      "apply": "新增一個 `verify` 技能，負責啟動應用程式並端到端操作，且在每次 commit 前要求通過該技能（或程式碼審查）。把關卡規則保留在基底分支，讓變更永遠無法編輯用來評判它的檢查。新關卡先以觀察模式執行，修復失敗三輪後再交由人工處理。",
+      "result": "Anthropic 指出，獨立的評分標準評分器使其結構化檔案任務的成功率最多提升 10 個百分點，驗證迴圈則讓團隊能平行執行數十個代理。",
+      "effort": "medium",
+      "source": "claude_dev_blog",
+      "source_url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+      "source_sid": "9a0aa0e71b450c03",
+      "topic_url": "/topic/agent-reliability",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "Anthropic 回報的是自家內部測試，未經外部重現。"
+      },
+      "published": "Mon, 16 Nov 2026 12:00:00 GMT"
+    },
+    {
+      "id": "pb-flex-tier-for-non-streaming-loops",
+      "kind": "source-backed",
+      "title": "將非串流的 AI 代理呼叫導向 flex 層級",
+      "area": "Cost & latency",
+      "problem": "程式碼代理即使在取得完整回應後才會行動，仍須支付即時 token 價格。",
+      "apply": "若代理只使用完整回應，預設以 `service_tier: \"flex\"` 傳送請求，並保留一個指令即可切回即時層級的開關，以應對佇列壅塞。凡是會串流部分輸出，或依據部分工具呼叫行動的情況，仍使用即時層級。",
+      "result": "在作者的配對測試中，flex 的 token 費率低 24–27%，端到端延遲中位數僅從 4.48 秒增至 4.84 秒；首 token 延遲則從 0.17 秒增至 4.84 秒。",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://tesseracted.com/the-price-of-patience/",
+      "source_sid": "076bcadf42543fda",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "單一模型、每個層級進行五輪交錯測試；成本依公開價目估算，而非實際帳單。"
+      },
+      "published": "Fri, 13 Nov 2026 19:33:19 +0000"
+    },
+    {
+      "id": "pb-check-endpoint-output-caps-and-tool-schemas",
+      "kind": "source-backed",
+      "title": "採用託管端點前，先檢查其輸出上限與工具參數型別",
+      "area": "Tool use",
+      "problem": "約四分之一的託管開放權重端點，得分低於同一模型的參考部署。主因是輸出上限與 schema 錯誤，而非 FP4 量化。",
+      "apply": "選擇供應商前，先查看其最大輸出 token 數，確認上限容得下最長的推理軌跡。執行金絲雀測試，傳送字串型別的工具參數（如 ID），並斷言回傳時仍為字串。",
+      "result": "在 Artificial Analysis 的指數中，輸出 token 上限約 32K 的端點在 HLE-250 得分為 22–29%，參考部署則為 55%。有兩個端點把字串參數以數字送出，在 BFCL 降至 50–51%，參考部署為 59%。",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://hermes-ai.net/news/artificial-analysis-finds-1-in-4-ai-endpoints-quietly-underperform-their/",
+      "source_sid": "72eff2cf25179487",
+      "topic_url": "/topic/tool-use",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Artificial Analysis Endpoint Accuracy Index v1.1，涵蓋逾 100 個端點，依其回報。"
+      },
+      "published": "Fri, 13 Nov 2026 17:08:35 +0000"
+    },
+    {
+      "id": "pb-enforce-data-flow-at-send-time",
+      "kind": "source-backed",
+      "title": "在送出當下檢查資料來源與接收方權限",
+      "area": "Safety",
+      "problem": "每個代理都可能遵守各自的工具權限，整個團隊卻仍外洩私人資料，例如攻擊者的工單把資料庫摘要導向電子郵件寄送工具。",
+      "apply": "由執行環境而非模型，為內容標記來源與機密等級標籤，並在交接過程中保持標籤附著。在電子郵件或 webhook 等每個對外工具處，除非接收方有權接收酬載中的所有標籤，否則封鎖傳送。將讀取工具的範圍限縮在請求者本人的紀錄。",
+      "result": "跨代理的資料外洩鏈會在送出步驟失敗，即使協調器被誘騙而發出請求也一樣。",
+      "effort": "high",
+      "source": "hackernews_ai",
+      "source_url": "https://glthr.com/transitive-policies-for-ai-agents",
+      "source_sid": "89f7bd12a1554243",
+      "topic_url": "/topic/prompt-injection",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "來源是附有實際攻擊範例的設計論述，並非實測研究。"
+      },
+      "published": "Sat, 14 Nov 2026 12:33:40 +0000"
+    },
+    {
+      "id": "pb-unread-message-guard-for-peer-agents",
+      "kind": "source-backed",
+      "title": "在 AI 代理讀取訊息前，封鎖其對共用資源的操作",
+      "area": "Orchestration",
+      "problem": "當每位使用者的代理針對共用預算、行事曆或團體訂單行動時，團體結果比由單一代理協調時更差。",
+      "apply": "讓下單或動用預算等動作工具，在代理仍有未讀同儕訊息時拒絕執行。對於共用預算，指定一個主導代理依價值排序工作並分配，其他代理向其回報。",
+      "result": "在 Anthropic 的環境中，未讀訊息防護機制挽救的失敗團體訂單，多於重新執行。指定優先順序明確的主導代理，也改善了共用預算的結果。",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://alignment.anthropic.com/2026/worse-together/",
+      "source_sid": "23e8ac3f97dad8c1",
+      "topic_url": "/topic/multi-agent",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Anthropic Fellows 在模擬的多使用者環境中進行測量，並以 MAMUBench 釋出。"
+      },
+      "published": "Thu, 12 Nov 2026 06:48:42 +0000"
+    },
+    {
+      "id": "pb-ab-test-recovery-advice-vs-neutral",
+      "kind": "source-backed",
+      "title": "以 A/B 測試比較工具失敗復原建議與中性提醒",
+      "area": "Evals",
+      "problem": "團隊會假設復原提示有幫助，而在工具錯誤訊息中加入，但這些提示可能降低任務成功率。",
+      "apply": "在兩種條件下，以真實注入的工具故障執行代理：你的復原建議與中性提醒。依最終系統狀態而非代理的自我回報評分，且只有在建議勝過對照組時才上線。",
+      "result": "在 AgentFaultBench 中，通用建議相對於對照組使成功率變動 −8.33 至 +1.06 個百分點。修訂後的策略在最終狀態正確數上達到 161/192，對照為 142/192。",
+      "effort": "medium",
+      "source": "arxiv_cs_lg",
+      "source_url": "http://arxiv.org/abs/2611.20711v1",
+      "source_sid": "b9f35f290ebb4bb0",
+      "topic_url": "/topic/agent-evaluation",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "論文在隔離的 GitLab 中，對 LangGraph 與 CrewAI 代理進行 1,944 次主要執行與 624 次後續執行。"
+      },
+      "published": "2026-11-16T08:19:25Z"
+    },
+    {
+      "id": "pb-pin-judge-and-prompt-in-memory-evals",
+      "kind": "source-backed",
+      "title": "比較記憶系統前，先固定評審與回答提示詞",
+      "area": "Evals",
+      "problem": "LoCoMo 等記憶基準測試的分數會隨評審與回答提示詞而變動，因此所回報的進步可能來自設定，而非記憶本身。",
+      "apply": "比較記憶設計時，固定回答模型、回答提示詞與評審，並在完全相同的設定下重新執行整段對話的基準。回報配對差異及其信賴區間。",
+      "result": "僅更換評審，就使 LoCoMo 分數最多變動 7.2 分；僅更換回答提示詞，則最多變動 9.3 分。",
+      "effort": "low",
+      "source": "arxiv_cs_ai",
+      "source_url": "http://arxiv.org/abs/2611.19199v1",
+      "source_sid": "fe2344cdcbd096cd",
+      "topic_url": "/topic/agent-memory",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "論文在兩種回答模型、兩種提示詞與三種評審下，測量 1,540 道問題。"
+      },
+      "published": "2026-11-14T06:41:22Z"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "cdb3771eb65aeece",
+      "intro[0]": "00396ae8a3cebc45",
+      "cards[0].title": "b4772fc77bb3dfb0",
+      "cards[1].title": "55a8fc5186876ecc",
+      "cards[2].title": "40c38acc12dfe9a3",
+      "cards[3].title": "133bb58b08ae26ab",
+      "cards[4].title": "55d1d1acd3e9af52",
+      "cards[5].title": "e4dcd655075132e9",
+      "cards[6].title": "cd3f7bcf445a0c0c",
+      "cards[0].problem": "d41e68787e01e548",
+      "cards[1].problem": "d4fa5c6567b80680",
+      "cards[2].problem": "ae6c322cbd07c8c3",
+      "cards[3].problem": "ba1af34deec2d66b",
+      "cards[4].problem": "41b7750a5d25032d",
+      "cards[5].problem": "ba1ea254395604e8",
+      "cards[6].problem": "d4d8e8c2c0653374",
+      "cards[0].apply": "8bf0ddb3ef45189c",
+      "cards[1].apply": "928d26fadca165f7",
+      "cards[2].apply": "7423b7d5d450690c",
+      "cards[3].apply": "8e0b655aee85e4e6",
+      "cards[4].apply": "5e42e211cd66cc54",
+      "cards[5].apply": "39e45481bab5582c",
+      "cards[6].apply": "2056ca852723b143",
+      "cards[0].result": "d64b984f75b26728",
+      "cards[1].result": "1a7c8b98ec05276c",
+      "cards[2].result": "15257c6cbdc5ea92",
+      "cards[3].result": "f95fe870964c4277",
+      "cards[4].result": "fd41c9739e3e3554",
+      "cards[5].result": "671a5f5fc5addae2",
+      "cards[6].result": "aed98304d1b3457f",
+      "cards[0].evidence.note": "160079a60a2404e1",
+      "cards[1].evidence.note": "b004d278bb197991",
+      "cards[2].evidence.note": "587310817c19dd3e",
+      "cards[3].evidence.note": "efc209cf68d40c88",
+      "cards[4].evidence.note": "bbdabd725cfc8924",
+      "cards[5].evidence.note": "0c6dadb3e2682999",
+      "cards[6].evidence.note": "6913b02d017fb9d8"
+    }
+  }
+}

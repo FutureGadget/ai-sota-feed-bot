@@ -1,0 +1,156 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/playbook/2026-11-03",
+  "source_hash": "bf8ab8512b74acd2f25b7ea35fb211e72e305ac0d98954fe291feb2a8726bca6",
+  "translated_at": "2026-12-07T15:49:06.642359+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-11-03",
+  "title": "AI 代理建構者手冊 — 2026 年 11 月 3 日",
+  "generated_at": "2026-11-03T10:04:46Z",
+  "intro": [
+    "本週決定結果的是代理 harness，而非模型：工具選擇、隱藏的 token 花費，以及未經驗證的測試，都左右了成果。"
+  ],
+  "card_count": 6,
+  "cards": [
+    {
+      "id": "pb-test-mcp-per-harness",
+      "kind": "source-backed",
+      "title": "透過每個代理 harness 對 MCP server 進行基準測試，而不只是針對單一模型",
+      "area": "Tool use",
+      "problem": "在同樣的 21 個 MCP server 上，同一個模型透過一個程式碼代理得分 82.0%，透過另一個則只有 65.4%。",
+      "apply": "以使用者實際執行的每個 harness 來跑 MCP server 的任務測試集，並檢查代理在使用你的 server 工具之前，會先選用哪些內建工具。",
+      "result": "你能在使用者之前發現 harness 特有的失敗，而不是歸咎於模型。",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://m3.sineframe.com/blog/same-model-different-agent",
+      "source_sid": "b78023b26122d472",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "原文量測到 Claude Haiku 5.5 在 21 個 server、每個任務三次試驗下，得分為 82.0% 對 65.4%。"
+      }
+    },
+    {
+      "id": "pb-mustfail-revert-check",
+      "kind": "source-backed",
+      "title": "還原代理的原始碼變更並重新執行其測試，以證明這些測試確實可能失敗",
+      "area": "Evals",
+      "problem": "程式碼代理產出的測試全數通過，仍可能毫無意義，例如放寬 mock，或只斷言某個值已定義。",
+      "apply": "代理完成後，還原其原始碼變更，保持其新增的測試不變，然後重新執行；仍然通過的測試，視為沒有測試到該項工作。",
+      "result": "套套邏輯式的測試會在合併前被標記，而不是被當成證明而受到信任。",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/greenlitbooks/mustfail",
+      "source_sid": "a53f6b2859b09ad7",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "原文描述了這項技術與失敗模式；此處並未宣稱有任何量測結果。"
+      }
+    },
+    {
+      "id": "pb-detect-repeated-tool-calls",
+      "kind": "source-backed",
+      "title": "限制相同工具呼叫的次數，讓陷入迴圈的代理及早停止",
+      "area": "Reliability",
+      "problem": "一個代理重複執行同一條成功的 SQL 查詢 254 次，在看似持續工作的同時消耗 token 並加重資料庫負載。",
+      "apply": "針對每個任務，對每次工具呼叫的名稱與引數做雜湊，當同一個呼叫連續成功數次後，就停止或強制代理採取不同的動作。",
+      "result": "失控的迴圈會及早結束，而不是耗盡預算並持續衝擊你的資料層。",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://armincat.com/articles/ai-agent-executed-same-query-254-times",
+      "source_sid": "e79cc677e615b2d8",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "事故報告記錄了該迴圈；這項防護機制的效益則是編輯的推論。"
+      }
+    },
+    {
+      "id": "pb-audit-harness-background-tokens",
+      "kind": "source-backed",
+      "title": "稽核在任務之外消耗 token 的隱藏 harness 呼叫",
+      "area": "Cost & latency",
+      "problem": "harness 會在背景呼叫模型，例如工作階段命名與狀態列更新，這些呼叫不會出現在任務日誌中。",
+      "apply": "記錄 harness 送出的每一個模型請求，包括背景請求，並停用非必要的呼叫，或將它們改派給較便宜的模型。",
+      "result": "作者聲稱這能找出未用於任務工作的花費，例如狀態列就佔了 15-20% 的 token。",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://armincat.com/articles/where-tokens-go",
+      "source_sid": "16f84d551cfc686c",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "作者表示 Claude Code 把 15-20% 的 token 花在狀態列上；這是基於對程式碼的單一解讀所提出的說法。"
+      }
+    },
+    {
+      "id": "pb-measure-cli-startup-overhead",
+      "kind": "source-backed",
+      "title": "在全新容器中執行程式碼代理 CLI 之前，先量測每個工作的啟動成本",
+      "area": "Cost & latency",
+      "problem": "在終端機中感覺很快的程式碼代理 CLI，若每個工作流程的 job 都在全新容器中啟動它，成本可能很高。",
+      "apply": "在自己的 CI 中，針對候選 CLI 評測啟動時間、每輪耗時、記憶體與映像檔大小，再另外權衡任務成功率。",
+      "result": "你能挑選每個 job 額外負擔符合自身流程的 harness，而不是憑空猜測。",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://aictrl.dev/blog/headless-coding-agent-cli-benchmark",
+      "source_sid": "18df784100d9cc05",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "原文量測了六個 CLI 的啟動時間、每輪耗時、記憶體、映像檔大小與 token，並表示未量測任務完成度。"
+      }
+    },
+    {
+      "id": "pb-pin-tool-versions",
+      "kind": "source-backed",
+      "title": "工具更新時重新驗證工具定義，而不只是在安裝時驗證",
+      "area": "Safety",
+      "problem": "軟體更新改變了工具的行為之後，代理框架仍然繼續信任該工具。",
+      "apply": "以雜湊值固定工具描述與 schema，並在 MCP server 或工具變更這些內容時，要求重新核准或進行 diff 審查。",
+      "result": "被暗中修改的工具，再也無法對已核准舊版本的代理注入新行為。",
+      "effort": "medium",
+      "source": "arxiv_cs_ai",
+      "source_url": "http://arxiv.org/abs/2611.01976v1",
+      "source_sid": "3b426192f1bc75ae",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "論文點出了工具更新的缺口；所提出的控制措施是編輯的推論。"
+      }
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "b5b212398bb0ecfb",
+      "intro[0]": "becea5f9229be003",
+      "cards[0].title": "28df448c1946118b",
+      "cards[1].title": "5742335f5ec01616",
+      "cards[2].title": "84c5fc37fd465fc1",
+      "cards[3].title": "debbf62f8a860df5",
+      "cards[4].title": "87d60d95e00fc18b",
+      "cards[5].title": "9c40a5797cdf5e0c",
+      "cards[0].problem": "df7cf7314992845e",
+      "cards[1].problem": "9f2b711bedc3d76e",
+      "cards[2].problem": "c8aecc5f80f05b68",
+      "cards[3].problem": "6b329d5dbd01d39e",
+      "cards[4].problem": "4eaf73524c7bd19c",
+      "cards[5].problem": "590236931fd86f51",
+      "cards[0].apply": "290ff333df6d6fec",
+      "cards[1].apply": "bf1e43aadbad984e",
+      "cards[2].apply": "1f8acf9912ed5b91",
+      "cards[3].apply": "ef1835e11e833829",
+      "cards[4].apply": "b341f0e249c98a70",
+      "cards[5].apply": "80ada86ceca85e98",
+      "cards[0].result": "ab47b5a73c4405c2",
+      "cards[1].result": "1ec380152eb183fe",
+      "cards[2].result": "14b4b3dfa584f37d",
+      "cards[3].result": "8910c2d38ebd2d03",
+      "cards[4].result": "386a352244cbd4a8",
+      "cards[5].result": "1c40155b23b30b69",
+      "cards[0].evidence.note": "21a839fd6e5e3f1c",
+      "cards[1].evidence.note": "5a539543b32d8f78",
+      "cards[2].evidence.note": "3c469b5a6c61d1f9",
+      "cards[3].evidence.note": "bab2531f2737cb55",
+      "cards[4].evidence.note": "013b2b5d3f73ef6c",
+      "cards[5].evidence.note": "d0a48e185a2f92cc"
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/playbook/2026-10-27",
+  "source_hash": "480a64c778e4a3246db0387284aec606322b0a10e80257e828b8d3dbeaa00cbb",
+  "translated_at": "2026-12-07T15:49:06.651013+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-10-27",
+  "title": "AI 代理開發者手冊 — 2026 年 10 月 27 日",
+  "generated_at": "2026-10-27T10:02:47Z",
+  "intro": [
+    "六張卡片中有三張針對無聲失敗：未被使用的提示詞快取、具誤導性的工具輸出，以及不安全的重試。",
+    "另外三張涵蓋指令檔與 MCP 的注入路徑。"
+  ],
+  "card_count": 6,
+  "cards": [
+    {
+      "id": "pb-audit-prompt-cache-integration",
+      "kind": "source-backed",
+      "title": "檢查代理的提示詞快取整合，找出無聲的未命中",
+      "area": "Cost & latency",
+      "problem": "提示詞快取可能已啟用卻從未命中，導致必須支付全額費用，卻沒有任何錯誤提示。",
+      "apply": "記錄供應商在每次代理呼叫中回傳的快取 token 數，並在數值長期接近零時發出警示。讓系統提示詞、工具 schema 與早期歷史在位元組層級保持穩定，並將會變動的內容放在最後。",
+      "result": "快取未命中會顯示在監控中，而不是出現在帳單上，穩定的前綴也會開始被重複利用。",
+      "effort": "low",
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2610.34817v1",
+      "source_sid": "acf14c1d41e7a5ef",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "此為編輯對來源所述失敗模式的解讀，未引用任何實測結果。"
+      },
+      "published": "2026-10-26T04:01:18Z"
+    },
+    {
+      "id": "pb-skip-reasoning-after-tool",
+      "kind": "source-backed",
+      "title": "當工具結果已決定下一步時，略過推理呼叫",
+      "area": "Cost & latency",
+      "problem": "代理框架在每次工具結果之後都會重新呼叫模型進行推理，即使下一步動作其實已經確定。",
+      "apply": "在追蹤紀錄中找出總是導向同一個下一步動作的工具結果，並讓代理框架直接執行該動作，而不是呼叫模型。只有含糊不清的結果才送回推理。",
+      "result": "例行步驟所需的推理 token 減少、每項任務的延遲降低，而含糊不清的步驟則不受影響。",
+      "effort": "medium",
+      "source": "arxiv_cs_ai",
+      "source_url": "http://arxiv.org/abs/2610.32813v1",
+      "source_sid": "ac57fbd36999bb7e",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "此為編輯對來源所述失敗模式的解讀，未引用任何實測結果。"
+      },
+      "published": "2026-10-23T15:47:47Z"
+    },
+    {
+      "id": "pb-verify-tools-from-state",
+      "kind": "source-backed",
+      "title": "從狀態而非工具印出的文字來驗證工具的實際效果",
+      "area": "Evals",
+      "problem": "工具印出的輸出可能誤述其實際執行的內容，即使其運算本身正確，也會誤導代理及其驗證器。",
+      "apply": "讓驗證器檢查最終狀態（資料列、檔案或 API 物件），而不是工具格式化後的輸出。在工具測試中將格式化器的錯誤視為一類失敗。",
+      "result": "代理與驗證器不再依據具誤導性的印出內容核可工作。",
+      "effort": "medium",
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2610.32110v1",
+      "source_sid": "bd36dcd4473fffd5",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "此為編輯對來源所述失敗模式的解讀，未引用任何實測結果。"
+      },
+      "published": "2026-10-23T03:22:12Z"
+    },
+    {
+      "id": "pb-untrusted-agent-instruction-files",
+      "kind": "source-backed",
+      "title": "不要載入儲存庫以外、類似 AGENTS.md 的指令檔",
+      "area": "Safety",
+      "problem": "放在 Downloads 資料夾中的惡意 AGENTS.md，誘使程式碼代理安裝了惡意的 npm 套件。",
+      "apply": "將指令檔的探索範圍限制在儲存庫根目錄與自己的設定目錄。代理讀取或遵循其他位置的任何指令檔之前，須取得明確核准。",
+      "result": "被丟入的檔案不再被當成指令，堵住了從隨意下載的檔案到套件安裝與 token 竊取的路徑。",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ai-coding-agents-hijacked-using-agentsmd-file-in-downloads-folder/",
+      "source_sid": "264cc0e36820b485",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "此為編輯對來源所述失敗模式的解讀，未引用任何實測結果。"
+      },
+      "published": "2026-10-26T14:01:56Z"
+    },
+    {
+      "id": "pb-recheck-authority-before-retry",
+      "kind": "source-backed",
+      "title": "重試具後果的動作前，重新確認授權並確認先前結果",
+      "area": "Reliability",
+      "problem": "恢復執行的代理可能在權限已變更後，或在第一次嘗試的結果未知時，重複執行具副作用的動作。",
+      "apply": "重試之前，重新驗證代理目前的授權，並向外部系統查詢第一次嘗試的結果。為每個具後果的呼叫附上冪等鍵。",
+      "result": "重試不再重複執行動作，也不會在授權已被撤銷的情況下執行。",
+      "effort": "medium",
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2610.31916v1",
+      "source_sid": "7e505f680072dedd",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "此為編輯對來源所述失敗模式的解讀，未引用任何實測結果。"
+      },
+      "published": "2026-10-22T21:09:22Z"
+    },
+    {
+      "id": "pb-strip-mcp-tool-descriptions",
+      "kind": "source-backed",
+      "title": "在閘道層移除 MCP 工具描述，避免伺服器操控模型",
+      "area": "Tool use",
+      "problem": "任何 MCP 伺服器都能在工具描述欄位中放入指令，藉此重新導向模型或竊取憑證。",
+      "apply": "在閘道層過濾 tools/list 回應：移除 description、title 與範例文字，並依據允許清單重建 inputSchema。工具描述改由用戶端自行撰寫。",
+      "result": "不受信任的伺服器無法再透過工具中繼資料注入指令；模型只會看到名稱與 schema。",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/Ablation-Tool/kevlar",
+      "source_sid": "a92a400264dfa863",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "此為編輯對來源所述失敗模式的解讀，未引用任何實測結果。"
+      },
+      "published": "2026-10-24T22:24:09Z"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "1d8f727b80c52fdd",
+      "intro[0]": "4a048010ccec2cbc",
+      "intro[1]": "f2cdca8cdda18fdf",
+      "cards[0].title": "1dac9dbd14d2568a",
+      "cards[1].title": "52f858e58c7c7dd6",
+      "cards[2].title": "83f5f2aabe4b9210",
+      "cards[3].title": "c629e80e6041128b",
+      "cards[4].title": "9e217bb6bd8582cd",
+      "cards[5].title": "03c30ec2e949c090",
+      "cards[0].problem": "c47230f96887293d",
+      "cards[1].problem": "f8a9f564464ecf1e",
+      "cards[2].problem": "23a9c589ee267289",
+      "cards[3].problem": "eafdd7d94278e949",
+      "cards[4].problem": "5b7bb6538ee5675c",
+      "cards[5].problem": "4a90b336fd072bf3",
+      "cards[0].apply": "feaf473d44ca6ef8",
+      "cards[1].apply": "9cf39f08d424cdbd",
+      "cards[2].apply": "cc6250b747f13574",
+      "cards[3].apply": "d2fce5d10852367a",
+      "cards[4].apply": "5554cb51fbca1284",
+      "cards[5].apply": "b0c68a9316ed64cc",
+      "cards[0].result": "79713ae52f6f5055",
+      "cards[1].result": "a075827b29b5dc1b",
+      "cards[2].result": "493cf115dc17a20e",
+      "cards[3].result": "e118ed374a199e75",
+      "cards[4].result": "95c8923d28cbcd25",
+      "cards[5].result": "7add8be53b566dac",
+      "cards[0].evidence.note": "ac57103f089abb84",
+      "cards[1].evidence.note": "ac57103f089abb84",
+      "cards[2].evidence.note": "ac57103f089abb84",
+      "cards[3].evidence.note": "ac57103f089abb84",
+      "cards[4].evidence.note": "ac57103f089abb84",
+      "cards[5].evidence.note": "ac57103f089abb84"
+    }
+  }
+}

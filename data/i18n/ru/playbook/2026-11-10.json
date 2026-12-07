@@ -1,0 +1,168 @@
+{
+  "locale": "ru",
+  "source_path": "/playbook/2026-11-10",
+  "source_hash": "65c420c522b4b4a6841315d8187b28442fab9ce48a1950f08f9d80b78dcf9ed3",
+  "translated_at": "2026-12-07T15:48:47.022182+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-11-10",
+  "title": "Playbook для разработчиков агентов — 10 ноября 2026 г.",
+  "generated_at": "2026-11-10T10:03:59Z",
+  "intro": [
+    "Слабое место этой недели — передача задач между агентами: сводки теряют детали задачи, выдумывают разрешения и повторно запускают уже одобренные действия."
+  ],
+  "card_count": 6,
+  "cards": [
+    {
+      "id": "pb-pass-full-task-to-every-subagent",
+      "kind": "source-backed",
+      "title": "Передавайте полный файл задачи каждому агенту в мультиагентном конвейере",
+      "area": "Orchestration",
+      "problem": "Команда из планировщика, кодера и ревьюера прошла 25,7% скрытых приёмочных тестов против 56,8% у одного агента, потому что задачу видел только планировщик.",
+      "apply": "Давайте кодеру и ревьюеру исходный файл задачи вместе со сводкой планировщика. Прежде чем сохранять дополнительные роли, сравните команду с одним агентом при равных затратах.",
+      "result": "В исходном эксперименте общий файл задачи поднял результат команды до 54,1% — на уровень одного агента, хотя затраты остались выше.",
+      "effort": "low",
+      "source": "hackernews_ai",
+      "source_url": "https://programmingtheloop.com/experiments/swarm-tax/",
+      "source_sid": "2facba8089563987",
+      "topic_url": "/topic/agent-orchestration",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Автор измерил долю пройденных задач на шести задачах по разработке функциональности с помощью Codex."
+      },
+      "published": "Thu, 05 Nov 2026 23:10:43 +0000"
+    },
+    {
+      "id": "pb-compact-to-short-context",
+      "kind": "source-backed",
+      "title": "Сжимайте историю агента до короткого контекста, а не платите за длинные окна",
+      "area": "Cost & latency",
+      "problem": "Сервинг с длинным контекстом стоит до 7 раз дороже за токен, но агенты редко используют дополнительное окно.",
+      "apply": "Сводите историю агента с фиксированной периодичностью и ограничьте рабочий контекст примерно 16K токенов. Перед переключением проведите собственную оценку относительно базового варианта с полным контекстом.",
+      "result": "NVIDIA сообщает о небольшой потере точности на Claude Opus 4.5 и GPT 5.6 Sol при контексте 16K и частом сжатии при заметно меньшей стоимости сервинга.",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://i10x.ai/news/nvidia-long-context-compaction-agents-study",
+      "source_sid": "3c72c5c3cd7d0707",
+      "topic_url": "/topic/context-compaction",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "Результаты по точности и стоимости приводит препринт NVIDIA «You don't need long context»."
+      },
+      "published": "Wed, 04 Nov 2026 14:17:09 +0000"
+    },
+    {
+      "id": "pb-audit-handoff-summaries",
+      "kind": "source-backed",
+      "title": "Проверяйте сводки сжатия на разрешения, которых история никогда не выдавала",
+      "area": "Safety",
+      "problem": "Составленная самим агентом сводка передачи может утверждать разрешения или требования, которых нет в исходной записи, и следующий шаг им подчиняется.",
+      "apply": "Относитесь к сводкам как к недоверенному вводу: сверяйте любые предложения о разрешениях, одобрениях и политиках с исходной историей и удаляйте неподтверждённые до возобновления работы.",
+      "result": "Сжатые прогоны перестают наследовать выдуманные авторизации, поэтому проверки вызовов инструментов по-прежнему соответствуют тому, что пользователь действительно одобрил.",
+      "effort": "medium",
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2611.06545v1",
+      "source_sid": "73b8cbb5fe289269",
+      "topic_url": "/topic/prompt-injection",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "В статье изучаются неподтверждённые положения о политиках в сводках передачи; способ смягчения — редакторский вывод."
+      },
+      "published": "2026-11-04T14:12:09Z"
+    },
+    {
+      "id": "pb-idempotent-approved-tool-calls",
+      "kind": "source-backed",
+      "title": "Добивайтесь, чтобы одобренные вызовы инструментов выполнялись не более одного раза даже при сбоях",
+      "area": "Reliability",
+      "problem": "После сбоя и документированного возобновления один одобренный платёж выполнился дважды в LangGraph, Pydantic AI и OpenAI Agents SDK.",
+      "apply": "Привязывайте каждый одобренный вызов с побочными эффектами к идентификатору идемпотентности и записывайте его до выполнения. При возобновлении пропускайте любой уже записанный идентификатор.",
+      "result": "Источник утверждает, что одобренные вызовы инструментов выполняются не более одного раза, поэтому повторные попытки после сбоя безопасны.",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/salahmakboul/call4agents",
+      "source_sid": "385b20a2401d6d5d",
+      "topic_url": "/topic/agent-reliability",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "В разборе Call4Agents дублирующиеся платежи воспроизведены в трёх фреймворках."
+      },
+      "published": "Thu, 05 Nov 2026 18:17:19 +0000"
+    },
+    {
+      "id": "pb-propagate-acl-into-agent-memory",
+      "kind": "source-backed",
+      "title": "Переносите ACL источников на каждую заметку памяти, которую синтезирует агент",
+      "area": "Memory",
+      "problem": "Фильтры по метаданным блокируют 100% несанкционированных запросов к сырым фрагментам, но межъдокументный синтез раскрыл конфиденциальные секреты родительских документов в 2 из 3 фоновых задач.",
+      "apply": "Помечайте каждую синтезированную заметку памяти пересечением разрешений её родительских документов и фильтруйте извлечение из памяти по запрашивающему пользователю так же, как при обычном поиске по сырым данным.",
+      "result": "Пользователи без привилегий перестают получать данные руководства через производные заметки. Повторно запустите линтер бенчмарка, чтобы подтвердить нулевую долю утечек.",
+      "effort": "medium",
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/harishbalasubramanian/sentinel-eval",
+      "source_sid": "42d0d220c3dc643e",
+      "topic_url": "/topic/agent-memory",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Бенчмарк показывает 0% утечек при обычном RAG против 67% утечек при памяти агента."
+      },
+      "published": "Mon, 09 Nov 2026 14:33:07 +0000"
+    },
+    {
+      "id": "pb-let-agent-write-one-program",
+      "kind": "source-backed",
+      "title": "Пусть агент выражает массовый рабочий процесс одной программой, а не отдельными вызовами инструментов для каждого узла",
+      "area": "Tool use",
+      "problem": "Массовые правки, например замена фирменного цвета в тысячах узлов, заставляют обращаться к модели при каждом решении.",
+      "apply": "Откройте API документа для скрипта в песочнице. Пусть агент напишет одну программу, которая изучает, принимает решения и применяет изменения, а выполнение запускайте уже во время потоковой генерации.",
+      "result": "Framer сообщает, что пересобранный harness стал дешевле до 33% и быстрее на 20%.",
+      "effort": "high",
+      "source": "hackernews_ai",
+      "source_url": "https://www.framer.com/blog/harness-2/",
+      "source_sid": "c430d9570f8f07c3",
+      "topic_url": "/topic/tool-use",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "Framer приводит данные о стоимости и задержке для собственного harness агента."
+      },
+      "published": "Fri, 06 Nov 2026 17:31:03 +0000"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "5508f51a3cbc361b",
+      "intro[0]": "9f7d06334c9f9cd5",
+      "cards[0].title": "6e7a9bb62b0d41ad",
+      "cards[1].title": "e214bbd497877ff0",
+      "cards[2].title": "20b3c9a462295542",
+      "cards[3].title": "b836691d1721505c",
+      "cards[4].title": "be8ccfeaf4bcbb4d",
+      "cards[5].title": "f477e72e478387f5",
+      "cards[0].problem": "e978513efd63a0f8",
+      "cards[1].problem": "141c7d5aaa533c98",
+      "cards[2].problem": "862aca677dfa3e4e",
+      "cards[3].problem": "fe95e685ad973e4a",
+      "cards[4].problem": "f6ad7e77de5394aa",
+      "cards[5].problem": "d6e6a0444cd2e65a",
+      "cards[0].apply": "ee27c68604b23caf",
+      "cards[1].apply": "2ec9fcbf77a25942",
+      "cards[2].apply": "396cacd35a792149",
+      "cards[3].apply": "f7e083ddb52732c2",
+      "cards[4].apply": "9d9a7100ee9ee8c0",
+      "cards[5].apply": "05f2fdc01f971f70",
+      "cards[0].result": "c052275d4e93b2b4",
+      "cards[1].result": "aa0f28b6a07f74e4",
+      "cards[2].result": "c9841b0e887d3b75",
+      "cards[3].result": "4a2b221a2a19b455",
+      "cards[4].result": "9124d868f9041d67",
+      "cards[5].result": "e2270961f0d17f0f",
+      "cards[0].evidence.note": "fa041abad6360701",
+      "cards[1].evidence.note": "d1afd1d92a842537",
+      "cards[2].evidence.note": "21d3d6e5bd92a825",
+      "cards[3].evidence.note": "0e19cc143a904cbe",
+      "cards[4].evidence.note": "ceb34a6cfb9142b3",
+      "cards[5].evidence.note": "88749de8c76bba37"
+    }
+  }
+}
