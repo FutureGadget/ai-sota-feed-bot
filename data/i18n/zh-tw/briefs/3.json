@@ -44,6 +44,11 @@
   "brief_source": "eb7eebc4d584e2cb",
   "written_at": "2026-12-04T03:12:56.654297+00:00"
  },
+ "37c2c31e6fb03bb2": {
+  "brief": "QA Superteam 能讓程式碼代理扮演以證據為先的 QA 工程團隊：先推斷軟體應有的行為，執行既有的真實測試，讓每個嚴重錯誤都經過獨立驗證，再依明確政策而非模型意見，決定 PASS、REVIEW_REQUIRED 或 BLOCK。它與 AI 程式碼審查不同，因為它會實際執行軟體；與測試生成工具也不同，它把心力放在風險最高之處，優先使用現有測試，並為每個新測試設定明確的通過／失敗條件。使用時需要 Python 3.11 以上（內建的 qast 工具無須安裝套件）與 git，並可透過需要 Node 22.20 以上的開放技能安裝器，安裝到 Claude Code、Codex、Cursor、Gemini CLI 等多種工具。完整的 Claude Code 外掛另提供 12 個專家代理、安全掛鉤，以及位於 PATH 上的 qast；提交至 Anthropic 外掛目錄的版本則僅含指示，不含 qast 執行環境，需要記錄執行過程的步驟會回報 BLOCKED，也不會產生發布決策。",
+  "brief_source": "7c215111ee970fab",
+  "written_at": "2026-12-07T18:18:42.885537+00:00"
+ },
  "37c691023a63f570": {
   "brief": "MergeSeal 為 AI 程式碼代理的每次變更產生簽章收據，記錄執行了哪些檢查、哪些通過，以及對應的確切程式碼；只要改動一行，簽章就會失效。驗證可在離線狀態下於 0.5 毫秒內完成，不會上傳原始碼、提示詞、diff 或宣告值。預設以 MERGESEAL_KEY 簽署，過程不開啟 socket；選用的無金鑰簽署僅限 GitHub Actions，會透過 OIDC token 與 Sigstore Fulcio 取得短期憑證，並在本機檢查憑證鏈、SAN 與簽章。CLI 需要 Node.js 22 或更新版本，可用 npx mergeseal 執行，離線驗證器 mergeseal-portable 則以 cargo install 安裝；線上展示僅為離線測試預覽，示範金鑰並非正式憑證。",
   "brief_source": "70b34715a7138367",
