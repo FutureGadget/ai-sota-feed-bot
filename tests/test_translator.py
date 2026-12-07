@@ -336,6 +336,8 @@ class ParseTest(unittest.TestCase):
             '설명: {"0": "값 "하나"", "1": "둘"}',  # not an object alone
             '{"0": "값 "하나"", "1": 2}',  # a value that is no string
             '{"0": "값 "하나"", "1": "둘" "2": "셋"}',  # a key nobody asked for
+            '{"note": "1은 영어로 둠", "0": "값 "하나"", "1": "둘"}',  # one before the first key
+            '{ 번역할 수 없음. "0": "값 "하나"", "1": "둘"}',  # prose before the first key
         ):
             with self.subTest(text=text):
                 self.assertIsNone(tr._parse(text, {"0", "1"}))
@@ -351,10 +353,25 @@ class ParseTest(unittest.TestCase):
         self.assertIn('"둘" "2"', tr._unparsed('{"0": "하나", "1": "둘" "2": "셋"}', {"0", "1"}))
 
 
+    def test_a_reply_cut_off_at_the_output_limit_is_not_repaired(self):
+        # Cut right after `"}`, so the repair would take the half value as whole.
+        text = '{"0": "<a href="/topic/mcp">MCP</a>", "1": "<p>Pass <code>{"strict"}'
+        self.assertEqual(tr._parse(text, {"0", "1"})["1"], '<p>Pass <code>{"strict')
+        cut = reply(text)
+        cut.stop_reason = "max_tokens"
+        client = FakeClient(cut)
+        with self.assertRaisesRegex(tr.TranslationError, "output limit"):
+            tr.request_json(model="claude-haiku-5-5", system_text="s", user="u", keys={"0", "1"}, field_chars=10,
+                            key="topic/x", surface="static", client=client)
+        self.assertEqual(len(client.calls), 1)
+
+
 class RetiredTranslatorsTest(unittest.TestCase):
-    def test_the_policy_names_the_translators_whose_work_is_redone(self):
-        self.assertEqual(tr.retired_translators(), frozenset({"google-translate-v2", "google/gemma-4-e4b"}))
-        self.assertNotIn(tr.model_for("static"), tr.retired_translators())
+    def test_the_policy_names_translators_and_none_of_them_is_in_use(self):
+        retired = tr.retired_translators()
+        self.assertIn("google-translate-v2", retired)
+        for surface in ("static", "feed", "summary"):
+            self.assertNotIn(tr.model_for(surface), retired)
 
 
 class RequestJsonTest(unittest.TestCase):

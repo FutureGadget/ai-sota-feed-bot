@@ -119,6 +119,13 @@ class PlaybookContractTest(unittest.TestCase):
         errors = pb.validate_edition(edition([source, evergreen]), TOPICS)
         self.assertEqual(len([error for error in errors if "wiki topic" in error]), 2, errors)
 
+    def test_every_published_card_links_to_a_topic_that_has_a_page(self) -> None:
+        topics = pb.wiki_topics()
+        self.assertTrue(topics)
+        for path in sorted(pb.PLAYBOOK_DIR.glob("2*.json")):
+            with self.subTest(edition=path.name):
+                self.assertEqual(pb.validate_edition(pb.load_json(path, None), topics), [])
+
     def test_numeric_inference_is_rejected(self) -> None:
         card = source_card(evidence_kind="editorial-inference")
         errors = pb.validate_edition(edition([card]), TOPICS)

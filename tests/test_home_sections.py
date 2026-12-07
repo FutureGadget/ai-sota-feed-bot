@@ -381,6 +381,15 @@ class LanguageTest(FixtureTestCase):
         # Its newest entry is still the English sentence, so the whole item is English.
         self.assertEqual((latency["title"], latency["added"], latency["lang"]), ("Topic agent-latency", "agent-latency entry 2026-12-03", "en"))
         self.assertEqual((memory["title"], memory["lang"]), ("Topic agent-memory", "en"))  # no Korean at all
+
+        # A translated entry under a title still in English is not a translated item either.
+        source = _topic("agent-cost", ["2026-11-01", "2026-12-04"])
+        _write(self.data / f"i18n/{KO}/topic/agent-cost.json", {
+            "locale": KO, "source_hash": render.i18n_source_hash(source), "title": source["title"],
+            "entries": [{"title": "이전 항목"}, {"title": "비용 새 항목"}],
+        })
+        cost = self.section(self.build(KO), "map")["items"][0]
+        self.assertEqual((cost["title"], cost["added"], cost["lang"]), ("Topic agent-cost", "agent-cost entry 2026-12-04", "en"))
         self.assertEqual(self.section(payload, "foundations")["items"][1]["lang"], "en")
 
     def test_an_english_copy_in_a_current_artifact_is_not_a_translation(self) -> None:

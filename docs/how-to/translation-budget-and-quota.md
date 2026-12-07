@@ -42,7 +42,8 @@ After each call the translator records the real cost from the response usage. A
 reply is read through two slips in its JSON before it counts as unparseable: a
 line break written inside a string as it is, and a bare double quote inside a
 value (the keys are known, so a value is the text between its key and the next;
-a reply with a key twice, a key missing or an extra key is refused). The error
+a reply with a key twice, a key missing or an extra key is refused, and a
+reply cut off at the output limit is never repaired). The error
 of a refused reply names the place the JSON broke and the text around it. A
 retry after an unparseable reply is a second call and is recorded again. A reply
 cut off at its output limit (`stop_reason: max_tokens`) is not retried, because
@@ -155,7 +156,7 @@ checkpoint is still going and leaves that one to its run.
 | `--max-minutes` | 30 per language | Starts no new page after 30 minutes, so the `translate` job takes at most about 1 hour 45 minutes (3 languages, plus the page in progress) on a catch-up day. |
 | `--workers` | `surfaces.static.workers` in `config/translation.json`: 4 | Pages translated at once. One request at a time made the 2026-12-06 run wait 73 of its 94 minutes on the API. Lower it if a run stops with `stopped=api_limit` on a rate limit. |
 | `--days` | 2 | Applies to the dated playbook, and to stories when a run names them. Storylines, foundations and topics are durable pages and ignore it. So does a Playbook edition the home page's lesson picks from (`home_playbook_editions`). |
-| `retired_translators` | `google-translate-v2`, `google/gemma-4-e4b` | An artifact whose `model` is one of these is listed as `stale` and translated again, whole, though its English is unchanged. Add a name to redo a translator's work; the list costs nothing once no artifact carries the name. |
+| `retired_translators` | `google-translate-v2`, `google/gemma-4-e4b` | An artifact whose `model` is one of these is listed as `stale` and translated again, whole, though its English is unchanged. Add a name to redo a translator's work. Only artifacts a run lists are redone: one outside its surfaces or its window keeps the name. |
 | surfaces | `surfaces.static.default_surfaces` in `config/translation.json`: playbook, storyline, foundations, topic | Story pages are left out: about 140 new ones a day would be about 85% of the spend. Add `story` to the list, or dispatch with `surface: story`, to translate them. |
 
 The exporter orders candidates by surface (playbook, storyline, foundations,

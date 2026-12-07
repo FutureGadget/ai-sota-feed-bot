@@ -312,10 +312,11 @@ translation of that sentence is reused and nothing is sent.
 An artifact records the translator that wrote it in `model`. A name listed
 under `retired_translators` in `config/translation.json` makes the exporter
 list that artifact as `stale`, so the next run writes it again with the current
-model. The first two names are `google-translate-v2` and `google/gemma-4-e4b`:
-their Korean Playbook editions of 2026-11-03, 11-10 and 11-17 read "단일
-상담원" for "single agent" and dropped sentence ends, and were current by hash,
-so no run would ever have replaced them. Only artifacts inside the run's window
+model, reusing none of its text. The first two names are `google-translate-v2`
+and `google/gemma-4-e4b`. Google Translate wrote the Korean Playbook editions
+of 2026-11-03, 11-10 and 11-17: the second reads "단일 상담원" for "single
+agent", and all three were current by hash, so no run would ever have replaced
+them. Only artifacts inside the run's window
 are redone: old story and recap pages by those translators stay as they are.
 
 ## Acceptance Criteria

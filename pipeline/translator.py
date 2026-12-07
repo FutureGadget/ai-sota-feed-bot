@@ -405,6 +405,9 @@ def _parse_unescaped(body: str, keys: set[str]) -> dict[str, str] | None:
     # A key that shows up twice, or not at all, leaves no way to tell the values apart.
     if sorted(key for _, _, key in marks) != sorted(keys) or not body.startswith("{") or not body.endswith("}"):
         return None
+    # Anything before the first key is a key nobody asked for, or prose.
+    if body[1:marks[0][0]].strip():
+        return None
     out = {}
     for i, (_, begin, key) in enumerate(marks):
         end = marks[i + 1][0] if i + 1 < len(marks) else len(body) - 1
@@ -421,17 +424,19 @@ def _parse_unescaped(body: str, keys: set[str]) -> dict[str, str] | None:
     return out
 
 
-def _parse(text: str, keys: set[str]) -> dict[str, str] | None:
+def _parse(text: str, keys: set[str], *, cut_off: bool = False) -> dict[str, str] | None:
     """The reply as a field dict, or None when it is not the JSON object asked for.
 
     Two slips in an otherwise right reply are read through: a line break
     written inside a string as it is, and a bare double quote inside a value.
+    A reply ``cut_off`` at the output limit is read only as it stands: its
+    last value may end where the limit fell.
     """
     body = _unfenced(text)
     try:
         parsed = json.loads(body, strict=False)
     except json.JSONDecodeError:
-        parsed = _parse_unescaped(body, keys)
+        parsed = None if cut_off else _parse_unescaped(body, keys)
     if not isinstance(parsed, dict) or set(parsed) != keys:
         return None
     if not all(isinstance(v, str) for v in parsed.values()):
@@ -490,10 +495,11 @@ def request_json(
         if ledger is not None:
             ledger.record(spent, key=key, surface=surface)
         text = "".join(b.text for b in response.content if b.type == "text")
-        parsed = _parse(text, keys)
+        cut_off = getattr(response, "stop_reason", None) == "max_tokens"
+        parsed = _parse(text, keys, cut_off=cut_off)
         if parsed is not None:
             return parsed, cost
-        if getattr(response, "stop_reason", None) == "max_tokens":
+        if cut_off:
             error = TranslationError(f"{key}: reply hit the {limit}-token output limit")
             break
     else:

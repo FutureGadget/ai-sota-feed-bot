@@ -463,7 +463,7 @@ def map_topics(ctx: Context, cfg: dict) -> Section | None:
             place = rows(source.get("entries")).index(latest)
             entry = (rows(artifact.get("entries")) + [None] * (place + 1))[place]
             added = text(entry.get("title")) if isinstance(entry, dict) else ""
-            translated = translation_of(english, {"title": text(artifact.get("title")), "added": added}, ("added",))
+            translated = translation_of(english, {"title": text(artifact.get("title")), "added": added}, ("title", "added"))
         shown, lang = ctx.pick(english, translated)
         items.append({
             "id": f"map:{slug}", **ctx.links(f"/topic/{slug}"), "title": shown["title"], "area": text(source.get("area")),
