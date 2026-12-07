@@ -1216,6 +1216,7 @@
   "published": "2026-12-07T04:45:34+00:00",
   "sid": "1fe5d706b3d3aa7b",
   "source": "x_swyx",
+  "summary": "chinese Quoting Yaqin (@yaqinhei): 구호는 병목이 취향이나 야망에 있다고 하지만, 생산에서 손을 놓을 수 있는지는 해결하지 못한다 @swyx는 소프트웨어는 이미 해결됐다고 하고, 내 skill을 써 보라고 하는 식의 말은 진지하지 않다고 여긴다. 그는 AI 엔지니어링이 시스템적 접근을 따라야 한다고 생각한다. 신뢰성은 에이전트를 몇 (https://x.com/yaqinhei/status/2129787055840665693)",
   "summary_1line": "swyx replies to Yaqin's Korean post, which argues the bottleneck is taste or ambition but doesn't solve whether one can step away from production, arguing software is already solved and AI engineering should follow systems thinking.",
   "title": "chinese",
   "type": "opinion",
@@ -3903,6 +3904,22 @@
   "url": "http://arxiv.org/abs/2612.07644v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "550b91a966602ccc": {
+  "first_seen": "2026-12-07T15:05:17.177195+00:00",
+  "id": "b899d1cfbb47da5a",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-04T17:00:55+00:00",
+  "sid": "550b91a966602ccc",
+  "source": "arxiv_cs_lg",
+  "summary": "Reinforcement learning (RL) is widely used to train coding and terminal agents. In science, however, published RL work mostly trains on single-turn questions, or trains agents on one task domain and tests them on that domain alone. Whether gains from agentic RL on research tasks in one science transfer to other sciences and beyond remains unknown. We introduce Feynman-0 Flash, an agentic model for science trained with RL from GLM-5.3-Flash on physicist-written physics research tasks, rewarded only by programmatic tests. Trained on physics alone, it scores above GLM-5.3-Flash on all five benchmarks we ran, including coding on Terminal-Bench 4.0. On Terminal-Bench-Science, it scores 10.0% pass@1 against 4.8%, Artificial Analysis's published score for GLM-5.3-Flash, and over all its trials, five of the six tasks it solves that our run of GLM-5.3-Flash did not lie outside physics. A case analysis of these tasks points to general research behaviors, such as checking outputs against the task's criteria and sustained long-horizon effort. Agentic RL on a single, well-specified science is a practical path to improving models across domains. The blog post and model are at https://benchflow.ai/feynman-0.",
+  "summary_1line": "Feynman-0 Flash is an agentic science model trained with RL from GLM-5.3-Flash on physics research tasks, rewarded by programmatic tests, and it outperforms its base on five benchmarks.",
+  "title": "Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.07814v1",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
  "5557ba23ed46167a": {
   "content_excerpt": "Embedding benchmark suggests self-hosting alone is no guarantee of reproducibility Computing output is generally expected to be repeatable under identical conditions. Provide the same input repeatedly, and you should expect exactly the same output, though AI models can produce different results under certain circumstances. Andrés Mac Allister, founder and CEO of The SEMQ Group, an AI infrastructure biz, argues that output reproducibility isn't just a desirable feature for corporate AI use - it's a necessity. In an effort to help organizations understand this issue, The SEMQ Group has introduced the AI Reproducibility Index (ARI), a benchmark for assessing the consistency of AI systems. ARI's initial run covers embedding models, which turn input data such as text, images, and audio into vectors so they can be used in applications like semantic search, retrieval-augmented generation (RAG), recommendations, and categorization tasks. SEMQ stands for Symbolic Embedding Multi-Quantization, which is a technique that Mac Allister developed for transforming embeddings into representations that make them less susceptible to variation during execution. In an ARI test evaluating 14 different embedding models – five cloud-hosted and nine self-hosted – the cloud-hosted models performed poorly, apart from one, while the self-hosted models remained consistent, at least when using FP32 precision to represent model weights. Google's model, Gemini Embedding 001, was the only cloud-hosted model ",
   "first_seen": "2026-12-06T14:05:53.326200+00:00",
@@ -4317,6 +4334,22 @@
   "title": "STORK: STeps Or Reduced-precision Kernels?",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02199v1"
+ },
+ "5ea2f08b3211bf7c": {
+  "first_seen": "2026-12-07T15:05:17.177195+00:00",
+  "id": "96283e58e49c0bff",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-04T15:44:55+00:00",
+  "sid": "5ea2f08b3211bf7c",
+  "source": "arxiv_cs_cl",
+  "summary": "LLM-based retrievers still struggle with reasoning-intensive retrieval. Recent embedders address this by generating a few continuous thinking tokens before forming the embedding, laying the reasoning out along the sequence. Depth-recurrent, or looped, LLMs add computation in depth: they apply a shared block of layers several times, refining the hidden state of every token with each pass. We ask whether this loop can serve as the reasoning computation of an embedding model. To answer it, we introduce Loop2Vec, which converts looped LLMs into retrievers with two recipes: contrastive training alone, and with added trace distillation, which distills reasoning traces into the loop passes following LaSER. Under contrastive conversion, all four looped LLMs become retrievers in the range of conventional LLM-based ones, and on the three pretrained to recur, the loop survives conversion and contributes a large share of the score. On two of them (Ouro and HRM), trace distillation adds a gain, as it does for thinking tokens. Tested within one model (Ouro), loop passes and thinking tokens perform on par, and combining them adds nothing. Unlike thinking tokens, however, loop passes no longer benefit from reasoning-expanded queries. On BRIGHT, Ouro-1.4B converted with Loop2Vec performs on par with the state-of-the-art LaSER at 4B and 8B parameters with 3.70-5.34x less GPU memory, at 8-33% lower throughput. Pretrained loops thus show the potential to carry the reasoning computation of retrie",
+  "summary_1line": "Loop2Vec converts depth-recurrent LLMs, which reapply a shared block of layers, into embedding retrievers, and on BRIGHT the 1.4B Ouro model matches LaSER at 4B and 8B with lower GPU memory.",
+  "title": "Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.07682v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "5eca8860eaebf67e": {
   "content_excerpt": "Following the architectural preview in Qwen3.8-Flash-Next, Qwen4-35B-A3B brings Qwen's full next-generation hybrid design into production. It is a natively multimodal Mixture-of-Experts (MoE) model with ~35B main parameters and ~3.8B active parameters per token and ~20.5B Per-Layer N-gram Embedding (PLE) parameters (~56B total). It supports native text, image, and video inputs, a 1M token context window , and is licensed under Apache-2.0 . We collaborated with the Qwen Team to ship day-0 support across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, and Inference Endpoints. This post walks through the salient features of the architecture, how to run it, and how to fine-tune it for your own tasks. Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window. The text decoder repeats the same four-layer pattern ten times. The first three layers use Gated DeltaNet, which updates a fixed-size memory as it reads each token. The fourth uses Qwen Sparse Attention (QSA), which lets the current token look back at individual tokens from anywhere in the context. To decide where to look, a small indexer groups tokens in groups of four tokens and averages their keys. For each query, it picks up to 512 groups. The attention layer then reads the individual tokens in those groups, plus any tokens in the last unfinished group. That gives it up to 2,048 selected tokens and at most three more at the end. Qwen4-35B-A3B also changes how informati",
@@ -7883,6 +7916,24 @@
   "url": "http://arxiv.org/abs/2612.06880v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "a9ed7d3f9d1c6b1a": {
+  "content_excerpt": "GitHub - Charliecl-Lau/HireReady · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub",
+  "first_seen": "2026-12-07T15:05:17.177195+00:00",
+  "id": "0b46bb76f035f172",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-07T14:17:39.455927+00:00",
+  "sid": "a9ed7d3f9d1c6b1a",
+  "source": "skill_radar_launches",
+  "summary": "New agent skill repository on GitHub: Charliecl-Lau/HireReady, created 2026-11-30. 171 stars in 7 days (23 a day). 1 skill: benchmark-resume. Capability: eval-benchmark.",
+  "summary_1line": "A GitHub repository named HireReady, by Charliecl-Lau, has been published as a new agent skill that compares a user's resume with peers at the same career stage.",
+  "title": "HireReady: 1 new agent skill on GitHub",
+  "type": "news",
+  "url": "https://github.com/Charliecl-Lau/HireReady",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "a9f79a16bb112152": {
   "first_seen": "2026-12-03T13:07:53.906484+00:00",
   "id": "1762059eb2731a53",
@@ -8906,6 +8957,23 @@
   "url": "https://github.com/moelsaka01/seniorgate",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "bc74c95d74d2bc90": {
+  "content_excerpt": "Changes since cli==0.4.45 release(cli): 0.5.0 ( #10027 ) chore(deps): bump the minor-and-patch group across 1 directory with 9 updates ( #9988 ) chore(deps): bump filelock from 4.3.0 to 4.3.3 in /libs/cli ( #10042 ) chore(deps): bump minimatch from 11.0.8 to 11.0.10 in /libs/cli/js-monorepo-example ( #10041 ) chore(deps): bump filelock from 4.2.9 to 4.3.0 in /libs/cli ( #10028 ) fix(cli): avoid Hadolint warnings for local Python packages ( #10006 ) chore(deps): bump the minor-and-patch group across 1 directory with 9 updates ( #9958 ) chore(deps): bump the minor-and-patch group in /libs/cli/js-examples with 9 updates ( #9957 ) chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /libs/cli/js-examples ( #9969 ) chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /libs/cli/js-monorepo-example ( #9970 ) chore(deps): bump minimatch from 10.2.6 to 11.0.8 in /libs/cli/js-monorepo-example ( #9996 ) chore: remove obsolete Python 3.10 compatibility paths ( #9985 ) chore(cli): drop Python 3.10 support ( #9976 )",
+  "first_seen": "2026-12-07T15:05:17.177195+00:00",
+  "id": "40b2e14c16fc1522",
+  "published": "2026-12-07T14:57:46+00:00",
+  "release_highlights": [
+   "release(cli): 0.5.0",
+   "fix(cli): avoid Hadolint warnings for local Python packages"
+  ],
+  "sid": "bc74c95d74d2bc90",
+  "source": "langgraph_releases",
+  "summary": "Changes since cli==0.4.45 release(cli): 0.5.0 ( #10027 ) chore(deps): bump the minor-and-patch group across 1 directory with 9 updates ( #9988 ) chore(deps): bump filelock from 4.3.0 to 4.3.3 in /libs/cli ( #10042 ) chore(deps): bump minimatch from 11.0.8 to 11.0.10 in /libs/cli/js-monorepo-example ( #10041 ) chore(deps): bump filelock from 4.2.9 to 4.3.0 in /libs/cli ( #10028 ) fix(cli): avoid Hadolint warnings for local Python packages ( #10006 ) chore(deps): bump the minor-and-patch group across 1 directory with 9 updates ( #9958 ) chore(deps): bump the minor-and-patch group in /libs/cli/js-examples with 9 updates ( #9957 ) chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /libs/cli/js-examples ( #9969 ) chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /libs/cli/js-monorepo-example ( #9970 ) chore(deps): bump minimatch from 10.2.6 to 11.0.8 in /libs/cli/js-monorepo-example ( #9996 ) chore: remove obsolete Python 3.10 compatibility paths ( #9985 ) chore(cli): drop Python 3.10 support ( #9976 )",
+  "summary_1line": "langgraph-cli 0.5.0 is released, with changes since 0.4.45 that drop Python 3.10 support and update several dependencies, including filelock and minimatch.",
+  "title": "langgraph-cli==0.5.0",
+  "type": "release",
+  "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.0"
+ },
  "bd765e599faaf5c5": {
   "first_seen": "2026-11-30T15:06:26.181296+00:00",
   "id": "2cb1a463f2ce2981",
@@ -8968,6 +9036,22 @@
   "title": "People spot AI-gen. images from recent models 54% of the time, close to chance",
   "type": "news",
   "url": "https://epoch.ai/data-insights/ai-image-detection-accuracy"
+ },
+ "be6a6d1d1a5af502": {
+  "first_seen": "2026-12-07T15:05:17.177195+00:00",
+  "id": "96eb7c8db7960ac5",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-04T16:24:33+00:00",
+  "sid": "be6a6d1d1a5af502",
+  "source": "arxiv_cs_lg",
+  "summary": "Frozen-backbone linear probing and end-to-end fine-tuning are standard adaptation endpoints for pretrained recognition models. Freezing preserves the pretrained representation and reduces update variance, whereas fine-tuning can reduce representation bias by moving the encoder toward the downstream task. This paper formulates their comparison as a local bias-variance crossover and uses the formulation to define a compact diagnostic rule for assigning transfer regimes. The population term is the representation-bias cost of keeping the encoder fixed, and the finite-sample term is the update-variance cost of estimating task-driven encoder changes. We evaluate this diagnostic view in a matched six-dataset benchmark spanning vision, audio, and text recognition. For each dataset, label budget, and seed, frozen and fine-tuned transfer use the same labelled subset, train/validation split, pooled representation, and linear head family. Paired uncertainty analysis shows that ImageNet-100 at 1% labels is the only resolved frozen-feature advantage, whereas most 10% comparisons favour fine-tuning. The rule normalizes fixed-probe task-alignment gain by paired uncertainty in the fine-tuning-frozen gap and uses a fixed, non-tuned threshold: alignment gain must exceed the paired uncertainty scale to indicate a resolved fine-tuning regime. It identifies the resolved frozen case, the resolved fine-tuning cases, and the near-crossover cases in the benchmark.",
+  "summary_1line": "This arXiv paper frames frozen-backbone probing versus end-to-end fine-tuning as a local bias-variance crossover and proposes a diagnostic rule for assigning transfer regimes, tested on a six-dataset vision, audio, and text benchmark.",
+  "title": "Crossover Diagnostics for Frozen and Fine-Tuned Transfer Recognition",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.07756v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "be9693f2e24e1feb": {
   "first_seen": "2026-12-03T22:06:07.214497+00:00",
@@ -11259,6 +11343,18 @@
   "url": "https://x.com/dexhorthy/status/2128957514918015130",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "f219f06db24d9df1": {
+  "content_excerpt": "GitHub - limin112/paperX · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricin",
+  "first_seen": "2026-12-07T15:07:14.568389+00:00",
+  "id": "8b16a6353a101cbd",
+  "published": "2026-12-07T14:17:39.455927+00:00",
+  "sid": "f219f06db24d9df1",
+  "source": "skill_radar_launches",
+  "summary_1line": "The paperX GitHub repository, limin112/paperX, is listed as a new agent skill named paper-theatre for OpenCode, with 167 stars and 33 forks.",
+  "title": "paperX: 1 new agent skill on GitHub",
+  "type": "news",
+  "url": "https://github.com/limin112/paperX"
+ },
  "f24a872bd16d2802": {
   "content_excerpt": "Before reaching for Postgres, MongoDB, or a graph database, ask what properties an agent knowledge store actually needs. Git already provides almost all of them. The question we get most often about our Kafka copilot is why we store its knowledge as markdown files in git instead of MongoDB, Postgres, or a graph database. Git already has the properties a governed knowledge store needs, and a database would force us to rebuild them: Two rules keep markdown in git from turning into an unmanageable pile. First, relation types come from a closed list (such as ownedBy, consumes, and supersedes). Open-ended vocabularies drift, and nearly every failed knowledge-graph project breaks right there. Second, text is the source of truth. Any index or graph we add later is derived from the text and can be rebuilt at any time. Netflix’s ontology team reached a similar conclusion at much larger scale: they keep their ontology as code, versioned and reviewed through pull requests, and every harvest writes a diff-friendly text copy that proved far more useful for debugging than expected. A database becomes worth it once the corpus genuinely outgrows git. For operational runbooks and a few thousand entities, git is simpler, safer, and easier to test.",
   "first_seen": "2026-12-04T23:08:23.899158+00:00",
@@ -11441,6 +11537,24 @@
   "title": "ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time Series Generation",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07725v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
+ "f6375efd008a2892": {
+  "content_excerpt": "InfoQ Homepage News OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate OpenAI has built a conversational advertising system for ChatGPT that uses a custom post-trained large language model (LLM ) to interpret user intent, retrieve relevant advertisements, and coordinate ad selection. The architecture maintains conversational context while isolating advertising from answer generation, allowing ChatGPT to respond without waiting for advertisements to be selected. ChatGPT Ads reached a $1 billion annualized revenue run rate in less than 200 days after launch, with more than 100,000 advertisers having run ads on the platform. The advertising stack combines an LLM orchestrator, semantic retrieval, and a separate auction service to select advertisements based on conversational context. The system maintains stateful advertising sessions, retaining and updating information as conversational intent evolves across turns and conversations. The orchestrator summarizes conversation context into retrieval queries, converts them into semantic embeddings, and uses approximate nearest neighbor (ANN) search across multiple indices to find candidate advertisements. It coordinates eligibility filters covering targeting, policy restrictions, budgets, pacing, and campaign availability. Scoring systems assess semantic relevance and predicted engagement, while a separate auction service handles admission thresholds, bidding, quality-adjusted ranking, pricing, and final ad se",
+  "first_seen": "2026-12-07T15:05:17.177195+00:00",
+  "id": "4ae0be687595e73f",
+  "image_url": "https://www.infoq.com/styles/static/images/logo/logo_bigger.jpg",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T14:31:00+00:00",
+  "sid": "f6375efd008a2892",
+  "source": "infoq_ai_ml",
+  "summary": "OpenAI details ChatGPT Ads, combining a custom LLM orchestrator, semantic retrieval, and a separate auction service to select ads based on conversational context. The architecture separates advertising from response generation, letting ChatGPT deliver answers independently when ad serving is unavailable or slow. The platform reached a $1 billion annualized revenue run rate in under 200 days. By Leela Kumili",
+  "summary_1line": "OpenAI has built a conversational ad system for ChatGPT in which a custom post-trained LLM interprets user intent, and ChatGPT Ads reached a $1 billion annualized revenue run rate in under 200 days.",
+  "title": "OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: eval."
  },
  "f65fca7328a40faa": {

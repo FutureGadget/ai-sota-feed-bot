@@ -44,6 +44,11 @@
   "brief_source": "0d2207e3d3b9c7d2",
   "written_at": "2026-12-06T09:23:50.351276+00:00"
  },
+ "f219f06db24d9df1": {
+  "brief": "The repository limin112/paperX hosts a paper-cutout fairy-tale toolkit called Paper Theatre, which stores characters, locations and props once and keeps the story as structured data. A director program reads that data to stage the scenes and renders them frame by frame into a video with narration and subtitles. The repo ships a skill under .opencode/skills/paper-theatre, which lets an OpenCode user request a one-minute film with a single sentence. The page lists 167 stars, 33 forks and four commits, and it gives no description, website or topics.",
+  "brief_source": "a6954633147826ff",
+  "written_at": "2026-12-07T15:07:16.371033+00:00"
+ },
  "f24a872bd16d2802": {
   "brief": "The team behind a Kafka copilot keeps its agent knowledge as markdown files in git instead of a database, because git already provides the versioning, review, and governance properties a knowledge store needs, which a database would require rebuilding. They enforce two rules to prevent the store from becoming unmanageable: relation types are drawn from a closed list such as ownedBy, consumes, and supersedes, and the text itself is the source of truth, so any index or graph is derived and can be rebuilt. The post notes that Netflix's ontology team reached a similar conclusion at far larger scale, keeping its ontology as code reviewed through pull requests and writing a diff-friendly text copy on every harvest that aided debugging. According to the authors, a database becomes worthwhile only once the corpus outgrows git, and for operational runbooks and a few thousand entities git is simpler, safer, and easier to test.",
   "brief_source": "7bc4041cd9c06d68",
@@ -93,6 +98,11 @@
   "brief": "The paper proposes ProtoFlowTS, a three-stage framework for generating time series from text descriptions. It first learns a VQ-VAE latent space from time series alone, then builds a frozen prototype repository from training data. For each text query, the model selects semantic prototype families, retrieves a family-aware latent starting point, and applies a learnable residual latent flow to correct it. Across six benchmarks, the authors report an improved balance between text alignment and distributional fidelity compared with recent text-conditioned generators. Additional embedding-space, transfer, and anti-copy analyses are presented to show that retrieval improves latent localization without the output simply memorizing training examples.",
   "brief_source": "fb79c8f238bf3e5d",
   "written_at": "2026-12-07T12:09:28.320724+00:00"
+ },
+ "f6375efd008a2892": {
+  "brief": "OpenAI's ChatGPT ad system uses an LLM orchestrator to summarize conversation context into retrieval queries, which feed semantic embeddings and approximate nearest neighbor search across multiple indices. Eligibility filters then check targeting, policy, budgets, pacing and campaign availability, and scoring models assess relevance and predicted engagement. A separate auction service handles bidding, quality-adjusted ranking, pricing and final selection. Ad selection runs on separate services, models and code from response generation, so ads that miss the delivery window are discarded and answers are not delayed. OpenAI counts returning no ad as a successful outcome, but its overview does not say whether that abstention decision is evaluated separately, and the use of conversational context raises privacy and targeting questions.",
+  "brief_source": "13102a5f28e05b6a",
+  "written_at": "2026-12-07T15:07:06.717139+00:00"
  },
  "f6e187ba4cb90e91": {
   "brief": "wsr triages failing replies from open-weight models by first ruling out causes such as chat templates, sampler settings, truncated context, and quantised tensors, and reports the evidence and suggested fix, or states that nothing was found. Failures that survive these checks are traced inside the network at full precision, and a repair agent searches for the smallest change, such as a weight patch, steering vector, or serving settings. The repair agent builds on weight-space programming by Takehi et al. (2026, MIT CSAIL), with a playbook and judge added. A candidate fix is accepted only if an exact one-sided sign test on validation data is under 0.05 divided by the number of candidates judged, the gain is at least 5 points, all guardrails hold, and a single look at a confirmation set also passes. Results were measured on Qwen2.5-0.5B and 1.5B, Llama-3.2-1B, and Qwen3.5-0.8B using one 4 GB GTX 1650 laptop, and runs that could not show a result are reported in the project's documentation.",

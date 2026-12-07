@@ -2,89 +2,89 @@
 
 Focus: AI Platform Engineering
 
-## 1. Show HN: Wsr – an agent edits model weights, and a judge decides if it ships
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/ayushh0110/Weight-Space-Repair
-- Score: 3.913 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 1. HireReady: 1 new agent skill on GitHub
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/Charliecl-Lau/HireReady
+- Score: 4.408 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 2. Show HN: QA Superteam – Open-source QA skills for AI coding agents
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/Yazeedx0/qa-superteam
-- Score: 3.834 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 2. OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 3.994 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 3. Show HN: Make your coding agent prove every security bug with a failing test
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/CybeDefend/cybedefend
-- Score: 3.577 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 4. Podcast: Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes
+## 3. Podcast: Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.252 | Reliability: 1.0
+- Score: 3.153 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic.
 
-## 5. vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB
+## 4. vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-07-sleep-whole-gpu
-- Score: 3.188 | Reliability: 1.0
+- Score: 3.099 | Reliability: 1.0
 - Why it matters: 
 
-## 6. Did you know Gemini Decision 1 is truly multimodal? A month in, devs use it to spot video errors, inspect defected…
+## 5. Did you know Gemini Decision 1 is truly multimodal? A month in, devs use it to spot video errors, inspect defected…
 - Type: opinion | Source: x__philschmid
 - URL: https://x.com/_philschmid/status/2129934182277357764
-- Score: 3.061 | Reliability: 1.0
+- Score: 2.938 | Reliability: 1.0
+- Why it matters: 
+
+## 6. langgraph-cli==0.5.0
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.0
+- Score: 2.687 | Reliability: 1.0
 - Why it matters: 
 
 ## 7. Many benchmarks are slop-coded. For software, slop coding might be ok b/c you can produce a useful artifact
 - Type: opinion | Source: x_hamelhusain
 - URL: https://x.com/HamelHusain/status/2129748061748613399
-- Score: 2.727 | Reliability: 1.0
+- Score: 2.626 | Reliability: 1.0
 - Why it matters: 
 
-## 8. more than anything else I think I get annoyed by people who, with the opportunity to say something like
-- Type: opinion | Source: x_dexhorthy
-- URL: https://x.com/dexhorthy/status/2129718391892230529
-- Score: 2.45 | Reliability: 1.0
+## 8. RednoteMT:Technical Report
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.06874v1
+- Score: 2.594 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, evaluation.
+
+## 9. chinese
+- Type: opinion | Source: x_swyx
+- URL: https://x.com/swyx/status/2129799456371687777
+- Score: 2.372 | Reliability: 1.0
 - Why it matters: 
 
-## 9. codex 0.176.0-alpha.34
+## 10. Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.05236v1
+- Score: 2.329 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 11. codex 0.176.0-alpha.35
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.34
-- Score: 2.187 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.35
+- Score: 2.269 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 10. Harness Engineering Through Configuration: What VAKRA Taught CUGA
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra
-- Score: 2.072 | Reliability: 1.0
-- Why it matters: Matches feed focus: harness.
+## 12. Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.07682v1
+- Score: 2.088 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 11. VAI-1.3: Sovereign Vietnamese LLMs through Frontier-Scale Post-Training
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.05507v1
-- Score: 1.959 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness.
+## 13. Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.07814v1
+- Score: 2.076 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 12. Generation of Cryptography Algorithms Using AI Agents
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.05468v1
-- Score: 1.908 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, eval.
-
-## 13. Measuring model capabilities for pacing the frontier
-- Type: research | Source: anthropic_research
-- URL: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
-- Score: 1.869 | Reliability: 1.0
-- Why it matters: 
-
-## 14. Chad Fowler: Throw Away the Code, Keep the System | BlueYard
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/bDeg7BJWVFU
-- Score: 1.755 | Reliability: 0.846
-- Why it matters: Matches feed focus: evaluation.
+## 14. Crossover Diagnostics for Frozen and Fine-Tuned Transfer Recognition
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.07756v1
+- Score: 2.06 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
 ## 15. Fine-tuning an open model on our docs agent's traces
 - Type: news | Source: langchain_blog
@@ -92,26 +92,26 @@ Focus: AI Platform Engineering
 - Score: 1.676 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 16. claude-code v2.1.335
+## 16. More agents, fewer blind spots: Inside GitHub Copilot code review
+- Type: news | Source: github_blog_ai_ml
+- URL: https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
+- Score: 1.657 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 17. claude-code v2.1.335
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.335
-- Score: 1.132 | Reliability: 1.0
+- Score: 1.204 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, claude code.
 
-## 17. Introducing mid-conversation instructions in the Gemini API
+## 18. The latest AI news we announced in November 2026
 - Type: news | Source: google_ai_blog
-- URL: https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
-- Score: 0.959 | Reliability: 1.0
+- URL: https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/
+- Score: 0.91 | Reliability: 1.0
 - Why it matters: 
-
-## 18. langgraph-cli==0.4.45
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45
-- Score: 0.827 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
 
 ## 19. vllm v0.35.0rc0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc0
-- Score: 0.403 | Reliability: 1.0
+- Score: 0.401 | Reliability: 1.0
 - Why it matters:

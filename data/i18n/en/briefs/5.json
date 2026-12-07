@@ -54,6 +54,11 @@
   "brief_source": "6a5795546185f77c",
   "written_at": "2026-12-07T12:09:26.567317+00:00"
  },
+ "550b91a966602ccc": {
+  "brief": "The researchers trained Feynman-0 Flash from GLM-5.3-Flash using reinforcement learning on physicist-written physics research tasks, with rewards based only on programmatic tests. Although trained on physics alone, the model scored above GLM-5.3-Flash on all five benchmarks run, including coding on Terminal-Bench 4.0. On Terminal-Bench-Science it reached 10.0% pass@1, compared with 4.8% for GLM-5.3-Flash as published by Artificial Analysis. Most of the additional tasks it solved were outside physics, and a case analysis attributes these gains to general research behaviors such as checking outputs against task criteria and sustained long-horizon effort. The authors argue that agentic RL on one well-specified science can improve models across domains, and the blog post and model are available at benchflow.ai/feynman-0.",
+  "brief_source": "d59b4a7ff00c74a3",
+  "written_at": "2026-12-07T15:07:12.217794+00:00"
+ },
  "5557ba23ed46167a": {
   "brief": "The SEMQ Group introduced the AI Reproducibility Index (ARI), a benchmark for measuring whether AI systems return consistent outputs, starting with embedding models used in semantic search and retrieval-augmented generation. In its first run, five cloud-hosted and nine self-hosted models were tested, with Gemini Embedding 001 the only hosted model at 100 percent consistency, while OpenAI's Text Embedding 3 Large scored 84.5 percent and Cohere's Embed V4.0 scored 16.9 percent. All self-hosted models reached 100 percent consistency, but only when weights used FP32 precision; switching to BF16 dropped even self-hosted models to almost zero agreement. The developers conclude that the results reflect the serving stack rather than whether a model is self-hosted, so engineers should check numeric precision when reproducibility matters.",
   "brief_source": "d2fb68adab087d69",
@@ -148,6 +153,11 @@
   "brief": "A developer wrote a bare-metal inference engine in pure C with Cell SPU intrinsics for the 2006 Sony PlayStation 3, targeting its Cell Broadband Engine with one PPE and six active SPEs and about 215 MiB of usable memory. The engine runs HuggingFaceTB/SmolLM2-135M-Instruct using 4-bit block-32 quantization and a MAX_SEQ=512 Q8 KV cache, with a .cbin v1 model format. In benchmarks run with --bench 7 on the live PS3 desktop, clean runs reached 154.5 to 155.2 tokens per second at batch size 1, 288 to 289.5 tokens per second prefill, and 192.8 tokens per second with --spec. The author reports these results against upstream llama.cpp compiled natively on the PS3, whose best score was 1.10 tokens per second at n_threads=2, and the comparison is measured on the same hardware.",
   "brief_source": "55a258e8966ac32d",
   "written_at": "2026-12-04T03:09:25.018501+00:00"
+ },
+ "5ea2f08b3211bf7c": {
+  "brief": "The authors ask whether the repeated passes of looped language models can serve as the reasoning step of an embedding model for retrieval. They introduce Loop2Vec, which turns four looped LLMs into retrievers using contrastive training alone or with added trace distillation that follows the LaSER method. With contrastive conversion all four reach the range of conventional LLM-based retrievers, and on the three pretrained to recur the loop keeps working after conversion and supplies a large share of the score. Trace distillation improves Ouro and HRM, and within Ouro, loop passes and thinking tokens perform on par, with no gain from combining them. On BRIGHT, Ouro-1.4B under Loop2Vec matches LaSER at 4B and 8B while using 3.70 to 5.34 times less GPU memory, at 8 to 33 percent lower throughput. Unlike thinking tokens, loop passes do not benefit from reasoning-expanded queries.",
+  "brief_source": "dd3730ef6620d6a5",
+  "written_at": "2026-12-07T15:07:10.467411+00:00"
  },
  "5eca8860eaebf67e": {
   "brief": "The Qwen Team released Qwen4-35B-A3B, which has roughly 35B main parameters, 3.8B active per token, and about 20.5B per-layer n-gram embedding parameters for roughly 56B total. It accepts text, image and video input and supports a 1M-token context window under an Apache-2.0 license. Hugging Face worked with the Qwen Team to provide day-0 support across transformers, llama.cpp, vLLM, SGLang, MLX, Inference Providers and Inference Endpoints. The text decoder repeats a four-layer pattern in which three layers use Gated DeltaNet and one uses Qwen Sparse Attention, which selects up to 2,048 tokens per query through a grouping indexer. The post also covers how the model runs and how to fine-tune it for specific tasks.",
