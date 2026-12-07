@@ -191,6 +191,13 @@ def same_markup(english: str, translated: str) -> bool:
     return "<" not in _TAG.sub("", translated)
 
 
+def markup_change(english: str, translated: str) -> str:
+    """How ``translated`` fails ``same_markup``: the tags it lost and the tags it added, for the run's log."""
+    wanted, got = Counter(_TAG.findall(english)), Counter(_TAG.findall(translated))
+    parts = [f"{label} {' '.join(sorted(tags.elements()))}" for label, tags in (("lost", wanted - got), ("added", got - wanted)) if tags]
+    return "; ".join(parts) or "a < outside a tag"
+
+
 def overlay(source: dict[str, Any], artifact: dict[str, Any], fields: list[str]) -> dict[str, Any]:
     """``source`` with each translated field of ``artifact`` in place of its English.
 

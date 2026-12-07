@@ -390,7 +390,8 @@ def translate_candidates(
     # loses metering. Each page is written as soon as it is translated: a
     # failure or a stop never discards finished pages.
     ledger = translator.Ledger(ROOT / "data" / "i18n" / "translation_spend.json")
-    print(f"translate_static_spend locale={locale} usd_spent={ledger.spent:.4f}")
+    spent_before = ledger.spent
+    print(f"translate_static_spend locale={locale} usd_month={spent_before:.4f}")
     model = translator.model_for("static")
     deadline = None if max_minutes is None else time.monotonic() + max_minutes * 60
     clients = _Clients(client)
@@ -457,7 +458,11 @@ def translate_candidates(
     if report.stopped != "checkpoint":
         saved(due_only=False)
 
-    print(f"translate_static_locale_done locale={locale} {report.log_fields()} usd_spent={ledger.spent:.4f}")
+    # `usd` is this language's part of the run; the ledger holds the whole month, every surface.
+    print(
+        f"translate_static_locale_done locale={locale} {report.log_fields()} "
+        f"usd={max(0.0, ledger.spent - spent_before):.4f} usd_month={ledger.spent:.4f}"
+    )
     if report.translated > 0:
         _rebuild_playbook_i18n_index(locale)
     return report
@@ -562,7 +567,8 @@ def _translate_page(
     unanswered = {j for j in plan.queued if j not in values}
     refused = {j for j in plan.queued if j in values and not i18n_fields.shown(entries[j][0], entries[j][1], values[j])}
     for j in sorted(refused):
-        lines.append((f"  WARNING: translation changed the markup, kept English: {i18n_fields.address_path(entries[j][0])}", False))
+        change = i18n_fields.markup_change(entries[j][1], values[j])
+        lines.append((f"  WARNING: translation changed the markup, kept English: {i18n_fields.address_path(entries[j][0])} ({change})", False))
     for j in unanswered | refused:
         values[j] = entries[j][1]
     page_log += f" refused={len(refused)} unanswered={len(unanswered)}"

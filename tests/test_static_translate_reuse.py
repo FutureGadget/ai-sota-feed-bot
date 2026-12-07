@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
 import json
+import re
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -273,6 +277,21 @@ class ReuseRunTests(ReuseRunBase):
         self.assertEqual(self.run_translate([page], again), 0)
         self.assertEqual(self.sent(again), ["<p>Body of entry 2.</p>"])
         self.assertEqual(self.artifact(page)["entries"][1]["html"], PREFIX + "<p>Body of entry 2.</p>")
+
+    def test_the_run_logs_what_a_refused_translation_changed_and_what_the_run_cost(self):
+        ledger = self.root / LEDGER
+        ledger.parent.mkdir(parents=True, exist_ok=True)
+        month = datetime.now(timezone.utc).strftime("%Y-%m")
+        ledger.write_text(json.dumps({"month": month, "usd": 40.0, "history": []}))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.run_translate([topic([entry(1), entry(2)])], EmphasisClient(lambda text: "entry 2" in text))
+        log = out.getvalue()
+        self.assertIn("kept English: entries[1].html (added </em> <em>)", log)
+        done = re.search(r"translate_static_locale_done .* usd=([0-9.]+) usd_month=([0-9.]+)", log)
+        spent = json.loads(ledger.read_text())["usd"] - 40.0
+        self.assertGreater(spent, 0)
+        self.assertEqual((float(done.group(1)), float(done.group(2))), (round(spent, 4), round(40.0 + spent, 4)))
 
     def test_a_recorded_translation_that_changed_the_markup_is_asked_for_again(self):
         # Artifacts written before this check hold such translations with a record.
