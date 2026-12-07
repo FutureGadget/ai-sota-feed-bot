@@ -25,13 +25,14 @@ The output holds no build clock: an unchanged repository writes the same bytes.
 
 from __future__ import annotations
 
+import functools
 import html
 import json
 import re
 import sys
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -382,6 +383,10 @@ PLAYBOOK_TEXT = ("title", "problem", "apply", "result")
 PLAYBOOK_TAGS = ("area", "effort")
 
 
+def _cards(record: dict) -> list[dict]:
+    return [c for c in rows(record.get("cards")) if isinstance(c, dict)]
+
+
 @dataclass(frozen=True)
 class PlaybookEdition:
     title: str
@@ -396,11 +401,8 @@ def _playbook_edition(ctx: Context, day: str, source: dict, count: int | None) -
     The translation is shown only when it is current and complete for the title and every card shown.
     """
 
-    def cards(record: dict) -> list[dict]:
-        return [c for c in rows(record.get("cards"))[:count] if isinstance(c, dict)]
-
     def card_text(record: dict) -> list[dict]:
-        return [{f: text(c.get(f)) for f in PLAYBOOK_TEXT} for c in cards(record)]
+        return [{f: text(c.get(f)) for f in PLAYBOOK_TEXT} for c in _cards(record)[:count]]
 
     english = {"title": text(source.get("title")), "cards": card_text(source)}
     artifact = ctx.translation("playbook", day, source)
@@ -408,7 +410,7 @@ def _playbook_edition(ctx: Context, day: str, source: dict, count: int | None) -
     if artifact and len(card_text(artifact)) == len(english["cards"]):
         translated = complete({"title": text(artifact.get("title")), "cards": card_text(artifact)})
     shown, lang = ctx.pick(english, translated)
-    return PlaybookEdition(shown["title"], list(zip(cards(source), shown["cards"])), lang)
+    return PlaybookEdition(shown["title"], list(zip(_cards(source)[:count], shown["cards"])), lang)
 
 
 def _playbook_links(ctx: Context, day: str) -> dict:
@@ -541,52 +543,98 @@ BUILDERS: dict[str, Callable[[Context, dict], Section | None]] = {
 
 
 # --- Today's lesson -------------------------------------------------------------
-# The pools the rail's "Today's lesson" picks from (web/home-sections.js
-# lessonOfTheDay): Playbook cards and Foundations concepts, newest day first,
-# each with the `day` it premieres from.
+# What the rail's "Today's lesson" shows on each day: one Playbook card and one
+# Foundations concept. The days are laid out here, where the whole catalogue is
+# in reach; the page only looks its day up (web/home-sections.js lessonOfTheDay).
 
 
 # The Playbook's effort tags, lightest first.
 EFFORTS = ("low", "medium", "high")
+# The schedule starts this many days before the newest item's day: a reader
+# west of UTC is still on that day when the item is published.
+LESSON_LEAD_DAYS = 1
 
 
-def _techniques(ctx: Context, count: int, max_effort: str) -> list[dict]:
-    """The newest cards a reader can start on today: none tagged above ``max_effort``."""
-    too_heavy = EFFORTS[EFFORTS.index(max_effort) + 1:]
-    out: list[dict] = []
-    for day, source, _ in _editions(ctx, "playbook", "date", DAY):
-        if len(out) >= count:
-            break
-        edition = _playbook_edition(ctx, day, source, None)
-        for original, shown in edition.cards:
-            ident = original.get("id")
-            if not isinstance(ident, str) or not ident or not all(shown.values()):
-                continue
-            if text(original.get("effort")).lower() in too_heavy:
-                continue
-            out.append({
-                "id": ident, **_playbook_links(ctx, day), "day": day, "title": shown["title"],
-                **{f: text(original.get(f)) for f in PLAYBOOK_TAGS},
-                "problem": shown["problem"], "apply": shown["apply"], "result": shown["result"], **edition.lang,
-            })
-    return out[:count]
+@functools.lru_cache(maxsize=8)
+def schedule(days: tuple[str, ...], length: int, replay_days: int | None = None) -> tuple[tuple[str, int], ...]:
+    """The item each day shows: ``(day, index into days)`` for ``length`` days in a row.
 
-
-def _lesson_concepts(ctx: Context, count: int) -> list[dict]:
+    ``days`` holds each item's own day, newest first, the items of one day (an
+    edition's cards) in their order. An item premieres on its day plus its
+    place among the items of that day; when two premiere together, the one of
+    the newer day does. A day with no premiere replays the item that has gone
+    longest unshown (one that lost its premiere first) among those that
+    premiered in the ``replay_days`` before it, or among every earlier item
+    when none did. Every day since the first premiere is laid out, so an item
+    appended later changes no day before its own.
+    """
+    if not days:
+        return ()
+    own = [date.fromisoformat(day).toordinal() for day in days]
+    places: dict[int, int] = {}
+    premieres = []
+    for ordinal in own:
+        premieres.append(ordinal + places.get(ordinal, 0))
+        places[ordinal] = places.get(ordinal, 0) + 1
+    # The first item due on a day is the one of the newest day: `days` is newest first.
+    due: dict[int, int] = {}
+    for index, premiere in enumerate(premieres):
+        due.setdefault(premiere, index)
+    start = max(own) - LESSON_LEAD_DAYS
+    last_shown: dict[int, int] = {}
     out = []
-    for slug, source in _concepts(ctx)[:count]:
-        concept, lang = _concept(ctx, slug, source)
-        out.append({**concept, "day": source["updated"], **lang})
+    for today in range(min(premieres), start + length):
+        pick = due.get(today)
+        if pick is None:
+            earlier = [i for i, premiere in enumerate(premieres) if premiere < today]
+            recent = [i for i in earlier if replay_days is None or today - premieres[i] <= replay_days]
+            pick = min(recent or earlier, key=lambda i: (i in last_shown, last_shown.get(i, premieres[i])))
+        last_shown[pick] = today
+        if today >= start:
+            out.append((date.fromordinal(today).isoformat(), pick))
+    return tuple(out)
+
+
+def _techniques(ctx: Context, cfg: dict) -> list[dict]:
+    """The Playbook card of each day. A card tagged above ``max_effort`` never shows, nor one without an id or a text field."""
+    too_heavy = EFFORTS[EFFORTS.index(cfg["max_effort"]) + 1:]
+    cards = []
+    for day, source, _ in _editions(ctx, "playbook", "date", DAY):
+        for position, card in enumerate(_cards(source)):
+            ident = card.get("id")
+            if (isinstance(ident, str) and ident and all(text(card.get(f)) for f in PLAYBOOK_TEXT)
+                    and text(card.get("effort")).lower() not in too_heavy):
+                cards.append((day, source, position))
+    editions: dict[str, PlaybookEdition] = {}
+    out = []
+    for shown_on, index in schedule(tuple(day for day, _, _ in cards), cfg["days"], cfg["replay_days"]):
+        day, source, position = cards[index]
+        if day not in editions:
+            editions[day] = _playbook_edition(ctx, day, source, None)
+        original, shown = editions[day].cards[position]
+        out.append({
+            "id": original["id"], **_playbook_links(ctx, day), "day": shown_on, "title": shown["title"],
+            **{f: text(original.get(f)) for f in PLAYBOOK_TAGS},
+            "problem": shown["problem"], "apply": shown["apply"], "result": shown["result"], **editions[day].lang,
+        })
     return out
 
 
-def lesson(ctx: Context, caps: dict) -> dict:
-    """The lesson pools; a pool with nothing in it is left out."""
-    pools = (
-        ("techniques", _techniques(ctx, caps["techniques"], caps["max_effort"])),
-        ("concepts", _lesson_concepts(ctx, caps["concepts"])),
-    )
-    return {name: items for name, items in pools if items}
+def _lesson_concepts(ctx: Context, cfg: dict) -> list[dict]:
+    """The Foundations concept of each day. A concept is replayed for as long as it is published."""
+    concepts = _concepts(ctx)
+    out = []
+    for shown_on, index in schedule(tuple(source["updated"] for _, source in concepts), cfg["days"]):
+        slug, source = concepts[index]
+        concept, lang = _concept(ctx, slug, source)
+        out.append({**concept, "day": shown_on, **lang})
+    return out
+
+
+def lesson(ctx: Context, cfg: dict) -> dict:
+    """The technique and the concept of each day; a list with nothing in it is left out."""
+    lists = (("techniques", _techniques(ctx, cfg)), ("concepts", _lesson_concepts(ctx, cfg)))
+    return {name: items for name, items in lists if items}
 
 
 def _read_config(path: Path) -> dict:
@@ -604,11 +652,11 @@ def load_config(path: Path = CONFIG_PATH) -> list[dict]:
 
 
 def load_lesson_config(path: Path = CONFIG_PATH) -> dict:
-    """How many techniques and concepts the lesson pools hold, and the heaviest effort a technique may carry."""
-    caps = _read_config(path).get("lesson") or {}
-    if caps.get("max_effort") not in EFFORTS:
+    """The lesson settings: the days the payload holds, the effort cap, and how long a technique is replayed."""
+    cfg = _read_config(path).get("lesson") or {}
+    if cfg.get("max_effort") not in EFFORTS:
         raise ValueError(f"config/home_sections.yaml: lesson.max_effort must be one of {EFFORTS}")
-    return {"techniques": int(caps["techniques"]), "concepts": int(caps["concepts"]), "max_effort": caps["max_effort"]}
+    return {"days": int(cfg["days"]), "max_effort": cfg["max_effort"], "replay_days": int(cfg["replay_days"])}
 
 
 def build(
@@ -629,8 +677,8 @@ def build(
                 "period_days": cfg["period_days"], "stale_collapses": bool(cfg["stale_collapses"]),
                 "tracked": section.tracked, **section.body,
             })
-    pools = lesson(ctx, load_lesson_config() if lesson_config is None else lesson_config)
-    return {"version": VERSION, "locale": locale, "sections": sections, **({"lesson": pools} if pools else {})}
+    days = lesson(ctx, load_lesson_config() if lesson_config is None else lesson_config)
+    return {"version": VERSION, "locale": locale, "sections": sections, **({"lesson": days} if days else {})}
 
 
 def output_path(code: str, web_dir: Path = render_home.WEB_DIR) -> Path:
@@ -709,14 +757,17 @@ def _lesson_seed(lesson: dict, code: str) -> str:
             f'<h3><a href="{href}"{lang}>{esc(title)}</a></h3>{body(lang)}</section>\n'
         )
 
+    def newest(entries: list[dict]) -> dict:
+        return entries[min(LESSON_LEAD_DAYS, len(entries) - 1)]
+
     out = ""
     if lesson.get("techniques"):
-        card = lesson["techniques"][0]
+        card = newest(lesson["techniques"])
         parts = [(strings[f"sections.{f}"], card[f]) for f in ("problem", "apply", "result")]
         out += block("technique", "lesson.try", card, card["title"],
                      lambda lang: "<dl>" + "".join(f"<dt>{esc(k)}</dt><dd{lang}>{esc(v)}</dd>" for k, v in parts) + "</dl>")
     if lesson.get("concepts"):
-        concept = lesson["concepts"][0]
+        concept = newest(lesson["concepts"])
         out += block("concept", "lesson.concept", concept, concept["question"], lambda lang: f"<p{lang}>{esc(concept['summary'])}</p>")
     return out
 

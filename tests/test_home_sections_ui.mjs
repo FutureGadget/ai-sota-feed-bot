@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 import {
-  LESSON_REPLAY_DAYS,
   SECTIONS,
   indexHtml,
   lessonHtml,
@@ -221,52 +220,41 @@ test('no rule draws the zone while the page has hidden it', () => {
   }
 });
 
-// Today's lesson: the pick rule and the rail markup.
+// Today's lesson: the day lookup and the rail markup.
 
-const pool = (...days) => days.map((day, i) => ({ id: `i${i}`, day }));
-const dayNumber = (day) => Date.parse(`${day}T00:00:00Z`) / DAY;
-const daysFrom = (start, count) => Array.from({ length: count }, (_, n) => new Date(Date.parse(`${start}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10));
+const isoDay = (start, n) => new Date(Date.parse(`${start}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
+const dated = (start, count) => Array.from({ length: count }, (_, n) => ({ id: `i${n}`, day: isoDay(start, n) }));
 
-test('an item premieres on its day plus its place among the items of that day', () => {
-  const items = pool('2026-12-01', '2026-12-01', '2026-12-01', '2026-11-24');
-  assert.equal(lessonOfTheDay(items, '2026-12-01').id, 'i0');
-  assert.equal(lessonOfTheDay(items, '2026-12-03').id, 'i2', 'the third card of a Dec 1 edition premieres Dec 3');
-  assert.equal(lessonOfTheDay(items, '2026-11-24').id, 'i3');
+test('the lesson of a day is the entry the payload dates that day', () => {
+  const days = dated('2026-11-30', 28);
+  assert.equal(lessonOfTheDay(days, '2026-11-30').id, 'i0');
+  assert.equal(lessonOfTheDay(days, '2026-12-07').id, 'i7');
+  assert.equal(lessonOfTheDay(days, '2026-12-27').id, 'i27');
 });
 
-test('when two items premiere the same day, the newer batch wins', () => {
-  // The eighth card of the Nov 24 edition would premiere Dec 1, the day the Dec 1 edition starts.
-  const items = pool('2026-12-01', ...Array(8).fill('2026-11-24'));
-  assert.equal(lessonOfTheDay(items, '2026-12-01').id, 'i0');
-  assert.equal(lessonOfTheDay(items, '2026-11-30').id, 'i7');
+test('past its last day the list carries on with the entry shown longest ago', () => {
+  // The fourth day replays the first entry, so that entry has just had its turn.
+  const days = dated('2026-12-01', 4).map((entry, n) => (n === 3 ? { ...entry, id: 'i0' } : entry));
+  const after = Array.from({ length: 7 }, (_, n) => lessonOfTheDay(days, isoDay('2026-12-05', n)).id);
+  assert.deepEqual(after, ['i1', 'i2', 'i0', 'i1', 'i2', 'i0', 'i1']);
+  assert.equal(lessonOfTheDay(days, '2026-11-20').id, 'i0', 'a day before the first shows the first');
 });
 
-test(`a day with no premiere replays only items that premiered more than ${LESSON_REPLAY_DAYS} days before`, () => {
-  const items = pool('2026-12-01', '2026-11-20', '2026-11-10', '2026-11-01');
-  const archive = items.slice(1);
-  assert.equal(lessonOfTheDay(items, '2026-12-07'), archive[dayNumber('2026-12-07') % archive.length]);
-  const fortnight = daysFrom('2026-12-02', LESSON_REPLAY_DAYS);
-  assert.ok(fortnight.every((day) => lessonOfTheDay(items, day).id !== 'i0'), 'a card does not come back within two weeks of its premiere');
-  assert.equal(new Set(fortnight.map((day) => lessonOfTheDay(items, day).id)).size, 3, 'the rotation reaches every older card');
-  const later = daysFrom('2026-12-16', 4).map((day) => lessonOfTheDay(items, day).id);
-  assert.ok(later.includes('i0'), 'once its two weeks are over, the card joins the replay');
-});
-
-test('with nothing older than two weeks, the replay rotates over the whole pool; a future premiere waits for its day', () => {
-  const items = pool('2026-12-05', '2026-12-05', '2026-12-04');
-  assert.equal(lessonOfTheDay(items, '2026-12-10'), items[dayNumber('2026-12-10') % items.length]);
-  const withFuture = pool('2026-12-09', '2026-11-01');
-  for (const day of daysFrom('2026-12-01', 8)) assert.equal(lessonOfTheDay(withFuture, day).id, 'i1', day);
-  assert.equal(lessonOfTheDay(withFuture, '2026-12-09').id, 'i0');
-});
-
-test('the pick is the same for every reader on a day, and null with nothing to pick', () => {
-  const items = EN.lesson.techniques;
-  assert.equal(lessonOfTheDay(items, '2026-12-20'), lessonOfTheDay([...items], '2026-12-20'));
+test('the lesson is null with nothing to show or no day to look up', () => {
   assert.equal(lessonOfTheDay([], '2026-12-20'), null);
   assert.equal(lessonOfTheDay(undefined, '2026-12-20'), null);
-  assert.equal(lessonOfTheDay(items, 'not a day'), null);
+  assert.equal(lessonOfTheDay(EN.lesson.techniques, 'not a day'), null);
 });
+
+for (const [name, payload] of Object.entries(PAYLOADS)) {
+  test(`${name}: the committed lesson lists hold one entry per day, in a row`, () => {
+    for (const kind of ['techniques', 'concepts']) {
+      const days = payload.lesson[kind];
+      assert.deepEqual(days.map((entry) => entry.day), days.map((_, n) => isoDay(days[0].day, n)), kind);
+      assert.equal(lessonOfTheDay(days, days[3].day), days[3], kind);
+    }
+  });
+}
 
 test('the local day is the calendar day where the reader is, not the UTC one', () => {
   assert.equal(localDay(new Date(2026, 11, 7, 0, 30)), '2026-12-07');

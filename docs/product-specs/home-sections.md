@@ -94,28 +94,42 @@ should leave the page with something to try and something to understand, not
 only links (decision log, 2026-12-07).
 
 Every reader sees the same technique and the same concept on the same calendar
-day in their own time zone, and the pick needs no stored state
-(`lessonOfTheDay` in `web/home-sections.js`):
+day in their own time zone. The build lays the days out (`schedule` in
+`pipeline/home_sections.py`), because only it sees every edition, and the page
+looks its day up (`lessonOfTheDay` in `web/home-sections.js`). No reader state
+is stored.
 
 - A card premieres on its edition's date plus its place in the edition: the
   first card of a Dec 1 edition on Dec 1, the sixth on Dec 6. A concept
-  premieres on its last update day, the same way.
-- On its premiere day, a card is the pick. When two premiere the same day, the
-  one from the newer edition wins.
-- A day with no premiere replays the archive in rotation: the cards that
-  premiered more than 14 days ago. A daily reader does not see the same card
-  twice within two weeks. With no such card, the rotation runs over the whole
-  pool; a card whose premiere is still ahead waits for its day.
+  premieres on its last update day, the same way, so an updated concept shows
+  again that day.
+- When two premiere the same day, the one from the newer edition does. The
+  other is the first to be replayed.
+- A day with no premiere replays the item that has gone longest without being
+  shown. An item comes back only after every other one has had its turn: with
+  the catalogue of 2026-12-07 that is 27 days for a concept and 23 days at the
+  least for a technique.
+- A technique is replayed for 35 days after its premiere
+  (`lesson.replay_days`), so a replay stays close to the current stack and
+  within the editions the translated pages hold. When no technique premiered
+  in those 35 days, any earlier one is replayed. A concept is replayed for as
+  long as it is published.
+- A card whose premiere is still ahead never shows early.
 
-The pools are the cards of the newest editions (24 at most) and every published
-concept (30 at most), `lesson` in `config/home_sections.yaml`. A card tagged
-with more effort than `lesson.max_effort` (`medium`) stays out of the pool:
-the label says "today", so a high-effort card is never the pick. It still
-shows in the Playbook section and on `/playbook`. The lesson shows on the
-default view only, like the zone and the index. On a translated home page a
-card is in that language when its edition's translation is current for every
-card, a concept when its own translation is current; otherwise it is English
-and marked as English.
+The days are laid out from the first premiere on, so a new edition changes no
+day before its own and the reader's past stays the past. One case breaks
+that: an edition dated before the day it is published takes days that already
+showed something else.
+
+The payload holds 28 days (`lesson.days`) from the day before the newest
+item's day. A page whose payload is older than that carries the list on as
+the build would with no new item: each entry in turn, the one shown longest
+ago first. A card tagged with more effort than `lesson.max_effort` (`medium`)
+never shows: the label says "today". It still shows in the Playbook section
+and on `/playbook`. The lesson shows on the default view only, like the zone
+and the index. On a translated home page a card is in that language when its
+edition's translation is current for every card, a concept when its own
+translation is current; otherwise it is English and marked as English.
 
 A concept's translation carries its `title`, not its `question`
 (`pipeline/i18n_fields.py`). The translated question is therefore the
@@ -173,8 +187,7 @@ outputs of every section, and the static-page renderer writes it to
 `web/home-sections.json` and `web/home-sections-<code>.json`. The deploy build
 regenerates them, and every data commit triggers a deploy, so a section is
 never older than the last commit that changed its content. Beside `sections`
-the payload carries `lesson`, the technique and concept pools the rail picks
-from. The payload holds no build timestamp: an unchanged build writes the same
+the payload carries `lesson`, the technique and the concept of each day. The payload holds no build timestamp: an unchanged build writes the same
 bytes. The shape is in `docs/generated/db-schema.md`.
 
 Each home page also carries a plain HTML copy of the newest technique and

@@ -308,8 +308,9 @@ See `docs/status/home-section-metrics.md`.
     `web/home-sections[-<code>].json`, plus the crawler copy in each home page
     (`<!-- sections-seed:start/end -->`). A registry of one builder per section
     id, in `config/home_sections.yaml` order. The same payload carries `lesson`,
-    the Playbook technique and Foundations concept pools the rail's "Today's
-    lesson" picks one of each from per day. Called by `render_static_pages.py`
+    the Playbook technique and the Foundations concept the rail's "Today's
+    lesson" shows on each day (`schedule` lays the days out). Called by
+    `render_static_pages.py`
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
   - `community.py` — validates agent-written Community posts against their
@@ -648,8 +649,9 @@ See `docs/status/home-section-metrics.md`.
     `pipeline/home_section_metrics.py` and `ops_daily_summary.py`
   - `home_sections.yaml` - the home sections: their order, each one's rhythm
     (`period_days`), whether it collapses once stale, item counts and the comment
-    cap, and `lesson`, the sizes of the rail lesson's technique and concept pools
-    and the heaviest effort a technique may carry (`max_effort`)
+    cap, and `lesson`: how many days of the rail lesson the payload holds, the
+    heaviest effort a technique may carry (`max_effort`) and how long a
+    technique is replayed (`replay_days`)
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -916,7 +918,7 @@ See `docs/status/home-section-metrics.md`.
   reader sees only once they watch something (`web/watchlist.js`).
   Spec: `docs/product-specs/watchlist.md`
 - `web/home-sections.json` + `web/home-sections-<code>.json` - the home
-  sections and the rail lesson's pools per language (`pipeline/home_sections.py`, config
+  sections and the rail lesson's days per language (`pipeline/home_sections.py`, config
   `config/home_sections.yaml`), written with the static pages; no build
   timestamp. Schema: `docs/generated/db-schema.md`
 - `data/feedback/` — `events.jsonl`, `ctr_clicks.json`, `source_adjustments.json`

@@ -1056,21 +1056,25 @@ when any text field it shows has no current translation (the whole item is then
 English). Translations are the current `data/i18n/<code>/` artifacts; a
 community thread is the post's own `threads[<code>]`.
 
-`lesson` (left out when both pools are empty; an empty pool is left out) holds
-the pools the rail's "Today's lesson" picks from (`lessonOfTheDay` in
-`web/home-sections.js`), sizes from `lesson` in `config/home_sections.yaml`:
+`lesson` (left out when both lists are empty; an empty list is left out) holds
+what the rail's "Today's lesson" shows on each day. Each list has one entry
+per day, the days in a row from the day before the newest item's day, for
+`lesson.days` (28) days (`config/home_sections.yaml`). `schedule` in
+`pipeline/home_sections.py` lays the days out (the rule is in
+`docs/product-specs/home-sections.md`) and the page looks its day up
+(`lessonOfTheDay` in `web/home-sections.js`). `day` is the day the entry
+shows, not the day it was published; one item can hold several days.
 
-- `techniques` - Playbook cards from the newest published editions (the same
-  publication rules as the `playbook` section), newest edition first, cards in
-  edition order, at most 24: `{id (the card's own id), href, localized_href?,
-  day (the edition date), title, area, effort, problem, apply, result, lang?}`.
-  A card without an id or with an empty text field is skipped, and so is a
-  card whose `effort` is above `lesson.max_effort` (`medium`: no `high` card).
-  An edition's cards are translated only when its translation is current and
-  complete for every card, else all of them are English with `"lang": "en"`.
-- `concepts` - every published Foundations concept, most recently updated
-  first (ties by slug), at most 30: `{id, href, localized_href?, question,
-  summary, day (the concept's updated day), lang?}`, the text as the
+- `techniques` - one Playbook card per day, from the published editions (the
+  publication rules of the `playbook` section): `{id (the card's own id),
+  href (its edition), localized_href?, day, title, area, effort, problem,
+  apply, result, lang?}`. A card without an id or with an empty text field
+  never shows, nor one whose `effort` is above `lesson.max_effort` (`medium`:
+  no `high` card). An edition's cards are translated only when its translation
+  is current and complete for every card, else all of them are English with
+  `"lang": "en"`.
+- `concepts` - one published Foundations concept per day: `{id, href,
+  localized_href?, question, summary, day, lang?}`, the text as the
   `foundations` section computes it.
 
 ## Web Push (`push/` in R2, never in git)

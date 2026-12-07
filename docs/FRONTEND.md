@@ -261,7 +261,8 @@ narrower than 22rem. The page fetches `/home-sections.json` (or
 `window.homeSectionsHost`, with its last visit, relative-time, link and
 analytics helpers and the default-view predicate (`onHomeDefaultView()`). The
 module keeps its rules pure (`sectionState`, `sectionNews`, `lessonOfTheDay`,
-one renderer per section id in `SECTIONS`, `lessonHtml`) for
+which looks today up in the days the build laid out, one renderer per section
+id in `SECTIONS`, `lessonHtml`) for
 `tests/test_home_sections_ui.mjs`, and touches the DOM and storage only in
 `mount()`. The page rebuilds the rail on each feed render, so `sync()` fills
 both rail slots again after each rebuild. It replaces the crawler copy in

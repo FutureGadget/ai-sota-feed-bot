@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -497,44 +497,103 @@ class SeedTest(FixtureTestCase):
         self.assertNotIn('lang="en"', home_sections.seed_block(self.build(), DEFAULT))
 
 
-class LessonTest(FixtureTestCase):
-    def build(self, locale: str = DEFAULT, **caps) -> dict:
-        return home_sections.build(locale, self.data, self.web, lesson_config={"techniques": 24, "concepts": 30, "max_effort": "medium", **caps})
+class LessonScheduleTest(unittest.TestCase):
+    """``schedule(days, length, replay_days)``: which item shows on which day."""
 
-    def test_techniques_are_the_newest_editions_cards_in_edition_order(self) -> None:
+    @staticmethod
+    def shown(days: tuple[str, ...], length: int, replay_days: int | None = None) -> dict[str, int]:
+        return dict(home_sections.schedule(days, length, replay_days))
+
+    def test_the_days_run_in_a_row_from_the_day_before_the_newest_item(self) -> None:
+        days = [day for day, _ in home_sections.schedule(("2026-12-04", "2026-12-02", "2026-11-20"), 5)]
+        self.assertEqual(days, ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"])
+        self.assertEqual(home_sections.schedule((), 5), ())
+
+    def test_an_item_premieres_on_its_day_plus_its_place_among_the_items_of_that_day(self) -> None:
+        shown = self.shown(("2026-12-01",) * 3 + ("2026-11-24",), 6)
+        self.assertEqual(shown, {
+            "2026-11-30": 3,
+            "2026-12-01": 0, "2026-12-02": 1, "2026-12-03": 2,  # the third card of a Dec 1 edition premieres Dec 3
+            "2026-12-04": 3, "2026-12-05": 0,                    # then the one that has waited longest
+        })
+
+    def test_the_newer_day_wins_a_shared_premiere_and_the_loser_is_replayed_first(self) -> None:
+        # The eighth card of the Nov 24 edition would premiere Dec 1, the day the Dec 1 edition starts.
+        shown = self.shown(("2026-12-01",) + ("2026-11-24",) * 8, 4)
+        self.assertEqual(shown, {"2026-11-30": 7, "2026-12-01": 0, "2026-12-02": 8, "2026-12-03": 1})
+
+    def test_an_item_is_replayed_only_for_its_replay_days_while_a_newer_one_can_be(self) -> None:
+        days = ("2026-12-01", "2026-09-01")
+        self.assertEqual(self.shown(days, 3, 60), {"2026-11-30": 1, "2026-12-01": 0, "2026-12-02": 0})
+        self.assertEqual(self.shown(days, 3), {"2026-11-30": 1, "2026-12-01": 0, "2026-12-02": 1})
+        # Nothing premiered in the 60 days before Nov 30, so the September item still fills it.
+
+    def test_a_reader_never_meets_one_item_twice_in_two_weeks_as_editions_keep_coming(self) -> None:
+        # Six cards every second Tuesday, so eight days in fourteen are replays. The payload
+        # is rebuilt with each new edition, and a reader sees its fourteen days from that Tuesday.
+        tuesdays = [date(2026, 6, 2) + timedelta(weeks=2 * n) for n in range(14)]
+        seen: list[tuple[str, tuple[str, int]]] = []
+        for latest in range(5, len(tuesdays)):
+            editions = tuesdays[: latest + 1][::-1]
+            days = tuple(day.isoformat() for day in editions for _ in range(6))
+            cards = [(day.isoformat(), place) for day in editions for place in range(6)]
+            seen += [(shown_on, cards[index]) for shown_on, index in home_sections.schedule(days, 15, 60)[1:]]
+        self.assertEqual([day for day, _ in seen], sorted({day for day, _ in seen}), "one card a day, the days in a row")
+        last: dict[tuple[str, int], int] = {}
+        gaps = []
+        for position, (shown_on, card) in enumerate(seen):
+            if card in last:
+                gaps.append(position - last[card])
+                self.assertGreater(gaps[-1], 14, f"{card} again on {shown_on}")
+            last[card] = position
+        self.assertTrue(gaps, "the replays do come back to a card")
+
+    def test_an_edition_appended_later_changes_no_earlier_day(self) -> None:
+        old = ("2026-11-24",) * 6 + ("2026-11-17",) * 6 + ("2026-11-10",) * 6
+        before = self.shown(old, 10, 60)
+        after = self.shown(("2026-12-01",) * 6 + old, 10, 60)
+        self.assertEqual(after["2026-11-30"], before["2026-11-30"] + 6, "the same card: six newer ones sit before it in the list")
+
+
+class LessonTest(FixtureTestCase):
+    def build(self, locale: str = DEFAULT, **cfg) -> dict:
+        return home_sections.build(locale, self.data, self.web, lesson_config={"days": 28, "max_effort": "medium", "replay_days": 60, **cfg})
+
+    def test_techniques_are_the_card_of_each_day(self) -> None:
         techniques = self.build()["lesson"]["techniques"]
-        # The withdrawn Nov 28 edition and the empty Dec 8 one publish nothing; a card with no id or an empty field is skipped.
-        self.assertEqual([t["id"] for t in techniques], ["card-0", "card-1", "card-2", "card-3", "card-4", "old-0", "old-1"])
-        self.assertEqual([t["day"] for t in techniques], ["2026-12-01"] * 5 + ["2026-11-24"] * 2)
-        self.assertEqual(techniques[5], {
-            "id": "old-0", "href": "/playbook/2026-11-24", "day": "2026-11-24", "title": "Old `tool` card",
+        # The withdrawn Nov 28 edition and the empty Dec 8 one publish nothing; a card with no id or an empty field never shows.
+        self.assertEqual([t["id"] for t in techniques[:8]], ["old-0", "card-0", "card-1", "card-2", "card-3", "card-4", "old-1", "old-0"])
+        self.assertEqual([t["day"] for t in techniques], [(date(2026, 11, 30) + timedelta(days=n)).isoformat() for n in range(28)])
+        self.assertEqual(techniques[0], {
+            "id": "old-0", "href": "/playbook/2026-11-24", "day": "2026-11-30", "title": "Old `tool` card",
             "area": "Evals", "effort": "medium", "problem": "Old P.", "apply": "Old A.", "result": "Old R.",
         })
         self.assertEqual((techniques[6]["area"], techniques[6]["effort"]), ("", ""), "a card without tags still teaches")
-        self.assertEqual([t["id"] for t in self.build(techniques=3)["lesson"]["techniques"]], ["card-0", "card-1", "card-2"])
+        self.assertEqual([t["id"] for t in self.build(days=3)["lesson"]["techniques"]], ["old-0", "card-0", "card-1"])
 
-    def test_a_card_heavier_than_the_effort_cap_is_left_out(self) -> None:
+    def test_a_card_heavier_than_the_effort_cap_never_shows(self) -> None:
         path = self.data / "playbook/2026-12-01.json"
         edition = json.loads(path.read_text(encoding="utf-8"))
         edition["cards"][1]["effort"] = "high"
         edition["cards"][2]["effort"] = "medium"
         _write(path, edition)
 
-        def ids(**caps) -> list[str]:
-            return [t["id"] for t in self.build(**caps)["lesson"]["techniques"] if t["day"] == "2026-12-01"]
+        def ids(**cfg) -> list[str]:
+            return sorted({t["id"] for t in self.build(**cfg)["lesson"]["techniques"]})
 
-        self.assertEqual(ids(),["card-0", "card-2", "card-3", "card-4"])
-        self.assertEqual(ids(max_effort="low"), ["card-0", "card-3", "card-4"])
-        self.assertEqual(ids(max_effort="high"), ["card-0", "card-1", "card-2", "card-3", "card-4"])
+        self.assertEqual(ids(), ["card-0", "card-2", "card-3", "card-4", "old-0", "old-1"])
+        self.assertEqual(ids(max_effort="low"), ["card-0", "card-3", "card-4", "old-1"])
+        self.assertEqual(ids(max_effort="high"), ["card-0", "card-1", "card-2", "card-3", "card-4", "old-0", "old-1"])
 
-    def test_concepts_are_every_published_concept_most_recently_updated_first(self) -> None:
+    def test_concepts_are_the_concept_of_each_day(self) -> None:
         concepts = self.build()["lesson"]["concepts"]
-        self.assertEqual([c["id"] for c in concepts], ["foundations:context", "foundations:evals", "foundations:sandbox", "foundations:older"])
-        self.assertEqual(concepts[0], {
+        # Dec 3 replays what has waited longest, Dec 4 is the premiere of the concept updated that day.
+        self.assertEqual([c["id"].split(":")[1] for c in concepts[:5]], ["sandbox", "context", "older", "evals", "sandbox"])
+        self.assertEqual(concepts[1], {
             "id": "foundations:context", "href": "/foundations/context", "question": "Why context?",
             "summary": "Context is a lifecycle, not a buffer: see the guide and web_fetch.", "day": "2026-12-04",
         })
-        self.assertEqual(len(self.build(concepts=2)["lesson"]["concepts"]), 2)
+        self.assertEqual(len(self.build(days=2)["lesson"]["concepts"]), 2)
 
     def test_an_edition_is_translated_only_when_every_card_is(self) -> None:
         techniques = {t["id"]: t for t in self.build(KO)["lesson"]["techniques"]}
@@ -549,14 +608,15 @@ class LessonTest(FixtureTestCase):
         artifact = json.loads(path.read_text(encoding="utf-8"))
         artifact["cards"][4]["apply"] = ""
         _write(path, artifact)
-        dec1 = [t for t in self.build(KO)["lesson"]["techniques"] if t["day"] == "2026-12-01"]
-        self.assertEqual([(t["title"], t.get("lang")) for t in dec1], [(f"Card {n}", "en") for n in range(5)])
+        dec1 = {t["id"]: t for t in self.build(KO)["lesson"]["techniques"] if t["href"] == "/playbook/2026-12-01"}
+        self.assertEqual({(t["title"], t.get("lang")) for t in dec1.values()}, {(f"Card {n}", "en") for n in range(5)})
 
     def test_concepts_follow_their_own_translation(self) -> None:
-        concepts = self.build(KO)["lesson"]["concepts"]
-        self.assertEqual((concepts[0]["question"], concepts[0]["summary"]), ("왜 컨텍스트?", "한 줄 답."))
-        self.assertNotIn("lang", concepts[0])
-        self.assertEqual(concepts[1]["lang"], "en")
+        concepts = {c["id"]: c for c in self.build(KO)["lesson"]["concepts"]}
+        context = concepts["foundations:context"]
+        self.assertEqual((context["question"], context["summary"]), ("왜 컨텍스트?", "한 줄 답."))
+        self.assertNotIn("lang", context)
+        self.assertEqual(concepts["foundations:evals"]["lang"], "en")
 
     def test_a_question_that_is_not_the_title_has_no_translation(self) -> None:
         # A translation carries the title; a question worded differently was never translated.
@@ -568,11 +628,11 @@ class LessonTest(FixtureTestCase):
             "locale": KO, "source_hash": render.i18n_source_hash(index["concepts"]["context"]),
             "title": "왜 컨텍스트?", "question": "Why does context need a lifecycle?", "summary": "한 줄 답.",
         })
-        concept = self.build(KO)["lesson"]["concepts"][0]
+        concept = next(c for c in self.build(KO)["lesson"]["concepts"] if c["id"] == "foundations:context")
         self.assertEqual((concept["question"], concept["lang"]), ("Why does context need a lifecycle?", "en"))
         self.assertEqual(self.section(self.build(KO), "foundations")["items"][0]["lang"], "en")
 
-    def test_an_empty_pool_is_left_out_and_so_is_an_empty_lesson(self) -> None:
+    def test_an_empty_list_is_left_out_and_so_is_an_empty_lesson(self) -> None:
         empty = self.root / "empty"
         empty.mkdir()
         self.assertNotIn("lesson", home_sections.build(DEFAULT, empty, self.web))
@@ -593,7 +653,7 @@ class LessonTest(FixtureTestCase):
              "summary": _concept("x", "2026-01-01")["summary"].strip(), "updated": "2026-12-02", "lang": "en"},
         ])
 
-    def test_the_seed_carries_the_first_technique_and_concept_whole_before_the_sections(self) -> None:
+    def test_the_seed_carries_the_newest_technique_and_concept_whole_before_the_sections(self) -> None:
         payload = self.build(KO)
         seed = home_sections.seed_block(payload, KO)
         ui = locales.ui(KO)
@@ -604,7 +664,8 @@ class LessonTest(FixtureTestCase):
         self.assertIn(f'<h2>{ui["lesson.concept"]}</h2><h3><a href="/foundations/context">왜 컨텍스트?</a></h3><p>한 줄 답.</p>', seed)
 
         english = self.build("ru")
-        english["lesson"]["techniques"][0]["problem"] = "Use <b> & {braces}."
+        self.assertEqual(english["lesson"]["techniques"][1]["id"], "card-0")
+        english["lesson"]["techniques"][1]["problem"] = "Use <b> & {braces}."
         seed = home_sections.seed_block(english, "ru")
         self.assertIn('<a href="/playbook/2026-12-01" lang="en">Card 0</a>', seed)
         self.assertIn('<dd lang="en">Use &lt;b&gt; &amp; {braces}.</dd>', seed)

@@ -81,9 +81,6 @@ export function sectionNews({ section, statuses, lastVisit }) {
   return items + Object.values(newRowCounts(section, lastVisit)).reduce((sum, n) => sum + n, 0);
 }
 
-// A day with no premiere replays an item at least this many days past its own.
-export const LESSON_REPLAY_DAYS = 14;
-
 function dayNumber(day) {
   return Math.floor(Date.parse(`${day}T00:00:00Z`) / DAY_MS);
 }
@@ -94,26 +91,22 @@ export function localDay(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-// The item every reader sees on `today`. `pool` is newest day first; an item
-// premieres on its day plus its place among the items of that day, so a
-// six-card edition of Dec 1 runs Dec 1 to Dec 6. A day with no premiere
-// rotates through the items that premiered more than LESSON_REPLAY_DAYS ago,
-// or through the whole pool when none did.
-export function lessonOfTheDay(pool, today) {
-  const items = (Array.isArray(pool) ? pool : []).filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item?.day || ''));
-  const now = dayNumber(today);
-  if (!items.length || !Number.isFinite(now)) return null;
-  const places = new Map();
-  const premieres = items.map((item) => {
-    const place = places.get(item.day) || 0;
-    places.set(item.day, place + 1);
-    return dayNumber(item.day) + place;
-  });
-  const premiere = premieres.indexOf(now);
-  if (premiere >= 0) return items[premiere];
-  const archive = items.filter((_, i) => now - premieres[i] > LESSON_REPLAY_DAYS);
-  const rotation = archive.length ? archive : items;
-  return rotation[((now % rotation.length) + rotation.length) % rotation.length];
+// The lesson entry of `today`. `days` is the payload's list, one entry per
+// day in a row from its first `day` (pipeline/home_sections.py lays it out,
+// so every reader sees the same entry on a day). Past the last day it holds,
+// the list carries on as the build would with no new item: each entry in
+// turn, the one shown longest ago first.
+export function lessonOfTheDay(days, today) {
+  if (!Array.isArray(days) || !days.length) return null;
+  const offset = dayNumber(today) - dayNumber(days[0].day);
+  if (!Number.isFinite(offset)) return null;
+  if (offset < days.length) return days[Math.max(offset, 0)];
+  const turns = new Map();
+  for (const entry of days) {
+    turns.delete(entry.id);
+    turns.set(entry.id, entry);
+  }
+  return [...turns.values()][(offset - days.length) % turns.size];
 }
 
 // ------------------------------------------------------------- formatting
@@ -601,7 +594,7 @@ function conceptHtml(item) {
 }
 
 // The rail's "Today's lesson": the technique and the concept of `today`, each
-// in full. Either pool may be missing; with neither, no lesson at all.
+// in full. Either list may be missing; with neither, no lesson at all.
 export function lessonHtml(lesson, today, ctx) {
   const technique = lessonOfTheDay(lesson?.techniques, today);
   const concept = lessonOfTheDay(lesson?.concepts, today);

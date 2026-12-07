@@ -11,19 +11,22 @@
 #                  updated_at is older than 2 * period_days
 # The other keys are the section's item counts and text caps (characters).
 #
-# lesson           "Today's lesson" in the rail beside the top five: how many
-#                  Playbook cards (techniques, newest editions first) and
-#                  Foundations concepts (most recently updated first) the
-#                  payload's `lesson` pools hold. The page picks one of each
-#                  per day from these pools (web/home-sections.js).
-#                  max_effort: the rail says "Try this today", so a card
-#                  tagged with a heavier effort (low < medium < high) stays
-#                  out of the pool.
+# lesson           "Today's lesson" in the rail beside the top five: one Playbook
+#                  card (a technique) and one Foundations concept a day.
+#                  pipeline/home_sections.py lays the days out and the page
+#                  looks its day up (web/home-sections.js).
+#   days           how many days the payload holds, from the day before the
+#                  newest item's day
+#   max_effort     the rail says "Try this today", so a card tagged with a
+#                  heavier effort (low < medium < high) never shows
+#   replay_days    a day with no new card replays a card that premiered at
+#                  most this many days before it; a concept is replayed for
+#                  as long as it is published
 
 lesson:
-  techniques: 24
-  concepts: 30
+  days: 28
   max_effort: medium
+  replay_days: 35
 
 sections:
   - id: storylines
