@@ -629,8 +629,16 @@ class WorkflowQueueTests(unittest.TestCase):
                     with self.subTest(job=name):
                         self.assertNotIn("fetch-depth", step.get("with", {}))
         deploy = next(step for step in workflow["jobs"]["publish"]["steps"] if "deploy-cloudflare.yml" in str(step.get("run", "")))
-        self.assertEqual(deploy["if"], "${{ steps.publish.outputs.published == 'true' }}")
-        self.assertIn("i18n_publish_done=true", next(step["run"] for step in workflow["jobs"]["publish"]["steps"] if step.get("id") == "publish"))
+        self.assertEqual(
+            deploy["if"], "${{ steps.publish.outputs.published == 'true' || needs.recover.outputs.published == 'true' }}"
+        )
+        self.assertIn("recover", workflow["jobs"]["publish"]["needs"])
+        self.assertEqual(workflow["jobs"]["recover"]["outputs"]["published"], "${{ steps.recover.outputs.published }}")
+        for job, step_id in (("publish", "publish"), ("recover", "recover")):
+            with self.subTest(job=job):
+                run = next(step["run"] for step in workflow["jobs"][job]["steps"] if step.get("id") == step_id)
+                self.assertIn("set -o pipefail", run)
+                self.assertIn("i18n_publish_done=true", run)
 
     def test_every_recovery_step_can_ask_github_whether_a_run_is_still_going(self):
         for name in ("i18n-translate.yml", "feed-full-publish.yml"):

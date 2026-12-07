@@ -60,6 +60,8 @@ jobs:
   # does not pay again for pages that are saved and not yet on main.
   recover:
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.recover.outputs.published }}
     concurrency:
       group: feed-pipeline
       cancel-in-progress: false
@@ -84,9 +86,15 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Recover pending paid outputs
+        id: recover
         env:
           GH_TOKEN: ${{ github.token }}
-        run: .venv/bin/python scripts/persist_static_i18n.py recover
+        run: |
+          set -o pipefail
+          .venv/bin/python scripts/persist_static_i18n.py recover | tee "$RUNNER_TEMP/recover.log"
+          if grep -q '^i18n_publish_done=true' "$RUNNER_TEMP/recover.log"; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
 
   translate:
     needs: recover
@@ -180,7 +188,7 @@ jobs:
   # job's runner died before its last step) is published by the next recovery:
   # the hourly feed run's, or the next run of this workflow.
   publish:
-    needs: translate
+    needs: [recover, translate]
     if: ${{ always() && needs.translate.outputs.saved == 'success' }}
     runs-on: ubuntu-latest
     concurrency:
@@ -212,11 +220,11 @@ jobs:
           fi
 
       # GITHUB_TOKEN pushes do not trigger deploy-cloudflare.yml; start it so
-      # the translated pages and data reach the live site. A run that found
-      # nothing to translate pushed nothing, and the routine's own push
-      # already started a deploy.
+      # the translated pages and data reach the live site. A run that neither
+      # recovered nor translated anything pushed nothing, and the routine's own
+      # push already started a deploy.
       - name: Deploy the published translations
-        if: ${{ steps.publish.outputs.published == 'true' }}
+        if: ${{ steps.publish.outputs.published == 'true' || needs.recover.outputs.published == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-cloudflare.yml --ref main

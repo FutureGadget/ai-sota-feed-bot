@@ -15,27 +15,49 @@ from typing import Any, Callable
 from unittest.mock import patch
 
 
-def cited(value: Any, keys: tuple[str, str]) -> dict[str, str]:
-    """Every ``{keys[0]: ..., keys[1]: ...}`` pair anywhere in ``value``."""
-    found: dict[str, str] = {}
+def _objects(value: Any):
+    """Every object anywhere in ``value``."""
     if isinstance(value, dict):
-        if isinstance(value.get(keys[0]), str) and isinstance(value.get(keys[1]), str):
-            found[value[keys[0]]] = value[keys[1]]
+        yield value
         for item in value.values():
-            found.update(cited(item, keys))
+            yield from _objects(item)
     elif isinstance(value, list):
         for item in value:
-            found.update(cited(item, keys))
-    return found
+            yield from _objects(item)
+
+
+def _text(obj: dict, key: str) -> bool:
+    return isinstance(obj.get(key), str)
+
+
+def cited_story_titles(committed: dict) -> dict[str, str]:
+    """sid -> title of every story the index cites."""
+    return {obj["sid"]: obj["title"] for obj in _objects(committed) if _text(obj, "sid") and _text(obj, "title")}
+
+
+def cited_storyline_labels(committed: dict) -> dict[str, str]:
+    """slug -> label of every storyline the index cites.
+
+    A related storyline is ``{slug, label}``; a Foundations evidence item of
+    kind ``storyline`` is ``{kind, slug, title}`` with the label as its title.
+    Other ``{slug, label}`` objects (Foundations clusters) are named here too;
+    a storyline is looked up by its own slug, so an extra one changes nothing.
+    """
+    labels = {obj["slug"]: obj["label"] for obj in _objects(committed) if _text(obj, "slug") and _text(obj, "label")}
+    labels.update({
+        obj["slug"]: obj["title"] for obj in _objects(committed)
+        if obj.get("kind") == "storyline" and _text(obj, "slug") and _text(obj, "title")
+    })
+    return labels
 
 
 def recompiled(builder: Any, compile_index: Callable[[], tuple[dict, Any]], committed: dict) -> tuple[dict, Any]:
     """``compile_index()`` with ``builder``'s two stores replaced by what ``committed`` cites."""
     with tempfile.TemporaryDirectory() as tmp:
         stories, storylines = Path(tmp) / "stories.json", Path(tmp) / "storylines.json"
-        stories.write_text(json.dumps({sid: {"title": title} for sid, title in cited(committed, ("sid", "title")).items()}))
+        stories.write_text(json.dumps({sid: {"title": title} for sid, title in cited_story_titles(committed).items()}))
         storylines.write_text(json.dumps({"storylines": [
-            {"slug": slug, "label": label} for slug, label in cited(committed, ("slug", "label")).items()
+            {"slug": slug, "label": label} for slug, label in cited_storyline_labels(committed).items()
         ]}))
         with patch.object(builder, "STORIES_INDEX", stories), patch.object(builder, "STORYLINES_INDEX", storylines):
             compiled, errors = compile_index()

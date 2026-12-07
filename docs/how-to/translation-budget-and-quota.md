@@ -147,8 +147,8 @@ workflow and of the hourly feed use `GITHUB_TOKEN` and start none. A push run
 and the scheduled run take the same values. GitHub keeps one run waiting in the
 `i18n-translate` group and cancels an older waiting one, so the several pushes
 of one routine make one run, and a push can replace a waiting manual dispatch
-and its inputs. A run that found nothing to translate pushes nothing and starts
-no deploy.
+and its inputs. A run that neither recovered nor translated anything pushes
+nothing and starts no deploy.
 
 A run translates every non-English language in `config/locales.json` (today
 `ko`, `ru`, `zh-tw`), one after another. A manual dispatch can name one
