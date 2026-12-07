@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from pipeline import build_wiki
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import committed_index  # noqa: E402
 
 
 OBSTACLE = """\
@@ -222,16 +226,21 @@ class WikiBuildTest(unittest.TestCase):
 
 
 class CommittedIndexTest(unittest.TestCase):
-    def test_the_committed_index_is_what_the_builder_compiles(self) -> None:
-        # The deploy compiles the index again. A committed copy that differs
-        # gives a topic another source hash in production than the one its
-        # translations were written for, and they read as stale there only.
-        compiled, errors = build_wiki.compile_wiki()
-        self.assertEqual(errors.items, [])
+    def test_the_committed_index_is_what_the_builder_compiles_from_the_committed_pages(self) -> None:
+        # The deploy publishes the committed index, so a page or builder change
+        # reaches readers only with its rebuilt index. Story titles and
+        # storyline labels come from stores the hourly feed and the storyline
+        # routine change, so the build reads the ones the index cites.
         committed = json.loads((build_wiki.WIKI_DIR / "index.json").read_text(encoding="utf-8"))
-        compiled.pop("generated_at")
+        compiled, errors = committed_index.recompiled(build_wiki, build_wiki.compile_wiki, committed)
+        self.assertEqual(errors.items, [])
         committed.pop("generated_at")
-        self.assertEqual(json.loads(json.dumps(compiled)), committed, "run `python pipeline/build_wiki.py` and commit data/wiki/index.json")
+        self.assertEqual(compiled, committed, "run `python pipeline/build_wiki.py` and commit data/wiki/index.json")
+
+    def test_the_deploy_publishes_the_committed_index(self) -> None:
+        build_site = (build_wiki.ROOT / "scripts/build_site.py").read_text(encoding="utf-8")
+        self.assertNotIn("build_wiki.py", build_site)
+        self.assertNotIn("build_foundations.py", build_site)
 
 
 if __name__ == "__main__":

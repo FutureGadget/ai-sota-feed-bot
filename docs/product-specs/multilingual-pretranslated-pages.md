@@ -123,10 +123,14 @@ PostHog view counts; that is the next prioritization input to add. It orders
 candidates by surface (playbook, storyline, foundations, topic, story), stale
 before missing.
 
-The daily `i18n-translate.yml` run translates every non-English language in
+`i18n-translate.yml` translates every non-English language in
 `config/locales.json`, one after another, with at most 400 pages and 30 minutes
-per language. Storylines, foundations and topics are durable and always
-eligible, so a new language catches up on them within about three daily runs.
+per language. It runs after each push that changes the English of a storyline,
+topic, concept or Playbook edition, and daily at 23:30 UTC. A changed page so
+shows its English for about the time a run and a deploy take, where it waited
+up to 24 hours for the nightly run until 2026-12-08. Storylines, foundations
+and topics are durable and always eligible, so a new language catches up on
+them within about three runs.
 Stories are eligible only within 2 days of publication, so the archive of about
 10,000 stories is not translated. Budget and arithmetic:
 `docs/how-to/translation-budget-and-quota.md`, sections 2a and 2b.

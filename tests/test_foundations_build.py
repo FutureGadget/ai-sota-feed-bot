@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 import json
+import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from pipeline import build_foundations
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import committed_index  # noqa: E402
 
 
 PAGE = """\
@@ -195,6 +200,49 @@ class MarkdownTest(unittest.TestCase):
             "<p>Intro line.</p>\n<ol><li><strong>One.</strong> first wrapped</li><li>Two</li></ol>\n"
             "<ul><li>bullet</li></ul>",
         )
+
+
+
+class CommittedIndexTest(unittest.TestCase):
+    def test_the_committed_index_is_what_the_builder_compiles_from_the_committed_pages(self) -> None:
+        # The deploy publishes the committed index (scripts/build_site.py). The
+        # build reads the story titles and storyline labels the index cites:
+        # the stores it reads them from change every hour.
+        committed = json.loads((build_foundations.FOUNDATIONS_DIR / "index.json").read_text(encoding="utf-8"))
+        compiled, errors = committed_index.recompiled(build_foundations, build_foundations.compile_foundations, committed)
+        self.assertEqual(errors, [])
+        committed.pop("generated_at", None)
+        self.assertEqual(compiled, committed, "run `python pipeline/build_foundations.py` and commit data/foundations/index.json")
+
+    def test_a_concept_that_cites_a_storyline_recompiles_to_its_index(self) -> None:
+        # Storyline evidence carries the label as its title, not as `label`.
+        slug = "agent-harness-control-plane-exposure"
+        with tempfile.TemporaryDirectory() as tmp:
+            concepts = Path(tmp) / build_foundations.CONCEPTS_DIRNAME
+            shutil.copytree(build_foundations.FOUNDATIONS_DIR / build_foundations.CONCEPTS_DIRNAME, concepts)
+            page = concepts / f"{slug}.md"
+            text = page.read_text(encoding="utf-8")
+            storylines = json.loads(build_foundations.STORYLINES_INDEX.read_text(encoding="utf-8"))["storylines"]
+            storyline = next(s for s in storylines if isinstance(s, dict) and s.get("slug"))
+            entry = (
+                "evidence:\n"
+                f"  - id: storyline-{storyline['slug']}\n    kind: storyline\n    slug: {storyline['slug']}\n"
+                "    note: The thread this concept follows.\n    added: 2026-12-08\n"
+            )
+            self.assertIn("evidence:\n", text)
+            page.write_text(text.replace("evidence:\n", entry, 1), encoding="utf-8")
+            with patch.object(build_foundations, "FOUNDATIONS_DIR", Path(tmp)):
+                built, errors = build_foundations.compile_foundations()
+                self.assertEqual(errors, [])
+                self.assertIn(
+                    {"slug": storyline["slug"], "kind": "storyline"},
+                    [{k: ev[k] for k in ("slug", "kind") if k in ev} for ev in built["concepts"][slug]["evidence"]],
+                )
+                built = json.loads(json.dumps(built))
+                compiled, errors = committed_index.recompiled(build_foundations, build_foundations.compile_foundations, built)
+        self.assertEqual(errors, [])
+        built.pop("generated_at", None)
+        self.assertEqual(compiled, built)
 
 
 if __name__ == "__main__":

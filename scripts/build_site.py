@@ -45,15 +45,11 @@ def main() -> None:
         check=True,
     )
     lab_artifacts = referenced_same_origin_artifacts()
-    # Recompile the agent-engineering wiki from its committed markdown pages so
-    # code-only PR previews reflect edited pages. Non-fatal: a broken page falls
-    # back to the committed data/wiki/index.json rather than failing the deploy.
-    wiki = subprocess.run([sys.executable, "pipeline/build_wiki.py"], cwd=ROOT)
-    if wiki.returncode != 0:
-        print("warning: build_wiki.py failed; using committed index.json", file=sys.stderr)
-    foundations = subprocess.run([sys.executable, "pipeline/build_foundations.py"], cwd=ROOT)
-    if foundations.returncode != 0:
-        print("warning: build_foundations.py failed; using committed index.json", file=sys.stderr)
+    # The wiki and Foundations indexes are published as committed: the
+    # translations were written for them. Compiled here they would take story
+    # titles and storyline labels from the hourly feed's store as it is now, and
+    # every topic or concept whose cited title had changed would read as stale
+    # in production only.
     subprocess.run(
         [sys.executable, "pipeline/render_static_pages.py"],
         cwd=ROOT,

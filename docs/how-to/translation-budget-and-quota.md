@@ -138,9 +138,24 @@ translate_static_run_done locales=ko,ru,zh-tw candidates=… fields_reused=… f
 
 ## 2b. The scheduled run: every language, bounded in time
 
-`i18n-translate.yml` runs daily at 23:30 UTC. It translates every non-English
-language in `config/locales.json` (today `ko`, `ru`, `zh-tw`), one after
-another. A manual dispatch can name one language with `locale`; blank means all.
+`i18n-translate.yml` runs when a push to `main` changes the English of a
+surface it translates by default (`data/wiki/index.json`,
+`data/foundations/index.json`, `data/storylines/*.json`,
+`data/playbook/*.json`), and daily at 23:30 UTC to catch up. The routines push
+with their own token, so their commits start a run; the pushes of this
+workflow and of the hourly feed use `GITHUB_TOKEN` and start none. A push run
+and the scheduled run take the same values. GitHub keeps one run waiting in the
+`i18n-translate` group and cancels an older waiting one, so the several pushes
+of one routine make one run, and a push can replace a waiting manual dispatch
+and its inputs. A run that neither recovered nor translated anything pushes
+nothing and starts no deploy.
+
+A run translates every non-English language in `config/locales.json` (today
+`ko`, `ru`, `zh-tw`), one after another. A manual dispatch can name one
+language with `locale`; blank means all. Each job checks out one commit;
+`scripts/persist_static_i18n.py` fetches a checkpoint branch to depth 2 in such
+a checkout (`_fetch_checkpoint`), the checkpoint and the main commit it was
+saved on.
 
 The run has three jobs. `recover` publishes checkpoints an earlier run left,
 `translate` does the paid work and pushes only to the run's checkpoint branch,

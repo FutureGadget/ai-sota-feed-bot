@@ -56,6 +56,7 @@ import argparse
 import hashlib
 import html as htmllib
 import json
+import os
 import re
 import sys
 from collections.abc import Mapping
@@ -267,9 +268,17 @@ def localized_links(code: str) -> dict[str, str]:
     for path, rel in LOCALIZED_PAGES.items():
         if (root / rel).is_file():
             links[path] = f"{prefix}{path}"
-    for page in sorted((root / "storyline").glob("*.html")):
-        if _SLUG.match(page.stem):
-            links[f"/storyline/{page.stem}"] = f"{prefix}/storyline/{page.stem}"
+    # Listed as names, not globbed as paths: this runs for every link on every
+    # translated page, and Path globbing and sorting was 52 of the 66 seconds
+    # those pages took to render.
+    try:
+        names = sorted(os.listdir(root / "storyline"))
+    except (FileNotFoundError, NotADirectoryError):
+        names = []
+    for name in names:
+        stem = name.removesuffix(".html")
+        if name.endswith(".html") and _SLUG.match(stem):
+            links[f"/storyline/{stem}"] = f"{prefix}/storyline/{stem}"
     return links
 
 

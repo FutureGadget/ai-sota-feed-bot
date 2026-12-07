@@ -295,6 +295,18 @@ class GitPublicationTests(unittest.TestCase):
         self.identity(root)
         return root
 
+    def shallow_clone(self, name):
+        """A runner's checkout of one commit, as actions/checkout makes it by default."""
+        root = self.root / name
+        self.git(self.root, "clone", "--quiet", "--depth=1", f"file://{self.remote}", str(root))
+        self.identity(root)
+        return root
+
+    def commits(self, root):
+        """The commits a checkout holds, reachable or not."""
+        objects = self.git(root, "cat-file", "--batch-all-objects", "--batch-check=%(objecttype)").stdout.split()
+        return objects.count("commit")
+
     def checkpoints(self):
         """The run ids with a checkpoint branch on the remote."""
         refs = self.git(self.remote, "for-each-ref", "--format=%(refname)", persistence.CHECKPOINT_BRANCHES).stdout
@@ -452,6 +464,50 @@ class GitPublicationTests(unittest.TestCase):
         self.assertIn(ARTIFACT, names)
         self.assertNotIn(ARTIFACT + ".tmp", names)
 
+    def test_one_commit_checkouts_recover_translate_and_publish_without_the_history(self):
+        persistence.publish(self.static, self.saved, render=self.render)
+
+        def advance(times):
+            self.git(self.feed, "pull", "--quiet", "--ff-only", "origin", "main")
+            for n in range(times):
+                self.advance_feed(float(n))
+
+        def translated(name, run, title):
+            # A translate job on one commit of main, which then moves on.
+            translate = self.shallow_clone(name)
+            persistence.prepare(translate, run, ["ko"])
+            write(translate, ARTIFACT, {"source_hash": "b" * 64, "title": title})
+            persistence.checkpoint(translate, run)
+            advance(6)
+            return translate
+
+        advance(6)
+        # The recover job finds a checkpoint saved on a main commit far behind its own.
+        first = translated("first", "actions-200-1", "첫째")
+        recover = self.shallow_clone("recover")
+        self.recover(recover)
+        self.assertEqual(self.latest(ARTIFACT)["title"], "첫째")
+
+        # The publish job of the next run.
+        second = translated("second", "actions-201-1", "둘째")
+        publisher = self.shallow_clone("publish")
+        persistence._fetch_checkpoint(publisher, persistence._branch("actions-201-1"))
+        saved = persistence.read_checkpoint(publisher, persistence._local_checkpoint(publisher, "actions-201-1"))
+        persistence.publish(publisher, saved, render=self.render)
+
+        self.assertEqual(self.latest(ARTIFACT)["title"], "둘째")
+        self.assertEqual(self.latest("web/rendered.json"), {"title": "둘째", "feed": "fresh-feed"})
+        self.assertEqual(self.checkpoints(), [])
+        self.assertGreater(self.commits(self.remote), 20)
+        for root in (first, recover, second, publisher):
+            # Main's commit, the checkpoint, its base, and what the job pushed.
+            self.assertLessEqual(self.commits(root), 5, root.name)
+
+    def test_a_full_checkout_keeps_its_history_when_it_fetches_a_checkpoint(self):
+        full = self.clone("full")
+        persistence._fetch_checkpoint(full, persistence._branch(RUN))
+        self.assertEqual(self.git(full, "rev-parse", "--is-shallow-repository").stdout.strip(), "false")
+
     def test_recovery_replays_oldest_first(self):
         # The later run's branch sorts first by name.
         persistence.prepare(self.clone("later"), "actions-100-1", ["ko"])
@@ -537,6 +593,52 @@ class WorkflowQueueTests(unittest.TestCase):
                 self.assertEqual(pushes_main, job.get("concurrency", {}).get("group") == feed_queue)
                 if pushes_main:
                     self.assertFalse(job["concurrency"]["cancel-in-progress"])
+
+    def test_a_push_of_a_translated_surface_starts_a_run(self):
+        import fnmatch
+        import re
+
+        paths = self.workflow("i18n-translate.yml")[True]["push"]["paths"]
+
+        def matches(path):
+            # GitHub's `*` stops at a slash; fnmatch's does not.
+            return any(re.fullmatch(fnmatch.translate(glob).replace(".*", "[^/]*"), path) for glob in paths)
+
+        policy = json.loads((ROOT / "config/translation.json").read_text(encoding="utf-8"))
+        default_surfaces = set(policy["surfaces"]["static"]["default_surfaces"])
+        # The English a run reads for each surface it translates by default.
+        sources = {
+            "topic": "data/wiki/index.json",
+            "foundations": "data/foundations/index.json",
+            "storyline": "data/storylines/claude-5-5.json",
+            "playbook": "data/playbook/2026-12-01.json",
+        }
+        self.assertEqual(set(sources), default_surfaces)
+        for surface, path in sources.items():
+            with self.subTest(surface=surface):
+                self.assertTrue(matches(path), path)
+        for path in ("data/storylines/narratives/x.json", "data/i18n/ko/topic/x.json", "web/index.html", "data/processed/latest.json"):
+            with self.subTest(path=path):
+                self.assertFalse(matches(path), path)
+
+    def test_jobs_check_out_one_commit_and_deploy_only_what_they_published(self):
+        workflow = self.workflow("i18n-translate.yml")
+        for name, job in workflow["jobs"].items():
+            for step in job["steps"]:
+                if str(step.get("uses", "")).startswith("actions/checkout"):
+                    with self.subTest(job=name):
+                        self.assertNotIn("fetch-depth", step.get("with", {}))
+        deploy = next(step for step in workflow["jobs"]["publish"]["steps"] if "deploy-cloudflare.yml" in str(step.get("run", "")))
+        self.assertEqual(
+            deploy["if"], "${{ steps.publish.outputs.published == 'true' || needs.recover.outputs.published == 'true' }}"
+        )
+        self.assertIn("recover", workflow["jobs"]["publish"]["needs"])
+        self.assertEqual(workflow["jobs"]["recover"]["outputs"]["published"], "${{ steps.recover.outputs.published }}")
+        for job, step_id in (("publish", "publish"), ("recover", "recover")):
+            with self.subTest(job=job):
+                run = next(step["run"] for step in workflow["jobs"][job]["steps"] if step.get("id") == step_id)
+                self.assertIn("set -o pipefail", run)
+                self.assertIn("i18n_publish_done=true", run)
 
     def test_every_recovery_step_can_ask_github_whether_a_run_is_still_going(self):
         for name in ("i18n-translate.yml", "feed-full-publish.yml"):

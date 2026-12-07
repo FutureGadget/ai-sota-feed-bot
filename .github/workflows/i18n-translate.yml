@@ -1,8 +1,21 @@
 name: I18n Static Page Translation
 
 on:
+  # A routine that publishes English of a translated surface starts a run, so
+  # its translation follows within the hour instead of at night. Only the
+  # changed fields are sent. The routines push with their own token; the
+  # pushes of this workflow and of the hourly feed use GITHUB_TOKEN and start
+  # nothing. These are the files scripts/translate.py reads for the default
+  # surfaces (surfaces.static.default_surfaces in config/translation.json).
+  push:
+    branches: [main]
+    paths:
+      - data/wiki/index.json
+      - data/foundations/index.json
+      - data/storylines/*.json
+      - data/playbook/*.json
+  # The catch-up run: anything a run above did not finish.
   schedule:
-    # Run daily at 23:30 UTC
     - cron: '30 23 * * *'
   workflow_dispatch:
     inputs:
@@ -31,7 +44,10 @@ concurrency:
   # One translation run at a time, in a queue of its own. Translating takes up
   # to 30 minutes a language and pushes only to the run's checkpoint branch, so
   # it does not wait in the hourly feed's queue. The two jobs that push to main
-  # (recover, publish) do, for the few minutes each takes.
+  # (recover, publish) do, for the few minutes each takes. GitHub keeps one run
+  # waiting and cancels an older waiting one: a routine's several pushes make
+  # one run, which translates whatever is stale when it starts. A push or the
+  # schedule can so replace a waiting manual run and its inputs.
   group: i18n-translate
   cancel-in-progress: false
 
@@ -44,6 +60,8 @@ jobs:
   # does not pay again for pages that are saved and not yet on main.
   recover:
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.recover.outputs.published }}
     concurrency:
       group: feed-pipeline
       cancel-in-progress: false
@@ -57,10 +75,10 @@ jobs:
           echo "Static translation publishing is only allowed from main." >&2
           exit 1
 
+      # One commit, not the history: persist_static_i18n.py fetches what it
+      # needs (_fetch_checkpoint), and a full history took 6 minutes a job.
       - name: Checkout repo
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up the job
         uses: ./.github/actions/static-i18n-setup
@@ -68,9 +86,15 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Recover pending paid outputs
+        id: recover
         env:
           GH_TOKEN: ${{ github.token }}
-        run: .venv/bin/python scripts/persist_static_i18n.py recover
+        run: |
+          set -o pipefail
+          .venv/bin/python scripts/persist_static_i18n.py recover | tee "$RUNNER_TEMP/recover.log"
+          if grep -q '^i18n_publish_done=true' "$RUNNER_TEMP/recover.log"; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
 
   translate:
     needs: recover
@@ -90,10 +114,10 @@ jobs:
       run_id: ${{ steps.prepare.outputs.run_id }}
       saved: ${{ steps.save.outcome }}
     steps:
+      # One commit, not the history: persist_static_i18n.py fetches what it
+      # needs (_fetch_checkpoint), and a full history took 6 minutes a job.
       - name: Checkout repo
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up the job
         uses: ./.github/actions/static-i18n-setup
@@ -129,6 +153,8 @@ jobs:
           INPUT_DAYS: ${{ inputs.days }}
           INPUT_MAX_MINUTES: ${{ inputs.max_minutes }}
         run: |
+          # A push and the schedule run the same way, so either can stand in
+          # for the other in the queue.
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             limit="${INPUT_LIMIT:-400}" days="$INPUT_DAYS" minutes="$INPUT_MAX_MINUTES"
           else
@@ -162,7 +188,7 @@ jobs:
   # job's runner died before its last step) is published by the next recovery:
   # the hourly feed run's, or the next run of this workflow.
   publish:
-    needs: translate
+    needs: [recover, translate]
     if: ${{ always() && needs.translate.outputs.saved == 'success' }}
     runs-on: ubuntu-latest
     concurrency:
@@ -172,10 +198,10 @@ jobs:
       contents: write
       actions: write  # start deploy-cloudflare.yml after publishing
     steps:
+      # One commit, not the history: persist_static_i18n.py fetches what it
+      # needs (_fetch_checkpoint), and a full history took 6 minutes a job.
       - name: Checkout repo
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up the job
         uses: ./.github/actions/static-i18n-setup
@@ -183,13 +209,22 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish saved outputs
+        id: publish
         env:
           RUN_ID: ${{ needs.translate.outputs.run_id }}
-        run: .venv/bin/python scripts/persist_static_i18n.py publish --run-id "$RUN_ID"
+        run: |
+          set -o pipefail
+          .venv/bin/python scripts/persist_static_i18n.py publish --run-id "$RUN_ID" | tee "$RUNNER_TEMP/publish.log"
+          if grep -q '^i18n_publish_done=true' "$RUNNER_TEMP/publish.log"; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
 
       # GITHUB_TOKEN pushes do not trigger deploy-cloudflare.yml; start it so
-      # the translated pages and data reach the live site.
+      # the translated pages and data reach the live site. A run that neither
+      # recovered nor translated anything pushed nothing, and the routine's own
+      # push already started a deploy.
       - name: Deploy the published translations
+        if: ${{ steps.publish.outputs.published == 'true' || needs.recover.outputs.published == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-cloudflare.yml --ref main
