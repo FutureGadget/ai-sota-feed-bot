@@ -109,6 +109,11 @@
   "brief_source": "483071ac61a33ff5",
   "written_at": "2026-12-04T03:12:56.654297+00:00"
  },
+ "6e4b99701f9fe600": {
+  "brief": "nakedeye 是為 AI 代理設計的輕量瀏覽器，用來防範網頁中的提示詞注入。許多讓 AI「讀取網頁」的工具會把 HTML 轉成文字並忽略 CSS，導致以白底白字、螢幕外方塊、display:none、零尺寸字型、HTML 註解或惡意 alt 文字隱藏的指令進入模型上下文。nakedeye 會判斷畫面上實際可見的內容，捨棄其餘部分，並告知代理哪些內容被捨棄；可見但試圖對代理下指令的文字則會被標示為頁面內容。它以單一檔案發行，不需 Chrome、Node 或 Python，可透過 Rust 從原始碼安裝，也能設定到 Claude Desktop、Cursor、Gemini 等支援 MCP 的用戶端。作者表示它在 anthropic.com、huggingface.co、pypi.org 等網站未出現誤報，並以不執行 JavaScript 換取更小的體積與更小的攻擊面。",
+  "brief_source": "5b73dfee3df48b31",
+  "written_at": "2026-12-07T10:09:15.037342+00:00"
+ },
  "6e4f3baca3e898ae": {
   "brief": "LilCaddie 是為程式開發 AI 代理設計的控制平面，作為 agent harness 的延伸，可接入 Claude Code、Codex、OpenCode、Gemini CLI 與 GitHub Copilot CLI。它把記憶、上下文與工作狀態集中存放在 harness 之外的一個 SQLite 檔案，因此工作能跨工作階段，並在不同工具間接續進行。它會在每個關卡自行檢查工作成果，每個迴圈都有預算，需要人決定時就暫停等待；所有動作都記錄在雜湊鏈結的帳本中，受保護檔案若遭修改，該階段即告失敗或被 hook 拒絕。lilcaddie approve 只能在使用者機器的終端機執行，不能在代理的工作階段內執行。目前僅有模型在 Claude Code 中驅動過它，並曾透過 Remote Control 從手機操控一次工作階段；其餘三種 harness 以及兩個 harness 共同處理同一目標的情況尚未試過。",
   "brief_source": "a2c3706556c9a381",
