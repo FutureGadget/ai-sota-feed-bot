@@ -1129,6 +1129,18 @@
   "url": "http://arxiv.org/abs/2612.07984v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "1efb4d30f7a130d8": {
+  "content_excerpt": "Large language model (LLM) agents that serve the same user across sessions rely on persistent memory, built through a pipeline in which extraction writes memory entries, update revises them, and question answering retrieves them to respond. This pipeline is vulnerable to memory hallucination at the extraction stage, where an agent may fabricate an unstated fact or mistake an assistant suggestion for a user preference. The unsupported entry enters the bank, propagates through later updates and retrieval, and corrupts downstream answers. Current RL-based memory agents are trained only with outcome rewards such as final QA accuracy, so a hallucinated memory that happens to support a correct answer is rewarded the same as a faithful one, leaving extraction-stage hallucination unsupervised. We close this gap by formulating reliable memory formation as operation-level faithfulness optimization, which moves supervision from the delayed final answer to the operation where an error first enters the bank. We propose DoubtMem, a framework that learns a faithful memory transition policy by supervising each memory operation at the point where it is taken. The policy verifies the source and grounding of each candidate before acting, and each operation type is optimized on a separate faithfulness axis, so feedback reaches the exact action that introduced an error, with no downstream QA used as a training signal. On HaluMem, DoubtMem attains 68.00\\% QA accuracy with an 11.83\\% hallucination ",
+  "first_seen": "2026-12-07T09:07:01.521554+00:00",
+  "id": "49ccb7a26cf87048",
+  "published": "2026-12-04T06:28:57+00:00",
+  "sid": "1efb4d30f7a130d8",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "DoubtMem trains an LLM memory agent with operation-level faithfulness rewards, scoring each memory write, update and retrieval step, and reports 68.00% QA accuracy with an 11.83% hallucination rate on HaluMem.",
+  "title": "DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.06943v1"
+ },
  "1f7aa2cea907405c": {
   "content_excerpt": "Industry labs offer leading multimodal embedding models only via proprietary APIs (e.g., Google, Amazon, ByteDance) or open weights (e.g., Alibaba, Tencent, NVIDIA), without releasing their full post-training data, recipes, and code. We present OpenEmbed, a family of 0.8B-9B multimodal embedding models with frontier-competitive performance and fully open post-training. Built on Qwen3.5 backbones over 122 datasets (51M curated query-target pairs), our two-stage recipe pairs contrastive learning with decoupled distillation. Across 2B-9B, OpenEmbed matches or approaches leading industry models on MMEB-V2, scoring 81.1 on its 36 image tasks (including a state-of-the-art 97.6 on grounding) and 82.4 on 24 visual-document tasks at 9B. OpenEmbed-2B exceeds the strongest prior fully open 2B model (VLM2Vec-V2) by 14 points on images and 11 on visual documents. OpenEmbed-9B also surpasses public benchmark results for Google, Amazon, and Voyage APIs on DOCCI and ViDoRe V3. Controlled ablations show that broader task coverage, lightweight vision adaptation, explicit page negatives, and decoupled distillation drive these gains. We release our data, code, and weights to support fully reproducible multimodal embedding research.",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -2371,6 +2383,22 @@
   "type": "video",
   "url": "https://youtu.be/78uR65ljtUU"
  },
+ "3b7d1c2f3b1a3637": {
+  "first_seen": "2026-12-07T09:05:01.089999+00:00",
+  "id": "e2fb0979f6c6c7c6",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-04T16:06:12+00:00",
+  "sid": "3b7d1c2f3b1a3637",
+  "source": "arxiv_cs_lg",
+  "summary": "Learning curves describe how a machine learning algorithm's performance changes with more training data. In applications where data collection or annotation is costly, learning curves can be extrapolated to estimate future data requirements and reduce labeling waste. However, extrapolation remains challenging when curve shapes vary substantially across learners and tasks. Existing Bayesian curve extrapolators rely on hand-designed synthetic priors, which are difficult to specify manually for such heterogeneous curve distributions. Instead, we train a state-of-the-art transformer architecture directly on real learning curve data. We design a curve augmentation scheme and combine it with a content-free register token, yielding Real-LC-PFN, a generic learning curve extrapolator. Building on it, we investigate which readily available contextual information improves extrapolation. We find that conditioning on learner identity and observed training performance helps, whereas dataset meta-features do not. This leads to CTX-LC-PFN, a context-aware extrapolator. We instantiate and evaluate our approach on LCDB 1.1, the largest benchmark of sample-wise learning curves for tabular classification, where our methods improve extrapolation accuracy and uncertainty calibration. Furthermore, we evaluate our extrapolators on a sequential data-collection task called Learn-Optimize-Collect (LOC). We significantly improve over parametric baselines, such as power laws, wasting less labeling budget",
+  "summary_1line": "Real-LC-PFN, a transformer trained on real learning curves, and its context-aware variant CTX-LC-PFN improve learning curve extrapolation on LCDB 1.1 and in a sequential data-collection task.",
+  "title": "Beyond Synthetic Priors: Context-Aware Learning Curve Extrapolation for Data Collection",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.07730v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "3ce25cfd0f619863": {
   "first_seen": "2026-12-03T08:06:24.852864+00:00",
   "id": "29a3d00dcf7610e7",
@@ -3217,6 +3245,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "4c1d49b197d27fe2": {
+  "content_excerpt": "Large language models are increasingly used as automatic judges, yet high accuracy on a fixed benchmark does not show that a judge is responding to the evidence that should determine its decision. We introduce EVIDENCEFLIP, a counterfactual audit protocol that tests two complementary properties of trustworthy evaluation: sensitivity to decision-relevant evidence changes and invariance to changes that should not affect the decision. We evaluate EVIDENCEFLIP on 789 frozen digital-forensic evaluation items derived from 160 adjudicated hypotheses spanning 76 source families, using three local LLM judges and three prompting protocols for a total of 21,303 judgments. Structured-output reliability varies sharply, with parse success of 100% for the Qwen-based judge, 50.9% for Mistral, and 28.8% for Llama. For the parse-complete judge, base accuracy is 0.869-0.931, whereas directional intervention accuracy is only 0.600-0.700. The strongest failure occurs under citation-preserving evidence substitution, with accuracy of 0.213-0.488 despite 1.000 accuracy after decisive-evidence deletion, while citation padding produces near-zero score shifts. These results show that static accuracy can overstate evaluator trustworthiness and that reliable LLM judging requires both evidence sensitivity and invariance to irrelevant variation.",
   "first_seen": "2026-12-07T03:06:21.696649+00:00",
   "id": "ba2e0a0c98ed8b8a",
   "matched_topics": [
@@ -4755,6 +4784,23 @@
   "title": "DeepSeek Open-Sources Ascend Inference Code; CNY 117.9 Hourly Revenue per Card Sparks Rally in Huawei Concept Stocks",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBEMVlIamFBVE5yOUNCekF6dmIxcGcyT0lGcGFyOGtNZlFZZ2JfUGkxdUVXeWtCeTZiRUdkeFJiMnZpMzE3MnBxUnBWdHJqcmtvdHJHWGYxQ0ZfWmxjck90WlBZSVJfNXh6UU56SjBVUUdfcklKUUE?oc=5"
+ },
+ "6c28d4dbeeb1a913": {
+  "first_seen": "2026-12-07T09:05:01.089999+00:00",
+  "id": "d848fc0a9a32bdff",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-04T18:31:24+00:00",
+  "sid": "6c28d4dbeeb1a913",
+  "source": "arxiv_cs_ai",
+  "summary": "We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three agents using Claude Opus 5.5 propose patches. A patch must compile on every listed toolchain and improve the local score. The harness rests on three ideas. First, the delta conversation: within a cached conversation, later turns append only new information. Across two successive runs on the same 47 problems, the run with delta conversations used 24% more input tokens per call at about 10% lower mean input cost. Uncached input billed at the standard rate fell from 5,793 to 175 tokens per call. Second, a rule-based search that calls no model: eight families of text edits, each kept only if Lean accepts it and the score rises, lift the mean score of 47 problems from 33.2 to 39.8 before the first model call. Third, we use category-specialized agents across six corpora (Strata, PhysLib, CSLib, ArkLib, LeanPool and PutnamBench). On 18 benchmark problems, four recipe variants differed by at most 1.7 points in overall mean score and by up to 10.8 points in the three-problem category means. Our final submission includes 47 proofs from the reported run and 13 from earlier runs. Each was generated from its original benchmark proof under a USD 3 model budget. Together they achieved a combined leaderboard score of 84.71% (length reducti",
+  "summary_1line": "UnderPar is a closed-source Lean Refactor Arena entry that shortens Lean 4 proofs using three Claude Opus 5.5 agents under a USD 3 per-problem model budget, reaching a combined score of 84.71%.",
+  "title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.07926v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "6c6fa5edd91d2fcd": {
   "content_excerpt": "Release 0.176.0-alpha.15",
@@ -9194,6 +9240,22 @@
   "url": "https://github.com/sol1560/Captae",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "cdeccdedcbd45998": {
+  "first_seen": "2026-12-07T09:05:01.089999+00:00",
+  "id": "c4168e0367a4ee04",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-04T17:32:43+00:00",
+  "sid": "cdeccdedcbd45998",
+  "source": "arxiv_cs_lg",
+  "summary": "Neural networks often struggle to solve reasoning and planning problems more complex than those encountered during training. Energy-based models offer a natural approach to this challenge by learning objectives that can be optimized with additional computation. However, existing methods rely on specialized training and inference procedures, from differentiating through iterative optimization to annealing across noise-dependent energy landscapes. We introduce Energy Minimization Search (EMS), a unified framework for reasoning and planning through a shared training objective and time-invariant energy minimization. EMS combines Equilibrium Matching with optional contrastive supervision to learn an energy function for each task, using the energy values to evaluate candidates and energy gradients to guide refinement. At inference time, we search on this fixed landscape, allocating additional computation to more refinement steps or candidate solutions. Across reasoning and planning tasks, EMS achieves competitive solution quality, with substantially fewer function evaluations and 33-40% fewer parameters than diffusion-based EBM baselines on the four reasoning tasks.",
+  "summary_1line": "Neural networks often struggle to solve reasoning and planning problems more complex than those encountered during training. Energy-based models offer a natural approach to this challenge by learning objectives that c...",
+  "title": "Unifying Reasoning and Planning through Energy Minimization",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.07853v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "ce40c516a1556b60": {
   "first_seen": "2026-12-03T07:09:20.747282+00:00",
   "id": "d4666d3f0094abcf",
@@ -10119,6 +10181,24 @@
   "url": "http://arxiv.org/abs/2612.07748v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "e3f5ee76ab2daf8a": {
+  "content_excerpt": "InfoQ Homepage News AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys AWS relaunched Amplify at re:Invent, and the service now includes web hosting, a managed PostgreSQL database, authentication, and a Data API generated from that database, all billed on one monthly plan. It is generally available in nine regions, and existing Amplify apps keep running without code changes. The company built this version, which the developer guide calls Amplify Gen 3, with coding agents in mind as much as human developers. Under the hood, AWS dropped the AppSync and DynamoDB foundation that Gen 2 relied on. In its place, according to the AWS News Blog , sit PostgreSQL, Better Auth, and PostgREST. With the new Amplify, developers don't pick instance sizes, since the backend goes to sleep when nobody uses it and comes back within seconds on the next request. Schema changes are written as SQL migrations and committed with the app. When a signed-in user calls the API, the query runs as that user, so permissions end up as row-level security policies in PostgreSQL rather than in application code. Developers are not locked into the generated API either: psql, Drizzle, and Prisma connect directly, extensions such as pgvector and PostGIS can be switched on, and aws amplifygen3 db dump exports the data. Most day-to-day work happens through amplifygen3, a new command group in the AWS CLI. Amplify detects more than 15 frameworks, ships server-side rendering adapters f",
+  "first_seen": "2026-12-07T09:05:01.089999+00:00",
+  "id": "554d60bc8deb1c11",
+  "image_url": "https://res.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/en/headerimage/generatedHeaderImage-1796558753343.jpg",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-07T07:51:00+00:00",
+  "sid": "e3f5ee76ab2daf8a",
+  "source": "infoq_ai_ml",
+  "summary": "AWS has relaunched Amplify as one service bundling web hosting, managed PostgreSQL, authentication, and a PostgREST-compatible Data API on flat monthly plans. Built for developers and coding agents, it adds per-branch databases, local backends, and rollback to any of the last 50 deployments, while practitioners question its pause-at-limit model and lock-in. By Steef-Jan Wiggers",
+  "summary_1line": "AWS relaunched Amplify as Amplify Gen 3, a full-stack platform bundling web hosting, managed PostgreSQL, authentication and a database-generated Data API on one monthly plan, generally available in nine regions.",
+  "title": "AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "e43c5fff712c1a32": {
   "content_excerpt": "We do not store chat histories or generated output. None of this is used for training purposes. Without exception, the models run in our own data centers: GDPR-compliant and ISO 27001-certified. You can see how much your usage costs at any time, and you can set your own upper limit using usage limits. Here's where you can save money: For recurring prompts, we charge a much lower rate for your input tokens. Whether you're looking for an all-rounder or a specialized model, you'll find the right fit here. Openly available, no lock-in. Create an API token in the Hetzner Console, select a model, and get started right away. We count everything you send to the model (prompts, attachments, chat history) as input tokens and bill you per million tokens. The model’s responses are calculated as output tokens. The price is calculated per million output tokens. Our interface is compatible with the OpenAI API. That way, you can easily move projects that use the OpenAI format without rewriting your code from scratch. Our interface is compatible with the Anthropic API. That way, you can easily move projects that use the Anthropic format without rewriting your code from scratch. Our interface is compatible with the OpenAI API. That way, you can easily move projects that use the OpenAI format without rewriting your code from scratch. Our interface is compatible with the Anthropic API. That way, you can easily move projects that use the Anthropic format without rewriting your code from scratch. ",
   "first_seen": "2026-12-01T10:05:46.904524+00:00",
@@ -10568,13 +10648,19 @@
   "content_excerpt": "We introduce Laal, an architecture that couples validated system dynamics (SD) models with large language model (LLM) generative agents through a bidirectional interface. Laal is the implementation of an LLM-SD hybrid architecture in which SD model state constrains what agents perceive and which actions are feasible, while aggregated agent behavior drives SD flows, with information exchanged in both directions at every simulation time step. The architecture addresses the critical 'system-blindness' gap in agent evaluation: assessing generative models on static datasets rather than in dynamic environments where decisions produce cascading downstream consequences. Laal resolves this by grounding and evaluating agents within validated system dynamics models that supply the formal temporal, structural, and causal constraints such environments require. We describe the architecture, a runtime equation engine (the SD Bridge), a five-module agent system, and condensed context summaries for long-horizon simulation. We validate the architecture on the Beer Distribution Game, the canonical structural-validation case in system dynamics. Across twenty 52-week runs Laal reproduces the bullwhip effect, in which agent behavior generates increasingly large order swings upstream. Supplying agents with an explicit statement of the game's canonical role theory amplified that behavior further while leaving almost no trace in the agents' written reasoning. The runs surface a failure mode we term c",
   "first_seen": "2026-12-07T03:08:04.971870+00:00",
   "id": "65fb08b2b20f2677",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
   "published": "2026-12-03T22:45:53+00:00",
   "sid": "eeee9b102f00c7c5",
   "source": "arxiv_agent_systems_research",
+  "summary": "We introduce Laal, an architecture that couples validated system dynamics (SD) models with large language model (LLM) generative agents through a bidirectional interface. Laal is the implementation of an LLM-SD hybrid architecture in which SD model state constrains what agents perceive and which actions are feasible, while aggregated agent behavior drives SD flows, with information exchanged in both directions at every simulation time step. The architecture addresses the critical 'system-blindness' gap in agent evaluation: assessing generative models on static datasets rather than in dynamic environments where decisions produce cascading downstream consequences. Laal resolves this by grounding and evaluating agents within validated system dynamics models that supply the formal temporal, structural, and causal constraints such environments require. We describe the architecture, a runtime equation engine (the SD Bridge), a five-module agent system, and condensed context summaries for long-horizon simulation. We validate the architecture on the Beer Distribution Game, the canonical structural-validation case in system dynamics. Across twenty 52-week runs Laal reproduces the bullwhip effect, in which agent behavior generates increasingly large order swings upstream. Supplying agents with an explicit statement of the game's canonical role theory amplified that behavior further while leaving almost no trace in the agents' written reasoning. The runs surface a failure mode we term c",
   "summary_1line": "Researchers present Laal, an architecture coupling validated system dynamics models with LLM generative agents, validated on the Beer Distribution Game across twenty 52-week runs.",
   "title": "Laal: An Architecture for Causally-Grounded Generative Agent Simulation",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.06607v1"
+  "url": "http://arxiv.org/abs/2612.06607v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "ef1ad3d30b0845f3": {
   "content_excerpt": "Release 0.176.0-alpha.22",
@@ -11054,6 +11140,7 @@
   "why_it_matters": "Matches feed focus: codex."
  },
  "fab7d88f9aec1bdc": {
+  "content_excerpt": "Persistent role-playing requires more than retrieving past events: an agent must remember how those events relate to its assigned character. Existing memory systems commonly preserve neutral facts, leaving such interpretation to response generation. We study persona-conditioned memory construction through RoleMemo, a dataset with separate training and evaluation splits for reasoning over dispersed evidence in long conversations. Its four reasoning tasks evaluate factual retrieval and the interpretations needed for in-character responses. Evaluation on RoleMemo exposes critical limitations of persona-agnostic frameworks. We thus propose DualMem, which stores facts and persona-conditioned insights as linked memory components. A 4-billion-parameter construction model learns this process through supervised fine-tuning and reinforcement learning. On RoleMemo, the trained model outperforms the evaluated zero-shot memory frameworks driven by DeepSeek-V3.2 on factual recall, insight recall, and overall role-playing response quality. We further analyze construction cost, model choice, memory organization, and retrieval depth. Code and data are publicly available at https://github.com/Collab-Gen/RoleMemo.",
   "first_seen": "2026-12-07T03:06:21.696649+00:00",
   "id": "d0d1d64c279c4c18",
   "matched_topics": [

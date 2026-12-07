@@ -1,41 +1,42 @@
 {
  "date": "2026-12-07",
  "diagnostics": {
-  "admitted": 5,
-  "candidates": 385,
-  "duplicate_url": 9,
-  "items": 48,
-  "keeps": 175,
-  "new": 5,
+  "admitted": 4,
+  "candidates": 390,
+  "duplicate_url": 10,
+  "items": 52,
+  "keeps": 178,
+  "new": 4,
   "off_topic": 57,
-  "prior_story": 34,
+  "prior_story": 36,
   "rejected_gate": {
    "insufficient_evidence": 12,
    "judge_drop": 24,
    "off_topic": 57,
-   "score_low": 97
+   "score_low": 98
   },
   "rejected_quota": {
-   "source_quota": 85
+   "role_quota": 7,
+   "source_quota": 75
   },
   "rejected_quota_jobs": {
-   "source_quota:new": 85
+   "role_quota:new": 7,
+   "source_quota:new": 75
   },
-  "releases": 22,
-  "reviews": 123,
+  "releases": 23,
+  "reviews": 124,
   "role_counts": {
-   "community": 3,
-   "release": 1,
-   "search": 1
+   "practitioner": 1,
+   "research": 3
   },
   "role_quota_exempted": 0,
   "run_candidates": 140,
   "source_quota_exempted": 4,
-  "stale_story": 22,
+  "stale_story": 23,
   "stamped_previous_day": 0,
-  "stories": 195,
+  "stories": 199,
   "unjudged": 12,
-  "updated": 1,
+  "updated": 4,
   "written": true
  },
  "items": {
@@ -91,7 +92,7 @@
    "time_decay_factor": 0.99,
    "title": "codex rust-v0.176.0-alpha.29",
    "traction": {
-    "github_stars": 137499
+    "github_stars": 137510
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29",
@@ -252,6 +253,14 @@
    "prefilter_score": 1.989,
    "published": "2026-12-07T07:30:05Z",
    "rank_at_first_seen": 47,
+   "reader": {
+    "actionable": 0.25,
+    "distance": "core",
+    "job": "noise",
+    "measured": 0.03,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.0083,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
    "seen_count": 1,
@@ -297,7 +306,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-07T08:08:11.618997+00:00",
+   "last_seen": "2026-12-07T09:07:01.521554+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.962,
@@ -314,7 +323,7 @@
    "reader_score": 0.0065,
    "release_tier": null,
    "score_at_first_seen": 0.0065,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "search_cn_open_weight_labs",
    "source_count": 1,
@@ -456,6 +465,65 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": "Matches feed focus: agentic, evaluation."
+  },
+  "story|title:aws relaunches amplify as a full stack platform with postgres and agent driven d": {
+   "admission_rank": 49,
+   "admitted_at": "2026-12-07T09:07:01.521554+00:00",
+   "also_covered": [],
+   "brief": "AWS has relaunched Amplify at re:Invent with hosting, a managed PostgreSQL database, authentication and a Data API generated from that database, all billed on one monthly plan. The backend drops the AppSync and DynamoDB foundation of Gen 2 in favor of PostgreSQL, Better Auth and PostgREST, and it scales to zero, waking within seconds on the next request, so developers choose no instance sizes. Schema changes are committed as SQL migrations, and permissions are enforced as PostgreSQL row-level security policies, since queries run as the signed-in user. Developers can connect directly with psql, Drizzle or Prisma, enable extensions such as pgvector and PostGIS, and export data with aws amplifygen3 db dump. Existing Amplify apps keep running without code changes, and the Agent Toolkit for AWS adds an Amplify skill that makes coding agents ask before production deploys, app or backend deletions, or production user edits.",
+   "content_excerpt": "InfoQ Homepage News AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys AWS relaunched Amplify at re:Invent, and the service now includes web hosting, a managed PostgreSQL database, authentication, and a Data API generated from that database, all billed on one monthly plan. It is generally available in nine regions, and existing Amplify apps keep running without code changes. The company built this version, which the developer guide calls Amplify Gen 3, with coding agents in mind as much as human developers. Under the hood, AWS dropped the AppSync and DynamoDB foundation that Gen 2 relied on. In its place, according to the AWS News Blog , sit PostgreSQL, Better Auth, and PostgREST. With the new Amplify, developers don't pick instance sizes, since the backend goes to sleep when nobody uses it and comes back within seconds on the next request. Schema changes are written as SQL migrations and committed with the app. When a signed-in user calls the API, the query runs as that user, so permissions end up as row-level security policies in PostgreSQL rather than in application code. Developers are not locked into the generated API either: psql, Drizzle, and Prisma connect directly, extensions such as pgvector and PostGIS can be switched on, and aws amplifygen3 db dump exports the data. Most day-to-day work happens through amplifygen3, a new command group in the AWS CLI. Amplify detects more than 15 frameworks, ships server-side rendering adapters for Next.js, Nuxt, Astro, and SvelteKit, and gives every app a preview and a production environment on day one. A typical flow from the post looks like this: The local backend runs in Docker or Finch with the same migrations and authentication settings as the cloud. Each Git branch gets its own backend with a separate database, users, and keys, and database migrations are applied before a new version goes live. According to the team's r/aws post , a failed release can be rolled back to any of the last 50 deployments without rebuilding. For coding agents, the Agent Toolkit for AWS adds an Amplify skill with aws agent-toolkit add-skill --skill-name aws-amplify. The skill tells the agent to ask before deploying to production, deleting an app or backend, disabling access control, or editing production users, and commands that need confirmation stop in an agent session unless --yes is passed. Setting up the Agent Toolkit for AWS from the AWS console (source: AWS News Blog ) AWS's pricing pag",
+   "first_seen": "2026-12-07T09:07:01.521554+00:00",
+   "id": "554d60bc8deb1c11",
+   "image_url": "https://res.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/en/headerimage/generatedHeaderImage-1796558753343.jpg",
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.76,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-07T09:06:35.926454+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.84,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.84,
+    "platform_relevant": 0.49,
+    "release_lane": 0.14
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-07T09:07:01.521554+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.984,
+   "published": "Mon, 07 Dec 2026 07:51:00 GMT",
+   "rank_at_first_seen": 49,
+   "reader": {
+    "actionable": 0.57,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.05,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.7222,
+   "release_tier": null,
+   "score_at_first_seen": 0.7222,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "infoq_ai_ml",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_tune": 0.0,
+   "story_cluster_id": "2cc437e6fb20091e",
+   "story_key": "story|title:aws relaunches amplify as a full stack platform with postgres and agent driven d",
+   "summary_1line": "AWS relaunched Amplify as Amplify Gen 3, a full-stack platform bundling web hosting, managed PostgreSQL, authentication and a database-generated Data API on one monthly plan, generally available in nine regions.",
+   "time_decay_factor": 0.987,
+   "title": "AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys",
+   "type": "news",
+   "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "utility": 0.7222,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:beyond source records benchmarking memory control in llm agents": {
    "admission_rank": 25,
@@ -706,6 +774,68 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:doubtmem operation level faithfulness rewards for hallucination resistant memory": {
+   "admission_rank": 52,
+   "admitted_at": "2026-12-07T09:07:01.521554+00:00",
+   "also_covered": [],
+   "brief": "The paper targets hallucinated memories that agents create during extraction, where an unstated fact or an assistant suggestion is stored as a user preference and then persists through later updates. Existing RL memory agents rely only on final QA accuracy, which rewards a fabricated memory if it happens to support a correct answer. DoubtMem instead trains a memory transition policy that checks the source and grounding of each candidate before each operation and applies a separate faithfulness reward to each operation type. Feedback is assigned to the specific action that introduced an error, and no downstream QA signal is used for training. On the HaluMem benchmark, the approach reaches 68.00% QA accuracy with an 11.83% hallucination rate, which the authors present as evidence that the supervision improves both memory reliability and task performance.",
+   "content_excerpt": "Large language model (LLM) agents that serve the same user across sessions rely on persistent memory, built through a pipeline in which extraction writes memory entries, update revises them, and question answering retrieves them to respond. This pipeline is vulnerable to memory hallucination at the extraction stage, where an agent may fabricate an unstated fact or mistake an assistant suggestion for a user preference. The unsupported entry enters the bank, propagates through later updates and retrieval, and corrupts downstream answers. Current RL-based memory agents are trained only with outcome rewards such as final QA accuracy, so a hallucinated memory that happens to support a correct answer is rewarded the same as a faithful one, leaving extraction-stage hallucination unsupervised. We close this gap by formulating reliable memory formation as operation-level faithfulness optimization, which moves supervision from the delayed final answer to the operation where an error first enters the bank. We propose DoubtMem, a framework that learns a faithful memory transition policy by supervising each memory operation at the point where it is taken. The policy verifies the source and grounding of each candidate before acting, and each operation type is optimized on a separate faithfulness axis, so feedback reaches the exact action that introduced an error, with no downstream QA used as a training signal. On HaluMem, DoubtMem attains 68.00\\% QA accuracy with an 11.83\\% hallucination rate, confirming that operation-level faithfulness supervision improves both memory reliability and end-task utility.",
+   "first_seen": "2026-12-07T09:07:01.521554+00:00",
+   "id": "49ccb7a26cf87048",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.63,
+   "judge_evidence_chars": 1617,
+   "judge_judged_at": "2026-12-07T03:07:29.297253+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.93,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.93,
+    "platform_relevant": 0.98,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-07T03:08:04.971870+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.542,
+   "published": "2026-12-04T06:28:57Z",
+   "rank_at_first_seen": 52,
+   "reader": {
+    "actionable": 0.17,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.95,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1651,
+   "release_tier": null,
+   "score_at_first_seen": 0.1651,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_llm_reliability",
+   "source_count": 1,
+   "source_role": "research",
+   "source_summary_1line": "Large language model (LLM) agents that serve the same user across sessions rely on persistent memory, built through a pipeline in which extraction writes memory entries, update revises them, and question answering retrieves them to respond. This pipeline is vulnerable to memory h",
+   "source_tune": null,
+   "story_cluster_id": "9b5432804ecac621",
+   "story_key": "story|title:doubtmem operation level faithfulness rewards for hallucination resistant memory",
+   "summary_1line": "DoubtMem trains an LLM memory agent with operation-level faithfulness rewards, scoring each memory write, update and retrieval step, and reports 68.00% QA accuracy with an 11.83% hallucination rate on HaluMem.",
+   "time_decay_factor": null,
+   "title": "DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.06943v1",
+   "utility": 0.1651,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": ""
+  },
   "story|title:droidpath android control for ai agents 7 500x faster than uiautomator": {
    "admission_rank": 41,
    "admitted_at": "2026-12-07T05:12:14.290788+00:00",
@@ -894,6 +1024,69 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
+  },
+  "story|title:evidenceflip counterfactual evidence audits for llm judges in digital forensics": {
+   "admission_rank": 51,
+   "admitted_at": "2026-12-07T09:07:01.521554+00:00",
+   "also_covered": [],
+   "brief": "Researchers introduce EvidenceFlip, an audit method that checks whether an LLM judge changes its decision when decision-relevant evidence changes and holds steady when irrelevant text changes. They applied it to 789 frozen digital-forensic items derived from 160 adjudicated hypotheses, running three local judges under three prompting protocols for 21,303 judgments in total. Only the Qwen-based judge produced parseable output for every item at 100%, while Mistral reached 50.9% and Llama 28.8%. For the Qwen judge, base accuracy was 0.869 to 0.931, but directional intervention accuracy fell to 0.600 to 0.700, and citation-preserving evidence substitution dropped accuracy to 0.213 to 0.488 even though decisive-evidence deletion kept accuracy at 1.000. The authors conclude that high static benchmark accuracy can overstate how trustworthy a judge is, so judge evaluation should test both sensitivity and invariance.",
+   "content_excerpt": "Large language models are increasingly used as automatic judges, yet high accuracy on a fixed benchmark does not show that a judge is responding to the evidence that should determine its decision. We introduce EVIDENCEFLIP, a counterfactual audit protocol that tests two complementary properties of trustworthy evaluation: sensitivity to decision-relevant evidence changes and invariance to changes that should not affect the decision. We evaluate EVIDENCEFLIP on 789 frozen digital-forensic evaluation items derived from 160 adjudicated hypotheses spanning 76 source families, using three local LLM judges and three prompting protocols for a total of 21,303 judgments. Structured-output reliability varies sharply, with parse success of 100% for the Qwen-based judge, 50.9% for Mistral, and 28.8% for Llama. For the parse-complete judge, base accuracy is 0.869-0.931, whereas directional intervention accuracy is only 0.600-0.700. The strongest failure occurs under citation-preserving evidence substitution, with accuracy of 0.213-0.488 despite 1.000 accuracy after decisive-evidence deletion, while citation padding produces near-zero score shifts. These results show that static accuracy can overstate evaluator trustworthiness and that reliable LLM judging requires both evidence sensitivity and invariance to irrelevant variation.",
+   "first_seen": "2026-12-07T09:07:01.521554+00:00",
+   "id": "ba2e0a0c98ed8b8a",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.93,
+   "judge_evidence_chars": 1336,
+   "judge_judged_at": "2026-12-07T03:07:29.297195+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.82,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.82,
+    "platform_relevant": 0.95,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-07T03:08:04.971870+00:00",
+   "llm_category": "research",
+   "matched_topics": [
+    "evaluation"
+   ],
+   "prefilter_score": 1.544,
+   "published": "2026-12-04T06:55:15Z",
+   "rank_at_first_seen": 51,
+   "reader": {
+    "actionable": 0.29,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.98,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1743,
+   "release_tier": null,
+   "score_at_first_seen": 0.1743,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_llm_reliability",
+   "source_count": 1,
+   "source_role": "research",
+   "source_tune": null,
+   "story_cluster_id": "380ee2d827a3c37d",
+   "story_key": "story|title:evidenceflip counterfactual evidence audits for llm judges in digital forensics",
+   "summary_1line": "EvidenceFlip is a counterfactual audit protocol that tests whether LLM judges respond to decision-relevant evidence changes and stay invariant to irrelevant ones, applied to digital-forensic items.",
+   "time_decay_factor": 0.687,
+   "title": "EvidenceFlip: Counterfactual Evidence Audits for LLM Judges in Digital Forensics",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.06967v1",
+   "utility": 0.1743,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": "Matches feed focus: evaluation."
   },
   "story|title:faster mask aware label assignment for yolo instance segmentation without changi": {
    "admission_rank": 31,
@@ -1165,7 +1358,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-07T03:08:04.971870+00:00",
+   "last_seen": "2026-12-07T09:07:01.521554+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.506,
@@ -1182,7 +1375,7 @@
    "reader_score": 0.1515,
    "release_tier": null,
    "score_at_first_seen": 0.1515,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
    "source_count": 1,
@@ -1202,7 +1395,7 @@
    "utility": 0.1515,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
-   "why_it_matters": ""
+   "why_it_matters": "Matches feed focus: agent, evaluation."
   },
   "story|title:learning at and beyond the competence boundary for on policy post training": {
    "admission_rank": 28,
@@ -1473,7 +1666,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-07T08:08:11.618997+00:00",
+   "last_seen": "2026-12-07T09:07:01.521554+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.595,
@@ -1490,7 +1683,7 @@
    "reader_score": 0.1962,
    "release_tier": null,
    "score_at_first_seen": 0.1962,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
    "source_count": 1,
@@ -1760,6 +1953,70 @@
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": ""
+  },
+  "story|title:persona conditioned memory construction for long term role playing agents": {
+   "admission_rank": 50,
+   "admitted_at": "2026-12-07T09:07:01.521554+00:00",
+   "also_covered": [],
+   "brief": "Role-playing agents need to remember not only past events but how those events relate to their assigned character, which persona-agnostic memory systems typically fail to preserve. The authors release RoleMemo, a dataset with separate training and evaluation splits and four reasoning tasks covering factual retrieval and character-relevant interpretation over dispersed evidence in long conversations. They propose DualMem, which keeps facts and persona-conditioned insights as linked memory components. A 4-billion-parameter construction model is trained with supervised fine-tuning followed by reinforcement learning. On RoleMemo it outperforms zero-shot memory frameworks driven by DeepSeek-V3.2 on factual recall, insight recall, and overall response quality, and the paper also analyzes construction cost, model choice, memory organization, and retrieval depth. Code and data are publicly available on GitHub.",
+   "content_excerpt": "Persistent role-playing requires more than retrieving past events: an agent must remember how those events relate to its assigned character. Existing memory systems commonly preserve neutral facts, leaving such interpretation to response generation. We study persona-conditioned memory construction through RoleMemo, a dataset with separate training and evaluation splits for reasoning over dispersed evidence in long conversations. Its four reasoning tasks evaluate factual retrieval and the interpretations needed for in-character responses. Evaluation on RoleMemo exposes critical limitations of persona-agnostic frameworks. We thus propose DualMem, which stores facts and persona-conditioned insights as linked memory components. A 4-billion-parameter construction model learns this process through supervised fine-tuning and reinforcement learning. On RoleMemo, the trained model outperforms the evaluated zero-shot memory frameworks driven by DeepSeek-V3.2 on factual recall, insight recall, and overall role-playing response quality. We further analyze construction cost, model choice, memory organization, and retrieval depth. Code and data are publicly available at https://github.com/Collab-Gen/RoleMemo.",
+   "first_seen": "2026-12-07T09:07:01.521554+00:00",
+   "id": "d0d1d64c279c4c18",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.68,
+   "judge_evidence_chars": 1214,
+   "judge_judged_at": "2026-12-07T03:07:29.299565+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.92,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.92,
+    "platform_relevant": 0.98,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-07T03:08:04.971870+00:00",
+   "llm_category": "research",
+   "matched_topics": [
+    "agent",
+    "evaluation"
+   ],
+   "prefilter_score": 1.525,
+   "published": "2026-12-04T02:51:04Z",
+   "rank_at_first_seen": 50,
+   "reader": {
+    "actionable": 0.43,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.85,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1905,
+   "release_tier": null,
+   "score_at_first_seen": 0.1905,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_llm_reliability",
+   "source_count": 1,
+   "source_role": "research",
+   "source_tune": null,
+   "story_cluster_id": "618399d3fa515dba",
+   "story_key": "story|title:persona conditioned memory construction for long term role playing agents",
+   "summary_1line": "The paper introduces RoleMemo, a dataset for persona-conditioned memory in long-term role-playing agents, and DualMem, a memory method that stores facts and persona-linked insights.",
+   "time_decay_factor": 0.674,
+   "title": "Persona-Conditioned Memory Construction for Long-Term Role-Playing Agents",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.06745v1",
+   "utility": 0.1905,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": "Matches feed focus: agent, evaluation."
   },
   "story|title:prompt caching made my ai agents 3x cheaper then the tests started biting": {
    "admission_rank": 6,
@@ -2316,7 +2573,7 @@
    "time_decay_factor": 0.986,
    "title": "Show HN: SplitNest – The Windows terminal workspace built for AI coding agents",
    "traction": {
-    "github_stars": 7,
+    "github_stars": 8,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -3020,5 +3277,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-07T08:08:11.618997+00:00"
+ "updated_at": "2026-12-07T09:07:01.521554+00:00"
 }
