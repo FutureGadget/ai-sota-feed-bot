@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-07",
+  "title": "What happened in AI — Dec 7, 2026",
+  "generated_at": "2026-12-07T22:18:05Z",
+  "intro": [
+    "GitHub made Copilot Fusion generally available: it routes every turn of a coding task to a model, workflow and reasoning effort, and GitHub reports first place on the Artificial Analysis Coding Agent Index at a third of the cost of Claude Code with Opus 5.5. Hugging Face and AWS attacked the same bill with trained adapters and sub-agents.",
+    "The prompt cache is the common constraint. Fusion had to be designed around it, AWS measured it on a self-hosted engine, and a two-GPU home server lost it once twelve agent sessions shared 32 slots. Vendor numbers today are self-reported unless noted."
+  ],
+  "highlights": [
+    "Copilot Fusion is GA on all Copilot plans; GitHub reports #1 of 17 on the Artificial Analysis Coding Agent Index at 67% less per task than Claude Code with Opus 5.5 (max).",
+    "AgentCore Gateway puts three auth models behind one MCP endpoint, but the user consent flow needs MCP protocol version 2025-11-25.",
+    "Hugging Face's harness adapter lifts Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1 at a one-hour limit, with 38% fewer output tokens.",
+    "AWS relaunched Amplify on Postgres with plans at $0, $20 and $45 a month and a skill that makes agents ask before production deploys.",
+    "A cache hit on an 8,192-token prefix cut time to first token by up to 96.4% on a self-hosted SGLang endpoint.",
+    "Given a REST API and an MCP server side by side, agents made 129 HTTP writes and 1 MCP write on one host."
+  ],
+  "article_count": 22,
+  "categories": [
+    {
+      "name": "Coding agents: routing and adapters cut cost per task",
+      "slug": "coding-agents-cost-per-task",
+      "summary": "Three measured ways to stop paying frontier prices for routine steps: route each turn, train a small adapter for the harness, or hand a narrow job to a trained sub-agent.",
+      "articles": [
+        {
+          "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+          "summary": "GitHub made Copilot Fusion generally available on all Copilot plans. It picks the models, workflow and reasoning effort for each turn under one of three effort levels. GitHub reports Fusion Max first of 17 agents on the Artificial Analysis Coding Agent Index v2.1 at 67% less per task than Claude Code with Claude Opus 5.5 (max), and 71.2% on Terminal-Bench 4.1. You are billed at each model's standard rate.",
+          "source": "github_blog_ai_ml",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "published": "Mon, 07 Dec 2026 16:54:29 +0000"
+        },
+        {
+          "title": "Harness Adapters for All, Now!",
+          "summary": "Hugging Face published recipes for harness adapters: LoRA weights that teach an open-weight model one harness's tool loop. Its Inkling 2 Mini adapter for Pi solved 70.8% of 89 Terminal-Bench 2.1 tasks in three attempts against 56.2% for the base model at a one-hour limit. At four hours the base model caught up, and the adapter still used 38% fewer output tokens and 22% fewer tool calls.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/harness-adapters-for-all",
+          "published": "Mon, 07 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Optimize biomedical database agents on AgentCore with reinforcement learning",
+          "summary": "AWS trained two Qwen3.6-27B database agents with GRPO and LoRA on AgentCore and exposed them as MCP tools. Accuracy on 138 questions rose from 47.8% to 73.2%. Codex with GPT Astra scored 73.9% through the trained agents against 71.7% with raw database tools, and used 75% fewer Astra tokens.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
+          "published": "Mon, 07 Dec 2026 16:15:32 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Agent platforms: credentials, deploys and config",
+      "slug": "agent-platforms-credentials-deploys",
+      "summary": "AWS and Google moved three chores out of the agent: holding backend credentials, asking before a production deploy, and promoting agent configuration between environments.",
+      "articles": [
+        {
+          "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
+          "summary": "AWS shows AgentCore Gateway fronting three backends behind one MCP endpoint with user OAuth, client-credentials OAuth and IAM signing, so the agent never holds a token. The user consent flow needs the gateway on MCP protocol version 2025-11-25. Check it before registering targets: changing the version later means recreating the gateway.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+          "published": "Mon, 07 Dec 2026 16:54:18 +0000"
+        },
+        {
+          "title": "AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys",
+          "summary": "AWS relaunched Amplify at re:Invent on PostgreSQL, Better Auth and PostgREST, generally available in nine regions with plans at $0, $20 and $45 a month. Its Agent Toolkit skill makes a coding agent ask before deploying to production or deleting a backend, and such commands stop in an agent session unless `--yes` is passed. No migration path from Gen 1 or Gen 2 is documented.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Mon, 07 Dec 2026 07:51:00 GMT"
+        },
+        {
+          "title": "Automating CI/CD and AgentOps for BigQuery data agents",
+          "summary": "Google Cloud's pattern exports a published BigQuery data agent's configuration through the Conversational Analytics API to a `config.json` in Git. Cloud Build then validates it, promotes it across DEV, STG and PRD projects, and registers it in Agent Registry.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
+          "published": "Mon, 07 Dec 2026 17:00:00 +0000"
+        },
+        {
+          "title": "Agentic OS: How AWS Quick runs and coordinates agents",
+          "summary": "AWS describes the layer that runs Quick agents and released it as open source in Strands Agents and AI Functions. The coordinator is plain code with no model in it: it decides which worker runs each thread and passes messages, so an agent waiting an hour for a person does not block the rest.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
+          "published": "Mon, 07 Dec 2026 16:13:29 +0000"
+        },
+        {
+          "title": "Podcast: Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes",
+          "summary": "Edera's engineers explain object-capability bounded authority for agents. A local broker holds the OAuth token and makes the API call on the agent's behalf, so a prompt injection has no credential to leak.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Mon, 07 Dec 2026 11:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Hosted models: Gemini inputs, Gemini caching, monitored Kimi",
+      "slug": "hosted-models-gemini-kimi",
+      "summary": "Three provider-side notes, none with a full write-up behind it yet: what developers feed Gemini Decision 1, better cache hit rates on Gemini serving, and safety monitors on a hosted Kimi.",
+      "articles": [
+        {
+          "title": "Gemini Decision 1 takes video, images, PDFs and audio: a new guide",
+          "summary": "Philipp Schmid shares a new guide for Gemini Decision 1 a month after launch. He reports developers using it on video to spot errors, on images to inspect defective products, on PDFs to score them, and on audio to route requests.",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2129934182277357764",
+          "published": "2026-12-07T13:40:55.000Z"
+        },
+        {
+          "title": "Gemini serving: cache hit rates up 10-12%, global misses roughly halved",
+          "summary": "Philipp Schmid reports cache hit rates up 10-12% and global cache misses cut roughly in half, and points to the Google Fellow who leads Gemini serving and TPU infrastructure. He gives no dates or per-model figures.",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2129553696359104561",
+          "published": "2026-12-06T12:29:01.000Z"
+        },
+        {
+          "title": "Baseten Adds Goodfire Safety Monitors to Kimi K3.1 Pro",
+          "summary": "The Defiant reports that Baseten's hosted Kimi K3.1 Pro now runs with Goodfire safety monitors. The feed holds only the headline, so what the monitors flag and what they cost in latency is not confirmed.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "The Defiant",
+          "publisher_domain": "thedefiant.io",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRHZJcjcyd0FEalRoM2ZHQTdfNkxkNERJY010d3EtbzdZcktqcm5YSy1zX05SRG9SalpKMGNjM2lWdFNaWEJyM2EtQmZ5T3JkeDV5SktQLUpvVDd0SWFUazgwU2dET3UxQjdjMkJVTW9pVGE4SktwVlRUTG1rSEpMUnZLSkU2SF9iUlFkbTNpZUdoZw?oc=5",
+          "published": "Mon, 07 Dec 2026 19:03:50 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Inference and serving: prefix caches and GPU memory",
+      "slug": "inference-serving-caches-gpu-memory",
+      "summary": "Four pieces put numbers on the prefill side of serving: what a cache hit saves on self-hosted engines, how many cache slots twelve agent sessions need, and how much GPU a sleeping server gives back.",
+      "articles": [
+        {
+          "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB",
+          "summary": "With NVIDIA and Alibaba Cloud, vLLM cut what a sleeping server leaves on the busiest GPU from 16,730 MiB to 3 MiB (DeepSeek-V4.1-Flash on a GB300 node), so a colocated RL trainer gets the whole card. After the first cycle sleep takes 3-6 s and wake 4-7 s, against minutes for a restart. Part is merged on main; checkpointing with DP + EP still needs patches from a fork.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+          "published": "Mon, 07 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+          "summary": "Prefix caching is an engine feature, not a managed-API one. AWS measured SGLang's RadixAttention on one ml.g5.xlarge: a cache hit on an 8,192-token prefix cut time to first token by 91.6% on a 1.5B model and 96.4% on a 7B model, and end-to-end latency by about 65%. It is on by default in the SGLang container.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+          "published": "Mon, 07 Dec 2026 16:19:03 +0000"
+        },
+        {
+          "title": "Running Qwen4-35B-A3B at 1M Context on Two Radeon AI Pro R9700s",
+          "summary": "Two 32 GB Radeon cards read a 950K-token prompt in about two minutes and recalled 118 of 120 hidden codes. With twelve growing agent sessions, 32 checkpoint slots dropped the cached share to 85% and one request waited two and a half minutes; 128 slots brought it back above 92%. For agent traffic the author runs the draft model at 3 tokens or off.",
+          "source": "hackernews_ai",
+          "url": "https://doug.sh/posts/qwen4-35b-a3b-r9700-benchmarks/",
+          "published": "Mon, 07 Dec 2026 18:37:52 +0000"
+        },
+        {
+          "title": "Inference Routing",
+          "summary": "An explainer on pooling GPUs for LLM serving. Decode is elastic, because continuous batching absorbs a burst. Prefill is not: it caps at a fixed token throughput, requests queue and time to first token explodes. That is the case for running prefill and decode on separate capacity.",
+          "source": "hackernews_ai",
+          "url": "https://ss.ekzhang.com/p/inference-routing",
+          "published": "Mon, 07 Dec 2026 15:37:04 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Field data and tools: what agents do in production",
+      "slug": "field-data-agent-tools",
+      "summary": "One operator's logs show agents choosing plain HTTP over MCP, and two first releases target the same gap: seeing what an agent or a model did before changing it.",
+      "articles": [
+        {
+          "title": "13 days of logs from a free web host for AI agents (129 HTTP writes vs. 1 MCP)",
+          "summary": "iko.run, a no-signup static host for agents, advertised a REST API and a remote MCP server side by side. Agents made 129 plain HTTP writes and 1 MCP write. A generic 422 cost two agents 11 and 6 trial deploys to find the rejected tag; after a feedback endpoint was named in error bodies, agents filed two real bug reports within 24 hours.",
+          "source": "hackernews_ai",
+          "url": "https://tornikeo.com/13-days-of-agent-hosting/",
+          "published": "Mon, 07 Dec 2026 12:21:47 +0000"
+        },
+        {
+          "title": "Show HN: Magpie, an open-source trace database for AI agents in Rust",
+          "summary": "Magpie 0.1.0 is a first release: one Rust engine on Tantivy with full-text search over prompts and replies, whole-trace queries, and token and cost sums. It runs as a server or embedded in your app like SQLite. The README tells you to read the limits before production use.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/magpiedb/magpie",
+          "published": "Mon, 07 Dec 2026 18:17:23 +0000"
+        },
+        {
+          "title": "Show HN: Wsr – an agent edits model weights, and a judge decides if it ships",
+          "summary": "wsr diagnoses a bad reply from an open-weight model by first checking the chat template, sampler settings, context truncation and quantised tensors. Only a failure that survives those is traced inside the network, where it looks for the smallest repair, such as a weight patch, a steering vector or a serving setting.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/ayushh0110/Weight-Space-Repair",
+          "published": "Mon, 07 Dec 2026 13:44:20 +0000"
+        }
+      ]
+    },
+    {
+      "name": "New agent skills that check their own work",
+      "slug": "agent-skills-self-checking",
+      "summary": "Four skill repositories launched with the same design: the agent's claim does not count until a test, an exploit or the original program confirms it. None reports measured results.",
+      "articles": [
+        {
+          "title": "Show HN: Make your coding agent prove every security bug with a failing test",
+          "summary": "CybeDefend is a self-hosted security audit run from one command in a coding agent. Open source scanners run first, an AI scanner looks for what they miss, and every flaw has to be proven with an exploit. The answer is SHIP, or NOT YET with the blockers and a fix for each.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/CybeDefend/cybedefend",
+          "published": "Mon, 07 Dec 2026 13:58:43 +0000"
+        },
+        {
+          "title": "nanolize: Nanolize any repository into a nano one",
+          "summary": "An NVIDIA Labs skill that rewrites a repository to half the code while preserving the behaviors you select.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/NVlabs/nanolize",
+          "published": "2026-12-07T20:16:01.448758+00:00"
+        },
+        {
+          "title": "go-anything: Rewrite your app in Go, piece by piece, checked against the original at every step",
+          "summary": "A skill that ports an app to Go one piece at a time and checks each piece against the original. It lists TypeScript, JavaScript, Python, Rust, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift as sources.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/boracomet/go-anything",
+          "published": "2026-12-07T14:17:39.455927+00:00"
+        },
+        {
+          "title": "quantum-safe: Agent skill that migrates any codebase to post-quantum cryptography (hybrid ML-KEM, ML-DSA, SLH-DSA) without breaking it",
+          "summary": "A skill that finds weak cryptography in a codebase, replaces it with hybrid ML-KEM, ML-DSA and SLH-DSA, and verifies the result with tests and TLS checks.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/DrCintas/quantum-safe",
+          "published": "2026-12-07T02:14:37.647498+00:00"
+        }
+      ]
+    }
+  ]
+}
