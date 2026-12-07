@@ -98,6 +98,9 @@ python pipeline/story_store.py sync
 # Watchlist entity index (data/watch/index.json, web/watch-data.json): which
 # stored stories are news about a thing readers can watch. Never blocks the feed.
 python pipeline/watch.py build || echo "watch_index_step_failed=1"
+# The home page's lesson of today and tomorrow (data/lesson/shown.json), which
+# the render below reads. This run is its only writer. Never blocks the feed.
+python pipeline/home_sections.py record || echo "lesson_record_step_failed=1"
 python pipeline/render_static_pages.py
 # The newest daily recap in each language, for /api/daily?locale= (the
 # subscribe page's sample). Never blocks the feed.

@@ -94,37 +94,44 @@ should leave the page with something to try and something to understand, not
 only links (decision log, 2026-12-07).
 
 Every reader sees the same technique and the same concept on the same calendar
-day in their own time zone. The build lays the days out (`schedule` in
-`pipeline/home_sections.py`), because only it sees every edition, and the page
-looks its day up (`lessonOfTheDay` in `web/home-sections.js`). No reader state
-is stored.
+day in their own time zone. What each day showed is on record
+(`data/lesson/shown.json`), because it cannot be worked out again from the
+catalogue: a concept is updated, an edition lands at noon, and a pick
+recomputed afterwards is no longer the one readers met. The hourly feed run
+records today and tomorrow (`python pipeline/home_sections.py record`), the
+payload is that record plus the days planned after it, and the page looks its
+day up (`lessonOfTheDay` in `web/home-sections.js`). No reader state is
+stored.
 
-- A card premieres on its edition's date plus its place in the edition: the
-  first card of a Dec 1 edition on Dec 1, the sixth on Dec 6. A concept
-  premieres on its last update day, the same way, so an updated concept shows
-  again that day.
-- When two premiere the same day, the one from the newer edition does. The
-  other is the first to be replayed.
-- A day with no premiere replays the item that has gone longest without being
-  shown. An item comes back only after every other one has had its turn: with
-  the catalogue of 2026-12-07 that is 27 days for a concept and 23 days at the
-  least for a technique.
-- A technique is replayed for 35 days after its premiere
-  (`lesson.replay_days`), so a replay stays close to the current stack and
-  within the editions the translated pages hold. When no technique premiered
-  in those 35 days, any earlier one is replayed. A concept is replayed for as
-  long as it is published.
-- A card whose premiere is still ahead never shows early.
+- An open day shows the newest item that has never shown. A new edition's
+  cards therefore take the days after it lands, in their order, and a new
+  concept its first free day.
+- With no such item, the day shows the one shown longest ago. An item comes
+  back only after every other one has had its turn: 23 days for a technique
+  and, with the 27 concepts of 2026-12-07, 26 days for a concept.
+- A day picks among the 24 newest cards (`lesson.techniques`), so a replay
+  stays close to the current stack and within the editions the translated
+  pages hold, and among the 60 most recently updated concepts
+  (`lesson.concepts`). An updated concept keeps its turn: only a new one
+  jumps the queue.
+- Tomorrow is recorded with today, because a reader east of UTC is already
+  there.
+- A new item takes today, then tomorrow, when that day's pick is a replay or
+  comes from an older edition. The pick it replaces stays on record: a reader
+  may have met it that morning, so it does not come round again as if unseen.
+  A day's record only grows.
+- An item never shows before its own day.
 
-The days are laid out from the first premiere on, so a new edition changes no
-day before its own and the reader's past stays the past. One case breaks
-that: an edition dated before the day it is published takes days that already
-showed something else.
+With fewer than 15 items to pick from, an item returns within two weeks; no
+rule can avoid that.
 
-The payload holds 28 days (`lesson.days`) from the day before the newest
-item's day. A page whose payload is older than that carries the list on as
-the build would with no new item: each entry in turn, the one shown longest
-ago first. A card tagged with more effort than `lesson.max_effort` (`medium`)
+The payload holds 28 days (`lesson.days`): the days on record from yesterday
+(a reader west of UTC is still there), then the days planned after them. The
+plan is what the record would hold if nothing new arrived, so a page whose
+payload has aged shows what the next runs will record. Past its last day the
+page carries the list on the same way: each entry in turn, the one shown
+longest ago first. A card tagged with more effort than `lesson.max_effort`
+(`medium`)
 never shows: the label says "today". It still shows in the Playbook section
 and on `/playbook`. The lesson shows on the default view only, like the zone
 and the index. On a translated home page a card is in that language when its

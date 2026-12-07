@@ -20,19 +20,19 @@ in English (``translation_of``) is not a translation.
 
 The output holds no build clock: an unchanged repository writes the same bytes.
 
-    python3 pipeline/home_sections.py     # rewrite the JSON files only
+    python3 pipeline/home_sections.py          # rewrite the JSON files only
+    python3 pipeline/home_sections.py record   # record today's and tomorrow's lesson (the hourly run)
 """
 
 from __future__ import annotations
 
-import functools
 import html
 import json
 import re
 import sys
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -544,97 +544,199 @@ BUILDERS: dict[str, Callable[[Context, dict], Section | None]] = {
 
 # --- Today's lesson -------------------------------------------------------------
 # What the rail's "Today's lesson" shows on each day: one Playbook card and one
-# Foundations concept. The days are laid out here, where the whole catalogue is
-# in reach; the page only looks its day up (web/home-sections.js lessonOfTheDay).
+# Foundations concept. What a reader was shown cannot be worked out again from
+# the catalogue, which changes under it (a concept is updated, an edition lands
+# at noon), so it is recorded: data/lesson/shown.json holds every item that was
+# the pick of a day. The hourly run records today and tomorrow (`record`), the
+# payload is that record plus the days planned after it, and the page looks its
+# day up (web/home-sections.js lessonOfTheDay).
 
 
 # The Playbook's effort tags, lightest first.
 EFFORTS = ("low", "medium", "high")
-# The schedule starts this many days before the newest item's day: a reader
-# west of UTC is still on that day when the item is published.
+LESSON_KINDS = ("techniques", "concepts")
+LESSON_LEDGER = "lesson/shown.json"
+# The payload starts this many days before the last day on record, which is
+# tomorrow: a reader west of UTC is still on yesterday.
+LESSON_DAYS_BACK = 2
+# With nothing on record the days start this long before the newest item's own.
 LESSON_LEAD_DAYS = 1
+LEDGER_KEEP_DAYS = 180
 
 
-@functools.lru_cache(maxsize=8)
-def schedule(days: tuple[str, ...], length: int, replay_days: int | None = None) -> tuple[tuple[str, int], ...]:
-    """The item each day shows: ``(day, index into days)`` for ``length`` days in a row.
+@dataclass(frozen=True)
+class LessonItem:
+    ident: str
+    # Its own day: the edition's date, the concept's last update.
+    day: str
+    # What the payload shows for it, without the day it shows on.
+    entry: Callable[[], dict]
 
-    ``days`` holds each item's own day, newest first, the items of one day (an
-    edition's cards) in their order. An item premieres on its day plus its
-    place among the items of that day; when two premiere together, the one of
-    the newer day does. A day with no premiere replays the item that has gone
-    longest unshown (one that lost its premiere first) among those that
-    premiered in the ``replay_days`` before it, or among every earlier item
-    when none did. Every day since the first premiere is laid out, so an item
-    appended later changes no day before its own.
+
+def next_pick(pool: list[tuple[str, str]], last_shown: dict[str, Any], day: str) -> str | None:
+    """The item an open ``day`` shows, None before every item's own day.
+
+    ``pool`` is ``(ident, own day)``, newest first. The newest item never shown
+    goes first, so an edition's cards take the days after it lands, in their
+    order. With none, it is the item shown longest ago.
     """
-    if not days:
-        return ()
-    own = [date.fromisoformat(day).toordinal() for day in days]
-    places: dict[int, int] = {}
-    premieres = []
-    for ordinal in own:
-        premieres.append(ordinal + places.get(ordinal, 0))
-        places[ordinal] = places.get(ordinal, 0) + 1
-    # The first item due on a day is the one of the newest day: `days` is newest first.
-    due: dict[int, int] = {}
-    for index, premiere in enumerate(premieres):
-        due.setdefault(premiere, index)
-    start = max(own) - LESSON_LEAD_DAYS
-    last_shown: dict[int, int] = {}
-    out = []
-    for today in range(min(premieres), start + length):
-        pick = due.get(today)
+    ready = [ident for ident, own in pool if own <= day]
+    fresh = next((ident for ident in ready if ident not in last_shown), None)
+    if fresh is not None or not ready:
+        return fresh
+    return min(ready, key=lambda ident: last_shown[ident])
+
+
+def last_shown(shown: dict[str, list[str]]) -> dict[str, tuple[str, int]]:
+    """When each item was last the pick: the day, and its place among that day's picks."""
+    return {ident: (day, place) for day in sorted(shown) for place, ident in enumerate(shown[day])}
+
+
+def record(shown: dict[str, list[str]], pool: list[tuple[str, str]], today: date) -> dict[str, list[str]]:
+    """``shown`` with every day through tomorrow on record.
+
+    Tomorrow is recorded with today: a reader east of UTC is already there.
+    A day's list only grows. An item that has never shown takes today, then
+    tomorrow, where that day's pick is a replay or comes from an older day
+    than its own, and the pick it replaces stays on record: a reader may have
+    met it, so it must not come round again as if unseen.
+    """
+    days = {day: list(idents) for day, idents in shown.items()}
+    own = dict(pool)
+    horizon = [today.isoformat(), (today + timedelta(days=1)).isoformat()]
+    opening = date.fromisoformat(max(days)) + timedelta(days=1) if days else today
+    while opening.isoformat() <= horizon[-1]:
+        pick = next_pick(pool, last_shown(days), opening.isoformat())
+        if pick is not None:
+            days[opening.isoformat()] = [pick]
+        opening += timedelta(days=1)
+    for day in horizon:
+        seen = last_shown(days)
+        newcomer = next((ident for ident, its in pool if its <= day and ident not in seen), None)
+        if newcomer is None or day not in days:
+            continue
+        current = days[day][-1]
+        replay = any(current in idents for other, idents in days.items() if other < day)
+        if replay or own.get(current, "") < own[newcomer]:
+            days[day].append(newcomer)
+    oldest = (today - timedelta(days=LEDGER_KEEP_DAYS)).isoformat()
+    return {day: idents for day, idents in sorted(days.items()) if day >= oldest}
+
+
+def lesson_days(shown: dict[str, list[str]], pool: list[tuple[str, str]], drawable: set[str], length: int) -> list[tuple[str, str]]:
+    """``(day, ident)`` for ``length`` days in a row: the days on record, then the days planned after them.
+
+    A day on record shows its last pick that can still be drawn (``drawable``).
+    Every other day is planned as an open day would be picked, each plan
+    counting as shown for the next. Nothing here reads a clock: the same
+    record and catalogue give the same days.
+    """
+    if shown:
+        first = date.fromisoformat(max(shown)) - timedelta(days=LESSON_DAYS_BACK)
+    elif pool:
+        first = date.fromisoformat(max(own for _, own in pool)) - timedelta(days=LESSON_LEAD_DAYS)
+    else:
+        return []
+    seen = last_shown(shown)
+    out: list[tuple[str, str]] = []
+    day = first
+    while len(out) < length and (day - first).days < length + LESSON_LEAD_DAYS + LESSON_DAYS_BACK:
+        iso = day.isoformat()
+        pick = next((ident for ident in reversed(shown.get(iso, [])) if ident in drawable), None)
         if pick is None:
-            earlier = [i for i, premiere in enumerate(premieres) if premiere < today]
-            recent = [i for i in earlier if replay_days is None or today - premieres[i] <= replay_days]
-            pick = min(recent or earlier, key=lambda i: (i in last_shown, last_shown.get(i, premieres[i])))
-        last_shown[pick] = today
-        if today >= start:
-            out.append((date.fromordinal(today).isoformat(), pick))
-    return tuple(out)
+            pick = next_pick(pool, seen, iso)
+            if pick is not None:
+                seen[pick] = (iso, 0)
+        if pick is not None:
+            out.append((iso, pick))
+        elif out:
+            break
+        day += timedelta(days=1)
+    return out
 
 
-def _techniques(ctx: Context, cfg: dict) -> list[dict]:
-    """The Playbook card of each day. A card tagged above ``max_effort`` never shows, nor one without an id or a text field."""
+def _technique_items(ctx: Context, cfg: dict) -> list[LessonItem]:
+    """Every Playbook card the lesson can show, newest edition first. A card tagged above ``max_effort`` is left out, and one without an id or a text field."""
     too_heavy = EFFORTS[EFFORTS.index(cfg["max_effort"]) + 1:]
-    cards = []
+    editions: dict[str, PlaybookEdition] = {}
+    items = []
     for day, source, _ in _editions(ctx, "playbook", "date", DAY):
         for position, card in enumerate(_cards(source)):
             ident = card.get("id")
-            if (isinstance(ident, str) and ident and all(text(card.get(f)) for f in PLAYBOOK_TEXT)
-                    and text(card.get("effort")).lower() not in too_heavy):
-                cards.append((day, source, position))
-    editions: dict[str, PlaybookEdition] = {}
-    out = []
-    for shown_on, index in schedule(tuple(day for day, _, _ in cards), cfg["days"], cfg["replay_days"]):
-        day, source, position = cards[index]
-        if day not in editions:
-            editions[day] = _playbook_edition(ctx, day, source, None)
-        original, shown = editions[day].cards[position]
-        out.append({
-            "id": original["id"], **_playbook_links(ctx, day), "day": shown_on, "title": shown["title"],
-            **{f: text(original.get(f)) for f in PLAYBOOK_TAGS},
-            "problem": shown["problem"], "apply": shown["apply"], "result": shown["result"], **editions[day].lang,
-        })
-    return out
+            if (not isinstance(ident, str) or not ident or not all(text(card.get(f)) for f in PLAYBOOK_TEXT)
+                    or text(card.get("effort")).lower() in too_heavy):
+                continue
+
+            def entry(day: str = day, source: dict = source, position: int = position) -> dict:
+                if day not in editions:
+                    editions[day] = _playbook_edition(ctx, day, source, None)
+                original, shown = editions[day].cards[position]
+                return {
+                    "id": original["id"], **_playbook_links(ctx, day), "title": shown["title"],
+                    **{f: text(original.get(f)) for f in PLAYBOOK_TAGS},
+                    "problem": shown["problem"], "apply": shown["apply"], "result": shown["result"], **editions[day].lang,
+                }
+
+            items.append(LessonItem(ident, day, entry))
+    return items
 
 
-def _lesson_concepts(ctx: Context, cfg: dict) -> list[dict]:
-    """The Foundations concept of each day. A concept is replayed for as long as it is published."""
-    concepts = _concepts(ctx)
-    out = []
-    for shown_on, index in schedule(tuple(source["updated"] for _, source in concepts), cfg["days"]):
-        slug, source = concepts[index]
-        concept, lang = _concept(ctx, slug, source)
-        out.append({**concept, "day": shown_on, **lang})
-    return out
+def _concept_items(ctx: Context) -> list[LessonItem]:
+    """Every published Foundations concept, most recently updated first."""
+    items = []
+    for slug, source in _concepts(ctx):
+
+        def entry(slug: str = slug, source: dict = source) -> dict:
+            concept, lang = _concept(ctx, slug, source)
+            return {**concept, **lang}
+
+        items.append(LessonItem(f"foundations:{slug}", source["updated"], entry))
+    return items
+
+
+def lesson_items(ctx: Context, cfg: dict) -> dict[str, list[LessonItem]]:
+    return {"techniques": _technique_items(ctx, cfg), "concepts": _concept_items(ctx)}
+
+
+def _pool(items: list[LessonItem], size: int) -> list[tuple[str, str]]:
+    """The newest ``size`` items: the ones an open day picks from."""
+    return [(item.ident, item.day) for item in items[:size]]
+
+
+def _ledger(ctx: Context) -> dict[str, dict[str, list[str]]]:
+    stored = ctx.read(LESSON_LEDGER)
+    stored = stored if isinstance(stored, dict) else {}
+    return {kind: stored[kind] if isinstance(stored.get(kind), dict) else {} for kind in LESSON_KINDS}
 
 
 def lesson(ctx: Context, cfg: dict) -> dict:
     """The technique and the concept of each day; a list with nothing in it is left out."""
-    lists = (("techniques", _techniques(ctx, cfg)), ("concepts", _lesson_concepts(ctx, cfg)))
-    return {name: items for name, items in lists if items}
+    ledger = _ledger(ctx)
+    out = {}
+    for kind, items in lesson_items(ctx, cfg).items():
+        by_ident = {item.ident: item for item in items}
+        days = lesson_days(ledger[kind], _pool(items, cfg[kind]), set(by_ident), cfg["days"])
+        if days:
+            out[kind] = [{**by_ident[ident].entry(), "day": day} for day, ident in days]
+    return out
+
+
+def record_lesson(data_dir: Path = DATA_DIR, today: date | None = None, lesson_config: dict | None = None) -> dict[str, dict[str, list[str]]]:
+    """Record today's and tomorrow's lesson in ``data/lesson/shown.json``; returns the ledger.
+
+    The hourly run is its only writer (skills/ai-feed-digest-local/scripts/run_full.sh).
+    """
+    cfg = load_lesson_config() if lesson_config is None else lesson_config
+    ctx = Context(locales.DEFAULT, Path(data_dir), render_home.WEB_DIR)
+    today = today or datetime.now(timezone.utc).date()
+    before = _ledger(ctx)
+    after = {kind: record(before[kind], _pool(items, cfg[kind]), today) for kind, items in lesson_items(ctx, cfg).items()}
+    path = Path(data_dir) / LESSON_LEDGER
+    body = json.dumps(after, ensure_ascii=False, indent=1) + "\n"
+    if not path.is_file() or path.read_text(encoding="utf-8") != body:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body, encoding="utf-8")
+    return after
 
 
 def _read_config(path: Path) -> dict:
@@ -652,11 +754,11 @@ def load_config(path: Path = CONFIG_PATH) -> list[dict]:
 
 
 def load_lesson_config(path: Path = CONFIG_PATH) -> dict:
-    """The lesson settings: the days the payload holds, the effort cap, and how long a technique is replayed."""
+    """The lesson settings: the days the payload holds, the effort cap, and how many of the newest items a day picks from."""
     cfg = _read_config(path).get("lesson") or {}
     if cfg.get("max_effort") not in EFFORTS:
         raise ValueError(f"config/home_sections.yaml: lesson.max_effort must be one of {EFFORTS}")
-    return {"days": int(cfg["days"]), "max_effort": cfg["max_effort"], "replay_days": int(cfg["replay_days"])}
+    return {"max_effort": cfg["max_effort"], **{key: int(cfg[key]) for key in ("days", *LESSON_KINDS)}}
 
 
 def build(
@@ -743,7 +845,7 @@ def _heading(tag: str, code: str, key: str, href: str) -> str:
 
 
 def _lesson_seed(lesson: dict, code: str) -> str:
-    """The newest technique and concept, whole, each under its lesson label."""
+    """Today's technique and concept, whole, each under its lesson label."""
     strings = locales.ui(code)
 
     def esc(value: str) -> str:
@@ -757,17 +859,18 @@ def _lesson_seed(lesson: dict, code: str) -> str:
             f'<h3><a href="{href}"{lang}>{esc(title)}</a></h3>{body(lang)}</section>\n'
         )
 
-    def newest(entries: list[dict]) -> dict:
-        return entries[min(LESSON_LEAD_DAYS, len(entries) - 1)]
+    def current(entries: list[dict]) -> dict:
+        # The record runs through tomorrow, so the day before the last one on it is today.
+        return entries[min(LESSON_DAYS_BACK - 1, len(entries) - 1)]
 
     out = ""
     if lesson.get("techniques"):
-        card = newest(lesson["techniques"])
+        card = current(lesson["techniques"])
         parts = [(strings[f"sections.{f}"], card[f]) for f in ("problem", "apply", "result")]
         out += block("technique", "lesson.try", card, card["title"],
                      lambda lang: "<dl>" + "".join(f"<dt>{esc(k)}</dt><dd{lang}>{esc(v)}</dd>" for k, v in parts) + "</dl>")
     if lesson.get("concepts"):
-        concept = newest(lesson["concepts"])
+        concept = current(lesson["concepts"])
         out += block("concept", "lesson.concept", concept, concept["question"], lambda lang: f"<p{lang}>{esc(concept['summary'])}</p>")
     return out
 
@@ -790,7 +893,14 @@ def seed_block(payload: dict, code: str) -> str:
     )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if args == ["record"]:
+        ledger = record_lesson()
+        today = datetime.now(timezone.utc).date().isoformat()
+        picks = " ".join(f"{kind}={(ledger[kind].get(today) or ['none'])[-1]}" for kind in LESSON_KINDS)
+        print(f"lesson_record day={today} {picks}")
+        return 0
     for code, payload in write().items():
         print(f"home_sections locale={code} sections={len(payload['sections'])}")
     return 0

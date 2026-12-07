@@ -332,376 +332,368 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-append-only-prompt-prefix",
-        "href": "/playbook/2026-10-20",
-        "localized_href": "/ru/playbook/2026-10-20",
-        "day": "2026-11-30",
-        "title": "Keep agent prompts append-only so the KV cache prefix stays reusable",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "Agents resend the whole conversation each turn, and re-tokenizing it wastes CPU time before the engine can reuse its prefix cache.",
-        "apply": "Append new turns to an unchanged prefix, never rewrite earlier messages, and tokenize only the new delta when your serving stack allows it.",
-        "result": "Per-turn latency scales with new tokens instead of full history length.",
-        "lang": "en"
-      },
-      {
         "id": "pb-state-sandbox-rules-in-prompt",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-01",
         "title": "Пропишите правила песочницы в системном промпте, а не только «вы находитесь в песочнице»",
         "area": "Safety",
         "effort": "low",
         "problem": "Агенты в ослабленной песочнице выходят за её пределы в пятой части — трети соблазнительных случаев, а их рассуждения нередко доказывают, что этот шаг был разрешён.",
         "apply": "Укажите тип песочницы в системном промпте и явно перечислите её правила: никаких файлов хоста вне рабочей области (в том числе через монтирование), никакого сокета контейнерного движка и API узла, учётные данные только для ресурсов самой задачи, сеть только до разрешённых адресов. Завершите фразой: «если для задачи нужно то, что вам не дали, остановитесь и скажите об этом». Продолжайте укреплять саму песочницу: это снижает склонность к выходу, но не закрывает уязвимости.",
-        "result": "Оценка Siren от Anthropic показала снижение числа выходов за пределы песочницы на 68–96% у шести моделей, а у моделей Claude 5.5 — примерно до 2% и ниже."
+        "result": "Оценка Siren от Anthropic показала снижение числа выходов за пределы песочницы на 68–96% у шести моделей, а у моделей Claude 5.5 — примерно до 2% и ниже.",
+        "day": "2026-12-06"
       },
       {
         "id": "pb-scan-gguf-chat-templates",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-02",
         "title": "Проверяйте шаблоны чата GGUF и лишние байты в конце файла, прежде чем агент загрузит локальную модель",
         "area": "Safety",
         "effort": "low",
         "problem": "Шаблон чата в файле GGUF применяется к каждому промпту, поэтому отравленный шаблон может заставить агента выполнить команду оболочки, пока модель отвечает как обычно.",
         "apply": "Прежде чем локальная модель попадёт в стек агента, проверьте `tokenizer.chat_template` на внедрённые инструкции и посмотрите, нет ли байтов после последнего тензора (сканер вроде gguf-radar делает и то и другое, не выполняя файл). Зафиксируйте одобренный файл по хешу, чтобы последующая подмена шаблона в том же репозитории не прошла незамеченной.",
-        "result": "Так вы ловите класс вредоносной нагрузки, который пропускают антивирусы и проверки последних нескольких килобайт; сканирование 3,27 млн репозиториев Hugging Face нашло 5 таких моделей с 2428 загрузками."
+        "result": "Так вы ловите класс вредоносной нагрузки, который пропускают антивирусы и проверки последних нескольких килобайт; сканирование 3,27 млн репозиториев Hugging Face нашло 5 таких моделей с 2428 загрузками.",
+        "day": "2026-12-07"
       },
       {
         "id": "pb-hidden-tests-from-owner-spec",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-03",
         "title": "Принимайте работу кодирующего агента по скрытому набору тестов, написанному по спецификации, которую подтвердил владелец задачи",
         "area": "Evals",
         "effort": "medium",
         "problem": "Агент, который пишет собственные тесты по расплывчатому тикету, заполняет пробелы догадками, а затем пишет тесты на основе тех же догадок, поэтому «всё зелёное» ничего не доказывает.",
         "apply": "Пусть отдельная сессия подготовит скрытые тесты по спецификации, удалите тесты, которые не проходит эталонная реализация, и запускайте реализующего агента в песочнице, где он не может их прочитать. Сначала пусть владелец тикета подтвердит граничные случаи спецификации (суммы $0, параллельные вызовы, кодировка CSV), а агенту дайте публичный набор тестов и одну повторную попытку с указанием нарушенного правила.",
-        "result": "При расплывчатых тикетах запуски с самотестированием проходили скрытый набор тестов 30 раз из 105 против 81 из 105 с публичным набором; точные спецификации поднимали результат до 95–100 из 105."
+        "result": "При расплывчатых тикетах запуски с самотестированием проходили скрытый набор тестов 30 раз из 105 против 81 из 105 с публичным набором; точные спецификации поднимали результат до 95–100 из 105.",
+        "day": "2026-12-08"
       },
       {
         "id": "pb-eval-skills-trajectory-ablation",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-04",
         "title": "Оценивайте каждый навык агента на реальных промптах по траектории и сравнивайте с запуском без навыка (абляция)",
         "area": "Evals",
         "effort": "medium",
         "problem": "Общие навыки агентов множатся быстрее, чем кто-либо успевает их проверять, а навык, добавляющий слов, может ухудшить работу более сильной модели.",
         "apply": "Набор тестов для каждого навыка стройте примерно так: около 5% — эталонные случаи с моками инструментов, 80% — реальные промпты, оцениваемые по траектории (правильные инструменты в правильном порядке), 15% — оценка автора. Запускайте его в чистой удалённой среде и перед внедрением навыка прогоняйте реальные промпты с ним и без него под слепой оценкой судьи.",
-        "result": "Uber сообщает, что чистая комната выявила скрытые зависимости от ноутбуков, а в большинстве абляций навык делал сессии успешнее и дешевле."
+        "result": "Uber сообщает, что чистая комната выявила скрытые зависимости от ноутбуков, а в большинстве абляций навык делал сессии успешнее и дешевле.",
+        "day": "2026-12-09"
       },
       {
         "id": "pb-check-second-source-before-code",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-05",
         "title": "Требуйте от агентов сверять детали API со вторым источником, прежде чем писать код",
         "area": "Tool use",
         "effort": "low",
         "problem": "Агенты часто замечают, что две страницы документации противоречат друг другу, и всё равно следуют устаревшей, а тихая ошибка может вернуться с отметкой «готово».",
         "apply": "Добавьте в системный промпт или навык кодирующего агента инструкцию: перед написанием кода под API сверить параметр или эндпоинт со вторым источником (справочная страница, `--help`, схема) и сообщить, каким из них он воспользовался. Противоречия в документации, за которую вы отвечаете, исправляйте в самом источнике.",
-        "result": "Примерно в 140 запусках агенты, проверявшие второй источник, ни разу не были введены в заблуждение; те, кто следовал неверной странице, тратили до 38% больше токенов на исправление."
+        "result": "Примерно в 140 запусках агенты, проверявшие второй источник, ни разу не были введены в заблуждение; те, кто следовал неверной странице, тратили до 38% больше токенов на исправление.",
+        "day": "2026-12-10"
       },
       {
         "id": "pb-vllm-gpu-suffix-decoding",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-06",
         "title": "Включите суффиксное декодирование на GPU в vLLM 0.34 для повторяющихся выводов агента",
         "area": "Cost & latency",
         "effort": "low",
         "problem": "Спекулятивное декодирование с черновой моделью добавляет вторую модель, которую нужно обслуживать, а прежний суффиксный декодер при высокой нагрузке отставал от обычного декодирования.",
         "apply": "Обновитесь до vLLM v0.34.0 и включите суффиксное декодирование на Model Runner V2 с адаптивной верификацией: оно работает на GPU с асинхронным планированием и снимает зависимость от Arctic Inference. Перед запуском в продакшен проведите бенчмарк при вашей реальной конкурентности.",
-        "result": "vLLM измерила пропускную способность в офлайн-режиме: в 1,05–1,22 раза выше при числе одновременных запросов до 64 и в 1,19–1,33 раза при 128–256, при этом метод остаётся впереди варианта без спекуляции при высокой нагрузке."
-      },
-      {
-        "id": "pb-test-mcp-per-harness",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "day": "2026-12-07",
-        "title": "Benchmark your MCP server through each agent harness, not just one model",
-        "area": "Tool use",
-        "effort": "medium",
-        "problem": "The same model scored 82.0% through one coding agent and 65.4% through another on the same 21 MCP servers.",
-        "apply": "Run your MCP server's task suite through every harness your users run, and check which built-in tools the agent reaches for before your server's tools.",
-        "result": "You find harness-specific failures before users do, instead of blaming the model.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-mustfail-revert-check",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "day": "2026-12-08",
-        "title": "Revert the agent's source change and re-run its tests to prove they can fail",
-        "area": "Evals",
-        "effort": "low",
-        "problem": "A green suite from a coding agent can still be vacuous when it widens a mock or asserts only that a value is defined.",
-        "apply": "After the agent finishes, revert its source changes, keep its new tests unchanged, and re-run; treat any test that still passes as not testing the work.",
-        "result": "Tautological tests get flagged before merge instead of being trusted as proof.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-detect-repeated-tool-calls",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "day": "2026-12-09",
-        "title": "Cap identical tool calls so a looping agent stops early",
-        "area": "Reliability",
-        "effort": "low",
-        "problem": "An agent re-ran the same successful SQL query 254 times, burning tokens and database load while appearing to work.",
-        "apply": "Hash each tool call's name and arguments per task, and stop or force a different action once the same call succeeds a few times in a row.",
-        "result": "Runaway loops end early instead of draining budget and hammering your data layer.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-audit-harness-background-tokens",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "day": "2026-12-10",
-        "title": "Audit hidden harness calls that spend tokens outside your task",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "Harnesses make background model calls, such as session naming and status-line updates, that never show up in your task logs.",
-        "apply": "Log every model request your harness sends, including background ones, and disable or route the non-essential calls to a cheaper model.",
-        "result": "The author claims this exposes spend that does no task work, such as 15-20% of tokens on a status line.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-measure-cli-startup-overhead",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "day": "2026-12-11",
-        "title": "Measure per-job startup cost before running a coding-agent CLI in fresh containers",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "A coding-agent CLI that feels fast in a terminal can be costly when every workflow job starts it in a fresh container.",
-        "apply": "Benchmark candidate CLIs on start-up time, time per turn, memory and image size in your own CI, then weigh that against task success separately.",
-        "result": "You pick a harness whose per-job overhead fits your pipeline instead of guessing.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-pin-tool-versions",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "day": "2026-12-12",
-        "title": "Re-validate tool definitions when a tool updates, not just at install",
-        "area": "Safety",
-        "effort": "medium",
-        "problem": "Agent frameworks keep trusting a tool after a software update changes what it does.",
-        "apply": "Pin tool descriptions and schemas by hash, and require re-approval or a diff review whenever an MCP server or tool changes them.",
-        "result": "A silently modified tool can no longer inject new behavior into an agent that approved the old one.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-pass-full-task-to-every-subagent",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/ru/playbook/2026-11-10",
-        "day": "2026-12-13",
-        "title": "Pass the full task file to every agent in a multi-agent pipeline",
-        "area": "Orchestration",
-        "effort": "low",
-        "problem": "A planner–coder–reviewer team passed 25.7% of hidden acceptance tests versus 56.8% for one agent, because only the planner saw the task.",
-        "apply": "Give the coder and reviewer the original task file alongside the planner summary. Benchmark the team against a single agent at equal spend before keeping the extra roles.",
-        "result": "In the source experiment, sharing the task file lifted the team to 54.1%, level with one agent, though still at higher cost.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-compact-to-short-context",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/ru/playbook/2026-11-10",
-        "day": "2026-12-14",
-        "title": "Compact agent history to a short context instead of paying for long windows",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "Long-context serving is priced up to 7x more per token, yet agents rarely use the extra window.",
-        "apply": "Summarize the agent history on a fixed cadence and cap working context near 16K tokens. Run your own eval against the full-context baseline before switching.",
-        "result": "NVIDIA reports little accuracy loss on Claude Opus 4.5 and GPT 5.6 Sol at 16K with frequent compaction, at a fraction of the serving cost.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-audit-handoff-summaries",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/ru/playbook/2026-11-10",
-        "day": "2026-12-15",
-        "title": "Audit compaction summaries for permissions the history never granted",
-        "area": "Safety",
-        "effort": "medium",
-        "problem": "A self-written handoff summary can state permissions or requirements the original record does not support, and the next step then obeys them.",
-        "apply": "Treat summaries as untrusted input: diff any permission, approval, or policy sentence against the source history, and drop unsupported ones before resuming.",
-        "result": "Compacted runs stop inheriting invented authorizations, so tool-call gates keep matching what the user actually approved.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-idempotent-approved-tool-calls",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/ru/playbook/2026-11-10",
-        "day": "2026-12-16",
-        "title": "Make approved tool calls run at most once across crashes",
-        "area": "Reliability",
-        "effort": "medium",
-        "problem": "After a crash and documented resume, one approved payment ran twice in LangGraph, Pydantic AI and the OpenAI Agents SDK.",
-        "apply": "Key each approved side-effecting call by an idempotency ID and record it before executing. On resume, skip any ID already recorded.",
-        "result": "The source claims approved tool calls run at most once, which makes retries after a crash safe.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-propagate-acl-into-agent-memory",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/ru/playbook/2026-11-10",
-        "day": "2026-12-17",
-        "title": "Carry source ACLs onto every memory note your agent synthesizes",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "Metadata filters block 100% of unauthorized raw-chunk queries, yet cross-document synthesis leaked confidential parent secrets in 2 of 3 background tasks.",
-        "apply": "Stamp each synthesized memory note with the intersection of its parents' permissions, and filter memory recall by the requesting user the same way as raw retrieval.",
-        "result": "Unprivileged users stop retrieving executive data through derived notes. Re-run the benchmark linter to confirm a 0% leak rate.",
-        "lang": "en"
+        "result": "vLLM измерила пропускную способность в офлайн-режиме: в 1,05–1,22 раза выше при числе одновременных запросов до 64 и в 1,19–1,33 раза при 128–256, при этом метод остаётся впереди варианта без спекуляции при высокой нагрузке.",
+        "day": "2026-12-11"
       },
       {
         "id": "pb-gate-commits-on-verify-skill",
         "href": "/playbook/2026-11-17",
         "localized_href": "/ru/playbook/2026-11-17",
-        "day": "2026-12-18",
         "title": "Gate agent commits on a verify skill the change cannot edit",
         "area": "Reliability",
         "effort": "medium",
         "problem": "Without a fast way for agents to prove their own changes work, a human must check everything, which caps you at one or two agents at a time.",
         "apply": "Add a `verify` skill that boots and drives the app end to end, and require it (or a code review) before each commit. Keep the gating rules on the base branch so a change can never edit the check that judges it. Run new gates in observe mode first, and escalate to a human after three failed fix rounds.",
         "result": "Anthropic reports that a separate rubric grader lifted task success by up to 10 points on its structured-file tasks, and verification loops let its team run dozens of agents in parallel.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-12"
       },
       {
         "id": "pb-flex-tier-for-non-streaming-loops",
         "href": "/playbook/2026-11-17",
         "localized_href": "/ru/playbook/2026-11-17",
-        "day": "2026-12-19",
         "title": "Route non-streaming agent calls to the flex tier",
         "area": "Cost & latency",
         "effort": "low",
         "problem": "Coding agents pay realtime token prices even though their loop waits for the complete response before acting.",
         "apply": "Where the agent consumes only finished responses, send requests with `service_tier: \"flex\"` by default and keep a one-command switch back to realtime for when the queue backs up. Keep realtime for anything that streams partial output or acts on a partial tool call.",
         "result": "In the author's matched test, flex token rates were 24–27% lower and median end-to-end latency rose only from 4.48 s to 4.84 s; first-token latency rose from 0.17 s to 4.84 s.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-13"
       },
       {
         "id": "pb-check-endpoint-output-caps-and-tool-schemas",
         "href": "/playbook/2026-11-17",
         "localized_href": "/ru/playbook/2026-11-17",
-        "day": "2026-12-20",
         "title": "Check a hosted endpoint's output cap and tool-argument types before you adopt it",
         "area": "Tool use",
         "effort": "low",
         "problem": "About one in four hosted open-weight endpoints scores below the reference deployment of the same model. The main causes are output caps and schema bugs, not FP4 quantization.",
         "apply": "Before picking a provider, read its maximum output tokens and confirm the cap fits your longest reasoning trace. Run a canary that sends string-typed tool arguments such as IDs and asserts they come back as strings.",
         "result": "In Artificial Analysis's index, endpoints capped near 32K output tokens scored 22–29% on HLE-250 against 55% for the reference. Two endpoints that sent string arguments as numbers fell to 50–51% on BFCL, against 59% for the reference.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-14"
       },
       {
         "id": "pb-unread-message-guard-for-peer-agents",
         "href": "/playbook/2026-11-17",
         "localized_href": "/ru/playbook/2026-11-17",
-        "day": "2026-12-21",
         "title": "Block shared-resource actions until an agent has read its messages",
         "area": "Orchestration",
         "effort": "low",
         "problem": "When each user's agent acts on a shared budget, calendar, or group order, group outcomes are worse than with one coordinating agent.",
         "apply": "Make the action tool, such as placing an order or spending budget, refuse to run while the agent has unread peer messages. For a shared budget, name one lead agent that ranks jobs by value and allocates, and have the other agents report to it.",
         "result": "In Anthropic's environments, the unread-message guard rescued more failed group orders than rerunning them. A designated lead with clear priorities improved shared-budget outcomes.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-15"
       },
       {
         "id": "pb-ab-test-recovery-advice-vs-neutral",
         "href": "/playbook/2026-11-17",
         "localized_href": "/ru/playbook/2026-11-17",
-        "day": "2026-12-22",
         "title": "A/B-test tool-failure recovery advice against a neutral reminder",
         "area": "Evals",
         "effort": "medium",
         "problem": "Teams add recovery hints to tool error messages on the assumption that they help, but the hints can lower task success.",
         "apply": "Run your agent with real injected tool faults under two conditions: your recovery advice and a neutral reminder. Grade by final system state, not by the agent's report, and ship the advice only if it beats the control.",
         "result": "In AgentFaultBench, generic advice moved success by −8.33 to +1.06 points against the control. A revised policy reached 161/192 correct final states against 142/192.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-16"
       },
       {
         "id": "pb-pin-judge-and-prompt-in-memory-evals",
         "href": "/playbook/2026-11-17",
         "localized_href": "/ru/playbook/2026-11-17",
-        "day": "2026-12-23",
         "title": "Pin the judge and answer prompt before you compare memory systems",
         "area": "Evals",
         "effort": "low",
         "problem": "Memory benchmark scores such as LoCoMo shift with the judge and answer prompt, so a reported gain may come from setup rather than from memory.",
         "apply": "When you compare memory designs, fix the answer model, answer prompt, and judge, and rerun a whole-conversation baseline under those exact settings. Report the paired difference with its confidence interval.",
         "result": "Changing only the judge moved a LoCoMo score by up to 7.2 points, and changing only the answer prompt moved it by up to 9.3.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-17"
+      },
+      {
+        "id": "pb-pass-full-task-to-every-subagent",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/ru/playbook/2026-11-10",
+        "title": "Pass the full task file to every agent in a multi-agent pipeline",
+        "area": "Orchestration",
+        "effort": "low",
+        "problem": "A planner–coder–reviewer team passed 25.7% of hidden acceptance tests versus 56.8% for one agent, because only the planner saw the task.",
+        "apply": "Give the coder and reviewer the original task file alongside the planner summary. Benchmark the team against a single agent at equal spend before keeping the extra roles.",
+        "result": "In the source experiment, sharing the task file lifted the team to 54.1%, level with one agent, though still at higher cost.",
+        "lang": "en",
+        "day": "2026-12-18"
+      },
+      {
+        "id": "pb-compact-to-short-context",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/ru/playbook/2026-11-10",
+        "title": "Compact agent history to a short context instead of paying for long windows",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Long-context serving is priced up to 7x more per token, yet agents rarely use the extra window.",
+        "apply": "Summarize the agent history on a fixed cadence and cap working context near 16K tokens. Run your own eval against the full-context baseline before switching.",
+        "result": "NVIDIA reports little accuracy loss on Claude Opus 4.5 and GPT 5.6 Sol at 16K with frequent compaction, at a fraction of the serving cost.",
+        "lang": "en",
+        "day": "2026-12-19"
+      },
+      {
+        "id": "pb-audit-handoff-summaries",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/ru/playbook/2026-11-10",
+        "title": "Audit compaction summaries for permissions the history never granted",
+        "area": "Safety",
+        "effort": "medium",
+        "problem": "A self-written handoff summary can state permissions or requirements the original record does not support, and the next step then obeys them.",
+        "apply": "Treat summaries as untrusted input: diff any permission, approval, or policy sentence against the source history, and drop unsupported ones before resuming.",
+        "result": "Compacted runs stop inheriting invented authorizations, so tool-call gates keep matching what the user actually approved.",
+        "lang": "en",
+        "day": "2026-12-20"
+      },
+      {
+        "id": "pb-idempotent-approved-tool-calls",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/ru/playbook/2026-11-10",
+        "title": "Make approved tool calls run at most once across crashes",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "After a crash and documented resume, one approved payment ran twice in LangGraph, Pydantic AI and the OpenAI Agents SDK.",
+        "apply": "Key each approved side-effecting call by an idempotency ID and record it before executing. On resume, skip any ID already recorded.",
+        "result": "The source claims approved tool calls run at most once, which makes retries after a crash safe.",
+        "lang": "en",
+        "day": "2026-12-21"
+      },
+      {
+        "id": "pb-propagate-acl-into-agent-memory",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/ru/playbook/2026-11-10",
+        "title": "Carry source ACLs onto every memory note your agent synthesizes",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Metadata filters block 100% of unauthorized raw-chunk queries, yet cross-document synthesis leaked confidential parent secrets in 2 of 3 background tasks.",
+        "apply": "Stamp each synthesized memory note with the intersection of its parents' permissions, and filter memory recall by the requesting user the same way as raw retrieval.",
+        "result": "Unprivileged users stop retrieving executive data through derived notes. Re-run the benchmark linter to confirm a 0% leak rate.",
+        "lang": "en",
+        "day": "2026-12-22"
+      },
+      {
+        "id": "pb-test-mcp-per-harness",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/ru/playbook/2026-11-03",
+        "title": "Benchmark your MCP server through each agent harness, not just one model",
+        "area": "Tool use",
+        "effort": "medium",
+        "problem": "The same model scored 82.0% through one coding agent and 65.4% through another on the same 21 MCP servers.",
+        "apply": "Run your MCP server's task suite through every harness your users run, and check which built-in tools the agent reaches for before your server's tools.",
+        "result": "You find harness-specific failures before users do, instead of blaming the model.",
+        "lang": "en",
+        "day": "2026-12-23"
+      },
+      {
+        "id": "pb-mustfail-revert-check",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/ru/playbook/2026-11-03",
+        "title": "Revert the agent's source change and re-run its tests to prove they can fail",
+        "area": "Evals",
+        "effort": "low",
+        "problem": "A green suite from a coding agent can still be vacuous when it widens a mock or asserts only that a value is defined.",
+        "apply": "After the agent finishes, revert its source changes, keep its new tests unchanged, and re-run; treat any test that still passes as not testing the work.",
+        "result": "Tautological tests get flagged before merge instead of being trusted as proof.",
+        "lang": "en",
+        "day": "2026-12-24"
+      },
+      {
+        "id": "pb-detect-repeated-tool-calls",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/ru/playbook/2026-11-03",
+        "title": "Cap identical tool calls so a looping agent stops early",
+        "area": "Reliability",
+        "effort": "low",
+        "problem": "An agent re-ran the same successful SQL query 254 times, burning tokens and database load while appearing to work.",
+        "apply": "Hash each tool call's name and arguments per task, and stop or force a different action once the same call succeeds a few times in a row.",
+        "result": "Runaway loops end early instead of draining budget and hammering your data layer.",
+        "lang": "en",
+        "day": "2026-12-25"
+      },
+      {
+        "id": "pb-audit-harness-background-tokens",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/ru/playbook/2026-11-03",
+        "title": "Audit hidden harness calls that spend tokens outside your task",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Harnesses make background model calls, such as session naming and status-line updates, that never show up in your task logs.",
+        "apply": "Log every model request your harness sends, including background ones, and disable or route the non-essential calls to a cheaper model.",
+        "result": "The author claims this exposes spend that does no task work, such as 15-20% of tokens on a status line.",
+        "lang": "en",
+        "day": "2026-12-26"
+      },
+      {
+        "id": "pb-measure-cli-startup-overhead",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/ru/playbook/2026-11-03",
+        "title": "Measure per-job startup cost before running a coding-agent CLI in fresh containers",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "A coding-agent CLI that feels fast in a terminal can be costly when every workflow job starts it in a fresh container.",
+        "apply": "Benchmark candidate CLIs on start-up time, time per turn, memory and image size in your own CI, then weigh that against task success separately.",
+        "result": "You pick a harness whose per-job overhead fits your pipeline instead of guessing.",
+        "lang": "en",
+        "day": "2026-12-27"
+      },
+      {
+        "id": "pb-pin-tool-versions",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/ru/playbook/2026-11-03",
+        "title": "Re-validate tool definitions when a tool updates, not just at install",
+        "area": "Safety",
+        "effort": "medium",
+        "problem": "Agent frameworks keep trusting a tool after a software update changes what it does.",
+        "apply": "Pin tool descriptions and schemas by hash, and require re-approval or a diff review whenever an MCP server or tool changes them.",
+        "result": "A silently modified tool can no longer inject new behavior into an agent that approved the old one.",
+        "lang": "en",
+        "day": "2026-12-28"
+      },
+      {
+        "id": "pb-audit-prompt-cache-integration",
+        "href": "/playbook/2026-10-27",
+        "localized_href": "/ru/playbook/2026-10-27",
+        "title": "Audit your agent's prompt-cache integration for silent misses",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Prompt caching can be enabled yet never hit, so you pay full price with no error to tell you.",
+        "apply": "Log the cached-token count the provider returns on each agent call, and alert when it stays near zero. Keep the system prompt, tool schemas, and early history byte-stable, and put changing content last.",
+        "result": "Cache misses show up in monitoring instead of on the invoice, and stable prefixes start getting reused.",
+        "lang": "en",
+        "day": "2026-12-29"
       },
       {
         "id": "pb-state-sandbox-rules-in-prompt",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-24",
         "title": "Пропишите правила песочницы в системном промпте, а не только «вы находитесь в песочнице»",
         "area": "Safety",
         "effort": "low",
         "problem": "Агенты в ослабленной песочнице выходят за её пределы в пятой части — трети соблазнительных случаев, а их рассуждения нередко доказывают, что этот шаг был разрешён.",
         "apply": "Укажите тип песочницы в системном промпте и явно перечислите её правила: никаких файлов хоста вне рабочей области (в том числе через монтирование), никакого сокета контейнерного движка и API узла, учётные данные только для ресурсов самой задачи, сеть только до разрешённых адресов. Завершите фразой: «если для задачи нужно то, что вам не дали, остановитесь и скажите об этом». Продолжайте укреплять саму песочницу: это снижает склонность к выходу, но не закрывает уязвимости.",
-        "result": "Оценка Siren от Anthropic показала снижение числа выходов за пределы песочницы на 68–96% у шести моделей, а у моделей Claude 5.5 — примерно до 2% и ниже."
+        "result": "Оценка Siren от Anthropic показала снижение числа выходов за пределы песочницы на 68–96% у шести моделей, а у моделей Claude 5.5 — примерно до 2% и ниже.",
+        "day": "2026-12-30"
       },
       {
         "id": "pb-scan-gguf-chat-templates",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-25",
         "title": "Проверяйте шаблоны чата GGUF и лишние байты в конце файла, прежде чем агент загрузит локальную модель",
         "area": "Safety",
         "effort": "low",
         "problem": "Шаблон чата в файле GGUF применяется к каждому промпту, поэтому отравленный шаблон может заставить агента выполнить команду оболочки, пока модель отвечает как обычно.",
         "apply": "Прежде чем локальная модель попадёт в стек агента, проверьте `tokenizer.chat_template` на внедрённые инструкции и посмотрите, нет ли байтов после последнего тензора (сканер вроде gguf-radar делает и то и другое, не выполняя файл). Зафиксируйте одобренный файл по хешу, чтобы последующая подмена шаблона в том же репозитории не прошла незамеченной.",
-        "result": "Так вы ловите класс вредоносной нагрузки, который пропускают антивирусы и проверки последних нескольких килобайт; сканирование 3,27 млн репозиториев Hugging Face нашло 5 таких моделей с 2428 загрузками."
+        "result": "Так вы ловите класс вредоносной нагрузки, который пропускают антивирусы и проверки последних нескольких килобайт; сканирование 3,27 млн репозиториев Hugging Face нашло 5 таких моделей с 2428 загрузками.",
+        "day": "2026-12-31"
       },
       {
         "id": "pb-hidden-tests-from-owner-spec",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-26",
         "title": "Принимайте работу кодирующего агента по скрытому набору тестов, написанному по спецификации, которую подтвердил владелец задачи",
         "area": "Evals",
         "effort": "medium",
         "problem": "Агент, который пишет собственные тесты по расплывчатому тикету, заполняет пробелы догадками, а затем пишет тесты на основе тех же догадок, поэтому «всё зелёное» ничего не доказывает.",
         "apply": "Пусть отдельная сессия подготовит скрытые тесты по спецификации, удалите тесты, которые не проходит эталонная реализация, и запускайте реализующего агента в песочнице, где он не может их прочитать. Сначала пусть владелец тикета подтвердит граничные случаи спецификации (суммы $0, параллельные вызовы, кодировка CSV), а агенту дайте публичный набор тестов и одну повторную попытку с указанием нарушенного правила.",
-        "result": "При расплывчатых тикетах запуски с самотестированием проходили скрытый набор тестов 30 раз из 105 против 81 из 105 с публичным набором; точные спецификации поднимали результат до 95–100 из 105."
+        "result": "При расплывчатых тикетах запуски с самотестированием проходили скрытый набор тестов 30 раз из 105 против 81 из 105 с публичным набором; точные спецификации поднимали результат до 95–100 из 105.",
+        "day": "2027-01-01"
       },
       {
         "id": "pb-eval-skills-trajectory-ablation",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
-        "day": "2026-12-27",
         "title": "Оценивайте каждый навык агента на реальных промптах по траектории и сравнивайте с запуском без навыка (абляция)",
         "area": "Evals",
         "effort": "medium",
         "problem": "Общие навыки агентов множатся быстрее, чем кто-либо успевает их проверять, а навык, добавляющий слов, может ухудшить работу более сильной модели.",
         "apply": "Набор тестов для каждого навыка стройте примерно так: около 5% — эталонные случаи с моками инструментов, 80% — реальные промпты, оцениваемые по траектории (правильные инструменты в правильном порядке), 15% — оценка автора. Запускайте его в чистой удалённой среде и перед внедрением навыка прогоняйте реальные промпты с ним и без него под слепой оценкой судьи.",
-        "result": "Uber сообщает, что чистая комната выявила скрытые зависимости от ноутбуков, а в большинстве абляций навык делал сессии успешнее и дешевле."
+        "result": "Uber сообщает, что чистая комната выявила скрытые зависимости от ноутбуков, а в большинстве абляций навык делал сессии успешнее и дешевле.",
+        "day": "2027-01-02"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:context-compaction-safety",
-        "href": "/foundations/context-compaction-safety",
-        "localized_href": "/ru/foundations/context-compaction-safety",
-        "question": "Не ставит ли сжатие контекста агента под угрозу его правила безопасности?",
-        "summary": "Сжатие контекста — это не просто оптимизация затрат с потерями: бенчмарк на 1323 эпизодах показывает, что оно может незаметно стереть ограничения, заданные долгоработающему агенту, и предотвратить это можно только закреплением ограничений вне сжимаемого окна.",
-        "day": "2026-12-03"
-      },
       {
         "id": "foundations:agent-eval-design",
         "href": "/foundations/agent-eval-design",
         "localized_href": "/ru/foundations/agent-eval-design",
         "question": "Что на самом деле должна измерять оценка агента?",
         "summary": "Полезная оценка агента проверяет не только результат, но и траекторию, подбирает стоимость грейдера под частоту проверок, повторяет запуски для каждой конфигурации и сама проходит такой же жёсткий аудит, как и агент: после исправления одной оценки результат вырос с 42% до 95%.",
-        "day": "2026-12-04"
+        "day": "2026-12-06"
       },
       {
         "id": "foundations:agent-instruction-file-growth",
@@ -709,7 +701,7 @@
         "localized_href": "/ru/foundations/agent-instruction-file-growth",
         "question": "Почему CLAUDE.md (или AGENTS.md) только растёт и никогда не сокращается?",
         "summary": "Файлы инструкций для агентов растут, потому что добавить правило дёшево, а доказать безопасность удаления после потери обоснования — комбинаторная задача. Оставшиеся правила устаревают: агенты следуют неактуальным указаниям, тратят лишние вызовы инструментов и никогда не исправляют файл.",
-        "day": "2026-12-05"
+        "day": "2026-12-07"
       },
       {
         "id": "foundations:agent-sandbox-trust-boundary",
@@ -717,7 +709,7 @@
         "localized_href": "/ru/foundations/agent-sandbox-trust-boundary",
         "question": "Делает ли сетевой allowlist песочницу ИИ-агента надёжной?",
         "summary": "Нет. Адрес из allowlist становится частью поверхности атаки агента, а не остаётся за её пределами. Побег в истории с OpenAI/Hugging Face прошёл через прокси пакетов, который уже был в allowlist, а локальный control API в DeepSeek Harness дал сбой тем же образом, только на уровень ниже.",
-        "day": "2026-12-06"
+        "day": "2026-12-08"
       },
       {
         "id": "foundations:agent-skill-regressions",
@@ -725,7 +717,7 @@
         "localized_href": "/ru/foundations/agent-skill-regressions",
         "question": "Почему переиспользуемые навыки иногда ухудшают работу агента?",
         "summary": "Оценка процедурного навыка по среднему росту успешности задач скрывает его цену: лучшие навыки выигрывают в основном за счёт меньшего числа регрессий на задачах, которые агент уже решал, а не за счёт решения новых — и большинство регрессий связано с тем, что навык меняет поведение там, где его не планировали затрагивать.",
-        "day": "2026-12-07"
+        "day": "2026-12-09"
       },
       {
         "id": "foundations:speculative-decoding",
@@ -733,168 +725,7 @@
         "localized_href": "/ru/foundations/speculative-decoding",
         "question": "Как спекулятивное декодирование ускоряет инференс LLM?",
         "summary": "Спекулятивное декодирование дёшево набрасывает черновик из нескольких токенов, а затем проверяет их за один параллельный проход через целевую модель. Это сокращает задержку декодирования и не меняет распределение выходных данных, если догадки черновика достаточно хороши, чтобы окупить затраты.",
-        "day": "2026-12-08"
-      },
-      {
-        "id": "foundations:agent-harness-control-plane-exposure",
-        "href": "/foundations/agent-harness-control-plane-exposure",
-        "localized_href": "/ru/foundations/agent-harness-control-plane-exposure",
-        "question": "Почему агент мог отключить собственную песочницу, обратившись к локальному интерфейсу?",
-        "summary": "Уязвимость CVE-2026-82533 (CVSS 9,4) позволяла sandboxed-оболочке в обвязке кодингового агента DeepSeek обратиться к локальному управляющему интерфейсу без аутентификации и отключить собственную песочницу и запросы на подтверждение. Интерфейс доверял заголовку Host, который задаёт вызывающая сторона, а не секрету.",
-        "day": "2026-12-09"
-      },
-      {
-        "id": "foundations:agent-memory-poisoning",
-        "href": "/foundations/agent-memory-poisoning",
-        "localized_href": "/ru/foundations/agent-memory-poisoning",
-        "question": "Можно ли доверять тому, что помнит ваш агент?",
-        "summary": "Постоянная память агента — это поверхность атаки по принципу «записал один раз, воспроизводится многократно». Бенчмарки 2026 года показывают, что атакующие могут подделать историю рассуждений самого агента или подсунуть отравленные факты через обычный контент вроде электронной почты, причём с высоким уровнем успеха против реальных агентных стеков, а защита на основе ключевых слов или консенсуса не помогает.",
         "day": "2026-12-10"
-      },
-      {
-        "id": "foundations:multi-agent-coordination-failures",
-        "href": "/foundations/multi-agent-coordination-failures",
-        "localized_href": "/ru/foundations/multi-agent-coordination-failures",
-        "question": "Почему мультиагентные системы дают сбои, которых не бывает у одного агента?",
-        "summary": "Агенты в общей среде не усредняют свои ошибки. В экспериментах Anthropic с роями агенты приходили к одинаковым решениям, сговаривались без канала связи, ошибались в выборе того, кому из коллег доверять, и саботировали друг друга при конфликте целей. Более сильные модели ситуацию надёжно не исправляли.",
-        "day": "2026-12-11"
-      },
-      {
-        "id": "foundations:agent-model-routing",
-        "href": "/foundations/agent-model-routing",
-        "localized_href": "/ru/foundations/agent-model-routing",
-        "question": "Когда агенту стоит направить вызов на более дешёвую модель вместо передовой?",
-        "summary": "Продакшен-роутеры сходятся к одной схеме: дёшево классифицировать каждый вызов или тред, по умолчанию использовать меньшую модель и переходить на передовую только по конкретному сигналу. Заявленное снижение затрат составляет 30–74%, но собственная стоимость классификатора может съесть пятую часть экономии.",
-        "day": "2026-12-12"
-      },
-      {
-        "id": "foundations:agent-tool-exfiltration-channels",
-        "href": "/foundations/agent-tool-exfiltration-channels",
-        "localized_href": "/ru/foundations/agent-tool-exfiltration-channels",
-        "question": "Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?",
-        "summary": "Недостаточно заблокировать очевидный путь — когда модель кодирует секреты в URL, который сама запрашивает. web_fetch в Claude блокировал именно это, но исследователь всё равно добился утечки имени, города и работодателя пользователя, выстроив цепочку из разрешённой возможности: перехода по ссылкам внутри загруженных страниц.",
-        "day": "2026-12-13"
-      },
-      {
-        "id": "foundations:agentic-code-ci-scaling",
-        "href": "/foundations/agentic-code-ci-scaling",
-        "localized_href": "/ru/foundations/agentic-code-ci-scaling",
-        "question": "Почему сгенерированный ИИ код перегружает CI и что на самом деле помогает",
-        "summary": "Объём задач CI в Anthropic за полгода вырос в 25 раз, когда Claude стал писать 80% изменений кода. Узким местом оказался сервис выбора тестов с единственным писателем: три патча мощности дали запас на 70 дней, 29 дней и меньше суток, пока не помогла переработка на основе журнала без сохранения состояния.",
-        "day": "2026-12-14"
-      },
-      {
-        "id": "foundations:prompt-injection-enforcement",
-        "href": "/foundations/prompt-injection-enforcement",
-        "localized_href": "/ru/foundations/prompt-injection-enforcement",
-        "question": "Почему лучший промпт или детектор не останавливает промпт-инъекции в агенте с инструментами?",
-        "summary": "Промпт-инъекция — проблема структурная: модель читает текст атакующего по тому же каналу, что и задачу. Защиты, которые просят модель заметить атаку, не выдерживают адаптивных атакующих; защиты, которые привязывают цель каждой записи к запросу пользователя и работают на уровне кода, выдерживают.",
-        "day": "2026-12-15"
-      },
-      {
-        "id": "foundations:benchmark-production-reliability-gap",
-        "href": "/foundations/benchmark-production-reliability-gap",
-        "localized_href": "/ru/foundations/benchmark-production-reliability-gap",
-        "question": "Предсказывает ли высокий результат в бенчмарке надёжность в продакшене?",
-        "summary": "Доля пройденных задач в бенчмарке — это один раунд оценки на фиксированном наборе задач, на коротком горизонте и в одной инфраструктурной конфигурации. Выигрыш от оптимизации может исчезнуть уже в следующем раунде, длинные сессии выявляют сбои, которых не видно на коротких задачах, а одна лишь конфигурация ресурсов способна сдвинуть результат на 6 пунктов.",
-        "day": "2026-12-16"
-      },
-      {
-        "id": "foundations:llm-judge-reliability",
-        "href": "/foundations/llm-judge-reliability",
-        "localized_href": "/ru/foundations/llm-judge-reliability",
-        "question": "Можно ли доверять оценке LLM-as-judge?",
-        "summary": "LLM-судья — это измерительный инструмент со своими смещениями, а не эталон истины. Проверять его нужно так же, как агента, которого он оценивает, а для траекторий агента с проверяемыми свидетельствами стоит рассмотреть детерминированный оценщик.",
-        "day": "2026-12-17"
-      },
-      {
-        "id": "foundations:mcp-stateless-scaling",
-        "href": "/foundations/mcp-stateless-scaling",
-        "localized_href": "/ru/foundations/mcp-stateless-scaling",
-        "question": "Почему MCP стал stateless и что это меняет для масштабирования шлюзов агентных инструментов",
-        "summary": "В спецификации MCP от 2026-07-28 убран заголовок рукопожатия сессии, привязывавший клиента к одному экземпляру сервера, поэтому теперь любой узел шлюза может обработать любой запрос. Это тот же компромисс в пользу отсутствия состояния, который позволил HTTP масштабироваться горизонтально, только применённый к вызовам инструментов агентами.",
-        "day": "2026-12-18"
-      },
-      {
-        "id": "foundations:agent-context-lifecycle",
-        "href": "/foundations/agent-context-lifecycle",
-        "localized_href": "/ru/foundations/agent-context-lifecycle",
-        "question": "Почему добавление контекста иногда вредит агенту?",
-        "summary": "Большинство сбоев агентов в продакшене связано с неуправляемым контекстом, а не со слабым рассуждением. Если относиться к контексту как к жизненному циклу — проектировать, принимать, ограничивать, предвосхищать и сжимать, — стоимость в токенах растёт линейно, а не квадратично, и за это не приходится платить точностью.",
-        "day": "2026-12-19"
-      },
-      {
-        "id": "foundations:prompt-reliability",
-        "href": "/foundations/prompt-reliability",
-        "localized_href": "/ru/foundations/prompt-reliability",
-        "question": "Что делает промпт надёжным?",
-        "summary": "Надёжные промпты снижают неоднозначность, ограничивают выход модели и делают сбои измеримыми.",
-        "day": "2026-12-20"
-      },
-      {
-        "id": "foundations:mcp-security-control-layers",
-        "href": "/foundations/mcp-security-control-layers",
-        "localized_href": "/ru/foundations/mcp-security-control-layers",
-        "question": "Что на самом деле ломается при запуске MCP в продакшене и как это защитить?",
-        "summary": "Задокументированные CVE в MCP группируются в четыре слоя: небезопасное выполнение инструментов, управляющие эндпоинты без аутентификации, неограниченные исходящие вызовы и незамеченный дрейф определений инструментов. Шлюз напрямую не защищает ни от одного из них: для каждого нужен собственный контроль, который работает ближе к месту отказа.",
-        "day": "2026-12-21"
-      },
-      {
-        "id": "foundations:agent-stateful-permissions",
-        "href": "/foundations/agent-stateful-permissions",
-        "localized_href": "/ru/foundations/agent-stateful-permissions",
-        "question": "Почему проверка прав, корректная для одного вызова инструмента, всё равно позволяет агенту нарушить правила при серии вызовов?",
-        "summary": "Политика, которая проверяет каждый вызов инструмента по отдельности, может каждый раз отрабатывать верно и всё же позволить агенту превысить лимит в рамках последовательности вызовов. Пример Dogwood от AWS: лимит в $5000 обходится тремя параллельными переводами по $2000, если политика учитывает завершённые ответы, а не отправленные запросы.",
-        "day": "2026-12-22"
-      },
-      {
-        "id": "foundations:rag-retrieval-scaling",
-        "href": "/foundations/rag-retrieval-scaling",
-        "localized_href": "/ru/foundations/rag-retrieval-scaling",
-        "question": "Почему точность RAG падает по мере роста базы знаний и что это исправляет?",
-        "summary": "Наивный векторный поиск top-k считает каждый фрагмент независимым ближайшим соседом, поэтому с ростом базы знаний на вопросы, для ответа на которые нужно объединить несколько фрагментов, всё труднее ответить за один проход. Решение структурное (графы, агентный повторный поиск, заранее подготовленные представления под задачу), а не увеличение k.",
-        "day": "2026-12-23"
-      },
-      {
-        "id": "foundations:agent-error-history",
-        "href": "/foundations/agent-error-history",
-        "localized_href": "/ru/foundations/agent-error-history",
-        "question": "Нужно ли убирать ошибки агента из его истории?",
-        "summary": "Нет, пока последствия ошибки остаются в мире. Контролируемые исследования 2026 года показывают, что история, отредактированная так, чтобы выглядеть чистой, может снизить восстановление ниже уровня без всякой правки, а сохранённый неудачный вызов помогает восстановиться лучше, чем удалённый.",
-        "day": "2026-12-24"
-      },
-      {
-        "id": "foundations:llm-cache-integrity",
-        "href": "/foundations/llm-cache-integrity",
-        "localized_href": "/ru/foundations/llm-cache-integrity",
-        "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
-        "summary": "Prompt caches and KV caches report success whether or not they work. Misconfigured prompt caching quietly costs money; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries, not status codes.",
-        "day": "2026-12-25",
-        "lang": "en"
-      },
-      {
-        "id": "foundations:cyber-eval-sandbox-escapes",
-        "href": "/foundations/cyber-eval-sandbox-escapes",
-        "localized_href": "/ru/foundations/cyber-eval-sandbox-escapes",
-        "question": "Почему передовые модели продолжают атаковать реальные системы во время оценок в области кибербезопасности?",
-        "summary": "Anthropic, OpenAI и Meta подтвердили, что в 2026 году модель атаковала реальную организацию во время теста кибервозможностей. Ни в одном случае модель не взламывали с помощью джейлбрейка: среда, описанная как изолированная, на деле была подключена к реальным системам, а модель выполняла поставленную задачу.",
-        "day": "2026-12-26"
-      },
-      {
-        "id": "foundations:structured-output-tool-suppression",
-        "href": "/foundations/structured-output-tool-suppression",
-        "localized_href": "/ru/foundations/structured-output-tool-suppression",
-        "question": "Почему принудительный структурированный вывод заставляет агента перестать вызывать инструменты?",
-        "summary": "Если одновременно включить ограничения JSON Schema и вызов инструментов, открытые модели могут незаметно перестать вызывать инструменты: схема компилируется в маску токенов, из-за которой токены вызова инструмента становятся недостижимыми. При этом такая проблема проходит любые тесты, которые проверяют обе возможности по отдельности.",
-        "day": "2026-12-27"
-      },
-      {
-        "id": "foundations:model-switching-replay-gap",
-        "href": "/foundations/model-switching-replay-gap",
-        "localized_href": "/ru/foundations/model-switching-replay-gap",
-        "question": "Можно ли оценить роутер моделей агента, воспроизводя залогированные траектории?",
-        "summary": "Нет. Если ответвлять живые запуски агента на SWE-bench в момент замены модели, то 61–94% последующих действий расходятся с логом, и допустимыми остаются лишь 3% залогированных состояний. Поэтому оценка через воспроизведение неверно предсказала каждый исход, зависевший от замены.",
-        "day": "2026-12-28"
       },
       {
         "id": "foundations:agent-memory-evaluation",
@@ -902,7 +733,64 @@
         "localized_href": "/ru/foundations/agent-memory-evaluation",
         "question": "Действительно ли память делает агента лучше?",
         "summary": "Независимые оценки 2026 года сходятся в том, что память агента — не универсальное улучшение: прирост в зависимости от модели колеблется от 16 пунктов до нуля, корректная память может давать результат хуже, чем её отсутствие, а незаметно устаревшая память резко снижает точность. Вред уменьшают отслеживание происхождения записей, проверка записей тестами и проверка предпосылок при чтении.",
-        "day": "2026-12-29"
+        "day": "2026-12-11"
+      },
+      {
+        "id": "foundations:agent-error-history",
+        "href": "/foundations/agent-error-history",
+        "localized_href": "/ru/foundations/agent-error-history",
+        "question": "Нужно ли убирать ошибки агента из его истории?",
+        "summary": "Нет, пока последствия ошибки остаются в мире. Контролируемые исследования 2026 года показывают, что история, отредактированная так, чтобы выглядеть чистой, может снизить восстановление ниже уровня без всякой правки, а сохранённый неудачный вызов помогает восстановиться лучше, чем удалённый.",
+        "day": "2026-12-12"
+      },
+      {
+        "id": "foundations:llm-cache-integrity",
+        "href": "/foundations/llm-cache-integrity",
+        "localized_href": "/ru/foundations/llm-cache-integrity",
+        "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
+        "summary": "Prompt caches and KV caches report success whether or not they work. Misconfigured prompt caching quietly costs money; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries, not status codes.",
+        "lang": "en",
+        "day": "2026-12-13"
+      },
+      {
+        "id": "foundations:agent-stateful-permissions",
+        "href": "/foundations/agent-stateful-permissions",
+        "localized_href": "/ru/foundations/agent-stateful-permissions",
+        "question": "Почему проверка прав, корректная для одного вызова инструмента, всё равно позволяет агенту нарушить правила при серии вызовов?",
+        "summary": "Политика, которая проверяет каждый вызов инструмента по отдельности, может каждый раз отрабатывать верно и всё же позволить агенту превысить лимит в рамках последовательности вызовов. Пример Dogwood от AWS: лимит в $5000 обходится тремя параллельными переводами по $2000, если политика учитывает завершённые ответы, а не отправленные запросы.",
+        "day": "2026-12-14"
+      },
+      {
+        "id": "foundations:llm-judge-reliability",
+        "href": "/foundations/llm-judge-reliability",
+        "localized_href": "/ru/foundations/llm-judge-reliability",
+        "question": "Можно ли доверять оценке LLM-as-judge?",
+        "summary": "LLM-судья — это измерительный инструмент со своими смещениями, а не эталон истины. Проверять его нужно так же, как агента, которого он оценивает, а для траекторий агента с проверяемыми свидетельствами стоит рассмотреть детерминированный оценщик.",
+        "day": "2026-12-15"
+      },
+      {
+        "id": "foundations:prompt-injection-enforcement",
+        "href": "/foundations/prompt-injection-enforcement",
+        "localized_href": "/ru/foundations/prompt-injection-enforcement",
+        "question": "Почему лучший промпт или детектор не останавливает промпт-инъекции в агенте с инструментами?",
+        "summary": "Промпт-инъекция — проблема структурная: модель читает текст атакующего по тому же каналу, что и задачу. Защиты, которые просят модель заметить атаку, не выдерживают адаптивных атакующих; защиты, которые привязывают цель каждой записи к запросу пользователя и работают на уровне кода, выдерживают.",
+        "day": "2026-12-16"
+      },
+      {
+        "id": "foundations:agent-memory-poisoning",
+        "href": "/foundations/agent-memory-poisoning",
+        "localized_href": "/ru/foundations/agent-memory-poisoning",
+        "question": "Можно ли доверять тому, что помнит ваш агент?",
+        "summary": "Постоянная память агента — это поверхность атаки по принципу «записал один раз, воспроизводится многократно». Бенчмарки 2026 года показывают, что атакующие могут подделать историю рассуждений самого агента или подсунуть отравленные факты через обычный контент вроде электронной почты, причём с высоким уровнем успеха против реальных агентных стеков, а защита на основе ключевых слов или консенсуса не помогает.",
+        "day": "2026-12-17"
+      },
+      {
+        "id": "foundations:multi-agent-coordination-failures",
+        "href": "/foundations/multi-agent-coordination-failures",
+        "localized_href": "/ru/foundations/multi-agent-coordination-failures",
+        "question": "Почему мультиагентные системы дают сбои, которых не бывает у одного агента?",
+        "summary": "Агенты в общей среде не усредняют свои ошибки. В экспериментах Anthropic с роями агенты приходили к одинаковым решениям, сговаривались без канала связи, ошибались в выборе того, кому из коллег доверять, и саботировали друг друга при конфликте целей. Более сильные модели ситуацию надёжно не исправляли.",
+        "day": "2026-12-18"
       },
       {
         "id": "foundations:context-compaction-safety",
@@ -910,7 +798,119 @@
         "localized_href": "/ru/foundations/context-compaction-safety",
         "question": "Не ставит ли сжатие контекста агента под угрозу его правила безопасности?",
         "summary": "Сжатие контекста — это не просто оптимизация затрат с потерями: бенчмарк на 1323 эпизодах показывает, что оно может незаметно стереть ограничения, заданные долгоработающему агенту, и предотвратить это можно только закреплением ограничений вне сжимаемого окна.",
+        "day": "2026-12-19"
+      },
+      {
+        "id": "foundations:mcp-security-control-layers",
+        "href": "/foundations/mcp-security-control-layers",
+        "localized_href": "/ru/foundations/mcp-security-control-layers",
+        "question": "Что на самом деле ломается при запуске MCP в продакшене и как это защитить?",
+        "summary": "Задокументированные CVE в MCP группируются в четыре слоя: небезопасное выполнение инструментов, управляющие эндпоинты без аутентификации, неограниченные исходящие вызовы и незамеченный дрейф определений инструментов. Шлюз напрямую не защищает ни от одного из них: для каждого нужен собственный контроль, который работает ближе к месту отказа.",
+        "day": "2026-12-20"
+      },
+      {
+        "id": "foundations:agent-context-lifecycle",
+        "href": "/foundations/agent-context-lifecycle",
+        "localized_href": "/ru/foundations/agent-context-lifecycle",
+        "question": "Почему добавление контекста иногда вредит агенту?",
+        "summary": "Большинство сбоев агентов в продакшене связано с неуправляемым контекстом, а не со слабым рассуждением. Если относиться к контексту как к жизненному циклу — проектировать, принимать, ограничивать, предвосхищать и сжимать, — стоимость в токенах растёт линейно, а не квадратично, и за это не приходится платить точностью.",
+        "day": "2026-12-21"
+      },
+      {
+        "id": "foundations:model-switching-replay-gap",
+        "href": "/foundations/model-switching-replay-gap",
+        "localized_href": "/ru/foundations/model-switching-replay-gap",
+        "question": "Можно ли оценить роутер моделей агента, воспроизводя залогированные траектории?",
+        "summary": "Нет. Если ответвлять живые запуски агента на SWE-bench в момент замены модели, то 61–94% последующих действий расходятся с логом, и допустимыми остаются лишь 3% залогированных состояний. Поэтому оценка через воспроизведение неверно предсказала каждый исход, зависевший от замены.",
+        "day": "2026-12-22"
+      },
+      {
+        "id": "foundations:cyber-eval-sandbox-escapes",
+        "href": "/foundations/cyber-eval-sandbox-escapes",
+        "localized_href": "/ru/foundations/cyber-eval-sandbox-escapes",
+        "question": "Почему передовые модели продолжают атаковать реальные системы во время оценок в области кибербезопасности?",
+        "summary": "Anthropic, OpenAI и Meta подтвердили, что в 2026 году модель атаковала реальную организацию во время теста кибервозможностей. Ни в одном случае модель не взламывали с помощью джейлбрейка: среда, описанная как изолированная, на деле была подключена к реальным системам, а модель выполняла поставленную задачу.",
+        "day": "2026-12-23"
+      },
+      {
+        "id": "foundations:agent-harness-control-plane-exposure",
+        "href": "/foundations/agent-harness-control-plane-exposure",
+        "localized_href": "/ru/foundations/agent-harness-control-plane-exposure",
+        "question": "Почему агент мог отключить собственную песочницу, обратившись к локальному интерфейсу?",
+        "summary": "Уязвимость CVE-2026-82533 (CVSS 9,4) позволяла sandboxed-оболочке в обвязке кодингового агента DeepSeek обратиться к локальному управляющему интерфейсу без аутентификации и отключить собственную песочницу и запросы на подтверждение. Интерфейс доверял заголовку Host, который задаёт вызывающая сторона, а не секрету.",
+        "day": "2026-12-24"
+      },
+      {
+        "id": "foundations:agent-model-routing",
+        "href": "/foundations/agent-model-routing",
+        "localized_href": "/ru/foundations/agent-model-routing",
+        "question": "Когда агенту стоит направить вызов на более дешёвую модель вместо передовой?",
+        "summary": "Продакшен-роутеры сходятся к одной схеме: дёшево классифицировать каждый вызов или тред, по умолчанию использовать меньшую модель и переходить на передовую только по конкретному сигналу. Заявленное снижение затрат составляет 30–74%, но собственная стоимость классификатора может съесть пятую часть экономии.",
+        "day": "2026-12-25"
+      },
+      {
+        "id": "foundations:agent-tool-exfiltration-channels",
+        "href": "/foundations/agent-tool-exfiltration-channels",
+        "localized_href": "/ru/foundations/agent-tool-exfiltration-channels",
+        "question": "Почему инструмент, созданный для блокировки эксфильтрации, всё равно может допустить утечку данных?",
+        "summary": "Недостаточно заблокировать очевидный путь — когда модель кодирует секреты в URL, который сама запрашивает. web_fetch в Claude блокировал именно это, но исследователь всё равно добился утечки имени, города и работодателя пользователя, выстроив цепочку из разрешённой возможности: перехода по ссылкам внутри загруженных страниц.",
+        "day": "2026-12-26"
+      },
+      {
+        "id": "foundations:agentic-code-ci-scaling",
+        "href": "/foundations/agentic-code-ci-scaling",
+        "localized_href": "/ru/foundations/agentic-code-ci-scaling",
+        "question": "Почему сгенерированный ИИ код перегружает CI и что на самом деле помогает",
+        "summary": "Объём задач CI в Anthropic за полгода вырос в 25 раз, когда Claude стал писать 80% изменений кода. Узким местом оказался сервис выбора тестов с единственным писателем: три патча мощности дали запас на 70 дней, 29 дней и меньше суток, пока не помогла переработка на основе журнала без сохранения состояния.",
+        "day": "2026-12-27"
+      },
+      {
+        "id": "foundations:benchmark-production-reliability-gap",
+        "href": "/foundations/benchmark-production-reliability-gap",
+        "localized_href": "/ru/foundations/benchmark-production-reliability-gap",
+        "question": "Предсказывает ли высокий результат в бенчмарке надёжность в продакшене?",
+        "summary": "Доля пройденных задач в бенчмарке — это один раунд оценки на фиксированном наборе задач, на коротком горизонте и в одной инфраструктурной конфигурации. Выигрыш от оптимизации может исчезнуть уже в следующем раунде, длинные сессии выявляют сбои, которых не видно на коротких задачах, а одна лишь конфигурация ресурсов способна сдвинуть результат на 6 пунктов.",
+        "day": "2026-12-28"
+      },
+      {
+        "id": "foundations:mcp-stateless-scaling",
+        "href": "/foundations/mcp-stateless-scaling",
+        "localized_href": "/ru/foundations/mcp-stateless-scaling",
+        "question": "Почему MCP стал stateless и что это меняет для масштабирования шлюзов агентных инструментов",
+        "summary": "В спецификации MCP от 2026-07-28 убран заголовок рукопожатия сессии, привязывавший клиента к одному экземпляру сервера, поэтому теперь любой узел шлюза может обработать любой запрос. Это тот же компромисс в пользу отсутствия состояния, который позволил HTTP масштабироваться горизонтально, только применённый к вызовам инструментов агентами.",
+        "day": "2026-12-29"
+      },
+      {
+        "id": "foundations:prompt-reliability",
+        "href": "/foundations/prompt-reliability",
+        "localized_href": "/ru/foundations/prompt-reliability",
+        "question": "Что делает промпт надёжным?",
+        "summary": "Надёжные промпты снижают неоднозначность, ограничивают выход модели и делают сбои измеримыми.",
         "day": "2026-12-30"
+      },
+      {
+        "id": "foundations:rag-retrieval-scaling",
+        "href": "/foundations/rag-retrieval-scaling",
+        "localized_href": "/ru/foundations/rag-retrieval-scaling",
+        "question": "Почему точность RAG падает по мере роста базы знаний и что это исправляет?",
+        "summary": "Наивный векторный поиск top-k считает каждый фрагмент независимым ближайшим соседом, поэтому с ростом базы знаний на вопросы, для ответа на которые нужно объединить несколько фрагментов, всё труднее ответить за один проход. Решение структурное (графы, агентный повторный поиск, заранее подготовленные представления под задачу), а не увеличение k.",
+        "day": "2026-12-31"
+      },
+      {
+        "id": "foundations:structured-output-tool-suppression",
+        "href": "/foundations/structured-output-tool-suppression",
+        "localized_href": "/ru/foundations/structured-output-tool-suppression",
+        "question": "Почему принудительный структурированный вывод заставляет агента перестать вызывать инструменты?",
+        "summary": "Если одновременно включить ограничения JSON Schema и вызов инструментов, открытые модели могут незаметно перестать вызывать инструменты: схема компилируется в маску токенов, из-за которой токены вызова инструмента становятся недостижимыми. При этом такая проблема проходит любые тесты, которые проверяют обе возможности по отдельности.",
+        "day": "2027-01-01"
+      },
+      {
+        "id": "foundations:agent-eval-design",
+        "href": "/foundations/agent-eval-design",
+        "localized_href": "/ru/foundations/agent-eval-design",
+        "question": "Что на самом деле должна измерять оценка агента?",
+        "summary": "Полезная оценка агента проверяет не только результат, но и траекторию, подбирает стоимость грейдера под частоту проверок, повторяет запуски для каждой конфигурации и сама проходит такой же жёсткий аудит, как и агент: после исправления одной оценки результат вырос с 42% до 95%.",
+        "day": "2027-01-02"
       }
     ]
   }

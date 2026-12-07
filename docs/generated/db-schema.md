@@ -992,6 +992,15 @@ migration, inclusion/exclusion rules and browser state.
 Written by `pipeline/watch.py build` in the feed run, after
 `story_store.py sync`. Contract: `docs/product-specs/watchlist.md`.
 
+- `data/lesson/shown.json` - the record of the home page's lesson:
+  `{techniques: {<YYYY-MM-DD>: [<card id>, ...]}, concepts: {<YYYY-MM-DD>:
+  [<foundations:slug>, ...]}}`. A day's list holds every item that was the
+  pick of that UTC day, in the order they took it; the last one is the pick
+  now. A list only grows (a new edition can take today from a replay, and the
+  replay stays listed), and days older than 180 days are dropped. Written
+  only by the hourly feed run (`python pipeline/home_sections.py record`),
+  which records today and tomorrow; read by `pipeline/home_sections.py` when
+  it builds `web/home-sections*.json`. Not in R2 and read by no API.
 - `data/watch/index.json` - `{version, window_days, updated_at, entities}`.
   Each entity: `{slug, label, kind, terms, not, sources, count, last_updated,
   items}`; `items` holds the 12 newest matching stories as `{sid, title,
@@ -1058,10 +1067,12 @@ community thread is the post's own `threads[<code>]`.
 
 `lesson` (left out when both lists are empty; an empty list is left out) holds
 what the rail's "Today's lesson" shows on each day. Each list has one entry
-per day, the days in a row from the day before the newest item's day, for
-`lesson.days` (28) days (`config/home_sections.yaml`). `schedule` in
-`pipeline/home_sections.py` lays the days out (the rule is in
-`docs/product-specs/home-sections.md`) and the page looks its day up
+per day, the days in a row, `lesson.days` (28) of them
+(`config/home_sections.yaml`): the days on record in `data/lesson/shown.json`
+from the day before its last but one (yesterday), each with the last pick on
+its list, then the days planned after the record (`lesson_days` in
+`pipeline/home_sections.py`; the rule is in
+`docs/product-specs/home-sections.md`). The page looks its day up
 (`lessonOfTheDay` in `web/home-sections.js`). `day` is the day the entry
 shows, not the day it was published; one item can hold several days.
 

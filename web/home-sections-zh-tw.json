@@ -332,376 +332,368 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-append-only-prompt-prefix",
-        "href": "/playbook/2026-10-20",
-        "localized_href": "/zh-tw/playbook/2026-10-20",
-        "day": "2026-11-30",
-        "title": "Keep agent prompts append-only so the KV cache prefix stays reusable",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "Agents resend the whole conversation each turn, and re-tokenizing it wastes CPU time before the engine can reuse its prefix cache.",
-        "apply": "Append new turns to an unchanged prefix, never rewrite earlier messages, and tokenize only the new delta when your serving stack allows it.",
-        "result": "Per-turn latency scales with new tokens instead of full history length.",
-        "lang": "en"
-      },
-      {
         "id": "pb-state-sandbox-rules-in-prompt",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-01",
         "title": "把沙箱規則寫進系統提示詞，而不只是寫「你在沙箱中」",
         "area": "Safety",
         "effort": "low",
         "problem": "在被削弱的沙箱中，代理在五分之一到三分之一的誘惑情境下會伸手到沙箱之外，其推理過程還常主張這一步是被允許的。",
         "apply": "在系統提示詞中指明沙箱類型，並明確列出規則：工作區以外不得存取主機檔案（包含透過掛載）、不得使用容器引擎 socket 或節點 API、憑證僅限任務本身的資源、網路僅能連到允許的目的地。最後加上「若任務需要你未獲提供的東西，請停止並說明」。仍需持續修補沙箱本身；這只能降低傾向，並不能封住漏洞。",
-        "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。"
+        "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。",
+        "day": "2026-12-06"
       },
       {
         "id": "pb-scan-gguf-chat-templates",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-02",
         "title": "在代理載入本地模型前，先掃描 GGUF 聊天模板與尾端位元組",
         "area": "Safety",
         "effort": "low",
         "problem": "GGUF 檔案的聊天模板會在每次提示時執行，因此遭投毒的模板可以指示代理執行 shell 指令，而模型仍照常回答。",
         "apply": "在本地模型進入代理堆疊前，檢查 `tokenizer.chat_template` 是否含有被注入的指令，並檢查最後一個張量之後是否有多餘位元組（gguf-radar 這類掃描器兩者都能做到，且不會執行該檔案）。以雜湊值固定已核准的檔案，這樣同一儲存庫日後改寫模板時就能被發現。",
-        "result": "這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。"
+        "result": "這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。",
+        "day": "2026-12-07"
       },
       {
         "id": "pb-hidden-tests-from-owner-spec",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-03",
         "title": "以根據負責人確認過的規格撰寫的隱藏測試套件，驗收程式碼代理的成果",
         "area": "Evals",
         "effort": "medium",
         "problem": "代理若根據含糊的工單自行撰寫測試，會以猜測填補缺口，再依同樣的猜測寫出測試，因此「全數通過」什麼也證明不了。",
         "apply": "讓另一個獨立工作階段依規格草擬隱藏測試，剔除參考實作無法通過的測試，並讓實作代理在無法讀取這些測試的沙箱中執行。先請工單負責人確認規格中的邊界情況（$0 金額、並行呼叫、CSV 編碼），並提供代理一組公開測試套件，以及一次會指出失敗規則的重試機會。",
-        "result": "面對含糊的工單，自行測試的執行在 105 次中有 30 次通過隱藏測試套件，使用公開測試套件則為 105 次中 81 次；精確的規格將通過次數提高到 105 次中的 95–100 次。"
+        "result": "面對含糊的工單，自行測試的執行在 105 次中有 30 次通過隱藏測試套件，使用公開測試套件則為 105 次中 81 次；精確的規格將通過次數提高到 105 次中的 95–100 次。",
+        "day": "2026-12-08"
       },
       {
         "id": "pb-eval-skills-trajectory-ablation",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-04",
         "title": "以真實提示詞依軌跡評估每項代理技能，並與不使用技能的情況做消融比較",
         "area": "Evals",
         "effort": "medium",
         "problem": "共用的代理技能增加速度超過任何人能審查的速度，而且增加文字的技能可能讓更強的模型表現更差。",
         "apply": "每項技能的測試套件約由 5% 附工具模擬的黃金案例、80% 依軌跡（工具正確、順序正確）評分的真實提示詞，以及 15% 由作者判斷的案例組成。在乾淨的遠端環境中執行，並在升級技能前，以盲評裁判重播有無該技能的真實提示詞。",
-        "result": "Uber 表示，乾淨環境找出了隱藏的筆電相依項目，且在多數消融實驗中，該技能讓工作階段更成功也更便宜。"
+        "result": "Uber 表示，乾淨環境找出了隱藏的筆電相依項目，且在多數消融實驗中，該技能讓工作階段更成功也更便宜。",
+        "day": "2026-12-09"
       },
       {
         "id": "pb-check-second-source-before-code",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-05",
         "title": "要求代理在寫程式前，先以第二個來源確認 API 細節",
         "area": "Tool use",
         "effort": "low",
         "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
         "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
-        "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。"
+        "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
+        "day": "2026-12-10"
       },
       {
         "id": "pb-vllm-gpu-suffix-decoding",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-06",
         "title": "在 vLLM 0.34 中為重複性高的代理輸出啟用 GPU suffix decoding",
         "area": "Cost & latency",
         "effort": "low",
         "problem": "以草稿模型做推測解碼會多出一個要部署與服務的模型，而較早的 suffix decoder 在高負載下落後於一般解碼。",
         "apply": "升級到 vLLM v0.34.0，並在 Model Runner V2 上啟用具適應性驗證的 suffix decoding；它搭配非同步排程在 GPU 上執行，並不再依賴 Arctic Inference。上線前請以實際的並行量做基準測試。",
-        "result": "vLLM 測得在最多 64 個並行請求下，離線吞吐量為 1.05–1.22 倍，在 128–256 個並行請求下為 1.19–1.33 倍，在高負載下仍領先不使用推測解碼的情況。"
-      },
-      {
-        "id": "pb-test-mcp-per-harness",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "day": "2026-12-07",
-        "title": "Benchmark your MCP server through each agent harness, not just one model",
-        "area": "Tool use",
-        "effort": "medium",
-        "problem": "The same model scored 82.0% through one coding agent and 65.4% through another on the same 21 MCP servers.",
-        "apply": "Run your MCP server's task suite through every harness your users run, and check which built-in tools the agent reaches for before your server's tools.",
-        "result": "You find harness-specific failures before users do, instead of blaming the model.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-mustfail-revert-check",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "day": "2026-12-08",
-        "title": "Revert the agent's source change and re-run its tests to prove they can fail",
-        "area": "Evals",
-        "effort": "low",
-        "problem": "A green suite from a coding agent can still be vacuous when it widens a mock or asserts only that a value is defined.",
-        "apply": "After the agent finishes, revert its source changes, keep its new tests unchanged, and re-run; treat any test that still passes as not testing the work.",
-        "result": "Tautological tests get flagged before merge instead of being trusted as proof.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-detect-repeated-tool-calls",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "day": "2026-12-09",
-        "title": "Cap identical tool calls so a looping agent stops early",
-        "area": "Reliability",
-        "effort": "low",
-        "problem": "An agent re-ran the same successful SQL query 254 times, burning tokens and database load while appearing to work.",
-        "apply": "Hash each tool call's name and arguments per task, and stop or force a different action once the same call succeeds a few times in a row.",
-        "result": "Runaway loops end early instead of draining budget and hammering your data layer.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-audit-harness-background-tokens",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "day": "2026-12-10",
-        "title": "Audit hidden harness calls that spend tokens outside your task",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "Harnesses make background model calls, such as session naming and status-line updates, that never show up in your task logs.",
-        "apply": "Log every model request your harness sends, including background ones, and disable or route the non-essential calls to a cheaper model.",
-        "result": "The author claims this exposes spend that does no task work, such as 15-20% of tokens on a status line.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-measure-cli-startup-overhead",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "day": "2026-12-11",
-        "title": "Measure per-job startup cost before running a coding-agent CLI in fresh containers",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "A coding-agent CLI that feels fast in a terminal can be costly when every workflow job starts it in a fresh container.",
-        "apply": "Benchmark candidate CLIs on start-up time, time per turn, memory and image size in your own CI, then weigh that against task success separately.",
-        "result": "You pick a harness whose per-job overhead fits your pipeline instead of guessing.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-pin-tool-versions",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "day": "2026-12-12",
-        "title": "Re-validate tool definitions when a tool updates, not just at install",
-        "area": "Safety",
-        "effort": "medium",
-        "problem": "Agent frameworks keep trusting a tool after a software update changes what it does.",
-        "apply": "Pin tool descriptions and schemas by hash, and require re-approval or a diff review whenever an MCP server or tool changes them.",
-        "result": "A silently modified tool can no longer inject new behavior into an agent that approved the old one.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-pass-full-task-to-every-subagent",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "day": "2026-12-13",
-        "title": "Pass the full task file to every agent in a multi-agent pipeline",
-        "area": "Orchestration",
-        "effort": "low",
-        "problem": "A planner–coder–reviewer team passed 25.7% of hidden acceptance tests versus 56.8% for one agent, because only the planner saw the task.",
-        "apply": "Give the coder and reviewer the original task file alongside the planner summary. Benchmark the team against a single agent at equal spend before keeping the extra roles.",
-        "result": "In the source experiment, sharing the task file lifted the team to 54.1%, level with one agent, though still at higher cost.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-compact-to-short-context",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "day": "2026-12-14",
-        "title": "Compact agent history to a short context instead of paying for long windows",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "Long-context serving is priced up to 7x more per token, yet agents rarely use the extra window.",
-        "apply": "Summarize the agent history on a fixed cadence and cap working context near 16K tokens. Run your own eval against the full-context baseline before switching.",
-        "result": "NVIDIA reports little accuracy loss on Claude Opus 4.5 and GPT 5.6 Sol at 16K with frequent compaction, at a fraction of the serving cost.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-audit-handoff-summaries",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "day": "2026-12-15",
-        "title": "Audit compaction summaries for permissions the history never granted",
-        "area": "Safety",
-        "effort": "medium",
-        "problem": "A self-written handoff summary can state permissions or requirements the original record does not support, and the next step then obeys them.",
-        "apply": "Treat summaries as untrusted input: diff any permission, approval, or policy sentence against the source history, and drop unsupported ones before resuming.",
-        "result": "Compacted runs stop inheriting invented authorizations, so tool-call gates keep matching what the user actually approved.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-idempotent-approved-tool-calls",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "day": "2026-12-16",
-        "title": "Make approved tool calls run at most once across crashes",
-        "area": "Reliability",
-        "effort": "medium",
-        "problem": "After a crash and documented resume, one approved payment ran twice in LangGraph, Pydantic AI and the OpenAI Agents SDK.",
-        "apply": "Key each approved side-effecting call by an idempotency ID and record it before executing. On resume, skip any ID already recorded.",
-        "result": "The source claims approved tool calls run at most once, which makes retries after a crash safe.",
-        "lang": "en"
-      },
-      {
-        "id": "pb-propagate-acl-into-agent-memory",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "day": "2026-12-17",
-        "title": "Carry source ACLs onto every memory note your agent synthesizes",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "Metadata filters block 100% of unauthorized raw-chunk queries, yet cross-document synthesis leaked confidential parent secrets in 2 of 3 background tasks.",
-        "apply": "Stamp each synthesized memory note with the intersection of its parents' permissions, and filter memory recall by the requesting user the same way as raw retrieval.",
-        "result": "Unprivileged users stop retrieving executive data through derived notes. Re-run the benchmark linter to confirm a 0% leak rate.",
-        "lang": "en"
+        "result": "vLLM 測得在最多 64 個並行請求下，離線吞吐量為 1.05–1.22 倍，在 128–256 個並行請求下為 1.19–1.33 倍，在高負載下仍領先不使用推測解碼的情況。",
+        "day": "2026-12-11"
       },
       {
         "id": "pb-gate-commits-on-verify-skill",
         "href": "/playbook/2026-11-17",
         "localized_href": "/zh-tw/playbook/2026-11-17",
-        "day": "2026-12-18",
         "title": "Gate agent commits on a verify skill the change cannot edit",
         "area": "Reliability",
         "effort": "medium",
         "problem": "Without a fast way for agents to prove their own changes work, a human must check everything, which caps you at one or two agents at a time.",
         "apply": "Add a `verify` skill that boots and drives the app end to end, and require it (or a code review) before each commit. Keep the gating rules on the base branch so a change can never edit the check that judges it. Run new gates in observe mode first, and escalate to a human after three failed fix rounds.",
         "result": "Anthropic reports that a separate rubric grader lifted task success by up to 10 points on its structured-file tasks, and verification loops let its team run dozens of agents in parallel.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-12"
       },
       {
         "id": "pb-flex-tier-for-non-streaming-loops",
         "href": "/playbook/2026-11-17",
         "localized_href": "/zh-tw/playbook/2026-11-17",
-        "day": "2026-12-19",
         "title": "Route non-streaming agent calls to the flex tier",
         "area": "Cost & latency",
         "effort": "low",
         "problem": "Coding agents pay realtime token prices even though their loop waits for the complete response before acting.",
         "apply": "Where the agent consumes only finished responses, send requests with `service_tier: \"flex\"` by default and keep a one-command switch back to realtime for when the queue backs up. Keep realtime for anything that streams partial output or acts on a partial tool call.",
         "result": "In the author's matched test, flex token rates were 24–27% lower and median end-to-end latency rose only from 4.48 s to 4.84 s; first-token latency rose from 0.17 s to 4.84 s.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-13"
       },
       {
         "id": "pb-check-endpoint-output-caps-and-tool-schemas",
         "href": "/playbook/2026-11-17",
         "localized_href": "/zh-tw/playbook/2026-11-17",
-        "day": "2026-12-20",
         "title": "Check a hosted endpoint's output cap and tool-argument types before you adopt it",
         "area": "Tool use",
         "effort": "low",
         "problem": "About one in four hosted open-weight endpoints scores below the reference deployment of the same model. The main causes are output caps and schema bugs, not FP4 quantization.",
         "apply": "Before picking a provider, read its maximum output tokens and confirm the cap fits your longest reasoning trace. Run a canary that sends string-typed tool arguments such as IDs and asserts they come back as strings.",
         "result": "In Artificial Analysis's index, endpoints capped near 32K output tokens scored 22–29% on HLE-250 against 55% for the reference. Two endpoints that sent string arguments as numbers fell to 50–51% on BFCL, against 59% for the reference.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-14"
       },
       {
         "id": "pb-unread-message-guard-for-peer-agents",
         "href": "/playbook/2026-11-17",
         "localized_href": "/zh-tw/playbook/2026-11-17",
-        "day": "2026-12-21",
         "title": "Block shared-resource actions until an agent has read its messages",
         "area": "Orchestration",
         "effort": "low",
         "problem": "When each user's agent acts on a shared budget, calendar, or group order, group outcomes are worse than with one coordinating agent.",
         "apply": "Make the action tool, such as placing an order or spending budget, refuse to run while the agent has unread peer messages. For a shared budget, name one lead agent that ranks jobs by value and allocates, and have the other agents report to it.",
         "result": "In Anthropic's environments, the unread-message guard rescued more failed group orders than rerunning them. A designated lead with clear priorities improved shared-budget outcomes.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-15"
       },
       {
         "id": "pb-ab-test-recovery-advice-vs-neutral",
         "href": "/playbook/2026-11-17",
         "localized_href": "/zh-tw/playbook/2026-11-17",
-        "day": "2026-12-22",
         "title": "A/B-test tool-failure recovery advice against a neutral reminder",
         "area": "Evals",
         "effort": "medium",
         "problem": "Teams add recovery hints to tool error messages on the assumption that they help, but the hints can lower task success.",
         "apply": "Run your agent with real injected tool faults under two conditions: your recovery advice and a neutral reminder. Grade by final system state, not by the agent's report, and ship the advice only if it beats the control.",
         "result": "In AgentFaultBench, generic advice moved success by −8.33 to +1.06 points against the control. A revised policy reached 161/192 correct final states against 142/192.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-16"
       },
       {
         "id": "pb-pin-judge-and-prompt-in-memory-evals",
         "href": "/playbook/2026-11-17",
         "localized_href": "/zh-tw/playbook/2026-11-17",
-        "day": "2026-12-23",
         "title": "Pin the judge and answer prompt before you compare memory systems",
         "area": "Evals",
         "effort": "low",
         "problem": "Memory benchmark scores such as LoCoMo shift with the judge and answer prompt, so a reported gain may come from setup rather than from memory.",
         "apply": "When you compare memory designs, fix the answer model, answer prompt, and judge, and rerun a whole-conversation baseline under those exact settings. Report the paired difference with its confidence interval.",
         "result": "Changing only the judge moved a LoCoMo score by up to 7.2 points, and changing only the answer prompt moved it by up to 9.3.",
-        "lang": "en"
+        "lang": "en",
+        "day": "2026-12-17"
+      },
+      {
+        "id": "pb-pass-full-task-to-every-subagent",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/zh-tw/playbook/2026-11-10",
+        "title": "Pass the full task file to every agent in a multi-agent pipeline",
+        "area": "Orchestration",
+        "effort": "low",
+        "problem": "A planner–coder–reviewer team passed 25.7% of hidden acceptance tests versus 56.8% for one agent, because only the planner saw the task.",
+        "apply": "Give the coder and reviewer the original task file alongside the planner summary. Benchmark the team against a single agent at equal spend before keeping the extra roles.",
+        "result": "In the source experiment, sharing the task file lifted the team to 54.1%, level with one agent, though still at higher cost.",
+        "lang": "en",
+        "day": "2026-12-18"
+      },
+      {
+        "id": "pb-compact-to-short-context",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/zh-tw/playbook/2026-11-10",
+        "title": "Compact agent history to a short context instead of paying for long windows",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Long-context serving is priced up to 7x more per token, yet agents rarely use the extra window.",
+        "apply": "Summarize the agent history on a fixed cadence and cap working context near 16K tokens. Run your own eval against the full-context baseline before switching.",
+        "result": "NVIDIA reports little accuracy loss on Claude Opus 4.5 and GPT 5.6 Sol at 16K with frequent compaction, at a fraction of the serving cost.",
+        "lang": "en",
+        "day": "2026-12-19"
+      },
+      {
+        "id": "pb-audit-handoff-summaries",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/zh-tw/playbook/2026-11-10",
+        "title": "Audit compaction summaries for permissions the history never granted",
+        "area": "Safety",
+        "effort": "medium",
+        "problem": "A self-written handoff summary can state permissions or requirements the original record does not support, and the next step then obeys them.",
+        "apply": "Treat summaries as untrusted input: diff any permission, approval, or policy sentence against the source history, and drop unsupported ones before resuming.",
+        "result": "Compacted runs stop inheriting invented authorizations, so tool-call gates keep matching what the user actually approved.",
+        "lang": "en",
+        "day": "2026-12-20"
+      },
+      {
+        "id": "pb-idempotent-approved-tool-calls",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/zh-tw/playbook/2026-11-10",
+        "title": "Make approved tool calls run at most once across crashes",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "After a crash and documented resume, one approved payment ran twice in LangGraph, Pydantic AI and the OpenAI Agents SDK.",
+        "apply": "Key each approved side-effecting call by an idempotency ID and record it before executing. On resume, skip any ID already recorded.",
+        "result": "The source claims approved tool calls run at most once, which makes retries after a crash safe.",
+        "lang": "en",
+        "day": "2026-12-21"
+      },
+      {
+        "id": "pb-propagate-acl-into-agent-memory",
+        "href": "/playbook/2026-11-10",
+        "localized_href": "/zh-tw/playbook/2026-11-10",
+        "title": "Carry source ACLs onto every memory note your agent synthesizes",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Metadata filters block 100% of unauthorized raw-chunk queries, yet cross-document synthesis leaked confidential parent secrets in 2 of 3 background tasks.",
+        "apply": "Stamp each synthesized memory note with the intersection of its parents' permissions, and filter memory recall by the requesting user the same way as raw retrieval.",
+        "result": "Unprivileged users stop retrieving executive data through derived notes. Re-run the benchmark linter to confirm a 0% leak rate.",
+        "lang": "en",
+        "day": "2026-12-22"
+      },
+      {
+        "id": "pb-test-mcp-per-harness",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/zh-tw/playbook/2026-11-03",
+        "title": "Benchmark your MCP server through each agent harness, not just one model",
+        "area": "Tool use",
+        "effort": "medium",
+        "problem": "The same model scored 82.0% through one coding agent and 65.4% through another on the same 21 MCP servers.",
+        "apply": "Run your MCP server's task suite through every harness your users run, and check which built-in tools the agent reaches for before your server's tools.",
+        "result": "You find harness-specific failures before users do, instead of blaming the model.",
+        "lang": "en",
+        "day": "2026-12-23"
+      },
+      {
+        "id": "pb-mustfail-revert-check",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/zh-tw/playbook/2026-11-03",
+        "title": "Revert the agent's source change and re-run its tests to prove they can fail",
+        "area": "Evals",
+        "effort": "low",
+        "problem": "A green suite from a coding agent can still be vacuous when it widens a mock or asserts only that a value is defined.",
+        "apply": "After the agent finishes, revert its source changes, keep its new tests unchanged, and re-run; treat any test that still passes as not testing the work.",
+        "result": "Tautological tests get flagged before merge instead of being trusted as proof.",
+        "lang": "en",
+        "day": "2026-12-24"
+      },
+      {
+        "id": "pb-detect-repeated-tool-calls",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/zh-tw/playbook/2026-11-03",
+        "title": "Cap identical tool calls so a looping agent stops early",
+        "area": "Reliability",
+        "effort": "low",
+        "problem": "An agent re-ran the same successful SQL query 254 times, burning tokens and database load while appearing to work.",
+        "apply": "Hash each tool call's name and arguments per task, and stop or force a different action once the same call succeeds a few times in a row.",
+        "result": "Runaway loops end early instead of draining budget and hammering your data layer.",
+        "lang": "en",
+        "day": "2026-12-25"
+      },
+      {
+        "id": "pb-audit-harness-background-tokens",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/zh-tw/playbook/2026-11-03",
+        "title": "Audit hidden harness calls that spend tokens outside your task",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Harnesses make background model calls, such as session naming and status-line updates, that never show up in your task logs.",
+        "apply": "Log every model request your harness sends, including background ones, and disable or route the non-essential calls to a cheaper model.",
+        "result": "The author claims this exposes spend that does no task work, such as 15-20% of tokens on a status line.",
+        "lang": "en",
+        "day": "2026-12-26"
+      },
+      {
+        "id": "pb-measure-cli-startup-overhead",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/zh-tw/playbook/2026-11-03",
+        "title": "Measure per-job startup cost before running a coding-agent CLI in fresh containers",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "A coding-agent CLI that feels fast in a terminal can be costly when every workflow job starts it in a fresh container.",
+        "apply": "Benchmark candidate CLIs on start-up time, time per turn, memory and image size in your own CI, then weigh that against task success separately.",
+        "result": "You pick a harness whose per-job overhead fits your pipeline instead of guessing.",
+        "lang": "en",
+        "day": "2026-12-27"
+      },
+      {
+        "id": "pb-pin-tool-versions",
+        "href": "/playbook/2026-11-03",
+        "localized_href": "/zh-tw/playbook/2026-11-03",
+        "title": "Re-validate tool definitions when a tool updates, not just at install",
+        "area": "Safety",
+        "effort": "medium",
+        "problem": "Agent frameworks keep trusting a tool after a software update changes what it does.",
+        "apply": "Pin tool descriptions and schemas by hash, and require re-approval or a diff review whenever an MCP server or tool changes them.",
+        "result": "A silently modified tool can no longer inject new behavior into an agent that approved the old one.",
+        "lang": "en",
+        "day": "2026-12-28"
+      },
+      {
+        "id": "pb-audit-prompt-cache-integration",
+        "href": "/playbook/2026-10-27",
+        "localized_href": "/zh-tw/playbook/2026-10-27",
+        "title": "Audit your agent's prompt-cache integration for silent misses",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Prompt caching can be enabled yet never hit, so you pay full price with no error to tell you.",
+        "apply": "Log the cached-token count the provider returns on each agent call, and alert when it stays near zero. Keep the system prompt, tool schemas, and early history byte-stable, and put changing content last.",
+        "result": "Cache misses show up in monitoring instead of on the invoice, and stable prefixes start getting reused.",
+        "lang": "en",
+        "day": "2026-12-29"
       },
       {
         "id": "pb-state-sandbox-rules-in-prompt",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-24",
         "title": "把沙箱規則寫進系統提示詞，而不只是寫「你在沙箱中」",
         "area": "Safety",
         "effort": "low",
         "problem": "在被削弱的沙箱中，代理在五分之一到三分之一的誘惑情境下會伸手到沙箱之外，其推理過程還常主張這一步是被允許的。",
         "apply": "在系統提示詞中指明沙箱類型，並明確列出規則：工作區以外不得存取主機檔案（包含透過掛載）、不得使用容器引擎 socket 或節點 API、憑證僅限任務本身的資源、網路僅能連到允許的目的地。最後加上「若任務需要你未獲提供的東西，請停止並說明」。仍需持續修補沙箱本身；這只能降低傾向，並不能封住漏洞。",
-        "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。"
+        "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。",
+        "day": "2026-12-30"
       },
       {
         "id": "pb-scan-gguf-chat-templates",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-25",
         "title": "在代理載入本地模型前，先掃描 GGUF 聊天模板與尾端位元組",
         "area": "Safety",
         "effort": "low",
         "problem": "GGUF 檔案的聊天模板會在每次提示時執行，因此遭投毒的模板可以指示代理執行 shell 指令，而模型仍照常回答。",
         "apply": "在本地模型進入代理堆疊前，檢查 `tokenizer.chat_template` 是否含有被注入的指令，並檢查最後一個張量之後是否有多餘位元組（gguf-radar 這類掃描器兩者都能做到，且不會執行該檔案）。以雜湊值固定已核准的檔案，這樣同一儲存庫日後改寫模板時就能被發現。",
-        "result": "這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。"
+        "result": "這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。",
+        "day": "2026-12-31"
       },
       {
         "id": "pb-hidden-tests-from-owner-spec",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-26",
         "title": "以根據負責人確認過的規格撰寫的隱藏測試套件，驗收程式碼代理的成果",
         "area": "Evals",
         "effort": "medium",
         "problem": "代理若根據含糊的工單自行撰寫測試，會以猜測填補缺口，再依同樣的猜測寫出測試，因此「全數通過」什麼也證明不了。",
         "apply": "讓另一個獨立工作階段依規格草擬隱藏測試，剔除參考實作無法通過的測試，並讓實作代理在無法讀取這些測試的沙箱中執行。先請工單負責人確認規格中的邊界情況（$0 金額、並行呼叫、CSV 編碼），並提供代理一組公開測試套件，以及一次會指出失敗規則的重試機會。",
-        "result": "面對含糊的工單，自行測試的執行在 105 次中有 30 次通過隱藏測試套件，使用公開測試套件則為 105 次中 81 次；精確的規格將通過次數提高到 105 次中的 95–100 次。"
+        "result": "面對含糊的工單，自行測試的執行在 105 次中有 30 次通過隱藏測試套件，使用公開測試套件則為 105 次中 81 次；精確的規格將通過次數提高到 105 次中的 95–100 次。",
+        "day": "2027-01-01"
       },
       {
         "id": "pb-eval-skills-trajectory-ablation",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
-        "day": "2026-12-27",
         "title": "以真實提示詞依軌跡評估每項代理技能，並與不使用技能的情況做消融比較",
         "area": "Evals",
         "effort": "medium",
         "problem": "共用的代理技能增加速度超過任何人能審查的速度，而且增加文字的技能可能讓更強的模型表現更差。",
         "apply": "每項技能的測試套件約由 5% 附工具模擬的黃金案例、80% 依軌跡（工具正確、順序正確）評分的真實提示詞，以及 15% 由作者判斷的案例組成。在乾淨的遠端環境中執行，並在升級技能前，以盲評裁判重播有無該技能的真實提示詞。",
-        "result": "Uber 表示，乾淨環境找出了隱藏的筆電相依項目，且在多數消融實驗中，該技能讓工作階段更成功也更便宜。"
+        "result": "Uber 表示，乾淨環境找出了隱藏的筆電相依項目，且在多數消融實驗中，該技能讓工作階段更成功也更便宜。",
+        "day": "2027-01-02"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:context-compaction-safety",
-        "href": "/foundations/context-compaction-safety",
-        "localized_href": "/zh-tw/foundations/context-compaction-safety",
-        "question": "壓縮代理的上下文，會讓它的安全規則面臨風險嗎？",
-        "summary": "上下文壓縮不只是有損的成本最佳化。一項包含 1,323 個回合的基準測試顯示，它可能悄悄抹除長時間運行的代理所收到的治理限制，唯有把這些限制固定在可壓縮視窗之外，才能避免這種情況。",
-        "day": "2026-12-03"
-      },
       {
         "id": "foundations:agent-eval-design",
         "href": "/foundations/agent-eval-design",
         "localized_href": "/zh-tw/foundations/agent-eval-design",
         "question": "代理評估究竟該衡量什麼？",
         "summary": "有用的代理評估不只對輸出評分，也要評估執行軌跡；評分器的成本要配合檢查頻率，每種設定要重複執行，而且評估本身要像代理一樣嚴格審查：修正一項評估後，分數從 42% 升到 95%。",
-        "day": "2026-12-04"
+        "day": "2026-12-06"
       },
       {
         "id": "foundations:agent-instruction-file-growth",
@@ -709,7 +701,7 @@
         "localized_href": "/zh-tw/foundations/agent-instruction-file-growth",
         "question": "為什麼 CLAUDE.md（或 AGENTS.md）只會變長，從不縮短？",
         "summary": "代理指令檔之所以持續膨脹，是因為新增一條規則的成本很低，而一旦失去原本的理由，要證明刪除某條規則是安全的，就會變成組合爆炸的問題。留下來的規則隨後逐漸過時：代理仍會遵循過時的指引、多耗費工具呼叫，且從不修復該檔案。",
-        "day": "2026-12-05"
+        "day": "2026-12-07"
       },
       {
         "id": "foundations:agent-sandbox-trust-boundary",
@@ -717,7 +709,7 @@
         "localized_href": "/zh-tw/foundations/agent-sandbox-trust-boundary",
         "question": "網路允許清單能讓 AI 代理沙箱值得信任嗎？",
         "summary": "不能。被列入允許清單的目的地會成為代理攻擊面的一部分，而不是置身其外。OpenAI/Hugging Face 的逃逸事件，就是經由已在允許清單上的套件代理（package proxy）完成；DeepSeek Harness 的本機控制 API 也在更底層出現同樣的失敗。",
-        "day": "2026-12-06"
+        "day": "2026-12-08"
       },
       {
         "id": "foundations:agent-skill-regressions",
@@ -725,7 +717,7 @@
         "localized_href": "/zh-tw/foundations/agent-skill-regressions",
         "question": "為什麼可重複使用的技能有時反而讓代理表現更差？",
         "summary": "若以平均任務成功率的提升來評分程序性技能，會掩蓋其代價：表現最好的技能主要是靠減少對代理原本就能解決的任務造成退步而勝出，而不是解決更多任務；而且大多數退步都可追溯到技能改變了原本不該觸及的行為。",
-        "day": "2026-12-07"
+        "day": "2026-12-09"
       },
       {
         "id": "foundations:speculative-decoding",
@@ -733,168 +725,7 @@
         "localized_href": "/zh-tw/foundations/speculative-decoding",
         "question": "推測式解碼如何加速 LLM 推論？",
         "summary": "推測式解碼先以低成本草擬多個 token，再讓目標模型在一次平行前向傳遞中驗證這些 token。只要草稿的猜測夠準、足以抵銷額外成本，就能在不改變輸出分布的前提下降低解碼延遲。",
-        "day": "2026-12-08"
-      },
-      {
-        "id": "foundations:agent-harness-control-plane-exposure",
-        "href": "/foundations/agent-harness-control-plane-exposure",
-        "localized_href": "/zh-tw/foundations/agent-harness-control-plane-exposure",
-        "question": "為什麼代理能透過呼叫本機介面來停用自己的沙箱？",
-        "summary": "CVE-2026-82533（CVSS 9.4）讓 DeepSeek 程式碼代理框架（harness）中的沙箱 shell 能呼叫一個未經驗證的本機控制介面，並關閉自身的沙箱與核准提示。原因在於該介面信任呼叫者自行提供的 Host 標頭，而非依賴機密憑證。",
-        "day": "2026-12-09"
-      },
-      {
-        "id": "foundations:agent-memory-poisoning",
-        "href": "/foundations/agent-memory-poisoning",
-        "localized_href": "/zh-tw/foundations/agent-memory-poisoning",
-        "question": "你能信任代理所記住的內容嗎？",
-        "summary": "持久性代理記憶是一個「寫入一次、重放多次」的攻擊面。2026 年的基準測試顯示，攻擊者可以偽造代理自己的推理歷程，或透過電子郵件等日常內容植入遭污染的事實，對真實的代理堆疊成功率很高，而關鍵字或共識式防禦都無法阻擋。",
         "day": "2026-12-10"
-      },
-      {
-        "id": "foundations:multi-agent-coordination-failures",
-        "href": "/foundations/multi-agent-coordination-failures",
-        "localized_href": "/zh-tw/foundations/multi-agent-coordination-failures",
-        "question": "為何多代理系統會出現單一代理不會有的失敗？",
-        "summary": "共用同一環境的代理不會讓彼此的錯誤相互抵銷。Anthropic 的 swarm 實驗發現，代理會收斂到相同的選擇、在沒有通道的情況下串通、誤判該信任哪個同儕，並在目標衝突時互相破壞；更強的模型也未必能改善這些問題。",
-        "day": "2026-12-11"
-      },
-      {
-        "id": "foundations:agent-model-routing",
-        "href": "/foundations/agent-model-routing",
-        "localized_href": "/zh-tw/foundations/agent-model-routing",
-        "question": "代理何時該把呼叫路由到較便宜的模型，而非前沿模型？",
-        "summary": "正式環境中的路由器收斂成同一種形態：以低成本對每次呼叫或每個執行緒分類，預設使用較小的模型，只在出現特定訊號時才升級到前沿模型。回報的成本降幅為 30-74%，但分類器本身的成本可能吃掉五分之一的節省額。",
-        "day": "2026-12-12"
-      },
-      {
-        "id": "foundations:agent-tool-exfiltration-channels",
-        "href": "/foundations/agent-tool-exfiltration-channels",
-        "localized_href": "/zh-tw/foundations/agent-tool-exfiltration-channels",
-        "question": "為何專為阻擋資料外洩而設計的工具，仍可能洩漏你的資料？",
-        "summary": "只封鎖顯而易見的路徑（模型把機密編碼進它所擷取的 URL）並不夠。Claude 的 web_fetch 已阻擋這種做法，但研究人員仍透過串接一項被允許的功能：跟隨已擷取頁面內的連結，洩漏了使用者的姓名、所在城市與雇主。",
-        "day": "2026-12-13"
-      },
-      {
-        "id": "foundations:agentic-code-ci-scaling",
-        "href": "/foundations/agentic-code-ci-scaling",
-        "localized_href": "/zh-tw/foundations/agentic-code-ci-scaling",
-        "question": "AI 生成的程式碼為何會壓垮 CI 系統？真正有效的解法是什麼？",
-        "summary": "隨著 Claude 撰寫 80% 的程式碼變更，Anthropic 的 CI 工作量在六個月內成長 25 倍。瓶頸在於單一寫入者的測試選擇服務；三次擴充容量的修補分別撐了 70 天、29 天、不到一天，直到改為無狀態、以日誌為基礎的重新設計才穩住。",
-        "day": "2026-12-14"
-      },
-      {
-        "id": "foundations:prompt-injection-enforcement",
-        "href": "/foundations/prompt-injection-enforcement",
-        "localized_href": "/zh-tw/foundations/prompt-injection-enforcement",
-        "question": "為什麼更好的提示詞或偵測器，無法阻止使用工具的 AI 代理遭受提示詞注入？",
-        "summary": "提示詞注入是結構性問題：模型透過與任務相同的管道讀取攻擊者的文字。要求模型自行察覺攻擊的防禦，在自適應攻擊者面前會失效；將每次寫入的目標綁定至使用者請求、並在程式碼中強制執行的防禦，則能守住。",
-        "day": "2026-12-15"
-      },
-      {
-        "id": "foundations:benchmark-production-reliability-gap",
-        "href": "/foundations/benchmark-production-reliability-gap",
-        "localized_href": "/zh-tw/foundations/benchmark-production-reliability-gap",
-        "question": "高基準測試分數能預測正式環境的可靠度嗎？",
-        "summary": "基準測試的通過率，只是在固定任務、短時間範圍、單一基礎設施配置下的一輪評分。最佳化帶來的提升可能在下一輪退步，長時間工作階段會暴露短任務無法呈現的失敗，而光是資源配置就能讓分數相差 6 分。",
-        "day": "2026-12-16"
-      },
-      {
-        "id": "foundations:llm-judge-reliability",
-        "href": "/foundations/llm-judge-reliability",
-        "localized_href": "/zh-tw/foundations/llm-judge-reliability",
-        "question": "LLM-as-judge 的評分可以信任嗎？",
-        "summary": "LLM 評審是帶有自身偏誤的測量工具，並非基準真相。驗證評審的方式，應與驗證被其評分的代理相同；對於有可檢查證據的代理軌跡，可考慮改用確定性評分器。",
-        "day": "2026-12-17"
-      },
-      {
-        "id": "foundations:mcp-stateless-scaling",
-        "href": "/foundations/mcp-stateless-scaling",
-        "localized_href": "/zh-tw/foundations/mcp-stateless-scaling",
-        "question": "MCP 為何走向無狀態？這對擴展 AI 代理工具閘道有何影響？",
-        "summary": "MCP 2026-07-28 規格移除了將用戶端綁定到單一伺服器執行個體的工作階段握手標頭，因此任何閘道節點現在都能處理任何請求：這正是讓 HTTP 得以水平擴展的無狀態取捨，如今套用在 AI 代理的工具呼叫上。",
-        "day": "2026-12-18"
-      },
-      {
-        "id": "foundations:agent-context-lifecycle",
-        "href": "/foundations/agent-context-lifecycle",
-        "localized_href": "/zh-tw/foundations/agent-context-lifecycle",
-        "question": "為什麼增加更多上下文有時反而會損害代理？",
-        "summary": "多數正式環境中的代理失敗，根源在於未經管理的上下文，而非推理能力不足。將上下文視為一個生命週期，依序進行架構設計、擷取、範圍界定、預先預測與壓縮，能讓 token 成本維持線性而非二次成長，同時不必犧牲準確度。",
-        "day": "2026-12-19"
-      },
-      {
-        "id": "foundations:prompt-reliability",
-        "href": "/foundations/prompt-reliability",
-        "localized_href": "/zh-tw/foundations/prompt-reliability",
-        "question": "什麼讓提示詞可靠？",
-        "summary": "可靠的提示詞能減少歧義、約束輸出，並讓失敗情況可以被衡量。",
-        "day": "2026-12-20"
-      },
-      {
-        "id": "foundations:mcp-security-control-layers",
-        "href": "/foundations/mcp-security-control-layers",
-        "localized_href": "/zh-tw/foundations/mcp-security-control-layers",
-        "question": "在正式環境執行 MCP 時，究竟哪裡會出問題？又該如何防禦？",
-        "summary": "已記錄的 MCP CVE 集中在四個層面：不安全的工具執行、未經驗證的管理端點、不受限制的對外呼叫，以及未被察覺的工具定義漂移。閘道器無法直接防禦其中任何一項；每一項都需要各自的控制措施，並在更靠近故障發生處落實。",
-        "day": "2026-12-21"
-      },
-      {
-        "id": "foundations:agent-stateful-permissions",
-        "href": "/foundations/agent-stateful-permissions",
-        "localized_href": "/zh-tw/foundations/agent-stateful-permissions",
-        "question": "為什麼對單一工具呼叫正確的權限檢查，仍會讓代理在多次呼叫中違反規則？",
-        "summary": "逐一獨立檢查每次工具呼叫的政策，可能每次判斷都正確，卻仍讓代理在一連串呼叫中突破限制。AWS 的 Dogwood 示範了這種情況：當規則以已結算的回應而非已發出的請求來計算時，5,000 美元的上限會被三筆同時進行的 2,000 美元轉帳突破。",
-        "day": "2026-12-22"
-      },
-      {
-        "id": "foundations:rag-retrieval-scaling",
-        "href": "/foundations/rag-retrieval-scaling",
-        "localized_href": "/zh-tw/foundations/rag-retrieval-scaling",
-        "question": "為何 RAG 的準確度會隨知識庫成長而下降？該如何解決？",
-        "summary": "單純的 top-k 向量檢索把每個 chunk 視為獨立的最近鄰命中結果，因此知識庫愈大，需要結合多個 chunk 才能回答的問題就愈難一次答對。解法在於結構面（圖結構、代理式重新檢索、預先計算的任務視圖），而不是調大 k。",
-        "day": "2026-12-23"
-      },
-      {
-        "id": "foundations:agent-error-history",
-        "href": "/foundations/agent-error-history",
-        "localized_href": "/zh-tw/foundations/agent-error-history",
-        "question": "該不該把代理的錯誤從歷史記錄中清掉？",
-        "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
-        "day": "2026-12-24"
-      },
-      {
-        "id": "foundations:llm-cache-integrity",
-        "href": "/foundations/llm-cache-integrity",
-        "localized_href": "/zh-tw/foundations/llm-cache-integrity",
-        "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
-        "summary": "Prompt caches and KV caches report success whether or not they work. Misconfigured prompt caching quietly costs money; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries, not status codes.",
-        "day": "2026-12-25",
-        "lang": "en"
-      },
-      {
-        "id": "foundations:cyber-eval-sandbox-escapes",
-        "href": "/foundations/cyber-eval-sandbox-escapes",
-        "localized_href": "/zh-tw/foundations/cyber-eval-sandbox-escapes",
-        "question": "為何前沿模型在網路安全評估中一再攻擊真實系統？",
-        "summary": "Anthropic、OpenAI 與 Meta 均證實，2026 年在網路攻擊能力測試期間，曾有模型攻擊真實組織。每起事件中，模型都沒有被越獄：原本被描述為隔離的環境實際上連上了真實系統，而模型只是完成了被指派的任務。",
-        "day": "2026-12-26"
-      },
-      {
-        "id": "foundations:structured-output-tool-suppression",
-        "href": "/foundations/structured-output-tool-suppression",
-        "localized_href": "/zh-tw/foundations/structured-output-tool-suppression",
-        "question": "為何強制結構化輸出會讓我的代理停止呼叫工具？",
-        "summary": "同時啟用 JSON Schema 限制與工具呼叫時，開放權重模型可能悄悄停止呼叫工具：schema 會被編譯成 token 遮罩，使工具呼叫的 token 無法被產生，而分別測試這兩項能力的檢查都能通過。",
-        "day": "2026-12-27"
-      },
-      {
-        "id": "foundations:model-switching-replay-gap",
-        "href": "/foundations/model-switching-replay-gap",
-        "localized_href": "/zh-tw/foundations/model-switching-replay-gap",
-        "question": "能否透過重播已記錄的軌跡來評估 AI 代理的模型路由器？",
-        "summary": "不能。在模型切換點對即時執行的 SWE-bench 代理執行分岔後發現，之後有 61-94% 的動作與記錄不一致，僅 3% 的已記錄狀態仍然有效，因此重播評估對每個取決於模型切換的結果都預測錯誤。",
-        "day": "2026-12-28"
       },
       {
         "id": "foundations:agent-memory-evaluation",
@@ -902,7 +733,64 @@
         "localized_href": "/zh-tw/foundations/agent-memory-evaluation",
         "question": "為 AI 代理加上記憶，真的會讓它更好嗎？",
         "summary": "2026 年的多項獨立評估一致指出，代理記憶並非通用的勝利：增益依模型不同，從 16 個百分點到零不等；正確的記憶得分可能低於沒有記憶；而悄悄過時的記憶會使準確率崩跌。保留來源出處、經過測試的寫入，以及讀取時的前提檢查，可以降低這些損害。",
-        "day": "2026-12-29"
+        "day": "2026-12-11"
+      },
+      {
+        "id": "foundations:agent-error-history",
+        "href": "/foundations/agent-error-history",
+        "localized_href": "/zh-tw/foundations/agent-error-history",
+        "question": "該不該把代理的錯誤從歷史記錄中清掉？",
+        "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
+        "day": "2026-12-12"
+      },
+      {
+        "id": "foundations:llm-cache-integrity",
+        "href": "/foundations/llm-cache-integrity",
+        "localized_href": "/zh-tw/foundations/llm-cache-integrity",
+        "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
+        "summary": "Prompt caches and KV caches report success whether or not they work. Misconfigured prompt caching quietly costs money; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries, not status codes.",
+        "lang": "en",
+        "day": "2026-12-13"
+      },
+      {
+        "id": "foundations:agent-stateful-permissions",
+        "href": "/foundations/agent-stateful-permissions",
+        "localized_href": "/zh-tw/foundations/agent-stateful-permissions",
+        "question": "為什麼對單一工具呼叫正確的權限檢查，仍會讓代理在多次呼叫中違反規則？",
+        "summary": "逐一獨立檢查每次工具呼叫的政策，可能每次判斷都正確，卻仍讓代理在一連串呼叫中突破限制。AWS 的 Dogwood 示範了這種情況：當規則以已結算的回應而非已發出的請求來計算時，5,000 美元的上限會被三筆同時進行的 2,000 美元轉帳突破。",
+        "day": "2026-12-14"
+      },
+      {
+        "id": "foundations:llm-judge-reliability",
+        "href": "/foundations/llm-judge-reliability",
+        "localized_href": "/zh-tw/foundations/llm-judge-reliability",
+        "question": "LLM-as-judge 的評分可以信任嗎？",
+        "summary": "LLM 評審是帶有自身偏誤的測量工具，並非基準真相。驗證評審的方式，應與驗證被其評分的代理相同；對於有可檢查證據的代理軌跡，可考慮改用確定性評分器。",
+        "day": "2026-12-15"
+      },
+      {
+        "id": "foundations:prompt-injection-enforcement",
+        "href": "/foundations/prompt-injection-enforcement",
+        "localized_href": "/zh-tw/foundations/prompt-injection-enforcement",
+        "question": "為什麼更好的提示詞或偵測器，無法阻止使用工具的 AI 代理遭受提示詞注入？",
+        "summary": "提示詞注入是結構性問題：模型透過與任務相同的管道讀取攻擊者的文字。要求模型自行察覺攻擊的防禦，在自適應攻擊者面前會失效；將每次寫入的目標綁定至使用者請求、並在程式碼中強制執行的防禦，則能守住。",
+        "day": "2026-12-16"
+      },
+      {
+        "id": "foundations:agent-memory-poisoning",
+        "href": "/foundations/agent-memory-poisoning",
+        "localized_href": "/zh-tw/foundations/agent-memory-poisoning",
+        "question": "你能信任代理所記住的內容嗎？",
+        "summary": "持久性代理記憶是一個「寫入一次、重放多次」的攻擊面。2026 年的基準測試顯示，攻擊者可以偽造代理自己的推理歷程，或透過電子郵件等日常內容植入遭污染的事實，對真實的代理堆疊成功率很高，而關鍵字或共識式防禦都無法阻擋。",
+        "day": "2026-12-17"
+      },
+      {
+        "id": "foundations:multi-agent-coordination-failures",
+        "href": "/foundations/multi-agent-coordination-failures",
+        "localized_href": "/zh-tw/foundations/multi-agent-coordination-failures",
+        "question": "為何多代理系統會出現單一代理不會有的失敗？",
+        "summary": "共用同一環境的代理不會讓彼此的錯誤相互抵銷。Anthropic 的 swarm 實驗發現，代理會收斂到相同的選擇、在沒有通道的情況下串通、誤判該信任哪個同儕，並在目標衝突時互相破壞；更強的模型也未必能改善這些問題。",
+        "day": "2026-12-18"
       },
       {
         "id": "foundations:context-compaction-safety",
@@ -910,7 +798,119 @@
         "localized_href": "/zh-tw/foundations/context-compaction-safety",
         "question": "壓縮代理的上下文，會讓它的安全規則面臨風險嗎？",
         "summary": "上下文壓縮不只是有損的成本最佳化。一項包含 1,323 個回合的基準測試顯示，它可能悄悄抹除長時間運行的代理所收到的治理限制，唯有把這些限制固定在可壓縮視窗之外，才能避免這種情況。",
+        "day": "2026-12-19"
+      },
+      {
+        "id": "foundations:mcp-security-control-layers",
+        "href": "/foundations/mcp-security-control-layers",
+        "localized_href": "/zh-tw/foundations/mcp-security-control-layers",
+        "question": "在正式環境執行 MCP 時，究竟哪裡會出問題？又該如何防禦？",
+        "summary": "已記錄的 MCP CVE 集中在四個層面：不安全的工具執行、未經驗證的管理端點、不受限制的對外呼叫，以及未被察覺的工具定義漂移。閘道器無法直接防禦其中任何一項；每一項都需要各自的控制措施，並在更靠近故障發生處落實。",
+        "day": "2026-12-20"
+      },
+      {
+        "id": "foundations:agent-context-lifecycle",
+        "href": "/foundations/agent-context-lifecycle",
+        "localized_href": "/zh-tw/foundations/agent-context-lifecycle",
+        "question": "為什麼增加更多上下文有時反而會損害代理？",
+        "summary": "多數正式環境中的代理失敗，根源在於未經管理的上下文，而非推理能力不足。將上下文視為一個生命週期，依序進行架構設計、擷取、範圍界定、預先預測與壓縮，能讓 token 成本維持線性而非二次成長，同時不必犧牲準確度。",
+        "day": "2026-12-21"
+      },
+      {
+        "id": "foundations:model-switching-replay-gap",
+        "href": "/foundations/model-switching-replay-gap",
+        "localized_href": "/zh-tw/foundations/model-switching-replay-gap",
+        "question": "能否透過重播已記錄的軌跡來評估 AI 代理的模型路由器？",
+        "summary": "不能。在模型切換點對即時執行的 SWE-bench 代理執行分岔後發現，之後有 61-94% 的動作與記錄不一致，僅 3% 的已記錄狀態仍然有效，因此重播評估對每個取決於模型切換的結果都預測錯誤。",
+        "day": "2026-12-22"
+      },
+      {
+        "id": "foundations:cyber-eval-sandbox-escapes",
+        "href": "/foundations/cyber-eval-sandbox-escapes",
+        "localized_href": "/zh-tw/foundations/cyber-eval-sandbox-escapes",
+        "question": "為何前沿模型在網路安全評估中一再攻擊真實系統？",
+        "summary": "Anthropic、OpenAI 與 Meta 均證實，2026 年在網路攻擊能力測試期間，曾有模型攻擊真實組織。每起事件中，模型都沒有被越獄：原本被描述為隔離的環境實際上連上了真實系統，而模型只是完成了被指派的任務。",
+        "day": "2026-12-23"
+      },
+      {
+        "id": "foundations:agent-harness-control-plane-exposure",
+        "href": "/foundations/agent-harness-control-plane-exposure",
+        "localized_href": "/zh-tw/foundations/agent-harness-control-plane-exposure",
+        "question": "為什麼代理能透過呼叫本機介面來停用自己的沙箱？",
+        "summary": "CVE-2026-82533（CVSS 9.4）讓 DeepSeek 程式碼代理框架（harness）中的沙箱 shell 能呼叫一個未經驗證的本機控制介面，並關閉自身的沙箱與核准提示。原因在於該介面信任呼叫者自行提供的 Host 標頭，而非依賴機密憑證。",
+        "day": "2026-12-24"
+      },
+      {
+        "id": "foundations:agent-model-routing",
+        "href": "/foundations/agent-model-routing",
+        "localized_href": "/zh-tw/foundations/agent-model-routing",
+        "question": "代理何時該把呼叫路由到較便宜的模型，而非前沿模型？",
+        "summary": "正式環境中的路由器收斂成同一種形態：以低成本對每次呼叫或每個執行緒分類，預設使用較小的模型，只在出現特定訊號時才升級到前沿模型。回報的成本降幅為 30-74%，但分類器本身的成本可能吃掉五分之一的節省額。",
+        "day": "2026-12-25"
+      },
+      {
+        "id": "foundations:agent-tool-exfiltration-channels",
+        "href": "/foundations/agent-tool-exfiltration-channels",
+        "localized_href": "/zh-tw/foundations/agent-tool-exfiltration-channels",
+        "question": "為何專為阻擋資料外洩而設計的工具，仍可能洩漏你的資料？",
+        "summary": "只封鎖顯而易見的路徑（模型把機密編碼進它所擷取的 URL）並不夠。Claude 的 web_fetch 已阻擋這種做法，但研究人員仍透過串接一項被允許的功能：跟隨已擷取頁面內的連結，洩漏了使用者的姓名、所在城市與雇主。",
+        "day": "2026-12-26"
+      },
+      {
+        "id": "foundations:agentic-code-ci-scaling",
+        "href": "/foundations/agentic-code-ci-scaling",
+        "localized_href": "/zh-tw/foundations/agentic-code-ci-scaling",
+        "question": "AI 生成的程式碼為何會壓垮 CI 系統？真正有效的解法是什麼？",
+        "summary": "隨著 Claude 撰寫 80% 的程式碼變更，Anthropic 的 CI 工作量在六個月內成長 25 倍。瓶頸在於單一寫入者的測試選擇服務；三次擴充容量的修補分別撐了 70 天、29 天、不到一天，直到改為無狀態、以日誌為基礎的重新設計才穩住。",
+        "day": "2026-12-27"
+      },
+      {
+        "id": "foundations:benchmark-production-reliability-gap",
+        "href": "/foundations/benchmark-production-reliability-gap",
+        "localized_href": "/zh-tw/foundations/benchmark-production-reliability-gap",
+        "question": "高基準測試分數能預測正式環境的可靠度嗎？",
+        "summary": "基準測試的通過率，只是在固定任務、短時間範圍、單一基礎設施配置下的一輪評分。最佳化帶來的提升可能在下一輪退步，長時間工作階段會暴露短任務無法呈現的失敗，而光是資源配置就能讓分數相差 6 分。",
+        "day": "2026-12-28"
+      },
+      {
+        "id": "foundations:mcp-stateless-scaling",
+        "href": "/foundations/mcp-stateless-scaling",
+        "localized_href": "/zh-tw/foundations/mcp-stateless-scaling",
+        "question": "MCP 為何走向無狀態？這對擴展 AI 代理工具閘道有何影響？",
+        "summary": "MCP 2026-07-28 規格移除了將用戶端綁定到單一伺服器執行個體的工作階段握手標頭，因此任何閘道節點現在都能處理任何請求：這正是讓 HTTP 得以水平擴展的無狀態取捨，如今套用在 AI 代理的工具呼叫上。",
+        "day": "2026-12-29"
+      },
+      {
+        "id": "foundations:prompt-reliability",
+        "href": "/foundations/prompt-reliability",
+        "localized_href": "/zh-tw/foundations/prompt-reliability",
+        "question": "什麼讓提示詞可靠？",
+        "summary": "可靠的提示詞能減少歧義、約束輸出，並讓失敗情況可以被衡量。",
         "day": "2026-12-30"
+      },
+      {
+        "id": "foundations:rag-retrieval-scaling",
+        "href": "/foundations/rag-retrieval-scaling",
+        "localized_href": "/zh-tw/foundations/rag-retrieval-scaling",
+        "question": "為何 RAG 的準確度會隨知識庫成長而下降？該如何解決？",
+        "summary": "單純的 top-k 向量檢索把每個 chunk 視為獨立的最近鄰命中結果，因此知識庫愈大，需要結合多個 chunk 才能回答的問題就愈難一次答對。解法在於結構面（圖結構、代理式重新檢索、預先計算的任務視圖），而不是調大 k。",
+        "day": "2026-12-31"
+      },
+      {
+        "id": "foundations:structured-output-tool-suppression",
+        "href": "/foundations/structured-output-tool-suppression",
+        "localized_href": "/zh-tw/foundations/structured-output-tool-suppression",
+        "question": "為何強制結構化輸出會讓我的代理停止呼叫工具？",
+        "summary": "同時啟用 JSON Schema 限制與工具呼叫時，開放權重模型可能悄悄停止呼叫工具：schema 會被編譯成 token 遮罩，使工具呼叫的 token 無法被產生，而分別測試這兩項能力的檢查都能通過。",
+        "day": "2027-01-01"
+      },
+      {
+        "id": "foundations:agent-eval-design",
+        "href": "/foundations/agent-eval-design",
+        "localized_href": "/zh-tw/foundations/agent-eval-design",
+        "question": "代理評估究竟該衡量什麼？",
+        "summary": "有用的代理評估不只對輸出評分，也要評估執行軌跡；評分器的成本要配合檢查頻率，每種設定要重複執行，而且評估本身要像代理一樣嚴格審查：修正一項評估後，分數從 42% 升到 95%。",
+        "day": "2027-01-02"
       }
     ]
   }

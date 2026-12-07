@@ -30,6 +30,7 @@ pipeline/traction.py refresh           -> data/processed/traction.json + each Br
    also looks up the judged pool rows a recap can take that need a vouch, so recap builds stay offline)
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
+pipeline/home_sections.py record       -> data/lesson/shown.json (the home page's technique and concept of today and tomorrow)
 pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
                                           + web/home-sections[-<code>].json (pipeline/home_sections.py)
 pipeline/render_home.py                -> web/{index,subscribe,offline,playbook}.html + web/<locale>/{index,subscribe,offline}.html (every language, from ui/templates/; web/<locale>/playbook.html only where data/i18n/<locale>/playbook/ exists) + web/site[-<code>].webmanifest (one web app manifest per language) + web/source-names.json (source display names for the recap shells) + web/ui-text-<code>.js (window.UI and t() for the shared scripts on generated static pages in that language)
@@ -309,7 +310,9 @@ See `docs/status/home-section-metrics.md`.
     (`<!-- sections-seed:start/end -->`). A registry of one builder per section
     id, in `config/home_sections.yaml` order. The same payload carries `lesson`,
     the Playbook technique and the Foundations concept the rail's "Today's
-    lesson" shows on each day (`schedule` lays the days out). Called by
+    lesson" shows on each day: the days on record in `data/lesson/shown.json`,
+    then the days planned after them. `record` (the hourly run, its only
+    writer) puts today and tomorrow on that record. Called by
     `render_static_pages.py`
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
@@ -650,8 +653,8 @@ See `docs/status/home-section-metrics.md`.
   - `home_sections.yaml` - the home sections: their order, each one's rhythm
     (`period_days`), whether it collapses once stale, item counts and the comment
     cap, and `lesson`: how many days of the rail lesson the payload holds, the
-    heaviest effort a technique may carry (`max_effort`) and how long a
-    technique is replayed (`replay_days`)
+    heaviest effort a technique may carry (`max_effort`) and how many of the
+    newest cards and concepts a day picks from
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -911,6 +914,12 @@ See `docs/status/home-section-metrics.md`.
   `pipeline/collect_skills.py run` via
   `skills-refresh.yml` (6h). Phase 1: no page or API reads `latest.json` yet.
   Schema: `docs/generated/db-schema.md`
+- `data/lesson/shown.json` - the record of the home page's lesson: every
+  Playbook card and Foundations concept that was the pick of a UTC day
+  (append-only per day, 180-day retention). `pipeline/home_sections.py record`
+  writes today and tomorrow in the hourly feed run and nothing else writes it;
+  the payload builder reads it. Offline, not in R2. Spec:
+  `docs/product-specs/home-sections.md`, "Today's lesson in the rail"
 - `data/watch/index.json` + `web/watch-data.json` - watchlist entities
   (`config/watch.yaml`) with their recent matching stories; written by
   `pipeline/watch.py build` in the feed run. The first feeds watchlist email

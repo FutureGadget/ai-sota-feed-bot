@@ -497,67 +497,132 @@ class SeedTest(FixtureTestCase):
         self.assertNotIn('lang="en"', home_sections.seed_block(self.build(), DEFAULT))
 
 
-class LessonScheduleTest(unittest.TestCase):
-    """``schedule(days, length, replay_days)``: which item shows on which day."""
+def _day(month: int, day: int) -> date:
+    return date(2026, month, day)
 
-    @staticmethod
-    def shown(days: tuple[str, ...], length: int, replay_days: int | None = None) -> dict[str, int]:
-        return dict(home_sections.schedule(days, length, replay_days))
 
-    def test_the_days_run_in_a_row_from_the_day_before_the_newest_item(self) -> None:
-        days = [day for day, _ in home_sections.schedule(("2026-12-04", "2026-12-02", "2026-11-20"), 5)]
-        self.assertEqual(days, ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"])
-        self.assertEqual(home_sections.schedule((), 5), ())
+class LessonLedgerTest(unittest.TestCase):
+    """What a day shows (``next_pick``), the record of it (``record``) and the days the payload holds (``lesson_days``)."""
 
-    def test_an_item_premieres_on_its_day_plus_its_place_among_the_items_of_that_day(self) -> None:
-        shown = self.shown(("2026-12-01",) * 3 + ("2026-11-24",), 6)
-        self.assertEqual(shown, {
-            "2026-11-30": 3,
-            "2026-12-01": 0, "2026-12-02": 1, "2026-12-03": 2,  # the third card of a Dec 1 edition premieres Dec 3
-            "2026-12-04": 3, "2026-12-05": 0,                    # then the one that has waited longest
-        })
+    OLD = [("a", "2026-11-24"), ("b", "2026-11-24"), ("c", "2026-11-24")]
+    NEW = [("n0", "2026-12-04"), ("n1", "2026-12-04")]
 
-    def test_the_newer_day_wins_a_shared_premiere_and_the_loser_is_replayed_first(self) -> None:
-        # The eighth card of the Nov 24 edition would premiere Dec 1, the day the Dec 1 edition starts.
-        shown = self.shown(("2026-12-01",) + ("2026-11-24",) * 8, 4)
-        self.assertEqual(shown, {"2026-11-30": 7, "2026-12-01": 0, "2026-12-02": 8, "2026-12-03": 1})
+    def test_an_open_day_shows_the_newest_item_never_shown_then_the_one_shown_longest_ago(self) -> None:
+        pool = self.NEW + self.OLD
+        self.assertIsNone(home_sections.next_pick(pool, {}, "2026-11-01"), "before every item's own day")
+        self.assertEqual(home_sections.next_pick(pool, {}, "2026-11-30"), "a", "the Dec 4 cards are not out yet")
+        self.assertEqual(home_sections.next_pick(pool, {"a": "2026-11-30"}, "2026-12-04"), "n0")
+        self.assertEqual(home_sections.next_pick(pool, {"a": "2026-11-30", "n0": "2026-12-04"}, "2026-12-05"), "n1", "an edition's cards in their order")
+        shown = {"b": "2026-12-01", "c": "2026-12-02", "a": "2026-12-03", "n0": "2026-12-04", "n1": "2026-12-05"}
+        self.assertEqual(home_sections.next_pick(pool, shown, "2026-12-06"), "b")
 
-    def test_an_item_is_replayed_only_for_its_replay_days_while_a_newer_one_can_be(self) -> None:
-        days = ("2026-12-01", "2026-09-01")
-        self.assertEqual(self.shown(days, 3, 60), {"2026-11-30": 1, "2026-12-01": 0, "2026-12-02": 0})
-        self.assertEqual(self.shown(days, 3), {"2026-11-30": 1, "2026-12-01": 0, "2026-12-02": 1})
-        # Nothing premiered in the 60 days before Nov 30, so the September item still fills it.
+    def test_the_record_runs_through_tomorrow_and_a_second_run_changes_nothing(self) -> None:
+        shown = home_sections.record({}, self.OLD, _day(12, 1))
+        self.assertEqual(shown, {"2026-12-01": ["a"], "2026-12-02": ["b"]})
+        self.assertEqual(home_sections.record(shown, self.OLD, _day(12, 1)), shown)
+        self.assertEqual(home_sections.record(shown, self.OLD, _day(12, 2))["2026-12-03"], ["c"])
 
-    def test_a_reader_never_meets_one_item_twice_in_two_weeks_as_editions_keep_coming(self) -> None:
-        # Six cards every second Tuesday, so eight days in fourteen are replays. The payload
-        # is rebuilt with each new edition, and a reader sees its fourteen days from that Tuesday.
-        tuesdays = [date(2026, 6, 2) + timedelta(weeks=2 * n) for n in range(14)]
-        seen: list[tuple[str, tuple[str, int]]] = []
-        for latest in range(5, len(tuesdays)):
-            editions = tuesdays[: latest + 1][::-1]
-            days = tuple(day.isoformat() for day in editions for _ in range(6))
-            cards = [(day.isoformat(), place) for day in editions for place in range(6)]
-            seen += [(shown_on, cards[index]) for shown_on, index in home_sections.schedule(days, 15, 60)[1:]]
-        self.assertEqual([day for day, _ in seen], sorted({day for day, _ in seen}), "one card a day, the days in a row")
-        last: dict[tuple[str, int], int] = {}
-        gaps = []
-        for position, (shown_on, card) in enumerate(seen):
-            if card in last:
-                gaps.append(position - last[card])
-                self.assertGreater(gaps[-1], 14, f"{card} again on {shown_on}")
-            last[card] = position
-        self.assertTrue(gaps, "the replays do come back to a card")
+    def test_days_the_run_missed_are_filled_in_order(self) -> None:
+        shown = home_sections.record({"2026-12-01": ["a"]}, self.OLD, _day(12, 5))
+        self.assertEqual(shown, {"2026-12-01": ["a"], "2026-12-02": ["b"], "2026-12-03": ["c"],
+                                 "2026-12-04": ["a"], "2026-12-05": ["b"], "2026-12-06": ["c"]})
 
-    def test_an_edition_appended_later_changes_no_earlier_day(self) -> None:
-        old = ("2026-11-24",) * 6 + ("2026-11-17",) * 6 + ("2026-11-10",) * 6
-        before = self.shown(old, 10, 60)
-        after = self.shown(("2026-12-01",) * 6 + old, 10, 60)
-        self.assertEqual(after["2026-11-30"], before["2026-11-30"] + 6, "the same card: six newer ones sit before it in the list")
+    def test_a_new_item_takes_today_from_a_replay_and_the_replaced_pick_stays_shown(self) -> None:
+        shown: dict[str, list[str]] = {}
+        for today in (_day(12, 1), _day(12, 2), _day(12, 3), _day(12, 4)):
+            shown = home_sections.record(shown, self.OLD, today)
+        self.assertEqual((shown["2026-12-04"], shown["2026-12-05"]), (["a"], ["b"]), "replays, before the edition lands")
+
+        # The Dec 4 edition lands after that morning's run.
+        shown = home_sections.record(shown, self.NEW + self.OLD, _day(12, 4))
+        self.assertEqual((shown["2026-12-04"], shown["2026-12-05"]), (["a", "n0"], ["b", "n1"]))
+        shown = home_sections.record(shown, self.NEW + self.OLD, _day(12, 5))
+        self.assertEqual(shown["2026-12-06"], ["c"], "a and b were met on Dec 4 and 5, so c has waited longest")
+
+    def test_a_new_item_leaves_a_pick_of_its_own_edition_or_a_newer_one_alone(self) -> None:
+        pool = [("n0", "2026-12-04"), ("n1", "2026-12-04"), ("n2", "2026-12-04"), ("late", "2026-11-30")] + self.OLD
+        shown = {"2026-12-03": ["a"], "2026-12-04": ["n0"], "2026-12-05": ["n1"]}
+        self.assertEqual(home_sections.record(shown, pool, _day(12, 4)), shown)
+
+    def test_the_record_keeps_half_a_year(self) -> None:
+        shown = home_sections.record({"2026-05-01": ["a"], "2026-11-30": ["b"]}, self.OLD, _day(12, 1))
+        self.assertEqual(list(shown), ["2026-11-30", "2026-12-01", "2026-12-02"])
+
+    def test_the_payload_days_are_the_record_from_yesterday_then_the_plan(self) -> None:
+        pool = self.NEW + self.OLD
+        shown = {"2026-12-02": ["b"], "2026-12-03": ["c"], "2026-12-04": ["a", "n0"], "2026-12-05": ["b", "n1"]}
+        days = home_sections.lesson_days(shown, pool, {ident for ident, _ in pool}, 6)
+        self.assertEqual(days, [
+            ("2026-12-03", "c"), ("2026-12-04", "n0"), ("2026-12-05", "n1"),  # on record: the last pick of each day
+            ("2026-12-06", "c"), ("2026-12-07", "a"), ("2026-12-08", "n0"),   # planned: shown longest ago first
+        ])
+        # A pick that can no longer be drawn gives the day back to the one it replaced.
+        self.assertEqual(home_sections.lesson_days(shown, pool, {"a", "b", "c", "n1"}, 2)[1], ("2026-12-04", "a"))
+
+    def test_with_nothing_on_record_the_days_start_before_the_newest_item(self) -> None:
+        pool = self.NEW + self.OLD
+        days = home_sections.lesson_days({}, pool, {ident for ident, _ in pool}, 4)
+        self.assertEqual(days, [("2026-12-03", "a"), ("2026-12-04", "n0"), ("2026-12-05", "n1"), ("2026-12-06", "b")])
+        self.assertEqual(home_sections.lesson_days({}, [], set(), 4), [])
+
+    def test_no_reader_meets_an_item_twice_in_two_weeks_while_the_catalogue_moves_under_the_record(self) -> None:
+        # Four months, hour by hour. Editions of six cards land on Tuesdays at 10:05 UTC
+        # (two weeks skipped, two weeks with a Friday edition too). On Thursdays at 18:15
+        # three concepts are updated and, every other week, a new one appears. The hourly
+        # run records at :26. Readers in Honolulu, UTC and Seoul look at 07:00, 13:00 and
+        # 22:00 local time, and right after each landing, before the run has recorded it.
+        start = datetime(2026, 9, 1)
+        cards = [(f"e{n}-{place}", (start.date() - timedelta(weeks=5 - n)).isoformat()) for n in range(5) for place in range(6)][::-1]
+        concepts = {f"k{n}": (start.date() - timedelta(days=3 * n + 1)).isoformat() for n in range(20)}
+        met: dict[tuple[int, str], dict[str, set[str]]] = {}
+        updates = 0
+
+        def pools() -> dict[str, list[tuple[str, str]]]:
+            return {"techniques": cards[:24], "concepts": sorted(concepts.items(), key=lambda item: (item[1], item[0]), reverse=True)}
+
+        # The record exists before the first reader does: the change that ships the lesson ships its first days.
+        ledger = {kind: home_sections.record({}, pool, start.date() - timedelta(days=1)) for kind, pool in pools().items()}
+
+        def look(now: datetime) -> None:
+            for offset in (-10, 0, 9):
+                local = now + timedelta(hours=offset)
+                if (local.hour, local.minute) not in ((7, 0), (13, 0), (22, 0)) and now.minute == 0:
+                    continue
+                for kind, pool in pools().items():
+                    days = dict(home_sections.lesson_days(ledger[kind], pool, {ident for ident, _ in pool} | {i for ids in ledger[kind].values() for i in ids}, 28))
+                    met.setdefault((offset, kind), {}).setdefault(local.date().isoformat(), set()).add(days[local.date().isoformat()])
+
+        for hour in range(24 * 120):
+            now = start + timedelta(hours=hour)
+            week = (now.date() - start.date()).days // 7
+            look(now)
+            if now.hour == 10 and week not in (5, 9) and (now.weekday() == 1 or (now.weekday() == 4 and week in (12, 13))):
+                cards[:0] = [(f"t{now:%m%d}-{place}", now.date().isoformat()) for place in range(6)]
+                look(now + timedelta(minutes=10))
+            if now.hour == 18 and now.weekday() == 3:
+                for slug in sorted(concepts)[updates % 17: updates % 17 + 3]:
+                    concepts[slug] = now.date().isoformat()
+                if week % 2:
+                    concepts[f"new{week}"] = now.date().isoformat()
+                updates += 3
+                look(now + timedelta(minutes=20))
+            ledger = {kind: home_sections.record(ledger[kind], pool, now.date()) for kind, pool in pools().items()}
+
+        self.assertEqual(len(met), 6)
+        for (offset, kind), by_day in met.items():
+            last: dict[str, str] = {}
+            for day in sorted(by_day):
+                for ident in sorted(by_day[day]):
+                    if ident in last:
+                        gap = (date.fromisoformat(day) - date.fromisoformat(last[ident])).days
+                        self.assertGreater(gap, 14, f"UTC{offset:+d} {kind}: {ident} on {last[ident]} and again on {day}")
+                    last[ident] = day
+            self.assertGreater(len(by_day), 110, f"UTC{offset:+d} {kind}: a pick on every day")
 
 
 class LessonTest(FixtureTestCase):
     def build(self, locale: str = DEFAULT, **cfg) -> dict:
-        return home_sections.build(locale, self.data, self.web, lesson_config={"days": 28, "max_effort": "medium", "replay_days": 60, **cfg})
+        return home_sections.build(locale, self.data, self.web, lesson_config={"days": 28, "max_effort": "medium", "techniques": 24, "concepts": 60, **cfg})
 
     def test_techniques_are_the_card_of_each_day(self) -> None:
         techniques = self.build()["lesson"]["techniques"]
@@ -587,8 +652,8 @@ class LessonTest(FixtureTestCase):
 
     def test_concepts_are_the_concept_of_each_day(self) -> None:
         concepts = self.build()["lesson"]["concepts"]
-        # Dec 3 replays what has waited longest, Dec 4 is the premiere of the concept updated that day.
-        self.assertEqual([c["id"].split(":")[1] for c in concepts[:5]], ["sandbox", "context", "older", "evals", "sandbox"])
+        # With nothing on record: the newest concept out by Dec 3, the one updated Dec 4 on its day, then the rest.
+        self.assertEqual([c["id"].split(":")[1] for c in concepts[:5]], ["evals", "context", "sandbox", "older", "evals"])
         self.assertEqual(concepts[1], {
             "id": "foundations:context", "href": "/foundations/context", "question": "Why context?",
             "summary": "Context is a lifecycle, not a buffer: see the guide and web_fetch.", "day": "2026-12-04",
@@ -653,7 +718,34 @@ class LessonTest(FixtureTestCase):
              "summary": _concept("x", "2026-01-01")["summary"].strip(), "updated": "2026-12-02", "lang": "en"},
         ])
 
-    def test_the_seed_carries_the_newest_technique_and_concept_whole_before_the_sections(self) -> None:
+    def test_the_recorded_days_are_what_the_payload_shows(self) -> None:
+        _write(self.data / "lesson/shown.json", {
+            "techniques": {"2026-12-06": ["card-3"], "2026-12-07": ["old-0", "card-4"], "2026-12-08": ["gone", "old-1"]},
+            "concepts": {"2026-12-07": ["foundations:older"], "2026-12-08": ["foundations:sandbox"]},
+        })
+        lesson = self.build()["lesson"]
+        self.assertEqual([(t["day"], t["id"]) for t in lesson["techniques"][:5]], [
+            ("2026-12-06", "card-3"), ("2026-12-07", "card-4"), ("2026-12-08", "old-1"),
+            ("2026-12-09", "card-0"), ("2026-12-10", "card-1"),  # planned: the cards never shown, newest first
+        ])
+        self.assertEqual([(c["day"], c["id"]) for c in lesson["concepts"][:3]], [
+            ("2026-12-06", "foundations:context"), ("2026-12-07", "foundations:older"), ("2026-12-08", "foundations:sandbox"),
+        ])
+        self.assertEqual(len(lesson["techniques"]), 28)
+
+    def test_the_hourly_record_writes_today_and_tomorrow_once(self) -> None:
+        cfg = {"days": 28, "max_effort": "medium", "techniques": 24, "concepts": 60}
+        ledger = home_sections.record_lesson(self.data, _day(12, 7), cfg)
+        self.assertEqual(ledger["techniques"], {"2026-12-07": ["card-0"], "2026-12-08": ["card-1"]})
+        self.assertEqual(ledger["concepts"], {"2026-12-07": ["foundations:context"], "2026-12-08": ["foundations:evals"]})
+        path = self.data / "lesson/shown.json"
+        written = path.read_text(encoding="utf-8")
+        self.assertEqual(json.loads(written), ledger)
+        home_sections.record_lesson(self.data, _day(12, 7), cfg)
+        self.assertEqual(path.read_text(encoding="utf-8"), written)
+        self.assertEqual(self.build()["lesson"]["techniques"][1]["id"], "card-0", "the payload's second day is the record's today")
+
+    def test_the_seed_carries_todays_technique_and_concept_whole_before_the_sections(self) -> None:
         payload = self.build(KO)
         seed = home_sections.seed_block(payload, KO)
         ui = locales.ui(KO)
