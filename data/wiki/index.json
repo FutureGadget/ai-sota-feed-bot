@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T18:09:19.118370+00:00",
+ "generated_at": "2026-12-07T16:57:43.927571+00:00",
  "areas": [
   {
    "area": "reliability",
@@ -263,7 +263,7 @@
    "title": "Agent token costs are unpredictable and easily run away",
    "area": "cost",
    "status": "active",
-   "summary": "A chatbot turn costs a predictable number of tokens; an agent can loop, re-read\nits whole context every step, spawn sub-agents, and call a model to grade its\nown work. The bill is a function of *behavior*, not request count, so one\nmisbehaving run or one topology choice can multiply spend before anyone sees\nthe invoice.",
+   "summary": "A chatbot turn costs a predictable number of tokens; an agent can loop, re-read\nits whole context every step, spawn sub-agents, and call a model to grade its\nown work. The bill is a function of behavior, not request count, so one\nmisbehaving run or one topology choice can multiply spend before anyone sees\nthe invoice.",
    "sections": [
     {
      "heading": "TL;DR",
@@ -2499,7 +2499,7 @@
    "title": "Measuring whether an agent actually worked is hard",
    "area": "evaluation",
    "status": "active",
-   "summary": "A chatbot is graded on its final answer; an agent has to be graded on what it\n*did* — the multi-step trajectory of tool calls, retries, and decisions that\nled there. Outputs are non-deterministic, \"correct-looking\" answers can come\nfrom broken paths, and a benchmark the agent has effectively memorized tells\nyou nothing about a new environment. Knowing whether an agent works in\nproduction is itself an unsolved engineering problem.",
+   "summary": "A chatbot is graded on its final answer; an agent has to be graded on what it\ndid — the multi-step trajectory of tool calls, retries, and decisions that\nled there. Outputs are non-deterministic, \"correct-looking\" answers can come\nfrom broken paths, and a benchmark the agent has effectively memorized tells\nyou nothing about a new environment. Knowing whether an agent works in\nproduction is itself an unsolved engineering problem.",
    "sections": [
     {
      "heading": "TL;DR",
@@ -5467,7 +5467,7 @@
    "title": "Agent loops multiply per-call latency into slow, expensive runs",
    "area": "latency",
    "status": "active",
-   "summary": "A chatbot waits on one model call; an agent waits on *many*, in sequence:\nplan, call a tool, read the result, decide again. The wall-clock a user feels\nis per-step latency multiplied by loop length, so a serving stack tuned for\nsingle-shot throughput can still leave an agent slow. Latency is the run-time\ntwin of [cost](/topic/agent-cost): the loop that runs up the bill also runs\nout the clock.",
+   "summary": "A chatbot waits on one model call; an agent waits on many, in sequence:\nplan, call a tool, read the result, decide again. The wall-clock a user feels\nis per-step latency multiplied by loop length, so a serving stack tuned for\nsingle-shot throughput can still leave an agent slow. Latency is the run-time\ntwin of cost: the loop that runs up the bill also runs\nout the clock.",
    "sections": [
     {
      "heading": "TL;DR",
@@ -10976,7 +10976,7 @@
    "title": "Agents give fluent, confident-looking output even when it's wrong",
    "area": "reliability",
    "status": "active",
-   "summary": "An agent can hallucinate a fact, skip a step, or misuse a tool and still\nreturn a fluent, confident-looking answer; nothing in the output signals that\nit's wrong. Deciding where to trust the model versus a deterministic tool, and\nmaking an agent prove its work rather than claim success, is a separate\nengineering problem from measuring that work afterward (see\n[agent evaluation](/topic/agent-evaluation)).",
+   "summary": "An agent can hallucinate a fact, skip a step, or misuse a tool and still\nreturn a fluent, confident-looking answer; nothing in the output signals that\nit's wrong. Deciding where to trust the model versus a deterministic tool, and\nmaking an agent prove its work rather than claim success, is a separate\nengineering problem from measuring that work afterward (see\nagent evaluation).",
    "sections": [
     {
      "heading": "TL;DR",
@@ -11135,7 +11135,7 @@
      "evidence": [
       {
        "sid": "1d06c773ba9e680e",
-       "title": "AWS Greenlight Uses Formal Logic to Constrain AI Agents"
+       "title": "New tool from AWS lets developers write mathematically guaranteed agent rules"
       }
      ],
      "also": [
@@ -12159,7 +12159,7 @@
     },
     {
      "sid": "1d06c773ba9e680e",
-     "title": "AWS Greenlight Uses Formal Logic to Constrain AI Agents"
+     "title": "New tool from AWS lets developers write mathematically guaranteed agent rules"
     },
     {
      "sid": "37c691023a63f570",
@@ -12374,7 +12374,7 @@
    "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
    "area": "grounding",
    "status": "active",
-   "summary": "A fluent agent answer isn't the same as a grounded one: the model will answer\npast what it actually retrieved unless the retrieval was current, the right\nslice, and cheap enough to fetch — and unless something checks that the\nanswer is actually backed by what came back. Grounding is the retrieval and\nattribution problem underneath [agent memory](/topic/agent-memory).",
+   "summary": "A fluent agent answer isn't the same as a grounded one: the model will answer\npast what it actually retrieved unless the retrieval was current, the right\nslice, and cheap enough to fetch — and unless something checks that the\nanswer is actually backed by what came back. Grounding is the retrieval and\nattribution problem underneath agent memory.",
    "sections": [
     {
      "heading": "TL;DR",
@@ -20045,7 +20045,7 @@
    "title": "Agent benchmarks: fixed tasks that exercise real tool use",
    "area": null,
    "status": "active",
-   "summary": "Pin down a fixed set of tasks with known good outcomes and run agents against\nthem repeatedly. Unlike model benchmarks, agent benchmarks have to exercise\n*tool use and multi-step trajectories* (booking, querying, fixing,\ncoordinating), so they double as integration tests for the whole agent, not\njust the model.",
+   "summary": "Pin down a fixed set of tasks with known good outcomes and run agents against\nthem repeatedly. Unlike model benchmarks, agent benchmarks have to exercise\ntool use and multi-step trajectories (booking, querying, fixing,\ncoordinating), so they double as integration tests for the whole agent, not\njust the model.",
    "sections": [
     {
      "heading": "TL;DR",
@@ -25618,7 +25618,7 @@
    "title": "Context compaction: summarize, compress, and curate the working set",
    "area": null,
    "status": "active",
-   "summary": "Keep memory *inside* the context window but small: summarize old turns,\ncompress history, and deliberately curate what stays in-context each step\n(\"context engineering\"). The agent forgets less because the working set is\nchosen, not just truncated.",
+   "summary": "Keep memory inside the context window but small: summarize old turns,\ncompress history, and deliberately curate what stays in-context each step\n(\"context engineering\"). The agent forgets less because the working set is\nchosen, not just truncated.",
    "sections": [
     {
      "heading": "TL;DR",
@@ -26368,7 +26368,7 @@
    "title": "Cost controls: budgets, metering, and per-task attribution",
    "area": null,
    "status": "active",
-   "summary": "Make agent spend observable and bounded: meter token usage per task, user, and\ntool; attribute it to the unit of work (a request, a PR); set budgets and hard\ncaps so a runaway loop trips a limit instead of the invoice; and cut fixed\noverhead with caching. These guardrails sit *around* an agent, complementing\nthe architectural levers that reduce the underlying token count.",
+   "summary": "Make agent spend observable and bounded: meter token usage per task, user, and\ntool; attribute it to the unit of work (a request, a PR); set budgets and hard\ncaps so a runaway loop trips a limit instead of the invoice; and cut fixed\noverhead with caching. These guardrails sit around an agent, complementing\nthe architectural levers that reduce the underlying token count.",
    "sections": [
     {
      "heading": "TL;DR",
@@ -29196,7 +29196,7 @@
    "title": "Speculative decoding: draft cheaply, verify in parallel",
    "area": null,
    "status": "active",
-   "summary": "Generate several candidate tokens cheaply with a small *draft* model (or a\nlightweight head), then let the full model verify them in a single parallel\nforward pass. Accepted tokens come \"for free,\" so latency drops without\nchanging the output distribution. It attacks the strictly sequential,\none-token-at-a-time decode that dominates an agent's wall-clock.",
+   "summary": "Generate several candidate tokens cheaply with a small draft model (or a\nlightweight head), then let the full model verify them in a single parallel\nforward pass. Accepted tokens come \"for free,\" so latency drops without\nchanging the output distribution. It attacks the strictly sequential,\none-token-at-a-time decode that dominates an agent's wall-clock.",
    "sections": [
     {
      "heading": "TL;DR",
@@ -29615,7 +29615,7 @@
    "title": "External knowledge base: vector and graph retrieval",
    "area": null,
    "status": "active",
-   "summary": "Push long-term memory *out* of the context window into an external store —\nembeddings in a vector index, and/or a knowledge graph of entities and\nrelations — and retrieve only the relevant slice at each step. This is how an\nagent \"remembers\" more than fits in a prompt.",
+   "summary": "Push long-term memory out of the context window into an external store —\nembeddings in a vector index, and/or a knowledge graph of entities and\nrelations — and retrieve only the relevant slice at each step. This is how an\nagent \"remembers\" more than fits in a prompt.",
    "sections": [
     {
      "heading": "TL;DR",
