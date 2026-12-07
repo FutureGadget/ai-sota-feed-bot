@@ -54,6 +54,16 @@
   "brief_source": "bd52f038768fb74a",
   "written_at": "2026-12-03T23:11:48.302477+00:00"
  },
+ "6597c65a1bdc5152": {
+  "brief": "The paper addresses a fairness steering tax, where prompts meant to reduce bias can over-correct and lower model utility at inference time. PRISM detects risky prompt-induced representations with a linear detector built from orthogonal subspace factorization and sparse component aggregation. It then applies a learned low-rank residual mapping to correct only the harmful deviations while keeping beneficial fairness effects. Across three backbone LLMs, the method improves demographic factuality by up to 13.6 points and BBQ accuracy by up to 9.3 points over the prompting baseline. Code is released at the linked GitHub repository.",
+  "brief_source": "f85ff608ee44e351",
+  "written_at": "2026-12-07T02:09:41.873734+00:00"
+ },
+ "67353fbd98dd3b0f": {
+  "brief": "The authors study why edited language models sometimes revert to an original fact when the prompt contains outdated context, a failure they call contextual knowledge rollback. Using stage-specific interventions, they report evidence consistent with a three-stage pathway: early-layer subject MLP key representations change with old-fact prefixes, middle-layer attention affects propagation toward the prediction position, and late-layer attention helps extract the original answer. Based on this account, they introduce RSR-Edit, which assigns targeted objectives to each stage, optimizes them jointly, and limits parameter updates to the base editor's editable scope. Across five editing methods, three model backbones, two datasets and three prefixes, the evaluation reports that RSR-Edit generally suppresses rollback. Engineers using white-box locate-then-edit methods could apply this stage-specific refinement after editing to reduce rollback, though the three-stage account itself is presented as a possible explanation rather than a established mechanism.",
+  "brief_source": "d82ff02a104809ff",
+  "written_at": "2026-12-07T02:09:45.913200+00:00"
+ },
  "69fbec9981f84b43": {
   "brief": "The post explains the generator-verifier gap: verifying correctness is hard in live systems, where edge cases and quirks fall outside test suites. Anthropic's Messages API, the main route for customers and its own apps like Claude Code and Cowork, handled roughly 1,800 times more traffic from early 2024 to fall 2026. Claude wrote a first Rust version of the core request path in about a week, but verifying parity was difficult because the Python API kept changing, model replies are nondeterministic, and customer requests could not be read directly. The authors describe turning the production API into a verifier to test the Rust version on production traffic, locate divergences, and automatically dispatch agents to fix them. They report the result as about 70% less CPU per request and roughly 20% lower median time to first token, with no service downtime.",
   "brief_source": "981d3f75f3ae6366",
