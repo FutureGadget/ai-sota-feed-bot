@@ -287,7 +287,7 @@ class ReuseRunTests(ReuseRunBase):
         with contextlib.redirect_stdout(out):
             self.run_translate([topic([entry(1), entry(2)])], EmphasisClient(lambda text: "entry 2" in text))
         log = out.getvalue()
-        self.assertIn("kept English: entries[1].html (added </em> <em>)", log)
+        self.assertIn("kept English: entries[1].html (added <em>, which the English does not use)", log)
         done = re.search(r"translate_static_locale_done .* usd=([0-9.]+) usd_month=([0-9.]+)", log)
         spent = json.loads(ledger.read_text())["usd"] - 40.0
         self.assertGreater(spent, 0)

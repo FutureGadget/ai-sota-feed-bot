@@ -178,24 +178,48 @@ def set_at(root: dict[str, Any], address: Address, value: Any) -> None:
 _TAG = re.compile(r"<[^>]*>")
 
 
-def same_markup(english: str, translated: str) -> bool:
-    """True when ``translated`` holds exactly the tags of ``english``, in any order.
-
-    A translated ``html`` field is written into the page as it is, and its text
-    comes from a model that read untrusted articles. Word order differs between
-    languages, so inline tags may move; a tag that is new, changed or left
-    open is refused.
-    """
-    if Counter(_TAG.findall(english)) != Counter(_TAG.findall(translated)):
-        return False
-    return "<" not in _TAG.sub("", translated)
+_EMPHASIS = re.compile(r"</?(strong|em)>")
 
 
 def markup_change(english: str, translated: str) -> str:
-    """How ``translated`` fails ``same_markup``: the tags it lost and the tags it added, for the run's log."""
-    wanted, got = Counter(_TAG.findall(english)), Counter(_TAG.findall(translated))
-    parts = [f"{label} {' '.join(sorted(tags.elements()))}" for label, tags in (("lost", wanted - got), ("added", got - wanted)) if tags]
-    return "; ".join(parts) or "a < outside a tag"
+    """Why the page would not show ``translated`` in place of ``english`` (``same_markup``), or "" when it would."""
+    def other(html: str) -> Counter:
+        return Counter(tag for tag in _TAG.findall(html) if not _EMPHASIS.fullmatch(tag))
+
+    stray = "a < outside a tag" if "<" in _TAG.sub("", translated) else ""
+    if Counter(_TAG.findall(english)) == Counter(_TAG.findall(translated)):
+        return stray
+    wanted, got = other(english), other(translated)
+    if wanted != got:
+        return "; ".join(
+            f"{label} {' '.join(sorted(tags.elements()))}" for label, tags in (("lost", wanted - got), ("added", got - wanted)) if tags
+        )
+    open_tags: list[str] = []
+    for tag in _EMPHASIS.finditer(translated):
+        name = tag.group(1)
+        if f"<{name}>" not in english:
+            return f"added <{name}>, which the English does not use"
+        if not tag.group().startswith("</"):
+            open_tags.append(name)
+        elif not open_tags or open_tags.pop() != name:
+            return f"</{name}> closes nothing"
+    if open_tags:
+        return f"<{open_tags[-1]}> left open"
+    return stray
+
+
+def same_markup(english: str, translated: str) -> bool:
+    """True when the page can show ``translated`` in place of ``english``.
+
+    A translated ``html`` field is written into the page as it is, and its text
+    comes from a model that read untrusted articles. It must hold exactly the
+    tags of ``english``, attributes included, in any order: word order differs
+    between languages, so inline tags may move. One thing may differ: how many
+    times it uses ``<strong>`` and ``<em>``, bare and then closed in order,
+    where the English uses that tag too. A bold phrase often becomes two in another
+    word order, and a translation refused for that was refused every night.
+    """
+    return not markup_change(english, translated)
 
 
 def overlay(source: dict[str, Any], artifact: dict[str, Any], fields: list[str]) -> dict[str, Any]:

@@ -299,7 +299,8 @@ See `docs/status/home-section-metrics.md`.
     `export_i18n_candidates.py`, `scripts/translate.py` and the renderer.
     `overlay` puts an artifact's translated fields on the English source for
     localized storyline, topic and foundations pages; `same_markup` refuses a
-    translated `html` field whose tags differ from the English ones;
+    translated `html` field whose tags differ from the English ones (only the
+    count of bare `<strong>` and `<em>` may differ);
     `is_complete` makes the exporter list an artifact again when its field
     record lacks a field the contract names
   - `home_sections.py` - the home page's "Beyond today" modules (storylines,

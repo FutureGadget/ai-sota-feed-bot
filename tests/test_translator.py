@@ -328,6 +328,19 @@ class ParseTest(unittest.TestCase):
         fenced = '```json\n{"title": "그는 "아니"라고 했다"}\n```'
         self.assertEqual(tr._parse(fenced, {"title"}), {"title": '그는 "아니"라고 했다'})
 
+    def test_a_remark_after_the_object_is_dropped(self):
+        # The reply of topic/agent-benchmarks that failed two runs, 2026-12-07.
+        text = '{"1": "요약", "107": "<p>직접 테스트하는 것이 좋다.</p>"}\n\nWait — I must output only JSON; the above is the JSON object.'
+        self.assertEqual(tr._parse(text, {"1", "107"}), {"1": "요약", "107": "<p>직접 테스트하는 것이 좋다.</p>"})
+        self.assertIsNone(tr._parse('{"1": "하나"}\n{"1": "둘"}', {"1"}), "two answers")
+        self.assertIsNone(tr._parse('{"1": "초안"}\n\nCorrection: field 1 should read "최종".', {"1"}), "a correction")
+        self.assertIsNone(tr._parse('{"1": "초안"}\n\nActually, the corrected version is:', {"1"}, cut_off=True))
+        # A bare quote before a brace ends the object early: the rest is the value, not a remark.
+        self.assertEqual(tr._parse('{"1": "하나", "2": "템플릿은 "}"로 닫는다"}', {"1", "2"}), {"1": "하나", "2": '템플릿은 "}"로 닫는다'})
+        self.assertIsNone(tr._parse('{"1": "템플릿은 "}"로 닫는다. 그리고 이어서 길게', {"1"}, cut_off=True))
+        self.assertIsNone(tr._parse(text, {"1", "107", "108"}), "the object still needs every key")
+        self.assertEqual(tr._unparsed(text, {"1", "107", "108"}), "its keys were ['1', '107']")
+
     def test_a_reply_whose_values_cannot_be_told_apart_is_refused(self):
         for text in (
             '{"0": "값 "하나"", "1": "둘", "0": "셋"}',  # a key twice

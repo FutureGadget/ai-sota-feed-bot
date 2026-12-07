@@ -39,8 +39,9 @@ feed translation, the static run and the card summaries:
 - The file is re-read on every operation, so a stale view cannot undercount.
 
 After each call the translator records the real cost from the response usage. A
-reply is read through two slips in its JSON before it counts as unparseable: a
-line break written inside a string as it is, and a bare double quote inside a
+reply is read through three slips in its JSON before it counts as unparseable: a
+line break written inside a string as it is, a remark in prose after the
+object, and a bare double quote inside a
 value (the keys are known, so a value is the text between its key and the next;
 a reply with a key twice, a key missing or an extra key is refused, and a
 reply cut off at the output limit is never repaired). The error

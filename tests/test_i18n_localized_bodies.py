@@ -56,10 +56,35 @@ class MarkupGuardTests(unittest.TestCase):
         ):
             self.assertFalse(i18n_fields.same_markup(self.ENGLISH, bad), bad)
 
-    def test_the_log_names_the_tags_a_refused_translation_lost_and_added(self):
-        split = self.ENGLISH.replace("<code>cache</code>", "<strong>cache</strong> <strong>x</strong>")
-        self.assertEqual(i18n_fields.markup_change(self.ENGLISH, split), "lost </code> <code>; added </strong> </strong> <strong> <strong>")
+    def test_the_log_names_what_a_refused_translation_changed(self):
+        swapped = self.ENGLISH.replace("<code>cache</code>", "<kbd>cache</kbd>")
+        self.assertEqual(i18n_fields.markup_change(self.ENGLISH, swapped), "lost </code> <code>; added </kbd> <kbd>")
         self.assertEqual(i18n_fields.markup_change(self.ENGLISH, self.ENGLISH + " a < b"), "a < outside a tag")
+        self.assertEqual(i18n_fields.markup_change(self.ENGLISH, self.ENGLISH), "")
+
+    BOLD = "<p>vLLM now runs <strong>end-to-end on pre-release hardware</strong>, <em>today</em>.</p>"
+
+    def test_a_bold_phrase_may_become_two_or_none(self):
+        for fine in (
+            "<p>vLLM은 <strong>출시 전 하드웨어</strong>에서 <strong>엔드투엔드로</strong> <em>오늘</em> 실행된다.</p>",
+            "<p>vLLM은 <strong>출시 전 하드웨어에서 엔드투엔드로</strong> 오늘 실행된다.</p>",  # the <em> is gone
+            "<p>vLLM은 <strong>출시 전 <em>하드웨어</em></strong>에서 실행된다.</p>",
+        ):
+            self.assertTrue(i18n_fields.same_markup(self.BOLD, fine), fine)
+
+    def test_emphasis_must_be_bare_closed_in_order_and_used_by_the_english(self):
+        plain = "<p>No emphasis here.</p>"
+        for bad, why in (
+            ("<p><strong>열림</p>", "<strong> left open"),
+            ("<p>닫힘</strong></p>", "</strong> closes nothing"),
+            ("<p><strong>가</strong><em>나<strong>다</em></strong></p>", "</em> closes nothing"),
+            ('<p><strong onclick="x()">속성</strong></p>', 'added <strong onclick="x()">'),
+            ("<p><strong>굵게</strong></p><script>x</script>", "added </script> <script>"),
+        ):
+            self.assertEqual(i18n_fields.markup_change(self.BOLD, bad), why, bad)
+        self.assertEqual(i18n_fields.markup_change(plain, "<p><em>강조 없음.</em></p>"), "added <em>, which the English does not use")
+        # The English tags in another order were shown before this rule and still are.
+        self.assertTrue(i18n_fields.same_markup("<p><strong>open</p>", "<p><strong>열림</p>"))
 
 
 class OverlayTests(unittest.TestCase):
