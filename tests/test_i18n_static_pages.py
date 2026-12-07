@@ -460,7 +460,8 @@ class EditorialOpenedMarkTest(unittest.TestCase):
                     with self.subTest(page=f"{code}{source_path}"):
                         self.assertEqual(self.opened(path), source_path if is_current else None)
                     checked[is_current] += 1
-        self.assertTrue(checked[True] and checked[False], f"both kinds of page exist: {checked}")
+        # No page lags after a full translation run; test_a_translation_that_went_stale_loses_its_mark covers a lagging one.
+        self.assertTrue(checked[True], f"some current pages were checked: {checked}")
 
     def test_bare_recap_hubs_mark_the_edition_they_show(self) -> None:
         for path in sorted((ROOT / "web").glob("*/daily/index.html")) + sorted((ROOT / "web").glob("*/weekly/index.html")):
