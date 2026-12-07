@@ -64,10 +64,20 @@
   "brief_source": "dfa331935072c4af",
   "written_at": "2026-12-04T08:07:45.029959+00:00"
  },
+ "cae403aa88f4b43a": {
+  "brief": "The article describes how AI agents that call several backends, such as GitHub through a GitHub App, a custom CI/CD system, and internal services, must manage a separate credential and expiry for each. Amazon Bedrock AgentCore Gateway stores those credentials, refreshes tokens automatically, and signs outbound requests for each registered backend, so the agent works against a single Model Context Protocol endpoint. The gateway supports three authentication models: user OAuth authorization code (three-legged OAuth), machine-to-machine OAuth client credentials (two-legged OAuth), and AWS IAM role-based signing. Engineers must choose which strategy each backend needs, and the article notes that the gateway must support MCP protocol version 2025-11-25, which adds URL-mode elicitation so the user receives the three-legged OAuth authorization link. The setup configuration is provided in an accompanying GitHub repository that covers the GitHub App, Amazon Cognito, and IAM.",
+  "brief_source": "293cfa7280a1dc9c",
+  "written_at": "2026-12-07T17:11:18.929217+00:00"
+ },
  "caf50784508dc5b7": {
   "brief": "The sybil-solutions project skill-distill takes a session in which a frontier model completed a task well and converts it into a skill document. The goal is to test whether an open-weight model, given that skill, can reproduce the same task. The repository is public under the MIT license, has 114 forks and 3 open pull requests, and the README opens by posing this question. The evidence in the page capture does not describe the distillation method, supported models, or measured results.",
   "brief_source": "1482345fcc2ed526",
   "written_at": "2026-12-04T15:10:20.377156+00:00"
+ },
+ "cafe407e15cc2029": {
+  "brief": "The authors report that cheaper inference tiers initially degraded quality with their existing production prompt, so they tested whether the prompt was the real constraint. Their pipeline makes one inference call per image, combining the raw image with pre-computed computer vision signals such as moderation labels, scene text and detected logos. Through systematic prompt engineering and an architectural redesign, they reduced cost significantly and improved quality relative to baseline. Before changing anything, they built an evaluation framework using an 843-image set drawn from COCO 2017 validation, Animals with Attributes 2 and a car damage dataset, scored by a three-judge panel. Engineers running similar multimodal pipelines can apply the separation of perception from composition and grounding outputs in structured signals.",
+  "brief_source": "d63818c92a019544",
+  "written_at": "2026-12-07T17:10:58.885556+00:00"
  },
  "cbe67ed7827912f3": {
   "brief": "A three-week diary study with eight blind screen-reader users gathered 1,258 commands issued to OLLA, a screen-reader-accessible computer-use agent prototype, across 12 desktop applications. Five agents were then run on these participant-generated commands and assessed by task outcome, step-level progress, and execution traces, with interviews added. The best agent completed 52.5% of commands, and its partially completed attempts reached 68.3% of required steps on average. Failures clustered around interface grounding, constraint tracking, and task termination, while participants asked for contextual explanations, situated assistance, and control over agent actions. The authors argue that evaluations for these agents should measure reliability and usefulness for blind users, not only task completion.",

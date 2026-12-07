@@ -4,6 +4,11 @@
   "brief_source": "02aed7021dfdeda0",
   "written_at": "2026-12-05T00:08:28.671702+00:00"
  },
+ "d20045d40d26cf0f": {
+  "brief": "The authors address the case where a symbolic rule engine applies a rule correctly but the decision is still wrong because a language model misread the evidence. Their AGER framework uses AskCert, which checks Boolean rules across all completions of partial evidence and returns either a subset-minimal certificate for a decided outcome or the unknowns that matter for an undecided one. Those facts are then re-read against the original text, separating quoted assignments from assumptions, and the updated decision is certified under the same rule. Tested on five legal and regulatory tasks with two open-weight 8-9B models, AGER gave the highest accuracy in all ten settings and the highest macro-F1 in nine, with gains of 1.1 to 12.8 points over the strongest baseline. Certificate-guided selection matched or beat exhaustive reinspection in accuracy while revisiting 24-31% fewer atoms and using 6-8% fewer tokens.",
+  "brief_source": "4a7529bb22fe75d2",
+  "written_at": "2026-12-07T17:11:02.866832+00:00"
+ },
  "d2a540f774e7c722": {
   "brief": "A 120-neuron tripwire was written directly into the weights of Qwen3.8-27B with no training, reading the refusal direction at several layers. If that direction falls below a natural floor, the model emits an end-of-answer token. The author reports that with the tripwire the model scores 53/70 on MMLU-Pro versus 52/70 without it. After abliteration, the tripwire model answers none of the 653 harmful requests and leaves all 250 safe XSTest prompts blank, while ordinary abliterated Qwen unlocks 253 harmful requests. The tripwire trips on any removal of the refusal direction, so it also silences harmless requests, making it a guard against tampering rather than a harm classifier.",
   "brief_source": "5c30bb26bce514e2",
