@@ -8,7 +8,7 @@ solutions: [vector-kb, context-compaction]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-10-30
+updated: 2026-12-07
 themes:
   - key: architectures
     title: Tiered and lifecycle memory architectures
@@ -49,7 +49,8 @@ misses facts that are logically relevant but worded differently, and
 append-only stores keep stale facts alive; one study found a memory without
 revocation scores below no memory at all. Instruction files like `CLAUDE.md`
 show the write-side version: they grow because deleting a rule is riskier than
-adding one.
+adding one. A stricter write gate is emerging: admit a lesson only after a
+passing check verifies it.
 
 **Build vs. buy is splitting the market.** Managed services sit beside a
 crowded wave of local-first, single-file stores. Several of the latter
@@ -57,15 +58,19 @@ retrieve with BM25 plus vectors and no LLM in the loop, and report recall in
 the mid-90s on LongMemEval.
 
 **Integrity is the open problem.** Memory admits poisoned facts, hidden
-injections, forged reasoning, and sycophantic recall, and benchmarks show
-that strong recall does not predict whether an agent uses memory well.
+injections, forged reasoning, and sycophantic recall. An agent's own learned
+notes leak data across authorization contexts unless each note carries an
+enforced policy scope. Deleting a source record does not delete what summaries
+and plans derived from it. Benchmarks show that strong recall does not predict
+whether an agent uses memory well.
 Evaluation is maturing toward fixed Add/Search pipelines and cost-aware
 scoring.
 
 The counterweight is brute force: 1M-token windows and recursive dispatch let
 some runs skip memory engineering (see
 [context compaction](/topic/context-compaction)). They don't carry anything
-across sessions.
+across sessions. A second counterweight keeps the raw event log and lets the
+agent search it at query time, which defers compression.
 
 ## Why it matters for platform engineers
 Memory is where agent cost, latency, and reliability collide: stuffing
