@@ -44,6 +44,11 @@
   "brief_source": "3b77af53e76720ea",
   "written_at": "2026-12-04T22:07:27.149787+00:00"
  },
+ "d60c37e7e5d36c7b": {
+  "brief": "Rollback-capable diffusion language models can retract erroneous tokens, but a rollback changes hidden states elsewhere in the sequence, so existing KV caches cannot be reused and corrections normally require full recomputation. Rider identifies positions whose predictions stay consistent across consecutive recomputations, caches and reuses their KV states and outputs, and periodically recomputes them so they remain revisable. It restores local computation only after token changes or rollbacks, and rolls back a candidate only when its maximum prediction probability falls by more than a threshold, which avoids frequent ineffective rollbacks. Across multiple models and benchmarks, the authors report up to a 7.50x speedup over native decoding, 73.31 percent fewer decoding steps, and task score gains of up to 14.23 percentage points over a state-of-the-art baseline. With long prompts the speedup reaches 7.72x, and stricter late-stage filtering cuts the remaining steps by 39.1 percent.",
+  "brief_source": "56d7675ca362d4b1",
+  "written_at": "2026-12-07T08:08:03.984669+00:00"
+ },
  "d62c603b02e10e72": {
   "brief": "The team distilled a 3,400-word Claude Haiku prompt into Qwen3-4B using supervised fine-tuning, then ran GRPO against simulated people, all on a single laptop. The helper is trained to ask questions that uncover a person's underlying need, help them recognise it, and offer a concrete solution, with a hard penalty for missing a sign of danger. Because an earlier RL run learned shallow, pleasant conversations, the final judge also sees the simulated person's hidden facts. On 132 held-out cases, RL cut missed safety referrals from 5 to 1 compared with SFT alone, raised the simulated person's outcome from 0.34 to 0.53, and was preferred by a blind judge (0.59). Its win rate against the teacher rose only to 0.28, within noise, and it surfaced fewer hidden facts than SFT (45% versus 58%).",
   "brief_source": "93b347a8ec73907c",

@@ -2,116 +2,92 @@
 
 Focus: AI Platform Engineering
 
-## 1. quantum-safe: Agent skill that migrates any codebase to post-quantum cryptography (hybrid ML-KEM, ML-DSA, SLH-DSA) without breaking it
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/DrCintas/quantum-safe
-- Score: 3.756 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 1. DeepSeek And MiniMax Deploy Frontier AI On Huawei Chips
+- Type: news | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMilAFBVV95cUxQSjBNMmxDWTlFUHZRc3gwQ0dsMVBydS0yUWx6M2p2alNWbVREaExSVWtwblEtd3NKX2poLW9MQ3UyVndwbEJlSlVrSWpzUTBNNlZYd0VnNktlOGdqNURYd3ZWWU51eWszZFQyOHFJdTd2b3A2U2xMeTM4U2FVZ3RxdTJhVVhZWGtBYjFCa3FtX1QtYjVF?oc=5
+- Score: 3.097 | Reliability: 1.0
+- Why it matters: 
 
-## 2. ReelCue: An AI agent skill for reference-guided video scoring, synchronized sound effects and dialogue-aware mixing
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/bmz404/ReelCue
-- Score: 3.334 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 3. When AI Agents Fall Short: Evaluating Computer-Use Agents for Nonvisual Interaction
+## 2. Rider: Effective Acceleration of Rollback-Capable Diffusion Language Models
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.07780v1
-- Score: 2.552 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+- URL: http://arxiv.org/abs/2612.07680v1
+- Score: 2.564 | Reliability: 1.0
+- Why it matters: 
 
-## 4. Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.07857v1
-- Score: 2.523 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 3. When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.07712v1
+- Score: 2.493 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 5. PaRe: Pareto Frontier Snapshot-Based Resampling for Efficient Agent RL
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.07066v1
-- Score: 2.5 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 4. Where Did the Stability-Plasticity Dilemma Go? Rethinking Continual CLIP Benchmarks
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.07648v1
+- Score: 2.442 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 6. codex 0.176.0-alpha.31
+## 5. codex rust-v0.176.0-alpha.32
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.31
-- Score: 2.221 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.32
+- Score: 2.292 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 7. DigitalOcean MicroVMs Simplify Agentic Workflows with Isolated, Resumable Virtual Machines
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.042 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
-
-## 8. Security in GitHub Agentic Workflows | Landon Cox, GitHub Next
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/hM-xZk3Wv0I
-- Score: 2.015 | Reliability: 0.808
-- Why it matters: Matches feed focus: agentic.
-
-## 9. it's a good day to do some gardening of your code! introducing my new @bot samwise
-- Type: opinion | Source: x_poteto
-- URL: https://x.com/poteto/status/2129302748898484386
-- Score: 1.886 | Reliability: 1.0
+## 6. this is precisely why IT is ripe to be transformed with agents
+- Type: opinion | Source: x_hwchase17
+- URL: https://x.com/hwchase17/status/2129286096081375345
+- Score: 1.907 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 10. Fine-tuning an open model on our docs agent's traces
+## 7. Fine-tuning an open model on our docs agent's traces
 - Type: news | Source: langchain_blog
 - URL: https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces
-- Score: 1.694 | Reliability: 1.0
+- Score: 1.689 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 11. Verifiable Task Lifecycles for Autonomous Economic Agents Using Distributed Ledgers
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.07806v1
-- Score: 2.437 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
-
-## 12. Cooperative agents specialize more but explore less
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.07273v1
-- Score: 2.42 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 13. Toward goal-oriented agent improvement with LangSmith Engine
+## 8. Toward goal-oriented agent improvement with LangSmith Engine
 - Type: news | Source: langchain_blog
 - URL: https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
-- Score: 1.668 | Reliability: 1.0
+- Score: 1.662 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 14. claude-code v2.1.336
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.336
-- Score: 1.441 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval, claude code.
-
-## 15. Accurate scientific data curation and citation verification with Google Antigravity
+## 9. Accurate scientific data curation and citation verification with Google Antigravity
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
-- Score: 1.313 | Reliability: 1.0
+- Score: 1.558 | Reliability: 1.0
 - Why it matters: 
 
-## 16. Add a knowledge and context layer to Gemini with the Neo4j Agent
-- Type: news | Source: google_cloud_blog
-- URL: https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/
-- Score: 1.178 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
+## 10. claude-code v2.1.336
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.336
+- Score: 1.429 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval, claude code.
 
-## 17. claude-agent-sdk-python v0.2.190
+## 11. Signals of Need: Evaluating LLM Agent Recognition and Adaptation to Vulnerability-Related Signals
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.06954v1
+- Score: 2.427 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation.
+
+## 12. gender-predict: An open, offline tool for inferring gender from full names, with documented error across 40 countries
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.07866v1
+- Score: 2.37 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 13. claude-agent-sdk-python v0.2.190
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190
-- Score: 1.086 | Reliability: 1.0
+- Score: 1.075 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 18. langgraph==1.2.25
+## 14. langgraph-cli==0.4.45
 - Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.2.25
-- Score: 0.987 | Reliability: 1.0
-- Why it matters: 
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45
+- Score: 0.854 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 19. vllm v0.35.0rc1
+## 15. vllm v0.35.0rc1
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc1
-- Score: 0.74 | Reliability: 1.0
+- Score: 0.694 | Reliability: 1.0
 - Why it matters:
