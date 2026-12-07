@@ -123,7 +123,11 @@ planned after it, and the page looks its day up (`lessonOfTheDay` in
   run knew, with their dates, and the planned days are picked from those. An
   edition that lands or a concept that is updated in between changes no
   planned day, so the days a payload plans are the days the next runs record,
-  even when runs are missed.
+  even when runs are missed. One case is not covered (known gap, 2026-12-07):
+  when no run has happened for about ten hours or more and a pick of the last
+  few days is withdrawn in that gap, the page gives it a stand-in that the
+  record does not write, so a planned day can change once and an item can show
+  two days running.
 - A pick whose edition or concept was withdrawn gets a stand-in. The page
   shows it at once and the next run records it after the withdrawn pick, for
   yesterday, today and tomorrow.
