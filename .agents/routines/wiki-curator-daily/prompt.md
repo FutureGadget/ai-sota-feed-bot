@@ -22,9 +22,8 @@ the synthesis changed, then lint the full existing graph. One override: skip
 the skill's own commit/push step — this routine's own commit and publish steps
 below replace it.
 
-You may edit `data/wiki/` and, when regenerated, `web/map.html`,
-`web/topic/`, and `web/sitemap.xml`. Read `data/raw/`, `data/stories/`, and
-`data/storylines/` only as evidence.
+Edit only `data/wiki/`; the renderer rewrites the pages. Read `data/raw/`,
+`data/stories/`, and `data/storylines/` only as evidence.
 
 ## Final verification
 
@@ -34,22 +33,26 @@ python pipeline/build_wiki.py
 ```
 
 Fix all schema or reference errors and repeat until the command reports
-`WIKI_BUILD_OK`. Optionally run `python pipeline/render_static_pages.py` to
-inspect the result locally.
+`WIKI_BUILD_OK`.
 
 If there is nothing genuinely new and no lint issue, exit successfully
 without changing files or creating an empty commit.
 
-Otherwise, stage only:
+Otherwise, run `python pipeline/render_static_pages.py` successfully, then
+stage only:
 
 ```text
 data/wiki/
 web/map.html
 web/topic/
+web/ko/topic/
+web/ru/topic/
+web/zh-tw/topic/
 web/sitemap.xml
 ```
 
-Keep the commit data-only and use:
+Discard every other file the renderer changed. Keep the commit data-only and
+use:
 
 ```text
 wiki: <slugs touched>

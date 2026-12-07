@@ -47,6 +47,9 @@ Otherwise, stage only:
 ```text
 data/storylines/
 web/storyline/
+web/ko/storyline/
+web/ru/storyline/
+web/zh-tw/storyline/
 web/sitemap.xml
 ```
 
