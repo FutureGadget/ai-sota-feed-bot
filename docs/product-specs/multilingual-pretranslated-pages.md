@@ -273,8 +273,10 @@ An `html` field is written into the page as it is, and a translation is model
 output over text from untrusted articles. The overlay takes a translated `html`
 field only when it holds exactly the tags of the English field, attributes
 included (`i18n_fields.same_markup`). Inline tags may change order with the
-word order. A field with a new, changed, missing or unclosed tag stays in
-English. On the Korean artifacts fresh on 2026-12-06, 255 of 255 `html` fields
+word order. One thing may differ since 2026-12-08: how many times the field
+uses bare `<strong>` and `<em>`, closed in order, where the English field uses
+that tag too. A bold phrase often becomes two in another word order. A field
+with any other new, changed, missing or unclosed tag stays in English. On the Korean artifacts fresh on 2026-12-06, 255 of 255 `html` fields
 passed.
 
 Not translated yet:

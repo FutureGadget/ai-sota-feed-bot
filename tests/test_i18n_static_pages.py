@@ -95,7 +95,8 @@ class I18nStaticPagesTest(unittest.TestCase):
             self.assertEqual(artifact["review_status"], "machine")
 
     def test_stale_korean_artifacts_are_not_published(self) -> None:
-        published_paths = set(self.i18n_pages)
+        # In Korean: a page that is stale here may be current in another language.
+        published_paths = {path for path, pages in self.i18n_pages.items() if any(page["locale"] == "ko" for page in pages)}
         for artifact in self.all_artifacts:
             source_path = artifact["source_path"]
             source = render.i18n_source_for_path(

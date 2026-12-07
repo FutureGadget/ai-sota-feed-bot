@@ -1,5 +1,15 @@
 # Decision Log
 
+## 2026-12-08 (A translation may split or drop a bold phrase, and a remark after the reply is dropped)
+
+- **Decision:** `i18n_fields.same_markup` lets a translated `html` field differ from the English in one way: how many times it uses bare `<strong>` and `<em>`, closed in order, where the English field uses that tag too. Every other tag, and every attribute, must still be the English one. `translator._parse` reads the JSON object a reply opens with when only prose follows it. `tests/test_i18n_static_pages.py` asks whether a stale Korean artifact is published in Korean, not in any language.
+- **Supersedes:** the option "Accept an added or dropped `<em>` or `<strong>`", rejected on 2026-12-06 as a separate decision. It is made here, on the evidence that entry lacked.
+- **Context / Problem:** The run of 2026-12-07 18:10 UTC was the first whose log names causes. Of 11 `html` fields kept in English, 10 read "added `</strong> <strong>`" and one "lost `</em> <em>`": the translation split a bold phrase where the word order differs, or dropped an emphasis. Asking again does not help: 16 such fields were refused in the run before and 24 in the one before that, the same paragraphs each night. The one failed page, `topic/agent-benchmarks` in Korean, failed for the third run: its reply was the right object followed by "Wait, I must output only JSON; the above is the JSON object." That stale Korean artifact then failed `test_stale_korean_artifacts_are_not_published` on `main`, because the test counted a page as published when any language had it, and Russian and Chinese did.
+- **Options considered:** Tell the translator in its prompt to keep every tag pair once (rejected: it forces a bold phrase to stay whole in a language where its words are apart). Allow emphasis the English does not use (rejected: none of the 11 cases needs it, and a paragraph the model chose to stress is not the English page).
+- **Rationale:** `<strong>` and `<em>` without attributes carry no behaviour, so the guard against markup from a model that read untrusted articles holds: a tag with an attribute is another string and is refused as before.
+- **Impact:** `pipeline/i18n_fields.py`, `pipeline/translator.py`, one test. The refused paragraphs are asked for again in the next run and now pass.
+- **Rollback:** Revert the commit; the paragraphs written meanwhile are refused at render time and show in English again.
+
 ## 2026-12-08 (The committed wiki index is the one the builder compiles)
 
 - **Decision:** `data/wiki/index.json` is committed as `pipeline/build_wiki.py` compiles it, and `tests/test_wiki_build.py` fails when the two differ. A change to the builder commits the rebuilt index in the same pull request.
