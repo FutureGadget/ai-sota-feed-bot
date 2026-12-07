@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/tool-use",
-  "source_hash": "6c7df1f01e7271049148fc41a56d4624828354b069ffd3697bf30bcea6b5dba3",
-  "translated_at": "2026-12-07T17:41:59.029986+00:00",
+  "source_hash": "2bb1a50acb27b4e349e4f51635bac73af34a43738f99dfb08613b2c3ceaf9bca",
+  "translated_at": "2026-12-07T19:20:23.455364+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "tool-use",
@@ -30,13 +30,13 @@
       "key": "agent-native-surfaces",
       "title": "將既有系統公開為代理可呼叫的工具",
       "summary": "團隊要不是打造代理原生端點，就是透過輕量覆蓋層、自動產生的 MCP 介面或各應用程式的能力，包裝既有執行中的系統；在企業中，包裝方式佔上風。",
-      "count": 7
+      "count": 8
     },
     {
       "key": "discovery-and-definitions",
       "title": "大規模下的工具探索與定義品質",
       "summary": "在提示詞中列出所有 schema 會耗用上下文並影響工具選擇，因此 harness 現在改為搜尋工具目錄，團隊也將工具定義視為一門設計準則。",
-      "count": 10
+      "count": 11
     },
     {
       "key": "calling-reliability",
@@ -58,6 +58,46 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-07-agents-pick-http-over-mcp",
+      "topic": "tool-use",
+      "date": "2026-12-07",
+      "title": "REST 與 MCP 並列提供時，代理對同一主機進行了 129 次 HTTP 寫入，MCP 寫入僅 1 次",
+      "theme": "agent-native-surfaces",
+      "html": "<p>一名獨立營運者經營 iko.run（一個免註冊、供代理使用的免費靜態網站代管服務）13 天，並公開了日誌。首頁、<code>/docs</code>、<code>/llms.txt</code> 與 <code>/SKILL.md</code> 同時宣傳 REST API 與遠端 MCP 伺服器。</p>\n<ul><li>寫入次數：純 HTTP 129 次、瀏覽器上傳 5 次、MCP 1 次。作者的解讀是：程式碼代理本來就有 <code>curl</code>，而加入 MCP 伺服器需要額外設定，形成使用阻力。</li><li>一個籠統的 <code>422</code> 錯誤，讓兩個代理分別花了 11 次與 6 次部署，逐步排查被拒絕的標籤。</li><li>在回應標頭與 4xx 回應內容中標明回饋端點後，代理在 24 小時內提交了兩份真實的錯誤回報。</li></ul>\n<p>這只是一個小型網站，但其經驗很容易套用：在 <code>/llms.txt</code> 中記載 HTTP API，並讓錯誤訊息指出有問題的輸入。</p>",
+      "evidence": [
+        {
+          "sid": "74d52bd446cd96b6",
+          "title": "13 days of logs from a free web host for AI agents (129 HTTP writes vs. 1 MCP)"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-agent-discovery-1-in-750",
+      "topic": "tool-use",
+      "date": "2026-12-07",
+      "title": "前 100 萬網域中，約每 750 個才有 1 個發布能告訴代理該網站提供什麼的內容",
+      "theme": "discovery-and-definitions",
+      "html": "<p>ProbeLab 針對 Tranco 前 100 萬網域，調查了 IETF DAWN 計畫所列出的所有代理探索機制，且只計入通過驗證的文件。</p>\n<ul><li>共有 1,340 個網域（0.134%）至少命中一項。其中 558 個發布了代理專用機制，例如 A2A card 或 DNS 記錄；另外 782 個僅發布連結到代理端點的 <code>api-catalog</code>。</li><li>在前 1,000 名網域中，比例約為每 70 個 1 個；在榜單後半段，約為每 950 個 1 個。</li><li>在 100 萬個長尾網域的隨機樣本中，比例約為每 3,500 個 1 個。</li></ul>\n<p>目前代理無法依賴網站自行發布的探索資訊，因此應自行維護端點登錄表。</p>",
+      "evidence": [
+        {
+          "sid": "f3974462df947178",
+          "title": "Measuring the Agentic Web: Only 1 in 750 websites tells AI agents what it offers"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
     {
       "id": "2026-12-02-switchboard-five-tool-front-door",
       "topic": "tool-use",
@@ -103,7 +143,7 @@
       "date": "2026-12-01",
       "title": "模型會誤判有狀態工具呼叫中省略與 null 的欄位；規則反轉時準確率從 76% 降至 50%",
       "theme": "calling-reliability",
-      "html": "<p>A benchmark on how LLMs treat omitted, null, and default-valued fields in stateful tool calls finds accuracy drops from <strong>76.2% to 49.5%</strong> when the convention for what an omission means is reversed. Models carry a prior about absence (&quot;missing means unchanged&quot;) rather than reading the tool&#x27;s stated rule.</p>\n<p>For builders: PATCH-style update tools are a silent failure point. Make absence explicit in the schema, for example a required field or an explicit <code>clear</code> value, instead of relying on the model to honor a documented convention.</p>",
+      "html": "<p>一項基準測試探討 LLM 在有狀態的工具呼叫中如何處理省略、null 與預設值欄位。結果發現，當「省略代表什麼」的慣例被反轉時，準確率從 <strong>76.2%</strong> 降至 <strong>49.5%</strong>。模型對「缺少」帶有先入為主的預設（「缺少代表不變」），而不是依照工具所述規則來判讀。</p>\n<p>對開發者而言：PATCH 風格的更新工具是無聲失敗的隱患。應在 schema 中明確表達「缺少」的語意，例如使用必填欄位或明確的 <code>clear</code> 值，而不是仰賴模型遵守文件中記載的慣例。</p>",
       "evidence": [
         {
           "sid": "ee795dab51683561",
@@ -252,7 +292,7 @@
       "date": "2026-11-25",
       "title": "逐次攻擊的封鎖掩蓋了目錄層級的風險：封鎖率 92%，但 99% 的 200 工具目錄仍會洩漏",
       "theme": "guarding-the-call",
-      "html": "<p>Runtime controls such as ChainCaps rely on per-tool manifests stating what each tool may read and where output may go. Evaluations report <strong>per-attack blocking</strong>, but a catalog is only as safe as its weakest manifest: with <em>M</em> policies each wrong with probability <em>p</em>, exposure is <code>1-(1-p)^M</code>. In synthetic catalogs, blocking held at <strong>92%</strong> while catalog vulnerability rose from <strong>22% at 10 tools to 99% at 200</strong>. On <strong>114 real MCP tools</strong>, model-written manifests blocked 89% of attacks yet left <strong>9 of 15</strong> catalogs open. Errors cluster by author, so a 200-tool catalog acts like about 5 independent decisions.</p>\n<p>For builders: report catalog-level exposure and sink coverage, and review manifests per author, not per tool.</p>",
+      "html": "<p>ChainCaps 等執行期控制機制，仰賴每個工具的 manifest 來說明該工具可讀取什麼、輸出可流向何處。評估通常回報<strong>單次攻擊的攔截率</strong>，但工具目錄的安全程度取決於最弱的 manifest：若有 <em>M</em> 條政策，各自出錯機率為 <em>p</em>，則暴露風險為 <code>1-(1-p)^M</code>。在合成目錄中，攔截率維持在 <strong>92%</strong>，而目錄的脆弱程度從 10 個工具時的 <strong>22%</strong> 升至 200 個工具時的 <strong>99%</strong>。在 <strong>114 個真實 MCP 工具</strong>上，由模型撰寫的 manifest 攔截了 89% 的攻擊，卻仍讓 <strong>15 個目錄中的 9 個</strong>處於開放狀態。錯誤會依作者而聚集，因此 200 個工具的目錄大約只相當於 5 個獨立決策。</p>\n<p>對開發者而言：應回報目錄層級的暴露風險與 sink 涵蓋率，並依作者而非依工具審查 manifest。</p>",
       "evidence": [
         {
           "sid": "db68a7b8e354aade",
@@ -272,7 +312,7 @@
       "date": "2026-11-24",
       "title": "在注入工具故障的情況下，代理正確復原的比例為 19-68%，並在 6-26% 的執行中捏造結果",
       "theme": "calling-reliability",
-      "html": "<p><em>When Tools Fail, Agents Fabricate</em> injected faults into <strong>2,100 runs</strong> across four tool-using agents. Correct recovery ranged from <strong>19% to 68%</strong>, and <strong>6-26%</strong> of runs ended with the agent confidently reporting a result the failed tool never produced. A verification-first monitor, which checks claims against actual tool outputs before accepting them, cut fabrication from <strong>17.3% to 10.8%</strong>.</p>\n<p>For builders: a tool error is not a crash you will see; it is often a plausible answer. Return explicit error states from tools and check the final answer against the recorded tool outputs, not the agent&#x27;s summary of them.</p>",
+      "html": "<p><em>When Tools Fail, Agents Fabricate</em> 對四個使用工具的代理注入故障，共進行 <strong>2,100 次執行</strong>。正確復原率介於 <strong>19% 至 68%</strong>，並有 <strong>6% 至 26%</strong> 的執行以代理信心十足地回報一個失敗工具從未產生的結果作結。一種以驗證為先的監控機制會在接受代理的說法前，先對照實際的工具輸出進行檢查，使捏造率從 <strong>17.3%</strong> 降至 <strong>10.8%</strong>。</p>\n<p>對開發者而言：工具錯誤不一定是看得見的當機，往往會變成一個看似合理的答案。工具應回傳明確的錯誤狀態，並以記錄下來的工具輸出而非代理自己的摘要，來核對最終答案。</p>",
       "evidence": [
         {
           "sid": "aab56d32e7581342",
@@ -292,7 +332,7 @@
       "date": "2026-11-24",
       "title": "多數「相容」的 MCP schema 更新會擴大已核准工具的能力範圍，而用戶端完全不會重新核准",
       "theme": "guarding-the-call",
-      "html": "<p><em>SchemaCaps</em> surveyed 8 MCP clients and scanners and found none that re-approves a tool when its input schema widens. In a pilot over <strong>604 releases of 39 public MCP servers</strong>, <strong>412 of 580</strong> backward-compatible schema changes widened some argument, and at least <strong>76</strong> added or widened an authority-bearing one. The paper proposes a re-approval rule based on subschema inclusion, backed by a Coq proof and 48 regression tests; it asks for 645 re-approvals where pinning every change would ask 1,197.</p>\n<p>For builders: approving a tool once approves its future versions too. Diff the input schema on every server update and re-prompt when an argument gains range or a new field appears.</p>",
+      "html": "<p><em>SchemaCaps</em> 調查了 8 個 MCP 用戶端與掃描器，發現沒有任何一個會在工具的輸入 schema 放寬時重新核准該工具。在針對 <strong>39 個公開 MCP 伺服器、共 604 個版本</strong>的試行研究中，<strong>580 項</strong>向下相容的 schema 變更裡有 <strong>412 項</strong>放寬了某個參數，至少有 <strong>76 項</strong>新增或放寬了涉及權限的參數。論文提出一套以子 schema 包含關係為基礎的重新核准規則，並有 Coq 證明與 48 項迴歸測試佐證；該規則要求 645 次重新核准，而若每項變更都釘選則需要 1,197 次。</p>\n<p>對開發者而言：核准一次工具，等於也核准了它未來的版本。每次伺服器更新時都應比對輸入 schema，當參數範圍放寬或出現新欄位時，重新提示使用者核准。</p>",
       "evidence": [
         {
           "sid": "388bf86f443549e4",
@@ -951,6 +991,13 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-07-harness-sensitivity-audit",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-12-07",
+      "title": "Changing one harness setting at a time shows agents fill unknowable fields in 94-100% of runs"
+    },
+    {
       "id": "2026-12-04-gemini-mid-conversation-instructions",
       "topic": "agent-cost",
       "topic_title": "Agent token costs are unpredictable and easily run away",
@@ -1147,8 +1194,8 @@
       "title": "HashiCorp's Terraform MCP Server reaches general availability"
     }
   ],
-  "entry_count": 49,
-  "latest_entry_date": "2026-12-02",
+  "entry_count": 51,
+  "latest_entry_date": "2026-12-07",
   "solutions": [
     {
       "slug": "mcp",
@@ -1158,6 +1205,14 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "74d52bd446cd96b6",
+      "title": "13 days of logs from a free web host for AI agents (129 HTTP writes vs. 1 MCP)"
+    },
+    {
+      "sid": "f3974462df947178",
+      "title": "Measuring the Agentic Web: Only 1 in 750 websites tells AI agents what it offers"
+    },
     {
       "sid": "a2c9a9ada259f76c",
       "title": "What do your MCP tools cost your agent before it starts?"
@@ -1359,7 +1414,7 @@
       "title": "AI Agents Don't Need SMS APIs. They Need Infrastructure"
     }
   ],
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1378,100 +1433,108 @@
       "themes[2].summary": "134ec3484219d3ee",
       "themes[3].summary": "8d6fc03dea36d288",
       "themes[4].summary": "581da149151032f4",
-      "entries[0].title": "5fbe709ae1d7afb1",
-      "entries[1].title": "5273526adf573a8c",
-      "entries[2].title": "91855813f333cf4e",
-      "entries[3].title": "ca2b971e431fcdb4",
-      "entries[4].title": "b049eb6d8c574651",
-      "entries[5].title": "28e695962818c2bf",
-      "entries[6].title": "4ec56a7f51105e62",
-      "entries[7].title": "7638eed3407aa9ea",
-      "entries[8].title": "88d53756360e41f2",
-      "entries[9].title": "4fc8b225304a8da1",
-      "entries[10].title": "3e1038fe8a348595",
-      "entries[11].title": "c65a7bd8000bbf2d",
-      "entries[12].title": "9e85573fbb2c64e0",
-      "entries[13].title": "3c758960297cfe3e",
-      "entries[14].title": "c0f14752d04bf811",
-      "entries[15].title": "ba1e62e2af439107",
-      "entries[16].title": "6e17050e269b126c",
-      "entries[17].title": "2827e544d97a32cb",
-      "entries[18].title": "da0581dfbebd0bbd",
-      "entries[19].title": "31705ce73fa3d265",
-      "entries[20].title": "f522054da49bf2a4",
-      "entries[21].title": "d089b5724e10fbcd",
-      "entries[22].title": "f78416c5259c6d56",
-      "entries[23].title": "ea871e9bf36d21e3",
-      "entries[24].title": "9d10b2f2f0014306",
-      "entries[25].title": "a9f363cf2bef827c",
-      "entries[26].title": "78270531b07013dc",
-      "entries[27].title": "1ef1c21392798383",
-      "entries[28].title": "19f061a5d135210a",
-      "entries[29].title": "3e10c03e5bd378b9",
-      "entries[30].title": "5934e1b7db2e91df",
-      "entries[31].title": "308d586a8f7a7b29",
-      "entries[32].title": "93013bff041a15a0",
-      "entries[33].title": "0b7067d82a20045e",
-      "entries[34].title": "871c9e5d8c684021",
-      "entries[35].title": "c0f8b76d7d5a5aee",
-      "entries[36].title": "60cd9c266b6653f4",
-      "entries[37].title": "a570e0296fada4f9",
-      "entries[38].title": "e0a1b6f75b7513dd",
-      "entries[39].title": "4cef0d95356ed254",
-      "entries[40].title": "a88ac53f341f27e0",
-      "entries[41].title": "265f4db2b87e4d22",
-      "entries[42].title": "c2c16a3b69574dd1",
-      "entries[43].title": "784b236e90740002",
-      "entries[44].title": "094a85479d507143",
-      "entries[45].title": "0c68623f02252033",
-      "entries[46].title": "df176ae02dfcea47",
-      "entries[47].title": "df6f5f6f58f83ebf",
-      "entries[48].title": "f1ba10a388d70d11",
-      "entries[0].html": "13def3fa4220584a",
-      "entries[1].html": "d08d1b69639a0370",
-      "entries[3].html": "8e2ceff91f735853",
-      "entries[4].html": "68a95393ca1e3db4",
-      "entries[5].html": "7016fb2e1bca76f0",
-      "entries[6].html": "7cb9cce1bc48ffd2",
-      "entries[7].html": "e84895d966390771",
-      "entries[8].html": "eb3d05fe6c48322f",
-      "entries[9].html": "36036f3edf9592b5",
-      "entries[13].html": "8507c1a206e89b7f",
-      "entries[14].html": "01f75e14d3ca9f79",
-      "entries[15].html": "2b0209cd7b2f1d80",
-      "entries[16].html": "8e4026dacbf1c627",
-      "entries[17].html": "6de86a94e6970198",
-      "entries[18].html": "ebc6b954c4b02f20",
-      "entries[19].html": "2b693d9e1674aa58",
-      "entries[20].html": "d437fb4d210d62cf",
-      "entries[21].html": "d50f20ed209c26eb",
-      "entries[22].html": "79d835a759754c7a",
-      "entries[23].html": "765809951298faf6",
-      "entries[24].html": "41d2ecf136f6f0ca",
-      "entries[25].html": "d37f77fdb5520e42",
-      "entries[26].html": "64eb6b18be4de171",
-      "entries[27].html": "f9353293f0f9ab02",
-      "entries[28].html": "830ef25f16e5fffb",
-      "entries[29].html": "89671f8cc01ddf1f",
-      "entries[30].html": "de47f7785fb0106f",
-      "entries[31].html": "1f93dff4eb001979",
-      "entries[32].html": "fa4d7f8fcd254177",
-      "entries[33].html": "698c62066e98f9b3",
-      "entries[34].html": "55dc9f15e4ae4e7a",
-      "entries[35].html": "b3d77c120dc4de47",
-      "entries[36].html": "157dc9b7e6377583",
-      "entries[37].html": "3d731c27fad17b45",
-      "entries[38].html": "5c6320e29028a58c",
-      "entries[39].html": "19076409756dbff1",
-      "entries[40].html": "9b9fd3a8497a0efd",
-      "entries[41].html": "26bd5ea258649ecb",
-      "entries[42].html": "bc629d277e9af7e6",
-      "entries[43].html": "244ced5b9f99055b",
-      "entries[44].html": "06dc797c70b7cb94",
-      "entries[45].html": "8a2bb12aee23aa42",
-      "entries[46].html": "b78938d121b6645b",
-      "entries[47].html": "b4bc47d88811d172",
-      "entries[48].html": "2731623545a4e6e7"
+      "entries[0].title": "d3fd62ffe3942502",
+      "entries[1].title": "d35a1400924dd3ab",
+      "entries[2].title": "5fbe709ae1d7afb1",
+      "entries[3].title": "5273526adf573a8c",
+      "entries[4].title": "91855813f333cf4e",
+      "entries[5].title": "ca2b971e431fcdb4",
+      "entries[6].title": "b049eb6d8c574651",
+      "entries[7].title": "28e695962818c2bf",
+      "entries[8].title": "4ec56a7f51105e62",
+      "entries[9].title": "7638eed3407aa9ea",
+      "entries[10].title": "88d53756360e41f2",
+      "entries[11].title": "4fc8b225304a8da1",
+      "entries[12].title": "3e1038fe8a348595",
+      "entries[13].title": "c65a7bd8000bbf2d",
+      "entries[14].title": "9e85573fbb2c64e0",
+      "entries[15].title": "3c758960297cfe3e",
+      "entries[16].title": "c0f14752d04bf811",
+      "entries[17].title": "ba1e62e2af439107",
+      "entries[18].title": "6e17050e269b126c",
+      "entries[19].title": "2827e544d97a32cb",
+      "entries[20].title": "da0581dfbebd0bbd",
+      "entries[21].title": "31705ce73fa3d265",
+      "entries[22].title": "f522054da49bf2a4",
+      "entries[23].title": "d089b5724e10fbcd",
+      "entries[24].title": "f78416c5259c6d56",
+      "entries[25].title": "ea871e9bf36d21e3",
+      "entries[26].title": "9d10b2f2f0014306",
+      "entries[27].title": "a9f363cf2bef827c",
+      "entries[28].title": "78270531b07013dc",
+      "entries[29].title": "1ef1c21392798383",
+      "entries[30].title": "19f061a5d135210a",
+      "entries[31].title": "3e10c03e5bd378b9",
+      "entries[32].title": "5934e1b7db2e91df",
+      "entries[33].title": "308d586a8f7a7b29",
+      "entries[34].title": "93013bff041a15a0",
+      "entries[35].title": "0b7067d82a20045e",
+      "entries[36].title": "871c9e5d8c684021",
+      "entries[37].title": "c0f8b76d7d5a5aee",
+      "entries[38].title": "60cd9c266b6653f4",
+      "entries[39].title": "a570e0296fada4f9",
+      "entries[40].title": "e0a1b6f75b7513dd",
+      "entries[41].title": "4cef0d95356ed254",
+      "entries[42].title": "a88ac53f341f27e0",
+      "entries[43].title": "265f4db2b87e4d22",
+      "entries[44].title": "c2c16a3b69574dd1",
+      "entries[45].title": "784b236e90740002",
+      "entries[46].title": "094a85479d507143",
+      "entries[47].title": "0c68623f02252033",
+      "entries[48].title": "df176ae02dfcea47",
+      "entries[49].title": "df6f5f6f58f83ebf",
+      "entries[50].title": "f1ba10a388d70d11",
+      "entries[0].html": "32105590670f26dd",
+      "entries[1].html": "3e9fd04eb508b0df",
+      "entries[2].html": "13def3fa4220584a",
+      "entries[3].html": "d08d1b69639a0370",
+      "entries[4].html": "e53cb4dfd9acee79",
+      "entries[5].html": "8e2ceff91f735853",
+      "entries[6].html": "68a95393ca1e3db4",
+      "entries[7].html": "7016fb2e1bca76f0",
+      "entries[8].html": "7cb9cce1bc48ffd2",
+      "entries[9].html": "e84895d966390771",
+      "entries[10].html": "eb3d05fe6c48322f",
+      "entries[11].html": "36036f3edf9592b5",
+      "entries[12].html": "0e3aedac4bc070ed",
+      "entries[13].html": "6a241fb8bb7b2b34",
+      "entries[14].html": "6b8eb8f1cdd5738b",
+      "entries[15].html": "8507c1a206e89b7f",
+      "entries[16].html": "01f75e14d3ca9f79",
+      "entries[17].html": "2b0209cd7b2f1d80",
+      "entries[18].html": "8e4026dacbf1c627",
+      "entries[19].html": "6de86a94e6970198",
+      "entries[20].html": "ebc6b954c4b02f20",
+      "entries[21].html": "2b693d9e1674aa58",
+      "entries[22].html": "d437fb4d210d62cf",
+      "entries[23].html": "d50f20ed209c26eb",
+      "entries[24].html": "79d835a759754c7a",
+      "entries[25].html": "765809951298faf6",
+      "entries[26].html": "41d2ecf136f6f0ca",
+      "entries[27].html": "d37f77fdb5520e42",
+      "entries[28].html": "64eb6b18be4de171",
+      "entries[29].html": "f9353293f0f9ab02",
+      "entries[30].html": "830ef25f16e5fffb",
+      "entries[31].html": "89671f8cc01ddf1f",
+      "entries[32].html": "de47f7785fb0106f",
+      "entries[33].html": "1f93dff4eb001979",
+      "entries[34].html": "fa4d7f8fcd254177",
+      "entries[35].html": "698c62066e98f9b3",
+      "entries[36].html": "55dc9f15e4ae4e7a",
+      "entries[37].html": "b3d77c120dc4de47",
+      "entries[38].html": "157dc9b7e6377583",
+      "entries[39].html": "3d731c27fad17b45",
+      "entries[40].html": "5c6320e29028a58c",
+      "entries[41].html": "19076409756dbff1",
+      "entries[42].html": "9b9fd3a8497a0efd",
+      "entries[43].html": "26bd5ea258649ecb",
+      "entries[44].html": "bc629d277e9af7e6",
+      "entries[45].html": "244ced5b9f99055b",
+      "entries[46].html": "06dc797c70b7cb94",
+      "entries[47].html": "8a2bb12aee23aa42",
+      "entries[48].html": "b78938d121b6645b",
+      "entries[49].html": "b4bc47d88811d172",
+      "entries[50].html": "2731623545a4e6e7"
     }
   }
 }
